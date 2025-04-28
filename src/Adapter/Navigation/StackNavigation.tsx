@@ -1,0 +1,62 @@
+import React from 'react';
+import {createNativeStackNavigator} from '@react-navigation/native-stack';
+import {ScreenParamList, Screens} from './screenTypes';
+import SignIn from '../../View/Screens/Auth/SignIn';
+import ForgotPassword from '../../View/Screens/Auth/ForgotPassword';
+import Verification from '../../View/Screens/Auth/Verification';
+import ResetPassword from '../../View/Screens/Auth/ResetPassword';
+import SignUp from '../../View/Screens/Auth/SignUp';
+import Splash from '../../View/Screens/Splash';
+import LanguageSelection from '../../View/Screens/Auth/LanguageSelection';
+import TwoFactorAuth from '../../View/Screens/Auth/TwoFactorAuth';
+import TabNavigation from './TabNavigation';
+import ChangePassword from '../../View/Screens/Home/ChangePassword';
+import Support from '../../View/Screens/Home/Support';
+import PrivacyPolicy from '../../View/Screens/Home/PrivacyPolicy';
+import TermsAndCondition from '../../View/Screens/Home/TermsAndCondition';
+import Welcome from '../../View/Screens/Auth/Welcome';
+import Chat from '../../View/Screens/Home/Chat';
+import ProfileDetails from '../../View/Screens/Home/ProfileDetails';
+import AddAddress from '../../View/Screens/Home/AddAddress';
+import CategoryListing from '../../View/Screens/Home/CategoryListing';
+import CaregiverListing from '../../View/Screens/Home/CaregiverListing';
+
+const Stack = createNativeStackNavigator<ScreenParamList>();
+
+export const StackNavigation = (): JSX.Element => {
+  // const isAuth: boolean = useAppSelector(state => selectAuthentication(state));
+  return (
+    <Stack.Navigator
+      initialRouteName={Screens.TabScreen}
+      screenOptions={{headerShown: false, animation: 'slide_from_right'}}>
+      {/* -------------AUth----------------- */}
+      <Stack.Screen name={Screens.Splash} component={Splash} />
+      <Stack.Screen name={Screens.SignIn} component={SignIn} />
+      <Stack.Screen name={Screens.Welcome} component={Welcome} />
+      <Stack.Screen name={Screens.ForgotPassword} component={ForgotPassword} />
+      <Stack.Screen name={Screens.Verification} component={Verification} />
+      <Stack.Screen name={Screens.ResetPassword} component={ResetPassword} />
+      <Stack.Screen name={Screens.SignUp} component={SignUp} />
+      <Stack.Screen name={Screens.TwoFactorAuth} component={TwoFactorAuth} />
+      <Stack.Screen
+        name={Screens.LanguageSelection}
+        component={LanguageSelection}
+      />
+      {/* -------------Tab Navigation----------------- */}
+      <Stack.Screen name={Screens.TabScreen} component={TabNavigation} />
+      {/* -------------------------Home Screen-------------------------- */}
+      <Stack.Screen name={Screens.ChangePassword} component={ChangePassword} />
+      <Stack.Screen name={Screens.Support} component={Support} />
+      <Stack.Screen name={Screens.Chat} component={Chat} />
+      <Stack.Screen name={Screens.CaregiverListing} component={CaregiverListing} />
+      <Stack.Screen name={Screens.CategoryListing} component={CategoryListing} />
+      <Stack.Screen name={Screens.AddAddress} component={AddAddress} />
+      <Stack.Screen name={Screens.ProfileDetails} component={ProfileDetails} />
+      <Stack.Screen name={Screens.PrivacyPolicy} component={PrivacyPolicy} />
+      <Stack.Screen
+        name={Screens.TermsAndCondition}
+        component={TermsAndCondition}
+      />
+    </Stack.Navigator>
+  );
+};

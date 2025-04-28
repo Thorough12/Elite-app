@@ -1,0 +1,63 @@
+// -----------------------SCREENS-------------------------------
+export enum Screens {
+  //--------------Auth Screen --------------------
+  Splash = 'Splash',
+  Onboarding = 'Onboarding',
+  Welcome = 'Welcome',
+  // Main = 'Main',
+
+  // ----------------Auth-------------
+  SignIn = 'SignIn',
+  ForgotPassword = 'ForgotPassword',
+  Verification = 'Verification',
+  ResetPassword = 'ResetPassword',
+  SignUp = 'SignUp',
+  LanguageSelection = 'LanguageSelection',
+  TwoFactorAuth = 'TwoFactorAuth',
+  TabScreen = 'TabScreen',
+  // -----------------Home/Tab Screen---------------
+  Dashboard = 'Dashboard',
+  History = 'History',
+  Emergency = 'Emergency',
+  Settings = 'Settings',
+  ChangePassword = 'ChangePassword',
+  Support = 'Support',
+  TermsAndCondition = 'TermsAndCondition',
+  PrivacyPolicy = 'PrivacyPolicy',
+  Chat = 'Chat',
+  ProfileDetails = 'ProfileDetails',
+  AddAddress = 'AddAddress',
+  CategoryListing = 'CategoryListing',
+  CaregiverListing = 'CaregiverListing',
+}
+
+export type ScreenParamList = {
+  [Screens.Splash]: undefined;
+  [Screens.Onboarding]: undefined;
+  [Screens.Welcome]: undefined;
+  // [Screens.Main]: undefined;
+  // ---------------Auth----------------.
+  [Screens.SignIn]: undefined;
+  [Screens.ForgotPassword]: undefined;
+  [Screens.Verification]: undefined;
+  [Screens.ResetPassword]: undefined;
+  [Screens.SignUp]: undefined;
+  [Screens.LanguageSelection]: undefined;
+  [Screens.TwoFactorAuth]: undefined;
+  [Screens.TabScreen]: undefined;
+
+  // ---------------Home/Tab Screen----------------.
+  [Screens.Dashboard]: undefined;
+  [Screens.History]: undefined;
+  [Screens.Emergency]: undefined;
+  [Screens.Settings]: undefined;
+  [Screens.ChangePassword]: undefined;
+  [Screens.Support]: undefined;
+  [Screens.TermsAndCondition]: undefined;
+  [Screens.PrivacyPolicy]: undefined;
+  [Screens.Chat]: undefined;
+  [Screens.ProfileDetails]: undefined;
+  [Screens.AddAddress]: undefined;
+  [Screens.CaregiverListing]: undefined;
+  [Screens.CategoryListing]: undefined;
+};

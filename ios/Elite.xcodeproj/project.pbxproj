@@ -14,6 +14,20 @@
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		7699B88040F8A987B510C191 /* libPods-Elite-EliteTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 19F6CBCC0A4E27FBF8BF4A61 /* libPods-Elite-EliteTests.a */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		619B4FE6255444149C9FC974 /* Figtree-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 315E50D0D30F4439B20E9FB1 /* Figtree-Black.ttf */; };
+		DD6395DB61DE4B8A99F4A953 /* Figtree-BlackItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E2D8527D6F5A4698A9B362EF /* Figtree-BlackItalic.ttf */; };
+		B4B15CAD458B45F98B945BD9 /* Figtree-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A8389EC7A1984D1CAD3759AE /* Figtree-Bold.ttf */; };
+		82CEDE0AF0804C5EA9CC8F14 /* Figtree-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9FA51D8C8E1E4E37B2F988FE /* Figtree-BoldItalic.ttf */; };
+		B5B092AD30DB4F09AC21082B /* Figtree-ExtraBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 6A1A067AA7CF44ACABE729EB /* Figtree-ExtraBold.ttf */; };
+		BF0E891D55884BEBB9E65A69 /* Figtree-ExtraBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E14B8BAF71284B918FD9B671 /* Figtree-ExtraBoldItalic.ttf */; };
+		F66F4BF6D67B452DB4B5A1C8 /* Figtree-Italic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E4D338B623774017BF45CA6D /* Figtree-Italic.ttf */; };
+		7F8080EC40D54E1F8DF705BE /* Figtree-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E844CB32174A45129C893354 /* Figtree-Light.ttf */; };
+		BA9826D9122C47A696FF29FD /* Figtree-LightItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E40C5F54455E41429258FEFB /* Figtree-LightItalic.ttf */; };
+		0BAAC9E003A741B28709A3E2 /* Figtree-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 10A6C647F0374F1EB1787DF4 /* Figtree-Medium.ttf */; };
+		3EE40BE61EF74BD5BFC47098 /* Figtree-MediumItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 3099418C730A49858CEB2E63 /* Figtree-MediumItalic.ttf */; };
+		AC41F9B43E0946C38D40009B /* Figtree-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5E52EDA882B74C7A8A0EAA00 /* Figtree-Regular.ttf */; };
+		C133F873F1A6427C88313CAC /* Figtree-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B6EDB2345AFC4B1D9E0CDF86 /* Figtree-SemiBold.ttf */; };
+		8A92003B39694CD9AE0126F1 /* Figtree-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E4CF4606D7F449E68F00DFC9 /* Figtree-SemiBoldItalic.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -45,6 +59,20 @@
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Elite/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-Elite-EliteTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Elite-EliteTests.release.xcconfig"; path = "Target Support Files/Pods-Elite-EliteTests/Pods-Elite-EliteTests.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		315E50D0D30F4439B20E9FB1 /* Figtree-Black.ttf */ = {isa = PBXFileReference; name = "Figtree-Black.ttf"; path = "../src/Assets/Fonts/Figtree-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E2D8527D6F5A4698A9B362EF /* Figtree-BlackItalic.ttf */ = {isa = PBXFileReference; name = "Figtree-BlackItalic.ttf"; path = "../src/Assets/Fonts/Figtree-BlackItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		A8389EC7A1984D1CAD3759AE /* Figtree-Bold.ttf */ = {isa = PBXFileReference; name = "Figtree-Bold.ttf"; path = "../src/Assets/Fonts/Figtree-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		9FA51D8C8E1E4E37B2F988FE /* Figtree-BoldItalic.ttf */ = {isa = PBXFileReference; name = "Figtree-BoldItalic.ttf"; path = "../src/Assets/Fonts/Figtree-BoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		6A1A067AA7CF44ACABE729EB /* Figtree-ExtraBold.ttf */ = {isa = PBXFileReference; name = "Figtree-ExtraBold.ttf"; path = "../src/Assets/Fonts/Figtree-ExtraBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E14B8BAF71284B918FD9B671 /* Figtree-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; name = "Figtree-ExtraBoldItalic.ttf"; path = "../src/Assets/Fonts/Figtree-ExtraBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E4D338B623774017BF45CA6D /* Figtree-Italic.ttf */ = {isa = PBXFileReference; name = "Figtree-Italic.ttf"; path = "../src/Assets/Fonts/Figtree-Italic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E844CB32174A45129C893354 /* Figtree-Light.ttf */ = {isa = PBXFileReference; name = "Figtree-Light.ttf"; path = "../src/Assets/Fonts/Figtree-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E40C5F54455E41429258FEFB /* Figtree-LightItalic.ttf */ = {isa = PBXFileReference; name = "Figtree-LightItalic.ttf"; path = "../src/Assets/Fonts/Figtree-LightItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		10A6C647F0374F1EB1787DF4 /* Figtree-Medium.ttf */ = {isa = PBXFileReference; name = "Figtree-Medium.ttf"; path = "../src/Assets/Fonts/Figtree-Medium.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		3099418C730A49858CEB2E63 /* Figtree-MediumItalic.ttf */ = {isa = PBXFileReference; name = "Figtree-MediumItalic.ttf"; path = "../src/Assets/Fonts/Figtree-MediumItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		5E52EDA882B74C7A8A0EAA00 /* Figtree-Regular.ttf */ = {isa = PBXFileReference; name = "Figtree-Regular.ttf"; path = "../src/Assets/Fonts/Figtree-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		B6EDB2345AFC4B1D9E0CDF86 /* Figtree-SemiBold.ttf */ = {isa = PBXFileReference; name = "Figtree-SemiBold.ttf"; path = "../src/Assets/Fonts/Figtree-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
+		E4CF4606D7F449E68F00DFC9 /* Figtree-SemiBoldItalic.ttf */ = {isa = PBXFileReference; name = "Figtree-SemiBoldItalic.ttf"; path = "../src/Assets/Fonts/Figtree-SemiBoldItalic.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -124,6 +152,7 @@
 				83CBBA001A601CBA00E9B192 /* Products */,
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				57D3760C75864B78BB5AA841 /* Resources */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -149,6 +178,28 @@
 			);
 			path = Pods;
 			sourceTree = "<group>";
+		};
+		57D3760C75864B78BB5AA841 /* Resources */ = {
+			isa = "PBXGroup";
+			children = (
+				315E50D0D30F4439B20E9FB1 /* Figtree-Black.ttf */,
+				E2D8527D6F5A4698A9B362EF /* Figtree-BlackItalic.ttf */,
+				A8389EC7A1984D1CAD3759AE /* Figtree-Bold.ttf */,
+				9FA51D8C8E1E4E37B2F988FE /* Figtree-BoldItalic.ttf */,
+				6A1A067AA7CF44ACABE729EB /* Figtree-ExtraBold.ttf */,
+				E14B8BAF71284B918FD9B671 /* Figtree-ExtraBoldItalic.ttf */,
+				E4D338B623774017BF45CA6D /* Figtree-Italic.ttf */,
+				E844CB32174A45129C893354 /* Figtree-Light.ttf */,
+				E40C5F54455E41429258FEFB /* Figtree-LightItalic.ttf */,
+				10A6C647F0374F1EB1787DF4 /* Figtree-Medium.ttf */,
+				3099418C730A49858CEB2E63 /* Figtree-MediumItalic.ttf */,
+				5E52EDA882B74C7A8A0EAA00 /* Figtree-Regular.ttf */,
+				B6EDB2345AFC4B1D9E0CDF86 /* Figtree-SemiBold.ttf */,
+				E4CF4606D7F449E68F00DFC9 /* Figtree-SemiBoldItalic.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+			path = "";
 		};
 /* End PBXGroup section */
 
@@ -245,6 +296,20 @@
 			files = (
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				619B4FE6255444149C9FC974 /* Figtree-Black.ttf in Resources */,
+				DD6395DB61DE4B8A99F4A953 /* Figtree-BlackItalic.ttf in Resources */,
+				B4B15CAD458B45F98B945BD9 /* Figtree-Bold.ttf in Resources */,
+				82CEDE0AF0804C5EA9CC8F14 /* Figtree-BoldItalic.ttf in Resources */,
+				B5B092AD30DB4F09AC21082B /* Figtree-ExtraBold.ttf in Resources */,
+				BF0E891D55884BEBB9E65A69 /* Figtree-ExtraBoldItalic.ttf in Resources */,
+				F66F4BF6D67B452DB4B5A1C8 /* Figtree-Italic.ttf in Resources */,
+				7F8080EC40D54E1F8DF705BE /* Figtree-Light.ttf in Resources */,
+				BA9826D9122C47A696FF29FD /* Figtree-LightItalic.ttf in Resources */,
+				0BAAC9E003A741B28709A3E2 /* Figtree-Medium.ttf in Resources */,
+				3EE40BE61EF74BD5BFC47098 /* Figtree-MediumItalic.ttf in Resources */,
+				AC41F9B43E0946C38D40009B /* Figtree-Regular.ttf in Resources */,
+				C133F873F1A6427C88313CAC /* Figtree-SemiBold.ttf in Resources */,
+				8A92003B39694CD9AE0126F1 /* Figtree-SemiBoldItalic.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

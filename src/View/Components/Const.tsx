@@ -1,0 +1,369 @@
+import {images} from '../../Utils/ImagePath';
+
+export const LanguageSelectionData = [
+  {
+    id: 1,
+    img: images.flag1,
+    language: 'English',
+  },
+  {
+    id: 2,
+    img: images.flag10,
+    language: 'Spanish',
+  },
+  {
+    id: 3,
+    img: images.flagt9,
+    language: 'French',
+  },
+  {
+    id: 4,
+    img: images.flag8,
+    language: 'Portuguese',
+  },
+  {
+    id: 5,
+    img: images.flag7,
+    language: 'Russian',
+  },
+  {
+    id: 6,
+    img: images.flag6,
+    language: 'German',
+  },
+  {
+    id: 7,
+    img: images.flag5,
+    language: 'Polish',
+  },
+  {
+    id: 8,
+    img: images.flag4,
+    language: 'Tagalog',
+  },
+  {
+    id: 9,
+    img: images.flag3,
+    language: 'Mandarin',
+  },
+  {
+    id: 10,
+    img: images.flag2,
+    language: 'Cantonese',
+  },
+  {
+    id: 11,
+    img: images.flag1,
+    language: 'Haitian Creole',
+  },
+];
+
+export const SettingsData = [
+  {
+    id: 1,
+    icon: images.helpwithquestion,
+    sidearrow: images.sidearrow,
+    title: 'Support',
+  },
+  {
+    id: 2,
+    icon: images.passlock,
+    sidearrow: images.sidearrow,
+    title: 'Change\nPassword',
+  },
+  {
+    id: 3,
+    icon: images.langauge,
+    sidearrow: images.sidearrow,
+    title: 'Language\nSetting',
+  },
+  {
+    id: 4,
+    icon: images.violetlogout,
+    sidearrow: images.sidearrow,
+    title: 'Logout',
+  },
+];
+
+export const SupportData = [
+  {
+    id: 1,
+    icon: images.question,
+    title: 'Terms & Conditions',
+    sidearrow: images.sidearrow,
+  },
+  {
+    id: 2,
+    icon: images.question,
+    title: 'Contact with us',
+    sidearrow: images.sidearrow,
+  },
+  {
+    id: 3,
+    icon: images.question,
+    title: 'Privacy Policy',
+    sidearrow: images.sidearrow,
+  },
+];
+
+export const ChatData = [
+  {
+    id: 1,
+    text: 'sometimes on purpose (injected humour) sometimes on purpose',
+    isSender: false,
+    icon: images.userChat,
+    time: '12:30',
+    tickmark: images.tickmark,
+  },
+  {
+    id: 2,
+    text: 'sometimes on purpose (injected humour) sometimes on purpose',
+    isSender: true,
+    icon: images.userChat,
+    time: '12:30',
+    tickmark: images.tickmark,
+  },
+  {
+    id: 3,
+    text: 'sometimes on purpose (injected humour) sometimes on purpose',
+    isSender: false,
+    icon: images.userChat,
+    time: '12:30',
+    tickmark: images.tickmark,
+  },
+  {
+    id: 4,
+    text: 'sometimes on purpose (injected humour) sometimes on purpose',
+    isSender: true,
+    icon: images.userChat,
+    time: '12:30',
+    tickmark: images.tickmark,
+  },
+];
+
+export const AllServiceData = [
+  {
+    id: 1,
+    img: images.bathing,
+    title: 'Bathing &\nGrooming',
+  },
+  {
+    id: 2,
+    img: images.hanger,
+    title: 'Dressing\nAssistance',
+  },
+  {
+    id: 3,
+    img: images.oldman,
+    title: 'Mobility\nSupport',
+  },
+  {
+    id: 4,
+    img: images.homedoctor,
+    title: 'Home\nTherapy ',
+  },
+  {
+    id: 5,
+    img: images.wheelchair,
+    title: 'Palliative & Hospice Care',
+  },
+  {
+    id: 6,
+    img: images.wheelchair,
+    title: 'Elderly\nCare',
+  },
+  {
+    id: 7,
+    img: images.bathing,
+    title: 'Bathing &\nGrooming',
+  },
+  {
+    id: 8,
+    img: images.hanger,
+    title: 'Dressing Assistance',
+  },
+  {
+    id: 9,
+    img: images.oldman,
+    title: 'Mobility\nSupport',
+  },
+  {
+    id: 10,
+    img: images.bathing,
+    title: 'Bathing &\nGrooming',
+  },
+  {
+    id: 11,
+    img: images.hanger,
+    title: 'Dressing Assistance',
+  },
+  {
+    id: 12,
+    img: images.oldman,
+    title: 'Mobility\nSupport',
+  },
+];
+
+export const DashboardServiceData = [
+  {
+    id: 1,
+    img: images.bathing,
+    title: 'Bathing &\nGrooming',
+  },
+  {
+    id: 2,
+    img: images.hanger,
+    title: 'Dressing\nAssistance',
+  },
+  {
+    id: 3,
+    img: images.oldman,
+    title: 'Mobility\nSupport',
+  },
+  {
+    id: 4,
+    img: images.homedoctor,
+    title: 'Home\nTherapy ',
+  },
+  {
+    id: 5,
+    img: images.wheelchair,
+    title: 'Palliative & Hospice Care',
+  },
+  {
+    id: 6,
+    img: images.wheelchair,
+    title: 'Elderly\nCare',
+  },
+  {
+    id: 7,
+    img: images.bathing,
+    title: 'Bathing &\nGrooming',
+  },
+  {
+    id: 8,
+    img: images.hanger,
+    title: 'Dressing Assistance',
+  },
+];
+
+export const CaregiverData = [
+  {
+    id: 1,
+    img: images.staticuser,
+    name: 'Lucy Zain',
+    expertise: 'Home Health Aide',
+    title: 'With the online text generator you can process your personal.',
+  },
+  {
+    id: 2,
+    img: images.staticuser,
+    name: 'Lucy Zain',
+    expertise: 'Home Health Aide',
+    title: 'With the online text generator you can process your personal.',
+  },
+  {
+    id: 3,
+    img: images.staticuser,
+    name: 'Lucy Zain',
+    expertise: 'Home Health Aide',
+    title: 'With the online text generator you can process your personal.',
+  },
+];
+
+export const FilterData = [
+  {
+    id: 1,
+    title: 'All',
+    isSelected: true,
+  },
+  {
+    id: 2,
+    title: 'Bathing & Grooming',
+    isSelected: true,
+  },
+  {
+    id: 3,
+    title: 'Dressing Assistance',
+    isSelected: true,
+  },
+  {
+    id: 4,
+    title: 'Mobility Support',
+    isSelected: true,
+  },
+  {
+    id: 5,
+    title: 'Elderly Care',
+    isSelected: true,
+  },
+  {
+    id: 6,
+    title: 'Home Therapy',
+    isSelected: true,
+  },
+  {
+    id: 7,
+    title: 'Palliative & Hospice Care',
+    isSelected: true,
+  },
+];
+
+export const CaregiverData1 = [
+  {
+    id: 1,
+    img: images.staticuser,
+    name: 'Lucy Zain',
+    expertise: 'Home Health Aide',
+    title: 'With the online text generator you can process your personal.',
+  },
+  {
+    id: 2,
+    img: images.staticuser,
+    name: 'Lucy Zain',
+    expertise: 'Home Health Aide',
+    title: 'With the online text generator you can process your personal.',
+  },
+  {
+    id: 3,
+    img: images.staticuser,
+    name: 'Lucy Zain',
+    expertise: 'Home Health Aide',
+    title: 'With the online text generator you can process your personal.',
+  },
+  {
+    id: 4,
+    img: images.staticuser,
+    name: 'Lucy Zain',
+    expertise: 'Home Health Aide',
+    title: 'With the online text generator you can process your personal.',
+  },
+  {
+    id: 5,
+    img: images.staticuser,
+    name: 'Lucy Zain',
+    expertise: 'Home Health Aide',
+    title: 'With the online text generator you can process your personal.',
+  },
+  {
+    id: 6,
+    img: images.staticuser,
+    name: 'Lucy Zain',
+    expertise: 'Home Health Aide',
+    title: 'With the online text generator you can process your personal.',
+  },
+  {
+    id: 7,
+    img: images.staticuser,
+    name: 'Lucy Zain',
+    expertise: 'Home Health Aide',
+    title: 'With the online text generator you can process your personal.',
+  },
+  {
+    id: 8,
+    img: images.staticuser,
+    name: 'Lucy Zain',
+    expertise: 'Home Health Aide',
+    title: 'With the online text generator you can process your personal.',
+  },
+];

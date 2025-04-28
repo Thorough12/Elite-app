@@ -1,0 +1,170 @@
+/* eslint-disable react-native/no-inline-styles */
+import {
+  Image,
+  ImageSourcePropType,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import React, {useState} from 'react';
+import {useResponsive} from '../../Controller/Styles/useResponsive';
+import {useColor} from '../../Model/Color/useColor';
+import {CustomText} from './CustomText';
+import {textSize} from '../../Utils/textSize';
+import {FontsVariant} from '../../Utils/fontsVariant';
+import {CustomImage} from './CustomImage';
+import {images} from '../../Utils/ImagePath';
+import {useNavigation} from '@react-navigation/native';
+
+type CommonHeaderPropType = {
+  userName: string;
+  isSearch?: boolean;
+  onChatPress?: () => void;
+  onBellPress?: () => void;
+  image?: ImageSourcePropType;
+};
+
+const DashboardHeader: React.FC<CommonHeaderPropType> = ({
+  userName = 'Jane Deo',
+  isSearch,
+  onChatPress,
+  onBellPress,
+  image,
+}) => {
+  const {hp, wp} = useResponsive();
+  const Colors = useColor();
+  const [searchText, setSearchText] = useState('');
+  const navigation = useNavigation();
+
+  return (
+    <View style={{paddingTop: hp(4), width: wp(90)}}>
+      {/* Top Section */}
+      <View
+        style={{
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+        }}>
+        {/* Greeting Text */}
+        <View>
+          <CustomText
+            text="Hello,"
+            fontSize={textSize.small_5x}
+            fontFamily={FontsVariant.FigtreeMedium}
+            style={{color: Colors.secondary_006}}
+          />
+          <CustomText
+            text={userName}
+            fontSize={textSize.medium_3x}
+            fontFamily={FontsVariant.FigtreeExtraBold}
+            style={{color: Colors.default_001}}
+          />
+        </View>
+
+        {/* Icons and Profile Image */}
+        <View style={{flexDirection: 'row', alignItems: 'center', gap: wp(3)}}>
+          {/* Chat Icon */}
+          <TouchableOpacity onPress={onChatPress}>
+            <View>
+              <CustomImage
+                source={images.chaton}
+                height={wp(7)}
+                width={wp(7)}
+                resizeMode="contain"
+              />
+              {/* Purple dot */}
+              <View
+                style={{
+                  position: 'absolute',
+                  top: -2,
+                  right: -2,
+                  height: wp(2.5),
+                  width: wp(2.5),
+                  borderRadius: wp(1.25),
+                  backgroundColor: Colors.secondary_008,
+                }}
+              />
+            </View>
+          </TouchableOpacity>
+
+          {/* Bell Icon */}
+          <TouchableOpacity onPress={onBellPress}>
+            <View>
+              <CustomImage
+                source={images.activenotification}
+                height={wp(7)}
+                width={wp(7)}
+                resizeMode="contain"
+              />
+              {/* Purple dot */}
+              <View
+                style={{
+                  position: 'absolute',
+                  top: -2,
+                  right: -2,
+                  height: wp(2.5),
+                  width: wp(2.5),
+                  borderRadius: wp(1.25),
+                  backgroundColor: Colors.default_001,
+                }}
+              />
+            </View>
+          </TouchableOpacity>
+
+          {/* Profile Image */}
+          {/* <Image
+            source={images.staticuser4}
+            style={{
+              width: wp(10),
+              height: wp(10),
+              borderRadius: wp(5),
+            }}
+          /> */}
+          <CustomImage
+            source={images.staticuser4}
+            resizeMode="contain"
+            height={wp(14)}
+            width={wp(14)}
+            style={{borderRadius: wp(5)}}
+          />
+        </View>
+      </View>
+
+      {/* Search Input */}
+      {isSearch && (
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            backgroundColor: '#fff',
+            borderWidth: wp(0.3),
+            borderColor: Colors.secondary_025,
+            borderRadius: wp(20),
+            paddingHorizontal: 10,
+            paddingVertical: hp(0.8),
+            marginTop: hp(2),
+          }}>
+          <Image
+            source={images.search}
+            style={{width: 20, height: 20, marginRight: 10}}
+          />
+          <TextInput
+            style={{
+              flex: 1,
+              fontSize: 16,
+              color: Colors.secondary_002,
+              fontWeight: '500',
+              fontFamily: FontsVariant.FigtreeMedium,
+            }}
+            placeholder="Search caregiver..."
+            placeholderTextColor="#7C7C7C"
+            value={searchText}
+            onChangeText={setSearchText}
+          />
+        </View>
+      )}
+    </View>
+  );
+};
+
+export default DashboardHeader;

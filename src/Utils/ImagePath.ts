@@ -1,0 +1,87 @@
+import {ImageRequireSource} from 'react-native';
+export const images = {
+  logo: require('../Assets/Images/logo.png') as ImageRequireSource,
+  whitealert: require('../Assets/Images/whitealert.png') as ImageRequireSource,
+  badge: require('../Assets/Images/badge.png') as ImageRequireSource,
+  ratestar: require('../Assets/Images/ratestar.png') as ImageRequireSource,
+  activenotification:
+    require('../Assets/Images/activenotification.png') as ImageRequireSource,
+  chaton: require('../Assets/Images/chaton.png') as ImageRequireSource,
+  search: require('../Assets/Images/search.png') as ImageRequireSource,
+  tickmark: require('../Assets/Images/tickmark.png') as ImageRequireSource,
+  Defaultbackground:
+    require('../Assets/Images/Defaultbackground.png') as ImageRequireSource,
+  threedots: require('../Assets/Images/threedots.png') as ImageRequireSource,
+  Chatbg: require('../Assets/Images/Chatbg.png') as ImageRequireSource,
+  add: require('../Assets/Images/add.png') as ImageRequireSource,
+  staticuser: require('../Assets/Images/staticuser.png') as ImageRequireSource,
+  share: require('../Assets/Images/share.png') as ImageRequireSource,
+  userChat: require('../Assets/Images/userChat.png') as ImageRequireSource,
+  splashLogo: require('../Assets/Images/splashLogo.png') as ImageRequireSource,
+  Splash: require('../Assets/Images/Splash.png') as ImageRequireSource,
+  email: require('../Assets/Images/email.png') as ImageRequireSource,
+  signupbg: require('../Assets/Images/signupbg.png') as ImageRequireSource,
+  Background: require('../Assets/Images/Background.png') as ImageRequireSource,
+  check: require('../Assets/Images/check.png') as ImageRequireSource,
+  Hideicon: require('../Assets/Images/HideIcon.png') as ImageRequireSource,
+  ShowIcon: require('../Assets/Images/ShowIcon.png') as ImageRequireSource,
+  lock: require('../Assets/Images/lock.png') as ImageRequireSource,
+  backarrow: require('../Assets/Images/backarrow.png') as ImageRequireSource,
+  email1: require('../Assets/Images/email1.png') as ImageRequireSource,
+  ioslogo: require('../Assets/Images/ioslogo.png') as ImageRequireSource,
+  googlelogo: require('../Assets/Images/googlelogo.png') as ImageRequireSource,
+  fblogo: require('../Assets/Images/fblogo.png') as ImageRequireSource,
+  backicon: require('../Assets/Images/backicon.png') as ImageRequireSource,
+  user: require('../Assets/Images/user.png') as ImageRequireSource,
+  phone: require('../Assets/Images/phone.png') as ImageRequireSource,
+  wheelchair: require('../Assets/Images/wheelchair.png') as ImageRequireSource,
+  bathing: require('../Assets/Images/bathing.png') as ImageRequireSource,
+  oldman: require('../Assets/Images/oldman.png') as ImageRequireSource,
+  homedoctor: require('../Assets/Images/homedoctor.png') as ImageRequireSource,
+  camera: require('../Assets/Images/camera.png') as ImageRequireSource,
+  locationmarker:
+    require('../Assets/Images/locationmarker.png') as ImageRequireSource,
+  flag1: require('../Assets/Images/flag1.png') as ImageRequireSource,
+  flag2: require('../Assets/Images/flag2.png') as ImageRequireSource,
+  flag3: require('../Assets/Images/flag3.png') as ImageRequireSource,
+  flag4: require('../Assets/Images/flag4.png') as ImageRequireSource,
+  flag5: require('../Assets/Images/flag5.png') as ImageRequireSource,
+  flag6: require('../Assets/Images/flag6.png') as ImageRequireSource,
+  flag7: require('../Assets/Images/flag7.png') as ImageRequireSource,
+  flag8: require('../Assets/Images/flag8.png') as ImageRequireSource,
+  flagt9: require('../Assets/Images/flagt9.png') as ImageRequireSource,
+  flag10: require('../Assets/Images/flag10.png') as ImageRequireSource,
+  hanger: require('../Assets/Images/hanger.png') as ImageRequireSource,
+  activeHome: require('../Assets/Images/activeHome.png') as ImageRequireSource,
+  inactiveHistory:
+    require('../Assets/Images/inactiveHistory.png') as ImageRequireSource,
+  inactiveSetting:
+    require('../Assets/Images/inactiveSetting.png') as ImageRequireSource,
+  inactiveEmergency:
+    require('../Assets/Images/inactiveEmergency.png') as ImageRequireSource,
+  inactiveHome:
+    require('../Assets/Images/inactiveHome.png') as ImageRequireSource,
+  activeSetting:
+    require('../Assets/Images/activeSetting.png') as ImageRequireSource,
+  activeHistory:
+    require('../Assets/Images/activeHistory.png') as ImageRequireSource,
+  activeEmergency:
+    require('../Assets/Images/activeEmergency.png') as ImageRequireSource,
+  siren: require('../Assets/Images/siren.png') as ImageRequireSource,
+  staticuser4:
+    require('../Assets/Images/staticuser4.png') as ImageRequireSource,
+  rightarrow: require('../Assets/Images/rightarrow.png') as ImageRequireSource,
+  passlock: require('../Assets/Images/passlock.png') as ImageRequireSource,
+  violetlogout:
+    require('../Assets/Images/violetlogout.png') as ImageRequireSource,
+  langauge: require('../Assets/Images/language.png') as ImageRequireSource,
+  helpwithquestion:
+    require('../Assets/Images/helpwithquestion.png') as ImageRequireSource,
+  sidearrow: require('../Assets/Images/sidearrow.png') as ImageRequireSource,
+  chat: require('../Assets/Images/chat.png') as ImageRequireSource,
+  question: require('../Assets/Images/question.png') as ImageRequireSource,
+  privacyshield:
+    require('../Assets/Images/privacyshield.png') as ImageRequireSource,
+  e: require('../Assets/Images/e.png') as ImageRequireSource,
+  editpen: require('../Assets/Images/editpen.png') as ImageRequireSource,
+};
