@@ -29,6 +29,7 @@ export enum Screens {
   AddAddress = 'AddAddress',
   CategoryListing = 'CategoryListing',
   CaregiverListing = 'CaregiverListing',
+  Notification = 'Notification',
 }
 
 export type ScreenParamList = {
@@ -60,4 +61,5 @@ export type ScreenParamList = {
   [Screens.AddAddress]: undefined;
   [Screens.CaregiverListing]: undefined;
   [Screens.CategoryListing]: undefined;
+  [Screens.Notification]: undefined;
 };

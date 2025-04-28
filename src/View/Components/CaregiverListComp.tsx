@@ -1,9 +1,11 @@
-import {FlatList, StyleSheet, Text, View} from 'react-native';
+/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable react-native/no-inline-styles */
+import {FlatList, StyleSheet, View} from 'react-native';
 import React from 'react';
 import {useResponsive} from '../../Controller/Styles/useResponsive';
 import {useColor} from '../../Model/Color/useColor';
 import {useSize} from '../../Utils/useSize';
-import {CaregiverData, CaregiverData1} from './Const';
+import {CaregiverData1} from './Const';
 import {CustomImage} from './CustomImage';
 import {images} from '../../Utils/ImagePath';
 import {CustomText} from './CustomText';
@@ -17,14 +19,15 @@ const CaregiverListComp = () => {
   const {getSize} = useSize();
   const styles = StyleSheet.create({});
   return (
-    <View style={{alignSelf:'center'}}>
+    <View style={{alignSelf: 'center'}}>
       <FlatList
+        showsVerticalScrollIndicator={false}
         data={CaregiverData1}
         renderItem={({item}) => {
           return (
             <>
               <View
-                style={{            
+                style={{
                   backgroundColor: Colors.secondary_007,
                   width: wp(90),
                   height: wp(35),

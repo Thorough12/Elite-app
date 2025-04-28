@@ -29,4 +29,5 @@ export const light: ColorObject = {
   [ColorName.secondary_025]: '#9667E02B',
   [ColorName.secondary_026]: '#9667E01A',
   [ColorName.secondary_027]: '#9667E01C',
+  [ColorName.secondary_028]: '#7B689833',
 };

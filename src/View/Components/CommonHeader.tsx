@@ -26,12 +26,7 @@ type CommonHeaderPropType = {
 
 const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
   title,
-  colorHeader,
-  isBorder,
-  rightTitle,
-  onRightTitlePress,
   isBack,
-  isNav,
   isSearch,
   isEdit,
   isThreedot,
@@ -149,15 +144,16 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
           <View
             style={{
               flexDirection: 'row',
-              width:wp(90),
+              width: wp(90),
               alignItems: 'center',
               backgroundColor: '#fff',
               borderWidth: wp(0.3),
               borderColor: Colors.secondary_025,
               borderRadius: 30,
               paddingHorizontal: 10,
-              paddingVertical: 6,
+              paddingVertical: 5,
               top: hp(12),
+              right: wp(4),
             }}>
             <Image
               source={images.search}

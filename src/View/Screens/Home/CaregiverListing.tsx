@@ -1,4 +1,5 @@
-import {FlatList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import {FlatList, StyleSheet, TouchableOpacity} from 'react-native';
 import React, {useState} from 'react';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
@@ -30,7 +31,6 @@ const CaregiverListing = () => {
       </>
     );
   };
-
   const renderFilterCategory = () => {
     return (
       <>
@@ -44,6 +44,7 @@ const CaregiverListing = () => {
               <>
                 <TouchableOpacity
                   onPress={() => setSelectedValue(item.id)}
+                  // eslint-disable-next-line react-native/no-inline-styles
                   style={{
                     marginLeft: wp(3),
                     borderWidth: wp(0.3),
@@ -84,7 +85,7 @@ const CaregiverListing = () => {
       {renderFilterCategory()}
       <BlankSpace height={hp(2)} />
       <CaregiverListComp />
-      <BlankSpace height={hp(10)}/>
+      <BlankSpace height={hp(10)} />
     </Defaultbackground>
   );
 };
