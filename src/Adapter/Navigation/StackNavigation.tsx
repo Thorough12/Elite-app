@@ -20,6 +20,7 @@ import ProfileDetails from '../../View/Screens/Home/ProfileDetails';
 import AddAddress from '../../View/Screens/Home/AddAddress';
 import CategoryListing from '../../View/Screens/Home/CategoryListing';
 import CaregiverListing from '../../View/Screens/Home/CaregiverListing';
+import { HomeScreen } from '../../View/Screens/Caregiver /Home/HomeScreen';
 
 const Stack = createNativeStackNavigator<ScreenParamList>();
 
@@ -27,7 +28,7 @@ export const StackNavigation = (): JSX.Element => {
   // const isAuth: boolean = useAppSelector(state => selectAuthentication(state));
   return (
     <Stack.Navigator
-      initialRouteName={Screens.TabScreen}
+      initialRouteName={Screens.HomeScreen}
       screenOptions={{headerShown: false, animation: 'slide_from_right'}}>
       {/* -------------AUth----------------- */}
       <Stack.Screen name={Screens.Splash} component={Splash} />
@@ -57,6 +58,8 @@ export const StackNavigation = (): JSX.Element => {
         name={Screens.TermsAndCondition}
         component={TermsAndCondition}
       />
+    {/* --------------------Screen For Caregiver-------------------------- */}
+      <Stack.Screen name ={Screens.HomeScreen} component={HomeScreen}/>
     </Stack.Navigator>
   );
 };

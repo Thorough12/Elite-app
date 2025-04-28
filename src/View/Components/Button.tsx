@@ -21,6 +21,7 @@ export enum ButtonVariant {
   Transparent = 'Transparent',
   grayBackground = 'grayBackground',
   blueTransparent = 'blueTransparent',
+  whiteBackground = 'whiteBackground'
 }
 
 type ButtonPropType = {
@@ -232,5 +233,11 @@ function getButtonVariantProperty(
         backgroundColor: colors.secondary_001,
         fontFamily: FontsVariant.FigtreeSemiBold,
       };
+      case ButtonVariant.whiteBackground:
+        return{
+          color: colors.default_001,
+          backgroundColor: colors.secondary_001,
+          fontFamily: FontsVariant.FigtreeSemiBold,
+        }
   }
 }
