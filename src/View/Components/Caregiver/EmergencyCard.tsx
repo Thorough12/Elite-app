@@ -19,10 +19,10 @@ const EmergencyCard = () => {
   const {getSize} = useSize();
   return (
     <LinearGradient
-      colors={['#FCFBFF', '#F6F0FF']}
+      colors={[Colors.secondary_037, Colors.secondary_038]}
       style={styles.cardContainer}>
       <LinearGradient
-        colors={['#52387A', '#9667E0']}
+        colors={[Colors.secondary_039, Colors.default_001]}
         style={styles.gradientHeader}>
         <CustomText
           text="Emergency"
@@ -35,7 +35,7 @@ const EmergencyCard = () => {
           style={{
             width: 83,
             height: 83,
-            backgroundColor: '#FCFBFF',
+            backgroundColor: Colors.secondary_037,
             borderRadius: 41,
             position: 'absolute',
             bottom: -50,
@@ -65,7 +65,7 @@ const EmergencyCard = () => {
             style={{
               borderRadius: wp(13) / 2,
               borderWidth: 1,
-              borderColor: '#9667E0',
+              borderColor: Colors.default_001,
             }}
           />
           <BlankSpace width={wp(4)} />
@@ -89,7 +89,7 @@ const EmergencyCard = () => {
             text="Indore, Madhya pradesh"
             fontSize={textSize.small_3x}
             fontFamily={FontsVariant.FigtreeRegular}
-            color={'#7C7C7C'}
+            color={Colors.secondary_004}
           />
         </View>
       </View>
@@ -138,13 +138,9 @@ const makeStyles = (
       borderRightWidth: 1,
       borderLeftWidth: 1,
       borderBottomWidth: 1,
-      borderColor: 'rgba(150, 103, 224, 0.25)',
-
-      // Android Shadow
+      borderColor: Colors.secondary_040,
       elevation: 2,
-
-      // iOS Shadow
-      shadowColor: 'rgba(150, 103, 224, 0.5)', // similar purple tone
+      shadowColor: Colors.secondary_041,
       shadowOffset: {
         width: 0,
         height: 2,
@@ -162,11 +158,6 @@ const makeStyles = (
       paddingTop: 20,
       borderRadius: 20,
     },
-    headerText: {
-      color: 'white',
-      fontSize: 16,
-      fontWeight: 'bold',
-    },
     iconCircle: {
       width: 70,
       height: 70,
@@ -175,7 +166,7 @@ const makeStyles = (
       justifyContent: 'center',
       alignItems: 'center',
       elevation: 10,
-      shadowColor: 'rgba(180, 146, 234, 0.55)',
+      shadowColor: Colors.secondary_042,
 
       // iOS Shadow
       shadowOffset: {
@@ -191,26 +182,10 @@ const makeStyles = (
       justifyContent: 'center',
       //   paddingHorizontal: 10,
     },
-    profileImage: {
-      width: 50,
-      height: 50,
-      borderRadius: 25,
-      marginBottom: 8,
-    },
-    nameText: {
-      fontSize: 16,
-      fontWeight: 'bold',
-      color: '#333',
-    },
     locationRow: {
       flexDirection: 'row',
       alignItems: 'center',
       //   marginTop: 5,
-    },
-    locationText: {
-      marginLeft: 5,
-      fontSize: 13,
-      color: '#888',
     },
     buttonRow: {
       flexDirection: 'row',
@@ -219,31 +194,5 @@ const makeStyles = (
       justifyContent: 'space-around',
       width: '100%',
       paddingHorizontal: 15,
-    },
-    acceptButton: {
-      flex: 1,
-      backgroundColor: '#A186E8',
-      paddingVertical: 10,
-      borderRadius: 20,
-      marginRight: 10,
-      alignItems: 'center',
-    },
-    viewDetailsButton: {
-      flex: 1,
-      backgroundColor: 'white',
-      borderWidth: 1,
-      borderColor: '#A186E8',
-      paddingVertical: 10,
-      borderRadius: 20,
-      marginLeft: 10,
-      alignItems: 'center',
-    },
-    acceptText: {
-      color: 'white',
-      fontWeight: 'bold',
-    },
-    viewDetailsText: {
-      color: '#A186E8',
-      fontWeight: 'bold',
     },
   });

@@ -19,10 +19,10 @@ const ClockInCard = () => {
 
   const styles = makeStyles(Colors,hp,wp)
   return (
-    <LinearGradient colors={['#8855D8', '#B78AFE']} style={styles.container}>
+    <LinearGradient colors={[Colors.secondary_031, Colors.secondary_032]} style={styles.container}>
       {/* Top Small Gradient */}
       <LinearGradient
-        colors={['#34116B', '#6B3BB7']}
+        colors={[Colors.secondary_033, Colors.secondary_034]}
         style={styles.topGradient}>
         <CustomText
           text="Clock in time:"
@@ -51,9 +51,7 @@ const ClockInCard = () => {
 
         <BlankSpace height={hp(3.5)} />
 
-        {/* Timer Boxes */}
         <View style={styles.timerContainer}>
-          {/* Hours */}
           <View style={styles.timeBox}>
             <CustomText
               text="00"
@@ -68,7 +66,7 @@ const ClockInCard = () => {
             text=":"
             fontSize={textSize.medium_3x}
             fontFamily={FontsVariant.FigtreeMedium}
-            color="rgba(255, 255, 255, 0.2)"
+            color={Colors.secondary_035}
           />
           <BlankSpace width={wp(1)} />
 
@@ -87,7 +85,7 @@ const ClockInCard = () => {
             text=":"
             fontSize={textSize.medium_3x}
             fontFamily={FontsVariant.FigtreeMedium}
-            color="rgba(255, 255, 255, 0.2)"
+            color={Colors.secondary_035}
           />
           <BlankSpace width={wp(1)} />
 
@@ -157,7 +155,7 @@ const makeStyles = (
     timeBox: {
       height: 54,
       width: 62,
-      backgroundColor: 'rgba(255, 255, 255, 0.2)',
+      backgroundColor:Colors.secondary_035,
       borderRadius: 15,
       alignItems: 'center',
       justifyContent: 'center',

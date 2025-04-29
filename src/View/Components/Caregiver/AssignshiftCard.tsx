@@ -94,7 +94,7 @@ const AppointmentCard = () => {
           text="Indore, Madhya pradesh"
           fontSize={textSize.small_3x}
           fontFamily={FontsVariant.FigtreeRegular}
-          color={'#7C7C7C'}
+          color={Colors.secondary_004}
         />
       </View>
 
@@ -133,7 +133,7 @@ export default AppointmentCard;
 const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
   StyleSheet.create({
     cardContainer: {
-      backgroundColor: 'rgba(241, 233, 253, 0.2)',
+      backgroundColor: Colors.secondary_028,
       height: hp(30),
       width: '88%',
       borderRadius: 25,
@@ -153,12 +153,12 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
     profileImage: {
       borderRadius: wp(13.3) / 2,
       borderWidth: 1,
-      borderColor: '#9667E0',
+      borderColor: Colors.default_001,
     },
     statusBadge: {
       position: 'absolute',
       right: 0,
-      backgroundColor: '#EF9920',
+      backgroundColor: Colors.secondary_029,
       height: hp(4),
       width: wp(25),
       borderBottomLeftRadius: 20,
@@ -167,7 +167,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
     },
     dateTimeContainer: {
       height: hp(5.3),
-      backgroundColor: '#ECE2FC',
+      backgroundColor: Colors.secondary_030,
       marginHorizontal: 15,
       borderRadius: 12,
       flexDirection: 'row',
@@ -190,7 +190,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       paddingVertical: 13,
     },
     divider: {
-      backgroundColor: 'rgba(0, 0, 0, 0.05)',
+      backgroundColor: Colors.secondary_036,
       height: 1,
       marginHorizontal: 15,
     },
