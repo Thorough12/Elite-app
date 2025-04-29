@@ -13,14 +13,14 @@ import { textSize } from '../../../Utils/textSize';
 import { FontsVariant } from '../../../Utils/fontsVariant';
 import { Button, ButtonVariant } from '../Button';
 
-const AppointmentCard = () => {
+const AppointmentCard = ({cardWidth}:{cardWidth:number}) => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
   const {getSize} = useSize();
 
   return (
-    <View style={styles.cardContainer}>
+    <View style={[styles.cardContainer,{width:cardWidth}]}>
       <View style={styles.profileSection}>
         <View style={styles.profileRow}>
           <CustomImage
@@ -135,12 +135,12 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
     cardContainer: {
       backgroundColor: Colors.secondary_028,
       height: hp(30),
-      width: '88%',
       borderRadius: 25,
       borderWidth: 0.5,
       borderColor: Colors.default_001,
       borderLeftWidth: 4,
       overflow: 'hidden',
+      marginRight:15,
     },
     profileSection: {
       position: 'relative',

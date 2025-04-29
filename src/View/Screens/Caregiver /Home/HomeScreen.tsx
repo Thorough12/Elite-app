@@ -1,4 +1,4 @@
-import {ScrollView, Text, View} from 'react-native';
+import {Dimensions, ScrollView, Text, View} from 'react-native';
 import Defaultbackground from '../../../Components/Defaultbackground';
 import {BlankSpace} from '../../../Components/BlankSpace';
 import DashboardHeader from '../../../Components/DashboardHeader';
@@ -14,12 +14,16 @@ import ClockInCard from '../../../Components/Caregiver/ClockInCard';
 import EmergencyCard from '../../../Components/Caregiver/EmergencyCard';
 import {CustomImage} from '../../../Components/CustomImage';
 import AppointmentCard from '../../../Components/Caregiver/AssignshiftCard';
+import Carousel from '../../../Components/Carousel';
+import CategoryHeader from '../../../Components/CategoryHeader';
+import UpcomingSiftCard from '../../../Components/Caregiver/UpcomingSiftCard';
+import CurrentShiftCard from '../../../Components/Caregiver/CurrentShiftCard';
+import CertificateCard from '../../../Components/Caregiver/CertificateCard';
 
 export const HomeScreen = () => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
-  const {getSize} = useSize();
-
+ 
   const renderHeader = () => {
     return (
       <>
@@ -34,53 +38,72 @@ export const HomeScreen = () => {
     );
   };
 
-  console.log(hp(5.3), wp(5.5));
 
   return (
     <Defaultbackground>
       {renderHeader()}
-      <BlankSpace height={hp(3)} />
+      <BlankSpace height={hp(2)} />
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{flexGrow: 1}}>
-        <View style={{width: wp(89)}}>
+        <View style={{width: wp(90)}}>
           <ClockInCard />
           <BlankSpace height={hp(3)} />
           <EmergencyCard />
           <BlankSpace height={hp(3)} />
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-            }}>
-            <CustomText
-              text="New Assigned Shift"
-              fontSize={textSize.small_5x}
-              fontFamily={FontsVariant.FigtreeMedium}
-              color={Colors.secondary_014}
-            />
-            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-              <CustomText
-                text="View all"
-                fontSize={textSize.small_4x}
-                fontFamily={FontsVariant.FigtreeMedium}
-                color={Colors.default_001}
+          <CategoryHeader
+            headText={'New Assigned Shift'}
+            renderComponent={
+              <Carousel
+                data={[1, 3, 4, 5]}
+                renderItem={({item}: {item: any}) => (
+                  <AppointmentCard cardWidth={wp(80)} />
+                )}
+                itemWidth={wp(80)}
+                space={60}
               />
-              <BlankSpace width={wp(3)} />
-              <CustomImage
-                source={require('../../../../Assets/Images/sidearrow.png')}
-                height={wp(4)}
-                width={wp(4)}
-                resizeMode="contain"
-                //   style={{borderRadius: wp(50)}}
-              />
-            </View>
-          </View>
+            }
+          />
+          <BlankSpace height={hp(3)} />
+          <CustomText
+            text={'Current Shift'}
+            fontSize={textSize.small_5x}
+            fontFamily={FontsVariant.FigtreeMedium}
+            color={Colors.secondary_014}
+          />
           <BlankSpace height={hp(2)} />
-         
-          <AppointmentCard/>
+          <CurrentShiftCard />
+          <BlankSpace height={hp(3)} />
+          <CategoryHeader
+            headText={'Upcoming Shifts'}
+            renderComponent={
+              <Carousel
+                data={[1, 3, 4, 5]}
+                renderItem={({item}: {item: any}) => (
+                  <UpcomingSiftCard cardWidth={wp(80)} />
+                )}
+                itemWidth={wp(80)}
+                // space={60}
+              />
+            }
+          />
+          <BlankSpace height={hp(3)} />
+          <CategoryHeader
+            headText={'Certificate'}
+            hideViewAllBtn
+            renderComponent={
+              <Carousel
+                data={[1, 3, 4, 5]}
+                renderItem={({item}: {item: any}) => (
+                  <CertificateCard cardWidth={wp(37)} />
+                )}
+                itemWidth={wp(37)}
+                // space={60}
+              />
+            }
+          />
         </View>
+        <BlankSpace height={hp(3)} />
       </ScrollView>
     </Defaultbackground>
   );
