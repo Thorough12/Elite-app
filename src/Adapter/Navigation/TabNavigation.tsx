@@ -18,6 +18,7 @@ import Dashboard from '../../View/Screens/Home/Dashboard';
 import History from '../../View/Screens/Home/History';
 import Emergency from '../../View/Screens/Home/Emergency';
 import Settings from '../../View/Screens/Home/Settings';
+import Assesment from '../../View/Screens/Home/Assesment';
 
 const Bottom = createBottomTabNavigator();
 
@@ -47,6 +48,9 @@ const CustomTabBar = ({state, descriptors, navigation}: any) => {
           [Screens.Emergency]: isFocused
             ? images.activeEmergency
             : images.inactiveEmergency,
+          [Screens.Assesment]: isFocused
+            ? images.activeassesment
+            : images.inactiveassesment,
           [Screens.Settings]: isFocused
             ? images.activeSetting
             : images.inactiveSetting,
@@ -159,6 +163,7 @@ const TabNavigation = () => {
       <Bottom.Screen name={Screens.Dashboard} component={Dashboard} />
       <Bottom.Screen name={Screens.History} component={History} />
       <Bottom.Screen name={Screens.Emergency} component={Emergency} />
+      <Bottom.Screen name={Screens.Assesment} component={Assesment} />
       <Bottom.Screen name={Screens.Settings} component={Settings} />
     </Bottom.Navigator>
   );

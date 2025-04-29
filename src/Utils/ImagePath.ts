@@ -1,9 +1,19 @@
 import {ImageRequireSource} from 'react-native';
 export const images = {
   logo: require('../Assets/Images/logo.png') as ImageRequireSource,
+  whitecalender:
+    require('../Assets/Images/whitecalender.png') as ImageRequireSource,
   cross: require('../Assets/Images/cross.png') as ImageRequireSource,
+  rightarrow1:
+    require('../Assets/Images/rightarrow1.png') as ImageRequireSource,
   clock: require('../Assets/Images/clock.png') as ImageRequireSource,
+  staticuser6:
+    require('../Assets/Images/staticuser6.png') as ImageRequireSource,
   alarm: require('../Assets/Images/alarm.png') as ImageRequireSource,
+  activeassesment:
+    require('../Assets/Images/activeassesment.png') as ImageRequireSource,
+  inactiveassesment:
+    require('../Assets/Images/inactiveassesment.png') as ImageRequireSource,
   helathshield:
     require('../Assets/Images/healthshield.png') as ImageRequireSource,
   calender: require('../Assets/Images/calender.png') as ImageRequireSource,

@@ -367,3 +367,80 @@ export const CaregiverData1 = [
     title: 'With the online text generator you can process your personal.',
   },
 ];
+
+export const AppointmentData=[
+  {
+    id:1,
+    date:'23rd Jan, 2025',
+    time:'2:00PM - 7:00PM',
+  },
+  {
+    id:2,
+    date:'23rd Jan, 2025',
+    time:'2:00PM - 7:00PM',
+  },
+  {
+    id:3,
+    date:'23rd Jan, 2025',
+    time:'2:00PM - 7:00PM',
+  },
+  {
+    id:4,
+    date:'23rd Jan, 2025',
+    time:'2:00PM - 7:00PM',
+  },
+]
+
+
+export const CarePlansdata=[
+  {
+    id:1,
+    title:'Bathing & Grooming',
+    day:'Monday & Friday',
+  },
+  {
+    id:2,
+    title:'Light Housekeeping',
+    day:'Monday & Friday',
+  },
+  {
+    id:3,
+    title:'Dressing',
+    day:'Monday & Friday',
+  },
+  {
+    id:4,
+    title:'Ambulatory Assistance',
+    day:'Monday & Friday',
+  },
+  {
+    id:5,
+    title:'Transfer',
+    day:'Daily',
+  },
+  {
+    id:6,
+    title:'Meal Prep',
+    day:'Monday & Friday',
+  },
+  {
+    id:7,
+    title:'bathing & grooming',
+    day:'Monday & Friday',
+  },
+  {
+    id:8,
+    title:'bathing & grooming',
+    day:'Monday & Friday',
+  },
+  {
+    id:9,
+    title:'bathing & grooming',
+    day:'Monday & Friday',
+  },
+  {
+    id:10,
+    title:'bathing & grooming',
+    day:'Monday & Friday',
+  },
+]

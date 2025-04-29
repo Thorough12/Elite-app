@@ -220,7 +220,7 @@ const GeneralComp = () => {
                 width: wp(8),
                 backgroundColor: '#9667E01A',
                 borderWidth: wp(0.2),
-                borderColor: Colors.secondary_028,
+                borderColor: Colors.secondary_043,
                 marginTop: hp(1.5),
                 marginRight: wp(3),
                 alignItems: 'center',
@@ -364,13 +364,19 @@ const GeneralComp = () => {
   return (
     <View>
       {renderCard()}
+      <BlankSpace
+        width={wp(80)}
+        backgroundColor={Colors.secondary_002}
+        height={hp(0.1)}
+        style={{marginLeft: wp(5), bottom: hp(5)}}
+      />
       <SectionList
         sections={notificationsData}
         renderItem={renderItem}
         renderSectionHeader={renderSectionHeader}
         keyExtractor={item => item.id}
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{paddingBottom: hp(20)}}
+        contentContainerStyle={{paddingBottom: hp(25)}}
       />
     </View>
   );

@@ -17,6 +17,7 @@ export enum Screens {
   TabScreen = 'TabScreen',
   // -----------------Home/Tab Screen---------------
   Dashboard = 'Dashboard',
+  Assesment = 'Assesment',
   History = 'History',
   Emergency = 'Emergency',
   Settings = 'Settings',
@@ -30,6 +31,7 @@ export enum Screens {
   CategoryListing = 'CategoryListing',
   CaregiverListing = 'CaregiverListing',
   Notification = 'Notification',
+  AppointmentDetails = 'AppointmentDetails',
 }
 
 export type ScreenParamList = {
@@ -49,6 +51,7 @@ export type ScreenParamList = {
 
   // ---------------Home/Tab Screen----------------.
   [Screens.Dashboard]: undefined;
+  [Screens.Assesment]: undefined;
   [Screens.History]: undefined;
   [Screens.Emergency]: undefined;
   [Screens.Settings]: undefined;
@@ -62,4 +65,5 @@ export type ScreenParamList = {
   [Screens.CaregiverListing]: undefined;
   [Screens.CategoryListing]: undefined;
   [Screens.Notification]: undefined;
+  [Screens.AppointmentDetails]: undefined;
 };
