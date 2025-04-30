@@ -15,6 +15,7 @@ import {FontsVariant} from '../../Utils/fontsVariant';
 import {CustomImage} from './CustomImage';
 import {images} from '../../Utils/ImagePath';
 import {useNavigation} from '@react-navigation/native';
+import { BlankSpace } from './BlankSpace';
 
 type CommonHeaderPropType = {
   userName: string;
@@ -22,6 +23,7 @@ type CommonHeaderPropType = {
   onChatPress?: () => void;
   onBellPress?: () => void;
   image?: ImageSourcePropType;
+  hideChatIcon?: boolean
 };
 
 const DashboardHeader: React.FC<CommonHeaderPropType> = ({
@@ -30,6 +32,7 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
   onChatPress,
   onBellPress,
   image,
+  hideChatIcon = false
 }) => {
   const {hp, wp} = useResponsive();
   const Colors = useColor();
@@ -62,9 +65,10 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
         </View>
 
         {/* Icons and Profile Image */}
-        <View style={{flexDirection: 'row', alignItems: 'center', gap: wp(3)}}>
+        <View style={{flexDirection: 'row', alignItems: 'center', gap: wp(3), backgroundColor:'white',borderRadius:wp(7)}}>
           {/* Chat Icon */}
-          <TouchableOpacity onPress={onChatPress}>
+          <BlankSpace width={wp(2)} />
+          {!hideChatIcon && <TouchableOpacity onPress={onChatPress}>
             <View>
               <CustomImage
                 source={images.chaton}
@@ -85,7 +89,7 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                 }}
               />
             </View>
-          </TouchableOpacity>
+          </TouchableOpacity>}
 
           {/* Bell Icon */}
           <TouchableOpacity onPress={onBellPress}>
@@ -110,6 +114,7 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
               />
             </View>
           </TouchableOpacity>
+
 
           {/* Profile Image */}
           {/* <Image

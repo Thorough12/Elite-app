@@ -1,0 +1,211 @@
+import {View, StyleSheet} from 'react-native';
+import LinearGradient from 'react-native-linear-gradient';
+import React from 'react';
+
+import { ColorObject } from '../../../Model/Color/ColorName';
+import { CustomImage } from '../CustomImage';
+import { BlankSpace } from '../BlankSpace';
+import { CustomText } from '../CustomText';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
+import { textSize } from '../../../Utils/textSize';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { Button, ButtonVariant } from '../Button';
+
+const AppointmentCard = ({cardWidth}:{cardWidth:number}) => {
+  const {wp, hp} = useResponsive();
+  const Colors = useColor();
+  const styles = makeStyles(Colors, hp, wp);
+  const {getSize} = useSize();
+
+  return (
+    <View style={[styles.cardContainer,{width:cardWidth}]}>
+      <View style={styles.profileSection}>
+        <View style={styles.profileRow}>
+          <CustomImage
+            source={require('../../../Assets/Images/staticuser.png')}
+            height={wp(13.3)}
+            width={wp(13.3)}
+            resizeMode="contain"
+            style={styles.profileImage}
+          />
+          <BlankSpace width={wp(4)} />
+          <CustomText
+            text="Denim Zain"
+            fontSize={textSize.small_4x}
+            fontFamily={FontsVariant.FigtreeMedium}
+            color={Colors.secondary_003}
+          />
+        </View>
+        <View style={styles.statusBadge}>
+          <CustomText
+            text="Waiting"
+            fontSize={textSize.small_2x}
+            fontFamily={FontsVariant.FigtreeMedium}
+            color={Colors.secondary_001}
+          />
+        </View>
+      </View>
+
+      <View style={styles.dateTimeContainer}>
+        <View style={styles.dateRow}>
+          <CustomImage
+            source={require('../../../Assets/Images/calender.png')}
+            height={wp(5.5)}
+            width={wp(5.5)}
+            resizeMode="contain"
+          />
+          <BlankSpace width={wp(2)} />
+          <CustomText
+            text="23rd Mar, 2025"
+            fontSize={textSize.small_3x}
+            fontFamily={FontsVariant.FigtreeRegular}
+            color={Colors.secondary_004}
+          />
+        </View>
+
+        <View style={styles.timeRow}>
+          <CustomImage
+            source={require('../../../Assets/Images/clock.png')}
+            height={wp(5.5)}
+            width={wp(5.5)}
+            resizeMode="contain"
+          />
+          <BlankSpace width={wp(2)} />
+          <CustomText
+            text="2:00 PM"
+            fontSize={textSize.small_3x}
+            fontFamily={FontsVariant.FigtreeRegular}
+            color={Colors.secondary_004}
+          />
+        </View>
+      </View>
+
+      <View style={styles.locationRow}>
+        <CustomImage
+          source={require('../../../Assets/Images/map-pin-fill.png')}
+          height={wp(5)}
+          width={wp(5)}
+          resizeMode="contain"
+        />
+        <BlankSpace width={wp(2)} />
+        <CustomText
+          text="Indore, Madhya pradesh"
+          fontSize={textSize.small_3x}
+          fontFamily={FontsVariant.FigtreeRegular}
+          color={Colors.secondary_004}
+        />
+      </View>
+
+      <View style={styles.divider} />
+
+      <BlankSpace height={hp(2.5)} />
+
+      <View style={styles.buttonRow}>
+        <View style={styles.acceptButtonWrapper}>
+          <Button
+            titleSize={getSize(SizeType.small_4x)}
+            height={hp(4.8)}
+            width={'95%'}
+            title="Accept"
+            variant={ButtonVariant.defaultBackground}
+            onPress={() => {}}
+          />
+        </View>
+        <View style={styles.rejectButtonWrapper}>
+          <Button
+            titleSize={getSize(SizeType.small_4x)}
+            height={hp(4.8)}
+            width={'95%'}
+            title="Reject"
+            variant={ButtonVariant.blueTransparent}
+            onPress={() => {}}
+          />
+        </View>
+      </View>
+    </View>
+  );
+};
+
+export default AppointmentCard;
+
+const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
+  StyleSheet.create({
+    cardContainer: {
+      backgroundColor: Colors.secondary_028,
+      height: hp(30),
+      borderRadius: 25,
+      borderWidth: 0.5,
+      borderColor: Colors.default_001,
+      borderLeftWidth: 4,
+      overflow: 'hidden',
+      marginRight:15,
+    },
+    profileSection: {
+      position: 'relative',
+    },
+    profileRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      padding: 15,
+    },
+    profileImage: {
+      borderRadius: wp(13.3) / 2,
+      borderWidth: 1,
+      borderColor: Colors.default_001,
+    },
+    statusBadge: {
+      position: 'absolute',
+      right: 0,
+      backgroundColor: Colors.secondary_029,
+      height: hp(4),
+      width: wp(25),
+      borderBottomLeftRadius: 20,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    dateTimeContainer: {
+      height: hp(5.3),
+      backgroundColor: Colors.secondary_030,
+      marginHorizontal: 15,
+      borderRadius: 12,
+      flexDirection: 'row',
+    },
+    dateRow: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingLeft: 15,
+    },
+    timeRow: {
+      flex: 0.9,
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    locationRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 27,
+      paddingVertical: 13,
+    },
+    divider: {
+      backgroundColor: Colors.secondary_036,
+      height: 1,
+      marginHorizontal: 15,
+    },
+    buttonRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-around',
+      width: '100%',
+      paddingHorizontal: 15,
+    },
+    acceptButtonWrapper: {
+      flex: 1,
+      alignItems: 'flex-start',
+    },
+    rejectButtonWrapper: {
+      flex: 1,
+      alignItems: 'flex-end',
+    },
+  });

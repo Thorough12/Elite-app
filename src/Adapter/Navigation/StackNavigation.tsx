@@ -24,6 +24,9 @@ import Notification from '../../View/Screens/Home/Notification';
 import AppointmentDetails from '../../View/Screens/Home/AppointmentDetails';
 import History from '../../View/Screens/Home/History';
 import Assesment from '../../View/Screens/Home/Assesment';
+import { HomeScreen } from '../../View/Screens/Caregiver /Home/HomeScreen';
+import CaregiverTopTab from './CaregiverTopTab';
+import PatientDetails from '../../View/Screens/Caregiver /Home/PatientDetailsScreen';
 
 const Stack = createNativeStackNavigator<ScreenParamList>();
 
@@ -31,7 +34,7 @@ export const StackNavigation = (): JSX.Element => {
   // const isAuth: boolean = useAppSelector(state => selectAuthentication(state));
   return (
     <Stack.Navigator
-      initialRouteName={Screens.TabScreen}
+      initialRouteName={Screens.PatientDetails}
       screenOptions={{headerShown: false, animation: 'slide_from_right'}}>
       {/* -------------AUth----------------- */}
       <Stack.Screen name={Screens.Splash} component={Splash} />
@@ -74,6 +77,10 @@ export const StackNavigation = (): JSX.Element => {
         name={Screens.TermsAndCondition}
         component={TermsAndCondition}
       />
+    {/* --------------------Screen For Caregiver-------------------------- */}
+      <Stack.Screen name ={Screens.HomeScreen} component={HomeScreen}/>
+      <Stack.Screen name ={Screens.CaregiverTopTab} component={CaregiverTopTab}/>
+      <Stack.Screen name={Screens.PatientDetails} component={PatientDetails}/>
     </Stack.Navigator>
   );
 };
