@@ -32,7 +32,7 @@ const AssesmentComp: React.FC<PropsWithChildren<AssesmentCompProp>> = ({
           height: wp(55),
           borderRadius: wp(5),
           //margin top should be settled according to the style//
-          marginTop: hp(15),
+          marginTop: hp(3),
           alignSelf: 'center',
           borderWidth: wp(0.1),
           borderColor: Colors.default_001,

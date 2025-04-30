@@ -44,6 +44,12 @@ const Notification = () => {
     },
     activeTabButton: {
       backgroundColor: '#a879ee',
+      //  if doesn't work replace the styles
+      width: wp(20),
+      marginLeft: wp(2),
+      marginRight: wp(2),
+      borderRadius: wp(7),
+      alignSelf: 'center',
     },
     tabText: {
       color: Colors.default_001,
