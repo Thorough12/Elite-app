@@ -36,7 +36,7 @@ export enum Screens {
   //-----------------Screen For Caregiver-------------
   HomeScreen = 'HomeScreen',
   EVV = 'EVV',
-  Assessment = 'Assessment',
+  // Assessment = 'Assessment',
   Training = 'Training',
   CaregiverTopTab='CaregiverTopTab',
   PatientDetails='PatientDetails'
@@ -78,7 +78,7 @@ export type ScreenParamList = {
   //-----------------Screen For Caregiver-------------
   [Screens.HomeScreen]: undefined;
   [Screens.EVV]: undefined;
-  [Screens.Assessment]: undefined;
+  // [Screens.Assessment]: undefined;
   [Screens.Training]: undefined;
   [Screens.CaregiverTopTab]:undefined
   [Screens.PatientDetails]:undefined
