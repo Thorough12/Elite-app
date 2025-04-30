@@ -21,11 +21,18 @@ import {ColorObject} from '../../../../Model/Color/ColorName';
 import Background from '../../../Components/Background';
 import RoundCheckBox from '../../../Components/RoundCheckBox';
 import CarePlans from '../../../Components/Caregiver/CarePlanes';
+import {Button, ButtonVariant} from '../../../Components/Button';
+import {SizeType, useSize} from '../../../../Utils/useSize';
+import {useNavigation} from '@react-navigation/native';
+import {NavigationProp} from '../../../../Type/CommonTypes';
+import BlurWrapper from '../../../../Adapter/Blur/BlurWrapper';
 
 const PatientDetails = () => {
   const {hp, wp} = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
+  const {getSize} = useSize();
+  const navigation = useNavigation<NavigationProp>();
   return (
     <ScrollView contentContainerStyle={{flexGrow: 1}}>
       <StatusBar
@@ -33,92 +40,40 @@ const PatientDetails = () => {
         backgroundColor="transparent"
         barStyle="dark-content"
       />
-      <View style={{height: hp(60), position: 'relative'}}>
+      <View style={styles.imageContainer}>
         <Image
           source={require('../../../../Assets/Images/patient.png')}
-          style={{
-            width: '100%',
-            height: '100%',
-            resizeMode: 'cover',
-          }}
+          style={styles.patientImage}
         />
+        <BlurWrapper
+          containerStyle={styles.blurWrapper}
+          blurStyle={styles.blurContainer}>
+          <CustomText
+            text="Jenifer Doe"
+            fontSize={textSize.medium_3x}
+            fontFamily={FontsVariant.FigtreeMedium}
+            color={Colors.secondary_001}
+            style={styles.patientName}
+          />
+        </BlurWrapper>
 
-        <View
-          style={{
-            borderRadius: 9,
-
-            borderTopRightRadius: 30,
-            borderTopLeftRadius: 30,
-            overflow: 'hidden',
-            flex: 1,
-            width: '100%',
-            backgroundColor: 'transparent',
-            position: 'absolute',
-            bottom: 0,
-          }}>
-          <BlurView
-            blurType={'light'}
-            blurAmount={20}
-            reducedTransparencyFallbackColor="rgba(32, 31, 33, 0.01)"
-            style={[
-              {
-                width: '100%',
-                height: hp(20),
-                backgroundColor: 'rgba(32, 31, 33, 0.01)',
-              },
-            ]}>
-            <CustomText
-              text="Jenifer Doe"
-              fontSize={textSize.medium_3x}
-              fontFamily={FontsVariant.FigtreeMedium}
-              color={Colors.secondary_001}
-              style={{paddingHorizontal: wp(5), paddingVertical: hp(3.8)}}
-            />
-          </BlurView>
-        </View>
-
-        <View
-          style={{
-            borderRadius: wp(11) / 2,
-            height: wp(11),
-            width: wp(11),
-            alignItems: 'center',
-            justifyContent: 'center',
-            position: 'absolute',
-            top: hp(6), // adjust for status bar
-            left: wp(4),
-            backgroundColor: 'white',
-            zIndex: 10, // ensures it's above the image
-          }}>
+        <TouchableOpacity
+          style={styles.backButton}
+          activeOpacity={0.7}
+          onPress={() => navigation.goBack()}>
           <CustomImage
             source={require('../../../../Assets/Images/backarrow.png')}
             height={wp(5)}
             width={wp(5)}
             resizeMode="contain"
-            onPress={() => {}}
+            onPress={() => navigation.goBack()}
             style={{alignSelf: 'center'}}
           />
-        </View>
+        </TouchableOpacity>
       </View>
-      <View
-        style={{
-          backgroundColor: '#FCFAFF',
-          flex: 1,
-          borderRadius: 30,
-          marginTop: -hp(8.5),
-          overflow: 'hidden',
-        }}>
-        <View
-          style={{
-            position: 'absolute',
-            right: 0,
-            backgroundColor: Colors.default_001,
-            height: hp(4),
-            width: wp(25),
-            borderBottomLeftRadius: 20,
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}>
+
+      <View style={styles.mainContainer}>
+        <View style={styles.homeLabel}>
           <CustomText
             text="Home"
             fontSize={textSize.small_2x}
@@ -126,7 +81,8 @@ const PatientDetails = () => {
             color={Colors.secondary_001}
           />
         </View>
-        <View style={{padding: 20}}>
+
+        <View style={styles.innerContent}>
           <CustomText
             text="Treatment Schedule"
             fontSize={textSize.small_5x}
@@ -134,6 +90,7 @@ const PatientDetails = () => {
             color={Colors.secondary_006}
           />
           <BlankSpace height={hp(1)} />
+
           <View style={styles.dateTimeContainer}>
             <View style={{flex: 1}}>
               <CustomText
@@ -175,6 +132,7 @@ const PatientDetails = () => {
                 />
               </View>
             </View>
+
             <View
               style={{
                 flex: 0.6,
@@ -189,6 +147,7 @@ const PatientDetails = () => {
                 }}
               />
             </View>
+
             <View style={{flex: 1}}>
               <CustomText
                 text="Start Treatment"
@@ -197,7 +156,7 @@ const PatientDetails = () => {
                 color={Colors.secondary_003}
               />
               <BlankSpace height={hp(1)} />
-              <View style={styles.timeRow}>
+              <View style={styles.dateRow}>
                 <CustomImage
                   source={require('../../../../Assets/Images/calender.png')}
                   height={wp(5.1)}
@@ -213,7 +172,7 @@ const PatientDetails = () => {
                 />
               </View>
               <BlankSpace height={hp(1)} />
-              <View style={styles.timeRow}>
+              <View style={styles.dateRow}>
                 <CustomImage
                   source={require('../../../../Assets/Images/clock.png')}
                   height={wp(5.1)}
@@ -230,6 +189,7 @@ const PatientDetails = () => {
               </View>
             </View>
           </View>
+
           <BlankSpace height={hp(2)} />
           <CustomText
             text="Patient Information:"
@@ -245,75 +205,73 @@ const PatientDetails = () => {
             color={Colors.secondary_004}
           />
           <BlankSpace height={hp(2)} />
-          <View
-            style={{
-              backgroundColor: '#F1E9FF66',
-              borderRadius: 20,
-              borderColor: 'rgba(150, 103, 224, 0.31)',
-              borderWidth: 1,
-            }}>
-            <View style={{padding: 20}}>
-              <CustomText
-                text="Phone No."
-                fontSize={textSize.small_3x}
-                fontFamily={FontsVariant.FigtreeRegular}
-                color={Colors.secondary_004}
-              />
-              <BlankSpace height={hp(1)} />
-              <CustomText
-                text="2136549854"
-                fontSize={textSize.small_4x}
-                fontFamily={FontsVariant.FigtreeMedium}
-                color={Colors.secondary_006}
-              />
-            </View>
-            <View
-              style={{
-                backgroundColor: Colors.secondary_023,
-                height: 1,
-                width: '100%',
-              }}
-            />
-            <View style={{padding: 20}}>
-              <CustomText
-                text="Address"
-                fontSize={textSize.small_3x}
-                fontFamily={FontsVariant.FigtreeRegular}
-                color={Colors.secondary_004}
-              />
-              <BlankSpace height={hp(1)} />
-              <CustomText
-                text="Indore, Madhya pradesh"
-                fontSize={textSize.small_4x}
-                fontFamily={FontsVariant.FigtreeMedium}
-                color={Colors.secondary_006}
-              />
-            </View>
-            <View
-              style={{
-                backgroundColor: Colors.secondary_023,
-                height: 1,
-                width: '100%',
-              }}
-            />
-            <View style={{padding: 20}}>
-              <CustomText
-                text="Pay Rate"
-                fontSize={textSize.small_3x}
-                fontFamily={FontsVariant.FigtreeRegular}
-                color={Colors.secondary_004}
-              />
-              <BlankSpace height={hp(1)} />
-              <CustomText
-                text="$18.00/hr"
-                fontSize={textSize.small_4x}
-                fontFamily={FontsVariant.FigtreeMedium}
-                color={Colors.secondary_006}
-              />
-            </View>
+
+          <View style={styles.infoBox}>
+            {[
+              {label: 'Phone No.', value: '2136549854'},
+              {label: 'Address', value: 'Indore, Madhya pradesh'},
+              {label: 'Pay Rate', value: '$18.00/hr'},
+            ].map((item, index) => (
+              <View key={index}>
+                <View style={styles.infoRow}>
+                  <CustomText
+                    text={item.label}
+                    fontSize={textSize.small_3x}
+                    fontFamily={FontsVariant.FigtreeRegular}
+                    color={Colors.secondary_004}
+                  />
+                  <BlankSpace height={hp(1)} />
+                  <CustomText
+                    text={item.value}
+                    fontSize={textSize.small_4x}
+                    fontFamily={FontsVariant.FigtreeMedium}
+                    color={Colors.secondary_006}
+                  />
+                </View>
+                {index < 2 && <View style={styles.divider} />}
+              </View>
+            ))}
           </View>
+
           <BlankSpace height={hp(2)} />
-          <CarePlans disable/>
+          <CarePlans disable />
+          <BlankSpace height={hp(2)} />
+
+          <View style={styles.notesContainer}>
+            <CustomText
+              text="Special Notes"
+              fontSize={textSize.small_5x}
+              fontFamily={FontsVariant.FigtreeMedium}
+              color={Colors.secondary_045}
+            />
+            <BlankSpace height={hp(1)} />
+            <CustomText
+              text="It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout."
+              fontSize={textSize.small_3x}
+              fontFamily={FontsVariant.FigtreeRegular}
+              color={Colors.secondary_045}
+              style={{textAlign: 'center'}}
+            />
+          </View>
+
+          <BlankSpace height={hp(2)} />
+          <Button
+            titleSize={getSize(SizeType.small_4x)}
+            height={hp(6.3)}
+            width={'100%'}
+            title={'Hospitalized'}
+            variant={ButtonVariant.defaultBackground}
+            onPress={() => {}}
+          />
+          <BlankSpace height={hp(1)} />
+          <Button
+            titleSize={getSize(SizeType.small_4x)}
+            height={hp(6.3)}
+            width={'100%'}
+            title={'Cancel'}
+            variant={ButtonVariant.grayBackground1}
+            onPress={() => {}}
+          />
         </View>
       </View>
     </ScrollView>
@@ -324,22 +282,105 @@ export default PatientDetails;
 
 const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
   StyleSheet.create({
+    imageContainer: {
+      height: hp(60),
+      position: 'relative',
+    },
+    patientImage: {
+      width: '100%',
+      height: '100%',
+      resizeMode: 'cover',
+    },
+    blurWrapper: {
+      borderRadius: 9,
+      borderTopRightRadius: 30,
+      borderTopLeftRadius: 30,
+      overflow: 'hidden',
+      flex: 1,
+      width: '100%',
+      backgroundColor: 'transparent',
+      position: 'absolute',
+      bottom: 0,
+    },
+    blurContainer: {
+      width: '100%',
+      height: hp(20),
+      backgroundColor: 'rgba(32, 31, 33, 0.01)',
+    },
+    patientName: {
+      paddingHorizontal: wp(5),
+      paddingVertical: hp(3.8),
+    },
+    backButton: {
+      borderRadius: wp(11) / 2,
+      height: wp(11),
+      width: wp(11),
+      alignItems: 'center',
+      justifyContent: 'center',
+      position: 'absolute',
+      top: hp(6),
+      left: wp(4),
+      backgroundColor: 'white',
+      zIndex: 10,
+    },
+    mainContainer: {
+      backgroundColor: '#FCFAFF',
+      flex: 1,
+      borderRadius: 30,
+      marginTop: -hp(8.5),
+      overflow: 'hidden',
+    },
+    homeLabel: {
+      position: 'absolute',
+      right: 0,
+      backgroundColor: Colors.default_001,
+      height: hp(4),
+      width: wp(25),
+      borderBottomLeftRadius: 20,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    innerContent: {
+      padding: 20,
+    },
     dateTimeContainer: {
-      // height: hp(7),
       backgroundColor: '#F1EAFD',
-      // marginHorizontal: 15,
       borderRadius: 12,
       flexDirection: 'row',
       padding: 15,
     },
     dateRow: {
-      // flex: 1,
       flexDirection: 'row',
       alignItems: 'center',
     },
-    timeRow: {
-      // flex: 1,
-      flexDirection: 'row',
+    middleDivider: {
+      flex: 0.6,
+      justifyContent: 'center',
+      alignItems: 'center',
+      height: 1,
+      backgroundColor: 'red',
+      width: 15,
+    },
+    infoBox: {
+      backgroundColor: Colors.secondary_046,
+      borderRadius: 20,
+      borderColor: Colors.secondary_047,
+      borderWidth: 1,
+    },
+    infoRow: {
+      padding: 20,
+    },
+    divider: {
+      backgroundColor: Colors.secondary_023,
+      height: 1,
+      width: '100%',
+    },
+    notesContainer: {
+      backgroundColor: Colors.secondary_046,
+      borderWidth: 1,
+      borderRadius: 20,
+      borderColor: Colors.secondary_048,
+      padding: 20,
       alignItems: 'center',
     },
   });

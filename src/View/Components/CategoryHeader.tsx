@@ -1,4 +1,4 @@
-import {View} from 'react-native';
+import {TouchableOpacity, View} from 'react-native';
 import {CustomText} from './CustomText';
 import {textSize} from '../../Utils/textSize';
 import {FontsVariant} from '../../Utils/fontsVariant';
@@ -10,11 +10,13 @@ import {useResponsive} from '../../Controller/Styles/useResponsive';
 const CategoryHeader = ({
   renderComponent,
   hideViewAllBtn,
-  headText
+  headText,
+  onPressViewAll
 }: {
   renderComponent: JSX.Element;
   hideViewAllBtn?: boolean;
-  headText: string
+  headText: string;
+  onPressViewAll?:()=>void
 }) => {
   const Colors = useColor();
   const {wp, hp} = useResponsive();
@@ -33,7 +35,9 @@ const CategoryHeader = ({
           color={Colors.secondary_014}
         />
         {!hideViewAllBtn && (
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <TouchableOpacity 
+          onPress={()=> onPressViewAll && onPressViewAll()}
+          style={{flexDirection: 'row', alignItems: 'center'}}>
             <CustomText
               text="View all"
               fontSize={textSize.small_4x}
@@ -48,7 +52,7 @@ const CategoryHeader = ({
               resizeMode="contain"
               //   style={{borderRadius: wp(50)}}
             />
-          </View>
+          </TouchableOpacity>
         )}
       </View>
       <BlankSpace height={hp(2)} />

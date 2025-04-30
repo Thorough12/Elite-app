@@ -38,8 +38,11 @@ export enum Screens {
   EVV = 'EVV',
   // Assessment = 'Assessment',
   Training = 'Training',
-  CaregiverTopTab='CaregiverTopTab',
-  PatientDetails='PatientDetails'
+  CaregiverBottomTab='CaregiverBottomTab',
+  PatientDetails='PatientDetails',
+  NewAssignedShiftScreen='NewAssignedShiftScreen',
+  UpcomingShiftScreen='UpcomingShiftScreen',
+  CaregiverEmergencyScreen='CaregiverEmergencyScreen'
 }
 
 export type ScreenParamList = {
@@ -80,6 +83,9 @@ export type ScreenParamList = {
   [Screens.EVV]: undefined;
   // [Screens.Assessment]: undefined;
   [Screens.Training]: undefined;
-  [Screens.CaregiverTopTab]:undefined
+  [Screens.CaregiverBottomTab]:undefined
   [Screens.PatientDetails]:undefined
+  [Screens.NewAssignedShiftScreen]:undefined
+  [Screens.UpcomingShiftScreen]:undefined
+  [Screens.CaregiverEmergencyScreen]:undefined
 };

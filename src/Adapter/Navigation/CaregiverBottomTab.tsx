@@ -15,6 +15,7 @@ import {useColor} from '../../Model/Color/useColor';
 
 import {FontsVariant} from '../../Utils/fontsVariant';
 import {HomeScreen} from '../../View/Screens/Caregiver /Home/HomeScreen';
+import CaregiverEmergencyScreen from '../../View/Screens/Caregiver /Emergency/CaregiverEmergencyScreen';
 
 const Bottom = createBottomTabNavigator();
 
@@ -142,7 +143,7 @@ const styles = StyleSheet.create({
   },
 });
 
-const CaregiverTopTab = () => {
+const CaregiverBottomTab = () => {
   return (
     <Bottom.Navigator
       tabBar={props => <CustomTabBar {...props} />}
@@ -153,7 +154,7 @@ const CaregiverTopTab = () => {
       }}>
       <Bottom.Screen name={Screens.Dashboard} component={HomeScreen} />
       {/* <Bottom.Screen name={Screens.History} component={HomeScreen} /> */}
-      <Bottom.Screen name={Screens.Emergency} component={HomeScreen} />
+      <Bottom.Screen name={Screens.Emergency} component={CaregiverEmergencyScreen} />
       <Bottom.Screen name={Screens.EVV} component={HomeScreen} />
       {/* <Bottom.Screen name={Screens.Assessment} component={HomeScreen} /> */}
       <Bottom.Screen name={Screens.Training} component={HomeScreen} />
@@ -162,4 +163,4 @@ const CaregiverTopTab = () => {
   );
 };
 
-export default CaregiverTopTab;
+export default CaregiverBottomTab;

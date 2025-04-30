@@ -1,4 +1,4 @@
-import {View, StyleSheet} from 'react-native';
+import {View, StyleSheet, TouchableOpacity} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import React from 'react';
 
@@ -12,15 +12,20 @@ import { SizeType, useSize } from '../../../Utils/useSize';
 import { textSize } from '../../../Utils/textSize';
 import { FontsVariant } from '../../../Utils/fontsVariant';
 import { Button, ButtonVariant } from '../Button';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../Type/CommonTypes';
+import { Screens } from '../../../Adapter/Navigation/screenTypes';
 
 const AppointmentCard = ({cardWidth}:{cardWidth:number}) => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
   const {getSize} = useSize();
-
+ const navigation = useNavigation<NavigationProp>()
   return (
-    <View style={[styles.cardContainer,{width:cardWidth}]}>
+      <TouchableOpacity
+          activeOpacity={0.8}
+          onPress={() => {navigation.navigate(Screens.PatientDetails)}}style={[styles.cardContainer,{width:cardWidth}]}>
       <View style={styles.profileSection}>
         <View style={styles.profileRow}>
           <CustomImage
@@ -124,7 +129,7 @@ const AppointmentCard = ({cardWidth}:{cardWidth:number}) => {
           />
         </View>
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 

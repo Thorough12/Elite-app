@@ -25,8 +25,11 @@ import AppointmentDetails from '../../View/Screens/Home/AppointmentDetails';
 import History from '../../View/Screens/Home/History';
 import Assesment from '../../View/Screens/Home/Assesment';
 import { HomeScreen } from '../../View/Screens/Caregiver /Home/HomeScreen';
-import CaregiverTopTab from './CaregiverTopTab';
+import CaregiverBottomTab from './CaregiverBottomTab';
 import PatientDetails from '../../View/Screens/Caregiver /Home/PatientDetailsScreen';
+import NewAssignedShiftScreen from '../../View/Screens/Caregiver /Home/NewAssignedShiftScreen';
+import UpcomingShiftScreen from '../../View/Screens/Caregiver /Home/UpcomingShiftScreen';
+import CaregiverEmergencyScreen from '../../View/Screens/Caregiver /Emergency/CaregiverEmergencyScreen';
 
 const Stack = createNativeStackNavigator<ScreenParamList>();
 
@@ -34,7 +37,7 @@ export const StackNavigation = (): JSX.Element => {
   // const isAuth: boolean = useAppSelector(state => selectAuthentication(state));
   return (
     <Stack.Navigator
-      initialRouteName={Screens.Assesment}
+      initialRouteName={Screens.CaregiverEmergencyScreen}
       screenOptions={{headerShown: false, animation: 'slide_from_right'}}>
       {/* -------------AUth----------------- */}
       <Stack.Screen name={Screens.Splash} component={Splash} />
@@ -79,8 +82,11 @@ export const StackNavigation = (): JSX.Element => {
       />
     {/* --------------------Screen For Caregiver-------------------------- */}
       <Stack.Screen name ={Screens.HomeScreen} component={HomeScreen}/>
-      <Stack.Screen name ={Screens.CaregiverTopTab} component={CaregiverTopTab}/>
+      <Stack.Screen name ={Screens.CaregiverBottomTab} component={CaregiverBottomTab}/>
       <Stack.Screen name={Screens.PatientDetails} component={PatientDetails}/>
+      <Stack.Screen name={Screens.NewAssignedShiftScreen} component={NewAssignedShiftScreen}/>
+      <Stack.Screen name={Screens.UpcomingShiftScreen} component={UpcomingShiftScreen} />
+      <Stack.Screen name={Screens.CaregiverEmergencyScreen} component={CaregiverEmergencyScreen}/>
     </Stack.Navigator>
   );
 };
