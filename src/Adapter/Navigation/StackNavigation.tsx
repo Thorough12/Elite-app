@@ -22,6 +22,8 @@ import CategoryListing from '../../View/Screens/Home/CategoryListing';
 import CaregiverListing from '../../View/Screens/Home/CaregiverListing';
 import Notification from '../../View/Screens/Home/Notification';
 import AppointmentDetails from '../../View/Screens/Home/AppointmentDetails';
+import History from '../../View/Screens/Home/History';
+import Assesment from '../../View/Screens/Home/Assesment';
 
 const Stack = createNativeStackNavigator<ScreenParamList>();
 
@@ -49,6 +51,8 @@ export const StackNavigation = (): JSX.Element => {
       {/* -------------------------Home Screen-------------------------- */}
       <Stack.Screen name={Screens.ChangePassword} component={ChangePassword} />
       <Stack.Screen name={Screens.Support} component={Support} />
+      <Stack.Screen name={Screens.History} component={History} />
+      <Stack.Screen name={Screens.Assesment} component={Assesment} />
       <Stack.Screen name={Screens.Chat} component={Chat} />
       <Stack.Screen
         name={Screens.CaregiverListing}
@@ -59,7 +63,10 @@ export const StackNavigation = (): JSX.Element => {
         component={CategoryListing}
       />
       <Stack.Screen name={Screens.AddAddress} component={AddAddress} />
-      <Stack.Screen name={Screens.AppointmentDetails} component={AppointmentDetails} />
+      <Stack.Screen
+        name={Screens.AppointmentDetails}
+        component={AppointmentDetails}
+      />
       <Stack.Screen name={Screens.ProfileDetails} component={ProfileDetails} />
       <Stack.Screen name={Screens.Notification} component={Notification} />
       <Stack.Screen name={Screens.PrivacyPolicy} component={PrivacyPolicy} />

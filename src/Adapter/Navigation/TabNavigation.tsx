@@ -42,15 +42,15 @@ const CustomTabBar = ({state, descriptors, navigation}: any) => {
           [Screens.Dashboard]: isFocused
             ? images.activeHome
             : images.inactiveHome,
-          [Screens.History]: isFocused
-            ? images.activeHistory
-            : images.inactiveHistory,
+          // [Screens.History]: isFocused
+          //   ? images.activeHistory
+          //   : images.inactiveHistory,
           [Screens.Emergency]: isFocused
             ? images.activeEmergency
             : images.inactiveEmergency,
-          [Screens.Assesment]: isFocused
-            ? images.activeassesment
-            : images.inactiveassesment,
+          // [Screens.Assesment]: isFocused
+          //   ? images.activeassesment
+          //   : images.inactiveassesment,
           [Screens.Settings]: isFocused
             ? images.activeSetting
             : images.inactiveSetting,
@@ -161,9 +161,9 @@ const TabNavigation = () => {
         tabBarShowLabel: true,
       }}>
       <Bottom.Screen name={Screens.Dashboard} component={Dashboard} />
-      <Bottom.Screen name={Screens.History} component={History} />
+      {/* <Bottom.Screen name={Screens.History} component={History} /> */}
       <Bottom.Screen name={Screens.Emergency} component={Emergency} />
-      <Bottom.Screen name={Screens.Assesment} component={Assesment} />
+      {/* <Bottom.Screen name={Screens.Assesment} component={Assesment} /> */}
       <Bottom.Screen name={Screens.Settings} component={Settings} />
     </Bottom.Navigator>
   );

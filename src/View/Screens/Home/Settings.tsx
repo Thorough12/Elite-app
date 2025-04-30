@@ -105,7 +105,7 @@ const Settings = ({navigation}: Props): JSX.Element => {
               width: wp(10),
               alignItems: 'center',
               justifyContent: 'center',
-            position: 'absolute',
+              position: 'absolute',
               right: wp(4),
             }}>
             <CustomImage
@@ -158,6 +158,10 @@ const Settings = ({navigation}: Props): JSX.Element => {
                         navigation.navigate(Screens.ChangePassword);
                       } else if (item.id === 1) {
                         navigation.navigate(Screens.Support);
+                      } else if (item.id === 5) {
+                        navigation.navigate(Screens.History);
+                      } else if (item.id === 6) {
+                        navigation.navigate(Screens.Assesment);
                       }
                     }}
                     style={{

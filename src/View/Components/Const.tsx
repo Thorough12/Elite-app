@@ -83,6 +83,18 @@ export const SettingsData = [
     sidearrow: images.sidearrow,
     title: 'Logout',
   },
+  {
+    id: 5,
+    icon: images.settingshistory,
+    sidearrow: images.sidearrow,
+    title: 'History',
+  },
+  {
+    id: 6,
+    icon: images.settingschecklist,
+    sidearrow: images.sidearrow,
+    title: 'Assesment',
+  },
 ];
 
 export const SupportData = [
@@ -368,79 +380,131 @@ export const CaregiverData1 = [
   },
 ];
 
-export const AppointmentData=[
+export const AppointmentData = [
   {
-    id:1,
-    date:'23rd Jan, 2025',
-    time:'2:00PM - 7:00PM',
+    id: 1,
+    date: '23rd Jan, 2025',
+    time: '2:00PM - 7:00PM',
   },
   {
-    id:2,
-    date:'23rd Jan, 2025',
-    time:'2:00PM - 7:00PM',
+    id: 2,
+    date: '23rd Jan, 2025',
+    time: '2:00PM - 7:00PM',
   },
   {
-    id:3,
-    date:'23rd Jan, 2025',
-    time:'2:00PM - 7:00PM',
+    id: 3,
+    date: '23rd Jan, 2025',
+    time: '2:00PM - 7:00PM',
   },
   {
-    id:4,
-    date:'23rd Jan, 2025',
-    time:'2:00PM - 7:00PM',
+    id: 4,
+    date: '23rd Jan, 2025',
+    time: '2:00PM - 7:00PM',
   },
-]
+];
 
+export const CarePlansdata = [
+  {
+    id: 1,
+    title: 'Bathing & Grooming',
+    day: 'Monday & Friday',
+  },
+  {
+    id: 2,
+    title: 'Light Housekeeping',
+    day: 'Monday & Friday',
+  },
+  {
+    id: 3,
+    title: 'Dressing',
+    day: 'Monday & Friday',
+  },
+  {
+    id: 4,
+    title: 'Ambulatory Assistance',
+    day: 'Monday & Friday',
+  },
+  {
+    id: 5,
+    title: 'Transfer',
+    day: 'Daily',
+  },
+  {
+    id: 6,
+    title: 'Meal Prep',
+    day: 'Monday & Friday',
+  },
+  {
+    id: 7,
+    title: 'bathing & grooming',
+    day: 'Monday & Friday',
+  },
+  {
+    id: 8,
+    title: 'bathing & grooming',
+    day: 'Monday & Friday',
+  },
+  {
+    id: 9,
+    title: 'bathing & grooming',
+    day: 'Monday & Friday',
+  },
+  {
+    id: 10,
+    title: 'bathing & grooming',
+    day: 'Monday & Friday',
+  },
+];
 
-export const CarePlansdata=[
+export const PastAppointmentData = [
   {
-    id:1,
-    title:'Bathing & Grooming',
-    day:'Monday & Friday',
+    id: 1,
+    name: 'Lucy Zain',
+    icon: images.staticuser6,
+    startdate: '8th Jan,2025',
+    enddate: '8th Jan,2025',
+    servicetype: 'Home Therapy',
+    isCompleted: true,
+    isCancel: false,
   },
   {
-    id:2,
-    title:'Light Housekeeping',
-    day:'Monday & Friday',
+    id: 2,
+    name: 'Lucy Zain',
+    icon: images.staticuser6,
+    startdate: '8th Jan,2025',
+    enddate: '8th Jan,2025',
+    servicetype: 'Home Therapy',
+    isCompleted: true,
+    isCancel: false,
   },
   {
-    id:3,
-    title:'Dressing',
-    day:'Monday & Friday',
+    id: 3,
+    name: 'Lucy Zain',
+    icon: images.staticuser6,
+    startdate: '8th Jan,2025',
+    enddate: '8th Jan,2025',
+    servicetype: 'Home Therapy',
+    isCompleted: false,
+    isCancel: true,
   },
   {
-    id:4,
-    title:'Ambulatory Assistance',
-    day:'Monday & Friday',
+    id: 4,
+    name: 'Lucy Zain',
+    icon: images.staticuser6,
+    startdate: '8th Jan,2025',
+    enddate: '8th Jan,2025',
+    servicetype: 'Home Therapy',
+    isCompleted: false,
+    isCancel: false,
   },
   {
-    id:5,
-    title:'Transfer',
-    day:'Daily',
+    id: 5,
+    name: 'Lucy Zain',
+    icon: images.staticuser6,
+    startdate: '8th Jan,2025',
+    enddate: '8th Jan,2025',
+    servicetype: 'Home Therapy',
+    isCompleted: false,
+    isCancel: false,
   },
-  {
-    id:6,
-    title:'Meal Prep',
-    day:'Monday & Friday',
-  },
-  {
-    id:7,
-    title:'bathing & grooming',
-    day:'Monday & Friday',
-  },
-  {
-    id:8,
-    title:'bathing & grooming',
-    day:'Monday & Friday',
-  },
-  {
-    id:9,
-    title:'bathing & grooming',
-    day:'Monday & Friday',
-  },
-  {
-    id:10,
-    title:'bathing & grooming',
-    day:'Monday & Friday',
-  },
-]
+];

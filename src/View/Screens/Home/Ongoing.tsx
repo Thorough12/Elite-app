@@ -17,7 +17,6 @@ import {Screens} from '../../../Adapter/Navigation/screenTypes';
 
 const Ongoing = () => {
   const navigation = useNavigation();
-
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const {getSize} = useSize();

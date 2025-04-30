@@ -1,6 +1,10 @@
 import {ImageRequireSource} from 'react-native';
 export const images = {
   logo: require('../Assets/Images/logo.png') as ImageRequireSource,
+  settingshistory:
+    require('../Assets/Images/settingshistory.png') as ImageRequireSource,
+  settingschecklist:
+    require('../Assets/Images/settingschecklist.png') as ImageRequireSource,
   whitecalender:
     require('../Assets/Images/whitecalender.png') as ImageRequireSource,
   cross: require('../Assets/Images/cross.png') as ImageRequireSource,
