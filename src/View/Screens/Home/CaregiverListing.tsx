@@ -84,7 +84,7 @@ const CaregiverListing = () => {
       <BlankSpace height={hp(18)} />
       {renderFilterCategory()}
       <BlankSpace height={hp(2)} />
-      <CaregiverListComp />
+      <CaregiverListComp/>
       <BlankSpace height={hp(10)} />
     </Defaultbackground>
   );

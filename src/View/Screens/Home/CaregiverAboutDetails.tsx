@@ -23,9 +23,11 @@ import {images} from '../../../Utils/ImagePath';
 import CategoryHeader from '../../Components/CategoryHeader';
 import Carousel from '../../Components/Carousel';
 import CertificateCard from '../../Components/Caregiver/CertificateCard';
+import {useNavigation} from '@react-navigation/native';
 
 const CaregiverAboutDetails = () => {
   const {hp, wp} = useResponsive();
+  const nav = useNavigation();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
   return (
@@ -69,7 +71,7 @@ const CaregiverAboutDetails = () => {
                 backgroundColor: 'rgba(32, 31, 33, 0.01)',
               },
             ]}>
-           <View
+            <View
               style={{
                 backgroundColor: Colors.secondary_001,
                 width: wp(90),
@@ -78,7 +80,6 @@ const CaregiverAboutDetails = () => {
                 borderRadius: wp(4),
                 alignSelf: 'center',
               }}>
-
               <View
                 style={{
                   flexDirection: 'row',
@@ -170,12 +171,12 @@ const CaregiverAboutDetails = () => {
                   </View>
                 </View>
               </View>
-              
             </View>
           </BlurView>
         </View>
 
-        <View
+        <TouchableOpacity
+          onPress={() => nav.goBack()}
           style={{
             borderRadius: wp(11) / 2,
             height: wp(11),
@@ -196,14 +197,11 @@ const CaregiverAboutDetails = () => {
             onPress={() => {}}
             style={{alignSelf: 'center'}}
           />
-          
-        </View>
+        </TouchableOpacity>
 
         {/* ----rate/name----- */}
 
-          {/* <Voie></> */}
-
-
+        {/* <Voie></> */}
       </View>
       <View
         style={{

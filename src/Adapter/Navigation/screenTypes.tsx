@@ -33,6 +33,7 @@ export enum Screens {
   Notification = 'Notification',
   AppointmentDetails = 'AppointmentDetails',
   CaregiverAboutDetails = 'CaregiverAboutDetails',
+  Help = 'Help',
 
   //-----------------Screen For Caregiver-------------
   HomeScreen = 'HomeScreen',
@@ -79,6 +80,7 @@ export type ScreenParamList = {
   [Screens.Notification]: undefined;
   [Screens.AppointmentDetails]: undefined;
   [Screens.CaregiverAboutDetails]: undefined;
+  [Screens.Help]: undefined;
 
   //-----------------Screen For Caregiver-------------
   [Screens.HomeScreen]: undefined;
