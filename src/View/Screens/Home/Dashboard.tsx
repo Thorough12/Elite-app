@@ -102,8 +102,8 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
         <DashboardHeader
           userName="Jane Deo"
           isSearch={true}
-          onChatPress={() => console.log('Chat tapped')}
-          onBellPress={() => console.log('Bell tapped')}
+          onChatPress={() => navigation.navigate(Screens.Chat)}
+          onBellPress={() => navigation.navigate(Screens.Notification)}
         />
       </>
     );

@@ -28,6 +28,7 @@ import {HomeScreen} from '../../View/Screens/Caregiver /Home/HomeScreen';
 import CaregiverTopTab from './CaregiverTopTab';
 import PatientDetails from '../../View/Screens/Caregiver /Home/PatientDetailsScreen';
 import CaregiverAboutDetails from '../../View/Screens/Home/CaregiverAboutDetails';
+import Help from '../../View/Screens/Home/Help';
 
 const Stack = createNativeStackNavigator<ScreenParamList>();
 
@@ -62,6 +63,7 @@ export const StackNavigation = (): JSX.Element => {
       <Stack.Screen name={Screens.History} component={History} />
       <Stack.Screen name={Screens.Assesment} component={Assesment} />
       <Stack.Screen name={Screens.Chat} component={Chat} />
+      <Stack.Screen name={Screens.Help} component={Help} />
       <Stack.Screen
         name={Screens.CaregiverListing}
         component={CaregiverListing}

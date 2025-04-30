@@ -48,7 +48,7 @@ const Support = ({navigation}: Props): JSX.Element => {
           style={{
             backgroundColor: Colors.secondary_001,
             width: wp(90),
-            height: wp(54),
+            height: wp(70),
             borderRadius: wp(5),
             borderWidth: wp(0.3),
             borderColor: Colors.secondary_017,
@@ -193,39 +193,36 @@ const Support = ({navigation}: Props): JSX.Element => {
               />
             </TouchableOpacity>
           </View>
-        </View>
-        <BlankSpace height={hp(5)} />
-        <View
-          style={{
-            backgroundColor: Colors.secondary_001,
-            width: wp(90),
-            height: wp(15),
-            borderRadius: wp(4),
-            borderWidth: wp(0.3),
-            borderColor: Colors.secondary_017,
-            alignSelf: 'center',
-          }}>
+
+          <BlankSpace height={hp(2.5)} />
+          <BlankSpace
+            height={wp(0.3)}
+            backgroundColor={Colors.secondary_018}
+            width={wp(90)}
+          />
+
           <View
             style={{
               flexDirection: 'row',
               paddingHorizontal: wp(5),
-              top: hp(1.5),
+              marginTop: hp(2),
               alignItems: 'center',
             }}>
             <CustomImage
-              source={images.e}
+              source={images.questionhelp}
               resizeMode="contain"
               height={wp(8)}
               width={wp(8)}
             />
             <BlankSpace width={wp(3)} />
             <CustomText
-              text={'Any queries'}
+              text={'Help'}
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_4x}
               color={Colors.secondary_003}
             />
             <TouchableOpacity
+              onPress={() => navigation.navigate(Screens.Help)}
               style={{
                 backgroundColor: Colors.secondary_007,
                 borderRadius: wp(50),
@@ -247,6 +244,8 @@ const Support = ({navigation}: Props): JSX.Element => {
             </TouchableOpacity>
           </View>
         </View>
+
+        <BlankSpace height={hp(5)} />
       </>
     );
   };

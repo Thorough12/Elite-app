@@ -114,7 +114,7 @@ const Notification = () => {
           />
         </TouchableOpacity>
 
-        <TouchableOpacity
+        {/* <TouchableOpacity
           onPress={() => handleTabPress('Job Post')}
           style={[
             styles.tabButton,
@@ -128,7 +128,7 @@ const Notification = () => {
               selectedTab === 'Job Post' && styles.activeTabText,
             ]}
           />
-        </TouchableOpacity>
+        </TouchableOpacity> */}
       </View>
     );
   };
@@ -139,8 +139,8 @@ const Notification = () => {
         return <GeneralComp />;
       case 'Complaince Form':
         return <ComplianceForm />;
-      case 'Job Post':
-        return <JobPostComp />;
+      // case 'Job Post':
+      //   return <JobPostComp />;
       default:
         return null;
     }
