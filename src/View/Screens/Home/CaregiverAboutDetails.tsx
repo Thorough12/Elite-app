@@ -198,6 +198,12 @@ const CaregiverAboutDetails = () => {
           />
           
         </View>
+
+        {/* ----rate/name----- */}
+
+          {/* <Voie></> */}
+
+
       </View>
       <View
         style={{
