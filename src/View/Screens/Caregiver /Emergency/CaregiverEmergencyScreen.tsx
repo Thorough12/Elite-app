@@ -1,4 +1,4 @@
-import {StatusBar, View} from 'react-native';
+import {ScrollView, StatusBar, StyleSheet, View} from 'react-native';
 import Defaultbackground from '../../../Components/Defaultbackground';
 import {BlankSpace} from '../../../Components/BlankSpace';
 import {useResponsive} from '../../../../Controller/Styles/useResponsive';
@@ -9,78 +9,233 @@ import LinearGradient from 'react-native-linear-gradient';
 import {CustomText} from '../../../Components/CustomText';
 import {textSize} from '../../../../Utils/textSize';
 import {FontsVariant} from '../../../../Utils/fontsVariant';
+import {ColorObject} from '../../../../Model/Color/ColorName';
+import {Button, ButtonVariant} from '../../../Components/Button';
+import {SizeType, useSize} from '../../../../Utils/useSize';
 
 const CaregiverEmergencyScreen = () => {
-  const {hp, wp} = useResponsive();
-  const Colors = useColor();
-  console.log(hp(9.4));
-  return (
-    <Defaultbackground isFullWidthEnabled>
-      <StatusBar backgroundColor="white" barStyle="dark-content" />
-      <BlankSpace height={hp(2)} />
-      <CommonHeader title={'Emergency'} isBack mainContainerStyle={{top: 0}} />
-      <BlankSpace height={hp(3)} />
-      <View
-        style={{
-          alignItems: 'center',
-          width: '100%',
-          height: '100%',
-          paddingHorizontal: wp(4.5),
-        }}>
-        <View
-          style={{
-            alignItems: 'center',
-            justifyContent: 'center',
-            height: 90,
-            width: 90,
-            borderRadius: 45,
-
-            // iOS Shadow
-            shadowColor: 'rgba(180, 146, 234, 0.9)',
-            shadowOffset: {width: 0, height: 4},
-            shadowOpacity: 1,
-            shadowRadius: 10,
-
-            // Android Shadow
-            elevation: 20,
-            backgroundColor: '#fff',
-          }}>
-          <CustomImage
-            source={require('../../../../Assets/Images/emergency_fill.png')}
-            height={wp(12)}
-            width={wp(12)}
-            resizeMode="contain"
-            onPress={() => {}}
-          />
+    const {hp, wp} = useResponsive();
+    const Colors = useColor();
+    const styles = makeStyles(Colors, hp, wp);
+    const {getSize} = useSize();
+  
+    return (
+      <Defaultbackground isFullWidthEnabled>
+        <StatusBar backgroundColor="white" barStyle="dark-content" />
+        <BlankSpace height={hp(2)} />
+        <View style={styles.headerWrapper}>
+          <CommonHeader title={'Emergency'} isBack mainContainerStyle={{top: 0}} />
         </View>
-        <BlankSpace height={hp(9.4)} />
-        <LinearGradient
-          colors={[Colors.secondary_031, Colors.secondary_032]}
-          style={{
-            height: hp(34),
-            width: '100%',
-            borderRadius: 20,
-            alignItems: 'center',
-          }}>
-          <CustomImage
-            source={require('../../../../Assets/Images/staticuser.png')}
-            height={hp(9.4)}
-            width={hp(9.4)}
-            resizeMode="cover"
-            onPress={() => {}}
-            style={{borderRadius: hp(9.4) / 2}}
-            containerStyle={{position:'absolute', top:-hp(9.4)/2}}
-          />
-          <BlankSpace height={hp(7)} />
-          <CustomText
-            text="Denim Zain"
-            fontSize={textSize.small_4x}
-            fontFamily={FontsVariant.FigtreeMedium}
-            color={Colors.secondary_001}
-          />
-        </LinearGradient>
-      </View>
-    </Defaultbackground>
-  );
-};
-export default CaregiverEmergencyScreen;
+        <BlankSpace height={hp(3)} />
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={styles.scrollContent}>
+  
+          <View style={styles.emergencyIconWrapper}>
+            <CustomImage
+              source={require('../../../../Assets/Images/emergency_fill.png')}
+              height={wp(12)}
+              width={wp(12)}
+              resizeMode="contain"
+              onPress={() => {}}
+            />
+          </View>
+  
+          <BlankSpace height={hp(9.4)} />
+  
+          <LinearGradient
+            colors={[Colors.secondary_031, Colors.secondary_032]}
+            style={styles.gradientContainer}>
+            <CustomImage
+              source={require('../../../../Assets/Images/staticuser.png')}
+              height={hp(9.4)}
+              width={hp(9.4)}
+              resizeMode="cover"
+              onPress={() => {}}
+              style={styles.userImage}
+              containerStyle={styles.userImageContainer}
+            />
+            <BlankSpace height={hp(6)} />
+  
+            <CustomText
+              text="Denim Zain"
+              fontSize={textSize.small_4x}
+              fontFamily={FontsVariant.FigtreeMedium}
+              color={Colors.secondary_001}
+            />
+  
+            <BlankSpace height={hp(1.5)} />
+  
+            <View style={styles.rowWrapper}>
+              <CustomText
+                text="Service Type:"
+                fontSize={textSize.small_4x}
+                fontFamily={FontsVariant.FigtreeMedium}
+                color={Colors.secondary_001}
+              />
+              <BlankSpace width={wp(2)} />
+              <CustomText
+                text="Home Therapy"
+                fontSize={textSize.small_4x}
+                fontFamily={FontsVariant.FigtreeMedium}
+                color={Colors.secondary_001}
+              />
+            </View>
+  
+            <BlankSpace height={hp(1.5)} />
+  
+            <View style={styles.dateTimeContainer}>
+              <View style={styles.dateRow}>
+                <CustomImage
+                  source={require('../../../../Assets/Images/fill_calender_white.png')}
+                  height={wp(5.5)}
+                  width={wp(5.5)}
+                  resizeMode="contain"
+                />
+                <BlankSpace width={wp(2)} />
+                <CustomText
+                  text="23rd Mar, 2025"
+                  fontSize={textSize.small_3x}
+                  fontFamily={FontsVariant.FigtreeRegular}
+                  color={Colors.secondary_001}
+                />
+              </View>
+  
+              <View style={styles.timeRow}>
+                <CustomImage
+                  source={require('../../../../Assets/Images/clock.png')}
+                  height={wp(5.5)}
+                  width={wp(5.5)}
+                  resizeMode="contain"
+                  tintColor={Colors.secondary_001}
+                />
+                <BlankSpace width={wp(2)} />
+                <CustomText
+                  text="2:00 PM"
+                  fontSize={textSize.small_3x}
+                  fontFamily={FontsVariant.FigtreeRegular}
+                  color={Colors.secondary_001}
+                />
+              </View>
+            </View>
+  
+            <BlankSpace height={hp(1.5)} />
+  
+            <Button
+              titleSize={getSize(SizeType.small_4x)}
+              height={hp(6.2)}
+              width={wp(82)}
+              title={'Accept'}
+              variant={ButtonVariant.whiteBackground}
+              onPress={() => {}}
+            />
+  
+            <BlankSpace height={hp(2)} />
+          </LinearGradient>
+  
+          <BlankSpace height={hp(2)} />
+  
+          <View style={styles.infoBox}>
+            {[{label: 'Gender', value: 'Female'}, {label: 'Patient Age', value: '56'}, {label: 'Location', value: 'Indore, Madhya pradesh'}, {label: 'Phone No.', value: '5465212584'}, {label: 'Phone No.', value: '5465212584'}].map((item, index) => (
+              <View key={index}>
+                <View style={styles.infoRow}>
+                  <CustomText
+                    text={item.label}
+                    fontSize={textSize.small_3x}
+                    fontFamily={FontsVariant.FigtreeRegular}
+                    color={Colors.secondary_004}
+                  />
+                  <BlankSpace height={hp(1)} />
+                  <CustomText
+                    text={item.value}
+                    fontSize={textSize.small_4x}
+                    fontFamily={FontsVariant.FigtreeMedium}
+                    color={Colors.secondary_006}
+                  />
+                </View>
+                {index < 4 && <View style={styles.divider} />}
+              </View>
+            ))}
+          </View>
+  
+          <BlankSpace height={hp(2)} />
+        </ScrollView>
+      </Defaultbackground>
+    );
+  };
+  
+  export default CaregiverEmergencyScreen;
+  
+  const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
+    StyleSheet.create({
+      scrollContent: {
+        flexGrow: 1,
+        alignItems: 'center',
+        width: '100%',
+        paddingHorizontal: wp(4.5),
+      },
+      headerWrapper: {
+        marginTop: 0,
+      },
+      emergencyIconWrapper: {
+        alignItems: 'center',
+        justifyContent: 'center',
+        height: 90,
+        width: 90,
+        borderRadius: 45,
+        backgroundColor: '#fff',
+        shadowColor: 'rgba(180, 146, 234, 0.9)',
+        shadowOffset: {width: 0, height: 4},
+        shadowOpacity: 1,
+        shadowRadius: 10,
+        elevation: 20,
+      },
+      gradientContainer: {
+        width: '100%',
+        borderRadius: 20,
+        alignItems: 'center',
+      },
+      userImage: {
+        borderRadius: 9999,
+      },
+      userImageContainer: {
+        position: 'absolute',
+        top: -45,
+      },
+      rowWrapper: {
+        flexDirection: 'row',
+      },
+      dateTimeContainer: {
+        height: hp(5.3),
+        backgroundColor: Colors.secondary_049,
+        marginHorizontal: 15,
+        borderRadius: 12,
+        flexDirection: 'row',
+      },
+      dateRow: {
+        flex: 1,
+        flexDirection: 'row',
+        alignItems: 'center',
+        paddingLeft: 15,
+      },
+      timeRow: {
+        flex: 0.9,
+        flexDirection: 'row',
+        alignItems: 'center',
+      },
+      infoBox: {
+        backgroundColor: Colors.secondary_046,
+        borderRadius: 20,
+        borderColor: Colors.secondary_047,
+        borderWidth: 1,
+        width: wp(90),
+      },
+      infoRow: {
+        padding: 20,
+      },
+      divider: {
+        backgroundColor: Colors.secondary_023,
+        height: 1,
+        width: '100%',
+      },
+    });

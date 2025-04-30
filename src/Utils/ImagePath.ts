@@ -7,6 +7,10 @@ export const images = {
     require('../Assets/Images/settingschecklist.png') as ImageRequireSource,
   whitecalender:
     require('../Assets/Images/whitecalender.png') as ImageRequireSource,
+  expertise: require('../Assets/Images/expertise.png') as ImageRequireSource,
+  heartpatient:
+    require('../Assets/Images/heartpatient.png') as ImageRequireSource,
+  thumbsup: require('../Assets/Images/thumbsup.png') as ImageRequireSource,
   cross: require('../Assets/Images/cross.png') as ImageRequireSource,
   rightarrow1:
     require('../Assets/Images/rightarrow1.png') as ImageRequireSource,

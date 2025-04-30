@@ -1,18 +1,149 @@
-import {StyleSheet, Text, View} from 'react-native';
-import React from 'react';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../Model/Color/useColor';
-import { useSize } from '../../../Utils/useSize';
+import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import React, {useState} from 'react';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../Model/Color/useColor';
+import {useSize} from '../../../Utils/useSize';
+import CommonHeader from '../../Components/CommonHeader';
+import {textSize} from '../../../Utils/textSize';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {CustomText} from '../../Components/CustomText';
+import AssesmentOngoing from './AssesmentOngoing';
+import AssesmentUpcomming from './AssesmentUpcomming';
+import AssesmentCompleted from './AssesmentCompleted';
 
 const Assesment = () => {
   const {wp, hp} = useResponsive();
+  const [selectedTab, setselectedTab] = useState<
+    'On going' | 'Upcomming' | 'Completed'
+  >('On going');
   const Colors = useColor();
   const {getSize} = useSize();
+  const styles = StyleSheet.create({
+    tabContainer: {
+      marginTop: hp(4),
+      flexDirection: 'row',
+      backgroundColor: '#F4EEFD',
+      borderColor: Colors.secondary_043,
+      borderRadius: wp(8),
+      paddingVertical: hp(0.8),
+      alignSelf: 'center',
+      width: wp(95),
+      borderWidth: wp(0.4),
+      elevation: 5,
+      //   shadowColor: Colors.default_001,
+    },
+    tabButton: {
+      flex: 1,
+      paddingVertical: wp(3.5),
+      borderRadius: wp(7),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    activeTabButton: {
+      backgroundColor: '#a879ee',
+      width: wp(20),
+      marginLeft: wp(2),
+      marginRight: wp(2),
+      borderRadius: wp(7),
+      alignSelf: 'center',
+    },
+    tabText: {
+      color: Colors.default_001,
+      fontSize: textSize.small_3x,
+      fontFamily: FontsVariant.FigtreeSemiBold,
+    },
+    activeTabText: {
+      color: 'white',
+    },
+    contentContainer: {
+      paddingHorizontal: wp(5),
+      //   marginTop: hp(5),
+    },
+  });
 
-  const styles = StyleSheet.create({});
+  const handleTabPress = (tabName: 'On going' | 'Upcomming' | 'Completed') => {
+    setselectedTab(tabName);
+  };
+
+  const renderTopTab = () => {
+    return (
+      <View style={styles.tabContainer}>
+        <TouchableOpacity
+          onPress={() => handleTabPress('On going')}
+          style={[
+            styles.tabButton,
+            selectedTab === 'On going' && styles.activeTabButton,
+          ]}>
+          <CustomText
+            text={'On going'}
+            fontSize={textSize.small_3x}
+            style={[
+              styles.tabText,
+              selectedTab === 'On going' && styles.activeTabText,
+            ]}
+          />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => handleTabPress('Upcomming')}
+          style={[
+            styles.tabButton,
+            selectedTab === 'Upcomming' && styles.activeTabButton,
+          ]}>
+          <CustomText
+            text={'Upcomming'}
+            fontSize={textSize.small_3x}
+            style={[
+              styles.tabText,
+              selectedTab === 'Upcomming' && styles.activeTabText,
+            ]}
+          />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => handleTabPress('Completed')}
+          style={[
+            styles.tabButton,
+            selectedTab === 'Completed' && styles.activeTabButton,
+          ]}>
+          <CustomText
+            text={'Completed'}
+            fontSize={textSize.small_3x}
+            style={[
+              styles.tabText,
+              selectedTab === 'Completed' && styles.activeTabText,
+            ]}
+          />
+        </TouchableOpacity>
+      </View>
+    );
+  };
+
+  const renderContent = () => {
+    switch (selectedTab) {
+      case 'On going':
+        return <AssesmentOngoing />;
+      case 'Upcomming':
+        return <AssesmentUpcomming />;
+      case 'Completed':
+        return <AssesmentCompleted />;
+      default:
+        return null;
+    }
+  };
+
+  // const renderHeader = () => {
+  //   return (
+  //     <>
+  //       <CommonHeader title={'Assesment'} isBack={true} />
+  //     </>
+  //   );
+  // };
+
   return (
     <View>
-      <Text>Assesment</Text>
+      {renderTopTab()}
+      {renderContent()}
     </View>
   );
 };
