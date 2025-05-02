@@ -24,7 +24,7 @@ import Notification from '../../View/Screens/Home/Notification';
 import AppointmentDetails from '../../View/Screens/Home/AppointmentDetails';
 import History from '../../View/Screens/Home/History';
 import Assesment from '../../View/Screens/Home/Assesment';
-import { HomeScreen } from '../../View/Screens/Caregiver /Home/HomeScreen';
+import {HomeScreen} from '../../View/Screens/Caregiver /Home/HomeScreen';
 import CaregiverBottomTab from './CaregiverBottomTab';
 import PatientDetails from '../../View/Screens/Caregiver /Home/PatientDetailsScreen';
 import NewAssignedShiftScreen from '../../View/Screens/Caregiver /Home/NewAssignedShiftScreen';
@@ -32,13 +32,16 @@ import UpcomingShiftScreen from '../../View/Screens/Caregiver /Home/UpcomingShif
 import CaregiverEmergencyScreen from '../../View/Screens/Caregiver /Emergency/CaregiverEmergencyScreen';
 import CaregiverAboutDetails from '../../View/Screens/Home/CaregiverAboutDetails';
 import Help from '../../View/Screens/Home/Help';
+import EvvDetailsScreen from '../../View/Screens/Caregiver /EVV/EvvDetailsScreen';
+import CareGiverAssesment from '../../View/Screens/Caregiver /Assesment/CareGiverAssesment';
+import VoiceNote from '../../View/Screens/Caregiver /CareGiverHistory/VoiceNote';
 const Stack = createNativeStackNavigator<ScreenParamList>();
 
 export const StackNavigation = (): JSX.Element => {
   // const isAuth: boolean = useAppSelector(state => selectAuthentication(state));
   return (
     <Stack.Navigator
-      initialRouteName={Screens.CaregiverBottomTab}
+      initialRouteName={Screens.VoiceNote}
       screenOptions={{headerShown: false, animation: 'slide_from_right'}}>
       {/* -------------AUth----------------- */}
       <Stack.Screen name={Screens.Splash} component={Splash} />
@@ -86,13 +89,36 @@ export const StackNavigation = (): JSX.Element => {
         name={Screens.TermsAndCondition}
         component={TermsAndCondition}
       />
-    {/* --------------------Screen For Caregiver-------------------------- */}
-      <Stack.Screen name ={Screens.HomeScreen} component={HomeScreen}/>
-      <Stack.Screen name ={Screens.CaregiverBottomTab} component={CaregiverBottomTab}/>
-      <Stack.Screen name={Screens.PatientDetails} component={PatientDetails}/>
-      <Stack.Screen name={Screens.NewAssignedShiftScreen} component={NewAssignedShiftScreen}/>
-      <Stack.Screen name={Screens.UpcomingShiftScreen} component={UpcomingShiftScreen} />
-      <Stack.Screen name={Screens.CaregiverEmergencyScreen} component={CaregiverEmergencyScreen}/>
+      {/* --------------------Screen For Caregiver-------------------------- */}
+      <Stack.Screen name={Screens.HomeScreen} component={HomeScreen} />
+      <Stack.Screen
+        name={Screens.CaregiverBottomTab}
+        component={CaregiverBottomTab}
+      />
+      <Stack.Screen name={Screens.PatientDetails} component={PatientDetails} />
+      <Stack.Screen
+        name={Screens.NewAssignedShiftScreen}
+        component={NewAssignedShiftScreen}
+      />
+      <Stack.Screen
+        name={Screens.UpcomingShiftScreen}
+        component={UpcomingShiftScreen}
+      />
+      <Stack.Screen
+        name={Screens.CaregiverEmergencyScreen}
+        component={CaregiverEmergencyScreen}
+      />
+      <Stack.Screen
+        name={Screens.EvvDetailsScreen}
+        component={EvvDetailsScreen}
+      />
+      {/* ---------------------_Assesment--------------- */}
+      <Stack.Screen
+        name={Screens.CareGiverAssesment}
+        component={CareGiverAssesment}
+      />
+      {/* ----------------CaregiverServiceHistory-------------- */}
+      <Stack.Screen name={Screens.VoiceNote} component={VoiceNote} />
     </Stack.Navigator>
   );
 };

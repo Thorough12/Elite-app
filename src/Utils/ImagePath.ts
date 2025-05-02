@@ -85,6 +85,8 @@ export const images = {
     require('../Assets/Images/inactiveHistory.png') as ImageRequireSource,
   inactiveSetting:
     require('../Assets/Images/inactiveSetting.png') as ImageRequireSource,
+  soundrecord:
+    require('../Assets/Images/soundrecord.png') as ImageRequireSource,
   inactiveEmergency:
     require('../Assets/Images/inactiveEmergency.png') as ImageRequireSource,
   inactiveHome:

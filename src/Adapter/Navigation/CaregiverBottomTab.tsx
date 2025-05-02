@@ -17,6 +17,7 @@ import {FontsVariant} from '../../Utils/fontsVariant';
 import {HomeScreen} from '../../View/Screens/Caregiver /Home/HomeScreen';
 import CaregiverEmergencyScreen from '../../View/Screens/Caregiver /Emergency/CaregiverEmergencyScreen';
 import Settings from '../../View/Screens/Home/Settings';
+import EvvDetailsScreen from '../../View/Screens/Caregiver /EVV/EvvDetailsScreen';
 
 const Bottom = createBottomTabNavigator();
 
@@ -156,7 +157,7 @@ const CaregiverBottomTab = () => {
       <Bottom.Screen name={Screens.Dashboard} component={HomeScreen} />
       {/* <Bottom.Screen name={Screens.History} component={HomeScreen} /> */}
       <Bottom.Screen name={Screens.Emergency} component={CaregiverEmergencyScreen} />
-      <Bottom.Screen name={Screens.EVV} component={HomeScreen} />
+      <Bottom.Screen name={Screens.EVV} component={EvvDetailsScreen} />
       {/* <Bottom.Screen name={Screens.Assessment} component={HomeScreen} /> */}
       <Bottom.Screen name={Screens.Training} component={HomeScreen} />
       <Bottom.Screen name={Screens.Settings} component={Settings} />

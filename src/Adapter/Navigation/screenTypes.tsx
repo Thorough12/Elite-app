@@ -1,3 +1,5 @@
+import Assesment from '../../View/Screens/Home/Assesment';
+
 // -----------------------SCREENS-------------------------------
 export enum Screens {
   //--------------Auth Screen --------------------
@@ -40,11 +42,18 @@ export enum Screens {
   EVV = 'EVV',
   // Assessment = 'Assessment',
   Training = 'Training',
-  CaregiverBottomTab='CaregiverBottomTab',
-  PatientDetails='PatientDetails',
-  NewAssignedShiftScreen='NewAssignedShiftScreen',
-  UpcomingShiftScreen='UpcomingShiftScreen',
-  CaregiverEmergencyScreen='CaregiverEmergencyScreen'
+  CaregiverBottomTab = 'CaregiverBottomTab',
+  PatientDetails = 'PatientDetails',
+  NewAssignedShiftScreen = 'NewAssignedShiftScreen',
+  UpcomingShiftScreen = 'UpcomingShiftScreen',
+  CaregiverEmergencyScreen = 'CaregiverEmergencyScreen',
+  EvvDetailsScreen = 'EvvDetailsScreen',
+  // ----------------------Assesment---------------
+  CareGiverAssesment = 'CareGiverAssesment',
+
+
+  // --------------CaregiverServiceHistory-----------------
+  VoiceNote='VoiceNote',
 }
 
 export type ScreenParamList = {
@@ -87,9 +96,18 @@ export type ScreenParamList = {
   [Screens.EVV]: undefined;
   // [Screens.Assessment]: undefined;
   [Screens.Training]: undefined;
-  [Screens.CaregiverBottomTab]:undefined
-  [Screens.PatientDetails]:undefined
-  [Screens.NewAssignedShiftScreen]:undefined
-  [Screens.UpcomingShiftScreen]:undefined
-  [Screens.CaregiverEmergencyScreen]:undefined
+  [Screens.CaregiverBottomTab]: undefined;
+  [Screens.PatientDetails]: undefined;
+  [Screens.NewAssignedShiftScreen]: undefined;
+  [Screens.UpcomingShiftScreen]: undefined;
+  [Screens.CaregiverEmergencyScreen]: undefined;
+  [Screens.EvvDetailsScreen]: undefined;
+  // ---------------Assesment-------------
+  [Screens.CareGiverAssesment]: undefined;
+
+
+
+
+  // --------------CaregiverServiceHistory-----------------
+  [Screens.VoiceNote]:undefined;
 };
