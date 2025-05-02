@@ -105,7 +105,7 @@ const Ongoing = () => {
               alignSelf: 'center',
               height: wp(20),
               borderRadius: wp(4),
-              backgroundColor: '#FFFFFFB3',
+              backgroundColor: ' rgba(255, 255, 255, 0.1)',
             }}>
             <View style={{flexDirection: 'row'}}>
               <CustomText

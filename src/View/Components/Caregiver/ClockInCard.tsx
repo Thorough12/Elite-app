@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {View, StyleSheet} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import {CustomText} from '../CustomText';
@@ -15,6 +15,12 @@ const ClockInCard = () => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const {getSize} = useSize();
+  const [isClockedIn, setIsClockedIn] = useState<boolean>(false);
+
+  const handlePress = () => {
+    setIsClockedIn(prev => !prev);
+  };
+
 
 
   const styles = makeStyles(Colors,hp,wp)
@@ -107,9 +113,9 @@ const ClockInCard = () => {
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6.7)}
           width={'100%'}
-          title="Clock In"
+          title={isClockedIn ? "Clock Out" : "Clock In"}
           variant={ButtonVariant.whiteBackground}
-          onPress={() => {}}
+          onPress={handlePress}
         />
       </View>
     </LinearGradient>

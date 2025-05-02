@@ -106,7 +106,7 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
           <TouchableOpacity onPress={onBellPress}>
             <View>
               <CustomImage
-                source={images.activenotification}
+                source={images.notificationbell}
                 height={wp(7)}
                 width={wp(7)}
                 resizeMode="contain"

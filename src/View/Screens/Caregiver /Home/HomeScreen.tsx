@@ -38,7 +38,7 @@ export const HomeScreen = () => {
           userName="Jane Deo"
           isSearch={true}
           //   onChatPress={() => console.log('Chat tapped')}
-          onBellPress={() => console.log('Bell tapped')}
+          onBellPress={() => navigation.navigate(Screens.CareGiverNotification)}
           hideChatIcon
         />
       </>

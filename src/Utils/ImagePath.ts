@@ -1,4 +1,5 @@
 import {ImageRequireSource} from 'react-native';
+import {Image} from 'react-native-reanimated/lib/typescript/Animated';
 export const images = {
   logo: require('../Assets/Images/logo.png') as ImageRequireSource,
   settingshistory:
@@ -7,6 +8,9 @@ export const images = {
     require('../Assets/Images/settingschecklist.png') as ImageRequireSource,
   whitecalender:
     require('../Assets/Images/whitecalender.png') as ImageRequireSource,
+  marker: require('../Assets/Images/marker.png') as ImageRequireSource,
+  notificationbell:
+    require('../Assets/Images/notificationbell.png') as ImageRequireSource,
   questionhelp:
     require('../Assets/Images/questionhelp.png') as ImageRequireSource,
   expertise: require('../Assets/Images/expertise.png') as ImageRequireSource,
@@ -111,6 +115,7 @@ export const images = {
   sidearrow: require('../Assets/Images/sidearrow.png') as ImageRequireSource,
   chat: require('../Assets/Images/chat.png') as ImageRequireSource,
   question: require('../Assets/Images/question.png') as ImageRequireSource,
+  // emergencynotification:require('../Assets/Images/emergencynotification.png')as Image
   privacyshield:
     require('../Assets/Images/privacyshield.png') as ImageRequireSource,
   e: require('../Assets/Images/e.png') as ImageRequireSource,

@@ -32,6 +32,7 @@ import UpcomingShiftScreen from '../../View/Screens/Caregiver /Home/UpcomingShif
 import CaregiverEmergencyScreen from '../../View/Screens/Caregiver /Emergency/CaregiverEmergencyScreen';
 import CaregiverAboutDetails from '../../View/Screens/Home/CaregiverAboutDetails';
 import Help from '../../View/Screens/Home/Help';
+import CareGiverNotification from '../../View/Screens/Caregiver /Notification/CareGiverNotification';
 const Stack = createNativeStackNavigator<ScreenParamList>();
 
 export const StackNavigation = (): JSX.Element => {
@@ -88,6 +89,7 @@ export const StackNavigation = (): JSX.Element => {
       />
       {/* --------------------Screen For Caregiver-------------------------- */}
       <Stack.Screen name={Screens.HomeScreen} component={HomeScreen} />
+      <Stack.Screen name={Screens.CareGiverNotification} component={CareGiverNotification} />
       <Stack.Screen
         name={Screens.CaregiverBottomTab}
         component={CaregiverBottomTab}

@@ -1,3 +1,5 @@
+import Notification from "../../View/Screens/Home/Notification";
+
 // -----------------------SCREENS-------------------------------
 export enum Screens {
   //--------------Auth Screen --------------------
@@ -44,7 +46,9 @@ export enum Screens {
   PatientDetails='PatientDetails',
   NewAssignedShiftScreen='NewAssignedShiftScreen',
   UpcomingShiftScreen='UpcomingShiftScreen',
-  CaregiverEmergencyScreen='CaregiverEmergencyScreen'
+  CaregiverEmergencyScreen='CaregiverEmergencyScreen',
+  // -----------Notification-----------------
+  CareGiverNotification='CareGiverNotification',
 }
 
 export type ScreenParamList = {
@@ -92,4 +96,6 @@ export type ScreenParamList = {
   [Screens.NewAssignedShiftScreen]:undefined
   [Screens.UpcomingShiftScreen]:undefined
   [Screens.CaregiverEmergencyScreen]:undefined
+  // ------Notification------------
+  [Screens.CareGiverNotification]:undefined;
 };
