@@ -15,24 +15,26 @@ import {FontsVariant} from '../../Utils/fontsVariant';
 import {CustomImage} from './CustomImage';
 import {images} from '../../Utils/ImagePath';
 import {useNavigation} from '@react-navigation/native';
-import { BlankSpace } from './BlankSpace';
+import {BlankSpace} from './BlankSpace';
 
 type CommonHeaderPropType = {
   userName: string;
   isSearch?: boolean;
   onChatPress?: () => void;
   onBellPress?: () => void;
+  onIconPress?: () => void;
   image?: ImageSourcePropType;
-  hideChatIcon?: boolean
+  hideChatIcon?: boolean;
 };
 
 const DashboardHeader: React.FC<CommonHeaderPropType> = ({
   userName = 'Jane Deo',
   isSearch,
   onChatPress,
+  onIconPress,
   onBellPress,
   image,
-  hideChatIcon = false
+  hideChatIcon = false,
 }) => {
   const {hp, wp} = useResponsive();
   const Colors = useColor();
@@ -65,31 +67,40 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
         </View>
 
         {/* Icons and Profile Image */}
-        <View style={{flexDirection: 'row', alignItems: 'center', gap: wp(3), backgroundColor:'white',borderRadius:wp(7)}}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: wp(3),
+            backgroundColor: 'white',
+            borderRadius: wp(7),
+          }}>
           {/* Chat Icon */}
           <BlankSpace width={wp(2)} />
-          {!hideChatIcon && <TouchableOpacity onPress={onChatPress}>
-            <View>
-              <CustomImage
-                source={images.chaton}
-                height={wp(7)}
-                width={wp(7)}
-                resizeMode="contain"
-              />
-              {/* Purple dot */}
-              <View
-                style={{
-                  position: 'absolute',
-                  top: -2,
-                  right: -2,
-                  height: wp(2.5),
-                  width: wp(2.5),
-                  borderRadius: wp(1.25),
-                  backgroundColor: Colors.secondary_008,
-                }}
-              />
-            </View>
-          </TouchableOpacity>}
+          {!hideChatIcon && (
+            <TouchableOpacity onPress={onChatPress}>
+              <View>
+                <CustomImage
+                  source={images.chaton}
+                  height={wp(7)}
+                  width={wp(7)}
+                  resizeMode="contain"
+                />
+                {/* Purple dot */}
+                <View
+                  style={{
+                    position: 'absolute',
+                    top: -2,
+                    right: -2,
+                    height: wp(2.5),
+                    width: wp(2.5),
+                    borderRadius: wp(1.25),
+                    backgroundColor: Colors.secondary_008,
+                  }}
+                />
+              </View>
+            </TouchableOpacity>
+          )}
 
           {/* Bell Icon */}
           <TouchableOpacity onPress={onBellPress}>
@@ -115,7 +126,6 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
             </View>
           </TouchableOpacity>
 
-
           {/* Profile Image */}
           {/* <Image
             source={images.staticuser4}
@@ -125,13 +135,15 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
               borderRadius: wp(5),
             }}
           /> */}
-          <CustomImage
-            source={images.staticuser4}
-            resizeMode="contain"
-            height={wp(14)}
-            width={wp(14)}
-            style={{borderRadius: wp(5)}}
-          />
+          <TouchableOpacity onPress={onIconPress}>
+            <CustomImage
+              source={images.staticuser4}
+              resizeMode="contain"
+              height={wp(14)}
+              width={wp(14)}
+              style={{borderRadius: wp(5)}}
+            />
+          </TouchableOpacity>
         </View>
       </View>
 

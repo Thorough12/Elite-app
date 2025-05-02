@@ -24,7 +24,7 @@ import Notification from '../../View/Screens/Home/Notification';
 import AppointmentDetails from '../../View/Screens/Home/AppointmentDetails';
 import History from '../../View/Screens/Home/History';
 import Assesment from '../../View/Screens/Home/Assesment';
-import { HomeScreen } from '../../View/Screens/Caregiver /Home/HomeScreen';
+import {HomeScreen} from '../../View/Screens/Caregiver /Home/HomeScreen';
 import CaregiverBottomTab from './CaregiverBottomTab';
 import PatientDetails from '../../View/Screens/Caregiver /Home/PatientDetailsScreen';
 import NewAssignedShiftScreen from '../../View/Screens/Caregiver /Home/NewAssignedShiftScreen';
@@ -38,7 +38,7 @@ export const StackNavigation = (): JSX.Element => {
   // const isAuth: boolean = useAppSelector(state => selectAuthentication(state));
   return (
     <Stack.Navigator
-      initialRouteName={Screens.CaregiverBottomTab}
+      initialRouteName={Screens.Splash}
       screenOptions={{headerShown: false, animation: 'slide_from_right'}}>
       {/* -------------AUth----------------- */}
       <Stack.Screen name={Screens.Splash} component={Splash} />
@@ -86,13 +86,25 @@ export const StackNavigation = (): JSX.Element => {
         name={Screens.TermsAndCondition}
         component={TermsAndCondition}
       />
-    {/* --------------------Screen For Caregiver-------------------------- */}
-      <Stack.Screen name ={Screens.HomeScreen} component={HomeScreen}/>
-      <Stack.Screen name ={Screens.CaregiverBottomTab} component={CaregiverBottomTab}/>
-      <Stack.Screen name={Screens.PatientDetails} component={PatientDetails}/>
-      <Stack.Screen name={Screens.NewAssignedShiftScreen} component={NewAssignedShiftScreen}/>
-      <Stack.Screen name={Screens.UpcomingShiftScreen} component={UpcomingShiftScreen} />
-      <Stack.Screen name={Screens.CaregiverEmergencyScreen} component={CaregiverEmergencyScreen}/>
+      {/* --------------------Screen For Caregiver-------------------------- */}
+      <Stack.Screen name={Screens.HomeScreen} component={HomeScreen} />
+      <Stack.Screen
+        name={Screens.CaregiverBottomTab}
+        component={CaregiverBottomTab}
+      />
+      <Stack.Screen name={Screens.PatientDetails} component={PatientDetails} />
+      <Stack.Screen
+        name={Screens.NewAssignedShiftScreen}
+        component={NewAssignedShiftScreen}
+      />
+      <Stack.Screen
+        name={Screens.UpcomingShiftScreen}
+        component={UpcomingShiftScreen}
+      />
+      <Stack.Screen
+        name={Screens.CaregiverEmergencyScreen}
+        component={CaregiverEmergencyScreen}
+      />
     </Stack.Navigator>
   );
 };

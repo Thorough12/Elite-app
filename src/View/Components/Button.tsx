@@ -20,9 +20,10 @@ export enum ButtonVariant {
   defaultBackground = 'defaultBackground',
   Transparent = 'Transparent',
   grayBackground = 'grayBackground',
-  grayBackground1='grayBackground1',
+  grayBackground1 = 'grayBackground1',
   blueTransparent = 'blueTransparent',
-  whiteBackground = 'whiteBackground'
+  whiteBackground = 'whiteBackground',
+  deleteBackground = 'deleteBackground',
 }
 
 type ButtonPropType = {
@@ -54,6 +55,7 @@ export const Button: React.FC<PropsWithChildren<ButtonPropType>> = ({
   icon,
   rightIcon,
   style,
+
   titleSpacing,
   height,
   isButtonDisabled,
@@ -234,7 +236,7 @@ function getButtonVariantProperty(
         backgroundColor: colors.secondary_001,
         fontFamily: FontsVariant.FigtreeSemiBold,
       };
-      case ButtonVariant.grayBackground1:
+    case ButtonVariant.grayBackground1:
       return {
         color: colors.default_001,
         borderColor: colors.default_001,
@@ -242,11 +244,19 @@ function getButtonVariantProperty(
         backgroundColor: colors.secondary_001,
         fontFamily: FontsVariant.FigtreeSemiBold,
       };
-      case ButtonVariant.whiteBackground:
-        return{
-          color: colors.default_001,
-          backgroundColor: colors.secondary_001,
-          fontFamily: FontsVariant.FigtreeSemiBold,
-        }
+    case ButtonVariant.whiteBackground:
+      return {
+        color: colors.default_001,
+        backgroundColor: colors.secondary_001,
+        fontFamily: FontsVariant.FigtreeSemiBold,
+      };
+    case ButtonVariant.deleteBackground:
+      return {
+        color: '#E34F35',
+        borderColor: '#E34F35',
+        borderWidth: 1,
+        backgroundColor: colors.secondary_001,
+        fontFamily: FontsVariant.FigtreeSemiBold,
+      };
   }
 }

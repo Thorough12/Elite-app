@@ -1,5 +1,5 @@
 import {FlatList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import React from 'react';
+import React, {useState} from 'react';
 import Background from '../../Components/Background';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
@@ -23,7 +23,7 @@ const Support = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const {getSize} = useSize();
-  const styles = StyleSheet.create({});
+  const styles = StyleSheet.create({})
 
   const renderHeader = () => {
     return <CommonHeader title={'Support'} isBack={true} />;

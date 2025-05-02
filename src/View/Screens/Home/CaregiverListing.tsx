@@ -12,6 +12,7 @@ import {textSize} from '../../../Utils/textSize';
 import {FilterData} from '../../Components/Const';
 import {BlankSpace} from '../../Components/BlankSpace';
 import CaregiverListComp from '../../Components/CaregiverListComp';
+import CategoryListing from './CategoryListing';
 
 const CaregiverListing = () => {
   const {wp, hp} = useResponsive();
@@ -44,7 +45,6 @@ const CaregiverListing = () => {
               <>
                 <TouchableOpacity
                   onPress={() => setSelectedValue(item.id)}
-                  // eslint-disable-next-line react-native/no-inline-styles
                   style={{
                     marginLeft: wp(3),
                     borderWidth: wp(0.3),
@@ -84,7 +84,8 @@ const CaregiverListing = () => {
       <BlankSpace height={hp(18)} />
       {renderFilterCategory()}
       <BlankSpace height={hp(2)} />
-      <CaregiverListComp/>
+      {/* -------- {due to this the category is getting hidde}------ */}
+      <CaregiverListComp />
       <BlankSpace height={hp(10)} />
     </Defaultbackground>
   );

@@ -102,6 +102,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
         <DashboardHeader
           userName="Jane Deo"
           isSearch={true}
+          onIconPress={() => navigation.navigate(Screens.ProfileDetails)}
           onChatPress={() => navigation.navigate(Screens.Chat)}
           onBellPress={() => navigation.navigate(Screens.Notification)}
         />
@@ -340,7 +341,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
             color={Colors.secondary_006}
           />
           <TouchableOpacity
-            onPress={() => Alert.alert('hello test1')}
+            onPress={() => navigation.navigate(Screens.CaregiverListing)}
             style={{flexDirection: 'row'}}>
             <CustomText
               text={'View all'}

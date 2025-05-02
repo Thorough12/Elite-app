@@ -1,8 +1,15 @@
-import {StyleSheet, Text, View} from 'react-native';
+import {
+  StyleSheet,
+  View,
+  KeyboardAvoidingView,
+  Platform,
+  TouchableWithoutFeedback,
+  Keyboard,
+} from 'react-native';
 import React, {useState} from 'react';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
-import {useSize} from '../../../Utils/useSize';
+import {SizeType, useSize} from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
 import Background from '../../Components/Background';
 import {CustomText} from '../../Components/CustomText';
@@ -10,62 +17,116 @@ import {FontsVariant} from '../../../Utils/fontsVariant';
 import {textSize} from '../../../Utils/textSize';
 import {BlankSpace} from '../../Components/BlankSpace';
 import {InputField, InputVariant} from '../../Components/InputField';
-import {images} from '../../../Utils/ImagePath';
 import {produce} from 'immer';
+import {Button, ButtonVariant} from '../../Components/Button';
 
 const Help = () => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const {getSize} = useSize();
-  const styles = StyleSheet.create({});
+
   const [signInDetails, setSignInDetails] = useState<{
     help: string;
   }>({
     help: '',
   });
 
-  const renderHeader = () => {
-    return <CommonHeader title={'Help'} isBack={true} />;
-  };
-
-  const renderInputFields = () => {
-    return (
-      <View style={{alignSelf: 'center'}}>
-        <CustomText
-          text={
-            'If you are experiencing any issues,please let us know. We will try to solve them as soon as possible.'
-          }
-          fontFamily={FontsVariant.FigtreeRegular}
-          fontSize={textSize.small_3x}
-          color={Colors.secondary_004}
-          style={{width: wp(90), textAlign: 'center'}}
-        />
-        <BlankSpace height={hp(3)} />
-        <InputField
-          inputTextFont={FontsVariant.FigtreeRegular}
-          inputTextSize={textSize.small_2xl}
-          variant={InputVariant.SECONDARY}
-          placeHolder={'Enter your title here'}
-          keyboardType="default"
-          label={'Title'}
-          leftIcon={true}
-          onChangeText={txt =>
-            setSignInDetails(
-              produce(draft => {
-                draft.help = txt;
-              }),
-            )
-          }
-        />
-      </View>
-    );
-  };
-
   return (
     <Background isFullWidthEnabled={true}>
-      {renderHeader()}
-      <BlankSpace height={hp(8)} />
-      {renderInputFields()}
+      <CommonHeader title={'Help'} isBack={true} />
+
+      <KeyboardAvoidingView
+        style={{flex: 1}}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={hp(5)}>
+        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+          <View
+            style={{
+              flex: 1,
+              justifyContent: 'space-between',
+              paddingHorizontal: wp(5),
+              alignSelf:'center'
+            }}>
+            <View>
+              <BlankSpace height={hp(7)} />
+              <CustomText
+                text={
+                  'If you are experiencing any issues,please let us know. We will try to solve them as soon as possible.'
+                }
+                fontFamily={FontsVariant.FigtreeRegular}
+                fontSize={textSize.small_3x}
+                color={Colors.secondary_004}
+                style={{textAlign: 'center'}}
+              />
+              <BlankSpace height={hp(3)} />
+              <InputField
+                inputTextFont={FontsVariant.FigtreeRegular}
+                inputTextSize={textSize.small_2xl}
+                variant={InputVariant.SECONDARY}
+                placeHolder={'Enter your title here'}
+                keyboardType="default"
+                label={'Title'}
+                multiline={true}
+                leftIcon={true}
+                onChangeText={txt =>
+                  setSignInDetails(
+                    produce(draft => {
+                      draft.help = txt;
+                    }),
+                  )
+                }
+              />
+              <BlankSpace height={hp(2.5)} />
+              <InputField
+                height={hp(16)}
+                inputTextSize={textSize.small_3x}
+                variant={InputVariant.SECONDARY}
+                label={'Explain the problem'}
+                placeHolder={'Type your query here'}
+                keyboardType="default"
+                multiline={true}
+                textAlignVertical="top"
+                style={{paddingVertical: wp(4)}}
+                borderRadius={wp(2.5)}
+                onChangeText={txt =>
+                  setSignInDetails(
+                    produce(draft => {
+                      draft.help = txt;
+                    }),
+                  )
+                }
+              />
+            </View>
+
+            {/* Footer Section */}
+            <View style={{alignItems: 'center', paddingBottom: hp(3)}}>
+              <Button
+                titleSize={getSize(SizeType.small_4x)}
+                height={hp(6.9)}
+                width={wp(90)}
+                title={'Submit'}
+                onPress={() => console.log('testing')}
+                variant={ButtonVariant.defaultBackground}
+              />
+              <BlankSpace height={hp(2)} />
+              <CustomText
+                text={'You can contact us on this number'}
+                fontFamily={FontsVariant.FigtreeRegular}
+                fontSize={textSize.small_2xl}
+                color={Colors.secondary_003}
+              />
+              <BlankSpace height={hp(1.5)} />
+              <CustomText
+                text={'5485421365'}
+                fontFamily={FontsVariant.FigtreeSemiBold}
+                fontSize={textSize.small_4x}
+                color={Colors.default_001}
+                style={{textAlign: 'center'}}
+              />
+            </View>
+          </View>
+        </TouchableWithoutFeedback>
+      </KeyboardAvoidingView>
     </Background>
   );
 };

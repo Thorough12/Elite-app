@@ -5,7 +5,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React from 'react';
+import React, {useState} from 'react';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {
   ScreenParamList,
@@ -24,9 +24,12 @@ import {CustomImage} from '../../Components/CustomImage';
 import {images} from '../../../Utils/ImagePath';
 import {Button, ButtonVariant} from '../../Components/Button';
 
+import RBSheetWraper from '../../../Adapter/BottomSheet/RBSheetWraper';
+
 type Props = NativeStackScreenProps<ScreenParamList, Screens.ProfileDetails>;
 const ProfileDetails = () => {
   const {wp, hp} = useResponsive();
+  const [showProfileDelete, setShowProfileDelete] = useState<boolean>(false);
   const Colors = useColor();
   const {getSize} = useSize();
   const styles = StyleSheet.create({
@@ -291,7 +294,7 @@ const ProfileDetails = () => {
             height={hp(6.9)}
             width={wp(90)}
             title={'Delete Account'}
-            onPress={() => console.log('test1')}
+            onPress={() => setShowProfileDelete(true)}
             variant={ButtonVariant.defaultBackground}
           />
         </View>
@@ -312,6 +315,117 @@ const ProfileDetails = () => {
         <BlankSpace height={hp(11)} />
         {renderButton()}
       </ScrollView>
+
+      {/* <ConfirmationSheet
+        visible={showProfileDelete}
+        deleteView={false}
+        onClose={() => setShowProfileDelete(false)}
+        onConfirm={() => setShowProfileDelete(false)}
+        title="Delete"
+        message="Do you want to logout?"
+        icon={images.whitelogout}
+      /> */}
+      <RBSheetWraper
+        height={hp(30)}
+        visible={showProfileDelete}
+        onClose={() => setShowProfileDelete(false)}>
+        <View>
+          <TouchableOpacity
+            onPress={() => setShowProfileDelete(false)}
+            style={{
+              backgroundColor: '#F4EEFD',
+              height: wp(10),
+              width: wp(10),
+              position: 'absolute',
+              top: hp(2),
+              right: wp(5),
+              zIndex: 1,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: wp(50),
+            }}>
+            <CustomImage
+              source={images.cross}
+              resizeMode="contain"
+              height={wp(3.5)}
+              width={wp(3.5)}
+            />
+          </TouchableOpacity>
+
+          <View
+            style={{
+              backgroundColor: '#E34F3533',
+              height: wp(20),
+              width: wp(20),
+              alignSelf: 'center',
+              marginTop: hp(2),
+              borderRadius: wp(50),
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}>
+            <View
+              style={{
+                width: wp(15),
+                height: wp(15),
+                borderRadius: wp(9),
+                backgroundColor: '#E34F35',
+                justifyContent: 'center',
+                alignItems: 'center',
+                marginTop: hp(2),
+                bottom: hp(1),
+              }}>
+              <CustomImage
+                source={images.trashbin}
+                resizeMode="contain"
+                width={wp(8)}
+                height={wp(8)}
+              />
+            </View>
+          </View>
+          <CustomText
+            text={'Delete Account'}
+            fontSize={textSize.medium_3x}
+            color={'black'}
+            fontFamily={FontsVariant.FigtreeSemiBold}
+            style={{marginTop: hp(2), textAlign: 'center'}}
+          />
+          <BlankSpace height={hp(1)} />
+          <CustomText
+            text={'Do you want to delete?'}
+            fontSize={textSize.small_3x}
+            color={Colors.secondary_004}
+            fontFamily={FontsVariant.FigtreeRegular}
+            style={{textAlign: 'center'}}
+          />
+
+          <View
+            style={{
+              flexDirection: 'row',
+              alignSelf: 'center',
+              // alignItems/:'center',
+              // justifyContent: 'space-evenly',
+              gap: wp(3),
+              marginTop: hp(3),
+            }}>
+            <Button
+              title={'Yes'}
+              width={wp(35)}
+              height={hp(6)}
+              variant={ButtonVariant.deleteBackground}
+              onPress={() => setShowProfileDelete(false)}
+              titleSize={getSize(SizeType.small_4x)}
+            />
+            <Button
+              title={'No'}
+              width={wp(35)}
+              height={hp(6)}
+              variant={ButtonVariant.defaultBackground}
+              onPress={() => setShowProfileDelete(false)}
+              titleSize={getSize(SizeType.small_4x)}
+            />
+          </View>
+        </View>
+      </RBSheetWraper>
     </Background>
   );
 };

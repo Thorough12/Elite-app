@@ -14,6 +14,9 @@ export const images = {
     require('../Assets/Images/heartpatient.png') as ImageRequireSource,
   thumbsup: require('../Assets/Images/thumbsup.png') as ImageRequireSource,
   cross: require('../Assets/Images/cross.png') as ImageRequireSource,
+  trashbin: require('../Assets/Images/trashbin.png') as ImageRequireSource,
+  whitelogout:
+    require('../Assets/Images/whitelogout.png') as ImageRequireSource,
   rightarrow1:
     require('../Assets/Images/rightarrow1.png') as ImageRequireSource,
   clock: require('../Assets/Images/clock.png') as ImageRequireSource,

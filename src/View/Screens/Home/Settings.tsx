@@ -1,9 +1,9 @@
 import {FlatList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import React from 'react';
+import React, {useState} from 'react';
 import Background from '../../Components/Background';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
-import {useSize} from '../../../Utils/useSize';
+import {SizeType, useSize} from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
 import {BlankSpace} from '../../Components/BlankSpace';
 import {CustomImage} from '../../Components/CustomImage';
@@ -17,10 +17,17 @@ import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
+// import RBSheetWraper from '../../../Adapter/BottomSheet/RBSheetWraper';
+import ConfirmationSheet from '../../../Adapter/BottomSheet/RBSheetWraper';
+import RBSheetWrapper from '../../../Adapter/BottomSheet/RBSheetWraper';
+import { Button, ButtonVariant } from '../../Components/Button';
+// import LogoutSheet from '../../Components/LogoutSheet'; // ✅ Import the modal
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Settings>;
+
 const Settings = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
+  const [showLogoutModal, setShowLogoutModal] = useState<boolean>(false); // ✅ Modal state
   const Colors = useColor();
   const {getSize} = useSize();
 
@@ -131,7 +138,6 @@ const Settings = ({navigation}: Props): JSX.Element => {
           renderItem={({item}) => (
             <View style={{paddingHorizontal: wp(2), paddingVertical: wp(2)}}>
               <View style={styles.mainContainer}>
-                {/* Icon Bubble */}
                 <View style={styles.iconCircle}>
                   <CustomImage
                     source={item.icon}
@@ -141,7 +147,6 @@ const Settings = ({navigation}: Props): JSX.Element => {
                   />
                 </View>
                 <BlankSpace height={hp(0.5)} />
-                {/* Title Text */}
                 <View style={styles.itemText}>
                   <CustomText
                     text={item.title}
@@ -162,6 +167,8 @@ const Settings = ({navigation}: Props): JSX.Element => {
                         navigation.navigate(Screens.History);
                       } else if (item.id === 6) {
                         navigation.navigate(Screens.Assesment);
+                      } else if (item.id === 4) {
+                        setShowLogoutModal(true);
                       }
                     }}
                     style={{
@@ -206,6 +213,108 @@ const Settings = ({navigation}: Props): JSX.Element => {
       {renderProfileBar()}
       <BlankSpace height={hp(3)} />
       {renderTabs()}
+
+      <RBSheetWrapper
+        height={hp(30)}
+        visible={showLogoutModal}
+        onClose={() => setShowLogoutModal(false)}>
+        <View>
+          <TouchableOpacity
+            onPress={() => setShowLogoutModal(false)}
+            style={{
+              backgroundColor: '#F4EEFD',
+              height: wp(10),
+              width: wp(10),
+              position: 'absolute',
+              top: hp(2),
+              right: wp(5),
+              zIndex: 1,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: wp(50),
+            }}>
+            <CustomImage
+              source={images.cross}
+              resizeMode="contain"
+              height={wp(3.5)}
+              width={wp(3.5)}
+            />
+          </TouchableOpacity>
+
+          <View
+            style={{
+              backgroundColor: '#F4EEFD',
+              height: wp(20),
+              width: wp(20),
+              alignSelf: 'center',
+              marginTop: hp(2),
+              borderRadius: wp(50),
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}>
+            <View
+              style={{
+                width: wp(15),
+                height: wp(15),
+                borderRadius: wp(9),
+                backgroundColor: Colors.default_001,
+                justifyContent: 'center',
+                alignItems: 'center',
+                marginTop: hp(2),
+                bottom: hp(1),
+              }}>
+              <CustomImage
+                source={images.whitelogout}
+                resizeMode="contain"
+                width={wp(8)}
+                height={wp(8)}
+              />
+            </View>
+          </View>
+          <CustomText
+            text={'Logout'}
+            fontSize={textSize.medium_3x}
+            color={'black'}
+            fontFamily={FontsVariant.FigtreeSemiBold}
+            style={{marginTop: hp(2), textAlign: 'center'}}
+          />
+          <BlankSpace height={hp(1)} />
+          <CustomText
+            text={'Do you want to logout?'}
+            fontSize={textSize.small_3x}
+            color={Colors.secondary_004}
+            fontFamily={FontsVariant.FigtreeRegular}
+            style={{textAlign: 'center'}}
+          />
+
+          <View
+            style={{
+              flexDirection: 'row',
+              alignSelf: 'center',
+              // alignItems/:'center',
+              // justifyContent: 'space-evenly',
+              gap: wp(3),
+              marginTop: hp(3),
+            }}>
+            <Button
+              title={'Yes'}
+              width={wp(35)}
+              height={hp(6)}
+              variant={ButtonVariant.defaultBackground}
+              onPress={() => setShowLogoutModal(false)}
+              titleSize={getSize(SizeType.small_4x)}
+            />
+            <Button
+              title={'No'}
+              width={wp(35)}
+              height={hp(6)}
+              variant={ButtonVariant.blueTransparent}
+              onPress={() => setShowLogoutModal(false)}
+              titleSize={getSize(SizeType.small_4x)}
+            />
+          </View>
+        </View>
+      </RBSheetWrapper>
     </Background>
   );
 };
