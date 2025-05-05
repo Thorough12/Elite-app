@@ -56,6 +56,8 @@ export enum Screens {
 
   // --------------CaregiverServiceHistory-----------------
   VoiceNote='VoiceNote',
+
+  TrainingScreen='TrainingScreen'
 }
 
 export type ScreenParamList = {
@@ -113,4 +115,6 @@ export type ScreenParamList = {
 
   // --------------CaregiverServiceHistory-----------------
   [Screens.VoiceNote]:undefined;
+
+  [Screens.TrainingScreen]:undefined
 };

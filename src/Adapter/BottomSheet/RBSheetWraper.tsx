@@ -2,6 +2,7 @@ import React, {useEffect, useRef} from 'react';
 import {Dimensions, View, StyleSheet, ViewStyle} from 'react-native';
 import RBSheet from 'react-native-raw-bottom-sheet';
 import BlurWrapper from '../Blur/BlurWrapper';
+import {useColor} from '../../Model/Color/useColor';
 
 interface RBSheetWrapperProps {
   visible: boolean;
@@ -17,7 +18,7 @@ const RBSheetWrapper: React.FC<RBSheetWrapperProps> = ({
   height = Dimensions.get('window').height / 2,
 }) => {
   const refRBSheet = useRef<any>(null);
-
+  const Colors = useColor();
   useEffect(() => {
     if (visible) {
       refRBSheet.current?.open();
@@ -31,7 +32,10 @@ const RBSheetWrapper: React.FC<RBSheetWrapperProps> = ({
       {visible && (
         <BlurWrapper
           containerStyle={[StyleSheet.absoluteFill]}
-          blurStyle={StyleSheet.absoluteFill}
+          blurStyle={[
+            StyleSheet.absoluteFill,
+            {backgroundColor: Colors.secondary_053},
+          ]}
           blurType="light"
           blurAmount={20}
         />

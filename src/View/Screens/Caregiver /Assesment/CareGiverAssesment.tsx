@@ -16,7 +16,7 @@ const CareGiverAssesment = () => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const {getSize} = useSize();
-  const [selectedTab, setselectedTab] = useState<
+  const [selectedTab, setSelectedTab] = useState<
     'Recent' | 'Upcoming' | 'Completed'
   >('Recent');
 
@@ -64,7 +64,7 @@ const CareGiverAssesment = () => {
   });
 
   const handleTabPress = (tabName: 'Recent' | 'Upcomming' | 'Completed') => {
-    setselectedTab(tabName);
+    setSelectedTab(tabName);
   };
 
   const renderTopTab = () => {

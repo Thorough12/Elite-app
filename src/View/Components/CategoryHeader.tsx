@@ -1,4 +1,4 @@
-import {TouchableOpacity, View} from 'react-native';
+import {TouchableOpacity, View, ViewStyle} from 'react-native';
 import {CustomText} from './CustomText';
 import {textSize} from '../../Utils/textSize';
 import {FontsVariant} from '../../Utils/fontsVariant';
@@ -11,23 +11,25 @@ const CategoryHeader = ({
   renderComponent,
   hideViewAllBtn,
   headText,
-  onPressViewAll
+  onPressViewAll,
+  topContainerStyle
 }: {
   renderComponent: JSX.Element;
   hideViewAllBtn?: boolean;
   headText: string;
   onPressViewAll?:()=>void
+  topContainerStyle?:ViewStyle
 }) => {
   const Colors = useColor();
   const {wp, hp} = useResponsive();
   return (
     <View>
       <View
-        style={{
+        style={[{
           flexDirection: 'row',
           justifyContent: 'space-between',
           alignItems: 'center',
-        }}>
+        },topContainerStyle]}>
         <CustomText
           text={headText}
           fontSize={textSize.small_5x}
