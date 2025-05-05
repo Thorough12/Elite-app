@@ -33,6 +33,9 @@ import CaregiverEmergencyScreen from '../../View/Screens/Caregiver /Emergency/Ca
 import CaregiverAboutDetails from '../../View/Screens/Home/CaregiverAboutDetails';
 import Help from '../../View/Screens/Home/Help';
 import CareGiverNotification from '../../View/Screens/Caregiver /Notification/CareGiverNotification';
+import EvvDetailsScreen from '../../View/Screens/Caregiver /EVV/EvvDetailsScreen';
+import CareGiverAssesment from '../../View/Screens/Caregiver /Assesment/CareGiverAssesment';
+import VoiceNote from '../../View/Screens/Caregiver /CareGiverHistory/VoiceNote';
 const Stack = createNativeStackNavigator<ScreenParamList>();
 
 export const StackNavigation = (): JSX.Element => {
@@ -107,6 +110,17 @@ export const StackNavigation = (): JSX.Element => {
         name={Screens.CaregiverEmergencyScreen}
         component={CaregiverEmergencyScreen}
       />
+      <Stack.Screen
+        name={Screens.EvvDetailsScreen}
+        component={EvvDetailsScreen}
+      />
+      {/* ---------------------_Assesment--------------- */}
+      <Stack.Screen
+        name={Screens.CareGiverAssesment}
+        component={CareGiverAssesment}
+      />
+      {/* ----------------CaregiverServiceHistory-------------- */}
+      <Stack.Screen name={Screens.VoiceNote} component={VoiceNote} />
     </Stack.Navigator>
   );
 };

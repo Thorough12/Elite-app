@@ -1,4 +1,4 @@
-import Notification from "../../View/Screens/Home/Notification";
+
 
 // -----------------------SCREENS-------------------------------
 export enum Screens {
@@ -42,13 +42,20 @@ export enum Screens {
   EVV = 'EVV',
   // Assessment = 'Assessment',
   Training = 'Training',
-  CaregiverBottomTab='CaregiverBottomTab',
-  PatientDetails='PatientDetails',
-  NewAssignedShiftScreen='NewAssignedShiftScreen',
-  UpcomingShiftScreen='UpcomingShiftScreen',
-  CaregiverEmergencyScreen='CaregiverEmergencyScreen',
-  // -----------Notification-----------------
-  CareGiverNotification='CareGiverNotification',
+  CaregiverBottomTab = 'CaregiverBottomTab',
+  PatientDetails = 'PatientDetails',
+  NewAssignedShiftScreen = 'NewAssignedShiftScreen',
+  UpcomingShiftScreen = 'UpcomingShiftScreen',
+  CaregiverEmergencyScreen = 'CaregiverEmergencyScreen',
+  EvvDetailsScreen = 'EvvDetailsScreen',
+  // ----------------------Assesment---------------
+  CareGiverAssesment = 'CareGiverAssesment',
+   // -----------Notification-----------------
+   CareGiverNotification='CareGiverNotification',
+
+
+  // --------------CaregiverServiceHistory-----------------
+  VoiceNote='VoiceNote',
 }
 
 export type ScreenParamList = {
@@ -91,11 +98,19 @@ export type ScreenParamList = {
   [Screens.EVV]: undefined;
   // [Screens.Assessment]: undefined;
   [Screens.Training]: undefined;
-  [Screens.CaregiverBottomTab]:undefined
-  [Screens.PatientDetails]:undefined
-  [Screens.NewAssignedShiftScreen]:undefined
-  [Screens.UpcomingShiftScreen]:undefined
-  [Screens.CaregiverEmergencyScreen]:undefined
-  // ------Notification------------
-  [Screens.CareGiverNotification]:undefined;
+  [Screens.CaregiverBottomTab]: undefined;
+  [Screens.PatientDetails]: undefined;
+  [Screens.NewAssignedShiftScreen]: undefined;
+  [Screens.UpcomingShiftScreen]: undefined;
+  [Screens.CaregiverEmergencyScreen]: undefined;
+  [Screens.EvvDetailsScreen]: undefined;
+  // ---------------Assesment-------------
+  [Screens.CareGiverAssesment]: undefined;
+
+ // ------Notification------------
+ [Screens.CareGiverNotification]:undefined;
+
+
+  // --------------CaregiverServiceHistory-----------------
+  [Screens.VoiceNote]:undefined;
 };
