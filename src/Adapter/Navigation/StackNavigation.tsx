@@ -36,13 +36,15 @@ import CareGiverNotification from '../../View/Screens/Caregiver /Notification/Ca
 import EvvDetailsScreen from '../../View/Screens/Caregiver /EVV/EvvDetailsScreen';
 import CareGiverAssesment from '../../View/Screens/Caregiver /Assesment/CareGiverAssesment';
 import VoiceNote from '../../View/Screens/Caregiver /CareGiverHistory/VoiceNote';
+import CareGiverOpenShiftListing from '../../View/Screens/Caregiver /Notification/CareGiverOpenShiftListing';
+import WrittenNote from '../../View/Screens/Caregiver /CareGiverHistory/WrittenNote';
 const Stack = createNativeStackNavigator<ScreenParamList>();
 
 export const StackNavigation = (): JSX.Element => {
   // const isAuth: boolean = useAppSelector(state => selectAuthentication(state));
   return (
     <Stack.Navigator
-      initialRouteName={Screens.Splash}
+      initialRouteName={Screens.AppointmentDetails}
       screenOptions={{headerShown: false, animation: 'slide_from_right'}}>
       {/* -------------AUth----------------- */}
       <Stack.Screen name={Screens.Splash} component={Splash} />
@@ -92,7 +94,10 @@ export const StackNavigation = (): JSX.Element => {
       />
       {/* --------------------Screen For Caregiver-------------------------- */}
       <Stack.Screen name={Screens.HomeScreen} component={HomeScreen} />
-      <Stack.Screen name={Screens.CareGiverNotification} component={CareGiverNotification} />
+      <Stack.Screen
+        name={Screens.CareGiverNotification}
+        component={CareGiverNotification}
+      />
       <Stack.Screen
         name={Screens.CaregiverBottomTab}
         component={CaregiverBottomTab}
@@ -119,8 +124,14 @@ export const StackNavigation = (): JSX.Element => {
         name={Screens.CareGiverAssesment}
         component={CareGiverAssesment}
       />
+      {/* --------------------------------CaregiverNotification--------------------- */}
+      <Stack.Screen
+        name={Screens.CareGiverOpenShiftListing}
+        component={CareGiverOpenShiftListing}
+      />
       {/* ----------------CaregiverServiceHistory-------------- */}
       <Stack.Screen name={Screens.VoiceNote} component={VoiceNote} />
+      <Stack.Screen name={Screens.WrittenNote} component={WrittenNote} />
     </Stack.Navigator>
   );
 };

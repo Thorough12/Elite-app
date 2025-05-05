@@ -11,6 +11,8 @@ import {FontsVariant} from '../../../../Utils/fontsVariant';
 import {CustomImage} from '../../../Components/CustomImage';
 import {images} from '../../../../Utils/ImagePath';
 import OpenShiftComp from '../../../Components/OpenShiftComp';
+import {CustomText} from '../../../Components/CustomText';
+import CareGiverAcceptComp from '../../../Components/CareGiverAcceptComp';
 
 const General = () => {
   const {wp, hp} = useResponsive();
@@ -160,6 +162,7 @@ const General = () => {
   return (
     <View>
       <BlankSpace height={hp(2)} />
+
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{paddingBottom: hp(20)}}>
@@ -168,7 +171,19 @@ const General = () => {
             onYessPress={() => setShowOpenShift(true)}
           />
         ) : (
-          <OpenShiftComp />
+          <View>
+            <CustomText
+              text={'Today Mar 14, 2025'}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_3x}
+              color={Colors.secondary_004}
+            />
+            <BlankSpace height={hp(1.5)} />
+            <OpenShiftComp />
+
+            {/* -----This component will render when the accept button is pressed------- */}
+            {/* <CareGiverAcceptComp/> */}
+          </View>
         )}
         {/* <OpenShiftComp /> */}
 

@@ -1,10 +1,9 @@
-import {Dimensions, ScrollView, Text, View} from 'react-native';
+import {ScrollView, View} from 'react-native';
 import Defaultbackground from '../../../Components/Defaultbackground';
 import {BlankSpace} from '../../../Components/BlankSpace';
 import DashboardHeader from '../../../Components/DashboardHeader';
 import {useResponsive} from '../../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../../Model/Color/useColor';
-import LinearGradient from 'react-native-linear-gradient';
 import {CustomText} from '../../../Components/CustomText';
 import {textSize} from '../../../../Utils/textSize';
 import {FontsVariant} from '../../../../Utils/fontsVariant';
@@ -12,7 +11,6 @@ import {Button, ButtonVariant} from '../../../Components/Button';
 import {SizeType, useSize} from '../../../../Utils/useSize';
 import ClockInCard from '../../../Components/Caregiver/ClockInCard';
 import EmergencyCard from '../../../Components/Caregiver/EmergencyCard';
-import {CustomImage} from '../../../Components/CustomImage';
 import AppointmentCard from '../../../Components/Caregiver/AssignshiftCard';
 import Carousel from '../../../Components/Carousel';
 import CategoryHeader from '../../../Components/CategoryHeader';
@@ -23,39 +21,130 @@ import {useNavigation} from '@react-navigation/native';
 import {NavigationProp} from '../../../../Type/CommonTypes';
 import {Screens} from '../../../../Adapter/Navigation/screenTypes';
 import RBSheetWrapper from '../../../../Adapter/BottomSheet/RBSheetWraper';
-import {useState} from 'react';
+import {createRef, useState} from 'react';
 import {getHeightPercentage} from '../../../../Utils/PercentageCalculator';
+import {TextInput} from 'react-native-gesture-handler';
+import {produce} from 'immer';
 
 export const HomeScreen = () => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const navigation = useNavigation<NavigationProp>();
   const [modalVisible, setModalVisible] = useState(false);
-  const renderHeader = () => {
+
+  const TPIN_INPUTSIZE = 4;
+
+  const [tpin, setTpin] = useState<string[]>(Array(TPIN_INPUTSIZE).fill(''));
+  const [confirmTpin, setConfirmTpin] = useState<string[]>(
+    Array(TPIN_INPUTSIZE).fill(''),
+  );
+
+  const [inputRefs, setInputRefs] = useState(
+    Array(TPIN_INPUTSIZE * 2)
+      .fill('')
+      .map(() => createRef<TextInput>()),
+  );
+
+  const renderTPINInput = (isRetype: boolean) => {
+    const input_JSX: JSX.Element[] = [];
+
+    let curr_index = 0;
+    let max_limit: number = TPIN_INPUTSIZE;
+
+    //if retype tpin continue than
+    if (isRetype) {
+      curr_index = TPIN_INPUTSIZE;
+      max_limit = TPIN_INPUTSIZE * 2;
+    }
+
+    for (let i = curr_index; i < max_limit; i++) {
+      input_JSX.push(
+        <TextInput
+          // caretHidden={true}
+          ref={inputRefs[i]}
+          key={i}
+          maxLength={1}
+          value={!isRetype ? tpin[i] : confirmTpin[i - TPIN_INPUTSIZE]}
+          keyboardType="numeric"
+          placeholder="0"
+          textAlign="center"
+          multiline={true}
+          placeholderTextColor={Colors.secondary_004}
+          style={{
+            width: wp(13.2),
+            height: wp(13),
+            borderWidth: wp(0.2),
+            // borderBottomWidth: wp(0.5),
+            borderColor: '#D2CEDA',
+            borderRadius: wp(4),
+            backgroundColor: Colors.secondary_001,
+            color: Colors.secondary_002,
+            textAlign: 'center',
+            fontSize: textSize.medium_1x,
+            fontFamily: FontsVariant.FigtreeRegular,
+            marginLeft: i === 4 ? 0 : wp(2),
+          }}
+          onKeyPress={({nativeEvent: {key}}) => {
+            // update tpin
+            !isRetype
+              ? setTpin(
+                  produce(draft => {
+                    draft[i] = key === 'Backspace' ? '' : key;
+                    return draft;
+                  }),
+                )
+              : setConfirmTpin(
+                  produce(draft => {
+                    draft[i - TPIN_INPUTSIZE] = key === 'Backspace' ? '' : key;
+                    return draft;
+                  }),
+                );
+
+            //change focus of tpin
+            if (key === 'Backspace') {
+              inputRefs[i - 1]?.current?.focus();
+            } else {
+              inputRefs[i + 1]?.current?.focus();
+            }
+          }}
+        />,
+      );
+    }
     return (
-      <>
-        <DashboardHeader
-          userName="Jane Deo"
-          isSearch={true}
-          //   onChatPress={() => console.log('Chat tapped')}
-          onBellPress={() => navigation.navigate(Screens.CareGiverNotification)}
-          hideChatIcon
-        />
-      </>
+      <View
+        style={{
+          width: wp(60),
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignSelf: 'center',
+        }}>
+        {input_JSX}
+      </View>
     );
   };
+
+  const renderHeader = () => (
+    <DashboardHeader
+      userName="Jane Deo"
+      isSearch
+      onBellPress={() => navigation.navigate(Screens.CareGiverNotification)}
+      hideChatIcon
+    />
+  );
 
   return (
     <View style={{flex: 1}}>
       <Defaultbackground>
         {renderHeader()}
-
         <BlankSpace height={hp(2)} />
         <ScrollView
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{flexGrow: 1}}>
           <View style={{width: wp(90)}}>
-            <ClockInCard />
+            <ClockInCard
+              showClockModal={modalVisible}
+              setShowClockModal={setModalVisible}
+            />
             <BlankSpace height={hp(3)} />
             <EmergencyCard />
             <BlankSpace height={hp(3)} />
@@ -94,7 +183,6 @@ export const HomeScreen = () => {
                     <UpcomingSiftCard cardWidth={wp(80)} />
                   )}
                   itemWidth={wp(80)}
-                  // space={60}
                 />
               }
               onPressViewAll={() =>
@@ -112,7 +200,6 @@ export const HomeScreen = () => {
                     <CertificateCard cardWidth={wp(37)} />
                   )}
                   itemWidth={wp(37)}
-                  // space={60}
                 />
               }
             />
@@ -120,11 +207,40 @@ export const HomeScreen = () => {
           <BlankSpace height={hp(3)} />
         </ScrollView>
       </Defaultbackground>
+
       <RBSheetWrapper
         height={hp(30)}
         visible={modalVisible}
         onClose={() => setModalVisible(false)}>
-        <View style={{flex: 1, backgroundColor: 'red', width: '100%'}}></View>
+        <View>
+          <CustomText
+            text={'Enter Verification Code'}
+            fontFamily={FontsVariant.FigtreeSemiBold}
+            fontSize={textSize.medium_3x}
+            color={'black'}
+            style={{textAlign: 'center', marginTop: hp(2)}}
+          />
+          <BlankSpace height={hp(4)} />
+          <CustomText
+            text={'Verification code'}
+            fontFamily={FontsVariant.FigtreeSemiBold}
+            fontSize={textSize.small_4x}
+            color={Colors.secondary_003}
+            style={{textAlign: 'center'}}
+          />
+          <BlankSpace height={hp(1)} />
+          {renderTPINInput(true)}
+          <BlankSpace height={hp(3)} />
+          <Button
+            title={'Verify'}
+            width={wp(90)}
+            height={hp(6.9)}
+            variant={ButtonVariant.defaultBackground}
+            onPress={() => setModalVisible(false)}
+            titleSize={useSize().getSize(SizeType.small_4x)}
+            style={{alignSelf: 'center'}}
+          />
+        </View>
       </RBSheetWrapper>
     </View>
   );

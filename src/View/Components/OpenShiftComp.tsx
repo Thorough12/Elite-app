@@ -10,9 +10,12 @@ import {FontsVariant} from '../../Utils/fontsVariant';
 import {textSize} from '../../Utils/textSize';
 import {BlankSpace} from './BlankSpace';
 import {Button, ButtonVariant} from './Button';
+import {Screens} from '../../Adapter/Navigation/screenTypes';
+import {useNavigation} from '@react-navigation/native';
 
 const OpenShiftComp = () => {
   const {wp, hp} = useResponsive();
+  const navigation = useNavigation();
   const Colors = useColor();
   const {getSize} = useSize();
   const styles = StyleSheet.create({});
@@ -71,7 +74,7 @@ const OpenShiftComp = () => {
           width={wp(83)}
           style={{alignSelf: 'center', bottom: hp(1.8)}}
           title={'View Shift'}
-          onPress={() => console.log('test1')}
+          onPress={() => navigation.navigate(Screens.CareGiverOpenShiftListing)}
           variant={ButtonVariant.defaultBackground}
         />
       </View>

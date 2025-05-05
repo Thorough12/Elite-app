@@ -1,5 +1,12 @@
-import {FlatList, ScrollView, StyleSheet, Text, View} from 'react-native';
-import React from 'react';
+import {
+  FlatList,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import React, {useState} from 'react';
 import CommonHeader from '../../Components/CommonHeader';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
@@ -12,12 +19,62 @@ import {FontsVariant} from '../../../Utils/fontsVariant';
 import {textSize} from '../../../Utils/textSize';
 import {CarePlansdata} from '../../Components/Const';
 import {Button, ButtonVariant} from '../../Components/Button';
+import VoiceNoteComp from '../Caregiver /CareGiverHistory/VoiceNoteComp';
+import WrittenNoteComp from '../Caregiver /CareGiverHistory/WrittenNoteComp';
 
-const AppointmentDetails = () => {
+type VoiceAndNotePropTypes = {
+  isShowTab?: boolean;
+};
+
+const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
   const {wp, hp} = useResponsive();
+  const [selectedTab, setselectedTab] = useState<'Voice Note' | 'Written Note'>(
+    'Voice Note',
+  );
   const Colors = useColor();
   const {getSize} = useSize();
-  const styles = StyleSheet.create({});
+  const styles = StyleSheet.create({
+    tabContainer: {
+      marginTop: hp(4),
+      flexDirection: 'row',
+      backgroundColor: '#F4EEFD',
+      borderColor: Colors.secondary_043,
+      borderRadius: wp(8),
+      paddingVertical: hp(0.2),
+      alignSelf: 'center',
+      width: wp(95),
+      borderWidth: wp(0.4),
+      elevation: 5,
+      //   shadowColor: Colors.default_001,
+    },
+    tabButton: {
+      flex: 1,
+      paddingVertical: wp(3.5),
+      borderRadius: wp(7),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    activeTabButton: {
+      backgroundColor: '#a879ee',
+      width: wp(20),
+      marginLeft: wp(2),
+      marginRight: wp(2),
+      borderRadius: wp(7),
+      alignSelf: 'center',
+    },
+    tabText: {
+      color: Colors.default_001,
+      fontSize: textSize.small_4x,
+      fontFamily: FontsVariant.FigtreeSemiBold,
+    },
+    activeTabText: {
+      color: 'white',
+    },
+    contentContainer: {
+      paddingHorizontal: wp(5),
+      //   marginTop: hp(5),
+    },
+  });
 
   const renderHeader = () => {
     return (
@@ -278,6 +335,60 @@ const AppointmentDetails = () => {
       </View>
     );
   };
+
+  const handleTabPress = (tabName: 'Voice Note' | 'Written Note') => {
+    setselectedTab(tabName);
+  };
+
+  const renderTopTab = () => {
+    return (
+      <View style={styles.tabContainer}>
+        <TouchableOpacity
+          onPress={() => handleTabPress('Voice Note')}
+          style={[
+            styles.tabButton,
+            selectedTab === 'Voice Note' && styles.activeTabButton,
+          ]}>
+          <CustomText
+            text={'Voice Note'}
+            fontSize={textSize.small_3x}
+            style={[
+              styles.tabText,
+              selectedTab === 'Voice Note' && styles.activeTabText,
+            ]}
+          />
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          onPress={() => handleTabPress('Written Note')}
+          style={[
+            styles.tabButton,
+            selectedTab === 'Written Note' && styles.activeTabButton,
+          ]}>
+          <CustomText
+            text={'Past'}
+            fontSize={textSize.small_3x}
+            style={[
+              styles.tabText,
+              selectedTab === 'Written Note' && styles.activeTabText,
+            ]}
+          />
+        </TouchableOpacity>
+      </View>
+    );
+  };
+
+  const renderContent = () => {
+    switch (selectedTab) {
+      case 'Voice Note':
+        return <VoiceNoteComp />;
+      case 'Written Note':
+        return <WrittenNoteComp />;
+      default:
+        return null;
+    }
+  };
+
   return (
     <View style={{flex: 1}}>
       {renderHeader()}
@@ -286,9 +397,12 @@ const AppointmentDetails = () => {
       <BlankSpace height={hp(2)} />
       <ScrollView showsVerticalScrollIndicator={false}>
         {renderProfileBody()}
-        <BlankSpace height={hp(4)} />
-        {renderButton()}
-        <BlankSpace height={hp(5)} />
+        {/* <BlankSpace height={hp(4)} /> */}
+        {/* {renderButton()} */}
+        {renderTopTab()}
+        <BlankSpace height={hp(2)}/>
+        {renderContent()}
+        <BlankSpace height={hp(30)} />
       </ScrollView>
     </View>
   );

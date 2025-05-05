@@ -2,30 +2,43 @@ import {View, StyleSheet, TouchableOpacity} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import React from 'react';
 
-import { ColorObject } from '../../../Model/Color/ColorName';
-import { CustomImage } from '../CustomImage';
-import { BlankSpace } from '../BlankSpace';
-import { CustomText } from '../CustomText';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../Model/Color/useColor';
-import { SizeType, useSize } from '../../../Utils/useSize';
-import { textSize } from '../../../Utils/textSize';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { Button, ButtonVariant } from '../Button';
-import { useNavigation } from '@react-navigation/native';
-import { NavigationProp } from '../../../Type/CommonTypes';
-import { Screens } from '../../../Adapter/Navigation/screenTypes';
+import {ColorObject} from '../../../Model/Color/ColorName';
+import {CustomImage} from '../CustomImage';
+import {BlankSpace} from '../BlankSpace';
+import {CustomText} from '../CustomText';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../Model/Color/useColor';
+import {SizeType, useSize} from '../../../Utils/useSize';
+import {textSize} from '../../../Utils/textSize';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {Button, ButtonVariant} from '../Button';
+import {useNavigation} from '@react-navigation/native';
+import {NavigationProp} from '../../../Type/CommonTypes';
+import {Screens} from '../../../Adapter/Navigation/screenTypes';
 
-const AppointmentCard = ({cardWidth}:{cardWidth:number}) => {
+type AppointmentCardProps = {
+  cardWidth: number;
+  showModal: boolean;
+  setShowConfirmModal: (val: boolean) => void;
+};
+
+const AppointmentCard = ({
+  cardWidth,
+  showModal,
+  setShowConfirmModal,
+}: AppointmentCardProps) => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
   const {getSize} = useSize();
- const navigation = useNavigation<NavigationProp>()
+  const navigation = useNavigation<NavigationProp>();
   return (
-      <TouchableOpacity
-          activeOpacity={0.8}
-          onPress={() => {navigation.navigate(Screens.PatientDetails)}}style={[styles.cardContainer,{width:cardWidth}]}>
+    <TouchableOpacity
+      activeOpacity={0.8}
+      onPress={() => {
+        navigation.navigate(Screens.PatientDetails);
+      }}
+      style={[styles.cardContainer, {width: cardWidth}]}>
       <View style={styles.profileSection}>
         <View style={styles.profileRow}>
           <CustomImage
@@ -115,7 +128,7 @@ const AppointmentCard = ({cardWidth}:{cardWidth:number}) => {
             width={'95%'}
             title="Accept"
             variant={ButtonVariant.defaultBackground}
-            onPress={() => {}}
+            onPress={() => setShowConfirmModal(true)}
           />
         </View>
         <View style={styles.rejectButtonWrapper}>
@@ -145,7 +158,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       borderColor: Colors.default_001,
       borderLeftWidth: 4,
       overflow: 'hidden',
-      marginRight:15,
+      marginRight: 15,
     },
     profileSection: {
       position: 'relative',

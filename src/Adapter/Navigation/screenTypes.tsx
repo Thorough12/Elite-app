@@ -1,5 +1,3 @@
-
-
 // -----------------------SCREENS-------------------------------
 export enum Screens {
   //--------------Auth Screen --------------------
@@ -50,12 +48,14 @@ export enum Screens {
   EvvDetailsScreen = 'EvvDetailsScreen',
   // ----------------------Assesment---------------
   CareGiverAssesment = 'CareGiverAssesment',
-   // -----------Notification-----------------
-   CareGiverNotification='CareGiverNotification',
 
+  // -----------Notification-----------------
+  CareGiverNotification = 'CareGiverNotification',
+  CareGiverOpenShiftListing = 'CareGiverOpenShiftListing',
 
   // --------------CaregiverServiceHistory-----------------
-  VoiceNote='VoiceNote',
+  VoiceNote = 'VoiceNote',
+  WrittenNote = 'WrittenNote',
 }
 
 export type ScreenParamList = {
@@ -107,10 +107,11 @@ export type ScreenParamList = {
   // ---------------Assesment-------------
   [Screens.CareGiverAssesment]: undefined;
 
- // ------Notification------------
- [Screens.CareGiverNotification]:undefined;
-
+  // ------Notification------------
+  [Screens.CareGiverNotification]: {activeTab: string};
+  [Screens.CareGiverOpenShiftListing]: undefined;
 
   // --------------CaregiverServiceHistory-----------------
-  [Screens.VoiceNote]:undefined;
+  [Screens.VoiceNote]: undefined;
+  [Screens.WrittenNote]: undefined;
 };
