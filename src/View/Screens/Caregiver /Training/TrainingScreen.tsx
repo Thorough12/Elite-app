@@ -19,13 +19,19 @@ import {useState} from 'react';
 import TrainingCard from '../../../Components/Caregiver/TrainingCard';
 import CategoryHeader from '../../../Components/CategoryHeader';
 import Carousel from '../../../Components/Carousel';
+import {Button, ButtonVariant} from '../../../Components/Button';
+import {SizeType, useSize} from '../../../../Utils/useSize';
+import AllCourseCard from '../../../Components/Caregiver/AllCourseCard';
 
 const TrainingScreen = () => {
   const {hp, wp} = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
+  const {getSize} = useSize();
   const [searchText, setSearchText] = useState('');
   const [selectTopic, setSelectTopic] = useState('All');
+
+  console.log(hp(13), wp(20))
   return (
     <View style={styles.container}>
       <StatusBar
@@ -151,6 +157,21 @@ const TrainingScreen = () => {
             />
           }
         />
+
+       <CategoryHeader
+          topContainerStyle={{paddingHorizontal: wp(4)}}
+          headText={'All courses'}
+          renderComponent={
+            <FlatList
+            contentContainerStyle={{paddingHorizontal:wp(4)}}
+            data={[1,2,3]}
+            renderItem={({item})=>(
+              <AllCourseCard containerStyle={{marginBottom:wp(4)}}/>
+            )}
+          />
+          }
+        />
+       
       </ScrollView>
     </View>
   );
@@ -167,5 +188,13 @@ const makeStyles = (
     container: {
       backgroundColor: Colors.secondary_050,
       flex: 1,
+    },
+    content: {
+      flex: 2,
+    },
+    headerRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
     },
   });
