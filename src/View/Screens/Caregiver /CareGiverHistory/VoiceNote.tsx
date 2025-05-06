@@ -1,4 +1,4 @@
-import {StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, TouchableOpacity, View} from 'react-native';
 import React from 'react';
 import {useResponsive} from '../../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../../Model/Color/useColor';
@@ -19,11 +19,7 @@ const VoiceNote = () => {
   const styles = StyleSheet.create({});
 
   const renderHeader = () => {
-    return (
-      <>
-        <CommonHeader title={'Voice Note'} isBack={true} />
-      </>
-    );
+    return <CommonHeader title={'Voice Note'} isBack={true} />;
   };
 
   const renderVoiceSection = () => {
@@ -45,11 +41,106 @@ const VoiceNote = () => {
       </View>
     );
   };
+
+  const renderBottomControls = () => {
+    return (
+      <View
+        style={{
+          position: 'absolute',
+          bottom: hp(4),
+          width: '100%',
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          paddingHorizontal: wp(10),
+        }}>
+        <View style={{alignItems: 'center'}}>
+          <TouchableOpacity
+            style={{
+              width: wp(15),
+              height: wp(15),
+              borderRadius: wp(50),
+              backgroundColor: '#F1E9FF',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}>
+            <CustomImage
+              source={images.cross}
+              height={wp(5)}
+              width={wp(5)}
+              resizeMode="contain"
+            />
+          </TouchableOpacity>
+          <BlankSpace height={hp(1)} />
+          <CustomText
+            text="Stop"
+            fontFamily={FontsVariant.FigtreeRegular}
+            fontSize={textSize.small_1xl}
+            color={Colors.secondary_006}
+          />
+        </View>
+
+        <View style={{alignItems: 'center'}}>
+          <TouchableOpacity
+            style={{
+              width: wp(14),
+              height: wp(14),
+              borderRadius: wp(7),
+              backgroundColor: Colors.default_001,
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}>
+            <CustomImage
+              source={images.playpause}
+              height={wp(5)}
+              width={wp(5)}
+              resizeMode="contain"
+            />
+          </TouchableOpacity>
+          <BlankSpace height={hp(1)} />
+          <CustomText
+            text="Pause"
+            fontFamily={FontsVariant.FigtreeRegular}
+            fontSize={textSize.small_1xl}
+            color={Colors.secondary_006}
+          />
+        </View>
+
+        <View style={{alignItems: 'center'}}>
+          <TouchableOpacity
+            style={{
+              width: wp(15),
+              height: wp(15),
+              borderRadius: wp(50),
+              backgroundColor: '#F1E9FF',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}>
+            <CustomImage
+              source={images.tick}
+              height={wp(8)}
+              width={wp(8)}
+              resizeMode="contain"
+            />
+          </TouchableOpacity>
+          <BlankSpace height={hp(1)} />
+          <CustomText
+            text="Done"
+            fontFamily={FontsVariant.FigtreeRegular}
+            fontSize={textSize.small_1xl}
+            color={Colors.secondary_006}
+          />
+        </View>
+      </View>
+    );
+  };
+
   return (
-    <View>
+    <View style={{flex: 1}}>
       {renderHeader()}
       <BlankSpace height={hp(3)} />
       {renderVoiceSection()}
+      {renderBottomControls()}
     </View>
   );
 };

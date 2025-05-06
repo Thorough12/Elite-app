@@ -16,8 +16,8 @@ const CustomSwitch = ({ onToggeleMain }: CustomSwitch) => {
 
   const styles = StyleSheet.create({
     switchContainer: {
-      width: wp(12),
-      height: wp(7),
+      width: wp(15),
+      height: wp(8),
       borderRadius: wp(50),
       backgroundColor: Colors.secondary_001,
       justifyContent: 'center',
@@ -44,12 +44,12 @@ const CustomSwitch = ({ onToggeleMain }: CustomSwitch) => {
         styles.switchContainer,
         {
           backgroundColor: isEnabled
-            ? Colors.secondary_003
-            : Colors.secondary_007,
+            ? Colors.default_001
+            : Colors.secondary_003,
         },
       ]}>
       <Animated.View
-        style={[styles.thumb, { transform: [{ translateX: isEnabled ? 25 : 0 }] }]}
+        style={[styles.thumb, { transform: [{ translateX: isEnabled ? 34 : 0 }] }]}
       />
     </TouchableOpacity>
   );

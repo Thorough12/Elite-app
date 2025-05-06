@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import {FlatList, StyleSheet, TouchableOpacity} from 'react-native';
+import {FlatList, StyleSheet, TouchableOpacity, View} from 'react-native';
 import React, {useState} from 'react';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
@@ -34,7 +34,7 @@ const CaregiverListing = () => {
   };
   const renderFilterCategory = () => {
     return (
-      <>
+      <View style={{height:hp(7)}}>
         <FlatList
           showsHorizontalScrollIndicator={false}
           data={FilterData}
@@ -74,19 +74,19 @@ const CaregiverListing = () => {
             );
           }}
         />
-      </>
+      </View>
     );
   };
 
   return (
     <Defaultbackground isFullWidthEnabled={true}>
       {renderHeader()}
-      <BlankSpace height={hp(18)} />
+      <BlankSpace height={hp(17)} />
       {renderFilterCategory()}
-      <BlankSpace height={hp(2)} />
+      {/* <BlankSpace height={hp(2)} /> */}
       {/* -------- {due to this the category is getting hidde}------ */}
       <CaregiverListComp />
-      <BlankSpace height={hp(10)} />
+      {/* <BlankSpace height={hp(25)} /> */}
     </Defaultbackground>
   );
 };

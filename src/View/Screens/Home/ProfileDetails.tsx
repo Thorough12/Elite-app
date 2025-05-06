@@ -26,8 +26,12 @@ import {Button, ButtonVariant} from '../../Components/Button';
 
 import RBSheetWraper from '../../../Adapter/BottomSheet/RBSheetWraper';
 
+type ProfileDetailsforCareGiver = {
+  isCareGiver?: boolean;
+};
+
 type Props = NativeStackScreenProps<ScreenParamList, Screens.ProfileDetails>;
-const ProfileDetails = () => {
+const ProfileDetails = ({isCareGiver}: ProfileDetailsforCareGiver) => {
   const {wp, hp} = useResponsive();
   const [showProfileDelete, setShowProfileDelete] = useState<boolean>(false);
   const Colors = useColor();
@@ -75,7 +79,7 @@ const ProfileDetails = () => {
           style={{
             backgroundColor: Colors.default_001,
             borderRadius: wp(5),
-            height: wp(55),
+            height: isCareGiver ? wp(65) : wp(55),
             width: wp(90),
             alignSelf: 'center',
           }}>
@@ -101,50 +105,85 @@ const ProfileDetails = () => {
             color={Colors.secondary_001}
             style={{textAlign: 'center', bottom: hp(6)}}
           />
-          <View
-            style={{
-              borderColor: Colors.secondary_020,
-              borderWidth: wp(0.3),
-              backgroundColor: Colors.secondary_019,
-              height: wp(12),
-              width: wp(60),
-              borderRadius: wp(8),
-              alignSelf: 'center',
-              bottom: hp(4),
-              flexDirection: 'row',
-              alignItems: 'center',
-            }}>
+
+          {/* ---------view for caregiver-------- */}
+
+          {isCareGiver ? (
+            <View>
+              <CustomText
+                text={'Register pin'}
+                fontFamily={FontsVariant.FigtreeSemiBold}
+                fontSize={textSize.small_1x}
+                color={Colors.secondary_001}
+                style={{textAlign: 'center', bottom: hp(5)}}
+              />
+              <View
+                style={{
+                  width: wp(20),
+                  backgroundColor: '#8157C3',
+                  height: wp(10),
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  bottom: hp(4),
+                  alignSelf: 'center',
+                  borderRadius: wp(3),
+                  borderWidth: wp(0.8),
+                  borderColor: '#BB92FBE5',
+                }}>
+                <CustomText
+                  text={'508621'}
+                  fontFamily={FontsVariant.FigtreeSemiBold}
+                  fontSize={textSize.small_3x}
+                  color={Colors.secondary_001}
+                />
+              </View>
+              <BlankSpace height={hp(2)} />
+            </View>
+          ) : (
             <View
               style={{
-                borderRadius: wp(50),
-                backgroundColor: Colors.secondary_021,
-                height: wp(10),
-                width: wp(10),
+                borderColor: Colors.secondary_020,
+                borderWidth: wp(0.3),
+                backgroundColor: Colors.secondary_019,
+                height: wp(12),
+                width: wp(60),
+                borderRadius: wp(8),
+                alignSelf: 'center',
+                bottom: hp(4),
+                flexDirection: 'row',
                 alignItems: 'center',
-                justifyContent: 'center',
-                // top: hp(0.3),
-                marginLeft: wp(1),
               }}>
-              <CustomImage
-                source={images.email}
-                resizeMode="contain"
-                height={wp(5)}
-                width={wp(5)}
+              <View
+                style={{
+                  borderRadius: wp(50),
+                  backgroundColor: Colors.secondary_021,
+                  height: wp(10),
+                  width: wp(10),
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  // top: hp(0.3),
+                  marginLeft: wp(1),
+                }}>
+                <CustomImage
+                  source={images.email}
+                  resizeMode="contain"
+                  height={wp(5)}
+                  width={wp(5)}
+                />
+              </View>
+              <BlankSpace width={wp(5)} />
+              <CustomText
+                text={'janedoe@gmail.con'}
+                fontFamily={FontsVariant.FigtreeSemiBold}
+                fontSize={textSize.small_4x}
+                color={Colors.secondary_001}
               />
             </View>
-            <BlankSpace width={wp(5)} />
-            <CustomText
-              text={'janedoe@gmail.con'}
-              fontFamily={FontsVariant.FigtreeSemiBold}
-              fontSize={textSize.small_4x}
-              color={Colors.secondary_001}
-            />
-          </View>
+          )}
         </View>
       </>
     );
   };
-
   const renderProfileDetailsSection = () => {
     return (
       <>
@@ -284,6 +323,258 @@ const ProfileDetails = () => {
     );
   };
 
+  const renderCareGiverProfileDetailsSection = () => {
+    return (
+      <>
+        <View
+          style={{
+            backgroundColor: Colors.secondary_007,
+            width: wp(90),
+            height: wp(230),
+            borderRadius: wp(5),
+            borderWidth: wp(0.3),
+            borderColor: Colors.secondary_022,
+            alignSelf: 'center',
+          }}>
+          <View style={{paddingHorizontal: wp(5), marginTop: hp(1.5)}}>
+            <CustomText
+              text={'Personal Information'}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_3x}
+              color={Colors.secondary_003}
+            />
+          </View>
+          <View style={{paddingHorizontal: wp(5), marginTop: hp(2)}}>
+            <CustomText
+              text={'Date of Birth'}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_3x}
+              color={Colors.secondary_004}
+            />
+            <BlankSpace height={hp(1.5)} />
+            <CustomText
+              text={'10/04/1990'}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_003}
+            />
+          </View>
+          <BlankSpace height={hp(2)} />
+          <BlankSpace
+            height={wp(0.3)}
+            backgroundColor={Colors.secondary_018}
+            width={wp(89.4)}
+          />
+
+          <View style={{paddingHorizontal: wp(5), marginTop: hp(2)}}>
+            <CustomText
+              text={'Home address'}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_3x}
+              color={Colors.secondary_004}
+            />
+            <BlankSpace height={hp(1.5)} />
+            <CustomText
+              text={'Indore, Madhya pradesh'}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_003}
+            />
+          </View>
+          <BlankSpace height={hp(2)} />
+          <BlankSpace
+            height={wp(0.3)}
+            backgroundColor={Colors.secondary_018}
+            width={wp(89.4)}
+          />
+          <View style={{paddingHorizontal: wp(5), marginTop: hp(2)}}>
+            <CustomText
+              text={'Emmergency contact name '}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_3x}
+              color={Colors.secondary_004}
+            />
+            <BlankSpace height={hp(1.5)} />
+            <CustomText
+              text={'Mohny John'}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_003}
+            />
+          </View>
+          <BlankSpace height={hp(2)} />
+          <BlankSpace
+            height={wp(0.3)}
+            backgroundColor={Colors.secondary_018}
+            width={wp(89.4)}
+          />
+          <View style={{paddingHorizontal: wp(5), marginTop: hp(2)}}>
+            <CustomText
+              text={'Emmergency phone no.'}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_3x}
+              color={Colors.secondary_004}
+            />
+            <BlankSpace height={hp(1.5)} />
+            <CustomText
+              text={'2654125987'}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_003}
+            />
+          </View>
+          <BlankSpace height={hp(2)} />
+          <BlankSpace
+            height={wp(0.3)}
+            backgroundColor={Colors.secondary_018}
+            width={wp(89.4)}
+          />
+          <View style={{paddingHorizontal: wp(5), marginTop: hp(2)}}>
+            <CustomText
+              text={'Employment Status'}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_3x}
+              color={Colors.secondary_004}
+            />
+            <BlankSpace height={hp(1.5)} />
+            <CustomText
+              text={'Active'}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_003}
+            />
+          </View>
+          <BlankSpace height={hp(2)} />
+          <BlankSpace
+            height={wp(0.3)}
+            backgroundColor={Colors.secondary_018}
+            width={wp(89.4)}
+          />
+          <View style={{paddingHorizontal: wp(5), marginTop: hp(2)}}>
+            <CustomText
+              text={'Years of relevant experience'}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_3x}
+              color={Colors.secondary_004}
+            />
+            <BlankSpace height={hp(1.5)} />
+            <CustomText
+              text={'5 Years'}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_003}
+            />
+          </View>
+          <BlankSpace height={hp(1.5)} />
+          <BlankSpace
+            height={wp(0.3)}
+            backgroundColor={Colors.secondary_018}
+            width={wp(89.4)}
+          />
+          <View style={{paddingHorizontal: wp(5), marginTop: hp(2)}}>
+            <CustomText
+              text={'License Type'}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_3x}
+              color={Colors.secondary_004}
+            />
+            <BlankSpace height={hp(1.5)} />
+            <CustomText
+              text={'PCA'}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_003}
+            />
+          </View>
+          <BlankSpace height={hp(2)} />
+          <BlankSpace
+            height={wp(0.3)}
+            backgroundColor={Colors.secondary_018}
+            width={wp(89.4)}
+          />
+          <View style={{paddingHorizontal: wp(5), marginTop: hp(2)}}>
+            <CustomText
+              text={'License number'}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_3x}
+              color={Colors.secondary_004}
+            />
+            <BlankSpace height={hp(1.5)} />
+            <CustomText
+              text={'5421#854'}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_003}
+            />
+          </View>
+          <BlankSpace height={hp(2)} />
+          <BlankSpace
+            height={wp(0.3)}
+            backgroundColor={Colors.secondary_018}
+            width={wp(89.4)}
+          />
+          <View style={{paddingHorizontal: wp(5), marginTop: hp(2)}}>
+            <CustomText
+              text={'Employee ID'}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_3x}
+              color={Colors.secondary_004}
+            />
+            <BlankSpace height={hp(1.5)} />
+            <CustomText
+              text={'5421#854'}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_003}
+            />
+          </View>
+          <BlankSpace height={hp(2)} />
+          <BlankSpace
+            height={wp(0.3)}
+            backgroundColor={Colors.secondary_018}
+            width={wp(89.4)}
+          />
+          <View style={{paddingHorizontal: wp(5), marginTop: hp(2)}}>
+            <CustomText
+              text={'Role'}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_3x}
+              color={Colors.secondary_004}
+            />
+            <BlankSpace height={hp(1.5)} />
+            <CustomText
+              text={'Home Health Aides'}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_003}
+            />
+          </View>
+          <BlankSpace height={hp(2)} />
+          <BlankSpace
+            height={wp(0.3)}
+            backgroundColor={Colors.secondary_018}
+            width={wp(89.4)}
+          />
+          <View style={{paddingHorizontal: wp(5), marginTop: hp(2)}}>
+            <CustomText
+              text={'Social Security No.'}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_3x}
+              color={Colors.secondary_004}
+            />
+            <BlankSpace height={hp(1)} />
+            <CustomText
+              text={'52165'}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_003}
+            />
+          </View>
+        </View>
+      </>
+    );
+  };
+
   const renderButton = () => {
     return (
       <>
@@ -311,20 +602,13 @@ const ProfileDetails = () => {
       <ScrollView
         contentContainerStyle={{paddingHorizontal: wp(5)}}
         showsVerticalScrollIndicator={false}>
-        {renderProfileDetailsSection()}
+        {isCareGiver
+          ? renderCareGiverProfileDetailsSection()
+          : renderProfileDetailsSection()}
         <BlankSpace height={hp(11)} />
         {renderButton()}
       </ScrollView>
 
-      {/* <ConfirmationSheet
-        visible={showProfileDelete}
-        deleteView={false}
-        onClose={() => setShowProfileDelete(false)}
-        onConfirm={() => setShowProfileDelete(false)}
-        title="Delete"
-        message="Do you want to logout?"
-        icon={images.whitelogout}
-      /> */}
       <RBSheetWraper
         height={hp(30)}
         visible={showProfileDelete}

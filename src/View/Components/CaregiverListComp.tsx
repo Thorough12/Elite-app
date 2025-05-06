@@ -24,6 +24,7 @@ const CaregiverListComp = () => {
   return (
     <View style={{alignSelf: 'center'}}>
       <FlatList
+      contentContainerStyle={{paddingBottom:hp(35)}}
         showsVerticalScrollIndicator={false}
         data={CaregiverData1}
         renderItem={({item}) => {

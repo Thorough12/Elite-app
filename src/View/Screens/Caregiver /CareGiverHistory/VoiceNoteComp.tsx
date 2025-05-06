@@ -1,4 +1,4 @@
-import {StyleSheet, TouchableOpacity, View} from 'react-native';
+import {FlatList, StyleSheet, TouchableOpacity, View} from 'react-native';
 import React from 'react';
 import {useResponsive} from '../../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../../Model/Color/useColor';
@@ -11,16 +11,19 @@ import {CustomImage} from '../../../Components/CustomImage';
 import {images} from '../../../../Utils/ImagePath';
 import {BlankSpace} from '../../../Components/BlankSpace';
 import {Button, ButtonVariant} from '../../../Components/Button';
+import {useNavigation} from '@react-navigation/native';
+import {Screens} from '../../../../Adapter/Navigation/screenTypes';
 
 const voiceNotes = [
-  {id: 1, text: 'Inserting any fantasy text'},
-  {id: 2, text: 'Inserting any fantasy text'},
-  {id: 3, text: 'Inserting any fantasy text'},
-  {id: 4, text: 'Inserting any fantasy text'},
+  {id: 1, text: 'Inserting any fantasy text', icon: images.play},
+  {id: 2, text: 'Inserting any fantasy text', icon: images.pause},
+  {id: 3, text: 'Inserting any fantasy text', icon: images.play},
+  {id: 4, text: 'Inserting any fantasy text', icon: images.play},
 ];
 
 const VoiceNoteComp = () => {
   const {wp, hp} = useResponsive();
+  const navigation = useNavigation();
   const Colors = useColor();
   const {getSize} = useSize();
 
@@ -110,6 +113,7 @@ const VoiceNoteComp = () => {
             />
 
             <TouchableOpacity
+              onPress={() => navigation.navigate(Screens.VoiceNote)}
               style={{
                 width: 83,
                 height: 83,
@@ -146,15 +150,93 @@ const VoiceNoteComp = () => {
   };
 
   const renderSoundListing = () => {
-    return <>
-        
-    </>;
+    return (
+      <>
+        <View
+          style={{
+            backgroundColor: Colors.default_001,
+            borderTopLeftRadius: wp(3),
+            borderTopRightRadius: wp(3),
+            width: wp(90),
+            height: wp(10),
+            justifyContent: 'center',
+            alignSelf: 'center',
+          }}>
+          <CustomText
+            text={'Voice Note listing'}
+            fontFamily={FontsVariant.FigtreeRegular}
+            fontSize={textSize.small_4x}
+            color={Colors.secondary_001}
+            style={{marginLeft: wp(4)}}
+          />
+        </View>
+        <BlankSpace height={hp(1.5)} />
+        <FlatList
+          data={voiceNotes}
+          keyExtractor={item => item.id.toString()}
+          contentContainerStyle={{
+            paddingHorizontal: wp(5),
+            paddingBottom: hp(2),
+          }}
+          renderItem={({item}) => (
+            <View>
+              <LinearGradient
+                colors={['#F1E9FF', '#F7F2FF']}
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  backgroundColor: Colors.default_001,
+                  paddingVertical: hp(1.5),
+                  paddingHorizontal: wp(4),
+                  borderRadius: 15,
+                  marginBottom: hp(1.5),
+                }}>
+                <TouchableOpacity
+                  style={{
+                    width: wp(8),
+                    height: wp(8),
+                    borderRadius: wp(4),
+                    backgroundColor: '#9667E033',
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    marginRight: wp(3),
+                  }}>
+                  <CustomImage
+                    source={item.icon}
+                    height={wp(4.5)}
+                    width={wp(4.5)}
+                    resizeMode="contain"
+                  />
+                </TouchableOpacity>
+                <CustomText
+                  text={item.text}
+                  fontSize={textSize.small_2xl}
+                  fontFamily={FontsVariant.FigtreeSemiBold}
+                  color={Colors.secondary_006}
+                />
+              </LinearGradient>
+            </View>
+          )}
+        />
+
+        <View style={{alignSelf: 'center'}}>
+          <Button
+            titleSize={getSize(SizeType.small_5x)}
+            height={hp(6)}
+            width={wp(90)}
+            title={'Cancel'}
+            onPress={() => console.log('testw2e')}
+            variant={ButtonVariant.defaultBackground}
+          />
+        </View>
+      </>
+    );
   };
 
   return (
     <>
       {renderSoundBox()}
-
+      <BlankSpace height={hp(2)} />
       {renderSoundListing()}
     </>
   );

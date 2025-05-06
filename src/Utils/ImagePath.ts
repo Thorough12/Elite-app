@@ -9,6 +9,10 @@ export const images = {
   settingshistory:
     require('../Assets/Images/settingshistory.png') as ImageRequireSource,
   noteadd: require('../Assets/Images/noteadd.png') as ImageRequireSource,
+  playpause: require('../Assets/Images/playpause.png') as ImageRequireSource,
+  pause: require('../Assets/Images/pause.png') as ImageRequireSource,
+  play: require('../Assets/Images/play.png') as ImageRequireSource,
+  text: require('../Assets/Images/text.png') as ImageRequireSource,
   settingschecklist:
     require('../Assets/Images/settingschecklist.png') as ImageRequireSource,
   whitecalender:
@@ -40,7 +44,13 @@ export const images = {
   helathshield:
     require('../Assets/Images/healthshield.png') as ImageRequireSource,
   calender: require('../Assets/Images/calender.png') as ImageRequireSource,
+  shieldcheck:
+    require('../Assets/Images/shieldcheck.png') as ImageRequireSource,
+  person: require('../Assets/Images/person.png') as ImageRequireSource,
   whitealert: require('../Assets/Images/whitealert.png') as ImageRequireSource,
+  tick: require('../Assets/Images/tick.png') as ImageRequireSource,
+  uparrow: require('../Assets/Images/uparrow.png') as ImageRequireSource,
+  downarrow: require('../Assets/Images/downarrow.png') as ImageRequireSource,
   badge: require('../Assets/Images/badge.png') as ImageRequireSource,
   staticuser5:
     require('../Assets/Images/staticuser5.png') as ImageRequireSource,

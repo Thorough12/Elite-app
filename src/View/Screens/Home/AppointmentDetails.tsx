@@ -366,7 +366,7 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
             selectedTab === 'Written Note' && styles.activeTabButton,
           ]}>
           <CustomText
-            text={'Past'}
+            text={'Written Note'}
             fontSize={textSize.small_3x}
             style={[
               styles.tabText,
@@ -396,13 +396,21 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
       {renderProfileSection()}
       <BlankSpace height={hp(2)} />
       <ScrollView showsVerticalScrollIndicator={false}>
-        {renderProfileBody()}
-        {/* <BlankSpace height={hp(4)} /> */}
-        {/* {renderButton()} */}
-        {renderTopTab()}
-        <BlankSpace height={hp(2)}/>
-        {renderContent()}
-        <BlankSpace height={hp(30)} />
+        {isShowTab ? (
+          <>
+            {renderTopTab()}
+             <BlankSpace height={hp(2)}/>
+            {renderContent()}
+          </>
+        ) : (
+          renderProfileBody()
+        )}
+        {renderButton()}
+
+        {/* {renderTopTab()}
+        <BlankSpace height={hp(2)} />
+        {renderContent()} */}
+        <BlankSpace height={hp(5)} />
       </ScrollView>
     </View>
   );

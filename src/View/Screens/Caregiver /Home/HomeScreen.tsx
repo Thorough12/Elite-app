@@ -127,6 +127,7 @@ export const HomeScreen = () => {
     <DashboardHeader
       userName="Jane Deo"
       isSearch
+      onIconPress={() => navigation.navigate(Screens.ProfileDetails)}
       onBellPress={() => navigation.navigate(Screens.CareGiverNotification)}
       hideChatIcon
     />

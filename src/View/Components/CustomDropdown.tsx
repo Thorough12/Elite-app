@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {StyleSheet, View, Text} from 'react-native';
+import {StyleSheet, View, Text, ImageSourcePropType} from 'react-native';
 import {Dropdown} from 'react-native-element-dropdown';
 import {useResponsive} from '../../Controller/Styles/useResponsive';
 import {useSize} from '../../Utils/useSize';
@@ -18,6 +18,7 @@ type DropDownProp = {
   placeholder: string;
   data: {label: string; value: string}[];
   isRequired?: boolean;
+  leftIcon?: any;
 };
 
 // export const CustomDropdown: React.FC<InputProp>=({
@@ -29,6 +30,7 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
   placeholder,
   data,
   isRequired,
+  leftIcon,
 }) => {
   const {wp, hp} = useResponsive();
   const {getSize} = useSize();
@@ -43,9 +45,11 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
       height: hp(6),
       // backgroundColor: 'red',
       backgroundColor: Colors.secondary_001,
-      borderRadius: wp(3),
-      borderBottomWidth: wp(0.3),
-      borderBottomColor: Colors.secondary_003,
+      borderRadius: wp(8),
+      borderColor: '#D2CEDA',
+      borderWidth: wp(0.1),
+      // borderBottomWidth: wp(0.3),
+      // borderBottomColor: Colors.secondary_003,
       paddingHorizontal: wp(5),
       //   borderWidth: wp(0.3),
       //   borderColor: Colors.secondary_012,
@@ -68,18 +72,18 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
     placeholderStyle: {
       fontSize: textSize.small_4x,
       color: '#A1A1A1',
-      fontFamily: FontsVariant.InterRegular,
+      fontFamily: FontsVariant.FigtreeRegular,
       paddingLeft: wp(2),
     },
     selectedTextStyle: {
       fontSize: textSize.small_4x,
       color: Colors.secondary_002,
-      fontFamily: FontsVariant.InterRegular,
+      fontFamily: FontsVariant.FigtreeRegular,
       paddingLeft: wp(2),
       borderRadius: wp(10),
     },
     itemtextstyle: {
-      fontFamily: FontsVariant.InterRegular,
+      fontFamily: FontsVariant.FigtreeRegular,
       color: Colors.secondary_003,
       fontSize: wp(4),
     },
@@ -113,8 +117,8 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
         <CustomText
           text={label}
           fontSize={textSize.small_4x}
-          fontFamily={FontsVariant.InterMedium}
-          color={Colors.secondary_002}
+          fontFamily={FontsVariant.FigtreeSemiBold}
+          color={Colors.secondary_003}
           // style={{marginRight: wp(70)}}
           // style={{
           //   paddingHorizontal: wp(2),
@@ -125,7 +129,7 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
           <CustomText
             text={'*'}
             fontSize={textSize.small_4x}
-            fontFamily={FontsVariant.InterMedium}
+            fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_003}
           />
         )}
@@ -152,6 +156,17 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
         onChange={item => {
           setValue(item.value);
         }}
+        renderLeftIcon={() =>
+          leftIcon ? (
+            <CustomImage
+              source={leftIcon}
+              height={wp(5)}
+              width={wp(5)}
+              resizeMode="contain"
+              style={{marginRight: wp(2)}}
+            />
+          ) : null
+        }
         renderRightIcon={() => (
           <CustomImage
             source={isDropdownOpen ? images.uparrow : images.downarrow}
