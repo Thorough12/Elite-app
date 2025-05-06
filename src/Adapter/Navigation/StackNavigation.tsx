@@ -38,13 +38,14 @@ import CareGiverAssesment from '../../View/Screens/Caregiver /Assesment/CareGive
 import VoiceNote from '../../View/Screens/Caregiver /CareGiverHistory/VoiceNote';
 import CareGiverOpenShiftListing from '../../View/Screens/Caregiver /Notification/CareGiverOpenShiftListing';
 import WrittenNote from '../../View/Screens/Caregiver /CareGiverHistory/WrittenNote';
+import TrainingScreen from '../../View/Screens/Caregiver /Training/TrainingScreen';
 const Stack = createNativeStackNavigator<ScreenParamList>();
 
 export const StackNavigation = (): JSX.Element => {
   // const isAuth: boolean = useAppSelector(state => selectAuthentication(state));
   return (
     <Stack.Navigator
-      initialRouteName={Screens.AppointmentDetails}
+      initialRouteName={Screens.CaregiverBottomTab}
       screenOptions={{headerShown: false, animation: 'slide_from_right'}}>
       {/* -------------AUth----------------- */}
       <Stack.Screen name={Screens.Splash} component={Splash} />
@@ -132,6 +133,7 @@ export const StackNavigation = (): JSX.Element => {
       {/* ----------------CaregiverServiceHistory-------------- */}
       <Stack.Screen name={Screens.VoiceNote} component={VoiceNote} />
       <Stack.Screen name={Screens.WrittenNote} component={WrittenNote} />
+      <Stack.Screen name={Screens.TrainingScreen} component={TrainingScreen}/>
     </Stack.Navigator>
   );
 };

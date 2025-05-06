@@ -1,0 +1,171 @@
+import {
+  FlatList,
+  Image,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import {BlankSpace} from '../../../Components/BlankSpace';
+import {useResponsive} from '../../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../../Model/Color/useColor';
+import {ColorObject} from '../../../../Model/Color/ColorName';
+import {CustomText} from '../../../Components/CustomText';
+import {textSize} from '../../../../Utils/textSize';
+import {FontsVariant} from '../../../../Utils/fontsVariant';
+import {useState} from 'react';
+import TrainingCard from '../../../Components/Caregiver/TrainingCard';
+import CategoryHeader from '../../../Components/CategoryHeader';
+import Carousel from '../../../Components/Carousel';
+
+const TrainingScreen = () => {
+  const {hp, wp} = useResponsive();
+  const Colors = useColor();
+  const styles = makeStyles(Colors, hp, wp);
+  const [searchText, setSearchText] = useState('');
+  const [selectTopic, setSelectTopic] = useState('All');
+  return (
+    <View style={styles.container}>
+      <StatusBar
+        backgroundColor={Colors.secondary_050}
+        barStyle="dark-content"
+      />
+      <BlankSpace height={hp(2)} />
+      <View style={{paddingHorizontal: wp(4)}}>
+        <CustomText
+          text={'Medical Training Modules'}
+          fontSize={textSize.medium_3x}
+          fontFamily={FontsVariant.FigtreeMedium}
+          color={Colors.secondary_014}
+        />
+        <BlankSpace height={hp(2)} />
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            backgroundColor: '#fff',
+            borderWidth: wp(0.3),
+            borderColor: Colors.secondary_025,
+            borderRadius: 30,
+            paddingHorizontal: 10,
+            paddingVertical: 5,
+          }}>
+          <Image
+            source={require('../../../../Assets/Images/search.png')}
+            style={{width: 20, height: 20, margin: 10}}
+          />
+          <TextInput
+            style={{
+              flex: 1,
+              fontSize: 16,
+              color: '#FFFFFF',
+              fontWeight: '500',
+              fontFamily: FontsVariant.FigtreeMedium,
+            }}
+            placeholder="Search..."
+            placeholderTextColor={Colors.secondary_004}
+            value={searchText}
+            onChangeText={setSearchText}
+          />
+        </View>
+      </View>
+      <BlankSpace height={hp(2)} />
+      <View style={{paddingLeft: wp(4)}}>
+        <CustomText
+          text={'Topics'}
+          fontSize={textSize.small_5x}
+          fontFamily={FontsVariant.FigtreeMedium}
+          color={Colors.secondary_014}
+        />
+        <FlatList
+          showsHorizontalScrollIndicator={false}
+          data={[
+            'All',
+            'Bathing & Grooming',
+            'Dressing Assistance',
+            'Mobility Support',
+          ]}
+          horizontal
+          contentContainerStyle={{
+            paddingTop: hp(1.5),
+            gap: 5,
+            paddingRight: wp(4),
+          }}
+          renderItem={({item}) => {
+            const isSelected = selectTopic === item;
+            return (
+              <TouchableOpacity
+                onPress={() => setSelectTopic(item)}
+                style={{
+                  borderWidth: isSelected ? 0 : 1,
+                  borderRadius: 15,
+                  paddingHorizontal: wp(3),
+                  paddingVertical: hp(1),
+                  borderColor: 'rgba(150, 103, 224, 0.39)',
+                  backgroundColor: isSelected
+                    ? Colors.default_001
+                    : Colors.secondary_001,
+                }}>
+                <CustomText
+                  text={item}
+                  fontSize={textSize.small_2xl}
+                  fontFamily={FontsVariant.FigtreeMedium}
+                  color={
+                    isSelected ? Colors.secondary_001 : Colors.secondary_003
+                  }
+                />
+              </TouchableOpacity>
+            );
+          }}
+        />
+      </View>
+      <BlankSpace height={hp(2)} />
+      <ScrollView>
+        <CategoryHeader
+          topContainerStyle={{paddingHorizontal: wp(4)}}
+          headText={'Ongoing courses'}
+          renderComponent={
+            <Carousel
+              containerStyle={{paddingLeft: wp(4)}}
+              data={[1, 3, 4, 5]}
+              renderItem={({item}: {item: any}) => (
+                <TrainingCard itemWidth={wp(78)} />
+              )}
+              itemWidth={wp(78)}
+            />
+          }
+        />
+        <CategoryHeader
+          topContainerStyle={{paddingHorizontal: wp(4)}}
+          headText={'Popular courses'}
+          renderComponent={
+            <Carousel
+              containerStyle={{paddingLeft: wp(4)}}
+              data={[1, 3, 4, 5]}
+              renderItem={({item}: {item: any}) => (
+                <TrainingCard hideProgressBar itemWidth={wp(78)} />
+              )}
+              itemWidth={wp(78)}
+            />
+          }
+        />
+      </ScrollView>
+    </View>
+  );
+};
+
+export default TrainingScreen;
+
+const makeStyles = (
+  Colors: ColorObject,
+  hp: (i: number) => number,
+  wp: (i: number) => number,
+) =>
+  StyleSheet.create({
+    container: {
+      backgroundColor: Colors.secondary_050,
+      flex: 1,
+    },
+  });

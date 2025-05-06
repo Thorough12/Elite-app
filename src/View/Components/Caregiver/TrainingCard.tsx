@@ -1,0 +1,144 @@
+import React from 'react';
+import {View, StyleSheet, Image, TouchableOpacity} from 'react-native';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../Model/Color/useColor';
+import {CustomText} from '../CustomText';
+import {textSize} from '../../../Utils/textSize';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {SizeType, useSize} from '../../../Utils/useSize';
+import {Button, ButtonVariant} from '../Button';
+import {ColorObject} from '../../../Model/Color/ColorName';
+import {BlankSpace} from '../BlankSpace';
+import LinearGradient from 'react-native-linear-gradient';
+
+const TrainingCard = ({
+  itemWidth,
+  hideProgressBar = false,
+}: {
+  itemWidth?: number;
+  hideProgressBar?: boolean;
+}) => {
+  const {hp, wp} = useResponsive();
+  const Colors = useColor();
+  const {getSize} = useSize();
+  const cardWidth = itemWidth ?? wp(78);
+  const styles = makeStyles(Colors, hp, wp, cardWidth);
+
+  return (
+    <View style={[styles.card, {shadowColor: Colors.secondary_001}]}>
+      <Image
+        source={require('../../../Assets/Images/training_image.png')} // Replace with your actual image
+        style={[
+          styles.image,
+          {
+            width: cardWidth,
+            height: hp(20),
+            borderRadius: 30,
+          },
+        ]}
+        resizeMode="cover"
+      />
+
+      <View style={styles.content}>
+        <BlankSpace height={hp(2)} />
+        <View style={styles.headerRow}>
+          <CustomText
+            text="Safe Lifting Techniques"
+            fontSize={textSize.small_4x}
+            fontFamily={FontsVariant.FigtreeMedium}
+            color={Colors.secondary_003}
+          />
+
+          <Button
+            titleSize={getSize(SizeType.small_4x)}
+            height={hp(3.6)}
+            width={wp(20)}
+            title={'View'}
+            onPress={() => console.log('test1')}
+            variant={ButtonVariant.defaultBackground}
+          />
+        </View>
+        <BlankSpace height={hp(1)} />
+        <CustomText
+          text="It is a long established fact that a reader will be distracted."
+          fontSize={textSize.small_3x}
+          fontFamily={FontsVariant.FigtreeRegular}
+          color={Colors.secondary_004}
+        />
+        <BlankSpace height={hp(1.5)} />
+        {!hideProgressBar && (
+          <View style={styles.progressBarContainer}>
+            <View
+              style={[
+                styles.progressTrack,
+                {backgroundColor: 'rgba(224, 212, 243, 0.9)'},
+              ]}>
+              <LinearGradient
+                style={[styles.progressFill, {width: '33%'}]}
+                colors={[Colors.secondary_031, Colors.secondary_032]}
+              />
+            </View>
+            <BlankSpace height={hp(1)} />
+            <CustomText
+              text="Completed 2 modules of 6"
+              fontSize={textSize.small_2xl}
+              fontFamily={FontsVariant.FigtreeRegular}
+              color={Colors.secondary_004}
+              style={{alignSelf: 'center'}}
+            />
+          </View>
+        )}
+      </View>
+    </View>
+  );
+};
+
+const makeStyles = (Colors: ColorObject, hp: any, wp: any, cardWidth: number) =>
+  StyleSheet.create({
+    card: {
+      width: cardWidth,
+      alignItems: 'center',
+      marginRight: wp(2),
+    },
+    image: {
+      borderTopLeftRadius: 15,
+      borderTopRightRadius: 15,
+      zIndex: 999,
+    },
+    content: {
+      padding: 15,
+      borderBottomLeftRadius: 30,
+      borderBottomRightRadius: 30,
+      backgroundColor: 'white',
+      shadowOffset: {width: 0, height: 2},
+      shadowOpacity: 0.1,
+      shadowRadius: 5,
+      elevation: 5,
+      top: -20,
+      shadowColor: 'rgba(150, 103, 224, 0.6)',
+    },
+    headerRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+    },
+    viewButton: {
+      paddingHorizontal: 15,
+      paddingVertical: 6,
+      borderRadius: 20,
+    },
+    progressBarContainer: {
+      // marginTop: 10,
+    },
+    progressTrack: {
+      height: 15,
+      borderRadius: 8,
+      overflow: 'hidden',
+    },
+    progressFill: {
+      height: 15,
+      borderRadius: 8,
+    },
+  });
+
+export default TrainingCard;

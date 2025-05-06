@@ -18,6 +18,7 @@ import {HomeScreen} from '../../View/Screens/Caregiver /Home/HomeScreen';
 import CaregiverEmergencyScreen from '../../View/Screens/Caregiver /Emergency/CaregiverEmergencyScreen';
 import Settings from '../../View/Screens/Home/Settings';
 import EvvDetailsScreen from '../../View/Screens/Caregiver /EVV/EvvDetailsScreen';
+import TrainingScreen from '../../View/Screens/Caregiver /Training/TrainingScreen';
 
 const Bottom = createBottomTabNavigator();
 
@@ -159,7 +160,7 @@ const CaregiverBottomTab = () => {
       <Bottom.Screen name={Screens.Emergency} component={CaregiverEmergencyScreen} />
       <Bottom.Screen name={Screens.EVV} component={EvvDetailsScreen} />
       {/* <Bottom.Screen name={Screens.Assessment} component={HomeScreen} /> */}
-      <Bottom.Screen name={Screens.Training} component={HomeScreen} />
+      <Bottom.Screen name={Screens.Training} component={TrainingScreen} />
       <Bottom.Screen name={Screens.Settings} component={Settings} />
     </Bottom.Navigator>
   );
