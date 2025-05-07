@@ -27,6 +27,7 @@ const Past = () => {
         renderItem={({item}) => {
           return (
             <>
+            {/* <CustomText text={'Recent Complete Service'}/> */}
               <View
                 style={{
                   width: wp(90),

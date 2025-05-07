@@ -25,7 +25,7 @@ const Help = () => {
   const Colors = useColor();
   const {getSize} = useSize();
 
-  const [signInDetails, setSignInDetails] = useState<{
+  const [showHelp, setShowHelp] = useState<{
     help: string;
   }>({
     help: '',
@@ -69,7 +69,7 @@ const Help = () => {
                 multiline={true}
                 leftIcon={true}
                 onChangeText={txt =>
-                  setSignInDetails(
+                  setShowHelp(
                     produce(draft => {
                       draft.help = txt;
                     }),
@@ -89,7 +89,7 @@ const Help = () => {
                 style={{paddingVertical: wp(4)}}
                 borderRadius={wp(2.5)}
                 onChangeText={txt =>
-                  setSignInDetails(
+                  setShowHelp(
                     produce(draft => {
                       draft.help = txt;
                     }),

@@ -7,30 +7,29 @@ import {
   Dimensions,
 } from 'react-native';
 
-import { textSize } from '../../../Utils/textSize';
-import { CustomText } from '../CustomText';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { useColor } from '../../../Model/Color/useColor';
+import {textSize} from '../../../Utils/textSize';
+import {CustomText} from '../CustomText';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {useColor} from '../../../Model/Color/useColor';
 import RoundCheckBox from '../RoundCheckBox';
-import { BlankSpace } from '../BlankSpace';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { ColorObject } from '../../../Model/Color/ColorName';
+import {BlankSpace} from '../BlankSpace';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {ColorObject} from '../../../Model/Color/ColorName';
 
 const data = [
-  { id: 1, title: 'Bathing & Grooming', day: 'Monday & Friday' },
-  { id: 2, title: 'Light Housekeeping', day: 'Monday & Friday' },
-  { id: 3, title: 'Dressing', day: 'Monday & Friday' },
-  { id: 4, title: 'Ambulatory Assistance', day: 'Monday & Friday' },
-  { id: 5, title: 'Transfer', day: 'Daily' },
-  { id: 6, title: 'Meal Prep', day: 'Monday & Friday' },
-  { id: 7, title: 'Bathing & Grooming', day: 'Monday & Friday' },
+  {id: 1, title: 'Bathing & Grooming', day: 'Monday & Friday'},
+  {id: 2, title: 'Light Housekeeping', day: 'Monday & Friday'},
+  {id: 3, title: 'Dressing', day: 'Monday & Friday'},
+  {id: 4, title: 'Ambulatory Assistance', day: 'Monday & Friday'},
+  {id: 5, title: 'Transfer', day: 'Daily'},
+  {id: 6, title: 'Meal Prep', day: 'Monday & Friday'},
+  {id: 7, title: 'Bathing & Grooming', day: 'Monday & Friday'},
 ];
 
-const CarePlans = ( {disable = false} :{disable:boolean}) => {
-
-    const Colors = useColor();
-    const {wp,hp} = useResponsive();
-    const styles = makeStyleSheet(Colors,wp,hp)
+const CarePlans = ({disable = false}: {disable?: boolean}) => {
+  const Colors = useColor();
+  const {wp, hp} = useResponsive();
+  const styles = makeStyleSheet(Colors, wp, hp);
   return (
     <View style={styles.cardWrapper}>
       <View style={styles.cardHeader}>
@@ -45,20 +44,20 @@ const CarePlans = ( {disable = false} :{disable:boolean}) => {
       <View style={styles.cardBody}>
         <FlatList
           data={data}
-          keyExtractor={(item) => item.id.toString()}
+          keyExtractor={item => item.id.toString()}
           numColumns={2}
           showsVerticalScrollIndicator={false}
-          renderItem={({ item }) => (
-            <TouchableOpacity 
-            
-            style={styles.cardItem}>
-             {!disable && <RoundCheckBox
-                selected={true}
-                onPress={() => {}}
-                style={styles.checkBox}
-              />} 
+          renderItem={({item}) => (
+            <TouchableOpacity style={styles.cardItem}>
+              {!disable && (
+                <RoundCheckBox
+                  selected={true}
+                  onPress={() => {}}
+                  style={styles.checkBox}
+                />
+              )}
               <View style={styles.itemContent}>
-              {disable &&<View style={styles.dot} />}
+                {disable && <View style={styles.dot} />}
                 <View>
                   <CustomText
                     text={item.title}
@@ -83,49 +82,54 @@ const CarePlans = ( {disable = false} :{disable:boolean}) => {
   );
 };
 
-const makeStyleSheet = (Colors:ColorObject, wp:(i:number)=> number , hp:(i:number)=> number) => StyleSheet.create({
-  cardWrapper: {
-    borderRadius: 10,
-    overflow: 'hidden',
-  },
-  cardHeader: {
-    backgroundColor: Colors.default_001,
-    paddingHorizontal: 18,
-    paddingVertical: 15,
-  },
-  cardBody: {
-    backgroundColor: '#F1E9FF',
-    paddingHorizontal: 6,
-    paddingVertical: 5,
-  },
-  columnWrapper: {
-    justifyContent: 'space-between',
-  },
-  cardItem: {
-    width: (wp(85)) / 2, // Adjusted for padding/margins
-    borderRadius: wp(2),
-    borderWidth: 1,
-    borderColor: '#EAE2F9',
-    margin: 3,
-    padding: 10,
-    position: 'relative',
-  },
-  checkBox: {
-    position: 'absolute',
-    top: -5,
-    right: -5,
-  },
-  itemContent: {
-    flexDirection: 'row',
-  },
-  dot: {
-    backgroundColor: Colors.default_001,
-    width: wp(2),
-    height: wp(2),
-    borderRadius: wp(2) / 2,
-    marginRight: 5,
-    marginTop: 3,
-  },
-});
+const makeStyleSheet = (
+  Colors: ColorObject,
+  wp: (i: number) => number,
+  hp: (i: number) => number,
+) =>
+  StyleSheet.create({
+    cardWrapper: {
+      borderRadius: 10,
+      overflow: 'hidden',
+    },
+    cardHeader: {
+      backgroundColor: Colors.default_001,
+      paddingHorizontal: 18,
+      paddingVertical: 15,
+    },
+    cardBody: {
+      backgroundColor: '#F1E9FF',
+      paddingHorizontal: 6,
+      paddingVertical: 5,
+    },
+    columnWrapper: {
+      justifyContent: 'space-between',
+    },
+    cardItem: {
+      width: wp(85) / 2, // Adjusted for padding/margins
+      borderRadius: wp(2),
+      borderWidth: 1,
+      borderColor: '#EAE2F9',
+      margin: 3,
+      padding: 10,
+      position: 'relative',
+    },
+    checkBox: {
+      position: 'absolute',
+      top: -5,
+      right: -5,
+    },
+    itemContent: {
+      flexDirection: 'row',
+    },
+    dot: {
+      backgroundColor: Colors.default_001,
+      width: wp(2),
+      height: wp(2),
+      borderRadius: wp(2) / 2,
+      marginRight: 5,
+      marginTop: 3,
+    },
+  });
 
 export default CarePlans;
