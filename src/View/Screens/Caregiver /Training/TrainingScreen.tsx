@@ -1,4 +1,5 @@
 import {
+  Animated,
   FlatList,
   Image,
   ScrollView,
@@ -15,23 +16,39 @@ import {ColorObject} from '../../../../Model/Color/ColorName';
 import {CustomText} from '../../../Components/CustomText';
 import {textSize} from '../../../../Utils/textSize';
 import {FontsVariant} from '../../../../Utils/fontsVariant';
-import {useState} from 'react';
+import {useRef, useState} from 'react';
 import TrainingCard from '../../../Components/Caregiver/TrainingCard';
 import CategoryHeader from '../../../Components/CategoryHeader';
 import Carousel from '../../../Components/Carousel';
 import {Button, ButtonVariant} from '../../../Components/Button';
 import {SizeType, useSize} from '../../../../Utils/useSize';
 import AllCourseCard from '../../../Components/Caregiver/AllCourseCard';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../../Type/CommonTypes';
+import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 
 const TrainingScreen = () => {
   const {hp, wp} = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
-  const {getSize} = useSize();
+  const navigation = useNavigation<NavigationProp>();
+  
   const [searchText, setSearchText] = useState('');
   const [selectTopic, setSelectTopic] = useState('All');
 
-  console.log(hp(13), wp(20))
+  const scrollY = useRef(new Animated.Value(0)).current;
+
+  const topicHeight = scrollY.interpolate({
+    inputRange: [0, 50],
+    outputRange: [hp(10), 0], // adjust height to match content
+    extrapolate: 'clamp',
+  });
+  
+  const topicOpacity = scrollY.interpolate({
+    inputRange: [0, 50],
+    outputRange: [1, 0],
+    extrapolate: 'clamp',
+  });
   return (
     <View style={styles.container}>
       <StatusBar
@@ -77,8 +94,14 @@ const TrainingScreen = () => {
           />
         </View>
       </View>
-      <BlankSpace height={hp(2)} />
-      <View style={{paddingLeft: wp(4)}}>
+      <Animated.View
+         style={{
+          height: topicHeight,
+          opacity: topicOpacity,
+          overflow: 'hidden',
+          paddingLeft:wp(4),
+        }}>
+        <BlankSpace height={hp(2)} />
         <CustomText
           text={'Topics'}
           fontSize={textSize.small_5x}
@@ -99,6 +122,7 @@ const TrainingScreen = () => {
             gap: 5,
             paddingRight: wp(4),
           }}
+          keyExtractor={(item) => item}
           renderItem={({item}) => {
             const isSelected = selectTopic === item;
             return (
@@ -126,9 +150,15 @@ const TrainingScreen = () => {
             );
           }}
         />
-      </View>
+      </Animated.View>
       <BlankSpace height={hp(2)} />
-      <ScrollView>
+      <Animated.ScrollView
+      showsVerticalScrollIndicator={false}
+        onScroll={Animated.event(
+          [{nativeEvent: {contentOffset: {y: scrollY}}}],
+          {useNativeDriver: false}
+        )}
+        scrollEventThrottle={16}>
         <CategoryHeader
           topContainerStyle={{paddingHorizontal: wp(4)}}
           headText={'Ongoing courses'}
@@ -166,13 +196,15 @@ const TrainingScreen = () => {
             contentContainerStyle={{paddingHorizontal:wp(4)}}
             data={[1,2,3]}
             renderItem={({item})=>(
-              <AllCourseCard containerStyle={{marginBottom:wp(4)}}/>
+              <AllCourseCard 
+              onPress={()=>navigation.navigate(Screens.TrainingDetailsScreen)}
+              containerStyle={{marginBottom:wp(4)}}/>
             )}
           />
           }
         />
        
-      </ScrollView>
+       </Animated.ScrollView>
     </View>
   );
 };
@@ -189,12 +221,5 @@ const makeStyles = (
       backgroundColor: Colors.secondary_050,
       flex: 1,
     },
-    content: {
-      flex: 2,
-    },
-    headerRow: {
-      flexDirection: 'row',
-      justifyContent: 'space-between',
-      alignItems: 'center',
-    },
+  
   });

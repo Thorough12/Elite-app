@@ -1,4 +1,4 @@
-import {Image, StyleSheet, View, ViewStyle} from 'react-native';
+import {Image, StyleSheet, TouchableOpacity, View, ViewStyle} from 'react-native';
 import {CustomText} from '../CustomText';
 import {BlankSpace} from '../BlankSpace';
 import {textSize} from '../../../Utils/textSize';
@@ -7,12 +7,13 @@ import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
 import {ColorObject} from '../../../Model/Color/ColorName';
 
-const AllCourseCard = ({containerStyle}:{containerStyle:ViewStyle}) => {
+const AllCourseCard = ({containerStyle,onPress}:{containerStyle:ViewStyle,onPress?:()=>void}) => {
   const {hp, wp} = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
   return (
-    <View
+    <TouchableOpacity
+    onPress={onPress}
       style={[{
         flexDirection: 'row',
         flex: 1,
@@ -65,7 +66,7 @@ const AllCourseCard = ({containerStyle}:{containerStyle:ViewStyle}) => {
           color={Colors.secondary_004}
         />
       </View>
-    </View>
+    </TouchableOpacity>
   );
 };
 

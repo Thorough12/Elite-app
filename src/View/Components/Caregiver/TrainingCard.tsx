@@ -10,6 +10,9 @@ import {Button, ButtonVariant} from '../Button';
 import {ColorObject} from '../../../Model/Color/ColorName';
 import {BlankSpace} from '../BlankSpace';
 import LinearGradient from 'react-native-linear-gradient';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../Type/CommonTypes';
+import { Screens } from '../../../Adapter/Navigation/screenTypes';
 
 const TrainingCard = ({
   itemWidth,
@@ -23,7 +26,7 @@ const TrainingCard = ({
   const {getSize} = useSize();
   const cardWidth = itemWidth ?? wp(78);
   const styles = makeStyles(Colors, hp, wp, cardWidth);
-
+  const navigation = useNavigation<NavigationProp>();
   return (
     <View style={[styles.card, {shadowColor: Colors.secondary_001}]}>
       <Image
@@ -54,7 +57,7 @@ const TrainingCard = ({
             height={hp(3.6)}
             width={wp(20)}
             title={'View'}
-            onPress={() => console.log('test1')}
+            onPress={() => navigation.navigate(Screens.TrainingDetailsScreen)}
             variant={ButtonVariant.defaultBackground}
           />
         </View>

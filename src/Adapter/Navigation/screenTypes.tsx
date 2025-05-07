@@ -58,7 +58,8 @@ export enum Screens {
   WrittenNote = 'WrittenNote',
  
 
-  TrainingScreen='TrainingScreen'
+  TrainingScreen='TrainingScreen',
+  TrainingDetailsScreen='TrainingDetailsScreen'
 }
 
 export type ScreenParamList = {
@@ -120,4 +121,5 @@ export type ScreenParamList = {
 
 
   [Screens.TrainingScreen]:undefined
+  [Screens.TrainingDetailsScreen]:undefined
 };

@@ -53,6 +53,7 @@ export enum ColorName {
   secondary_051 = 'secondary_051',
   secondary_052 = 'secondary_052',
   secondary_053 = 'secondary_053',
+  secondary_054 = 'secondary_054',
 }
 
 export type ColorObject = {[key in ColorName]: string};
