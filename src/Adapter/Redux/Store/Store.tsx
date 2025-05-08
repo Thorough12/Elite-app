@@ -2,8 +2,8 @@ import {combineReducers, configureStore, Reducer} from '@reduxjs/toolkit';
 import themeReducer from '../../../Model/Theme/themeSlice';
 import logger from 'redux-logger';
 import drawer from '../../../Model/Drawer/DrawerSlice';
-import {AuthSlice} from '../../../Model/Auth/authSlice';
-import { OnboardingSlice } from '../../../Model/Onboarding/OnBoardingSlice';
+import AuthSlice from '../../../Model/Auth/authSlice';
+import OnboardingSlice  from '../../../Model/Onboarding/OnBoardingSlice';
 
 
 const appReducer: any = combineReducers({
