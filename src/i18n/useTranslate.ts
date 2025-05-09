@@ -1,11 +1,8 @@
 import {useTranslation} from 'react-i18next';
-// import { Languagetype } from '../../View/Screens/Login';
-// import { LanguageType } from '../Reducers/LaungageSlice';
-// import { LanguageType } from '../../Controller/Language/LaungageSlice';
 
 export enum LanguageType {
   ENGLISH = 'en',
-  HINDI = 'hi',
+  SPANISH = 'sp',
 }
 export const useTranslate = () => {
   const {t, i18n} = useTranslation();

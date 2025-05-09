@@ -24,7 +24,7 @@ import {Button, ButtonVariant} from '../../../Components/Button';
 import {SizeType, useSize} from '../../../../Utils/useSize';
 import AllCourseCard from '../../../Components/Caregiver/AllCourseCard';
 import { useNavigation } from '@react-navigation/native';
-import { NavigationProp } from '../../../../Type/CommonTypes';
+import { NavigationProp } from '../../../../Model/Types/CommonTypes';
 import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 
 const TrainingScreen = () => {

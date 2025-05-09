@@ -1,75 +1,21 @@
 export interface createAccountInformationTypes {
-  name: string;
-  phoneNumber: string;
-  dob: string;
-}
-
-export interface createAccountMutationType {
-  full_name: string;
+  first_name: string;
+  last_name: string;
+  email: string;
+  password: string;
   phone: string;
-  dob: string;
-}
-
-export interface createAccountResponseType {
-  success: boolean;
-  data: {
-    phone: string;
-    token: string;
+  dob: {
+    day:number | null;
+    month:number | null;
+    year:number | null;
   };
-  message: string;
-  timestamp: string;
-}
-
-export interface tokenTypes {
-  access_token: string;
-  refresh_token: string;
-}
-
-export interface userDetailsTypes {
-  _id: string;
-  full_name: string;
-  phone: string;
-  dob: string;
-  location: null;
-  image: null;
-  createdAt: string;
-  updatedAt: string;
-}
-
-export interface otpVerificationResponseTypes {
-  success: boolean;
-  data: {
-    tokens: tokenTypes;
-    user: userDetailsTypes;
-  };
-  message: string;
-  timestamp: string;
-}
-
-export interface resendOtpVerificationResponseTypes {
-  data: object;
-  message: string;
-  success: boolean;
-  timestamp: string;
-}
-
-export interface getProfileDetailsResponseTypes {
-  data: userDetailsTypes;
-  message: string;
-  success: boolean;
-  timestamp: string;
-}
-
-export interface loginResponseTypes {
-  data: {token: string; phone: string};
-  message: string;
-  success: boolean;
-  timestamp: string;
-}
-
-export interface accessTokenGenerationResponseTypes {
-  success: boolean;
-  data: tokenTypes;
-  message: string;
-  timestamp: string;
+  social_security_no: string;
+  role: 'client' | 'caregiver' | 'agency' | ''; // restrict to valid role strings
+  state: string;
+  city: string;
+  zipcode: number | null;
+  lat: number | null;
+  lon: number | null;
+  street_address: string;
+  language: string;
 }

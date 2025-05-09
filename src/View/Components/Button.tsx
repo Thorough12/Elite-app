@@ -38,7 +38,7 @@ type ButtonPropType = {
   icon?: JSX.Element | null;
   rightIcon?: JSX.Element | null;
   style?: object;
-  isButtonDisabled?: boolean;
+  isButtonDisabled: boolean;
   isButtonLoading?: boolean;
   isNext?: boolean;
   isReload?: boolean;
@@ -55,24 +55,18 @@ export const Button: React.FC<PropsWithChildren<ButtonPropType>> = ({
   icon,
   rightIcon,
   style,
-
-  titleSpacing,
   height,
-  isButtonDisabled,
+  isButtonDisabled = false,
   isButtonLoading,
-  isNext,
-  isReload,
-  isSearch,
-  refreshButton,
+  
 }): JSX.Element => {
   const colors = useColor();
   const {wp} = useResponsive();
   const {t} = useTranslation();
 
   const {backgroundColor, color, fontFamily, borderColor, borderWidth} =
-    getButtonVariantProperty(variant, colors);
+    getButtonVariantProperty(variant, colors, isButtonDisabled);
 
-  console.log('Button Title:', t(title));
 
   return (
     <TouchableOpacity
@@ -105,81 +99,15 @@ export const Button: React.FC<PropsWithChildren<ButtonPropType>> = ({
                 color: color ? color : 'white',
                 fontSize: titleSize,
                 fontFamily: fontFamily,
-                // letterSpacing: titleSpacing,
-                // flex: 1,
                 textAlign: 'center',
               },
             ]}
-            // numberOfLines={1}
             ellipsizeMode="tail">
             {title}
           </Text>
           {rightIcon && (
             <View style={buttonStyle.iconContainer}>{rightIcon}</View>
           )}
-          {isNext ? (
-            <View
-              style={{
-                height: wp(11),
-                width: wp(11),
-                backgroundColor: 'white',
-                borderRadius: wp(30),
-                alignItems: 'center',
-                justifyContent: 'center',
-                left: wp(1),
-              }}>
-              {/* <Image
-                source={images.rightarrow}
-                style={{
-                  height: wp(4),
-                  width: wp(4),
-                  resizeMode: 'contain',
-                }}
-              /> */}
-            </View>
-          ) : null}
-          {isReload ? (
-            <View
-              style={{
-                height: wp(11),
-                width: wp(11),
-                backgroundColor: 'white',
-                borderRadius: wp(30),
-                alignItems: 'center',
-                justifyContent: 'center',
-                left: wp(1),
-              }}>
-              {/* <Image
-                source={images.refresh}
-                style={{
-                  height: wp(5.5),
-                  width: wp(5.5),
-                  resizeMode: 'contain',
-                }}
-              /> */}
-            </View>
-          ) : null}
-          {isSearch ? (
-            <View
-              style={{
-                height: wp(11),
-                width: wp(11),
-                backgroundColor: 'white',
-                borderRadius: wp(30),
-                alignItems: 'center',
-                justifyContent: 'center',
-                left: wp(1),
-              }}>
-              {/* <Image
-                source={images.searchblue}
-                style={{
-                  height: wp(5.5),
-                  width: wp(5.5),
-                  resizeMode: 'contain',
-                }}
-              /> */}
-            </View>
-          ) : null}
         </>
       )}
     </TouchableOpacity>
@@ -205,12 +133,13 @@ const buttonStyle = StyleSheet.create({
 function getButtonVariantProperty(
   buttonVariant: ButtonVariant,
   colors: ColorObject,
+  isDisable:boolean
 ) {
   switch (buttonVariant) {
     case ButtonVariant.defaultBackground:
       return {
-        color: 'white',
-        backgroundColor: colors.default_001,
+        color: isDisable ? '#F0F0F0' : colors.secondary_001,
+        backgroundColor: isDisable ? '#B49AEC':colors.default_001 ,
         fontFamily: FontsVariant.FigtreeSemiBold,
       };
     case ButtonVariant.Transparent:

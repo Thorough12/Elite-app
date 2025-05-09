@@ -10,3 +10,9 @@ export type errorTypes = {
 };
 
 export type UserTypes = string;
+
+export interface languageType {
+  id: number;
+  img: string;
+  language: string;
+}

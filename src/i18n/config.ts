@@ -1,21 +1,20 @@
 import i18n from 'i18next';
 import {initReactI18next} from 'react-i18next';
 import {en} from './en';
+import { sp } from './sp';
 
 i18n
-  // pass the i18n instance to react-i18next.
   .use(initReactI18next)
-  // init i18next
-  // for all options read: https://www.i18next.com/overview/configuration-options
   .init({
     lng: 'en',
-    compatibilityJSON: 'v3',
+    compatibilityJSON: 'v4',
     fallbackLng: 'en',
     interpolation: {
-      escapeValue: false, // not needed for react as it escapes by default
+      escapeValue: false,
     },
     resources: {
-      en: en,
+      en: { translation: en.translation },
+      sp: { translation: sp.translation },
     },
   });
 

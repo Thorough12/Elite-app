@@ -1,11 +1,17 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, {useEffect, useState} from 'react';
+import React, {
+  forwardRef,
+  useEffect,
+  useState,
+  Ref,
+} from 'react';
 import {
   Image,
   ImageSourcePropType,
   KeyboardTypeOptions,
   StyleSheet,
   TextInput,
+  TextInputProps,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -18,51 +24,37 @@ import {textSize} from '../../Utils/textSize';
 import {CustomText} from './CustomText';
 import {BlankSpace} from './BlankSpace';
 import {images} from '../../Utils/ImagePath';
-import {CustomImage} from './CustomImage';
-import {lngKey} from '../../i18n/lngKey';
 
 export enum InputVariant {
   SECONDARY = 'SECONDARY',
 }
 
-type InputProp = {
+// Extend TextInputProps to allow standard TextInput props
+type InputProp = TextInputProps & {
   width?: number;
   height?: number;
   variant: InputVariant;
   inputTextSize: textSize;
-  onChangeText?: (inputType: string) => void;
   placeHolder: string;
   inputTextFont?: string;
-  value?: string;
-  secureTextEntry?: boolean;
-  keyboardType?: KeyboardTypeOptions;
   leftIcon?: boolean;
   rightIcon?: JSX.Element;
-  editable?: boolean;
-  onFocus?: () => void;
-  onBlur?: (e: string) => void;
-  maxLength?: number;
-  style?: object;
   isSideDishSearch?: boolean;
-  textAlign?: 'left' | 'center' | 'right' | undefined;
   onPress?: () => void;
-  multiline?: boolean;
-  numberOfLines?: number;
-  borderRadius?: number | undefined;
-  textAlignVertical?: 'center' | 'auto' | 'top' | 'bottom' | undefined;
-  alignSelf?: 'flex-start';
-  showPasswordEye?: boolean;
-  paddingVertical?: number;
-  onEndEditing?: () => void;
   passMargin?: number;
   label?: string;
   chooseLocation?: boolean;
   isRequired?: boolean;
   isInfo?: boolean;
   leftImage?: ImageSourcePropType;
+  isEnableError?: boolean;
+  error?: string;
+  showPasswordEye?: boolean;
+  borderRadius?:number;
+  paddingVertical?:number
 };
 
-export const InputField: React.FC<InputProp> = ({
+export const InputField = forwardRef<TextInput, InputProp>(({
   leftIcon,
   rightIcon,
   width,
@@ -77,7 +69,7 @@ export const InputField: React.FC<InputProp> = ({
   editable,
   maxLength,
   onFocus,
-  // onBlur,
+  onBlur,
   style,
   multiline,
   numberOfLines,
@@ -92,7 +84,11 @@ export const InputField: React.FC<InputProp> = ({
   isRequired,
   isInfo,
   leftImage,
-}) => {
+  error,
+  isEnableError,
+  inputTextSize,
+  ...rest
+}, ref) => {
   const Colors = useColor();
   const {wp, hp} = useResponsive();
   const {t} = useTranslation();
@@ -108,14 +104,11 @@ export const InputField: React.FC<InputProp> = ({
     variant,
     Colors,
   );
+
   return (
     <>
       {label && (
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-          }}>
+        <View style={{flexDirection: 'row', alignItems: 'center'}}>
           <CustomText
             text={label}
             fontSize={textSize.small_3xl}
@@ -133,46 +126,40 @@ export const InputField: React.FC<InputProp> = ({
               backgroundColor: backgroundColor,
               paddingHorizontal: wp(5),
               borderWidth: wp(0.2),
-              borderColor: Colors.secondary_005,
+              borderColor: isEnableError ? Colors.secondary_055 : Colors.secondary_005,
               paddingVertical: wp(5),
               borderRadius: borderRadius ?? wp(14.5),
               width: width ? width : wp(90),
               height: height ? height : hp(6.5),
-              // shadowColor: Colors.default_001,
-              // shadowOffset: {width: 0, height: 2},
-              // shadowOpacity: 0.1,
-              // shadowRadius: 0,
-              // elevation: 4,
-              right:wp(2),
+              right: wp(2),
               justifyContent: 'space-between',
             },
           ]}>
           <View
             style={{
               flexDirection: 'row',
-              // backgroundColor: 'red',
               height: height ? height : hp(6.5),
               alignItems: 'center',
             }}>
-            {leftIcon ? (
+            {leftIcon && leftImage && (
               <Image
                 source={leftImage}
                 style={{
                   width: wp(5),
                   height: wp(5),
-                  resizeMode: 'contain',                 
+                  resizeMode: 'contain',
                 }}
               />
-            ) : null}
+            )}
 
             <TextInput
+              ref={ref}
               style={[
                 {
                   color: Colors.secondary_003,
                   height: height ? height : hp(6.5),
                   fontSize: textSize.small_4x,
                   elevation: 9999,
-
                   width: showPasswordEye
                     ? wp(65)
                     : chooseLocation
@@ -181,7 +168,7 @@ export const InputField: React.FC<InputProp> = ({
                     ? wp(65)
                     : wp(75),
                   fontFamily: inputTextFont ?? FontsVariant.FigtreeRegular,
-                  paddingVertical: paddingVertical ? paddingVertical : hp(0),
+                  paddingVertical: paddingVertical ?? hp(0),
                   marginVertical: wp(5),
                   marginLeft: leftIcon ? wp(2) : 0,
                 },
@@ -189,16 +176,12 @@ export const InputField: React.FC<InputProp> = ({
               ]}
               placeholder={t(placeHolder)}
               autoCapitalize="none"
-              placeholderTextColor={
-                placeholderTextColor
-                  ? Colors.secondary_004
-                  : placeholderTextColor
-              }
+              placeholderTextColor={placeholderTextColor}
               value={value}
               keyboardType={keyboardType}
               secureTextEntry={isSecureTextEntryEnable}
               onFocus={onFocus}
-              // onBlur={onBlur}
+              onBlur={onBlur}
               editable={editable ?? true}
               maxLength={maxLength}
               multiline={multiline}
@@ -206,10 +189,11 @@ export const InputField: React.FC<InputProp> = ({
               textAlignVertical={textAlignVertical}
               onEndEditing={onEndEditing}
               onChangeText={onChangeText}
+              {...rest} // Spread extra TextInput props
             />
           </View>
           {rightIcon ? rightIcon : null}
-          {showPasswordEye ? (
+          {showPasswordEye && (
             <TouchableOpacity
               onPress={() => {
                 setIsSecureTextEntryEnable(!isSecureTextEntryEnable);
@@ -225,12 +209,23 @@ export const InputField: React.FC<InputProp> = ({
                 }}
               />
             </TouchableOpacity>
-          ) : null}
+          )}
         </View>
+        {isEnableError && (
+          <CustomText
+            text={error || ''}
+            fontSize={textSize.small_2x}
+            fontFamily={FontsVariant.FigtreeRegular}
+            color={Colors.secondary_055}
+            style={{marginTop: 3}}
+          />
+        )}
       </View>
     </>
   );
-};
+});
+
+InputField.displayName = 'InputField';
 
 const inputStyles = StyleSheet.create({
   inputsContainer: {
@@ -250,11 +245,5 @@ function getInputVariantProperty(
         color: Colors.secondary_003,
         placeholderTextColor: Colors.secondary_004,
       };
-    // case InputVariant.SECONDARY1:
-    //     return {
-    //         backgroundColor: getColors(ColorName.secondary_001),
-    //         color: getColors(ColorName.secondary_003),
-    //         placeholderTextColor: getColors(ColorName.secondary_003),
-    //     };
   }
 }

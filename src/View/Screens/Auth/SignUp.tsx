@@ -5,7 +5,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {createRef, useState} from 'react';
+import React, {createRef, useRef, useState} from 'react';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
 import {SizeType, useSize} from '../../../Utils/useSize';
@@ -29,110 +29,48 @@ import CustomSwitch from '../../Components/CustomSwitch';
 import RBSheetWrapper from '../../../Adapter/BottomSheet/RBSheetWraper';
 import {produce} from 'immer';
 import {TextInput} from 'react-native-gesture-handler';
+import {useFormik} from 'formik';
+import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
+import {createAccountInformationTypes} from '../../../Model/Types/AuthTypes';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
+import {CustomGoogleAutoComplete} from '../../Components/CustomGoogleAutoComplete';
+import RegisterPinForCaregiver from '../../Components/Caregiver/RegisterPinModal';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignUp>;
 const SignUp = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const {getSize} = useSize();
+  const {translate} = useTranslate();
+
+  const dayRef = useRef<TextInput>(null);
+  const monthRef = useRef<TextInput>(null);
+  const yearRef = useRef<TextInput>(null);
+
   const [showRegistrationModal, setShowRegistrationModal] =
     useState<boolean>(false);
   const [selectedTab, setSelectedTab] = useState<'Patient' | 'Caregiver'>(
     'Patient',
   );
 
-  const styles = StyleSheet.create({});
+  const {
+    values,
+    handleSubmit,
+    handleBlur,
+    setFieldValue,
+    errors,
+    touched,
+    handleChange,
+  } = useFormik({
+    initialValues: initialFormValues.createAccountInitialValues,
+    validationSchema: Schemas.createAccountSchema,
+    onSubmit: (values: createAccountInformationTypes) => {},
+  });
 
-  const TPIN_INPUTSIZE = 6;
+ 
 
-  const [tpin, setTpin] = useState<string[]>(Array(TPIN_INPUTSIZE).fill(''));
-  const [confirmTpin, setConfirmTpin] = useState<string[]>(
-    Array(TPIN_INPUTSIZE).fill(''),
-  );
 
-  const [inputRefs, setInputRefs] = useState(
-    Array(TPIN_INPUTSIZE * 2)
-      .fill('')
-      .map(() => createRef<TextInput>()),
-  );
-
-  const renderTPINInput = (isRetype: boolean) => {
-    const input_JSX: JSX.Element[] = [];
-
-    let curr_index = 0;
-    let max_limit: number = TPIN_INPUTSIZE;
-
-    //if retype tpin continue than
-    if (isRetype) {
-      curr_index = TPIN_INPUTSIZE;
-      max_limit = TPIN_INPUTSIZE * 2;
-    }
-
-    for (let i = curr_index; i < max_limit; i++) {
-      input_JSX.push(
-        <TextInput
-          // caretHidden={true}
-          ref={inputRefs[i]}
-          key={i}
-          maxLength={1}
-          value={!isRetype ? tpin[i] : confirmTpin[i - TPIN_INPUTSIZE]}
-          keyboardType="numeric"
-          placeholder="0"
-          textAlign="center"
-          multiline={true}
-          placeholderTextColor={Colors.secondary_004}
-          style={{
-            width: wp(13.5),
-            height: wp(15),
-            borderWidth: wp(0.2),
-            borderColor: Colors.secondary_005,
-            borderRadius: wp(5),
-            backgroundColor: Colors.secondary_001,
-            color: Colors.secondary_002,
-            textAlign: 'center',
-            fontSize: textSize.medium_1x,
-            fontFamily: FontsVariant.FigtreeRegular,
-            marginLeft: i === 6 ? 0 : wp(2),
-            right: wp(6),
-          }}
-          onKeyPress={({nativeEvent: {key}}) => {
-            // update tpin
-            !isRetype
-              ? setTpin(
-                  produce(draft => {
-                    draft[i] = key === 'Backspace' ? '' : key;
-                    return draft;
-                  }),
-                )
-              : setConfirmTpin(
-                  produce(draft => {
-                    draft[i - TPIN_INPUTSIZE] = key === 'Backspace' ? '' : key;
-                    return draft;
-                  }),
-                );
-
-            //change focus of tpin
-            if (key === 'Backspace') {
-              inputRefs[i - 1]?.current?.focus();
-            } else {
-              inputRefs[i + 1]?.current?.focus();
-            }
-          }}
-        />,
-      );
-    }
-    return (
-      <View
-        style={{
-          width: wp(60),
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          paddingHorizontal: wp(5),
-        }}>
-        {input_JSX}
-      </View>
-    );
-  };
 
   const renderTitle = () => {
     return (
@@ -216,6 +154,42 @@ const SignUp = ({navigation}: Props): JSX.Element => {
     );
   };
 
+  const handelPlaces = (item: any) => {
+    const city =
+      item.addressComponents.find(comp => comp.types?.includes('locality'))
+        ?.longText || '';
+  
+    const zipcode =
+      item.addressComponents.find(comp => comp.types?.includes('postal_code'))
+        ?.longText || '';
+  
+    const state =
+      item.addressComponents.find(comp =>
+        comp.types?.includes('administrative_area_level_1'),
+      )?.longText || '';
+  
+    const lat = item.location?.latitude ?? null;
+    const lon = item.location?.longitude ?? null;
+    const street_address = item.address || '';
+  
+    console.log('Parsed Place Info:', {
+      city,
+      zipcode,
+      state,
+      lat,
+      lon,
+      street_address,
+    });
+
+  setFieldValue('city', city);
+  setFieldValue('zipcode', zipcode);
+  setFieldValue('state', state);
+  setFieldValue('lat', lat);
+  setFieldValue('lon', lon);
+  setFieldValue('street_address', street_address);
+  };
+  
+
   const renderInputFields = () => {
     return (
       <View style={{paddingHorizontal: wp(5)}}>
@@ -223,33 +197,48 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter first name'}
+          placeHolder={translate(lngKey.enterFirstName)}
           keyboardType="default"
-          label={'First Name'}
+          label={translate(lngKey.firstName)}
           leftIcon={true}
           leftImage={images.user}
+          onBlur={handleBlur('first_name')}
+          value={values.first_name}
+          error={errors.first_name}
+          isEnableError={!!(errors.first_name && touched.first_name)}
+          onChangeText={handleChange('first_name')}
         />
         <BlankSpace height={hp(2)} />
         <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter last name'}
+          placeHolder={translate(lngKey.enterLastName)}
           keyboardType="default"
-          label={'Last Name'}
+          label={translate(lngKey.lastName)}
           leftIcon={true}
           leftImage={images.user}
+          onBlur={handleBlur('last_name')}
+          value={values.last_name}
+          error={errors.last_name}
+          isEnableError={!!(errors.last_name && touched.last_name)}
+          onChangeText={handleChange('last_name')}
         />
         <BlankSpace height={hp(2)} />
         <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter Email addresss'}
+          placeHolder={translate(lngKey.enterEmailAddress)}
           keyboardType="default"
-          label={'Email Address'}
+          label={translate(lngKey.emailAddress)}
           leftIcon={true}
           leftImage={images.email1}
+          onBlur={handleBlur('email')}
+          value={values.email}
+          error={errors.email}
+          isEnableError={!!(errors.email && touched.email)}
+          onChangeText={handleChange('email')}
         />
         <BlankSpace height={hp(2)} />
         <InputField
@@ -262,6 +251,11 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           leftIcon={true}
           showPasswordEye={true}
           leftImage={images.lock}
+          onBlur={handleBlur('password')}
+          value={values.password}
+          error={errors.password}
+          isEnableError={!!(errors.password && touched.password)}
+          onChangeText={handleChange('password')}
         />
         <BlankSpace height={hp(2)} />
         <InputField
@@ -273,6 +267,11 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           label={'Phone Number'}
           leftIcon={true}
           leftImage={images.phone}
+          onBlur={handleBlur('phone')}
+          value={values.phone}
+          error={errors.phone}
+          isEnableError={!!(errors.phone && touched.phone)}
+          onChangeText={handleChange('phone')}
         />
         <BlankSpace height={hp(2)} />
         <InputField
@@ -284,6 +283,16 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           label={'Address'}
           leftIcon={true}
           leftImage={images.locationmarker}
+          onBlur={handleBlur('street_address')}
+          value={values.street_address}
+          error={errors.street_address}
+          isEnableError={!!(errors.street_address && touched.street_address)}
+          onChangeText={handleChange('street_address')}
+        />
+        <CustomGoogleAutoComplete
+          text={values.street_address}
+          label="Location"
+          placeData={handelPlaces}
         />
         <BlankSpace height={hp(2)} />
         <CustomText
@@ -295,34 +304,56 @@ const SignUp = ({navigation}: Props): JSX.Element => {
         <BlankSpace height={hp(1)} />
         <View style={{flexDirection: 'row'}}>
           <InputField
+            ref={dayRef}
+            maxLength={2}
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
             placeHolder={'DD'}
-            keyboardType="default"
+            keyboardType="numeric"
             width={wp(20)}
+            onChangeText={text => {
+              setFieldValue('dob.day', text);
+              if (text.length === 2) monthRef.current?.focus();
+            }}
+            onBlur={handleBlur('dob.day')}
+            error={errors.dob?.day}
+            isEnableError={!!(errors.dob?.day && touched.dob?.day)}
           />
           <BlankSpace width={wp(1)} />
           <InputField
+            ref={monthRef}
+            maxLength={2}
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
             placeHolder={'MM'}
-            keyboardType="default"
+            keyboardType="numeric"
             width={wp(20)}
+            onChangeText={text => {
+              setFieldValue('dob.month', text);
+              if (text.length === 2) yearRef.current?.focus();
+            }}
+            onBlur={handleBlur('dob.month')}
+            error={errors.dob?.month}
+            isEnableError={!!(errors.dob?.month && touched.dob?.month)}
           />
           <BlankSpace width={wp(1)} />
           <InputField
+            ref={yearRef}
+            maxLength={4}
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
             placeHolder={'YYYY'}
-            keyboardType="default"
+            keyboardType="numeric"
+            onChangeText={text => setFieldValue('dob.year', text)}
+            onBlur={handleBlur('dob.year')}
+            error={errors.dob?.year}
+            isEnableError={!!(errors.dob?.year && touched.dob?.year)}
             width={wp(20)}
           />
         </View>
-
-        {/* ---here for careGiver------ */}
       </View>
     );
   };
@@ -525,11 +556,13 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           width={wp(90)}
           title={'Sign Up'}
           onPress={() => {
-            if (selectedTab === 'Caregiver') {
-              setShowRegistrationModal(true);
-            } else {
-              navigation.navigate(Screens.TabScreen);
-            }
+            // if (selectedTab === 'Caregiver') {
+            //   setShowRegistrationModal(true);
+            // } else {
+
+            //    navigation.navigate(Screens.TabScreen);
+            // }
+            handleSubmit();
           }}
           variant={ButtonVariant.defaultBackground}
         />
@@ -580,81 +613,9 @@ const SignUp = ({navigation}: Props): JSX.Element => {
       <RBSheetWrapper
         height={hp(50)}
         visible={showRegistrationModal}
-        onClose={() => setShowRegistrationModal(false)}>
-        <View>
-          <View
-            style={{
-              backgroundColor: Colors.secondary_001,
-              height: wp(20),
-              width: wp(20),
-              borderWidth: wp(1),
-              borderColor: Colors.default_001,
-              alignSelf: 'center',
-              marginTop: hp(2),
-              borderRadius: wp(50),
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}>
-            <View
-              style={{
-                width: wp(16),
-                height: wp(16),
-                borderRadius: wp(9),
-                backgroundColor: Colors.default_001,
-                justifyContent: 'center',
-                alignItems: 'center',
-                marginTop: hp(2),
-                bottom: hp(1),
-              }}>
-              <CustomImage
-                source={images.tick}
-                resizeMode="contain"
-                tintColor={Colors.secondary_001}
-                width={wp(8)}
-                height={wp(8)}
-              />
-            </View>
-          </View>
-          <CustomText
-            text={'Registration Successful!'}
-            fontSize={textSize.medium_3x}
-            color={'black'}
-            fontFamily={FontsVariant.FigtreeSemiBold}
-            style={{marginTop: hp(2), textAlign: 'center'}}
-          />
-          <BlankSpace height={hp(2.5)} />
-          <CustomText
-            text={'Your account has been successfully\nregistered.'}
-            fontSize={textSize.small_3x}
-            color={Colors.secondary_004}
-            fontFamily={FontsVariant.FigtreeRegular}
-            style={{textAlign: 'center'}}
-          />
-          <BlankSpace height={hp(2)} />
-          <CustomText
-            text={'Your pin'}
-            fontSize={textSize.medium_2x}
-            color={Colors.secondary_006}
-            fontFamily={FontsVariant.FigtreeSemiBold}
-            style={{textAlign: 'center'}}
-          />
-
-          <BlankSpace height={hp(2)} />
-          <View style={{paddingHorizontal: wp(5)}}>
-            {renderTPINInput(true)}
-          </View>
-          <BlankSpace height={hp(4)} />
-          <Button
-            title={'Ok'}
-            width={wp(25)}
-            height={hp(6)}
-            variant={ButtonVariant.defaultBackground}
-            onPress={() => navigation.navigate(Screens.CaregiverBottomTab)}
-            titleSize={getSize(SizeType.small_4x)}
-            style={{alignSelf: 'center'}}
-          />
-        </View>
-      </RBSheetWrapper>
+        onClose={() => setShowRegistrationModal(false)} >
+          <RegisterPinForCaregiver/>
+        </RBSheetWrapper>
     </>
   );
 };

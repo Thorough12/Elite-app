@@ -11,11 +11,17 @@ import {BlankSpace} from '../Components/BlankSpace';
 import {CustomText} from '../Components/CustomText';
 import {textSize} from '../../Utils/textSize';
 import {FontsVariant} from '../../Utils/fontsVariant';
+import i18n from '../../i18n/config';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Splash>;
 const Splash = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
+
+
+   i18n.changeLanguage('en');
+
+
 
   // const splashText = lngKey.EmpoweringSubstitute;
   const splashText = 'Empowering Substitute Teachers with AI';

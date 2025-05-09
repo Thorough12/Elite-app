@@ -1,5 +1,14 @@
-import {View, Text, StyleSheet, FlatList} from 'react-native';
+// LanguageSelectComp.tsx
 import React, {useState} from 'react';
+import {
+  View,
+  StyleSheet,
+  FlatList,
+  TouchableOpacity,
+  ListRenderItem,
+  ViewStyle,
+} from 'react-native';
+
 import {useResponsive} from '../../Controller/Styles/useResponsive';
 import {useColor} from '../../Model/Color/useColor';
 import Background from './Background';
@@ -9,67 +18,128 @@ import {CustomImage} from './CustomImage';
 import {CustomText} from './CustomText';
 import {textSize} from '../../Utils/textSize';
 import {FontsVariant} from '../../Utils/fontsVariant';
+import {languageType} from '../../Model/Types/types';
 
-const LanguageSelectComp = () => {
+interface LanguageSelectCompProps {
+  onPress: (item: languageType) => void;
+}
+
+const LanguageSelectComp: React.FC<LanguageSelectCompProps> = ({onPress}) => {
+  const [selectedLanguage, setSelectedLanguage] = useState<languageType | null>(null);
   const {wp, hp} = useResponsive();
-  const [selectedLanguage, setSelectedLanguage] = useState<string>('English');
   const Colors = useColor();
-  const styles = StyleSheet.create({
-    itemContainer: {
-      alignItems: 'center',
-      // margin: 23,
-      width: wp(33),
 
-      //   backgroundColor: 'red',
-      marginTop: hp(3.5),
-    },
-    imageContainer: {
-      width: wp(25),
-      height: wp(25),
-      borderRadius: wp(8),
-      borderWidth: wp(0.2),
-      borderBottomColor: Colors.secondary_013,
-      backgroundColor: Colors.secondary_007,
-      justifyContent: 'center',
-      borderColor: Colors.secondary_013,
-      borderBottomWidth: wp(1),
-      alignItems: 'center',
-      //   right: wp(3),
-    },
-  });
-  return (
-    <>
-      <FlatList
-        showsVerticalScrollIndicator={false}
-        numColumns={3}
-        data={LanguageSelectionData}
-        // ListFooterComponent={() => {
-        //   return <BlankSpace height={hp(10)} />;
-        // }}
-        renderItem={({item}) => (
-          <View style={{paddingHorizontal: wp(0.2)}}>
-            <View style={styles.itemContainer}>
-              <View style={styles.imageContainer}>
+  const isSelected = (item:languageType): boolean => {
+    return selectedLanguage?.id === item.id;
+  };
+
+  const handlePress = (item: languageType) => {
+    setSelectedLanguage(item);
+    onPress(item);
+  };
+
+  const renderItem: ListRenderItem<languageType> = ({item}) => {
+    const selected = isSelected(item);
+
+    return (
+      <TouchableOpacity 
+      onPress={() => handlePress(item)}   
+      style={styles.itemContainer(wp, hp) as ViewStyle} >
+        <View style={styles.imageContainer(wp, Colors, selected) as ViewStyle}>
+          <View
+            style={{
+              height: wp(11),
+              width: wp(11),
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: 'rgba(150, 103, 224, 0.17)',
+              borderRadius: wp(11) / 2,
+              position: 'relative',
+            }}>
+            {/* Language Flag */}
+            <CustomImage
+              source={item.img}
+              height={wp(9.5)}
+              width={wp(9.5)}
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                right: 0,
+                bottom: 0,
+                margin: 'auto',
+                borderRadius: wp(9.5) / 2,
+              }}
+            />
+
+            {selected && (
+              <View
+                style={{
+                  position: 'absolute',
+                  top: 0,
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  borderRadius: wp(11) / 2,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  backgroundColor: 'rgba(92, 45, 165, 0.8)',
+                }}>
                 <CustomImage
-                  source={item.img}
-                  height={wp(9.5)}
-                  width={wp(9.5)}
-                  style={{borderRadius: wp(50)}}
-                />
-                <BlankSpace height={hp(1)} />
-                <CustomText
-                  text={item.language}
-                  fontSize={textSize.small_4x}
-                  fontFamily={FontsVariant.FigtreeSemiBold}
-                  color={Colors.secondary_014}
+                  source={require('../../Assets/Images/check.png')}
+                  height={wp(4)}
+                  width={wp(4)}
                 />
               </View>
-            </View>
+            )}
           </View>
-        )}
-      />
-    </>
+
+          <BlankSpace height={hp(0.5)} />
+          <CustomText
+            text={item.language}
+            fontSize={textSize.small_4x}
+            fontFamily={FontsVariant.FigtreeSemiBold}
+            color={selected ? Colors.secondary_001 : Colors.secondary_014}
+          />
+          <BlankSpace height={hp(0.5)} />
+        </View>
+      </TouchableOpacity>
+    );
+  };
+
+  return (
+    <FlatList
+      showsVerticalScrollIndicator={false}
+      numColumns={3}
+      data={LanguageSelectionData}
+      renderItem={renderItem}
+      keyExtractor={(item) => item.id.toString()}
+    />
   );
+};
+
+// Dynamic styles
+const styles = {
+  itemContainer: (wp: (val: number) => number, hp: (val: number) => number) => ({
+    alignItems: 'center',
+    width: wp(33),
+    marginTop: hp(2.5),
+  }),
+  imageContainer: (
+    wp: (val: number) => number,
+    Colors: ReturnType<typeof useColor>,
+    isSelected: boolean,
+  ) => ({
+    width: wp(25),
+    height: wp(27),
+    borderRadius: wp(8),
+    borderWidth: wp(0.2),
+    backgroundColor: isSelected ? Colors.default_001 : 'rgba(150, 103, 224, 0.1)',
+    justifyContent: 'center',
+    alignItems: 'center',
+    borderColor: Colors.secondary_013,
+    borderBottomWidth: isSelected ? 0 : wp(1),
+  }),
 };
 
 export default LanguageSelectComp;

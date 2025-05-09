@@ -1,5 +1,5 @@
-import {StyleSheet, Text, View} from 'react-native';
-import React from 'react';
+import {StatusBar, StyleSheet, Text, View} from 'react-native';
+import React, {useState} from 'react';
 import Background from '../../Components/Background';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
@@ -15,29 +15,36 @@ import {FontsVariant} from '../../../Utils/fontsVariant';
 import {textSize} from '../../../Utils/textSize';
 import LanguageSelectComp from '../../Components/LanguageSelectComp';
 import {Button, ButtonVariant} from '../../Components/Button';
+import {languageType} from '../../../Model/Types/types';
+import {lngKey} from '../../../i18n/lngKey';
+import {useTranslation} from 'react-i18next';
+import {useTranslate} from '../../../i18n/useTranslate';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.LanguageSelection>;
 const LanguageSelection = ({navigation}: Props): JSX.Element => {
+  const {translate, changeLanguage} = useTranslate();
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const {getSize} = useSize();
   const styles = StyleSheet.create({});
+
+  const [selectedLanguage, setSelectedLanguage] = useState<languageType | null>(
+    null,
+  );
 
   const renderTitle = () => {
     return (
       <>
         <View style={{paddingHorizontal: wp(5)}}>
           <CustomText
-            text={'Select language'}
+            text={translate(lngKey.selectLanguage)}
             fontFamily={FontsVariant.FigtreeBold}
             fontSize={textSize.extraLarge_1x}
             color={Colors.secondary_006}
           />
           <BlankSpace height={hp(1)} />
           <CustomText
-            text={
-              'Please choose your preferred language for\na personalized experience.'
-            }
+            text={translate(lngKey.pleaseChooseYourPreferred)}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_3x}
             color={Colors.secondary_003}
@@ -52,10 +59,11 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
     return (
       <View style={{paddingHorizontal: wp(5)}}>
         <Button
+          isButtonDisabled={selectedLanguage == null}
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6.9)}
           width={wp(90)}
-          title={'Continue'}
+          title={translate(lngKey.Continue)}
           onPress={() => navigation.navigate(Screens.Welcome)}
           variant={ButtonVariant.defaultBackground}
         />
@@ -65,9 +73,13 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
 
   return (
     <Background isFullWidthEnabled={true}>
+      <StatusBar
+        backgroundColor={Colors.secondary_001}
+        barStyle="dark-content"
+      />
       <BlankSpace height={hp(8)} />
       {renderTitle()}
-      <LanguageSelectComp />
+      <LanguageSelectComp onPress={item => setSelectedLanguage(item)} />
       {renderButton()}
       <BlankSpace height={hp(2)} />
     </Background>
