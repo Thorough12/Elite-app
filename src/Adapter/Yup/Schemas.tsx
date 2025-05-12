@@ -1,6 +1,12 @@
 import {object} from 'yup';
 import { Validations } from './Validations';
 import { createAccountInformationTypes } from '../../Model/Types/AuthTypes';
+import { USER_TYPE } from '../../Utils/constants';
+import { store } from '../Redux/Store/Store';
+import { AuthSlice } from '../../Model/Auth/authSlice';
+import { LanguageType } from '../../Model/Types/types';
+import { getLanguage } from '../../Utils/utilsMethods';
+
 
 
 export const Schemas = {
@@ -40,14 +46,14 @@ export const initialFormValues  : {
 
     },
     social_security_no: "",
-    role: "",
+    role: 'client',
     state: "",
     city: "",
     zipcode: null,
     lat: null,
     lon: null,
     street_address: "",
-    language: ""
+    language: getLanguage()?.value
   },
  
 };

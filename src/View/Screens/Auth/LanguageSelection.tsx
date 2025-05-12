@@ -15,10 +15,13 @@ import {FontsVariant} from '../../../Utils/fontsVariant';
 import {textSize} from '../../../Utils/textSize';
 import LanguageSelectComp from '../../Components/LanguageSelectComp';
 import {Button, ButtonVariant} from '../../Components/Button';
-import {languageType} from '../../../Model/Types/types';
+import {LanguageType} from '../../../Model/Types/types';
 import {lngKey} from '../../../i18n/lngKey';
 import {useTranslation} from 'react-i18next';
 import {useTranslate} from '../../../i18n/useTranslate';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import {setLanguage, AuthSlice} from '../../../Model/Auth/authSlice';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.LanguageSelection>;
 const LanguageSelection = ({navigation}: Props): JSX.Element => {
@@ -27,10 +30,9 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
   const Colors = useColor();
   const {getSize} = useSize();
   const styles = StyleSheet.create({});
+  const dispatch = useAppDispatch();
 
-  const [selectedLanguage, setSelectedLanguage] = useState<languageType | null>(
-    null,
-  );
+  const language = useAppSelector(state => state.AuthSlice.LANGUAGE);
 
   const renderTitle = () => {
     return (
@@ -59,7 +61,7 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
     return (
       <View style={{paddingHorizontal: wp(5)}}>
         <Button
-          isButtonDisabled={selectedLanguage == null}
+          isButtonDisabled={language == null}
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6.9)}
           width={wp(90)}
@@ -79,7 +81,7 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
       />
       <BlankSpace height={hp(8)} />
       {renderTitle()}
-      <LanguageSelectComp onPress={item => setSelectedLanguage(item)} />
+      <LanguageSelectComp onPress={item => dispatch(setLanguage(item))} />
       {renderButton()}
       <BlankSpace height={hp(2)} />
     </Background>

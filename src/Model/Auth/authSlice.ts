@@ -1,34 +1,33 @@
 import {createSlice} from '@reduxjs/toolkit';
 import type {PayloadAction} from '@reduxjs/toolkit';
 import {RootState} from '../../Adapter/Redux/Store/Store';
-import { userDetailsTypes } from '../Types/AuthTypes';
+import { LanguageType } from '../Types/types';
 
 
-// Define the initial state using that type
-const initialState = {
-  userdetails: {
-    _id: '',
-    full_name: '',
-    phone: '',
-    dob: '',
-    location: null,
-    image: null,
-    createdAt: '',
-    updatedAt: '',
-  },
+type AuthState = {
+  LANGUAGE: LanguageType | null;
+  SESSION_ID:string
+};
+
+const initialState: AuthState = {
+  LANGUAGE: null,
+  SESSION_ID:''
 };
 
 export const AuthSlice = createSlice({
   name: 'AuthSlice',
   initialState,
   reducers: {
-    setUserDetails: (state, action: PayloadAction<userDetailsTypes>) => {
-      state.userdetails = action.payload;
-    },
+   setLanguage:(state,action:PayloadAction<LanguageType>)=>{
+    state.LANGUAGE = action.payload
+   },
+   setSessionId:(state,action:PayloadAction<string>)=>{
+    state.SESSION_ID = action.payload
+   },
   },
 });
 
-export const {setUserDetails} = AuthSlice.actions;
+export const {setLanguage,setSessionId} = AuthSlice.actions;
 
 export const selectTheme = (state: RootState) => state.theme.themePreference;
 

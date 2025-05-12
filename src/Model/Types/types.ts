@@ -1,3 +1,5 @@
+import { ImageSourcePropType } from "react-native";
+
 export type errorTypes = {
   response: {
     status: number;
@@ -11,8 +13,9 @@ export type errorTypes = {
 
 export type UserTypes = string;
 
-export interface languageType {
+export interface LanguageType {
   id: number;
-  img: string;
+  img: ImageSourcePropType;
   language: string;
-}
+  value: string;
+};

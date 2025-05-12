@@ -1,3 +1,4 @@
+import { getLanguage } from '../../Utils/utilsMethods';
 import {
   AsyncStorageController,
   PersistanceStorageKey,
@@ -45,10 +46,11 @@ class APIServices {
       console.log('body', JSON.stringify(body));
       const response = await axiosInstance.post<T>(endpoint, body, {
         headers: {
-          'x-lang': await this.getLngKey(),
+          'Accept-Language':  getLanguage()?.value,
         },
         params,
       });
+      console.log('response',response)
       return response.data;
     } catch (error) {
       throw error;

@@ -1,12 +1,12 @@
 import {useTranslation} from 'react-i18next';
 
-export enum LanguageType {
+export enum LanguageTypeEnum {
   ENGLISH = 'en',
   SPANISH = 'sp',
 }
 export const useTranslate = () => {
   const {t, i18n} = useTranslation();
-  const changeLanguage = async (lngKey: LanguageType) => {
+  const changeLanguage = async (lngKey: LanguageTypeEnum) => {
     await i18n.changeLanguage(lngKey);
   };
 

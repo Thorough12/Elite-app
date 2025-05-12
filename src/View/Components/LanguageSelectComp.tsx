@@ -18,27 +18,27 @@ import {CustomImage} from './CustomImage';
 import {CustomText} from './CustomText';
 import {textSize} from '../../Utils/textSize';
 import {FontsVariant} from '../../Utils/fontsVariant';
-import {languageType} from '../../Model/Types/types';
+import {LanguageType,} from '../../Model/Types/types';
 
 interface LanguageSelectCompProps {
-  onPress: (item: languageType) => void;
+  onPress: (item: LanguageType) => void;
 }
 
 const LanguageSelectComp: React.FC<LanguageSelectCompProps> = ({onPress}) => {
-  const [selectedLanguage, setSelectedLanguage] = useState<languageType | null>(null);
+  const [selectedLanguage, setSelectedLanguage] = useState<LanguageType | null>(null);
   const {wp, hp} = useResponsive();
   const Colors = useColor();
 
-  const isSelected = (item:languageType): boolean => {
+  const isSelected = (item:LanguageType): boolean => {
     return selectedLanguage?.id === item.id;
   };
 
-  const handlePress = (item: languageType) => {
+  const handlePress = (item: LanguageType) => {
     setSelectedLanguage(item);
     onPress(item);
   };
 
-  const renderItem: ListRenderItem<languageType> = ({item}) => {
+  const renderItem: ListRenderItem<LanguageType> = ({item}) => {
     const selected = isSelected(item);
 
     return (

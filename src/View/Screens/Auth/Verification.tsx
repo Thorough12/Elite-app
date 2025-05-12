@@ -23,13 +23,24 @@ import {produce} from 'immer';
 import {Button, ButtonVariant} from '../../Components/Button';
 import {CustomImage} from '../../Components/CustomImage';
 import {images} from '../../../Utils/ImagePath';
+import {END_POINTS} from '../../../Utils/constants';
+import {apiServices} from '../../../Adapter/Axios/axiosService';
+import {useMutation} from '@tanstack/react-query';
+import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
+import {colorLog} from '../../../Utils/colorLog';
+import {ErrorMethods} from '../../../Utils/ErrorHandler';
+import {errorTypes} from '../../../Model/Types/types';
+import {verifyUserBody} from '../../../Model/Types/AuthTypes';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { AuthSlice } from '../../../Model/Auth/authSlice';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Verification>;
 const Verification = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const {getSize} = useSize();
-  const styles = StyleSheet.create({});
+
+  const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID)
 
   const TPIN_INPUTSIZE = 6;
 
@@ -145,19 +156,47 @@ const Verification = ({navigation}: Props): JSX.Element => {
   };
 
   const renderButton = () => {
+    const code = tpin.join('');
+    const isCodeComplete = code.length === TPIN_INPUTSIZE && !code.includes('');
+
     return (
-      <>
-        <Button
-          titleSize={getSize(SizeType.small_5x)}
-          height={hp(6.9)}
-          width={wp(90)}
-          title={'Verify'}
-          onPress={() => navigation.navigate(Screens.ResetPassword)}
-          variant={ButtonVariant.defaultBackground}
-        />
-      </>
+      <Button
+        isButtonDisabled={isPending}
+        isButtonLoading={isPending}
+        titleSize={getSize(SizeType.small_5x)}
+        height={hp(6.9)}
+        width={wp(90)}
+        title={'Verify'}
+        onPress={() => {
+          // Example usage: verify or pass to mutation
+          mutate({  
+            session: sessionId.session,
+            otp: Number(code) }); 
+        }}
+        variant={ButtonVariant.defaultBackground}
+      />
     );
   };
+  
+
+  const {mutate, isPending} = useMutation({
+    mutationKey: [END_POINTS.VERIFY_USER],
+    mutationFn: async (body: verifyUserBody): Promise<any> => {
+      return await apiServices.postCall(END_POINTS.VERIFY_USER, body);
+    },
+    onSuccess: (data: any) => {
+      ToastMessage.TOAST_LONG_BOTTOM(data?.message);
+      colorLog.green(data.data);
+      navigation.reset({
+        index: 0,
+        routes: [{name: Screens.SignIn}],
+      });
+    },
+    onError: (error: errorTypes) => {
+      ErrorMethods.errorHandler(error);
+    },
+  });
+
   return (
     <Background>
       <BlankSpace height={hp(8)} />

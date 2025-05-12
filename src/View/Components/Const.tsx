@@ -1,60 +1,75 @@
+
+import { LanguageType } from '../../Model/Types/types';
 import {images} from '../../Utils/ImagePath';
 
-export const LanguageSelectionData = [
+
+
+export const LanguageSelectionData: LanguageType[] = [
   {
     id: 1,
     img: images.flag1,
     language: 'English',
+    value: 'en',
   },
   {
     id: 2,
     img: images.flag10,
     language: 'Spanish',
+    value: 'es',
   },
   {
     id: 3,
     img: images.flagt9,
     language: 'French',
+    value: 'fr',
   },
   {
     id: 4,
     img: images.flag8,
     language: 'Portuguese',
+    value: 'pt',
   },
   {
     id: 5,
     img: images.flag7,
     language: 'Russian',
+    value: 'ru',
   },
   {
     id: 6,
     img: images.flag6,
     language: 'German',
+    value: 'de',
   },
   {
     id: 7,
     img: images.flag5,
     language: 'Polish',
+    value: 'pl',
   },
   {
     id: 8,
     img: images.flag4,
     language: 'Tagalog',
+    value: 'tl',
   },
   {
     id: 9,
     img: images.flag3,
     language: 'Mandarin',
+    value: 'zh-CN',
   },
   {
     id: 10,
     img: images.flag2,
     language: 'Cantonese',
+    value: 'zh-HK',
   },
   {
     id: 11,
     img: images.flag1,
     language: 'Haitian Creole',
+    value: 'ht',
   },
 ];
 

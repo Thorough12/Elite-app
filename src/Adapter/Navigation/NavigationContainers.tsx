@@ -13,14 +13,14 @@ export const NavigationContainers = (): JSX.Element => {
   return (
     <Provider store={store}>
       <NavigationContainer>
-        {/* <Interceptor> */}
+        <Interceptor> 
         {/* <MenuProvider> */}
         
         {/* <DrawerWrapper> */}
         <StackNavigation />
         {/* </DrawerWrapper> */}
         {/* </MenuProvider> */}
-        {/* </Interceptor> */}
+         </Interceptor> 
       </NavigationContainer>
     </Provider>
   );

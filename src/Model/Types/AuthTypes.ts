@@ -17,5 +17,10 @@ export interface createAccountInformationTypes {
   lat: number | null;
   lon: number | null;
   street_address: string;
-  language: string;
+  language: string | undefined;
+}
+
+export interface verifyUserBody{
+    session: string,
+    otp: number
 }

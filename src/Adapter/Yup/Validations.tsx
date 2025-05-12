@@ -39,9 +39,9 @@ export const Validations = {
           .matches(/^\d{4}$/, 'Enter valid year'),
       }),
   
-    social_security_no: string()
-      .required('Social Security Number is required')
-      .matches(/^\d{9}$/, 'SSN must be exactly 9 digits'),
+    social_security_no: string(),
+      // .required('Social Security Number is required')
+      // .matches(/^\d{9}$/, 'SSN must be exactly 9 digits'),
   
     role: string()
       .required('Role is required')
@@ -55,12 +55,12 @@ export const Validations = {
   
       zipcode: number()
       .typeError('Zipcode must be a number')
-      .required('Zipcode is required')
-      .test(
-        'len',
-        'Zipcode must be 6 digits',
-        val => typeof val === 'number' && val.toString().length === 6
-      ),
+      .required('Zipcode is required'),
+      // .test(
+      //   'len',
+      //   'Zipcode must be 6 digits',
+      //   val => typeof val === 'number' && val.toString().length === 6
+      // ),
     
     lat: number()
       .required('Latitude is required'),
