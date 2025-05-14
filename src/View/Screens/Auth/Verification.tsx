@@ -31,8 +31,9 @@ import {colorLog} from '../../../Utils/colorLog';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
 import {errorTypes} from '../../../Model/Types/types';
 import {verifyUserBody} from '../../../Model/Types/AuthTypes';
-import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
-import { AuthSlice } from '../../../Model/Auth/authSlice';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {AuthSlice} from '../../../Model/Auth/authSlice';
+import {TPinInput} from '../../Components/TPinInput';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Verification>;
 const Verification = ({navigation}: Props): JSX.Element => {
@@ -40,99 +41,9 @@ const Verification = ({navigation}: Props): JSX.Element => {
   const Colors = useColor();
   const {getSize} = useSize();
 
-  const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID)
-
-  const TPIN_INPUTSIZE = 6;
-
-  const [tpin, setTpin] = useState<string[]>(Array(TPIN_INPUTSIZE).fill(''));
-  const [confirmTpin, setConfirmTpin] = useState<string[]>(
-    Array(TPIN_INPUTSIZE).fill(''),
-  );
-
-  const [inputRefs, setInputRefs] = useState(
-    Array(TPIN_INPUTSIZE * 2)
-      .fill('')
-      .map(() => createRef<TextInput>()),
-  );
-
-  const renderTPINInput = (isRetype: boolean) => {
-    const input_JSX: JSX.Element[] = [];
-
-    let curr_index = 0;
-    let max_limit: number = TPIN_INPUTSIZE;
-
-    //if retype tpin continue than
-    if (isRetype) {
-      curr_index = TPIN_INPUTSIZE;
-      max_limit = TPIN_INPUTSIZE * 2;
-    }
-
-    for (let i = curr_index; i < max_limit; i++) {
-      input_JSX.push(
-        <TextInput
-          // caretHidden={true}
-          ref={inputRefs[i]}
-          key={i}
-          maxLength={1}
-          value={!isRetype ? tpin[i] : confirmTpin[i - TPIN_INPUTSIZE]}
-          keyboardType="numeric"
-          placeholder="0"
-          textAlign="center"
-          multiline={true}
-          placeholderTextColor={Colors.secondary_004}
-          style={{
-            width: wp(13.5),
-            height: wp(15),
-            borderWidth: wp(0.2),
-            borderColor: Colors.secondary_005,
-            borderRadius: wp(5),
-            backgroundColor: Colors.secondary_001,
-            color: Colors.secondary_002,
-            textAlign: 'center',
-            fontSize: textSize.medium_1x,
-            fontFamily: FontsVariant.FigtreeRegular,
-            marginLeft: i === 6 ? 0 : wp(2),
-            right: wp(6),
-          }}
-          onKeyPress={({nativeEvent: {key}}) => {
-            // update tpin
-            !isRetype
-              ? setTpin(
-                  produce(draft => {
-                    draft[i] = key === 'Backspace' ? '' : key;
-                    return draft;
-                  }),
-                )
-              : setConfirmTpin(
-                  produce(draft => {
-                    draft[i - TPIN_INPUTSIZE] = key === 'Backspace' ? '' : key;
-                    return draft;
-                  }),
-                );
-
-            //change focus of tpin
-            if (key === 'Backspace') {
-              inputRefs[i - 1]?.current?.focus();
-            } else {
-              inputRefs[i + 1]?.current?.focus();
-            }
-          }}
-        />,
-      );
-    }
-    return (
-      <View
-        style={{
-          width: wp(60),
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          paddingHorizontal: wp(5),
-        }}>
-        {input_JSX}
-      </View>
-    );
-  };
-
+  const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
+  const [pin, setPin] = useState('');
+  console.log('pin', pin);
   const renderTitle = () => {
     return (
       <>
@@ -156,9 +67,6 @@ const Verification = ({navigation}: Props): JSX.Element => {
   };
 
   const renderButton = () => {
-    const code = tpin.join('');
-    const isCodeComplete = code.length === TPIN_INPUTSIZE && !code.includes('');
-
     return (
       <Button
         isButtonDisabled={isPending}
@@ -168,16 +76,15 @@ const Verification = ({navigation}: Props): JSX.Element => {
         width={wp(90)}
         title={'Verify'}
         onPress={() => {
-          // Example usage: verify or pass to mutation
-          mutate({  
+          mutate({
             session: sessionId.session,
-            otp: Number(code) }); 
+            otp: Number(pin),
+          });
         }}
         variant={ButtonVariant.defaultBackground}
       />
     );
   };
-  
 
   const {mutate, isPending} = useMutation({
     mutationKey: [END_POINTS.VERIFY_USER],
@@ -209,7 +116,15 @@ const Verification = ({navigation}: Props): JSX.Element => {
         color={Colors.secondary_003}
       />
       <BlankSpace height={hp(1)} />
-      {renderTPINInput(true)}
+      {/* {renderTPINInput(false)} */}
+      <TPinInput
+        inputCount={6}
+        disabled={false}
+        onChange={pin => {
+          console.log('TPIN:', pin.join(''));
+          setPin(pin.join(''));
+        }}
+      />
       <BlankSpace height={hp(3)} />
       {renderButton()}
       <BlankSpace height={hp(5)} />
