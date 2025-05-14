@@ -20,15 +20,27 @@ import {
 // import RBSheetWraper from '../../../Adapter/BottomSheet/RBSheetWraper';
 import ConfirmationSheet from '../../../Adapter/BottomSheet/RBSheetWraper';
 import RBSheetWrapper from '../../../Adapter/BottomSheet/RBSheetWraper';
-import { Button, ButtonVariant } from '../../Components/Button';
+import {Button, ButtonVariant} from '../../Components/Button';
+import {useMutation} from '@tanstack/react-query';
+import {apiServices} from '../../../Adapter/Axios/axiosService';
+import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import {CommonActions} from '@react-navigation/native';
+import {errorTypes} from '../../../Model/Types/types';
+import {ErrorMethods} from '../../../Utils/ErrorHandler';
+import {END_POINTS} from '../../../Utils/constants';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {logout} from '../../../Model/Auth/authSlice';
 // import LogoutSheet from '../../Components/LogoutSheet'; // ✅ Import the modal
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Settings>;
 
 const Settings = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
+  // const user = useAppSelector(state => state.auth.user);
   const [showLogoutModal, setShowLogoutModal] = useState<boolean>(false); // ✅ Modal state
   const Colors = useColor();
+  const dispatch = useAppDispatch();
   const {getSize} = useSize();
 
   const styles = StyleSheet.create({
@@ -66,6 +78,29 @@ const Settings = ({navigation}: Props): JSX.Element => {
       marginTop: wp(10),
       flexDirection: 'row',
       alignItems: 'center',
+    },
+  });
+
+  const {mutate: mutateLogout, isPending: isPendingLogout} = useMutation({
+    mutationKey: [END_POINTS.LOGOUT],
+    mutationFn: async () => {
+      return await apiServices.postCall(END_POINTS.LOGOUT, {});
+    },
+    onSuccess: () => {
+      ToastMessage.TOAST_LONG_BOTTOM('Log out successfully');
+      // dispatch(LOGOUT());
+      // dispatch(resetReduxState());
+      dispatch(logout());
+      navigation.dispatch(
+        CommonActions.reset({
+          index: 1,
+          routes: [{name: Screens.SignIn}],
+        }),
+      );
+    },
+
+    onError: (error: errorTypes) => {
+      ErrorMethods.errorHandler(error);
     },
   });
 
@@ -298,10 +333,15 @@ const Settings = ({navigation}: Props): JSX.Element => {
             }}>
             <Button
               title={'Yes'}
+              isButtonDisabled={isPendingLogout}
+              isButtonLoading={isPendingLogout}
               width={wp(35)}
               height={hp(6)}
               variant={ButtonVariant.defaultBackground}
-              onPress={() => setShowLogoutModal(false)}
+              onPress={() => {
+                // setShowLogoutModal(false);
+                mutateLogout();
+              }}
               titleSize={getSize(SizeType.small_4x)}
             />
             <Button

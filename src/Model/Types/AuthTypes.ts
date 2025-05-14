@@ -24,3 +24,8 @@ export interface verifyUserBody{
     session: string,
     otp: number
 }
+
+export interface SigninUserInformationTypes{
+  email: string;
+  password: string;
+}

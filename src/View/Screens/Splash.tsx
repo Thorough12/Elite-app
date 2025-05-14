@@ -12,26 +12,50 @@ import {CustomText} from '../Components/CustomText';
 import {textSize} from '../../Utils/textSize';
 import {FontsVariant} from '../../Utils/fontsVariant';
 import i18n from '../../i18n/config';
+import {
+  AsyncStorageController,
+  PersistanceStorageKey,
+} from '../../Adapter/AsyncStorage/AsyncStorageController';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Splash>;
 const Splash = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
 
-
-   i18n.changeLanguage('en');
-
-
-
-  // const splashText = lngKey.EmpoweringSubstitute;
-  const splashText = 'Empowering Substitute Teachers with AI';
-
+  i18n.changeLanguage('en');
   useEffect(() => {
     const timeout = setTimeout(() => {
       navigation.navigate(Screens.LanguageSelection);
     }, 2000);
     return () => clearTimeout(timeout);
   });
+
+  // ----------------------saved tokens for 2nd time login---------------------------
+  useEffect(() => {
+    const checkToken = async () => {
+      const accessToken = await AsyncStorageController.GET_DATA(
+        PersistanceStorageKey.ACCESS_TOKEN,
+      );
+      const refreshToken = await AsyncStorageController.GET_DATA(
+        PersistanceStorageKey.REFRESH_TOKEN,
+      );
+
+      if (accessToken && refreshToken) {
+        // Optionally, you can add validation here to check if the tokens are expired
+        navigation.reset({
+          index: 0,
+          routes: [{name: Screens.TabScreen}],
+        });
+      } else {
+        navigation.reset({
+          index: 0,
+          routes: [{name: Screens.SignIn}],
+        });
+      }
+    };
+
+    checkToken();
+  }, [navigation]);
 
   return (
     <ImageBackground

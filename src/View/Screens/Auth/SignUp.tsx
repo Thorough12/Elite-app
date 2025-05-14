@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useRef} from 'react';
+import React, {useEffect, useRef} from 'react';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
 import {SizeType, useSize} from '../../../Utils/useSize';
@@ -45,13 +45,17 @@ import {colorLog} from '../../../Utils/colorLog';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
 import {errorTypes} from '../../../Model/Types/types';
 import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
-import { formatDateOfBirth, validateDateOfBirth } from '../../../Utils/utilsMethods';
-import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
-import { setSessionId } from '../../../Model/Auth/authSlice';
+import {
+  formatDateOfBirth,
+  validateDateOfBirth,
+} from '../../../Utils/utilsMethods';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import {setSessionId} from '../../../Model/Auth/authSlice';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignUp>;
 const SignUp = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
+  
   const Colors = useColor();
   const {getSize} = useSize();
   const {translate} = useTranslate();
@@ -74,17 +78,21 @@ const SignUp = ({navigation}: Props): JSX.Element => {
     initialValues: initialFormValues.createAccountInitialValues,
     validationSchema: Schemas.createAccountSchema,
     onSubmit: (values: createAccountInformationTypes) => {
+      console.log('Form Submitted:', values);
       console.log('values', values);
 
-      if(validateDateOfBirth(values.dob)){
-        mutate({...values,dob:formatDateOfBirth(values.dob)})
-      }else{
+      if (validateDateOfBirth(values.dob)) {
+        mutate({...values, dob: formatDateOfBirth(values.dob)});
+      } else {
         ToastMessage.TOAST_LONG_BOTTOM('Invalid date range');
       }
       // mutate(values);
     },
   });
 
+  useEffect(() => {
+    console.log('Formik Errors: ', errors);
+  }, [errors]);
 
   const renderTitle = () => {
     return (
@@ -448,7 +456,8 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           width={wp(90)}
           title={'Sign Up'}
           onPress={() => {
-           handleSubmit();
+            handleSubmit();
+
             // navigation.navigate(Screens.Verification)
           }}
           variant={ButtonVariant.defaultBackground}
@@ -465,15 +474,13 @@ const SignUp = ({navigation}: Props): JSX.Element => {
     onSuccess: (data: any) => {
       colorLog.green(data.data);
       ToastMessage.TOAST_LONG_BOTTOM(data?.message);
-      dispatch(setSessionId(data.data))
+      dispatch(setSessionId(data.data));
       navigation.navigate(Screens.Verification);
-     
     },
     onError: (error: errorTypes) => {
       ErrorMethods.errorHandler(error);
     },
   });
-
 
   return (
     <>
@@ -491,7 +498,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={{paddingBottom: hp(3)}} // Adjusted padding here
             showsVerticalScrollIndicator={false}>
-              {renderInputFields()}
+            {renderInputFields()}
             {values.role === 'caregiver' && renderCareGiverInputFields()}
             <BlankSpace height={hp(3)} />
             {renderButton()}

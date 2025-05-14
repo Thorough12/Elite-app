@@ -19,25 +19,56 @@ import {
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
 import {produce} from 'immer';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import {useFormik} from 'formik';
+import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
+import {SigninUserInformationTypes} from '../../../Model/Types/AuthTypes';
+import {useMutation} from '@tanstack/react-query';
+import {apiServices} from '../../../Adapter/Axios/axiosService';
+import {colorLog} from '../../../Utils/colorLog';
+import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
+import {setSessionId} from '../../../Model/Auth/authSlice';
+import {errorTypes} from '../../../Model/Types/types';
+import {ErrorMethods} from '../../../Utils/ErrorHandler';
+import {END_POINTS} from '../../../Utils/constants';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import {
+  AsyncStorageController,
+  PersistanceStorageKey,
+} from '../../../Adapter/AsyncStorage/AsyncStorageController';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignIn>;
 const SignIn = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const {getSize} = useSize();
-  const [signInDetails, setSignInDetails] = useState<{
-    password: string;
-  }>({
-    password: '',
-  });
-  const styles = StyleSheet.create({});
+  const dispatch = useAppDispatch();
+  const [signInDetails, setSignInDetails] =
+    useState<SigninUserInformationTypes>({
+      email: '',
+      password: '',
+    });
 
-  //   const renderHeader=()=>{
-  //     return(
-  //         <>
-  //         </>
-  //     )
-  //   }
+  const {
+    values,
+    handleSubmit,
+    handleBlur,
+    setFieldValue,
+    errors,
+    touched,
+    handleChange,
+  } = useFormik({
+    initialValues: initialFormValues.createAccountInitialValues,
+    validationSchema: Schemas.signInSchema,
+    onSubmit: (values: SigninUserInformationTypes) => {
+      console.log('asycn problem', values);
+      console.log('values', values);
+      mutate({
+        email: values.email,
+        password: values.password,
+      });
+    },
+  });
 
   const renderTitle = () => {
     return (
@@ -84,22 +115,35 @@ const SignIn = ({navigation}: Props): JSX.Element => {
     return (
       <>
         <View>
-          <BlankSpace height={hp(3)} />
+          <InputField
+            inputTextFont={FontsVariant.FigtreeRegular}
+            inputTextSize={textSize.small_2xl}
+            variant={InputVariant.SECONDARY}
+            placeHolder={'Enter email address'}
+            keyboardType="default"
+            label={'Email'}
+            onBlur={handleBlur('email')}
+            value={values.email}
+            error={errors.email}
+            isEnableError={!!(errors.email && touched.email)}
+            onChangeText={handleChange('email')}
+            leftIcon={true}
+            leftImage={images.email1}
+          />
+          <BlankSpace height={hp(2)} />
           <InputField
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
             placeHolder={'Enter password'}
+            onBlur={handleBlur('email')}
+            value={values.password}
+            error={errors.password}
+            isEnableError={!!(errors.password && touched.password)}
+            onChangeText={handleChange('password')}
             keyboardType="default"
             label={'Password'}
             leftIcon={true}
-            onChangeText={txt =>
-              setSignInDetails(
-                produce(draft => {
-                  draft.password = txt;
-                }),
-              )
-            }
             showPasswordEye={true}
             leftImage={images.lock}
           />
@@ -132,11 +176,13 @@ const SignIn = ({navigation}: Props): JSX.Element => {
     return (
       <>
         <Button
+          isButtonDisabled={isPending}
+          isButtonLoading={isPending}
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6.9)}
           width={wp(90)}
           title={'Sign In'}
-          onPress={() => navigation.navigate(Screens.TwoFactorAuth)}
+          onPress={() => handleSubmit()}
           variant={ButtonVariant.defaultBackground}
         />
       </>
@@ -204,6 +250,41 @@ const SignIn = ({navigation}: Props): JSX.Element => {
       </>
     );
   };
+
+  const {mutate, isPending} = useMutation({
+    mutationKey: [END_POINTS.LOGIN],
+    mutationFn: async (body: SigninUserInformationTypes): Promise<any> => {
+      return await apiServices.postCall(END_POINTS.LOGIN, body);
+    },
+    onSuccess: async (data: any) => {
+      // used async await for setting access and refresh token
+      console.log('Data-----------------', data);
+      colorLog.green(data.data);
+      ToastMessage.TOAST_LONG_BOTTOM(data?.message);
+      try {
+        await AsyncStorageController.SET_DATA(
+          // access and refresh token saved in enums//
+          PersistanceStorageKey.ACCESS_TOKEN,
+          data.data.access_token,
+        );
+        await AsyncStorageController.SET_DATA(
+          PersistanceStorageKey.REFRESH_TOKEN,
+          data.data.refresh_token,
+        );
+        await AsyncStorageController.SET_DATA(
+          PersistanceStorageKey.USER_DETAILS,
+          data.data.user,
+        );
+      } catch (e) {
+        console.error('Failed to save tokens using PersistanceStorage', e);
+      }
+      dispatch(setSessionId(data.data));
+      navigation.navigate(Screens.TabScreen);
+    },
+    onError: (error: errorTypes) => {
+      ErrorMethods.errorHandler(error);
+    },
+  });
 
   return (
     <>

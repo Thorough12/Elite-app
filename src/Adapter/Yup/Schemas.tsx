@@ -1,13 +1,14 @@
 import {object} from 'yup';
-import { Validations } from './Validations';
-import { createAccountInformationTypes } from '../../Model/Types/AuthTypes';
-import { USER_TYPE } from '../../Utils/constants';
-import { store } from '../Redux/Store/Store';
-import { AuthSlice } from '../../Model/Auth/authSlice';
-import { LanguageType } from '../../Model/Types/types';
-import { getLanguage } from '../../Utils/utilsMethods';
-
-
+import {Validations} from './Validations';
+import {
+  createAccountInformationTypes,
+  SigninUserInformationTypes,
+} from '../../Model/Types/AuthTypes';
+import {USER_TYPE} from '../../Utils/constants';
+import {store} from '../Redux/Store/Store';
+import {AuthSlice} from '../../Model/Auth/authSlice';
+import {LanguageType} from '../../Model/Types/types';
+import {getLanguage} from '../../Utils/utilsMethods';
 
 export const Schemas = {
   createAccountSchema: object().shape({
@@ -22,38 +23,48 @@ export const Schemas = {
     state: Validations.state,
     city: Validations.city,
     zipcode: Validations.zipcode,
-    lat:Validations.lat,
+    lat: Validations.lat,
     lon: Validations.lon,
     street_address: Validations.street_address,
     language: Validations.language,
   }),
-
+  signInSchema: object().shape({
+    email: Validations.email,
+    password: Validations.password,
+  }),
 };
 
-export const initialFormValues  : {
+export const initialFormValues: {
   createAccountInitialValues: createAccountInformationTypes;
 } = {
-  createAccountInitialValues:  {
-    first_name: "",
-    last_name: "",
-    email: "",
-    password: "",
-    phone: "",
+  createAccountInitialValues: {
+    first_name: '',
+    last_name: '',
+    email: '',
+    password: '',
+    phone: '',
     dob: {
-      day:null,
-      month:null,
-      year:null
-
+      day: null,
+      month: null,
+      year: null,
     },
-    social_security_no: "",
+    social_security_no: '',
     role: 'client',
-    state: "",
-    city: "",
+    state: '',
+    city: '',
     zipcode: null,
     lat: null,
     lon: null,
-    street_address: "",
-    language: getLanguage()?.value
+    street_address: '',
+    language: getLanguage()?.value,
   },
- 
+};
+
+export const signinInitialFormValues: {
+  signinUserInitialValues: SigninUserInformationTypes;
+} = {
+  signinUserInitialValues: {
+    email: '',
+    password: '',
+  },
 };
