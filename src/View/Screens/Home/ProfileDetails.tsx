@@ -23,19 +23,33 @@ import {textSize} from '../../../Utils/textSize';
 import {CustomImage} from '../../Components/CustomImage';
 import {images} from '../../../Utils/ImagePath';
 import {Button, ButtonVariant} from '../../Components/Button';
-
 import RBSheetWraper from '../../../Adapter/BottomSheet/RBSheetWraper';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {useMutation} from '@tanstack/react-query';
+import {END_POINTS} from '../../../Utils/constants';
+import {apiServices} from '../../../Adapter/Axios/axiosService';
+import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import {logout} from '../../../Model/Auth/authSlice';
+import {CommonActions} from '@react-navigation/native';
+import {errorTypes} from '../../../Model/Types/types';
+import {ErrorMethods} from '../../../Utils/ErrorHandler';
 
 type ProfileDetailsforCareGiver = {
   isCareGiver?: boolean;
 };
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.ProfileDetails>;
-const ProfileDetails = ({isCareGiver}: ProfileDetailsforCareGiver) => {
+const ProfileDetails = ({
+  navigation,
+  isCareGiver,
+}: ProfileDetailsforCareGiver) => {
   const {wp, hp} = useResponsive();
   const [showProfileDelete, setShowProfileDelete] = useState<boolean>(false);
   const Colors = useColor();
   const {getSize} = useSize();
+  const dispatch = useAppDispatch();
+  const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
   const styles = StyleSheet.create({
     profileImageMainView: {
       backgroundColor: Colors.secondary_001,
@@ -65,6 +79,69 @@ const ProfileDetails = ({isCareGiver}: ProfileDetailsforCareGiver) => {
       position: 'absolute',
       bottom: 0,
       right: 0,
+    },
+  });
+
+  const onDeleteClick = () => {
+    console.log('Delete called successfully');
+    mutateDelete();
+  };
+
+  //Delete account api call
+
+  // ------------------here reapeatedly api calling undefined
+  // const {mutate: mutateDelete, isPending: isPendingDelete} = useMutation({
+  //   mutationKey: [END_POINTS.DELETE_ACCOUNT], // This is '/profile/delete-account'
+  //   mutationFn: async () => {
+  //     // **CRITICAL CHANGE:** Remove the sessionId?.id from the URL string.
+  //     // The API endpoint is fixed at '/profile/delete-account'.
+  //     // The user to be deleted should be identified by the backend via the authentication token.
+  //     return await apiServices.deleteCall(
+  //       END_POINTS.DELETE_ACCOUNT, // Directly use the defined endpoint without appending an ID
+  //       {}, // No request body needed, ID comes from auth header
+  //     );
+  //   },
+  //   onSuccess: (data: any) => {
+  //     // console.log(data?.message);
+
+  //     dispatch(logout());
+  //     ToastMessage.TOAST_LONG_BOTTOM(data?.message);
+  //     navigation.dispatch(
+  //       CommonActions.reset({
+  //         index: 1,
+  //         routes: [{name: Screens.SignUp}],
+  //       }),
+  //     );
+  //   },
+  //   onError: (error: errorTypes) => {
+  //     console.error('Error deleting account:', error); // Log the full error for debugging
+  //     ErrorMethods.errorHandler(error);
+  //   },
+  // });
+  
+  
+  // ---------here invalid endpoint------------------
+  const {mutate: mutateDelete, isPending: isPendingDelete} = useMutation({
+    mutationKey: [END_POINTS.DELETE_ACCOUNT],
+    mutationFn: async () => {
+      return await apiServices.deleteCall(
+        `/profile/delete-account${sessionId?.user?.id}`,
+        {},
+      );
+    },
+    onSuccess: (data: any) => {
+      console.log(data?.message);
+      ToastMessage.TOAST_LONG_BOTTOM(data?.message);
+      dispatch(logout());
+      navigation.dispatch(
+        CommonActions.reset({
+          index: 1,
+          routes: [{name: Screens.SignUp}],
+        }),
+      );
+    },
+    onError: (error: errorTypes) => {
+      ErrorMethods.errorHandler(error);
     },
   });
 
@@ -99,7 +176,7 @@ const ProfileDetails = ({isCareGiver}: ProfileDetailsforCareGiver) => {
             </TouchableOpacity>
           </View>
           <CustomText
-            text={'Jane Doe'}
+            text={sessionId.full_name}
             fontFamily={FontsVariant.FigtreeBold}
             fontSize={textSize.medium_3x}
             color={Colors.secondary_001}
@@ -173,7 +250,7 @@ const ProfileDetails = ({isCareGiver}: ProfileDetailsforCareGiver) => {
               </View>
               <BlankSpace width={wp(5)} />
               <CustomText
-                text={'janedoe@gmail.con'}
+                text={sessionId.email}
                 fontFamily={FontsVariant.FigtreeSemiBold}
                 fontSize={textSize.small_4x}
                 color={Colors.secondary_001}
@@ -693,10 +770,11 @@ const ProfileDetails = ({isCareGiver}: ProfileDetailsforCareGiver) => {
             }}>
             <Button
               title={'Yes'}
+              isButtonLoading={isPendingDelete}
               width={wp(35)}
               height={hp(6)}
               variant={ButtonVariant.deleteBackground}
-              onPress={() => setShowProfileDelete(false)}
+              onPress={() => onDeleteClick()}
               titleSize={getSize(SizeType.small_4x)}
             />
             <Button

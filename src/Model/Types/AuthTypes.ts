@@ -5,9 +5,9 @@ export interface createAccountInformationTypes {
   password: string;
   phone: string;
   dob: {
-    day:number | null;
-    month:number | null;
-    year:number | null;
+    day: number | null;
+    month: number | null;
+    year: number | null;
   };
   social_security_no: string;
   role: 'client' | 'caregiver' | 'agency' | ''; // restrict to valid role strings
@@ -19,13 +19,44 @@ export interface createAccountInformationTypes {
   street_address: string;
   language: string | undefined;
 }
-
-export interface verifyUserBody{
-    session: string,
-    otp: number
+export interface AuthResponse {
+  success: boolean;
+  message: string;
+  data: {
+    session: string;
+  };
 }
 
-export interface SigninUserInformationTypes{
+export interface verifyUserBody {
+  session: string;
+  otp: number;
+}
+
+export interface SigninUserInformationTypes {
   email: string;
   password: string;
+}
+export interface SigninUserResponseType {
+  success: boolean;
+  message: string;
+  data: {
+    full_name: string;
+    role: string;
+    user_id: string;
+    email: string;
+    phone: string;
+    address: string;
+    country: string;
+    state: string;
+    city: string;
+    zipcode: string;
+    profile_picture_url: string | null;
+    access_token: string;
+    refresh_token: string;
+    unique_code: string;
+  };
+}
+
+export interface ForgotPasswordtypes {
+  email: string;
 }

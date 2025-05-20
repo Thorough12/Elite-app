@@ -48,6 +48,7 @@ class ToastMessages {
       this.time.short,
       this.position.center,
       this.style,
+      
     );
   }
 }

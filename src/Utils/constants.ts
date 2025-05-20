@@ -6,6 +6,10 @@ export const END_POINTS = {
   VERIFY_USER: '/auth/verify-user',
   LOGIN: '/auth/login',
   LOGOUT: '/auth/logout',
+  FORGOT_PASSWORD: '/auth/forget-password',
+  GET_PROFILE: '/profile/view-profile',
+  DELETE_ACCOUNT: '/profile/delete-account',
+  // for reset pass// http://127.0.0.1:8000/api/v1/auth/resetpassword
 };
 
 export const USER_TYPE = [

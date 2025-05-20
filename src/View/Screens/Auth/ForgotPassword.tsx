@@ -18,18 +18,44 @@ import {images} from '../../../Utils/ImagePath';
 import {Button, ButtonVariant} from '../../Components/Button';
 import {CustomImage} from '../../Components/CustomImage';
 import {produce} from 'immer';
+import {useFormik} from 'formik';
+import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
+import {ForgotPasswordtypes} from '../../../Model/Types/AuthTypes';
+import {colorLog} from '../../../Utils/colorLog';
+import {END_POINTS} from '../../../Utils/constants';
+import {apiServices} from '../../../Adapter/Axios/axiosService';
+import {useMutation} from '@tanstack/react-query';
+import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
+import {errorTypes} from '../../../Model/Types/types';
+import {ErrorMethods} from '../../../Utils/ErrorHandler';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {setSessionId} from '../../../Model/Auth/authSlice';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.ForgotPassword>;
 const ForgotPassword = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
+  const dispatch = useAppDispatch();
   const {getSize} = useSize();
+  const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
   const [ForgotPasswordDetails, setForgotPasswordDetails] = useState<{
     email: string;
   }>({
     email: '',
   });
   const styles = StyleSheet.create({});
+
+  const formik = useFormik({
+    initialValues: initialFormValues.forgotPasswordInitialValues,
+    validationSchema: Schemas.forgotPasswordSchema,
+    onSubmit: (values: ForgotPasswordtypes) => {
+      colorLog.cyan('values', values);
+      mutateResendOTP({
+        email: values.email,
+      });
+    },
+  });
 
   const renderTitle = () => {
     return (
@@ -57,13 +83,11 @@ const ForgotPassword = ({navigation}: Props): JSX.Element => {
             keyboardType="default"
             label={'Email Address'}
             leftIcon={true}
-            onChangeText={txt =>
-              setForgotPasswordDetails(
-                produce(draft => {
-                  draft.email = txt;
-                }),
-              )
-            }
+            onChangeText={formik.handleChange('email')}
+            onBlur={formik.handleBlur('email')}
+            value={formik.values.email}
+            isEnableError={!!(formik.errors.email && formik.touched.email)}
+            error={formik.errors.email}
             leftImage={images.email1}
           />
         </View>
@@ -78,13 +102,35 @@ const ForgotPassword = ({navigation}: Props): JSX.Element => {
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6.9)}
           width={wp(90)}
+          isButtonLoading={isPending}
+          isButtonDisabled={isPending}
           title={'Reset Password'}
-          onPress={() => navigation.navigate(Screens.Verification)}
+          onPress={() => formik.handleSubmit()}
           variant={ButtonVariant.defaultBackground}
         />
       </>
     );
   };
+  //resend email otp------------
+  const {mutate: mutateResendOTP, isPending} = useMutation({
+    mutationKey: [END_POINTS.FORGOT_PASSWORD],
+    mutationFn: async (body: {email: string}): Promise<any> => {
+      return await apiServices.postCall(END_POINTS.FORGOT_PASSWORD, body, {
+        'Content-Type': 'application/json',
+      });
+    },
+    onSuccess: (data: any) => {
+      colorLog.green(data);
+      console.log(data);
+      // dispatch(sessionId(data.data))
+      // dispatch(setSessionId(data.data));
+      ToastMessage.TOAST_LONG_BOTTOM(data?.message);
+      navigation.navigate(Screens.Verification);
+    },
+    onError: (error: errorTypes) => {
+      ErrorMethods.errorHandler(error);
+    },
+  });
   return (
     <Background>
       <BlankSpace height={hp(9)} />

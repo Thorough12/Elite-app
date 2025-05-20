@@ -11,27 +11,36 @@ import {CustomImage} from './CustomImage';
 // import {CustomImage} from '../../Components/CustomImage';
 // import {images} from '../../../Utils/ImagePath';
 
-const Checkbox = () => {
+type Props = {
+  initialChecked?: boolean;
+  onChange: (value: boolean) => void;
+};
+
+const Checkbox = ({initialChecked = false, onChange}: Props) => {
   const {wp} = useResponsive();
-  const [isChecked, setIsChecked] = useState(false);
+  const [checked, setChecked] = useState(initialChecked);
   const Colors = useColor();
+
+  const handleToggle = () => {
+    const newValue = !checked;
+    setChecked(newValue);
+    onChange(newValue); // send updated value back
+  };
   const styles = StyleSheet.create({
     checkbox: {
       width: wp(6),
       height: wp(6),
-      backgroundColor: isChecked ? Colors.default_001 : 'transparent',
+      backgroundColor: checked ? Colors.default_001 : 'transparent',
       borderRadius: wp(1.5),
       borderWidth: wp(0.3),
-      borderColor: isChecked ? 'transparent' : Colors.secondary_002,
+      borderColor: checked ? 'transparent' : Colors.secondary_002,
     },
   });
   return (
     <View
       style={{flexDirection: 'row', alignItems: 'center', marginLeft: wp(2)}}>
-      <Pressable
-        style={styles.checkbox}
-        onPress={() => setIsChecked(!isChecked)}>
-        {isChecked && (
+      <Pressable style={styles.checkbox} onPress={() => handleToggle()}>
+        {checked && (
           <View
             style={{
               alignItems: 'center',

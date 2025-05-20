@@ -42,6 +42,7 @@ const Settings = ({navigation}: Props): JSX.Element => {
   const Colors = useColor();
   const dispatch = useAppDispatch();
   const {getSize} = useSize();
+  const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
 
   const styles = StyleSheet.create({
     mainContainer: {
@@ -81,13 +82,18 @@ const Settings = ({navigation}: Props): JSX.Element => {
     },
   });
 
+  // ---------------invalid token comming--------------
   const {mutate: mutateLogout, isPending: isPendingLogout} = useMutation({
     mutationKey: [END_POINTS.LOGOUT],
     mutationFn: async () => {
-      return await apiServices.postCall(END_POINTS.LOGOUT, {});
+      console.log('------------------', sessionId);
+      return await apiServices.postCall(END_POINTS.LOGOUT, {
+        sessionId: sessionId,
+      });
     },
     onSuccess: () => {
-      ToastMessage.TOAST_LONG_BOTTOM('Log out successfully');
+      console.log('_______success called');
+      // ToastMessage.TOAST_LONG_BOTTOM(data?.message);
       // dispatch(LOGOUT());
       // dispatch(resetReduxState());
       dispatch(logout());

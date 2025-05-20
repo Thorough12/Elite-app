@@ -2,12 +2,9 @@ import {object} from 'yup';
 import {Validations} from './Validations';
 import {
   createAccountInformationTypes,
+  ForgotPasswordtypes,
   SigninUserInformationTypes,
 } from '../../Model/Types/AuthTypes';
-import {USER_TYPE} from '../../Utils/constants';
-import {store} from '../Redux/Store/Store';
-import {AuthSlice} from '../../Model/Auth/authSlice';
-import {LanguageType} from '../../Model/Types/types';
 import {getLanguage} from '../../Utils/utilsMethods';
 
 export const Schemas = {
@@ -28,15 +25,17 @@ export const Schemas = {
     street_address: Validations.street_address,
     language: Validations.language,
   }),
+
   signInSchema: object().shape({
     email: Validations.email,
     password: Validations.password,
   }),
+  forgotPasswordSchema: object().shape({
+    email: Validations.email,
+  }),
 };
 
-export const initialFormValues: {
-  createAccountInitialValues: createAccountInformationTypes;
-} = {
+export const initialFormValues = {
   createAccountInitialValues: {
     first_name: '',
     last_name: '',
@@ -57,14 +56,14 @@ export const initialFormValues: {
     lon: null,
     street_address: '',
     language: getLanguage()?.value,
-  },
-};
+  } as createAccountInformationTypes,
 
-export const signinInitialFormValues: {
-  signinUserInitialValues: SigninUserInformationTypes;
-} = {
-  signinUserInitialValues: {
+  signinInitialFormValues: {
     email: '',
     password: '',
-  },
+  } as SigninUserInformationTypes,
+
+  forgotPasswordInitialValues: {
+    email: '',
+  } as ForgotPasswordtypes,
 };

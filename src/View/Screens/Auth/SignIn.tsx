@@ -58,7 +58,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
     touched,
     handleChange,
   } = useFormik({
-    initialValues: initialFormValues.createAccountInitialValues,
+    initialValues: initialFormValues.signinInitialFormValues,
     validationSchema: Schemas.signInSchema,
     onSubmit: (values: SigninUserInformationTypes) => {
       console.log('asycn problem', values);
@@ -73,7 +73,8 @@ const SignIn = ({navigation}: Props): JSX.Element => {
   const renderTitle = () => {
     return (
       <>
-        <View
+        {/* ----nedeed for login of caregiver and patient------- */}
+        {/* <View
           style={{
             height: hp(4),
             width: wp(18),
@@ -90,7 +91,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
             fontSize={textSize.small_3x}
             color={Colors.default_001}
           />
-        </View>
+        </View> */}
         <BlankSpace height={hp(0.5)} />
         <View>
           <CustomText
@@ -123,7 +124,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
             keyboardType="default"
             label={'Email'}
             onBlur={handleBlur('email')}
-            value={values.email}
+            value={values.email ?? ''}
             error={errors.email}
             isEnableError={!!(errors.email && touched.email)}
             onChangeText={handleChange('email')}
@@ -137,7 +138,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
             variant={InputVariant.SECONDARY}
             placeHolder={'Enter password'}
             onBlur={handleBlur('email')}
-            value={values.password}
+            value={values.password ?? ''}
             error={errors.password}
             isEnableError={!!(errors.password && touched.password)}
             onChangeText={handleChange('password')}
@@ -279,6 +280,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
         console.error('Failed to save tokens using PersistanceStorage', e);
       }
       dispatch(setSessionId(data.data));
+      ToastMessage.TOAST_LONG_BOTTOM(data?.message);
       navigation.navigate(Screens.TabScreen);
     },
     onError: (error: errorTypes) => {
