@@ -1,5 +1,5 @@
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import React, {useState} from 'react';
+import {StyleSheet, TouchableOpacity, View} from 'react-native';
+import React from 'react';
 import Background from '../../Components/Background';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
@@ -17,7 +17,6 @@ import {InputField, InputVariant} from '../../Components/InputField';
 import {images} from '../../../Utils/ImagePath';
 import {Button, ButtonVariant} from '../../Components/Button';
 import {CustomImage} from '../../Components/CustomImage';
-import {produce} from 'immer';
 import {useFormik} from 'formik';
 import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
 import {ForgotPasswordtypes} from '../../../Model/Types/AuthTypes';
@@ -29,108 +28,102 @@ import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
 import {errorTypes} from '../../../Model/Types/types';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
 import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
-import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
 import {setSessionId} from '../../../Model/Auth/authSlice';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.ForgotPassword>;
+
 const ForgotPassword = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
-  const dispatch = useAppDispatch();
   const {getSize} = useSize();
-  const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
-  const [ForgotPasswordDetails, setForgotPasswordDetails] = useState<{
-    email: string;
-  }>({
-    email: '',
-  });
-  const styles = StyleSheet.create({});
+  const dispatch = useAppDispatch();
 
-  const formik = useFormik({
+ 
+  const formik = useFormik<ForgotPasswordtypes>({
     initialValues: initialFormValues.forgotPasswordInitialValues,
     validationSchema: Schemas.forgotPasswordSchema,
-    onSubmit: (values: ForgotPasswordtypes) => {
-      colorLog.cyan('values', values);
-      mutateResendOTP({
-        email: values.email,
-      });
+    onSubmit: values => {
+      colorLog.cyan('Submitting forgot password with:', values);
+      mutateResendOTP({email: values.email.trim()});
     },
   });
 
-  const renderTitle = () => {
-    return (
-      <>
-        <View>
-          <CustomText
-            text={'Forgot password?'}
-            fontFamily={FontsVariant.FigtreeBold}
-            fontSize={textSize.extraLarge_1x}
-            color={Colors.secondary_006}
-          />
-          <BlankSpace height={hp(1)} />
-          <CustomText
-            text={'No worries, we’ll send you reset instructions.'}
-            fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={textSize.small_3x}
-            color={Colors.secondary_003}
-          />
-          <BlankSpace height={hp(5)} />
-          <InputField
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={'Enter Email addresss'}
-            keyboardType="default"
-            label={'Email Address'}
-            leftIcon={true}
-            onChangeText={formik.handleChange('email')}
-            onBlur={formik.handleBlur('email')}
-            value={formik.values.email}
-            isEnableError={!!(formik.errors.email && formik.touched.email)}
-            error={formik.errors.email}
-            leftImage={images.email1}
-          />
-        </View>
-      </>
-    );
-  };
-
-  const renderButton = () => {
-    return (
-      <>
-        <Button
-          titleSize={getSize(SizeType.small_5x)}
-          height={hp(6.9)}
-          width={wp(90)}
-          isButtonLoading={isPending}
-          isButtonDisabled={isPending}
-          title={'Reset Password'}
-          onPress={() => formik.handleSubmit()}
-          variant={ButtonVariant.defaultBackground}
-        />
-      </>
-    );
-  };
-  //resend email otp------------
+  // Mutation to request forgot password and receive session ID
   const {mutate: mutateResendOTP, isPending} = useMutation({
     mutationKey: [END_POINTS.FORGOT_PASSWORD],
-    mutationFn: async (body: {email: string}): Promise<any> => {
-      return await apiServices.postCall(END_POINTS.FORGOT_PASSWORD, body, {
+    mutationFn: async (body: {email: string}) =>
+      await apiServices.postCall(END_POINTS.FORGOT_PASSWORD, body, {
         'Content-Type': 'application/json',
-      });
-    },
+      }),
     onSuccess: (data: any) => {
-      colorLog.green(data);
-      console.log(data);
-      // dispatch(sessionId(data.data))
-      // dispatch(setSessionId(data.data));
-      ToastMessage.TOAST_LONG_BOTTOM(data?.message);
-      navigation.navigate(Screens.Verification);
+      colorLog.green('Forgot password API response:', data);
+
+    
+      const session = data?.data?.session ?? data?.session;
+
+      if (data?.data?.session) {
+        dispatch(setSessionId(data.data.session));
+      } else {
+        console.warn('Session missing in forgot password response.');
+      }
+
+      ToastMessage.TOAST_LONG_BOTTOM(data?.message ?? 'OTP sent successfully');
+      navigation.navigate(Screens.ForgetPassVerification);
     },
     onError: (error: errorTypes) => {
       ErrorMethods.errorHandler(error);
     },
   });
+
+  const renderTitle = () => (
+    <View>
+      <CustomText
+        text="Forgot password?"
+        fontFamily={FontsVariant.FigtreeBold}
+        fontSize={textSize.extraLarge_1x}
+        color={Colors.secondary_006}
+      />
+      <BlankSpace height={hp(1)} />
+      <CustomText
+        text="No worries, we’ll send you reset instructions."
+        fontFamily={FontsVariant.FigtreeRegular}
+        fontSize={textSize.small_3x}
+        color={Colors.secondary_003}
+      />
+      <BlankSpace height={hp(5)} />
+      <InputField
+        inputTextFont={FontsVariant.FigtreeRegular}
+        inputTextSize={textSize.small_2xl}
+        variant={InputVariant.SECONDARY}
+        placeHolder="Enter Email address"
+        keyboardType="email-address"
+        label="Email Address"
+        leftIcon
+        onChangeText={formik.handleChange('email')}
+        onBlur={formik.handleBlur('email')}
+        value={formik.values.email}
+        isEnableError={!!(formik.errors.email && formik.touched.email)}
+        error={formik.errors.email}
+        leftImage={images.email1}
+        autoCapitalize="none"
+        autoCorrect={false}
+      />
+    </View>
+  );
+
+  const renderButton = () => (
+    <Button
+      titleSize={getSize(SizeType.small_5x)}
+      height={hp(6.9)}
+      width={wp(90)}
+      isButtonLoading={isPending}
+      isButtonDisabled={isPending}
+      title="Reset Password"
+      onPress={() => formik.handleSubmit()}
+      variant={ButtonVariant.defaultBackground}
+    />
+  );
+
   return (
     <Background>
       <BlankSpace height={hp(9)} />
@@ -148,7 +141,7 @@ const ForgotPassword = ({navigation}: Props): JSX.Element => {
         <BlankSpace width={wp(2)} />
         <CustomText
           onPress={() => navigation.replace(Screens.SignIn)}
-          text={'Back to sign in'}
+          text="Back to sign in"
           fontFamily={FontsVariant.FigtreeRegular}
           color={Colors.secondary_003}
           fontSize={textSize.small_4x}

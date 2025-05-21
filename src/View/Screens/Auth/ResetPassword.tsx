@@ -18,14 +18,47 @@ import {images} from '../../../Utils/ImagePath';
 import {Button, ButtonVariant} from '../../Components/Button';
 import {CustomImage} from '../../Components/CustomImage';
 import RBSheetWrapper from '../../../Adapter/BottomSheet/RBSheetWraper';
+import { useFormik } from 'formik';
+import { initialFormValues, Schemas } from '../../../Adapter/Yup/Schemas';
+import { createAccountInformationTypes, ResetPasswordTypes } from '../../../Model/Types/AuthTypes';
+import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import { useMutation } from '@tanstack/react-query';
+import { END_POINTS } from '../../../Utils/constants';
+import { apiServices } from '../../../Adapter/Axios/axiosService';
+import { colorLog } from '../../../Utils/colorLog';
+import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
+import { setSessionId } from '../../../Model/Auth/authSlice';
+import { errorTypes } from '../../../Model/Types/types';
+import { ErrorMethods } from '../../../Utils/ErrorHandler';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.ResetPassword>;
 const ResetPassword = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const [showResetModal, setShowresetModal] = useState<boolean>(false);
   const Colors = useColor();
+  const dispatch = useAppDispatch();
   const {getSize} = useSize();
   const styles = StyleSheet.create({});
+   const {
+      values,
+      handleSubmit,
+      handleBlur,
+      setFieldValue,
+      errors,
+      touched,
+      handleChange,
+    } = useFormik({
+      initialValues: initialFormValues.resetPasswordInitialValues,
+      validationSchema: Schemas.resetPasswordSchema,
+      onSubmit: (values: ResetPasswordTypes) => {
+        console.log('asycn problem', values);
+        console.log('values', values);
+        mutate({
+          password: values.password,
+          confirm_password:values.confirm_password
+        });
+      },
+    });
 
   const renderTitle = () => {
     return (
@@ -95,6 +128,22 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
       </>
     );
   };
+
+   const {mutate, isPending} = useMutation({
+    mutationKey: [END_POINTS.RESET_PASS],
+    mutationFn: async (body: createAccountInformationTypes): Promise<any> => {
+      return await apiServices.postCall(END_POINTS.RESET_PASS, body);
+    },
+    onSuccess: (data: any) => {
+      colorLog.green(data.data);
+      ToastMessage.TOAST_LONG_BOTTOM(data?.message);
+      dispatch(setSessionId(data.data));
+      navigation.navigate(Screens.Verification);
+    },
+    onError: (error: errorTypes) => {
+      ErrorMethods.errorHandler(error);
+    },
+  });
   return (
     <>
       <Background>
@@ -175,7 +224,15 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
             color={Colors.secondary_003}
             style={{textAlign: 'center'}}>
             {'You have successfully reset your password.\n'}
-            Please <Text style={{color: Colors.default_001}}>login</Text> now
+            Please{' '}
+            <Text
+              onPress={() => navigation.replace(Screens.SignIn)}
+              style={{
+                color: Colors.default_001,
+              }}>
+              login
+            </Text>{' '}
+            now
           </CustomText>
         </>
       </RBSheetWrapper>

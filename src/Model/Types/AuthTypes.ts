@@ -36,6 +36,10 @@ export interface SigninUserInformationTypes {
   email: string;
   password: string;
 }
+export interface ResetPasswordTypes {
+  password: string;
+  confirm_password: string;
+}
 export interface SigninUserResponseType {
   success: boolean;
   message: string;

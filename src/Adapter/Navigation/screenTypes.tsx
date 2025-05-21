@@ -14,6 +14,7 @@ export enum Screens {
   SignUp = 'SignUp',
   LanguageSelection = 'LanguageSelection',
   TwoFactorAuth = 'TwoFactorAuth',
+  ForgetPassVerification = 'ForgetPassVerification',
   TabScreen = 'TabScreen',
   // -----------------Home/Tab Screen---------------
   Dashboard = 'Dashboard',
@@ -56,10 +57,9 @@ export enum Screens {
   // --------------CaregiverServiceHistory-----------------
   VoiceNote = 'VoiceNote',
   WrittenNote = 'WrittenNote',
- 
 
-  TrainingScreen='TrainingScreen',
-  TrainingDetailsScreen='TrainingDetailsScreen'
+  TrainingScreen = 'TrainingScreen',
+  TrainingDetailsScreen = 'TrainingDetailsScreen',
 }
 
 export type ScreenParamList = {
@@ -76,6 +76,7 @@ export type ScreenParamList = {
   [Screens.LanguageSelection]: undefined;
   [Screens.TwoFactorAuth]: undefined;
   [Screens.TabScreen]: undefined;
+  [Screens.ForgetPassVerification]: undefined;
 
   // ---------------Home/Tab Screen----------------.
   [Screens.Dashboard]: undefined;
@@ -119,7 +120,6 @@ export type ScreenParamList = {
   [Screens.VoiceNote]: undefined;
   [Screens.WrittenNote]: undefined;
 
-
-  [Screens.TrainingScreen]:undefined
-  [Screens.TrainingDetailsScreen]:undefined
+  [Screens.TrainingScreen]: undefined;
+  [Screens.TrainingDetailsScreen]: undefined;
 };

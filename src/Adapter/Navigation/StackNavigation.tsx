@@ -40,6 +40,7 @@ import CareGiverOpenShiftListing from '../../View/Screens/Caregiver /Notificatio
 import WrittenNote from '../../View/Screens/Caregiver /CareGiverHistory/WrittenNote';
 import TrainingScreen from '../../View/Screens/Caregiver /Training/TrainingScreen';
 import TrainingDetailsScreen from '../../View/Screens/Caregiver /Training/TrainingDetailsScreen';
+import ForgetPassVerification from '../../View/Screens/Auth/ForgetPassVerification';
 const Stack = createNativeStackNavigator<ScreenParamList>();
 
 export const StackNavigation = (): JSX.Element => {
@@ -54,6 +55,10 @@ export const StackNavigation = (): JSX.Element => {
       <Stack.Screen name={Screens.Welcome} component={Welcome} />
       <Stack.Screen name={Screens.ForgotPassword} component={ForgotPassword} />
       <Stack.Screen name={Screens.Verification} component={Verification} />
+      <Stack.Screen
+        name={Screens.ForgetPassVerification}
+        component={ForgetPassVerification}
+      />
       <Stack.Screen name={Screens.ResetPassword} component={ResetPassword} />
       <Stack.Screen name={Screens.SignUp} component={SignUp} />
       <Stack.Screen name={Screens.TwoFactorAuth} component={TwoFactorAuth} />
@@ -134,8 +139,11 @@ export const StackNavigation = (): JSX.Element => {
       {/* ----------------CaregiverServiceHistory-------------- */}
       <Stack.Screen name={Screens.VoiceNote} component={VoiceNote} />
       <Stack.Screen name={Screens.WrittenNote} component={WrittenNote} />
-      <Stack.Screen name={Screens.TrainingScreen} component={TrainingScreen}/>
-      <Stack.Screen name={Screens.TrainingDetailsScreen} component={TrainingDetailsScreen}/>
+      <Stack.Screen name={Screens.TrainingScreen} component={TrainingScreen} />
+      <Stack.Screen
+        name={Screens.TrainingDetailsScreen}
+        component={TrainingDetailsScreen}
+      />
     </Stack.Navigator>
   );
 };

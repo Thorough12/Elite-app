@@ -1,75 +1,73 @@
 import {string, ref, number, object} from 'yup';
 
 export const Validations = {
-    first_name: string()
-      .required('First name is required')
-      .min(2, 'Minimum 2 characters required')
-      .max(50, 'Maximum 50 characters allowed')
-      .trim(),
-  
-    last_name: string()
-      .required('Last name is required')
-      .min(2, 'Minimum 2 characters required')
-      .max(50, 'Maximum 50 characters allowed')
-      .trim(),
-  
-    email: string()
-      .required('Email is required')
-      .email('Invalid email format')
-      .trim(),
-  
-    password: string()
-      .required('Password is required')
-      .min(6, 'Password must be at least 6 characters')
-      .max(100, 'Password must be under 100 characters'),
-  
-    phone: string()
-      .required('Phone number is required')
-      .matches(/^\d{10}$/, 'Phone number must be exactly 10 digits'),
-  
-      dob: object({
-        day: string()
-          .required('Day is required')
-          .matches(/^\d{2}$/, 'Enter valid day'),
-        month: string()
-          .required('Month is required')
-          .matches(/^\d{2}$/, 'Enter valid month'),
-        year: string()
-          .required('Year is required')
-          .matches(/^\d{4}$/, 'Enter valid year'),
-      }),
-  
-    social_security_no: string(),
-      // .required('Social Security Number is required')
-      // .matches(/^\d{9}$/, 'SSN must be exactly 9 digits'),
-  
-    role: string()
-      .required('Role is required')
-      .oneOf(['client', 'caregiver', 'agency'], 'Invalid role'),
-  
-    state: string()
-      .required('State is required'),
-  
-    city: string()
-      .required('City is required'),
-  
-      zipcode: number()
-      .typeError('Zipcode must be a number')
-      .required('Zipcode is required'),
-      // .test(
-      //   'len',
-      //   'Zipcode must be 6 digits',
-      //   val => typeof val === 'number' && val.toString().length === 6
-      // ),
-    
-    lat: number()
-      .required('Latitude is required'),
-  
-    lon: number()
-      .required('Longitude is required'),
-  
-    street_address: string()
-      .required('Street address is required'),
-  
-    language: string(),
+  first_name: string()
+    .required('First name is required')
+    .min(2, 'Minimum 2 characters required')
+    .max(50, 'Maximum 50 characters allowed')
+    .trim(),
+
+  last_name: string()
+    .required('Last name is required')
+    .min(2, 'Minimum 2 characters required')
+    .max(50, 'Maximum 50 characters allowed')
+    .trim(),
+
+  email: string()
+    .required('Email is required')
+    .email('Invalid email format')
+    .trim(),
+
+  password: string()
+    .required('Password is required')
+    .min(6, 'Password must be at least 6 characters')
+    .max(100, 'Password must be under 100 characters'),
+  confirm_password: string()
+    .required('Confirm password is required')
+    .oneOf([ref('password')], 'Passwords must match'),
+
+  phone: string()
+    .required('Phone number is required')
+    .matches(/^\d{10}$/, 'Phone number must be exactly 10 digits'),
+
+  dob: object({
+    day: string()
+      .required('Day is required')
+      .matches(/^\d{2}$/, 'Enter valid day'),
+    month: string()
+      .required('Month is required')
+      .matches(/^\d{2}$/, 'Enter valid month'),
+    year: string()
+      .required('Year is required')
+      .matches(/^\d{4}$/, 'Enter valid year'),
+  }),
+
+  social_security_no: string(),
+  // .required('Social Security Number is required')
+  // .matches(/^\d{9}$/, 'SSN must be exactly 9 digits'),
+
+  role: string()
+    .required('Role is required')
+    .oneOf(['client', 'caregiver', 'agency'], 'Invalid role'),
+
+  state: string().required('State is required'),
+
+  city: string().required('City is required'),
+
+  zipcode: number()
+    .typeError('Zipcode must be a number')
+    .required('Zipcode is required'),
+  // .test(
+  //   'len',
+  //   'Zipcode must be 6 digits',
+  //   val => typeof val === 'number' && val.toString().length === 6
+  // ),
+
+  lat: number().required('Latitude is required'),
+
+  lon: number().required('Longitude is required'),
+
+  street_address: string().required('Street address is required'),
+
+  language: string(),
 };

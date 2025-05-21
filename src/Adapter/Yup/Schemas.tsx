@@ -3,6 +3,7 @@ import {Validations} from './Validations';
 import {
   createAccountInformationTypes,
   ForgotPasswordtypes,
+  ResetPasswordTypes,
   SigninUserInformationTypes,
 } from '../../Model/Types/AuthTypes';
 import {getLanguage} from '../../Utils/utilsMethods';
@@ -32,6 +33,10 @@ export const Schemas = {
   }),
   forgotPasswordSchema: object().shape({
     email: Validations.email,
+  }),
+  resetPasswordSchema: object().shape({
+    password: Validations.password,
+    confirm_password: Validations.confirm_password,
   }),
 };
 
@@ -66,4 +71,9 @@ export const initialFormValues = {
   forgotPasswordInitialValues: {
     email: '',
   } as ForgotPasswordtypes,
+
+  resetPasswordInitialValues: {
+    password: '',
+    confirm_password: '',
+  } as ResetPasswordTypes,
 };
