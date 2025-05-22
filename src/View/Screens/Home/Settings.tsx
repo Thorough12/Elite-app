@@ -31,6 +31,7 @@ import {ErrorMethods} from '../../../Utils/ErrorHandler';
 import {END_POINTS} from '../../../Utils/constants';
 import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
 import {logout} from '../../../Model/Auth/authSlice';
+import {AsyncStorageController} from '../../../Adapter/AsyncStorage/AsyncStorageController';
 // import LogoutSheet from '../../Components/LogoutSheet'; // ✅ Import the modal
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Settings>;
@@ -96,6 +97,7 @@ const Settings = ({navigation}: Props): JSX.Element => {
       // ToastMessage.TOAST_LONG_BOTTOM(data?.message);
       // dispatch(LOGOUT());
       // dispatch(resetReduxState());
+      AsyncStorageController.CLEAR_ALL();
       dispatch(logout());
       navigation.dispatch(
         CommonActions.reset({

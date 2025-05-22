@@ -37,7 +37,13 @@ export interface SigninUserInformationTypes {
   password: string;
 }
 export interface ResetPasswordTypes {
-  password: string;
+  new_password: string;
+  session: string;
+  confirm_password: string;
+}
+export interface ResetPasswordResponse {
+  new_password: string;
+  session: string;
   confirm_password: string;
 }
 export interface SigninUserResponseType {

@@ -29,11 +29,13 @@ import AllServiceListing from '../../Components/AllServiceListing';
 import {AllServiceData, DashboardServiceData} from '../../Components/Const';
 import Dashboardlisting from '../../Components/Dashboardlisting';
 import CaregiverComp from '../../Components/CaregiverComp';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Dashboard>;
 const Dashboard = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
+  const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const {getSize} = useSize();
   const styles = StyleSheet.create({});
@@ -100,7 +102,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
     return (
       <>
         <DashboardHeader
-          userName="Jane Deo"
+          userName={sessionId.full_name}
           isSearch={true}
           onIconPress={() => navigation.navigate(Screens.ProfileDetails)}
           onChatPress={() => navigation.navigate(Screens.Chat)}

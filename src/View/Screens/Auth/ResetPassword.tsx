@@ -18,44 +18,44 @@ import {images} from '../../../Utils/ImagePath';
 import {Button, ButtonVariant} from '../../Components/Button';
 import {CustomImage} from '../../Components/CustomImage';
 import RBSheetWrapper from '../../../Adapter/BottomSheet/RBSheetWraper';
-import { useFormik } from 'formik';
-import { initialFormValues, Schemas } from '../../../Adapter/Yup/Schemas';
-import { createAccountInformationTypes, ResetPasswordTypes } from '../../../Model/Types/AuthTypes';
-import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
-import { useMutation } from '@tanstack/react-query';
-import { END_POINTS } from '../../../Utils/constants';
-import { apiServices } from '../../../Adapter/Axios/axiosService';
-import { colorLog } from '../../../Utils/colorLog';
-import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
-import { setSessionId } from '../../../Model/Auth/authSlice';
-import { errorTypes } from '../../../Model/Types/types';
-import { ErrorMethods } from '../../../Utils/ErrorHandler';
+import {useFormik} from 'formik';
+import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
+import {
+  createAccountInformationTypes,
+  ResetPasswordResponse,
+  ResetPasswordTypes,
+} from '../../../Model/Types/AuthTypes';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import {useMutation} from '@tanstack/react-query';
+import {END_POINTS} from '../../../Utils/constants';
+import {apiServices} from '../../../Adapter/Axios/axiosService';
+import {colorLog} from '../../../Utils/colorLog';
+import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
+import {setSessionId} from '../../../Model/Auth/authSlice';
+import {errorTypes} from '../../../Model/Types/types';
+import {ErrorMethods} from '../../../Utils/ErrorHandler';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.ResetPassword>;
 const ResetPassword = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const [showResetModal, setShowresetModal] = useState<boolean>(false);
   const Colors = useColor();
+  const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
   const dispatch = useAppDispatch();
   const {getSize} = useSize();
   const styles = StyleSheet.create({});
-   const {
-      values,
-      handleSubmit,
-      handleBlur,
-      setFieldValue,
-      errors,
-      touched,
-      handleChange,
-    } = useFormik({
+  const {values, handleSubmit, handleBlur, errors, touched, handleChange} =
+    useFormik({
       initialValues: initialFormValues.resetPasswordInitialValues,
       validationSchema: Schemas.resetPasswordSchema,
       onSubmit: (values: ResetPasswordTypes) => {
         console.log('asycn problem', values);
         console.log('values', values);
         mutate({
-          password: values.password,
-          confirm_password:values.confirm_password
+          session: sessionId,
+          new_password: values.new_password,
+          confirm_password: values.confirm_password,
         });
       },
     });
@@ -95,9 +95,22 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
           keyboardType="default"
           label={'Password'}
           leftIcon={true}
+          value={values.new_password}
+          onChangeText={handleChange('new_password')}
+          onBlur={handleBlur('new_password')}
+          isEnableError={!!(errors.new_password && touched.new_password)}
           showPasswordEye={true}
           leftImage={images.lock}
         />
+        {!!(errors.new_password && touched.new_password) && (
+          <CustomText
+            text={errors.new_password}
+            fontFamily={FontsVariant.FigtreeRegular}
+            fontSize={textSize.small_3x}
+            color="red"
+            style={{marginLeft: 4, bottom: hp(1)}}
+          />
+        )}
         <BlankSpace height={hp(3)} />
         <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
@@ -107,9 +120,24 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
           keyboardType="default"
           label={'Confirm password'}
           leftIcon={true}
+          value={values.confirm_password}
+          onChangeText={handleChange('confirm_password')}
+          onBlur={handleBlur('confirm_password')}
+          isEnableError={
+            !!(errors.confirm_password && touched.confirm_password)
+          }
           showPasswordEye={true}
           leftImage={images.lock}
         />
+        {!!(errors.confirm_password && touched.confirm_password) && (
+          <CustomText
+            text={errors.confirm_password}
+            fontFamily={FontsVariant.FigtreeRegular}
+            fontSize={textSize.small_3x}
+            color="red"
+            style={{marginLeft: 4, bottom: hp(1)}}
+          />
+        )}
       </>
     );
   };
@@ -122,23 +150,24 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
           height={hp(6.9)}
           width={wp(90)}
           title={'Reset Password'}
-          onPress={() => setShowresetModal(true)}
+          onPress={handleSubmit}
           variant={ButtonVariant.defaultBackground}
         />
       </>
     );
   };
 
-   const {mutate, isPending} = useMutation({
+  const {mutate, isPending} = useMutation({
     mutationKey: [END_POINTS.RESET_PASS],
-    mutationFn: async (body: createAccountInformationTypes): Promise<any> => {
+    mutationFn: async (body: ResetPasswordResponse): Promise<any> => {
       return await apiServices.postCall(END_POINTS.RESET_PASS, body);
     },
     onSuccess: (data: any) => {
       colorLog.green(data.data);
       ToastMessage.TOAST_LONG_BOTTOM(data?.message);
       dispatch(setSessionId(data.data));
-      navigation.navigate(Screens.Verification);
+      setShowresetModal(true);
+      // navigation.navigate(Screens.Verification);
     },
     onError: (error: errorTypes) => {
       ErrorMethods.errorHandler(error);

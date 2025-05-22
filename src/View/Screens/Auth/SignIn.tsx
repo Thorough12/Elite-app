@@ -331,8 +331,8 @@ const SignIn = ({navigation}: Props): JSX.Element => {
         <View
           style={{
             flexDirection: 'row',
-            position: 'absolute',
-            bottom: wp(10),
+            // position: 'absolute',
+            top: hp(18),
             alignSelf: 'center',
           }}>
           <CustomText

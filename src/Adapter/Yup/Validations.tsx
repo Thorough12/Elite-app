@@ -22,9 +22,13 @@ export const Validations = {
     .required('Password is required')
     .min(6, 'Password must be at least 6 characters')
     .max(100, 'Password must be under 100 characters'),
+  new_password: string()
+    .required('New password is required')
+    .min(6, 'Password must be at least 6 characters')
+    .max(100, 'Password must be under 100 characters'),
   confirm_password: string()
     .required('Confirm password is required')
-    .oneOf([ref('password')], 'Passwords must match'),
+    .oneOf([ref('new_password')], 'Passwords must match'),
 
   phone: string()
     .required('Phone number is required')

@@ -1,4 +1,5 @@
 import {
+  Alert,
   ScrollView,
   StyleSheet,
   Text,
@@ -34,6 +35,13 @@ import {logout} from '../../../Model/Auth/authSlice';
 import {CommonActions} from '@react-navigation/native';
 import {errorTypes} from '../../../Model/Types/types';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
+import {
+  launchImageLibrary,
+  ImageLibraryOptions,
+  launchCamera,
+  ImagePickerResponse,
+  CameraOptions,
+} from 'react-native-image-picker';
 
 type ProfileDetailsforCareGiver = {
   isCareGiver?: boolean;
@@ -47,7 +55,9 @@ const ProfileDetails = ({
   const {wp, hp} = useResponsive();
   const [showProfileDelete, setShowProfileDelete] = useState<boolean>(false);
   const Colors = useColor();
+
   const {getSize} = useSize();
+  const [profileImage, setProfileImage] = useState<string | null>(null);
   const dispatch = useAppDispatch();
   const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
   const styles = StyleSheet.create({
@@ -82,12 +92,67 @@ const ProfileDetails = ({
     },
   });
 
+  const handleImagePickerResponse = (response: ImagePickerResponse) => {
+    if (response.didCancel) {
+      console.log('User cancelled image picker');
+    } else if (response.errorCode) {
+      console.log('ImagePicker Error: ', response.errorMessage);
+      ToastMessage.TOAST_LONG_BOTTOM(
+        `Image picker error: ${response.errorMessage}`,
+      );
+    } else if (response.assets && response.assets.length > 0) {
+      const selectedImage = response.assets[0];
+      setProfileImage(selectedImage.uri || null);
+    }
+  };
+
+  const openImagePicker = () => {
+    Alert.alert(
+      'Select Photo',
+      'Choose an option to add your profile photo',
+      [
+        {
+          text: 'Take Photo',
+          onPress: () => {
+            const cameraOptions: CameraOptions = {
+              // Use CameraOptions here
+              mediaType: 'photo',
+              maxWidth: 500,
+              maxHeight: 500,
+              quality: 0.8,
+              saveToPhotos: false, // Set to true if you want the photo saved to gallery
+            };
+            launchCamera(cameraOptions, handleImagePickerResponse);
+          },
+        },
+        {
+          text: 'Choose from Gallery',
+          onPress: () => {
+            const galleryOptions: ImageLibraryOptions = {
+              // Use ImageLibraryOptions here
+              mediaType: 'photo',
+              maxWidth: 500,
+              maxHeight: 500,
+              quality: 0.8,
+            };
+            launchImageLibrary(galleryOptions, handleImagePickerResponse);
+          },
+        },
+        {
+          text: 'Cancel',
+          style: 'cancel',
+        },
+      ],
+      {cancelable: true}, // Allows dismissing the alert by tapping outside
+    );
+  };
+
   const onDeleteClick = () => {
     console.log('Delete called successfully');
     mutateDelete();
   };
 
-  //Delete account api call
+  // Delete account api call
 
   // ------------------here reapeatedly api calling undefined
   // const {mutate: mutateDelete, isPending: isPendingDelete} = useMutation({
@@ -118,8 +183,7 @@ const ProfileDetails = ({
   //     ErrorMethods.errorHandler(error);
   //   },
   // });
-  
-  
+
   // ---------here invalid endpoint------------------
   const {mutate: mutateDelete, isPending: isPendingDelete} = useMutation({
     mutationKey: [END_POINTS.DELETE_ACCOUNT],
@@ -162,12 +226,14 @@ const ProfileDetails = ({
           }}>
           <View style={styles.profileImageMainView}>
             <CustomImage
-              source={images.staticuser4}
+              source={profileImage ? {uri: profileImage} : images.staticuser4}
               height={wp(32)}
               width={wp(32)}
               style={styles.img}
             />
-            <TouchableOpacity style={styles.cameraView}>
+            <TouchableOpacity
+              style={styles.cameraView}
+              onPress={openImagePicker}>
               <CustomImage
                 source={images.camera}
                 height={wp(5)}
@@ -326,7 +392,7 @@ const ProfileDetails = ({
             />
             <BlankSpace height={hp(1.5)} />
             <CustomText
-              text={'Indore, Madhya pradesh'}
+              text={sessionId.city}
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_4x}
               color={Colors.secondary_003}

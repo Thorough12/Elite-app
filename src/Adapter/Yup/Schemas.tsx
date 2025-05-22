@@ -26,7 +26,6 @@ export const Schemas = {
     street_address: Validations.street_address,
     language: Validations.language,
   }),
-
   signInSchema: object().shape({
     email: Validations.email,
     password: Validations.password,
@@ -35,7 +34,7 @@ export const Schemas = {
     email: Validations.email,
   }),
   resetPasswordSchema: object().shape({
-    password: Validations.password,
+    new_password: Validations.new_password,
     confirm_password: Validations.confirm_password,
   }),
 };
@@ -73,7 +72,7 @@ export const initialFormValues = {
   } as ForgotPasswordtypes,
 
   resetPasswordInitialValues: {
-    password: '',
+    new_password: '',
     confirm_password: '',
   } as ResetPasswordTypes,
 };
