@@ -210,7 +210,14 @@ const ProfileDetails = ({
   });
 
   const renderHeader = () => {
-    return <CommonHeader title={'Profile'} isBack={true} isEdit={true} />;
+    return (
+      <CommonHeader
+        title={'Profile'}
+        isBack={true}
+        isEdit={true}
+        onEditPress={() => navigation.navigate(Screens.EditProfile)}
+      />
+    );
   };
 
   const renderProfileBodySection = () => {

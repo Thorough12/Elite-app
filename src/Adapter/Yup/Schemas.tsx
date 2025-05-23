@@ -1,6 +1,7 @@
 import {object} from 'yup';
 import {Validations} from './Validations';
 import {
+  ChangePasswordTypes,
   createAccountInformationTypes,
   ForgotPasswordtypes,
   ResetPasswordTypes,
@@ -34,6 +35,11 @@ export const Schemas = {
     email: Validations.email,
   }),
   resetPasswordSchema: object().shape({
+    new_password: Validations.new_password,
+    confirm_password: Validations.confirm_password,
+  }),
+  changePasswordSchema: object().shape({
+    old_password: Validations.old_password,
     new_password: Validations.new_password,
     confirm_password: Validations.confirm_password,
   }),
@@ -75,4 +81,10 @@ export const initialFormValues = {
     new_password: '',
     confirm_password: '',
   } as ResetPasswordTypes,
+
+  changePasswordInitialValues: {
+    old_password: '',
+    new_password: '',
+    confirm_password: '',
+  } as ChangePasswordTypes,
 };

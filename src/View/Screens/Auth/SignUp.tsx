@@ -55,7 +55,7 @@ import {setSessionId} from '../../../Model/Auth/authSlice';
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignUp>;
 const SignUp = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
-  
+
   const Colors = useColor();
   const {getSize} = useSize();
   const {translate} = useTranslate();
@@ -368,7 +368,13 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           <View>
             <CustomDropdown
               label={'Role'}
-              data={Dropdowndata}
+              data={[
+                {label: 'Client', value: 'client'},
+                {label: 'Caregiver', value: 'caregiver'},
+                {label: 'Agency', value: 'agency'},
+              ]}
+              values={values.role} // Formik current value
+              onSelect={value => setFieldValue('role', value)}
               placeholder={'Select role'}
               leftIcon={images.person}
             />

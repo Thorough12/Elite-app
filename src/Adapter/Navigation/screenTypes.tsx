@@ -27,6 +27,7 @@ export enum Screens {
   TermsAndCondition = 'TermsAndCondition',
   PrivacyPolicy = 'PrivacyPolicy',
   Chat = 'Chat',
+  EditProfile = 'EditProfile',
   ProfileDetails = 'ProfileDetails',
   AddAddress = 'AddAddress',
   CategoryListing = 'CategoryListing',
@@ -82,6 +83,7 @@ export type ScreenParamList = {
   [Screens.Dashboard]: undefined;
   [Screens.Assesment]: undefined;
   [Screens.History]: undefined;
+  [Screens.EditProfile]: undefined;
   [Screens.Emergency]: undefined;
   [Screens.Settings]: undefined;
   [Screens.ChangePassword]: undefined;

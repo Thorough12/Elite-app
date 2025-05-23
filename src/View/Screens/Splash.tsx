@@ -31,31 +31,31 @@ const Splash = ({navigation}: Props): JSX.Element => {
   });
 
   // ----------------------saved tokens for 2nd time login---------------------------
-  useEffect(() => {
-    const checkToken = async () => {
-      const accessToken = await AsyncStorageController.GET_DATA(
-        PersistanceStorageKey.ACCESS_TOKEN,
-      );
-      const refreshToken = await AsyncStorageController.GET_DATA(
-        PersistanceStorageKey.REFRESH_TOKEN,
-      );
+  // useEffect(() => {
+  //   const checkToken = async () => {
+  //     const accessToken = await AsyncStorageController.GET_DATA(
+  //       PersistanceStorageKey.ACCESS_TOKEN,
+  //     );
+  //     const refreshToken = await AsyncStorageController.GET_DATA(
+  //       PersistanceStorageKey.REFRESH_TOKEN,
+  //     );
 
-      if (accessToken && refreshToken) {
-        // Optionally, you can add validation here to check if the tokens are expired
-        navigation.reset({
-          index: 0,
-          routes: [{name: Screens.TabScreen}],
-        });
-      } else {
-        navigation.reset({
-          index: 0,
-          routes: [{name: Screens.SignIn}],
-        });
-      }
-    };
+  //     if (accessToken && refreshToken) {
+  //       // Optionally, you can add validation here to check if the tokens are expired
+  //       navigation.reset({
+  //         index: 0,
+  //         routes: [{name: Screens.TabScreen}],
+  //       });
+  //     } else {
+  //       navigation.reset({
+  //         index: 0,
+  //         routes: [{name: Screens.SignIn}],
+  //       });
+  //     }
+  //   };
 
-    checkToken();
-  }, [navigation]);
+  //   checkToken();
+  // }, [navigation]);
 
   return (
     <ImageBackground

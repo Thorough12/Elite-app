@@ -4,6 +4,11 @@ export const images = {
   logo: require('../Assets/Images/logo.png') as ImageRequireSource,
   clap: require('../Assets/Images/clap.png') as ImageRequireSource,
   microphone: require('../Assets/Images/microphone.png') as ImageRequireSource,
+  gender: require('../Assets/Images/gender.png') as ImageRequireSource,
+  languageselect:
+    require('../Assets/Images/languageselect.png') as ImageRequireSource,
+  stheto: require('../Assets/Images/stheto.png') as ImageRequireSource,
+  writenote: require('../Assets/Images/writenote.png') as ImageRequireSource,
   whitelocation:
     require('../Assets/Images/whitelocation.png') as ImageRequireSource,
   settingshistory:

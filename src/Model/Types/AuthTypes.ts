@@ -41,10 +41,28 @@ export interface ResetPasswordTypes {
   session: string;
   confirm_password: string;
 }
+export interface ChangePasswordRequest {
+  old_password: string;
+  new_password: string;
+  confirm_password: string;
+}
+export interface ChangePasswordTypes {
+  old_password: string;
+  new_password: string;
+  confirm_password: string;
+}
 export interface ResetPasswordResponse {
   new_password: string;
   session: string;
   confirm_password: string;
+}
+
+export interface ChangePasswordResponse {
+  success: boolean;
+  message: string;
+  data: {
+    full_name: string;
+  };
 }
 export interface SigninUserResponseType {
   success: boolean;
@@ -70,3 +88,7 @@ export interface SigninUserResponseType {
 export interface ForgotPasswordtypes {
   email: string;
 }
+export const USER_TYPE = [
+  {label: 'User', value: 'user'},
+  {label: 'Caregiver', value: 'caregiver'},
+];

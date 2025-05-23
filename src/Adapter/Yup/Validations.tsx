@@ -29,7 +29,7 @@ export const Validations = {
   confirm_password: string()
     .required('Confirm password is required')
     .oneOf([ref('new_password')], 'Passwords must match'),
-
+  old_password: string().required('Old password is required'),
   phone: string()
     .required('Phone number is required')
     .matches(/^\d{10}$/, 'Phone number must be exactly 10 digits'),

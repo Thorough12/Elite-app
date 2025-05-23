@@ -1,5 +1,11 @@
 /* eslint-disable react-native/no-inline-styles */
-import {Image, TextInput, TouchableOpacity, View, ViewStyle} from 'react-native';
+import {
+  Image,
+  TextInput,
+  TouchableOpacity,
+  View,
+  ViewStyle,
+} from 'react-native';
 import React, {PropsWithChildren, useState} from 'react';
 import {useResponsive} from '../../Controller/Styles/useResponsive';
 import {useColor} from '../../Model/Color/useColor';
@@ -22,7 +28,8 @@ type CommonHeaderPropType = {
   isThreedot?: boolean;
   isProfilePage?: boolean;
   isSearch?: boolean;
-  mainContainerStyle?:ViewStyle
+  mainContainerStyle?: ViewStyle;
+  onEditPress?: () => void;
 };
 
 const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
@@ -32,7 +39,8 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
   isEdit,
   isThreedot,
   isProfilePage,
-  mainContainerStyle
+  onEditPress,
+  mainContainerStyle,
 }) => {
   const {hp, wp} = useResponsive();
   const Colors = useColor();
@@ -41,14 +49,17 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
 
   return (
     <View
-      style={[{
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: wp(5),
-         top: hp(4),
-        width: wp(100),
-      },mainContainerStyle]}>
+      style={[
+        {
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          paddingHorizontal: wp(5),
+          top: hp(4),
+          width: wp(100),
+        },
+        mainContainerStyle,
+      ]}>
       {/* Left Section */}
       <View style={{width: wp(20), alignItems: 'flex-start'}}>
         {isBack ? (
@@ -95,7 +106,8 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
           alignItems: 'center',
         }}>
         {isEdit ? (
-          <View
+          <TouchableOpacity
+            onPress={onEditPress}
             style={{
               borderColor: Colors.default_001,
               borderRadius: wp(50),
@@ -112,7 +124,7 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
               height={wp(5)}
               width={wp(5)}
             />
-          </View>
+          </TouchableOpacity>
         ) : null}
 
         {isThreedot ? (

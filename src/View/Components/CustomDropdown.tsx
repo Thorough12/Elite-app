@@ -19,6 +19,8 @@ type DropDownProp = {
   data: {label: string; value: string}[];
   isRequired?: boolean;
   leftIcon?: any;
+  values?: string | null; // current selected value from outside (Formik)
+  onSelect?: (value: string) => void;
 };
 
 // export const CustomDropdown: React.FC<InputProp>=({
@@ -31,6 +33,8 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
   data,
   isRequired,
   leftIcon,
+  values,
+  onSelect,
 }) => {
   const {wp, hp} = useResponsive();
   const {getSize} = useSize();
@@ -144,6 +148,7 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
         // iconStyle={styles.iconStyle}
         data={data ? data : Dropdowndata}
         // data={Dropdowndata}
+        value={values}     
         // label={lngKey.SelectyourbusinessforAgriculture}
         itemTextStyle={styles.itemtextstyle}
         placeholderStyle={styles.placeholderStyle}
@@ -154,7 +159,7 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
         onFocus={() => setIsDropdownOpen(true)}
         onBlur={() => setIsDropdownOpen(false)}
         onChange={item => {
-          setValue(item.value);
+          onSelect?.(item.values); // notify parent of selection
         }}
         renderLeftIcon={() =>
           leftIcon ? (

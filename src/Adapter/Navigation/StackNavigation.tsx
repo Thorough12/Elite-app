@@ -41,6 +41,7 @@ import WrittenNote from '../../View/Screens/Caregiver /CareGiverHistory/WrittenN
 import TrainingScreen from '../../View/Screens/Caregiver /Training/TrainingScreen';
 import TrainingDetailsScreen from '../../View/Screens/Caregiver /Training/TrainingDetailsScreen';
 import ForgetPassVerification from '../../View/Screens/Auth/ForgetPassVerification';
+import EditProfile from '../../View/Screens/Home/EditProfile';
 const Stack = createNativeStackNavigator<ScreenParamList>();
 
 export const StackNavigation = (): JSX.Element => {
@@ -55,6 +56,7 @@ export const StackNavigation = (): JSX.Element => {
       <Stack.Screen name={Screens.Welcome} component={Welcome} />
       <Stack.Screen name={Screens.ForgotPassword} component={ForgotPassword} />
       <Stack.Screen name={Screens.Verification} component={Verification} />
+      <Stack.Screen name={Screens.EditProfile} component={EditProfile} />
       <Stack.Screen
         name={Screens.ForgetPassVerification}
         component={ForgetPassVerification}
