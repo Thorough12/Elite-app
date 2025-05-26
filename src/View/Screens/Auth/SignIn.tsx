@@ -1,4 +1,4 @@
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {Platform, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import React, {useState} from 'react';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
@@ -36,6 +36,12 @@ import {
   AsyncStorageController,
   PersistanceStorageKey,
 } from '../../../Adapter/AsyncStorage/AsyncStorageController';
+import {GoogleSignin} from '@react-native-google-signin/google-signin';
+import {
+  AccessToken,
+  AuthenticationToken,
+  LoginManager,
+} from 'react-native-fbsdk-next';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignIn>;
 const SignIn = ({navigation}: Props): JSX.Element => {
@@ -190,6 +196,82 @@ const SignIn = ({navigation}: Props): JSX.Element => {
     );
   };
 
+  const loginWithGoogle = () => {
+ 
+    GoogleSignin.configure({
+        scopes: ['profile', 'email', 'https://www.googleapis.com/auth/drive.readonly'],
+        webClientId: '253665144930-omu6j1ukvhim4tdk5lmvq8r44eijh42a.apps.googleusercontent.com',
+       
+        offlineAccess: false,
+        hostedDomain: '',
+        accountName: '',
+      });
+      
+    GoogleSignin.hasPlayServices()
+      .then(hasPlayService => {
+        if (hasPlayService) {
+          GoogleSignin.signIn()
+            .then(userInfo => {
+              console.log(JSON.stringify(userInfo));
+            })
+            .catch(e => {
+              console.log('ERROR IS: ' + JSON.stringify(e));
+            });
+        }
+      })
+      .catch(e => {
+        console.log('ERROR IS: ' + JSON.stringify(e));
+      });
+  };
+
+ const handleFacebookLogin = async () => {
+  try {
+    // Request Facebook login permissions
+    const loginResult = await LoginManager.logInWithPermissions(['public_profile', 'openid']);
+
+    if (loginResult.isCancelled) {
+      console.log('Facebook login was cancelled by user.');
+      return;
+    }
+
+    let accessToken: string | null = null;
+
+    if (Platform.OS === 'ios') {
+      // Get iOS authentication token
+      const authTokenResult = await AuthenticationToken.getAuthenticationTokenIOS();
+      accessToken = authTokenResult?.authenticationToken ?? null;
+    } else {
+      // Get Android access token
+      const accessTokenResult = await AccessToken.getCurrentAccessToken();
+      accessToken = accessTokenResult?.accessToken ?? null;
+    }
+
+    if (!accessToken) {
+      console.log('Failed to obtain access token.');
+      return;
+    }
+
+    console.log('Access Token:', accessToken);
+
+    // Optional: Fetch additional user info from Facebook Graph API
+    const userData = await fetchFacebookUserData(accessToken);
+    console.log('Facebook User Data:', userData);
+
+  } catch (error) {
+    console.error('Facebook login error:', error);
+  }
+};
+
+// Helper function to fetch user info from Facebook Graph API
+const fetchFacebookUserData = async (token: string) => {
+  const response = await fetch(
+    `https://graph.facebook.com/me?fields=id,name,email,picture.type(large)&access_token=${token}`
+  );
+  if (!response.ok) {
+    throw new Error('Failed to fetch Facebook user data');
+  }
+  return response.json();
+};
   const renderSocialIcons = () => {
     return (
       <>
@@ -223,6 +305,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
               justifyContent: 'center',
             }}>
             <CustomImage
+              onPress={() => loginWithGoogle()}
               source={images.googlelogo}
               resizeMode="contain"
               height={wp(8)}
@@ -241,6 +324,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
               justifyContent: 'center',
             }}>
             <CustomImage
+              onPress={() => handleFacebookLogin()}
               source={images.fblogo}
               resizeMode="contain"
               height={wp(8)}
