@@ -1,4 +1,6 @@
+import { AsyncStorageController, PersistanceStorageKey } from "../Adapter/AsyncStorage/AsyncStorageController";
 import { store } from "../Adapter/Redux/Store/Store";
+import { SetTokenType } from "../Model/Types/AuthTypes";
 import { LanguageType } from "../Model/Types/types";
 
 // Function to check if the year is a leap year
@@ -86,4 +88,12 @@ const isLeapYear = (year: number) => {
     const state = store.getState();
     return state.AuthSlice.LANGUAGE
   }
+
+  export const setTokenLocalStorage = async (data:SetTokenType) =>{
+     await AsyncStorageController.SET_DATA(PersistanceStorageKey.TOKEN, data);
+  }
+
+ export const isCaregiver = (role: string): boolean => role === 'Caregiver';
+ 
+
   

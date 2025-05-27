@@ -1,4 +1,4 @@
-import {ImageBackground, StyleSheet, Text, View} from 'react-native';
+import {Dimensions, ImageBackground, StatusBar, StyleSheet, Text, View} from 'react-native';
 import React from 'react';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
@@ -28,9 +28,15 @@ const Welcome = ({navigation}: Props): JSX.Element => {
   const styles = StyleSheet.create({});
   return (
     <>
+      <StatusBar
+        translucent
+        backgroundColor={'transparent'}
+        barStyle="light-content"
+      />
       <ImageBackground
         source={images.signupbg}
-        imageStyle={{height: hp(100), width: wp(100)}}>
+        imageStyle={{height:Dimensions.get('screen').height, width: '100%'}}>
+        <BlankSpace height={hp(5)} />
         <CustomImage
           source={images.splashLogo}
           height={wp(20)}

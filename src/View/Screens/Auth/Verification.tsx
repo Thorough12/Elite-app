@@ -30,10 +30,26 @@ import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
 import {colorLog} from '../../../Utils/colorLog';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
 import {errorTypes} from '../../../Model/Types/types';
-import {verifyUserBody} from '../../../Model/Types/AuthTypes';
+import {
+  SigninUserResponseType,
+  UserType,
+  verifyUserBody,
+} from '../../../Model/Types/AuthTypes';
 import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
-import {AuthSlice} from '../../../Model/Auth/authSlice';
+import {
+  AuthSlice,
+  setRefreshToken,
+  setToken,
+  setUser,
+} from '../../../Model/Auth/authSlice';
 import {TPinInput} from '../../Components/TPinInput';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import {
+  AsyncStorageController,
+  PersistanceStorageKey,
+} from '../../../Adapter/AsyncStorage/AsyncStorageController';
+import {isCaregiver, setTokenLocalStorage} from '../../../Utils/utilsMethods';
+import {useFetchUserProfile} from '../../../Utils/apiCommonMethods';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Verification>;
 const Verification = ({navigation}: Props): JSX.Element => {
@@ -41,9 +57,11 @@ const Verification = ({navigation}: Props): JSX.Element => {
   const Colors = useColor();
   const {getSize} = useSize();
 
+  const dispatch = useAppDispatch();
+
   const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
   const [pin, setPin] = useState('');
-  console.log('pin', pin);
+
   const renderTitle = () => {
     return (
       <>
@@ -69,8 +87,8 @@ const Verification = ({navigation}: Props): JSX.Element => {
   const renderButton = () => {
     return (
       <Button
-        isButtonDisabled={isPending}
-        isButtonLoading={isPending}
+        isButtonDisabled={isPending || isFetchingUser}
+        isButtonLoading={isPending || isFetchingUser}
         titleSize={getSize(SizeType.small_5x)}
         height={hp(6.9)}
         width={wp(90)}
@@ -91,18 +109,40 @@ const Verification = ({navigation}: Props): JSX.Element => {
     mutationFn: async (body: verifyUserBody): Promise<any> => {
       return await apiServices.postCall(END_POINTS.VERIFY_USER, body);
     },
-    onSuccess: (data: any) => {
+    onSuccess: async (data: SigninUserResponseType) => {
       ToastMessage.TOAST_LONG_BOTTOM(data?.message);
       colorLog.green(data.data);
-      navigation.reset({
-        index: 0,
-        routes: [{name: Screens.SignIn}],
+      const {refresh_token, access_token} = data.data;
+
+      setTokenLocalStorage({
+        refresh_token: refresh_token,
+        access_token: access_token,
       });
+
+      //Set details to reducer
+      dispatch(setToken(access_token));
+      dispatch(setRefreshToken(refresh_token));
+
+      //Fetch user
+      fetchUserProfile(access_token);
     },
     onError: (error: errorTypes) => {
       ErrorMethods.errorHandler(error);
     },
   });
+
+  const {mutate: fetchUserProfile, isPending: isFetchingUser} =
+    useFetchUserProfile(async (userDetails: UserType) => {
+       isCaregiver(userDetails?.role)
+        ? navigation.reset({
+            index: 0,
+            routes: [{name: Screens.CaregiverBottomTab}],
+          })
+        : navigation.reset({
+            index: 0,
+            routes: [{name: Screens.TabScreen}],
+          });
+    });
 
   return (
     <Background>

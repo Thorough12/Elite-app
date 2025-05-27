@@ -18,19 +18,24 @@ import {CustomImage} from './CustomImage';
 import {CustomText} from './CustomText';
 import {textSize} from '../../Utils/textSize';
 import {FontsVariant} from '../../Utils/fontsVariant';
-import {LanguageType,} from '../../Model/Types/types';
+import {LanguageType} from '../../Model/Types/types';
+import {useAppSelector} from '../../Adapter/Redux/Store/useAppSelector';
 
 interface LanguageSelectCompProps {
   onPress: (item: LanguageType) => void;
 }
 
 const LanguageSelectComp: React.FC<LanguageSelectCompProps> = ({onPress}) => {
-  const [selectedLanguage, setSelectedLanguage] = useState<LanguageType | null>(null);
+
+  const language = useAppSelector(state => state.AuthSlice.LANGUAGE);
+  const [selectedLanguage, setSelectedLanguage] = useState<LanguageType | null>(
+    language,
+  );
   const {wp, hp} = useResponsive();
   const Colors = useColor();
 
-  const isSelected = (item:LanguageType): boolean => {
-    return selectedLanguage?.id === item.id;
+  const isSelected = (item: LanguageType): boolean => {
+    return selectedLanguage?.value === item.value;
   };
 
   const handlePress = (item: LanguageType) => {
@@ -42,9 +47,9 @@ const LanguageSelectComp: React.FC<LanguageSelectCompProps> = ({onPress}) => {
     const selected = isSelected(item);
 
     return (
-      <TouchableOpacity 
-      onPress={() => handlePress(item)}   
-      style={styles.itemContainer(wp, hp) as ViewStyle} >
+      <TouchableOpacity
+        onPress={() => handlePress(item)}
+        style={styles.itemContainer(wp, hp) as ViewStyle}>
         <View style={styles.imageContainer(wp, Colors, selected) as ViewStyle}>
           <View
             style={{
@@ -113,14 +118,17 @@ const LanguageSelectComp: React.FC<LanguageSelectCompProps> = ({onPress}) => {
       numColumns={3}
       data={LanguageSelectionData}
       renderItem={renderItem}
-      keyExtractor={(item) => item.id.toString()}
+      keyExtractor={item => item.id.toString()}
     />
   );
 };
 
 // Dynamic styles
 const styles = {
-  itemContainer: (wp: (val: number) => number, hp: (val: number) => number) => ({
+  itemContainer: (
+    wp: (val: number) => number,
+    hp: (val: number) => number,
+  ) => ({
     alignItems: 'center',
     width: wp(33),
     marginTop: hp(2.5),
@@ -134,7 +142,9 @@ const styles = {
     height: wp(27),
     borderRadius: wp(8),
     borderWidth: wp(0.2),
-    backgroundColor: isSelected ? Colors.default_001 : 'rgba(150, 103, 224, 0.1)',
+    backgroundColor: isSelected
+      ? Colors.default_001
+      : 'rgba(150, 103, 224, 0.1)',
     justifyContent: 'center',
     alignItems: 'center',
     borderColor: Colors.secondary_013,

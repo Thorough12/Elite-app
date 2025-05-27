@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Platform,
+  StatusBar,
 } from 'react-native';
 import React from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
@@ -42,18 +43,18 @@ const CustomTabBar = ({state, descriptors, navigation}: any) => {
           [Screens.Dashboard]: isFocused
             ? images.activeHome
             : images.inactiveHome,
-        //   [Screens.History]: isFocused
-        //     ? images.activeHistory
-        //     : images.inactiveHistory,
+          //   [Screens.History]: isFocused
+          //     ? images.activeHistory
+          //     : images.inactiveHistory,
           [Screens.Emergency]: isFocused
             ? images.activeEmergency
             : images.inactiveEmergency,
           [Screens.EVV]: isFocused
             ? require('../../Assets/Images/clock_gray.png')
             : require('../../Assets/Images/clock_gray.png'),
-        //   [Screens.Assessment]: isFocused
-        //     ? require('../../Assets/../Assets/Images/assessment_purple.png')
-        //     : require('../../Assets/../Assets/Images/assessment_gray.png'),
+          //   [Screens.Assessment]: isFocused
+          //     ? require('../../Assets/../Assets/Images/assessment_purple.png')
+          //     : require('../../Assets/../Assets/Images/assessment_gray.png'),
           [Screens.Training]: isFocused
             ? require('../../Assets/../Assets/Images/training_purple.png')
             : require('../../Assets/../Assets/Images/training_gray.png'),
@@ -89,7 +90,7 @@ const CustomTabBar = ({state, descriptors, navigation}: any) => {
 
                 resizeMode: 'contain',
                 alignSelf: 'center',
-                borderWidth:1
+                borderWidth: 1,
               }}
             />
             <Text
@@ -117,7 +118,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center',
     shadowColor: '#000000',
-    shadowOffset: { width: 0, height: -3 },
+    shadowOffset: {width: 0, height: -3},
     shadowOpacity: 0.2,
     shadowRadius: 8,
     elevation: 10,
@@ -147,22 +148,32 @@ const styles = StyleSheet.create({
 });
 
 const CaregiverBottomTab = () => {
+  const Colors = useColor();
   return (
-    <Bottom.Navigator
-      tabBar={props => <CustomTabBar {...props} />}
-      screenOptions={{
-        headerShown: false,
-        tabBarHideOnKeyboard: true,
-        tabBarShowLabel: true,
-      }}>
-      <Bottom.Screen name={Screens.Dashboard} component={HomeScreen} />
-      {/* <Bottom.Screen name={Screens.History} component={HomeScreen} /> */}
-      <Bottom.Screen name={Screens.Emergency} component={CaregiverEmergencyScreen} />
-      <Bottom.Screen name={Screens.EVV} component={EvvDetailsScreen} />
-      {/* <Bottom.Screen name={Screens.Assessment} component={HomeScreen} /> */}
-      <Bottom.Screen name={Screens.Training} component={TrainingScreen} />
-      <Bottom.Screen name={Screens.Settings} component={Settings} />
-    </Bottom.Navigator>
+    <>
+      <StatusBar
+        backgroundColor={Colors.secondary_001}
+        barStyle="dark-content"
+      />
+      <Bottom.Navigator
+        tabBar={props => <CustomTabBar {...props} />}
+        screenOptions={{
+          headerShown: false,
+          tabBarHideOnKeyboard: true,
+          tabBarShowLabel: true,
+        }}>
+        <Bottom.Screen name={Screens.Dashboard} component={HomeScreen} />
+        {/* <Bottom.Screen name={Screens.History} component={HomeScreen} /> */}
+        <Bottom.Screen
+          name={Screens.Emergency}
+          component={CaregiverEmergencyScreen}
+        />
+        <Bottom.Screen name={Screens.EVV} component={EvvDetailsScreen} />
+        {/* <Bottom.Screen name={Screens.Assessment} component={HomeScreen} /> */}
+        <Bottom.Screen name={Screens.Training} component={TrainingScreen} />
+        <Bottom.Screen name={Screens.Settings} component={Settings} />
+      </Bottom.Navigator>
+    </>
   );
 };
 

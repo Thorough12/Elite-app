@@ -32,18 +32,24 @@ import {END_POINTS} from '../../../Utils/constants';
 import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
 import {logout} from '../../../Model/Auth/authSlice';
 import {AsyncStorageController} from '../../../Adapter/AsyncStorage/AsyncStorageController';
+import {getLanguage} from '../../../Utils/utilsMethods';
+import {UserType} from '../../../Model/Types/AuthTypes';
 // import LogoutSheet from '../../Components/LogoutSheet'; // ✅ Import the modal
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Settings>;
 
 const Settings = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
-  // const user = useAppSelector(state => state.auth.user);
-  const [showLogoutModal, setShowLogoutModal] = useState<boolean>(false); // ✅ Modal state
   const Colors = useColor();
   const dispatch = useAppDispatch();
   const {getSize} = useSize();
-  const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
+
+  const [showLogoutModal, setShowLogoutModal] = useState<boolean>(false); // ✅ Modal state
+  const [selected, setSelectedItem] = useState(0);
+
+  //Redux
+  const refreshToken = useAppSelector(state => state.AuthSlice.REF_TOKEN);
+  const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
 
   const styles = StyleSheet.create({
     mainContainer: {
@@ -87,27 +93,36 @@ const Settings = ({navigation}: Props): JSX.Element => {
   const {mutate: mutateLogout, isPending: isPendingLogout} = useMutation({
     mutationKey: [END_POINTS.LOGOUT],
     mutationFn: async () => {
-      console.log('------------------', sessionId);
-      return await apiServices.postCall(END_POINTS.LOGOUT, {
-        sessionId: sessionId,
-      });
+      return await apiServices.postCall(
+        END_POINTS.LOGOUT,
+        {
+          refresh_token: refreshToken,
+        },
+        {},
+        {
+          'Accept-Language': getLanguage()?.value,
+        },
+      );
     },
     onSuccess: () => {
-      console.log('_______success called');
-      // ToastMessage.TOAST_LONG_BOTTOM(data?.message);
-      // dispatch(LOGOUT());
-      // dispatch(resetReduxState());
+      ToastMessage.TOAST_LONG_BOTTOM('Logout Successfully');
+      setShowLogoutModal(false);
+      //Clear storage...
       AsyncStorageController.CLEAR_ALL();
       dispatch(logout());
-      navigation.dispatch(
-        CommonActions.reset({
-          index: 1,
-          routes: [{name: Screens.SignIn}],
-        }),
-      );
+
+      setTimeout(() => {
+        navigation.dispatch(
+          CommonActions.reset({
+            index: 1,
+            routes: [{name: Screens.SignIn}],
+          }),
+        );
+      }, 200);
     },
 
     onError: (error: errorTypes) => {
+      setShowLogoutModal(false);
       ErrorMethods.errorHandler(error);
     },
   });
@@ -118,7 +133,9 @@ const Settings = ({navigation}: Props): JSX.Element => {
 
   const renderProfileBar = () => {
     return (
-      <View
+      <TouchableOpacity
+        activeOpacity={0.8}
+        onPress={() => navigation.navigate(Screens.ProfileDetails)}
         style={{
           backgroundColor: Colors.default_001,
           width: wp(90),
@@ -141,13 +158,12 @@ const Settings = ({navigation}: Props): JSX.Element => {
           />
           <BlankSpace width={wp(3)} />
           <CustomText
-            text={'Jane Doe'}
+            text={userDetails?.full_name}
             fontFamily={FontsVariant.FigtreeSemiBold}
             fontSize={textSize.medium_1x}
             color={Colors.secondary_001}
           />
-          <TouchableOpacity
-            onPress={() => navigation.navigate(Screens.ProfileDetails)}
+          <View
             style={{
               backgroundColor: Colors.secondary_007,
               borderRadius: wp(50),
@@ -164,9 +180,9 @@ const Settings = ({navigation}: Props): JSX.Element => {
               height={wp(4.5)}
               width={wp(4.5)}
             />
-          </TouchableOpacity>
+          </View>
         </View>
-      </View>
+      </TouchableOpacity>
     );
   };
 
@@ -179,7 +195,27 @@ const Settings = ({navigation}: Props): JSX.Element => {
           numColumns={2}
           keyExtractor={(item, index) => index.toString()}
           renderItem={({item}) => (
-            <View style={{paddingHorizontal: wp(2), paddingVertical: wp(2)}}>
+            <TouchableOpacity
+              activeOpacity={0.8}
+              onPress={() => {
+                setSelectedItem(item.id);
+                setTimeout(() => {
+                  if (item.id === 3) {
+                    navigation.navigate(Screens.LanguageSelection);
+                  } else if (item.id === 2) {
+                    navigation.navigate(Screens.ChangePassword);
+                  } else if (item.id === 1) {
+                    navigation.navigate(Screens.Support);
+                  } else if (item.id === 5) {
+                    navigation.navigate(Screens.History);
+                  } else if (item.id === 6) {
+                    navigation.navigate(Screens.Assesment);
+                  } else if (item.id === 4) {
+                    setShowLogoutModal(true);
+                  }
+                }, 200);
+              }}
+              style={{paddingHorizontal: wp(2), paddingVertical: wp(2)}}>
               <View style={styles.mainContainer}>
                 <View style={styles.iconCircle}>
                   <CustomImage
@@ -198,22 +234,7 @@ const Settings = ({navigation}: Props): JSX.Element => {
                     color={Colors.secondary_006}
                     style={{right: wp(3)}}
                   />
-                  <TouchableOpacity
-                    onPress={() => {
-                      if (item.id === 3) {
-                        navigation.navigate(Screens.LanguageSelection);
-                      } else if (item.id === 2) {
-                        navigation.navigate(Screens.ChangePassword);
-                      } else if (item.id === 1) {
-                        navigation.navigate(Screens.Support);
-                      } else if (item.id === 5) {
-                        navigation.navigate(Screens.History);
-                      } else if (item.id === 6) {
-                        navigation.navigate(Screens.Assesment);
-                      } else if (item.id === 4) {
-                        setShowLogoutModal(true);
-                      }
-                    }}
+                  <View
                     style={{
                       borderRadius: wp(50),
                       borderWidth: wp(0.4),
@@ -223,7 +244,7 @@ const Settings = ({navigation}: Props): JSX.Element => {
                       justifyContent: 'center',
                       borderColor: Colors.secondary_015,
                       backgroundColor:
-                        item.id === 2
+                        item.id === selected
                           ? Colors.default_001
                           : Colors.secondary_007,
                       marginLeft: wp(5),
@@ -236,13 +257,13 @@ const Settings = ({navigation}: Props): JSX.Element => {
                       height={wp(4)}
                       width={wp(4)}
                       tintColor={
-                        item.id === 2 ? Colors.secondary_001 : '#B78AFE'
+                        item.id === selected ? Colors.secondary_001 : '#B78AFE'
                       }
                     />
-                  </TouchableOpacity>
+                  </View>
                 </View>
               </View>
-            </View>
+            </TouchableOpacity>
           )}
         />
       </View>
@@ -252,7 +273,7 @@ const Settings = ({navigation}: Props): JSX.Element => {
   return (
     <Background isFullWidthEnabled={true}>
       {renderHeader()}
-      <BlankSpace height={hp(8)} />
+      <BlankSpace height={hp(2)} />
       {renderProfileBar()}
       <BlankSpace height={hp(3)} />
       {renderTabs()}
@@ -359,6 +380,7 @@ const Settings = ({navigation}: Props): JSX.Element => {
               variant={ButtonVariant.blueTransparent}
               onPress={() => setShowLogoutModal(false)}
               titleSize={getSize(SizeType.small_4x)}
+              isButtonDisabled={false}
             />
           </View>
         </View>

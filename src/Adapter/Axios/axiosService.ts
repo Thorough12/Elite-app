@@ -1,4 +1,4 @@
-import { getLanguage } from '../../Utils/utilsMethods';
+import {getLanguage} from '../../Utils/utilsMethods';
 import {
   AsyncStorageController,
   PersistanceStorageKey,
@@ -22,12 +22,14 @@ class APIServices {
   getCall = async <T>(
     endpoint: string,
     params?: Record<string, any>,
+    headers: Record<string, any> = {},
   ): Promise<T> => {
     try {
       console.log('endpoint', endpoint);
       const response = await axiosInstance.get<T>(endpoint, {
         headers: {
-          'x-lang': await this.getLngKey(),
+          ...headers,
+          // 'x-lang': await this.getLngKey(),
         },
         params,
       });
@@ -40,17 +42,19 @@ class APIServices {
     endpoint: string,
     body: B,
     params?: Record<string, any>,
+    headers: Record<string, any> = {},
   ): Promise<T> => {
     try {
       console.log('endpoint', endpoint);
       console.log('body', JSON.stringify(body));
       const response = await axiosInstance.post<T>(endpoint, body, {
         headers: {
-          'Accept-Language':  getLanguage()?.value,
+          // 'Accept-Language':  getLanguage()?.value,
+          ...headers,
         },
         params,
       });
-      console.log('response',response)
+      console.log('response', response);
       return response.data;
     } catch (error) {
       throw error;
@@ -97,12 +101,14 @@ class APIServices {
   deleteCall = async <T>(
     endpoint: string,
     params?: Record<string, any>,
+    headers: Record<string, any> = {},
   ): Promise<T> => {
     try {
       console.log('endpoint', endpoint);
       const response = await axiosInstance.delete<T>(endpoint, {
         headers: {
-          'x-lang': await this.getLngKey(),
+          // 'x-lang': await this.getLngKey(),
+          ...headers,
         },
         params,
       });

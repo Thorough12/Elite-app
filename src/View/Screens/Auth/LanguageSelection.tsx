@@ -22,6 +22,10 @@ import {useTranslate} from '../../../i18n/useTranslate';
 import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
 import {setLanguage, AuthSlice} from '../../../Model/Auth/authSlice';
 import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {
+  AsyncStorageController,
+  PersistanceStorageKey,
+} from '../../../Adapter/AsyncStorage/AsyncStorageController';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.LanguageSelection>;
 const LanguageSelection = ({navigation}: Props): JSX.Element => {
@@ -32,8 +36,18 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
   const styles = StyleSheet.create({});
   const dispatch = useAppDispatch();
 
-  const language = useAppSelector(state => state.AuthSlice.LANGUAGE);
+  const language: LanguageType = useAppSelector(
+    state => state.AuthSlice.LANGUAGE,
+  );
 
+  const setSelectedLanguage = async (item: LanguageType) => {
+    const lng = {
+      language: item.language,
+      value: item.value,
+    };
+    await AsyncStorageController.SET_DATA(PersistanceStorageKey.LANGUAGE, lng);
+    dispatch(setLanguage(lng));
+  };
   const renderTitle = () => {
     return (
       <>
@@ -61,12 +75,12 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
     return (
       <View style={{paddingHorizontal: wp(5)}}>
         <Button
-          isButtonDisabled={language == null}
+          isButtonDisabled={language.value == '' && language.language == ''}
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6.9)}
           width={wp(90)}
           title={translate(lngKey.Continue)}
-          onPress={() => navigation.navigate(Screens.Welcome)}
+          onPress={() => navigation.replace(Screens.Welcome)}
           variant={ButtonVariant.defaultBackground}
         />
       </View>
@@ -81,7 +95,9 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
       />
       <BlankSpace height={hp(8)} />
       {renderTitle()}
-      <LanguageSelectComp onPress={item => dispatch(setLanguage(item))} />
+      <LanguageSelectComp
+        onPress={(item: LanguageType) => setSelectedLanguage(item)}
+      />
       {renderButton()}
       <BlankSpace height={hp(2)} />
     </Background>

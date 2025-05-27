@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   StyleSheet,
   Platform,
+  StatusBar,
 } from 'react-native';
 import React from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
@@ -152,20 +153,28 @@ const styles = StyleSheet.create({
 });
 
 const TabNavigation = () => {
+  const Colors = useColor();
   return (
-    <Bottom.Navigator
-      tabBar={props => <CustomTabBar {...props} />}
-      screenOptions={{
-        headerShown: false,
-        tabBarHideOnKeyboard: true,
-        tabBarShowLabel: true,
-      }}>
-      <Bottom.Screen name={Screens.Dashboard} component={Dashboard} />
-      {/* <Bottom.Screen name={Screens.History} component={History} /> */}
-      <Bottom.Screen name={Screens.Emergency} component={Emergency} />
-      {/* <Bottom.Screen name={Screens.Assesment} component={Assesment} /> */}
-      <Bottom.Screen name={Screens.Settings} component={Settings} />
-    </Bottom.Navigator>
+    <>
+      <StatusBar
+        backgroundColor={Colors.secondary_001}
+        barStyle="dark-content"
+      />
+
+      <Bottom.Navigator
+        tabBar={props => <CustomTabBar {...props} />}
+        screenOptions={{
+          headerShown: false,
+          tabBarHideOnKeyboard: true,
+          tabBarShowLabel: true,
+        }}>
+        <Bottom.Screen name={Screens.Dashboard} component={Dashboard} />
+        {/* <Bottom.Screen name={Screens.History} component={History} /> */}
+        <Bottom.Screen name={Screens.Emergency} component={Emergency} />
+        {/* <Bottom.Screen name={Screens.Assesment} component={Assesment} /> */}
+        <Bottom.Screen name={Screens.Settings} component={Settings} />
+      </Bottom.Navigator>
+    </>
   );
 };
 

@@ -1,4 +1,4 @@
-import {View, Text, ImageBackground} from 'react-native';
+import {View, Text, ImageBackground, StatusBar, Dimensions} from 'react-native';
 import React, {useEffect} from 'react';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {ScreenParamList, Screens} from '../../Adapter/Navigation/screenTypes';
@@ -16,70 +16,97 @@ import {
   AsyncStorageController,
   PersistanceStorageKey,
 } from '../../Adapter/AsyncStorage/AsyncStorageController';
+import {
+  SetTokenType,
+  SigninUserResponseType,
+  UserType,
+} from '../../Model/Types/AuthTypes';
+import {errorTypes, LanguageType, UserTypes} from '../../Model/Types/types';
+import {useAppDispatch} from '../../Adapter/Redux/Store/useAppDispatch';
+import {
+  setLanguage,
+  setRefreshToken,
+  setToken,
+  setUser,
+} from '../../Model/Auth/authSlice';
+import {useMutation} from '@tanstack/react-query';
+import {END_POINTS} from '../../Utils/constants';
+import {apiServices} from '../../Adapter/Axios/axiosService';
+import {ToastMessage} from '../../Adapter/Alert/ToastMessage';
+import {colorLog} from '../../Utils/colorLog';
+import {ErrorMethods} from '../../Utils/ErrorHandler';
+import { useFetchUserProfile } from '../../Utils/apiCommonMethods';
+import { isCaregiver } from '../../Utils/utilsMethods';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Splash>;
 const Splash = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
+  const dispatch = useAppDispatch();
   const Colors = useColor();
 
-  i18n.changeLanguage('en');
   useEffect(() => {
-    const timeout = setTimeout(() => {
-      navigation.navigate(Screens.LanguageSelection);
-    }, 2000);
-    return () => clearTimeout(timeout);
-  });
+    const checkToken = async () => {
+      const getLanguage: LanguageType = await AsyncStorageController.GET_DATA(
+        PersistanceStorageKey.LANGUAGE,
+      );
+      if (getLanguage) {
+        dispatch(setLanguage(getLanguage));
+        //i18n.changeLanguage('en')
+      }
+      const tokens: SetTokenType = await AsyncStorageController.GET_DATA(
+        PersistanceStorageKey.TOKEN,
+      );
 
-  // ----------------------saved tokens for 2nd time login---------------------------
-  // useEffect(() => {
-  //   const checkToken = async () => {
-  //     const accessToken = await AsyncStorageController.GET_DATA(
-  //       PersistanceStorageKey.ACCESS_TOKEN,
-  //     );
-  //     const refreshToken = await AsyncStorageController.GET_DATA(
-  //       PersistanceStorageKey.REFRESH_TOKEN,
-  //     );
+      if (tokens) {
+        dispatch(setToken(tokens.access_token));
+        dispatch(setRefreshToken(tokens.refresh_token));
+        fetchUserProfile(tokens.access_token);
+      } else {
+        setTimeout(() => {
+          navigation.replace(Screens.LanguageSelection);
+        }, 1000);
+      }
+    };
+    checkToken();
+  }, []);
 
-  //     if (accessToken && refreshToken) {
-  //       // Optionally, you can add validation here to check if the tokens are expired
-  //       navigation.reset({
-  //         index: 0,
-  //         routes: [{name: Screens.TabScreen}],
-  //       });
-  //     } else {
-  //       navigation.reset({
-  //         index: 0,
-  //         routes: [{name: Screens.SignIn}],
-  //       });
-  //     }
-  //   };
 
-  //   checkToken();
-  // }, [navigation]);
 
+    const {mutate: fetchUserProfile, isPending: isFetchingUser} =
+    useFetchUserProfile(async (userDetails: UserType) => {
+
+      isCaregiver(userDetails?.role)
+        ? navigation.replace(Screens.CaregiverBottomTab)
+        : navigation.replace(Screens.TabScreen);
+    });
+
+    
   return (
-    <ImageBackground
-      source={images.Splash}
-      // height={hp(100)}
-      // width={wp(100)}
-      // resizeMode="stretch"
-      // tintColor={Colors.secondary_001}
-      imageStyle={{height: hp(100), width: wp(100)}}>
-      <BlankSpace height={wp(5)} />
-      <CustomImage
-        source={images.splashLogo}
-        height={wp(36)}
-        width={wp(60)}
-        resizeMode="contain"
-        style={{
-          position: 'absolute',
-          top: hp(35),
-          // alignSelf: 'center',
-          left: wp(20),
-        }}
-        // tintColor={'transparent'}
+    <View style={{flex: 1}}>
+      <StatusBar
+        translucent
+        backgroundColor={'transparent'}
+        barStyle="light-content"
       />
-    </ImageBackground>
+      <ImageBackground
+        source={images.Splash}
+        imageStyle={{height: Dimensions.get('screen').height, width: '100%'}}>
+        <BlankSpace height={wp(5)} />
+        <CustomImage
+          source={images.splashLogo}
+          height={wp(36)}
+          width={wp(60)}
+          resizeMode="contain"
+          style={{
+            position: 'absolute',
+            top: hp(35),
+            // alignSelf: 'center',
+            left: wp(20),
+          }}
+          // tintColor={'transparent'}
+        />
+      </ImageBackground>
+    </View>
   );
 };
 

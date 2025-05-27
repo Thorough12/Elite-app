@@ -5,16 +5,15 @@ import {
 } from '../AsyncStorage/AsyncStorageController';
 import {axiosInstance} from './axiosInstance';
 import {Screens} from '../Navigation/screenTypes';
-import {
-  accessTokenGenerationResponseTypes,
-  tokenTypes,
-} from '../../Model/Types/AuthTypes';
+
 import {useMutation} from '@tanstack/react-query';
 import {ApiQueryKeys} from '../TanstackQuery/ApiQueryKeys';
 import {apiServices} from './axiosService';
 import {errorTypes} from '../../Model/Types/types';
 import {ErrorMethods} from '../../Utils/ErrorHandler';
 import {ToastMessage} from '../Alert/ToastMessage';
+import { END_POINTS } from '../../Utils/constants';
+import { SetTokenType } from '../../Model/Types/AuthTypes';
 // import { UNAUTHORIZED_USER } from '../../Utils/constants';
 
 type Props = {
@@ -28,10 +27,10 @@ export const Interceptor = ({children}: Props) => {
     mutationKey: [ApiQueryKeys.accessTokenGeneration],
     mutationFn: async (body: {
       refreshToken: string;
-    }): Promise<accessTokenGenerationResponseTypes> => {
-      return await apiServices.postCall('/auth/refresh-token', body);
+    }): Promise<any> => {
+      return await apiServices.postCall(END_POINTS.REFRESH_TOKEN, body);
     },
-    onSuccess: async (data: accessTokenGenerationResponseTypes) => {
+    onSuccess: async (data: any) => {
       await AsyncStorageController.SET_DATA(
         PersistanceStorageKey.TOKEN,
         data.data,
@@ -51,7 +50,7 @@ export const Interceptor = ({children}: Props) => {
 
   axiosInstance.interceptors.request.use(
     async config => {
-      const storeToken: tokenTypes | undefined =
+      const storeToken: SetTokenType | undefined =
         await AsyncStorageController.GET_DATA(PersistanceStorageKey.TOKEN);
 
       if (storeToken) {
@@ -75,7 +74,7 @@ export const Interceptor = ({children}: Props) => {
         error.response.status === 401 &&
         !originalConfig._retry
       ) {
-        const storeToken: tokenTypes | undefined =
+        const storeToken: SetTokenType | undefined =
           await AsyncStorageController.GET_DATA(PersistanceStorageKey.TOKEN);
 
         if (storeToken) {

@@ -1,3 +1,5 @@
+import {LanguageType} from './types';
+
 export interface createAccountInformationTypes {
   first_name: string;
   last_name: string;
@@ -67,28 +69,55 @@ export interface ChangePasswordResponse {
 export interface SigninUserResponseType {
   success: boolean;
   message: string;
-  data: {
-    full_name: string;
-    role: string;
-    user_id: string;
-    email: string;
-    phone: string;
-    address: string;
-    country: string;
-    state: string;
-    city: string;
-    zipcode: string;
-    profile_picture_url: string | null;
-    access_token: string;
-    refresh_token: string;
-    unique_code: string;
-  };
+  data: UserType;
+}
+
+export interface UserType {
+   SSN: string;
+  city: string;
+  country: string | null;
+  dob: string;
+  email: string;
+  emergency_contact_name: string | null;
+  emergency_contact_number: string | null;
+  employee_id: string;
+  employee_status: string;
+  full_name: string;
+  id: string;
+  language: string;
+  licence_number: string | null;
+  licence_type: string | null;
+  medical_condition: string;
+  medical_note: string;
+  phone: string;
+  profile_picture_url: string;
+  role: 'Caregiver' | 'Admin' | 'Nurse' | string; // Adjust roles as needed
+  state: string;
+  street_address: string;
+  unique_code: number;
+  year_of_experience: number;
+  zipcode: string;
+  refresh_token:string
+  access_token:string
+
 }
 
 export interface ForgotPasswordtypes {
   email: string;
 }
-export const USER_TYPE = [
-  {label: 'User', value: 'user'},
-  {label: 'Caregiver', value: 'caregiver'},
-];
+export interface SessionId {
+  session: string;
+}
+
+export interface AuthStateType {
+  LANGUAGE: LanguageType | null;
+  SESSION_ID: SessionId;
+  USER: UserType | {};
+  TOKEN: string;
+  REF_TOKEN: string;
+}
+
+export interface SetTokenType {
+  refresh_token: string;
+  access_token: string;
+}

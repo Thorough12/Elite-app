@@ -32,8 +32,8 @@ import {apiServices} from '../../../Adapter/Axios/axiosService';
 import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
 import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
 import {logout} from '../../../Model/Auth/authSlice';
-import {CommonActions} from '@react-navigation/native';
-import {errorTypes} from '../../../Model/Types/types';
+import {CommonActions, useNavigation} from '@react-navigation/native';
+import {errorTypes, NavigationProp} from '../../../Model/Types/types';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
 import {
   launchImageLibrary,
@@ -42,24 +42,24 @@ import {
   ImagePickerResponse,
   CameraOptions,
 } from 'react-native-image-picker';
+import {UserType} from '../../../Model/Types/AuthTypes';
+import {isCaregiver} from '../../../Utils/utilsMethods';
+import {AsyncStorageController} from '../../../Adapter/AsyncStorage/AsyncStorageController';
 
-type ProfileDetailsforCareGiver = {
-  isCareGiver?: boolean;
-};
-
-type Props = NativeStackScreenProps<ScreenParamList, Screens.ProfileDetails>;
-const ProfileDetails = ({
-  navigation,
-  isCareGiver,
-}: ProfileDetailsforCareGiver) => {
+const ProfileDetails = () => {
   const {wp, hp} = useResponsive();
-  const [showProfileDelete, setShowProfileDelete] = useState<boolean>(false);
   const Colors = useColor();
-
-  const {getSize} = useSize();
-  const [profileImage, setProfileImage] = useState<string | null>(null);
   const dispatch = useAppDispatch();
-  const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
+  const {getSize} = useSize();
+  const navigation = useNavigation<NavigationProp>();
+
+  const [profileImage, setProfileImage] = useState<string | null>(null);
+  const [showProfileDelete, setShowProfileDelete] = useState<boolean>(false);
+
+  //Redux
+  const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
+  const token = useAppSelector(state => state.AuthSlice.TOKEN);
+
   const styles = StyleSheet.create({
     profileImageMainView: {
       backgroundColor: Colors.secondary_001,
@@ -152,57 +152,33 @@ const ProfileDetails = ({
     mutateDelete();
   };
 
-  // Delete account api call
-
-  // ------------------here reapeatedly api calling undefined
-  // const {mutate: mutateDelete, isPending: isPendingDelete} = useMutation({
-  //   mutationKey: [END_POINTS.DELETE_ACCOUNT], // This is '/profile/delete-account'
-  //   mutationFn: async () => {
-  //     // **CRITICAL CHANGE:** Remove the sessionId?.id from the URL string.
-  //     // The API endpoint is fixed at '/profile/delete-account'.
-  //     // The user to be deleted should be identified by the backend via the authentication token.
-  //     return await apiServices.deleteCall(
-  //       END_POINTS.DELETE_ACCOUNT, // Directly use the defined endpoint without appending an ID
-  //       {}, // No request body needed, ID comes from auth header
-  //     );
-  //   },
-  //   onSuccess: (data: any) => {
-  //     // console.log(data?.message);
-
-  //     dispatch(logout());
-  //     ToastMessage.TOAST_LONG_BOTTOM(data?.message);
-  //     navigation.dispatch(
-  //       CommonActions.reset({
-  //         index: 1,
-  //         routes: [{name: Screens.SignUp}],
-  //       }),
-  //     );
-  //   },
-  //   onError: (error: errorTypes) => {
-  //     console.error('Error deleting account:', error); // Log the full error for debugging
-  //     ErrorMethods.errorHandler(error);
-  //   },
-  // });
-
-  // ---------here invalid endpoint------------------
   const {mutate: mutateDelete, isPending: isPendingDelete} = useMutation({
     mutationKey: [END_POINTS.DELETE_ACCOUNT],
     mutationFn: async () => {
       return await apiServices.deleteCall(
-        `/profile/delete-account${sessionId?.user?.id}`,
+        END_POINTS.DELETE_ACCOUNT,
         {},
+        {
+          Authorization: `Bearer ${token}`,
+        },
       );
     },
     onSuccess: (data: any) => {
       console.log(data?.message);
       ToastMessage.TOAST_LONG_BOTTOM(data?.message);
+      setShowProfileDelete(false);
+      //Clear storage...
+      AsyncStorageController.CLEAR_ALL();
       dispatch(logout());
-      navigation.dispatch(
-        CommonActions.reset({
-          index: 1,
-          routes: [{name: Screens.SignUp}],
-        }),
-      );
+
+      setTimeout(() => {
+        navigation.dispatch(
+          CommonActions.reset({
+            index: 0,
+            routes: [{name: Screens.SignUp}],
+          }),
+        );
+      }, 200);
     },
     onError: (error: errorTypes) => {
       ErrorMethods.errorHandler(error);
@@ -222,14 +198,14 @@ const ProfileDetails = ({
 
   const renderProfileBodySection = () => {
     return (
-      <>
+      <View style={{paddingTop: hp(10)}}>
         <View
           style={{
             backgroundColor: Colors.default_001,
             borderRadius: wp(5),
-            height: isCareGiver ? wp(65) : wp(55),
-            width: wp(90),
+            width: '100%',
             alignSelf: 'center',
+            overflow: 'visible',
           }}>
           <View style={styles.profileImageMainView}>
             <CustomImage
@@ -249,16 +225,14 @@ const ProfileDetails = ({
             </TouchableOpacity>
           </View>
           <CustomText
-            text={sessionId.full_name}
+            text={userDetails.full_name}
             fontFamily={FontsVariant.FigtreeBold}
             fontSize={textSize.medium_3x}
             color={Colors.secondary_001}
             style={{textAlign: 'center', bottom: hp(6)}}
           />
 
-          {/* ---------view for caregiver-------- */}
-
-          {isCareGiver ? (
+          {isCaregiver(userDetails?.role) && (
             <View>
               <CustomText
                 text={'Register pin'}
@@ -281,7 +255,7 @@ const ProfileDetails = ({
                   borderColor: '#BB92FBE5',
                 }}>
                 <CustomText
-                  text={'508621'}
+                  text={userDetails?.unique_code.toString()}
                   fontFamily={FontsVariant.FigtreeSemiBold}
                   fontSize={textSize.small_3x}
                   color={Colors.secondary_001}
@@ -289,49 +263,50 @@ const ProfileDetails = ({
               </View>
               <BlankSpace height={hp(2)} />
             </View>
-          ) : (
+          )}
+
+          <View
+            style={{
+              borderColor: Colors.secondary_020,
+              borderWidth: wp(0.3),
+              backgroundColor: Colors.secondary_019,
+              height: wp(12),
+              // width: wp(60),
+              borderRadius: wp(8),
+              alignSelf: 'center',
+              bottom: hp(4),
+              flexDirection: 'row',
+              alignItems: 'center',
+            }}>
             <View
               style={{
-                borderColor: Colors.secondary_020,
-                borderWidth: wp(0.3),
-                backgroundColor: Colors.secondary_019,
-                height: wp(12),
-                width: wp(60),
-                borderRadius: wp(8),
-                alignSelf: 'center',
-                bottom: hp(4),
-                flexDirection: 'row',
+                borderRadius: wp(50),
+                backgroundColor: Colors.secondary_021,
+                height: wp(10),
+                width: wp(10),
                 alignItems: 'center',
+                justifyContent: 'center',
+                // top: hp(0.3),
+                marginLeft: wp(1),
               }}>
-              <View
-                style={{
-                  borderRadius: wp(50),
-                  backgroundColor: Colors.secondary_021,
-                  height: wp(10),
-                  width: wp(10),
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  // top: hp(0.3),
-                  marginLeft: wp(1),
-                }}>
-                <CustomImage
-                  source={images.email}
-                  resizeMode="contain"
-                  height={wp(5)}
-                  width={wp(5)}
-                />
-              </View>
-              <BlankSpace width={wp(5)} />
-              <CustomText
-                text={sessionId.email}
-                fontFamily={FontsVariant.FigtreeSemiBold}
-                fontSize={textSize.small_4x}
-                color={Colors.secondary_001}
+              <CustomImage
+                source={images.email}
+                resizeMode="contain"
+                height={wp(5)}
+                width={wp(5)}
               />
             </View>
-          )}
+            <BlankSpace width={wp(2)} />
+            <CustomText
+              text={userDetails.email}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_001}
+            />
+            <BlankSpace width={wp(2)} />
+          </View>
         </View>
-      </>
+      </View>
     );
   };
   const renderProfileDetailsSection = () => {
@@ -341,7 +316,6 @@ const ProfileDetails = ({
           style={{
             backgroundColor: Colors.secondary_007,
             width: wp(90),
-            height: wp(125),
             borderRadius: wp(5),
             borderWidth: wp(0.3),
             borderColor: Colors.secondary_022,
@@ -399,7 +373,7 @@ const ProfileDetails = ({
             />
             <BlankSpace height={hp(1.5)} />
             <CustomText
-              text={sessionId.city}
+              text={userDetails?.street_address}
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_4x}
               color={Colors.secondary_003}
@@ -480,7 +454,7 @@ const ProfileDetails = ({
           style={{
             backgroundColor: Colors.secondary_007,
             width: wp(90),
-            height: wp(230),
+            // height: wp(230),
             borderRadius: wp(5),
             borderWidth: wp(0.3),
             borderColor: Colors.secondary_022,
@@ -525,7 +499,7 @@ const ProfileDetails = ({
             />
             <BlankSpace height={hp(1.5)} />
             <CustomText
-              text={'Indore, Madhya pradesh'}
+              text={userDetails?.street_address}
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_4x}
               color={Colors.secondary_003}
@@ -737,6 +711,7 @@ const ProfileDetails = ({
             title={'Delete Account'}
             onPress={() => setShowProfileDelete(true)}
             variant={ButtonVariant.defaultBackground}
+            isButtonDisabled={false}
           />
         </View>
       </>
@@ -746,13 +721,14 @@ const ProfileDetails = ({
   return (
     <Background isFullWidthEnabled={true}>
       {renderHeader()}
-      <BlankSpace height={hp(15)} />
-      {renderProfileBodySection()}
-      <BlankSpace height={hp(2.5)} />
+      {/* <BlankSpace height={hp(15)} /> */}
       <ScrollView
-        contentContainerStyle={{paddingHorizontal: wp(5)}}
+        contentContainerStyle={{paddingHorizontal: wp(5), overflow: 'visible'}}
         showsVerticalScrollIndicator={false}>
-        {isCareGiver
+        {renderProfileBodySection()}
+        <BlankSpace height={hp(2.5)} />
+
+        {isCaregiver(userDetails?.role)
           ? renderCareGiverProfileDetailsSection()
           : renderProfileDetailsSection()}
         <BlankSpace height={hp(11)} />
@@ -849,6 +825,7 @@ const ProfileDetails = ({
               variant={ButtonVariant.deleteBackground}
               onPress={() => onDeleteClick()}
               titleSize={getSize(SizeType.small_4x)}
+              isButtonDisabled={isPendingDelete}
             />
             <Button
               title={'No'}
@@ -857,6 +834,7 @@ const ProfileDetails = ({
               variant={ButtonVariant.defaultBackground}
               onPress={() => setShowProfileDelete(false)}
               titleSize={getSize(SizeType.small_4x)}
+              isButtonDisabled={isPendingDelete}
             />
           </View>
         </View>

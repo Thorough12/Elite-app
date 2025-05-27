@@ -12,6 +12,8 @@ export const END_POINTS = {
   RESET_PASS: '/auth/resetpassword',
   CHANGE_PASSWORD: '/profile/change-password',
   DELETE_ACCOUNT: '/profile/delete-account',
+  REFRESH_TOKEN:'/auth/token-refresh',
+  GET_USER:'/profile/view-profile'
   // for reset pass// http://127.0.0.1:8000/api/v1/auth/resetpassword
 };
 
@@ -19,3 +21,5 @@ export const USER_TYPE = [
   {label: 'Patient', value: 'client'},
   {label: 'For Caregiver', value: 'caregiver'},
 ];
+
+

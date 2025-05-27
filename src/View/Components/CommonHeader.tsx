@@ -15,6 +15,7 @@ import {FontsVariant} from '../../Utils/fontsVariant';
 import {CustomImage} from './CustomImage';
 import {images} from '../../Utils/ImagePath';
 import {useNavigation} from '@react-navigation/native';
+import { BlankSpace } from './BlankSpace';
 
 type CommonHeaderPropType = {
   title: string;
@@ -48,6 +49,8 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
   const navigation = useNavigation();
 
   return (
+    <>
+    <BlankSpace height={hp(4)}/>
     <View
       style={[
         {
@@ -55,8 +58,9 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
           alignItems: 'center',
           justifyContent: 'space-between',
           paddingHorizontal: wp(5),
-          top: hp(4),
+          // top: hp(4),
           width: wp(100),
+         
         },
         mainContainerStyle,
       ]}>
@@ -190,6 +194,8 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
         ) : null}
       </View>
     </View>
+    <BlankSpace height={hp(1)}/>
+    </>
   );
 };
 

@@ -3,6 +3,7 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
+  StatusBar,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -47,6 +48,7 @@ import {errorTypes} from '../../../Model/Types/types';
 import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
 import {
   formatDateOfBirth,
+  getLanguage,
   validateDateOfBirth,
 } from '../../../Utils/utilsMethods';
 import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
@@ -89,10 +91,6 @@ const SignUp = ({navigation}: Props): JSX.Element => {
       // mutate(values);
     },
   });
-
-  useEffect(() => {
-    console.log('Formik Errors: ', errors);
-  }, [errors]);
 
   const renderTitle = () => {
     return (
@@ -384,7 +382,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
               inputTextSize={textSize.small_2xl}
               variant={InputVariant.SECONDARY}
               placeHolder={'Enter number'}
-              keyboardType="default"
+              keyboardType="numeric"
               label={'Social Security number'}
               leftIcon={true}
               leftImage={images.shieldcheck}
@@ -475,13 +473,20 @@ const SignUp = ({navigation}: Props): JSX.Element => {
   const {mutate, isPending} = useMutation({
     mutationKey: [END_POINTS.REGISTER],
     mutationFn: async (body: createAccountInformationTypes): Promise<any> => {
-      return await apiServices.postCall(END_POINTS.REGISTER, body);
+      return await apiServices.postCall(
+        END_POINTS.REGISTER,
+        body,
+        {},
+        {
+          'Accept-Language': getLanguage()?.value,
+        },
+      );
     },
     onSuccess: (data: any) => {
       colorLog.green(data.data);
       ToastMessage.TOAST_LONG_BOTTOM(data?.message);
       dispatch(setSessionId(data.data));
-      navigation.navigate(Screens.Verification);
+      navigation.replace(Screens.Verification);
     },
     onError: (error: errorTypes) => {
       ErrorMethods.errorHandler(error);
@@ -491,6 +496,10 @@ const SignUp = ({navigation}: Props): JSX.Element => {
   return (
     <>
       <Background isFullWidthEnabled={true}>
+        <StatusBar
+          backgroundColor={Colors.secondary_001}
+          barStyle="dark-content"
+        />
         <BlankSpace height={hp(8)} />
         {renderTitle()}
         <BlankSpace height={hp(3)} />
@@ -505,7 +514,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
             contentContainerStyle={{paddingBottom: hp(3)}} // Adjusted padding here
             showsVerticalScrollIndicator={false}>
             {renderInputFields()}
-            {values.role === 'caregiver' && renderCareGiverInputFields()}
+            {/* {values.role === 'caregiver' && renderCareGiverInputFields()} */}
             <BlankSpace height={hp(3)} />
             {renderButton()}
           </ScrollView>

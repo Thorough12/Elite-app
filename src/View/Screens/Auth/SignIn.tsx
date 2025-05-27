@@ -1,4 +1,13 @@
-import {Platform, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import React, {useState} from 'react';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
@@ -22,12 +31,21 @@ import {produce} from 'immer';
 import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
 import {useFormik} from 'formik';
 import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
-import {SigninUserInformationTypes} from '../../../Model/Types/AuthTypes';
+import {
+  SigninUserInformationTypes,
+  SigninUserResponseType,
+  UserType,
+} from '../../../Model/Types/AuthTypes';
 import {useMutation} from '@tanstack/react-query';
 import {apiServices} from '../../../Adapter/Axios/axiosService';
 import {colorLog} from '../../../Utils/colorLog';
 import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
-import {setSessionId} from '../../../Model/Auth/authSlice';
+import {
+  setRefreshToken,
+  setSessionId,
+  setToken,
+  setUser,
+} from '../../../Model/Auth/authSlice';
 import {errorTypes} from '../../../Model/Types/types';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
 import {END_POINTS} from '../../../Utils/constants';
@@ -42,6 +60,8 @@ import {
   AuthenticationToken,
   LoginManager,
 } from 'react-native-fbsdk-next';
+import {isCaregiver, setTokenLocalStorage} from '../../../Utils/utilsMethods';
+import {useFetchUserProfile} from '../../../Utils/apiCommonMethods';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignIn>;
 const SignIn = ({navigation}: Props): JSX.Element => {
@@ -49,11 +69,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
   const Colors = useColor();
   const {getSize} = useSize();
   const dispatch = useAppDispatch();
-  const [signInDetails, setSignInDetails] =
-    useState<SigninUserInformationTypes>({
-      email: '',
-      password: '',
-    });
+  const [rememberMe, setRememberMe] = useState(false);
 
   const {
     values,
@@ -76,28 +92,51 @@ const SignIn = ({navigation}: Props): JSX.Element => {
     },
   });
 
+  const {mutate, isPending} = useMutation({
+    mutationKey: [END_POINTS.LOGIN],
+    mutationFn: async (body: SigninUserInformationTypes): Promise<any> => {
+      return await apiServices.postCall(END_POINTS.LOGIN, body);
+    },
+    onSuccess: async (data: SigninUserResponseType) => {
+      ToastMessage.TOAST_LONG_BOTTOM(data?.message);
+      colorLog.green(data.data);
+      const {refresh_token, access_token, role} = data.data;
+
+      if (rememberMe) {
+        setTokenLocalStorage({
+          refresh_token: refresh_token,
+          access_token: access_token,
+        });
+      }
+
+      //Set details to reducer
+      dispatch(setToken(access_token));
+      dispatch(setRefreshToken(refresh_token));
+
+      //Fetch user
+      fetchUserProfile(access_token);
+    },
+    onError: (error: errorTypes) => {
+      ErrorMethods.errorHandler(error);
+    },
+  });
+
+  const {mutate: fetchUserProfile, isPending: isFetchingUser} =
+    useFetchUserProfile(async (userDetails: UserType) => {
+       isCaregiver(userDetails?.role)
+        ? navigation.reset({
+            index: 0,
+            routes: [{name: Screens.CaregiverBottomTab}],
+          })
+        : navigation.reset({
+            index: 0,
+            routes: [{name: Screens.TabScreen}],
+          });
+    });
+
   const renderTitle = () => {
     return (
-      <>
-        {/* ----nedeed for login of caregiver and patient------- */}
-        {/* <View
-          style={{
-            height: hp(4),
-            width: wp(18),
-            backgroundColor: Colors.secondary_007,
-            borderRadius: wp(3.5),
-            alignItems: 'center',
-            justifyContent: 'center',
-            borderWidth: wp(0.5),
-            borderColor: Colors.secondary_008,
-          }}>
-          <CustomText
-            text={'Patient'}
-            fontFamily={FontsVariant.FigtreeMedium}
-            fontSize={textSize.small_3x}
-            color={Colors.default_001}
-          />
-        </View> */}
+      <View style={{padding: wp(5)}}>
         <BlankSpace height={hp(0.5)} />
         <View>
           <CustomText
@@ -114,7 +153,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
             color={Colors.secondary_003}
           />
         </View>
-      </>
+      </View>
     );
   };
 
@@ -158,7 +197,10 @@ const SignIn = ({navigation}: Props): JSX.Element => {
         <BlankSpace height={hp(2)} />
         <View
           style={{flexDirection: 'row', alignItems: 'center', right: wp(2)}}>
-          <Checkbox />
+          <Checkbox
+            initialChecked={rememberMe}
+            onChange={(item: boolean) => setRememberMe(item)}
+          />
           <BlankSpace width={wp(2)} />
           <CustomText
             text={'Remember Me'}
@@ -197,16 +239,20 @@ const SignIn = ({navigation}: Props): JSX.Element => {
   };
 
   const loginWithGoogle = () => {
- 
     GoogleSignin.configure({
-        scopes: ['profile', 'email', 'https://www.googleapis.com/auth/drive.readonly'],
-        webClientId: '253665144930-omu6j1ukvhim4tdk5lmvq8r44eijh42a.apps.googleusercontent.com',
-       
-        offlineAccess: false,
-        hostedDomain: '',
-        accountName: '',
-      });
-      
+      scopes: [
+        'profile',
+        'email',
+        'https://www.googleapis.com/auth/drive.readonly',
+      ],
+      webClientId:
+        '253665144930-omu6j1ukvhim4tdk5lmvq8r44eijh42a.apps.googleusercontent.com',
+
+      offlineAccess: false,
+      hostedDomain: '',
+      accountName: '',
+    });
+
     GoogleSignin.hasPlayServices()
       .then(hasPlayService => {
         if (hasPlayService) {
@@ -224,54 +270,58 @@ const SignIn = ({navigation}: Props): JSX.Element => {
       });
   };
 
- const handleFacebookLogin = async () => {
-  try {
-    // Request Facebook login permissions
-    const loginResult = await LoginManager.logInWithPermissions(['public_profile', 'openid']);
+  const handleFacebookLogin = async () => {
+    try {
+      // Request Facebook login permissions
+      const loginResult = await LoginManager.logInWithPermissions([
+        'public_profile',
+        'openid',
+      ]);
 
-    if (loginResult.isCancelled) {
-      console.log('Facebook login was cancelled by user.');
-      return;
+      if (loginResult.isCancelled) {
+        console.log('Facebook login was cancelled by user.');
+        return;
+      }
+
+      let accessToken: string | null = null;
+
+      if (Platform.OS === 'ios') {
+        // Get iOS authentication token
+        const authTokenResult =
+          await AuthenticationToken.getAuthenticationTokenIOS();
+        accessToken = authTokenResult?.authenticationToken ?? null;
+      } else {
+        // Get Android access token
+        const accessTokenResult = await AccessToken.getCurrentAccessToken();
+        accessToken = accessTokenResult?.accessToken ?? null;
+      }
+
+      if (!accessToken) {
+        console.log('Failed to obtain access token.');
+        return;
+      }
+
+      console.log('Access Token:', accessToken);
+
+      // Optional: Fetch additional user info from Facebook Graph API
+      const userData = await fetchFacebookUserData(accessToken);
+      console.log('Facebook User Data:', userData);
+    } catch (error) {
+      console.error('Facebook login error:', error);
     }
+  };
 
-    let accessToken: string | null = null;
-
-    if (Platform.OS === 'ios') {
-      // Get iOS authentication token
-      const authTokenResult = await AuthenticationToken.getAuthenticationTokenIOS();
-      accessToken = authTokenResult?.authenticationToken ?? null;
-    } else {
-      // Get Android access token
-      const accessTokenResult = await AccessToken.getCurrentAccessToken();
-      accessToken = accessTokenResult?.accessToken ?? null;
+  // Helper function to fetch user info from Facebook Graph API
+  const fetchFacebookUserData = async (token: string) => {
+    const response = await fetch(
+      `https://graph.facebook.com/me?fields=id,name,email,picture.type(large)&access_token=${token}`,
+    );
+    if (!response.ok) {
+      throw new Error('Failed to fetch Facebook user data');
     }
+    return response.json();
+  };
 
-    if (!accessToken) {
-      console.log('Failed to obtain access token.');
-      return;
-    }
-
-    console.log('Access Token:', accessToken);
-
-    // Optional: Fetch additional user info from Facebook Graph API
-    const userData = await fetchFacebookUserData(accessToken);
-    console.log('Facebook User Data:', userData);
-
-  } catch (error) {
-    console.error('Facebook login error:', error);
-  }
-};
-
-// Helper function to fetch user info from Facebook Graph API
-const fetchFacebookUserData = async (token: string) => {
-  const response = await fetch(
-    `https://graph.facebook.com/me?fields=id,name,email,picture.type(large)&access_token=${token}`
-  );
-  if (!response.ok) {
-    throw new Error('Failed to fetch Facebook user data');
-  }
-  return response.json();
-};
   const renderSocialIcons = () => {
     return (
       <>
@@ -336,104 +386,84 @@ const fetchFacebookUserData = async (token: string) => {
     );
   };
 
-  const {mutate, isPending} = useMutation({
-    mutationKey: [END_POINTS.LOGIN],
-    mutationFn: async (body: SigninUserInformationTypes): Promise<any> => {
-      return await apiServices.postCall(END_POINTS.LOGIN, body);
-    },
-    onSuccess: async (data: any) => {
-      // used async await for setting access and refresh token
-      console.log('Data-----------------', data);
-      colorLog.green(data.data);
-      ToastMessage.TOAST_LONG_BOTTOM(data?.message);
-      try {
-        await AsyncStorageController.SET_DATA(
-          // access and refresh token saved in enums//
-          PersistanceStorageKey.ACCESS_TOKEN,
-          data.data.access_token,
-        );
-        await AsyncStorageController.SET_DATA(
-          PersistanceStorageKey.REFRESH_TOKEN,
-          data.data.refresh_token,
-        );
-        await AsyncStorageController.SET_DATA(
-          PersistanceStorageKey.USER_DETAILS,
-          data.data.user,
-        );
-      } catch (e) {
-        console.error('Failed to save tokens using PersistanceStorage', e);
-      }
-      dispatch(setSessionId(data.data));
-      ToastMessage.TOAST_LONG_BOTTOM(data?.message);
-      navigation.navigate(Screens.TabScreen);
-    },
-    onError: (error: errorTypes) => {
-      ErrorMethods.errorHandler(error);
-    },
-  });
-
   return (
     <>
-      <Background>
-        <BlankSpace height={hp(8)} />
-        {renderTitle()}
-        <BlankSpace height={hp(4)} />
-        {renderInputFields()}
-        <BlankSpace height={hp(4)} />
-        {renderButton()}
-        <BlankSpace height={hp(3.5)} />
-        <View style={{flexDirection: 'row', alignItems: 'center'}}>
-          <BlankSpace
-            height={wp(0.3)}
-            backgroundColor={Colors.secondary_011}
-            width={wp(40)}
-          />
-          <BlankSpace width={wp(3)} />
-          <CustomText
-            text={'OR'}
-            fontFamily={FontsVariant.FigtreeMedium}
-            fontSize={textSize.small_2x}
-            color={Colors.secondary_010}
-          />
-          <BlankSpace width={wp(3)} />
-          <BlankSpace
-            height={wp(0.3)}
-            backgroundColor={Colors.secondary_011}
-            width={wp(40)}
-          />
-        </View>
-        <BlankSpace height={hp(2)} />
-        <CustomText
-          text={'You can log in via'}
-          fontFamily={FontsVariant.FigtreeRegular}
-          fontSize={textSize.small_3x}
-          color={Colors.secondary_003}
-          style={{alignSelf: 'center'}}
+      <Background isFullWidthEnabled>
+        <StatusBar
+          backgroundColor={Colors.secondary_001}
+          barStyle="dark-content"
         />
-        <BlankSpace height={hp(2)} />
-        {renderSocialIcons()}
-        <View
-          style={{
-            flexDirection: 'row',
-            // position: 'absolute',
-            top: hp(18),
-            alignSelf: 'center',
-          }}>
-          <CustomText
-            text={'Don’t have an account?'}
-            fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={textSize.small_4x}
-            color={Colors.secondary_003}
-          />
-          <BlankSpace width={wp(1)} />
-          <CustomText
-            onPress={() => navigation.navigate(Screens.SignUp)}
-            text={'Sign Up'}
-            fontFamily={FontsVariant.FigtreeSemiBold}
-            fontSize={textSize.small_4x}
-            color={Colors.secondary_009}
-          />
-        </View>
+        <BlankSpace height={hp(7)} />
+        {renderTitle()}
+        <BlankSpace height={hp(1)} />
+        <KeyboardAvoidingView
+          style={{flex: 1}}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}>
+          <ScrollView
+            style={{flex: 1, padding: wp(5)}}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}>
+            <>
+              {renderInputFields()}
+              <BlankSpace height={hp(4)} />
+              {renderButton()}
+              <BlankSpace height={hp(3.5)} />
+              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <BlankSpace
+                  height={wp(0.3)}
+                  backgroundColor={Colors.secondary_011}
+                  width={wp(40)}
+                />
+                <BlankSpace width={wp(3)} />
+                <CustomText
+                  text={'OR'}
+                  fontFamily={FontsVariant.FigtreeMedium}
+                  fontSize={textSize.small_2x}
+                  color={Colors.secondary_010}
+                />
+                <BlankSpace width={wp(3)} />
+                <BlankSpace
+                  height={wp(0.3)}
+                  backgroundColor={Colors.secondary_011}
+                  width={wp(40)}
+                />
+              </View>
+              <BlankSpace height={hp(2)} />
+              <CustomText
+                text={'You can log in via'}
+                fontFamily={FontsVariant.FigtreeRegular}
+                fontSize={textSize.small_3x}
+                color={Colors.secondary_003}
+                style={{alignSelf: 'center'}}
+              />
+              <BlankSpace height={hp(2)} />
+              {renderSocialIcons()}
+              <View
+                style={{
+                  flexDirection: 'row',
+                  // position: 'absolute',
+                  top: hp(7),
+                  alignSelf: 'center',
+                }}>
+                <CustomText
+                  text={'Don’t have an account?'}
+                  fontFamily={FontsVariant.FigtreeRegular}
+                  fontSize={textSize.small_4x}
+                  color={Colors.secondary_003}
+                />
+                <BlankSpace width={wp(1)} />
+                <CustomText
+                  onPress={() => navigation.navigate(Screens.SignUp)}
+                  text={'Sign Up'}
+                  fontFamily={FontsVariant.FigtreeSemiBold}
+                  fontSize={textSize.small_4x}
+                  color={Colors.secondary_009}
+                />
+              </View>
+            </>
+          </ScrollView>
+        </KeyboardAvoidingView>
       </Background>
     </>
   );
