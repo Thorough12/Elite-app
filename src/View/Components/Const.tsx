@@ -533,3 +533,8 @@ export const Dropdowndata = [
   {label: 'Item 7', value: '7'},
   {label: 'Item 8', value: '8'},
 ];
+
+export const GenderList = [
+  {label: 'Male', value: 'male'},
+  {label: 'Female', value: 'female'},
+]

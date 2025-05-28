@@ -68,7 +68,7 @@ const ForgotPassword = ({navigation}: Props): JSX.Element => {
       }
 
       ToastMessage.TOAST_LONG_BOTTOM(data?.message ?? 'OTP sent successfully');
-      navigation.navigate(Screens.ForgetPassVerification);
+      navigation.replace(Screens.ForgetPassVerification);
     },
     onError: (error: errorTypes) => {
       ErrorMethods.errorHandler(error);
@@ -140,7 +140,7 @@ const ForgotPassword = ({navigation}: Props): JSX.Element => {
         />
         <BlankSpace width={wp(2)} />
         <CustomText
-          onPress={() => navigation.replace(Screens.SignIn)}
+          onPress={() => navigation.goBack()}
           text="Back to sign in"
           fontFamily={FontsVariant.FigtreeRegular}
           color={Colors.secondary_003}

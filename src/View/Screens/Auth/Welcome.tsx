@@ -99,7 +99,7 @@ const Welcome = ({navigation}: Props): JSX.Element => {
             height={hp(6.9)}
             width={wp(45)}
             title={'Sign Up'}
-            onPress={() => navigation.navigate(Screens.SignUp)}
+            onPress={() => navigation.navigate(Screens.LanguageSelection)}
             variant={ButtonVariant.Transparent}
           />
         </View>

@@ -92,6 +92,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
     },
   });
 
+
   const renderTitle = () => {
     return (
       <>
@@ -156,8 +157,12 @@ const SignUp = ({navigation}: Props): JSX.Element => {
   };
 
   const handelPlaces = (item: any) => {
+    
     const city =
       item.addressComponents.find(comp => comp.types?.includes('locality'))
+        ?.longText || '';
+    const country =
+      item.addressComponents.find(comp => comp.types?.includes('country'))
         ?.longText || '';
 
     const zipcode =
@@ -188,6 +193,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
     setFieldValue('lat', lat);
     setFieldValue('lon', lon);
     setFieldValue('street_address', street_address);
+    setFieldValue('country', country);
   };
 
   const renderInputFields = () => {
@@ -230,7 +236,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
           placeHolder={translate(lngKey.enterEmailAddress)}
-          keyboardType="default"
+          keyboardType="email-address"
           label={translate(lngKey.emailAddress)}
           leftIcon={true}
           leftImage={images.email1}
@@ -256,6 +262,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           error={errors.password}
           isEnableError={!!(errors.password && touched.password)}
           onChangeText={handleChange('password')}
+          secureTextEntry={true}
         />
         <BlankSpace height={hp(2)} />
         <InputField
@@ -263,7 +270,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
           placeHolder={'Enter phone number'}
-          keyboardType="default"
+          keyboardType="number-pad"
           label={'Phone Number'}
           leftIcon={true}
           leftImage={images.phone}
@@ -285,8 +292,11 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           leftImage={images.locationmarker}
           onBlur={handleBlur('street_address')}
           value={values.street_address}
-          error={errors.street_address}
-          isEnableError={!!(errors.street_address && touched.street_address)}
+          error={errors.street_address || errors.zipcode}
+          isEnableError={
+            !!(errors.street_address && touched.street_address) ||
+            !!(errors.zipcode && touched.zipcode)
+          }
           onChangeText={handleChange('street_address')}
         />
         <CustomGoogleAutoComplete
@@ -506,7 +516,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
         {renderUserSelection()}
         <KeyboardAvoidingView
           style={{flex: 1}}
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}>
           <ScrollView
             style={{flex: 1}}
@@ -514,9 +524,31 @@ const SignUp = ({navigation}: Props): JSX.Element => {
             contentContainerStyle={{paddingBottom: hp(3)}} // Adjusted padding here
             showsVerticalScrollIndicator={false}>
             {renderInputFields()}
-            {/* {values.role === 'caregiver' && renderCareGiverInputFields()} */}
+            {values.role === 'caregiver' && (
+              <View style={{paddingHorizontal: wp(5)}}>
+                <BlankSpace height={hp(1.5)} />
+                <InputField
+                  inputTextFont={FontsVariant.FigtreeRegular}
+                  inputTextSize={textSize.small_2xl}
+                  variant={InputVariant.SECONDARY}
+                  placeHolder={'Enter number'}
+                  keyboardType="numeric"
+                  label={'Social Security number'}
+                  leftIcon={true}
+                  leftImage={images.shieldcheck}
+                  onBlur={handleBlur('social_security_no')}
+                  value={values.social_security_no}
+                  error={errors.social_security_no}
+                  isEnableError={
+                    !!(errors.social_security_no && touched.social_security_no)
+                  }
+                  onChangeText={handleChange('social_security_no')}
+                />
+              </View>
+            )}
             <BlankSpace height={hp(3)} />
             {renderButton()}
+            <BlankSpace height={hp(3)} />
           </ScrollView>
         </KeyboardAvoidingView>
         <BlankSpace height={hp(1)} />

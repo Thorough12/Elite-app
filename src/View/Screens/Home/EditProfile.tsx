@@ -1,5 +1,12 @@
-import {ScrollView, StyleSheet, Text, View} from 'react-native';
-import React from 'react';
+import {
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import React, {useRef} from 'react';
 import Background from '../../Components/Background';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
@@ -11,15 +18,160 @@ import {FontsVariant} from '../../../Utils/fontsVariant';
 import {textSize} from '../../../Utils/textSize';
 import {images} from '../../../Utils/ImagePath';
 import {CustomDropdown} from '../../Components/CustomDropdown';
-import {Dropdowndata} from '../../Components/Const';
+import {Dropdowndata, GenderList} from '../../Components/Const';
 import {CustomText} from '../../Components/CustomText';
 import {Button, ButtonVariant} from '../../Components/Button';
+import {CustomImage} from '../../Components/CustomImage';
+import ProfilePhotoUploader from '../../Components/ProfilePhotoUploader';
+import {useFormik} from 'formik';
+import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
+import {
+  createAccountInformationTypes,
+  EditProfileType,
+  UserType,
+} from '../../../Model/Types/AuthTypes';
+import {
+  formatDateOfBirth,
+  parseDateString,
+  validateDateOfBirth,
+} from '../../../Utils/utilsMethods';
+import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
+import {useMutation} from '@tanstack/react-query';
+import {END_POINTS} from '../../../Utils/constants';
+import {apiServices} from '../../../Adapter/Axios/axiosService';
+import {colorLog} from '../../../Utils/colorLog';
+import {ErrorMethods} from '../../../Utils/ErrorHandler';
+import {errorTypes, NavigationProp} from '../../../Model/Types/types';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {CustomGoogleAutoComplete} from '../../Components/CustomGoogleAutoComplete';
+import {useFetchUserProfile} from '../../../Utils/apiCommonMethods';
+import {useNavigation} from '@react-navigation/native';
 
 const EditProfile = () => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const {getSize} = useSize();
   const styles = StyleSheet.create({});
+  const navigation = useNavigation<NavigationProp>();
+
+  const dayRef = useRef<TextInput>(null);
+  const monthRef = useRef<TextInput>(null);
+  const yearRef = useRef<TextInput>(null);
+
+  //Redux
+  const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
+  const token = useAppSelector(state => state.AuthSlice.TOKEN);
+
+  //initial state update.
+  const buildInitialUserInfoValues = (
+    overrides: Partial<UserType> = {},
+  ): EditProfileType => ({
+    first_name: overrides.first_name || '',
+    last_name: overrides.last_name || '',
+    email: overrides.email || '',
+    phone: overrides.phone || '',
+    dob: parseDateString(overrides.dob || '') || {
+      day: 0,
+      month: 0,
+      year: 0,
+    },
+    state: overrides.state || '',
+    city: overrides.city || '',
+    zipcode: overrides.zipcode || '',
+    lat: overrides.lat || null,
+    lon: overrides.lon || null,
+    street_address: overrides.street_address || '',
+    gender: overrides.gender || '',
+    profile_picture_url: overrides.profile_picture_url || '',
+    country: overrides?.country || '',
+  });
+
+  //Formik
+  const {
+    values,
+    handleSubmit,
+    handleBlur,
+    setFieldValue,
+    errors,
+    touched,
+    handleChange,
+  } = useFormik({
+    initialValues: buildInitialUserInfoValues(userDetails),
+    validationSchema: Schemas.editUserSchema,
+    onSubmit: (values: EditProfileType) => {
+      console.log('Form Submitted:', values);
+      console.log('values', values);
+
+      if (validateDateOfBirth(values.dob)) {
+        mutateUserEdit({
+          body: {...values, dob: formatDateOfBirth(values.dob)},
+          token: token,
+        });
+      } else {
+        ToastMessage.TOAST_LONG_BOTTOM('Invalid date range');
+      }
+    },
+  });
+
+  //Edit user API.
+  const {mutate: mutateUserEdit, isPending: isPendingUserEdit} = useMutation({
+    mutationKey: [END_POINTS.PROFILE_EDIT],
+    mutationFn: async ({
+      body,
+      token,
+    }: {
+      body: createAccountInformationTypes;
+      token: string;
+    }): Promise<any> => {
+      return await apiServices.patchCall(END_POINTS.PROFILE_EDIT, body, {}, {});
+    },
+    onSuccess: (data: any) => {
+      colorLog.green(data.data);
+      ToastMessage.TOAST_LONG_BOTTOM(data?.message);
+      fetchUserProfile(token);
+    },
+    onError: (error: errorTypes) => {
+      ErrorMethods.errorHandler(error);
+    },
+  });
+
+  //Get user.
+  const {mutate: fetchUserProfile, isPending: isFetchingUser} =
+    useFetchUserProfile(async (userDetails: UserType) => {
+      navigation.goBack();
+    });
+
+  //Handling date selection.
+  const handelPlaces = (item: any) => {
+    const city =
+      item.addressComponents.find(comp => comp.types?.includes('locality'))
+        ?.longText || '';
+
+    const zipcode =
+      item.addressComponents.find(comp => comp.types?.includes('postal_code'))
+        ?.longText || '';
+
+    const state =
+      item.addressComponents.find(comp =>
+        comp.types?.includes('administrative_area_level_1'),
+      )?.longText || '';
+
+    const country =
+      item.addressComponents.find(comp => comp.types?.includes('country'))
+        ?.longText || '';
+
+    const lat = item.location?.latitude ?? null;
+    const lon = item.location?.longitude ?? null;
+    const street_address = item.address || '';
+
+    setFieldValue('city', city);
+    setFieldValue('zipcode', zipcode);
+    setFieldValue('state', state);
+    setFieldValue('lat', lat);
+    setFieldValue('lon', lon);
+    setFieldValue('street_address', street_address);
+    setFieldValue('country', country);
+  };
 
   const renderHeader = () => {
     return <CommonHeader title={'Edit Details'} isBack={true} />;
@@ -28,6 +180,11 @@ const EditProfile = () => {
   const renderInputFields = () => {
     return (
       <View style={{paddingHorizontal: wp(5)}}>
+        <ProfilePhotoUploader
+          returnUploadedURL={(item: string) => {
+            setFieldValue('profile_picture_url', item);
+          }}
+        />
         <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
@@ -37,6 +194,11 @@ const EditProfile = () => {
           label={'First Name'}
           leftIcon={true}
           leftImage={images.user}
+          onBlur={handleBlur('first_name')}
+          value={values.first_name}
+          error={errors.first_name}
+          isEnableError={!!(errors.first_name && touched.first_name)}
+          onChangeText={handleChange('first_name')}
         />
         <BlankSpace height={hp(2)} />
         <InputField
@@ -48,6 +210,11 @@ const EditProfile = () => {
           label={'Last Name'}
           leftIcon={true}
           leftImage={images.user}
+          onBlur={handleBlur('last_name')}
+          value={values.last_name}
+          error={errors.last_name}
+          isEnableError={!!(errors.last_name && touched.last_name)}
+          onChangeText={handleChange('last_name')}
         />
         <BlankSpace height={hp(2)} />
         <InputField
@@ -59,13 +226,26 @@ const EditProfile = () => {
           label={'Email Address'}
           leftIcon={true}
           leftImage={images.email1}
+          onBlur={handleBlur('email')}
+          value={values.email}
+          error={errors.email}
+          isEnableError={!!(errors.email && touched.email)}
+          onChangeText={handleChange('email')}
+          editable={false}
         />
         <BlankSpace height={hp(2)} />
         <CustomDropdown
           label={'Gender'}
-          data={Dropdowndata}
+          data={GenderList}
           placeholder={'Select gender'}
           leftIcon={images.gender}
+          values={values.gender}
+          onSelect={(item: string) => {
+            console.log('gender', item);
+            setFieldValue('gender', item);
+          }}
+          isEnableError={!!(errors.gender && touched.gender)}
+          error={errors.gender}
         />
         <BlankSpace height={hp(2)} />
         <CustomText
@@ -77,29 +257,56 @@ const EditProfile = () => {
         <BlankSpace height={hp(1)} />
         <View style={{flexDirection: 'row'}}>
           <InputField
+            ref={dayRef}
+            maxLength={2}
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
             placeHolder={'DD'}
-            keyboardType="default"
+            keyboardType="numeric"
+            value={values.dob.day?.toString()}
             width={wp(20)}
+            onChangeText={text => {
+              setFieldValue('dob.day', text);
+              if (text.length === 2) monthRef.current?.focus();
+            }}
+            onBlur={handleBlur('dob.day')}
+            error={errors.dob?.day}
+            isEnableError={!!(errors.dob?.day && touched.dob?.day)}
           />
           <BlankSpace width={wp(1)} />
           <InputField
+            ref={monthRef}
+            maxLength={2}
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
             placeHolder={'MM'}
-            keyboardType="default"
+            keyboardType="numeric"
             width={wp(20)}
+            value={values.dob.month?.toString()}
+            onChangeText={text => {
+              setFieldValue('dob.month', text);
+              if (text.length === 2) yearRef.current?.focus();
+            }}
+            onBlur={handleBlur('dob.month')}
+            error={errors.dob?.month}
+            isEnableError={!!(errors.dob?.month && touched.dob?.month)}
           />
           <BlankSpace width={wp(1)} />
           <InputField
+            ref={yearRef}
+            maxLength={4}
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
             placeHolder={'YYYY'}
-            keyboardType="default"
+            keyboardType="numeric"
+            value={values.dob.year?.toString()}
+            onChangeText={text => setFieldValue('dob.year', text)}
+            onBlur={handleBlur('dob.year')}
+            error={errors.dob?.year}
+            isEnableError={!!(errors.dob?.year && touched.dob?.year)}
             width={wp(20)}
           />
         </View>
@@ -113,9 +320,20 @@ const EditProfile = () => {
           label={'Address'}
           leftIcon={true}
           leftImage={images.locationmarker}
+          onBlur={handleBlur('street_address')}
+          value={values.street_address}
+          error={errors.street_address}
+          isEnableError={!!(errors.street_address && touched.street_address)}
+          onChangeText={handleChange('street_address')}
+        />
+        <CustomGoogleAutoComplete
+          text={values.street_address}
+          label="Location"
+          placeData={handelPlaces}
         />
         <BlankSpace height={hp(2)} />
-        <InputField
+
+        {/* <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
@@ -125,8 +343,8 @@ const EditProfile = () => {
           leftIcon={true}
           leftImage={images.languageselect}
         />
-        <BlankSpace height={hp(2)} />
-        <InputField
+        <BlankSpace height={hp(2)} /> */}
+        {/* <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
@@ -146,7 +364,7 @@ const EditProfile = () => {
           label={'Medical notes'}
           leftIcon={true}
           leftImage={images.writenote}
-        />
+        /> */}
       </View>
     );
   };
@@ -159,8 +377,10 @@ const EditProfile = () => {
           height={hp(6.9)}
           width={wp(90)}
           title="Save"
-          onPress={() => console.log('test1')}
+          onPress={() => handleSubmit()}
           variant={ButtonVariant.defaultBackground}
+          isButtonDisabled={isPendingUserEdit || isFetchingUser}
+          isButtonLoading={isPendingUserEdit || isFetchingUser}
         />
       </View>
     );
@@ -168,7 +388,7 @@ const EditProfile = () => {
   return (
     <Background isFullWidthEnabled={true}>
       {renderHeader()}
-      <BlankSpace height={hp(7)} />
+      <BlankSpace height={hp(1)} />
       <ScrollView
         contentContainerStyle={{paddingBottom: hp(2)}}
         showsVerticalScrollIndicator={false}>

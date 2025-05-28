@@ -35,8 +35,8 @@ import {apiServices} from '../../Adapter/Axios/axiosService';
 import {ToastMessage} from '../../Adapter/Alert/ToastMessage';
 import {colorLog} from '../../Utils/colorLog';
 import {ErrorMethods} from '../../Utils/ErrorHandler';
-import { useFetchUserProfile } from '../../Utils/apiCommonMethods';
-import { isCaregiver } from '../../Utils/utilsMethods';
+import {useFetchUserProfile} from '../../Utils/apiCommonMethods';
+import {isCaregiver, setTheUserLanguage} from '../../Utils/utilsMethods';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Splash>;
 const Splash = ({navigation}: Props): JSX.Element => {
@@ -63,24 +63,21 @@ const Splash = ({navigation}: Props): JSX.Element => {
         fetchUserProfile(tokens.access_token);
       } else {
         setTimeout(() => {
-          navigation.replace(Screens.LanguageSelection);
+          navigation.replace(Screens.Welcome);
         }, 1000);
       }
     };
     checkToken();
   }, []);
 
-
-
-    const {mutate: fetchUserProfile, isPending: isFetchingUser} =
+  const {mutate: fetchUserProfile, isPending: isFetchingUser} =
     useFetchUserProfile(async (userDetails: UserType) => {
-
+      setTheUserLanguage(userDetails.language);
       isCaregiver(userDetails?.role)
         ? navigation.replace(Screens.CaregiverBottomTab)
         : navigation.replace(Screens.TabScreen);
     });
 
-    
   return (
     <View style={{flex: 1}}>
       <StatusBar

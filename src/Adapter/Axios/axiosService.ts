@@ -64,13 +64,15 @@ class APIServices {
     endpoint: string,
     body: B,
     params?: Record<string, any>,
+    headers: Record<string, any> = {},
   ): Promise<T> => {
     try {
       console.log('endpoint', endpoint);
       console.log('body', JSON.stringify(body));
       const response = await axiosInstance.patch<T>(endpoint, body, {
         headers: {
-          'x-lang': await this.getLngKey(),
+          // 'x-lang': await this.getLngKey(),
+          ...headers,
         },
         params,
       });

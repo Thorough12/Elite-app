@@ -60,7 +60,11 @@ import {
   AuthenticationToken,
   LoginManager,
 } from 'react-native-fbsdk-next';
-import {isCaregiver, setTokenLocalStorage} from '../../../Utils/utilsMethods';
+import {
+  isCaregiver,
+  setTheUserLanguage,
+  setTokenLocalStorage,
+} from '../../../Utils/utilsMethods';
 import {useFetchUserProfile} from '../../../Utils/apiCommonMethods';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignIn>;
@@ -123,7 +127,8 @@ const SignIn = ({navigation}: Props): JSX.Element => {
 
   const {mutate: fetchUserProfile, isPending: isFetchingUser} =
     useFetchUserProfile(async (userDetails: UserType) => {
-       isCaregiver(userDetails?.role)
+      setTheUserLanguage(userDetails.language);
+      isCaregiver(userDetails?.role)
         ? navigation.reset({
             index: 0,
             routes: [{name: Screens.CaregiverBottomTab}],
@@ -166,7 +171,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
             placeHolder={'Enter email address'}
-            keyboardType="default"
+            keyboardType="email-address"
             label={'Email'}
             onBlur={handleBlur('email')}
             value={values.email ?? ''}
@@ -192,6 +197,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
             leftIcon={true}
             showPasswordEye={true}
             leftImage={images.lock}
+            secureTextEntry={true}
           />
         </View>
         <BlankSpace height={hp(2)} />
@@ -454,7 +460,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
                 />
                 <BlankSpace width={wp(1)} />
                 <CustomText
-                  onPress={() => navigation.navigate(Screens.SignUp)}
+                  onPress={() => navigation.navigate(Screens.LanguageSelection)}
                   text={'Sign Up'}
                   fontFamily={FontsVariant.FigtreeSemiBold}
                   fontSize={textSize.small_4x}

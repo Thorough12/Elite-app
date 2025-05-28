@@ -9,6 +9,7 @@ export const en = {
     lastName:"Last Name",
     enterLastName:"Enter last name",
     emailAddress:"Email Address",
-    enterEmailAddress:"Enter email address"
+    enterEmailAddress:"Enter email address",
+    saveChange:"Save Changes"
   },
 };

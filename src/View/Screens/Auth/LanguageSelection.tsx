@@ -1,4 +1,4 @@
-import {StatusBar, StyleSheet, Text, View} from 'react-native';
+import {ScrollView, StatusBar, StyleSheet, Text, View} from 'react-native';
 import React, {useState} from 'react';
 import Background from '../../Components/Background';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
@@ -26,6 +26,7 @@ import {
   AsyncStorageController,
   PersistanceStorageKey,
 } from '../../../Adapter/AsyncStorage/AsyncStorageController';
+import CommonHeader from '../../Components/CommonHeader';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.LanguageSelection>;
 const LanguageSelection = ({navigation}: Props): JSX.Element => {
@@ -39,6 +40,7 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
   const language: LanguageType = useAppSelector(
     state => state.AuthSlice.LANGUAGE,
   );
+  const token = useAppSelector(state => state.AuthSlice.TOKEN);
 
   const setSelectedLanguage = async (item: LanguageType) => {
     const lng = {
@@ -80,7 +82,23 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
           height={hp(6.9)}
           width={wp(90)}
           title={translate(lngKey.Continue)}
-          onPress={() => navigation.replace(Screens.Welcome)}
+          onPress={() => navigation.replace(Screens.SignUp)}
+          variant={ButtonVariant.defaultBackground}
+        />
+      </View>
+    );
+  };
+
+  const renderButtonForChange = () => {
+    return (
+      <View style={{paddingHorizontal: wp(5)}}>
+        <Button
+          isButtonDisabled={language.value == '' && language.language == ''}
+          titleSize={getSize(SizeType.small_5x)}
+          height={hp(6.9)}
+          width={wp(90)}
+          title={translate(lngKey.saveChange)}
+          onPress={() =>{navigation.goBack()}}
           variant={ButtonVariant.defaultBackground}
         />
       </View>
@@ -88,17 +106,20 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
   };
 
   return (
-    <Background isFullWidthEnabled={true}>
+    <Background isFullWidthEnabled={true} isFullHeightEnabled>
       <StatusBar
         backgroundColor={Colors.secondary_001}
         barStyle="dark-content"
       />
-      <BlankSpace height={hp(8)} />
-      {renderTitle()}
-      <LanguageSelectComp
-        onPress={(item: LanguageType) => setSelectedLanguage(item)}
-      />
-      {renderButton()}
+      {token != '' && <CommonHeader title={'Change language'} isBack={true} />}
+      <BlankSpace height={hp(4)} />
+      <ScrollView style={{flex: 1}} showsVerticalScrollIndicator={false}>
+        {token == '' && renderTitle()}
+        <LanguageSelectComp
+          onPress={(item: LanguageType) => setSelectedLanguage(item)}
+        />
+      </ScrollView>
+      {token == '' ? renderButton() : renderButtonForChange()}
       <BlankSpace height={hp(2)} />
     </Background>
   );

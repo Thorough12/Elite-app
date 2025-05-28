@@ -72,6 +72,9 @@ export const Validations = {
   lon: number().required('Longitude is required'),
 
   street_address: string().required('Street address is required'),
-
+  country: string(),
   language: string(),
+
+  profile_picture_url: string(),
+  gender: string().required('Gender is required'),
 };

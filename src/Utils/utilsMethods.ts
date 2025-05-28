@@ -1,99 +1,145 @@
-import { AsyncStorageController, PersistanceStorageKey } from "../Adapter/AsyncStorage/AsyncStorageController";
-import { store } from "../Adapter/Redux/Store/Store";
-import { SetTokenType } from "../Model/Types/AuthTypes";
-import { LanguageType } from "../Model/Types/types";
+import {
+  AsyncStorageController,
+  PersistanceStorageKey,
+} from '../Adapter/AsyncStorage/AsyncStorageController';
+import {store} from '../Adapter/Redux/Store/Store';
+import {AuthSlice} from '../Model/Auth/authSlice';
+import {SetTokenType} from '../Model/Types/AuthTypes';
+import {LanguageType} from '../Model/Types/types';
+import {LanguageSelectionData} from '../View/Components/Const';
 
 // Function to check if the year is a leap year
 const isLeapYear = (year: number) => {
-    return (year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0));
-  };
-  
-  // Function to get the number of days in a given month of a given year
-  const getDaysInMonth = (month: number, year: number) => {
-    switch (month) {
-      case 1: // January
-      case 3: // March
-      case 5: // May
-      case 7: // July
-      case 8: // August
-      case 10: // October
-      case 12: // December
-        return 31;
-      case 4: // April
-      case 6: // June
-      case 9: // September
-      case 11: // November
-        return 30;
-      case 2: // February
-        return isLeapYear(year) ? 29 : 28;
-      default:
-        return 0;
-    }
-  };
-  
-  // Validation function to check if the day is valid for the given month and year
- export const validateDateOfBirth = (dob: { day: number | null, month: number | null, year: number | null }) => {
-    const { day, month, year } = dob;
-  
-    // Check if day, month, or year is null or invalid
-    if (day === null || month === null || year === null) {
-      return false; // Invalid if any part is null
-    }
-  
-    // Ensure day, month, and year are valid numbers
-    const dayNum = Number(day);
-    const monthNum = Number(month);
-    const yearNum = Number(year);
-  
-    // Validate day and month ranges
-    if (isNaN(dayNum) || isNaN(monthNum) || isNaN(yearNum)) {
-      return false; // Invalid if not a number
-    }
-  
-    if (dayNum < 1 || dayNum > 31) {
-      return false;
-    }
-  
-    if (monthNum < 1 || monthNum > 12) {
-      return false;
-    }
-  
-    // Get the number of days in the given month and year
-    const daysInMonth = getDaysInMonth(monthNum, yearNum);
-    if (dayNum > daysInMonth) {
-      return false; // Invalid day for the given month
-    }
-  
-    const currentYear = new Date().getFullYear();
-    if (yearNum < 1900 || yearNum > currentYear) {
-      return false; // Invalid year
-    }
-  
-    return true;
-  };
-  
-  // Format function (no changes from previous)
-  export const formatDateOfBirth = (dob: { day: number | null, month: number | null, year: number | null }) => {
-    const { day, month, year } = dob;
-  
-    // Check for null values and provide default value if needed
-    const dayStr = day !== null ? day.toString().padStart(2, '0') : '00';
-    const monthStr = month !== null ? month.toString().padStart(2, '0') : '00';
-    const yearStr = year !== null ? year.toString() : '0000';
-  
-    return `${dayStr}/${monthStr}/${yearStr}`;
-  };
+  return year % 4 === 0 && (year % 100 !== 0 || year % 400 === 0);
+};
 
-  export const getLanguage = (): LanguageType | null =>{
-    const state = store.getState();
-    return state.AuthSlice.LANGUAGE
+// Function to get the number of days in a given month of a given year
+const getDaysInMonth = (month: number, year: number) => {
+  switch (month) {
+    case 1: // January
+    case 3: // March
+    case 5: // May
+    case 7: // July
+    case 8: // August
+    case 10: // October
+    case 12: // December
+      return 31;
+    case 4: // April
+    case 6: // June
+    case 9: // September
+    case 11: // November
+      return 30;
+    case 2: // February
+      return isLeapYear(year) ? 29 : 28;
+    default:
+      return 0;
+  }
+};
+
+// Validation function to check if the day is valid for the given month and year
+export const validateDateOfBirth = (dob: {
+  day: number | null;
+  month: number | null;
+  year: number | null;
+}) => {
+  const {day, month, year} = dob;
+
+  // Check if day, month, or year is null or invalid
+  if (day === null || month === null || year === null) {
+    return false; // Invalid if any part is null
   }
 
-  export const setTokenLocalStorage = async (data:SetTokenType) =>{
-     await AsyncStorageController.SET_DATA(PersistanceStorageKey.TOKEN, data);
+  // Ensure day, month, and year are valid numbers
+  const dayNum = Number(day);
+  const monthNum = Number(month);
+  const yearNum = Number(year);
+
+  // Validate day and month ranges
+  if (isNaN(dayNum) || isNaN(monthNum) || isNaN(yearNum)) {
+    return false; // Invalid if not a number
   }
 
- export const isCaregiver = (role: string): boolean => role === 'Caregiver';
- 
+  if (dayNum < 1 || dayNum > 31) {
+    return false;
+  }
 
+  if (monthNum < 1 || monthNum > 12) {
+    return false;
+  }
+
+  // Get the number of days in the given month and year
+  const daysInMonth = getDaysInMonth(monthNum, yearNum);
+  if (dayNum > daysInMonth) {
+    return false; // Invalid day for the given month
+  }
+
+  const currentYear = new Date().getFullYear();
+  if (yearNum < 1900 || yearNum > currentYear) {
+    return false; // Invalid year
+  }
+
+  return true;
+};
+
+// Format function (no changes from previous)
+export const formatDateOfBirth = (dob: {
+  day: number | null;
+  month: number | null;
+  year: number | null;
+}) => {
+  const {day, month, year} = dob;
+
+  // Check for null values and provide default value if needed
+  const dayStr = day !== null ? day.toString().padStart(2, '0') : '00';
+  const monthStr = month !== null ? month.toString().padStart(2, '0') : '00';
+  const yearStr = year !== null ? year.toString() : '0000';
+
+  return `${yearStr}-${monthStr}-${dayStr}`;
+};
+
+export const parseDateString = (
+  dateString?: string,
+): {day: string; month: string; year: string} => {
+  if (!dateString) return {day: '00', month: '00', year: '0000'};
+
+  const [yearStr, monthStr, dayStr] = dateString.split('-');
+
+  const pad = (val?: string) =>
+    val && val.length === 1 ? `0${val}` : val || '00';
+
+  return {
+    day: pad(dayStr),
+    month: pad(monthStr),
+    year: yearStr || '0000',
+  };
+};
+
+export const getLanguage = (): LanguageType | null => {
+  const state = store.getState();
+  return state.AuthSlice.LANGUAGE;
+};
+
+export const setTokenLocalStorage = async (data: SetTokenType) => {
+  await AsyncStorageController.SET_DATA(PersistanceStorageKey.TOKEN, data);
+};
+
+export const isCaregiver = (role: string): boolean => role === 'Caregiver';
+
+export const setTheUserLanguage = (value: string) => {
+  const details = LanguageSelectionData.find(lang => lang.value === value) || {
+    language: 'English',
+    value: 'en',
+  };
+
+  const setDetails = {
+    language: details.language,
+    value: details.value,
+  };
   
+  store.dispatch(AuthSlice.actions.setLanguage(setDetails));
+};
+
+export const returnTheLanguage  = (value:string) =>{
+   const details = LanguageSelectionData.find(lang => lang.value === value);
+   return details?.language || ''
+}

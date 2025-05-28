@@ -21,6 +21,28 @@ export interface createAccountInformationTypes {
   street_address: string;
   language: string | undefined;
 }
+
+export interface EditProfileType {
+  first_name: string;
+  last_name: string;
+  email: string;
+  phone:string;
+  dob: {
+    day: number | null;
+    month: number | null;
+    year: number | null;
+  };
+ 
+  state: string;
+  city: string;
+  zipcode: string;
+  lat: number | null;
+  lon: number | null;
+  street_address: string;
+  gender: string,
+  profile_picture_url: string,
+  country:string
+}
 export interface AuthResponse {
   success: boolean;
   message: string;
@@ -96,10 +118,14 @@ export interface UserType {
   street_address: string;
   unique_code: number;
   year_of_experience: number;
-  zipcode: string;
+  zipcode: string ;
   refresh_token:string
   access_token:string
-
+  lat:number
+  lon:number
+  gender:string
+  first_name: string
+last_name:string
 }
 
 export interface ForgotPasswordtypes {

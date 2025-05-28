@@ -62,11 +62,11 @@ export const InputField = forwardRef<TextInput, InputProp>(({
   value,
   variant,
   onChangeText,
-  secureTextEntry,
+  secureTextEntry = false,
   placeHolder,
   keyboardType,
   inputTextFont,
-  editable,
+  editable = true,
   maxLength,
   onFocus,
   onBlur,
@@ -75,7 +75,7 @@ export const InputField = forwardRef<TextInput, InputProp>(({
   numberOfLines,
   borderRadius,
   textAlignVertical,
-  showPasswordEye,
+  showPasswordEye ,
   paddingVertical,
   onEndEditing,
   passMargin,
@@ -94,7 +94,7 @@ export const InputField = forwardRef<TextInput, InputProp>(({
   const {t} = useTranslation();
 
   const [isSecureTextEntryEnable, setIsSecureTextEntryEnable] =
-    useState<boolean>(false);
+    useState<boolean>( secureTextEntry || false);
 
   useEffect(() => {
     setIsSecureTextEntryEnable(secureTextEntry ?? false);
@@ -156,7 +156,7 @@ export const InputField = forwardRef<TextInput, InputProp>(({
               ref={ref}
               style={[
                 {
-                  color: Colors.secondary_003,
+                  color: editable ? Colors.secondary_003 : Colors.secondary_002,
                   height: height ? height : hp(6.5),
                   fontSize: textSize.small_4x,
                   elevation: 9999,
@@ -200,7 +200,7 @@ export const InputField = forwardRef<TextInput, InputProp>(({
               }}>
               <Image
                 source={
-                  isSecureTextEntryEnable ? images.ShowIcon : images.Hideicon
+                  isSecureTextEntryEnable ? images.Hideicon  : images.ShowIcon
                 }
                 style={{
                   width: wp(5),

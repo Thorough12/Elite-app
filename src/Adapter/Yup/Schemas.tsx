@@ -26,6 +26,7 @@ export const Schemas = {
     lon: Validations.lon,
     street_address: Validations.street_address,
     language: Validations.language,
+    country: Validations.country,
   }),
   signInSchema: object().shape({
     email: Validations.email,
@@ -42,6 +43,22 @@ export const Schemas = {
     old_password: Validations.old_password,
     new_password: Validations.new_password,
     confirm_password: Validations.confirm_password,
+  }),
+
+  editUserSchema: object().shape({
+    first_name: Validations.first_name,
+    last_name: Validations.last_name,
+    email: Validations.email,
+    gender: Validations.gender,
+    dob: Validations.dob,
+    state: Validations.state,
+    city: Validations.city,
+    zipcode: Validations.zipcode,
+    lat: Validations.lat,
+    lon: Validations.lon,
+    street_address: Validations.street_address,
+    profile_picture_url: Validations.profile_picture_url,
+    country: Validations.country,
   }),
 };
 
@@ -65,6 +82,7 @@ export const initialFormValues = {
     lat: null,
     lon: null,
     street_address: '',
+    country: '',
     language: getLanguage()?.value,
   } as createAccountInformationTypes,
 

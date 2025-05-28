@@ -149,12 +149,21 @@ const Settings = ({navigation}: Props): JSX.Element => {
             marginTop: hp(2),
             alignItems: 'center',
             paddingHorizontal: wp(4),
+           
           }}>
           <CustomImage
-            source={images.staticuser4}
+            source={
+              userDetails?.profile_picture_url != ''
+                ? {uri: userDetails?.profile_picture_url}
+                : require('../../../Assets/Images/user.png')
+            }
             resizeMode="contain"
             height={wp(12)}
             width={wp(12)}
+            style={{
+              borderRadius:wp(12)/2,
+              backgroundColor:Colors.secondary_001,
+            }}
           />
           <BlankSpace width={wp(3)} />
           <CustomText

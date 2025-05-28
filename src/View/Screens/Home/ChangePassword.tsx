@@ -1,4 +1,11 @@
-import {StyleSheet, Text, View} from 'react-native';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import React from 'react';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
@@ -73,10 +80,8 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
       return await apiServices.postCall(END_POINTS.CHANGE_PASSWORD, body);
     },
     onSuccess: (data: ChangePasswordResponse) => {
-      colorLog.green(data.data);
       ToastMessage.TOAST_LONG_BOTTOM(data?.message);
-      // dispatch(setSessionId(data.data));
-      // navigation.goBack();
+      navigation.goBack();
     },
     onError: (error: errorTypes) => {
       ErrorMethods.errorHandler(error);
@@ -105,16 +110,10 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
             isEnableError={!!(errors.old_password && touched.old_password)}
             showPasswordEye={true}
             leftImage={images.lock}
+            secureTextEntry={true}
+            error={errors.old_password}
           />
-          {!!(errors.old_password && touched.old_password) && (
-            <CustomText
-              text={errors.old_password}
-              fontFamily={FontsVariant.FigtreeRegular}
-              fontSize={textSize.small_3x}
-              color="red"
-              style={{marginLeft: 4, bottom: hp(1)}}
-            />
-          )}
+       
           <BlankSpace height={hp(2.5)} />
           <InputField
             inputTextFont={FontsVariant.FigtreeRegular}
@@ -130,16 +129,10 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
             isEnableError={!!(errors.new_password && touched.new_password)}
             showPasswordEye={true}
             leftImage={images.lock}
+            secureTextEntry={true}
+            error={errors.new_password}
           />
-          {!!(errors.new_password && touched.new_password) && (
-            <CustomText
-              text={errors.new_password}
-              fontFamily={FontsVariant.FigtreeRegular}
-              fontSize={textSize.small_3x}
-              color="red"
-              style={{marginLeft: 4, bottom: hp(1)}}
-            />
-          )}
+         
           <BlankSpace height={hp(2.5)} />
           <InputField
             inputTextFont={FontsVariant.FigtreeRegular}
@@ -157,16 +150,10 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
             }
             showPasswordEye={true}
             leftImage={images.lock}
+            secureTextEntry={true}
+            error={errors.confirm_password}
           />
-          {!!(errors.confirm_password && touched.confirm_password) && (
-            <CustomText
-              text={errors.confirm_password}
-              fontFamily={FontsVariant.FigtreeRegular}
-              fontSize={textSize.small_3x}
-              color="red"
-              style={{marginLeft: 4, bottom: hp(1)}}
-            />
-          )}
+        
         </View>
       </>
     );
@@ -175,8 +162,7 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
   const renderButton = () => {
     return (
       <>
-        <View
-          style={{position: 'absolute', bottom: wp(8), alignSelf: 'center'}}>
+        <View style={{alignSelf: 'center'}}>
           <Button
             isButtonDisabled={isPending}
             isButtonLoading={isPending}
@@ -195,9 +181,22 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
   return (
     <Background isFullWidthEnabled={true}>
       {renderHeader()}
-      <BlankSpace height={hp(8)} />
-      {renderInputFields()}
-      {renderButton()}
+      <BlankSpace height={hp(2)} />
+      <KeyboardAvoidingView
+        style={{flex: 1}}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}>
+        <ScrollView
+          style={{flex: 1}}
+          keyboardShouldPersistTaps="handled"
+          contentContainerStyle={{paddingBottom: hp(3)}}
+          showsVerticalScrollIndicator={false}>
+          {renderInputFields()}
+          <BlankSpace height={hp(4)} />
+          {renderButton()}
+          <BlankSpace height={hp(4)} />
+        </ScrollView>
+      </KeyboardAvoidingView>
     </Background>
   );
 };

@@ -16,6 +16,8 @@ import {CustomImage} from './CustomImage';
 import {images} from '../../Utils/ImagePath';
 import {useNavigation} from '@react-navigation/native';
 import {BlankSpace} from './BlankSpace';
+import {UserType} from '../../Model/Types/AuthTypes';
+import {useAppSelector} from '../../Adapter/Redux/Store/useAppSelector';
 
 type CommonHeaderPropType = {
   userName: string;
@@ -41,6 +43,7 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
   const [searchText, setSearchText] = useState('');
   const navigation = useNavigation();
 
+  const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   return (
     <View style={{paddingTop: hp(4), width: wp(90)}}>
       {/* Top Section */}
@@ -126,22 +129,21 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
             </View>
           </TouchableOpacity>
 
-          {/* Profile Image */}
-          {/* <Image
-            source={images.staticuser4}
-            style={{
-              width: wp(10),
-              height: wp(10),
-              borderRadius: wp(5),
-            }}
-          /> */}
           <TouchableOpacity onPress={onIconPress}>
             <CustomImage
-              source={images.staticuser4}
+              source={
+                userDetails?.profile_picture_url != ''
+                  ? {uri: userDetails?.profile_picture_url}
+                  : require('../../Assets/Images/user.png')
+              }
               resizeMode="contain"
               height={wp(14)}
               width={wp(14)}
-              style={{borderRadius: wp(5)}}
+              style={{
+                borderRadius: wp(14) / 2,
+                borderWidth: 1,
+                borderColor: Colors.secondary_002,
+              }}
             />
           </TouchableOpacity>
         </View>

@@ -1,4 +1,14 @@
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import {
+  Keyboard,
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
 import React, {useState} from 'react';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
@@ -63,7 +73,7 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
   const renderTitle = () => {
     return (
       <>
-        <View>
+        <View style={{padding: wp(5)}}>
           <CustomText
             text={'Reset your \npassword'}
             fontFamily={FontsVariant.FigtreeBold}
@@ -101,16 +111,9 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
           isEnableError={!!(errors.new_password && touched.new_password)}
           showPasswordEye={true}
           leftImage={images.lock}
+          error={errors.new_password}
         />
-        {!!(errors.new_password && touched.new_password) && (
-          <CustomText
-            text={errors.new_password}
-            fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={textSize.small_3x}
-            color="red"
-            style={{marginLeft: 4, bottom: hp(1)}}
-          />
-        )}
+
         <BlankSpace height={hp(3)} />
         <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
@@ -128,16 +131,8 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
           }
           showPasswordEye={true}
           leftImage={images.lock}
+          error={errors.confirm_password}
         />
-        {!!(errors.confirm_password && touched.confirm_password) && (
-          <CustomText
-            text={errors.confirm_password}
-            fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={textSize.small_3x}
-            color="red"
-            style={{marginLeft: 4, bottom: hp(1)}}
-          />
-        )}
       </>
     );
   };
@@ -146,6 +141,8 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
     return (
       <>
         <Button
+          isButtonDisabled={isPending}
+          isButtonLoading={isPending}
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6.9)}
           width={wp(90)}
@@ -175,30 +172,44 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
   });
   return (
     <>
-      <Background>
+      <Background isFullWidthEnabled>
         <BlankSpace height={hp(8)} />
         {renderTitle()}
-        <BlankSpace height={hp(5)} />
-        {renderInputFields()}
-        <BlankSpace height={hp(3)} />
-        {renderButton()}
-        <BlankSpace height={hp(5)} />
-        <TouchableOpacity style={{flexDirection: 'row', alignSelf: 'center'}}>
-          <CustomImage
-            source={images.backicon}
-            resizeMode="contain"
-            height={wp(5)}
-            width={wp(5)}
-          />
-          <BlankSpace width={wp(2)} />
-          <CustomText
-            onPress={() => navigation.replace(Screens.SignIn)}
-            text={'Back to sign in'}
-            fontFamily={FontsVariant.FigtreeRegular}
-            color={Colors.secondary_003}
-            fontSize={textSize.small_4x}
-          />
-        </TouchableOpacity>
+        <BlankSpace height={hp(2)} />
+
+        <KeyboardAvoidingView
+          style={{flex: 1}}
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}>
+          <ScrollView
+            style={{flex: 1, padding: wp(5)}}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}>
+          
+              {renderInputFields()}
+              <BlankSpace height={hp(3)} />
+              {renderButton()}
+              <BlankSpace height={hp(5)} />
+              <TouchableOpacity
+                style={{flexDirection: 'row', alignSelf: 'center'}}>
+                <CustomImage
+                  source={images.backicon}
+                  resizeMode="contain"
+                  height={wp(5)}
+                  width={wp(5)}
+                />
+                <BlankSpace width={wp(2)} />
+                <CustomText
+                  onPress={() => navigation.goBack()}
+                  text={'Back to sign in'}
+                  fontFamily={FontsVariant.FigtreeRegular}
+                  color={Colors.secondary_003}
+                  fontSize={textSize.small_4x}
+                />
+              </TouchableOpacity>
+        
+          </ScrollView>
+        </KeyboardAvoidingView>
       </Background>
       <RBSheetWrapper
         height={hp(30)}
