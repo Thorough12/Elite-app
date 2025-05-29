@@ -162,9 +162,9 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
     onSuccess: (data: any) => {
       colorLog.green(data.data);
       ToastMessage.TOAST_LONG_BOTTOM(data?.message);
-      dispatch(setSessionId(data.data));
-      setShowresetModal(true);
-      // navigation.navigate(Screens.Verification);
+      // dispatch(setSessionId(data.data));
+      // setShowresetModal(true);
+       navigation.goBack();
     },
     onError: (error: errorTypes) => {
       ErrorMethods.errorHandler(error);
@@ -177,14 +177,11 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
         {renderTitle()}
         <BlankSpace height={hp(2)} />
 
-        <KeyboardAvoidingView
-          style={{flex: 1}}
-          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}>
+    
           <ScrollView
             style={{flex: 1, padding: wp(5)}}
             keyboardShouldPersistTaps="handled"
-            showsVerticalScrollIndicator={false}>
+            showsVerticalScrollIndicator={false}> 
           
               {renderInputFields()}
               <BlankSpace height={hp(3)} />
@@ -209,9 +206,9 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
               </TouchableOpacity>
         
           </ScrollView>
-        </KeyboardAvoidingView>
+
       </Background>
-      <RBSheetWrapper
+      {/* <RBSheetWrapper
         height={hp(30)}
         visible={showResetModal}
         onClose={() => setShowresetModal(false)}>
@@ -275,7 +272,7 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
             now
           </CustomText>
         </>
-      </RBSheetWrapper>
+      </RBSheetWrapper> */}
     </>
   );
 };
