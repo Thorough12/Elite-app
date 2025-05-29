@@ -20,6 +20,7 @@
 		7F8080EC40D54E1F8DF705BE /* Figtree-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E844CB32174A45129C893354 /* Figtree-Light.ttf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
 		82CEDE0AF0804C5EA9CC8F14 /* Figtree-BoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 9FA51D8C8E1E4E37B2F988FE /* Figtree-BoldItalic.ttf */; };
+		86EB28FD2DE8354C003F1EE8 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 86EB28FC2DE8354C003F1EE8 /* GoogleService-Info.plist */; };
 		8A92003B39694CD9AE0126F1 /* Figtree-SemiBoldItalic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = E4CF4606D7F449E68F00DFC9 /* Figtree-SemiBoldItalic.ttf */; };
 		AC41F9B43E0946C38D40009B /* Figtree-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 5E52EDA882B74C7A8A0EAA00 /* Figtree-Regular.ttf */; };
 		B4B15CAD458B45F98B945BD9 /* Figtree-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A8389EC7A1984D1CAD3759AE /* Figtree-Bold.ttf */; };
@@ -45,7 +46,7 @@
 		00E356EE1AD99517003FC87E /* EliteTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = EliteTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* EliteTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EliteTests.m; sourceTree = "<group>"; };
-		10A6C647F0374F1EB1787DF4 /* Figtree-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-Medium.ttf"; path = "../src/Assets/Fonts/Figtree-Medium.ttf"; sourceTree = "<group>"; };
+		10A6C647F0374F1EB1787DF4 /* Figtree-Medium.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-Medium.ttf"; path = "../src/Assets/Fonts/Figtree-Medium.ttf"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* Elite.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Elite.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = Elite/AppDelegate.h; sourceTree = "<group>"; };
 		13B07FB01A68108700A75B9A /* AppDelegate.mm */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.objcpp; name = AppDelegate.mm; path = Elite/AppDelegate.mm; sourceTree = "<group>"; };
@@ -54,26 +55,27 @@
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = Elite/main.m; sourceTree = "<group>"; };
 		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = Elite/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		19F6CBCC0A4E27FBF8BF4A61 /* libPods-Elite-EliteTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Elite-EliteTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		3099418C730A49858CEB2E63 /* Figtree-MediumItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-MediumItalic.ttf"; path = "../src/Assets/Fonts/Figtree-MediumItalic.ttf"; sourceTree = "<group>"; };
-		315E50D0D30F4439B20E9FB1 /* Figtree-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-Black.ttf"; path = "../src/Assets/Fonts/Figtree-Black.ttf"; sourceTree = "<group>"; };
-		332737077795141409E41E3A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; name = PrivacyInfo.xcprivacy; path = Elite/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		3099418C730A49858CEB2E63 /* Figtree-MediumItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-MediumItalic.ttf"; path = "../src/Assets/Fonts/Figtree-MediumItalic.ttf"; sourceTree = "<group>"; };
+		315E50D0D30F4439B20E9FB1 /* Figtree-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-Black.ttf"; path = "../src/Assets/Fonts/Figtree-Black.ttf"; sourceTree = "<group>"; };
+		332737077795141409E41E3A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; name = PrivacyInfo.xcprivacy; path = Elite/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		3B4392A12AC88292D35C810B /* Pods-Elite.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Elite.debug.xcconfig"; path = "Target Support Files/Pods-Elite/Pods-Elite.debug.xcconfig"; sourceTree = "<group>"; };
 		5709B34CF0A7D63546082F79 /* Pods-Elite.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Elite.release.xcconfig"; path = "Target Support Files/Pods-Elite/Pods-Elite.release.xcconfig"; sourceTree = "<group>"; };
 		5B7EB9410499542E8C5724F5 /* Pods-Elite-EliteTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Elite-EliteTests.debug.xcconfig"; path = "Target Support Files/Pods-Elite-EliteTests/Pods-Elite-EliteTests.debug.xcconfig"; sourceTree = "<group>"; };
 		5DCACB8F33CDC322A6C60F78 /* libPods-Elite.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-Elite.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		5E52EDA882B74C7A8A0EAA00 /* Figtree-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-Regular.ttf"; path = "../src/Assets/Fonts/Figtree-Regular.ttf"; sourceTree = "<group>"; };
-		6A1A067AA7CF44ACABE729EB /* Figtree-ExtraBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-ExtraBold.ttf"; path = "../src/Assets/Fonts/Figtree-ExtraBold.ttf"; sourceTree = "<group>"; };
+		5E52EDA882B74C7A8A0EAA00 /* Figtree-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-Regular.ttf"; path = "../src/Assets/Fonts/Figtree-Regular.ttf"; sourceTree = "<group>"; };
+		6A1A067AA7CF44ACABE729EB /* Figtree-ExtraBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-ExtraBold.ttf"; path = "../src/Assets/Fonts/Figtree-ExtraBold.ttf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = Elite/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		86EB28FC2DE8354C003F1EE8 /* GoogleService-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		89C6BE57DB24E9ADA2F236DE /* Pods-Elite-EliteTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Elite-EliteTests.release.xcconfig"; path = "Target Support Files/Pods-Elite-EliteTests/Pods-Elite-EliteTests.release.xcconfig"; sourceTree = "<group>"; };
-		9FA51D8C8E1E4E37B2F988FE /* Figtree-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-BoldItalic.ttf"; path = "../src/Assets/Fonts/Figtree-BoldItalic.ttf"; sourceTree = "<group>"; };
-		A8389EC7A1984D1CAD3759AE /* Figtree-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-Bold.ttf"; path = "../src/Assets/Fonts/Figtree-Bold.ttf"; sourceTree = "<group>"; };
-		B6EDB2345AFC4B1D9E0CDF86 /* Figtree-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-SemiBold.ttf"; path = "../src/Assets/Fonts/Figtree-SemiBold.ttf"; sourceTree = "<group>"; };
-		E14B8BAF71284B918FD9B671 /* Figtree-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-ExtraBoldItalic.ttf"; path = "../src/Assets/Fonts/Figtree-ExtraBoldItalic.ttf"; sourceTree = "<group>"; };
-		E2D8527D6F5A4698A9B362EF /* Figtree-BlackItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-BlackItalic.ttf"; path = "../src/Assets/Fonts/Figtree-BlackItalic.ttf"; sourceTree = "<group>"; };
-		E40C5F54455E41429258FEFB /* Figtree-LightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-LightItalic.ttf"; path = "../src/Assets/Fonts/Figtree-LightItalic.ttf"; sourceTree = "<group>"; };
-		E4CF4606D7F449E68F00DFC9 /* Figtree-SemiBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-SemiBoldItalic.ttf"; path = "../src/Assets/Fonts/Figtree-SemiBoldItalic.ttf"; sourceTree = "<group>"; };
-		E4D338B623774017BF45CA6D /* Figtree-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-Italic.ttf"; path = "../src/Assets/Fonts/Figtree-Italic.ttf"; sourceTree = "<group>"; };
-		E844CB32174A45129C893354 /* Figtree-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = undefined; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-Light.ttf"; path = "../src/Assets/Fonts/Figtree-Light.ttf"; sourceTree = "<group>"; };
+		9FA51D8C8E1E4E37B2F988FE /* Figtree-BoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-BoldItalic.ttf"; path = "../src/Assets/Fonts/Figtree-BoldItalic.ttf"; sourceTree = "<group>"; };
+		A8389EC7A1984D1CAD3759AE /* Figtree-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-Bold.ttf"; path = "../src/Assets/Fonts/Figtree-Bold.ttf"; sourceTree = "<group>"; };
+		B6EDB2345AFC4B1D9E0CDF86 /* Figtree-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-SemiBold.ttf"; path = "../src/Assets/Fonts/Figtree-SemiBold.ttf"; sourceTree = "<group>"; };
+		E14B8BAF71284B918FD9B671 /* Figtree-ExtraBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-ExtraBoldItalic.ttf"; path = "../src/Assets/Fonts/Figtree-ExtraBoldItalic.ttf"; sourceTree = "<group>"; };
+		E2D8527D6F5A4698A9B362EF /* Figtree-BlackItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-BlackItalic.ttf"; path = "../src/Assets/Fonts/Figtree-BlackItalic.ttf"; sourceTree = "<group>"; };
+		E40C5F54455E41429258FEFB /* Figtree-LightItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-LightItalic.ttf"; path = "../src/Assets/Fonts/Figtree-LightItalic.ttf"; sourceTree = "<group>"; };
+		E4CF4606D7F449E68F00DFC9 /* Figtree-SemiBoldItalic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-SemiBoldItalic.ttf"; path = "../src/Assets/Fonts/Figtree-SemiBoldItalic.ttf"; sourceTree = "<group>"; };
+		E4D338B623774017BF45CA6D /* Figtree-Italic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-Italic.ttf"; path = "../src/Assets/Fonts/Figtree-Italic.ttf"; sourceTree = "<group>"; };
+		E844CB32174A45129C893354 /* Figtree-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Figtree-Light.ttf"; path = "../src/Assets/Fonts/Figtree-Light.ttf"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
@@ -117,6 +119,7 @@
 		13B07FAE1A68108700A75B9A /* Elite */ = {
 			isa = PBXGroup;
 			children = (
+				86EB28FC2DE8354C003F1EE8 /* GoogleService-Info.plist */,
 				13B07FAF1A68108700A75B9A /* AppDelegate.h */,
 				13B07FB01A68108700A75B9A /* AppDelegate.mm */,
 				13B07FB51A68108700A75B9A /* Images.xcassets */,
@@ -158,7 +161,6 @@
 				E4CF4606D7F449E68F00DFC9 /* Figtree-SemiBoldItalic.ttf */,
 			);
 			name = Resources;
-			path = "";
 			sourceTree = "<group>";
 		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
@@ -308,6 +310,7 @@
 				F66F4BF6D67B452DB4B5A1C8 /* Figtree-Italic.ttf in Resources */,
 				7F8080EC40D54E1F8DF705BE /* Figtree-Light.ttf in Resources */,
 				BA9826D9122C47A696FF29FD /* Figtree-LightItalic.ttf in Resources */,
+				86EB28FD2DE8354C003F1EE8 /* GoogleService-Info.plist in Resources */,
 				0BAAC9E003A741B28709A3E2 /* Figtree-Medium.ttf in Resources */,
 				3EE40BE61EF74BD5BFC47098 /* Figtree-MediumItalic.ttf in Resources */,
 				AC41F9B43E0946C38D40009B /* Figtree-Regular.ttf in Resources */,
@@ -549,7 +552,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.elite.app;
 				PRODUCT_NAME = Elite;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -575,7 +578,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.reactjs.native.example.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_BUNDLE_IDENTIFIER = com.elite.app;
 				PRODUCT_NAME = Elite;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -655,10 +658,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
@@ -731,10 +731,7 @@
 					"-DFOLLY_CFG_NO_COROUTINES=1",
 					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
 				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					" ",
-				);
+				OTHER_LDFLAGS = "$(inherited)  ";
 				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
 				SDKROOT = iphoneos;
 				USE_HERMES = true;
