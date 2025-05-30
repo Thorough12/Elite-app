@@ -1,5 +1,6 @@
 import {
   FlatList,
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -82,7 +83,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
     onSubmit: (values: createAccountInformationTypes) => {
       console.log('Form Submitted:', values);
       console.log('values', values);
-
+      Keyboard.dismiss();
       if (validateDateOfBirth(values.dob)) {
         mutate({...values, dob: formatDateOfBirth(values.dob)});
       } else {
@@ -91,7 +92,6 @@ const SignUp = ({navigation}: Props): JSX.Element => {
       // mutate(values);
     },
   });
-
 
   const renderTitle = () => {
     return (
@@ -157,7 +157,6 @@ const SignUp = ({navigation}: Props): JSX.Element => {
   };
 
   const handelPlaces = (item: any) => {
-    
     const city =
       item.addressComponents.find(comp => comp.types?.includes('locality'))
         ?.longText || '';
@@ -357,7 +356,10 @@ const SignUp = ({navigation}: Props): JSX.Element => {
             variant={InputVariant.SECONDARY}
             placeHolder={'YYYY'}
             keyboardType="numeric"
-            onChangeText={text => setFieldValue('dob.year', text)}
+            onChangeText={text =>{ 
+              setFieldValue('dob.year', text)
+               if (text.length === 4) Keyboard.dismiss();
+            }}
             onBlur={handleBlur('dob.year')}
             error={errors.dob?.year}
             isEnableError={!!(errors.dob?.year && touched.dob?.year)}

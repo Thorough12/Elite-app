@@ -1,4 +1,5 @@
 import {
+  Keyboard,
   ScrollView,
   StyleSheet,
   Text,
@@ -101,7 +102,7 @@ const EditProfile = () => {
     onSubmit: (values: EditProfileType) => {
       console.log('Form Submitted:', values);
       console.log('values', values);
-
+      Keyboard.dismiss();
       if (validateDateOfBirth(values.dob)) {
         mutateUserEdit({
           body: {...values, dob: formatDateOfBirth(values.dob)},
@@ -303,7 +304,10 @@ const EditProfile = () => {
             placeHolder={'YYYY'}
             keyboardType="numeric"
             value={values.dob.year?.toString()}
-            onChangeText={text => setFieldValue('dob.year', text)}
+            onChangeText={text => {
+              setFieldValue('dob.year', text);
+              if (text.length === 4) Keyboard.dismiss();
+            }}
             onBlur={handleBlur('dob.year')}
             error={errors.dob?.year}
             isEnableError={!!(errors.dob?.year && touched.dob?.year)}

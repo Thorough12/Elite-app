@@ -1,4 +1,5 @@
 import {
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -87,6 +88,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
     initialValues: initialFormValues.signinInitialFormValues,
     validationSchema: Schemas.signInSchema,
     onSubmit: (values: SigninUserInformationTypes) => {
+      Keyboard.dismiss();
       console.log('asycn problem', values);
       console.log('values', values);
       mutate({

@@ -60,6 +60,7 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
       initialValues: initialFormValues.resetPasswordInitialValues,
       validationSchema: Schemas.resetPasswordSchema,
       onSubmit: (values: ResetPasswordTypes) => {
+         Keyboard.dismiss();
         console.log('asycn problem', values);
         console.log('values', values);
         mutate({

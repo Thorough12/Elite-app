@@ -1,4 +1,4 @@
-import {StyleSheet, TouchableOpacity, View} from 'react-native';
+import {Keyboard, StyleSheet, TouchableOpacity, View} from 'react-native';
 import React from 'react';
 import Background from '../../Components/Background';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
@@ -43,6 +43,7 @@ const ForgotPassword = ({navigation}: Props): JSX.Element => {
     initialValues: initialFormValues.forgotPasswordInitialValues,
     validationSchema: Schemas.forgotPasswordSchema,
     onSubmit: values => {
+      Keyboard.dismiss()
       colorLog.cyan('Submitting forgot password with:', values);
       mutateResendOTP({email: values.email.trim()});
     },

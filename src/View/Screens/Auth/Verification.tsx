@@ -1,4 +1,5 @@
 import {
+  Keyboard,
   StyleSheet,
   Text,
   TextInput,
@@ -94,6 +95,7 @@ const Verification = ({navigation}: Props): JSX.Element => {
         width={wp(90)}
         title={'Verify'}
         onPress={() => {
+          Keyboard.dismiss();
           mutate({
             session: sessionId.session,
             otp: Number(pin),
