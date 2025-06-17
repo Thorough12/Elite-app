@@ -108,21 +108,25 @@ const SignIn = ({navigation}: Props): JSX.Element => {
       colorLog.green(data.data);
       const {refresh_token, access_token, role} = data.data;
 
+      //Fetch user
+      fetchUserProfile(access_token);
+
+      setTokenLocalStorage({
+        refresh_token: refresh_token,
+        access_token: access_token,
+      });
       if (rememberMe) {
-        setTokenLocalStorage({
-          refresh_token: refresh_token,
-          access_token: access_token,
-        });
+        AsyncStorageController.SET_DATA(PersistanceStorageKey.REMEMBER_ME, 'true');
       }
 
       //Set details to reducer
       dispatch(setToken(access_token));
       dispatch(setRefreshToken(refresh_token));
 
-      //Fetch user
-      fetchUserProfile(access_token);
+     
     },
     onError: (error: errorTypes) => {
+      console.log('error', error);
       ErrorMethods.errorHandler(error);
     },
   });
@@ -233,8 +237,8 @@ const SignIn = ({navigation}: Props): JSX.Element => {
     return (
       <>
         <Button
-          isButtonDisabled={isPending}
-          isButtonLoading={isPending}
+          isButtonDisabled={isPending || isFetchingUser}
+          isButtonLoading={isPending || isFetchingUser}
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6.9)}
           width={wp(90)}

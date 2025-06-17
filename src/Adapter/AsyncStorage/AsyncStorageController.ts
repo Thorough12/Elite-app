@@ -3,6 +3,7 @@ export enum PersistanceStorageKey {
   LANGUAGE = 'Elite@LANGUAGE_2025',
   USER_DETAILS = 'Elite@USER_DETAILS_2025',
   TOKEN = 'Elite@TOKEN_2025',
+  REMEMBER_ME = 'Elite@REMEMBER_ME_2025',
 }
 
 class PersistanceStorage {

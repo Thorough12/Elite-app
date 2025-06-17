@@ -29,15 +29,17 @@ import {errorTypes} from '../../../Model/Types/types';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
 import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
 import {setSessionId} from '../../../Model/Auth/authSlice';
+import { NavigationProp } from '../../../Model/Types/CommonTypes';
+import { useNavigation } from '@react-navigation/native';
 
-type Props = NativeStackScreenProps<ScreenParamList, Screens.ForgotPassword>;
 
-const ForgotPassword = ({navigation}: Props): JSX.Element => {
+
+const ForgotPassword = ()=> {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const {getSize} = useSize();
   const dispatch = useAppDispatch();
-
+  const navigation = useNavigation<NavigationProp>();
  
   const formik = useFormik<ForgotPasswordtypes>({
     initialValues: initialFormValues.forgotPasswordInitialValues,
@@ -132,7 +134,9 @@ const ForgotPassword = ({navigation}: Props): JSX.Element => {
       <BlankSpace height={hp(3)} />
       {renderButton()}
       <BlankSpace height={hp(5)} />
-      <TouchableOpacity style={{flexDirection: 'row', alignSelf: 'center'}}>
+      <TouchableOpacity 
+      onPress={() => navigation.goBack()}
+      style={{flexDirection: 'row', alignSelf: 'center'}}>
         <CustomImage
           source={images.backicon}
           resizeMode="contain"

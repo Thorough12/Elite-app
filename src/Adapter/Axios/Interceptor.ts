@@ -74,6 +74,7 @@ export const Interceptor = ({children}: Props) => {
         error.response.status === 401 &&
         !originalConfig._retry
       ) {
+        console.log('error.response', error.response);
         const storeToken: SetTokenType | undefined =
           await AsyncStorageController.GET_DATA(PersistanceStorageKey.TOKEN);
 

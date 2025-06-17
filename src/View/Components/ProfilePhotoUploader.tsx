@@ -18,6 +18,7 @@ import {useMutation} from '@tanstack/react-query';
 import {apiServices} from '../../Adapter/Axios/axiosService';
 import {END_POINTS} from '../../Utils/constants';
 import {useAppSelector} from '../../Adapter/Redux/Store/useAppSelector';
+import { UserType } from '../../Model/Types/AuthTypes';
 
 const ProfilePhotoUploader = ({
   returnUploadedURL,
@@ -27,11 +28,16 @@ const ProfilePhotoUploader = ({
   const {wp, hp} = useResponsive();
   const Colors = useColor();
 
-  const [image, setImages] = useState<any>(
-    require('../../Assets/Images/user.png'),
-  );
-
+  //Redux
+  const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const token = useAppSelector(state => state.AuthSlice.TOKEN);
+
+  const [image, setImages] = useState<any>(
+    userDetails?.profile_picture_url != ''
+      ? {uri: userDetails?.profile_picture_url}
+      : require('../../Assets/Images/user.png'),
+  );
+ 
   const openImagePicker = () => {
     Alert.alert(
       'Select Photo',
@@ -158,6 +164,8 @@ const ProfilePhotoUploader = ({
       ErrorMethods.errorHandler(error);
     },
   });
+
+
 
   return (
     <View
