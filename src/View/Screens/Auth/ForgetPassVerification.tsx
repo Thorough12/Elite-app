@@ -34,7 +34,7 @@ import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { TPinInput } from '../../Components/TPinInput';
 import { useNavigation } from '@react-navigation/native';
 
-type Props = NativeStackScreenProps<ScreenParamList, Screens.Verification>;
+
 
 const ForgetPassVerification = () => {
   const { wp, hp } = useResponsive();

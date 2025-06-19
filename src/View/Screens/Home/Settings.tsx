@@ -265,9 +265,9 @@ const Settings = ({navigation}: Props): JSX.Element => {
                       resizeMode="contain"
                       height={wp(4)}
                       width={wp(4)}
-                      tintColor={
-                        item.id === selected ? Colors.secondary_001 : '#B78AFE'
-                      }
+                      // tintColor={
+                      //   item.id === selected ? Colors.secondary_001 : '#B78AFE'
+                      // }
                     />
                   </View>
                 </View>

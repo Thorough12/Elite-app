@@ -20,6 +20,8 @@ import History from '../../View/Screens/Home/History';
 import Emergency from '../../View/Screens/Home/Emergency';
 import Settings from '../../View/Screens/Home/Settings';
 import Assesment from '../../View/Screens/Home/Assesment';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 
 const Bottom = createBottomTabNavigator();
 
@@ -154,11 +156,13 @@ const styles = StyleSheet.create({
 
 const TabNavigation = () => {
   const Colors = useColor();
+  
   return (
     <>
       <StatusBar
         backgroundColor={Colors.secondary_001}
         barStyle="dark-content"
+      
       />
 
       <Bottom.Navigator
@@ -167,6 +171,7 @@ const TabNavigation = () => {
           headerShown: false,
           tabBarHideOnKeyboard: true,
           tabBarShowLabel: true,
+        
         }}>
         <Bottom.Screen name={Screens.Dashboard} component={Dashboard} />
         {/* <Bottom.Screen name={Screens.History} component={History} /> */}

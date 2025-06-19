@@ -93,6 +93,10 @@ const SignUp = ({navigation}: Props): JSX.Element => {
     },
   });
 
+  console.log('values', values);
+  console.log('errors', errors);
+  console.log('touched', touched);
+
   const renderTitle = () => {
     return (
       <>
@@ -291,10 +295,14 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           leftImage={images.locationmarker}
           onBlur={handleBlur('street_address')}
           value={values.street_address}
-          error={errors.street_address || errors.zipcode}
+          error={errors.street_address || errors.zipcode || errors.city || errors.state || errors.lat || errors.lon}
           isEnableError={
             !!(errors.street_address && touched.street_address) ||
-            !!(errors.zipcode && touched.zipcode)
+            !!(errors.zipcode && touched.zipcode) ||
+            !!(errors.city && touched.city) ||
+            !!(errors.state && touched.state) ||
+            !!(errors.lat && touched.lat) ||
+            !!(errors.lon && touched.lon)
           }
           onChangeText={handleChange('street_address')}
         />

@@ -10,7 +10,7 @@ import {
 import React, { PropsWithChildren } from 'react';
 import { useResponsive } from '../../Controller/Styles/useResponsive';
 import { images } from '../../Utils/ImagePath';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColor } from '../../Model/Color/useColor';
 import { useSafeArea } from '../../Adapter/SafeAreaView/useSafeArea';
 type BackgroundProp = {
@@ -37,6 +37,7 @@ const Background: React.FC<PropsWithChildren<BackgroundProp>> = ({
   const { wp, hp } = useResponsive();
   const { hasNotch } = useSafeArea();
   const Colors = useColor();
+  const insets = useSafeAreaInsets();
   return (
     <View
       style={[
@@ -56,6 +57,7 @@ const Background: React.FC<PropsWithChildren<BackgroundProp>> = ({
           removeTopGap ? styles.paddingTop : null,
           { justifyContent: 'flex-start', alignItems: 'flex-start' },
           styleFrmProp,
+          {paddingTop: hasNotch() ? insets.top / 2 : 0},
         ]}>
         {children}
       </ImageBackground>
