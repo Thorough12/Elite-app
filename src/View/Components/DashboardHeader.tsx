@@ -6,18 +6,18 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useState} from 'react';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
-import {useColor} from '../../Model/Color/useColor';
-import {CustomText} from './CustomText';
-import {textSize} from '../../Utils/textSize';
-import {FontsVariant} from '../../Utils/fontsVariant';
-import {CustomImage} from './CustomImage';
-import {images} from '../../Utils/ImagePath';
-import {useNavigation} from '@react-navigation/native';
-import {BlankSpace} from './BlankSpace';
-import {UserType} from '../../Model/Types/AuthTypes';
-import {useAppSelector} from '../../Adapter/Redux/Store/useAppSelector';
+import React, { useState } from 'react';
+import { useResponsive } from '../../Controller/Styles/useResponsive';
+import { useColor } from '../../Model/Color/useColor';
+import { CustomText } from './CustomText';
+import { textSize } from '../../Utils/textSize';
+import { FontsVariant } from '../../Utils/fontsVariant';
+import { CustomImage } from './CustomImage';
+import { images } from '../../Utils/ImagePath';
+import { useNavigation } from '@react-navigation/native';
+import { BlankSpace } from './BlankSpace';
+import { UserType } from '../../Model/Types/AuthTypes';
+import { useAppSelector } from '../../Adapter/Redux/Store/useAppSelector';
 
 type CommonHeaderPropType = {
   userName: string;
@@ -38,14 +38,14 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
   image,
   hideChatIcon = false,
 }) => {
-  const {hp, wp} = useResponsive();
+  const { hp, wp } = useResponsive();
   const Colors = useColor();
   const [searchText, setSearchText] = useState('');
   const navigation = useNavigation();
 
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   return (
-    <View style={{paddingTop: hp(4), width: wp(90)}}>
+    <View style={{ paddingTop: hp(4), width: wp(90) }}>
       {/* Top Section */}
       <View
         style={{
@@ -59,13 +59,13 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
             text="Hello,"
             fontSize={textSize.small_5x}
             fontFamily={FontsVariant.FigtreeMedium}
-            style={{color: Colors.secondary_006}}
+            style={{ color: Colors.secondary_006 }}
           />
           <CustomText
             text={userName}
             fontSize={textSize.medium_3x}
             fontFamily={FontsVariant.FigtreeExtraBold}
-            style={{color: Colors.default_001}}
+            style={{ color: Colors.default_001 }}
           />
         </View>
 
@@ -133,16 +133,16 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
             <CustomImage
               source={
                 userDetails?.profile_picture_url != ''
-                  ? {uri: userDetails?.profile_picture_url}
+                  ? { uri: userDetails?.profile_picture_url }
                   : require('../../Assets/Images/user.png')
               }
               resizeMode="contain"
-              height={wp(14)}
-              width={wp(14)}
+              height={wp(12)}
+              width={wp(12)}
               style={{
                 borderRadius: wp(14) / 2,
-                borderWidth: 1,
-                borderColor: Colors.secondary_002,
+                borderWidth: 2,
+                borderColor: Colors.secondary_001,
               }}
             />
           </TouchableOpacity>
@@ -159,13 +159,14 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
             borderWidth: wp(0.3),
             borderColor: Colors.secondary_025,
             borderRadius: wp(20),
-            paddingHorizontal: 10,
+            paddingHorizontal: wp(4),
             paddingVertical: hp(0.8),
             marginTop: hp(2),
+            height: hp(6.2),
           }}>
           <Image
             source={images.search}
-            style={{width: 20, height: 20, marginRight: 10}}
+            style={{ width: 20, height: 20, marginRight: 10 }}
           />
           <TextInput
             style={{
@@ -175,7 +176,7 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
               fontWeight: '500',
               fontFamily: FontsVariant.FigtreeMedium,
             }}
-            placeholder="Search caregiver..."
+            placeholder="Search"
             placeholderTextColor="#7C7C7C"
             value={searchText}
             onChangeText={setSearchText}

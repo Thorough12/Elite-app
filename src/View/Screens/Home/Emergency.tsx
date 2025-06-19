@@ -1,28 +1,28 @@
-import {Alert, StyleSheet, Text, View} from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import React from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {CustomImage} from '../../Components/CustomImage';
-import {images} from '../../../Utils/ImagePath';
-import {CustomText} from '../../Components/CustomText';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {Button, ButtonVariant} from '../../Components/Button';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { CustomImage } from '../../Components/CustomImage';
+import { images } from '../../../Utils/ImagePath';
+import { CustomText } from '../../Components/CustomText';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { Button, ButtonVariant } from '../../Components/Button';
 import Background from '../../Components/Background';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Emergency>;
-const Emergency = ({navigation}: Props): JSX.Element => {
-  const {wp, hp} = useResponsive();
+const Emergency = ({ navigation }: Props): JSX.Element => {
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   const styles = StyleSheet.create({});
 
   const renderHeader = () => {
@@ -31,7 +31,7 @@ const Emergency = ({navigation}: Props): JSX.Element => {
 
   const renderBody = () => {
     return (
-      <View style={{alignSelf: 'center'}}>
+      <View style={{ alignSelf: 'center' }}>
         <View
           style={{
             borderRadius: wp(5),
@@ -39,7 +39,7 @@ const Emergency = ({navigation}: Props): JSX.Element => {
             width: wp(90),
             backgroundColor: Colors.default_001,
           }}>
-          <View style={{top: hp(16)}}>
+          <View style={{ top: hp(16) }}>
             <View
               style={{
                 borderRadius: wp(50),
@@ -52,7 +52,7 @@ const Emergency = ({navigation}: Props): JSX.Element => {
                 alignItems: 'center',
                 justifyContent: 'center',
               }}>
-              <View style={{alignSelf: 'center'}}>
+              <View style={{ alignSelf: 'center' }}>
                 <View
                   style={{
                     backgroundColor: Colors.secondary_001,
@@ -81,19 +81,20 @@ const Emergency = ({navigation}: Props): JSX.Element => {
               </View>
             </View>
             <BlankSpace height={hp(3)} />
-            <View style={{alignSelf: 'center', bottom: hp(18)}}>
+            <View style={{ alignSelf: 'center', bottom: hp(18) }}>
               <CustomText
                 text={'Click bellow for\nemergency booking'}
                 fontFamily={FontsVariant.FigtreeSemiBold}
                 fontSize={textSize.medium_3x}
                 color={Colors.secondary_001}
-                style={{textAlign: 'center'}}
+                style={{ textAlign: 'center' }}
               />
-              <View style={{top: hp(3)}}>
+              <View style={{ top: hp(3) }}>
                 <Button
                   titleSize={getSize(SizeType.small_5x)}
                   height={hp(6.9)}
                   width={wp(85)}
+                  isButtonDisabled={false}
                   title={'Emergency Book'}
                   onPress={() => Alert.alert('Testing...')}
                   variant={ButtonVariant.grayBackground}

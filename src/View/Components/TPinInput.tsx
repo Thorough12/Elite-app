@@ -1,5 +1,5 @@
-import React, {createRef, useEffect, useState} from 'react';
-import {TextInput, View, TextInputProps, StyleSheet} from 'react-native';
+import React, { createRef, useEffect, useState } from 'react';
+import { TextInput, View, TextInputProps, StyleSheet } from 'react-native';
 import { useResponsive } from '../../Controller/Styles/useResponsive';
 import { useColor } from '../../Model/Color/useColor';
 import { textSize } from '../../Utils/textSize';
@@ -17,7 +17,7 @@ export const TPinInput = ({
   onChange,
   disabled = false,
 }: Props): JSX.Element => {
-  const {wp} = useResponsive();
+  const { wp } = useResponsive();
   const Colors = useColor();
 
   const [tpin, setTpin] = useState<string[]>(Array(inputCount).fill(''));
@@ -47,7 +47,7 @@ export const TPinInput = ({
           keyboardType="numeric"
           placeholder="0"
           textAlign="center"
-          placeholderTextColor={Colors.secondary_004}
+          placeholderTextColor={Colors.secondary_002}
           style={{
             width: wp(13.5),
             height: wp(15),
@@ -55,7 +55,7 @@ export const TPinInput = ({
             borderColor: Colors.secondary_005,
             borderRadius: wp(5),
             backgroundColor: Colors.secondary_001,
-            color: Colors.secondary_002,
+            color: Colors.secondary_004,
             fontSize: textSize.medium_1x,
             fontFamily: FontsVariant.FigtreeRegular,
             marginLeft: i === 0 ? 0 : wp(2),
@@ -71,7 +71,7 @@ export const TPinInput = ({
               inputRefs[i + 1].current?.focus();
             }
           }}
-          onKeyPress={({nativeEvent}) => {
+          onKeyPress={({ nativeEvent }) => {
             if (
               nativeEvent.key === 'Backspace' &&
               tpin[i] === '' &&

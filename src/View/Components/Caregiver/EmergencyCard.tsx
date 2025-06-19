@@ -1,22 +1,23 @@
 import React from 'react';
-import {View, Text, Image, TouchableOpacity, StyleSheet} from 'react-native';
+import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import {CustomImage} from '../CustomImage';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {ColorObject} from '../../../Model/Color/ColorName';
-import {useColor} from '../../../Model/Color/useColor';
-import {BlankSpace} from '../BlankSpace';
-import {CustomText} from '../CustomText';
-import {textSize} from '../../../Utils/textSize';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {Button, ButtonVariant} from '../Button';
-import {SizeType, useSize} from '../../../Utils/useSize';
+import { CustomImage } from '../CustomImage';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { ColorObject } from '../../../Model/Color/ColorName';
+import { useColor } from '../../../Model/Color/useColor';
+import { BlankSpace } from '../BlankSpace';
+import { CustomText } from '../CustomText';
+import { textSize } from '../../../Utils/textSize';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { Button, ButtonVariant } from '../Button';
+import { SizeType, useSize } from '../../../Utils/useSize';
+import { images } from '../../../Utils/ImagePath';
 
 const EmergencyCard = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   return (
     <LinearGradient
       colors={[Colors.secondary_037, Colors.secondary_038]}
@@ -27,36 +28,39 @@ const EmergencyCard = () => {
         <CustomText
           text="Emergency"
           fontSize={textSize.small_5x}
-          fontFamily={FontsVariant.FigtreeMedium}
+          fontFamily={FontsVariant.FigtreeBold}
           color={Colors.secondary_001}
         />
 
-        <View
-          style={{
-            width: 83,
-            height: 83,
-            backgroundColor: Colors.secondary_037,
-            borderRadius: 41,
-            position: 'absolute',
-            bottom: -50,
-            alignSelf: 'center',
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}>
-          <View style={styles.iconCircle}>
-            <CustomImage
-              source={require('../../../Assets/Images/activeEmergency.png')}
-              height={wp(8)}
-              width={wp(8)}
-              resizeMode="contain"
-            />
-          </View>
-        </View>
       </LinearGradient>
+
+
+      <View
+        style={{
+          width: 83,
+          height: 83,
+          backgroundColor: Colors.secondary_037,
+          borderRadius: 41,
+          position: 'absolute',
+          top: 65,
+          alignSelf: 'center',
+          justifyContent: 'center',
+          alignItems: 'center',
+
+        }}>
+        {/* <View style={styles.iconCircle}> */}
+        <CustomImage
+          source={images.shadowAlert}
+          height={wp(25)}
+          width={wp(25)}
+          resizeMode="contain"
+        />
+        {/* </View> */}
+      </View>
 
       <BlankSpace height={hp(6)} />
       <View style={styles.profileSection}>
-        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <CustomImage
             source={require('../../../Assets/Images/staticuser.png')}
             height={wp(13)}
@@ -95,24 +99,24 @@ const EmergencyCard = () => {
       </View>
       <BlankSpace height={hp(1)} />
       <View style={styles.buttonRow}>
-        <View style={{flex: 1, alignItems: 'flex-start'}}>
+        <View style={{ flex: 1, alignItems: 'flex-start' }}>
           <Button
             titleSize={getSize(SizeType.small_4x)}
             height={hp(4.8)}
             width={'95%'}
             title="Accept"
             variant={ButtonVariant.defaultBackground}
-            onPress={() => {}}
+            onPress={() => { }}
           />
         </View>
-        <View style={{flex: 1, alignItems: 'flex-end'}}>
+        <View style={{ flex: 1, alignItems: 'flex-end' }}>
           <Button
             titleSize={getSize(SizeType.small_4x)}
             height={hp(4.8)}
             width={'95%'}
             title="View Details"
             variant={ButtonVariant.blueTransparent}
-            onPress={() => {}}
+            onPress={() => { }}
           />
         </View>
       </View>

@@ -8,36 +8,36 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useState, useRef} from 'react';
+import React, { useState, useRef } from 'react';
 import Defaultbackground from '../../Components/Defaultbackground';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {useSize} from '../../../Utils/useSize';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { useSize } from '../../../Utils/useSize';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
 import DashboardHeader from '../../Components/DashboardHeader';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {CustomText} from '../../Components/CustomText';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {images} from '../../../Utils/ImagePath';
-import {CustomImage} from '../../Components/CustomImage';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { CustomText } from '../../Components/CustomText';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { images } from '../../../Utils/ImagePath';
+import { CustomImage } from '../../Components/CustomImage';
 import AllServiceListing from '../../Components/AllServiceListing';
-import {AllServiceData, DashboardServiceData} from '../../Components/Const';
+import { AllServiceData, DashboardServiceData } from '../../Components/Const';
 import Dashboardlisting from '../../Components/Dashboardlisting';
 import CaregiverComp from '../../Components/CaregiverComp';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Dashboard>;
-const Dashboard = ({navigation}: Props): JSX.Element => {
-  const {wp, hp} = useResponsive();
+const Dashboard = ({ navigation }: Props): JSX.Element => {
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
   const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   const styles = StyleSheet.create({});
 
   const CaregiverData = [
@@ -134,7 +134,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
               const index = Math.round(e.nativeEvent.contentOffset.x / wp(80));
               setCurrentIndex(index);
             }}
-            renderItem={({item}) => (
+            renderItem={({ item }) => (
               <View
                 style={{
                   width: wp(80),
@@ -144,7 +144,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
                   padding: wp(4),
                   height: hp(22),
                 }}>
-                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                   <View
                     style={{
                       backgroundColor: Colors.secondary_001,
@@ -250,7 +250,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
                       resizeMode="contain"
                       height={wp(4.5)}
                       width={wp(4.5)}
-                      style={{marginRight: wp(1)}}
+                      style={{ marginRight: wp(1) }}
                     />
                   </View>
                   <BlankSpace width={wp(2)} />
@@ -302,7 +302,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
   const renderAllService = () => {
     return (
       <>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <CustomText
             text={'Services'}
             fontFamily={FontsVariant.FigtreeSemiBold}
@@ -311,7 +311,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
           />
           <TouchableOpacity
             onPress={() => navigation.navigate(Screens.CategoryListing)}
-            style={{flexDirection: 'row'}}>
+            style={{ flexDirection: 'row' }}>
             <CustomText
               text={'View all'}
               fontFamily={FontsVariant.FigtreeSemiBold}
@@ -335,7 +335,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
   const renderCareGivers = () => {
     return (
       <>
-        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <CustomText
             text={'All Caregivers'}
             fontFamily={FontsVariant.FigtreeSemiBold}
@@ -344,7 +344,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
           />
           <TouchableOpacity
             onPress={() => navigation.navigate(Screens.CaregiverListing)}
-            style={{flexDirection: 'row'}}>
+            style={{ flexDirection: 'row' }}>
             <CustomText
               text={'View all'}
               fontFamily={FontsVariant.FigtreeSemiBold}
@@ -392,7 +392,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
             alignItems: 'center',
             zIndex: 10,
             shadowColor: '#000',
-            shadowOffset: {width: 0, height: 2},
+            shadowOffset: { width: 0, height: 2 },
             shadowOpacity: 0.25,
             shadowRadius: 3.84,
             elevation: 5,

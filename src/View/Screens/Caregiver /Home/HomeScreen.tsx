@@ -1,14 +1,14 @@
-import {ScrollView, View} from 'react-native';
+import { ScrollView, View } from 'react-native';
 import Defaultbackground from '../../../Components/Defaultbackground';
-import {BlankSpace} from '../../../Components/BlankSpace';
+import { BlankSpace } from '../../../Components/BlankSpace';
 import DashboardHeader from '../../../Components/DashboardHeader';
-import {useResponsive} from '../../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../../Model/Color/useColor';
-import {CustomText} from '../../../Components/CustomText';
-import {textSize} from '../../../../Utils/textSize';
-import {FontsVariant} from '../../../../Utils/fontsVariant';
-import {Button, ButtonVariant} from '../../../Components/Button';
-import {SizeType, useSize} from '../../../../Utils/useSize';
+import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../../Model/Color/useColor';
+import { CustomText } from '../../../Components/CustomText';
+import { textSize } from '../../../../Utils/textSize';
+import { FontsVariant } from '../../../../Utils/fontsVariant';
+import { Button, ButtonVariant } from '../../../Components/Button';
+import { SizeType, useSize } from '../../../../Utils/useSize';
 import ClockInCard from '../../../Components/Caregiver/ClockInCard';
 import EmergencyCard from '../../../Components/Caregiver/EmergencyCard';
 import AppointmentCard from '../../../Components/Caregiver/AssignshiftCard';
@@ -17,17 +17,17 @@ import CategoryHeader from '../../../Components/CategoryHeader';
 import UpcomingSiftCard from '../../../Components/Caregiver/UpcomingSiftCard';
 import CurrentShiftCard from '../../../Components/Caregiver/CurrentShiftCard';
 import CertificateCard from '../../../Components/Caregiver/CertificateCard';
-import {useNavigation} from '@react-navigation/native';
-import {NavigationProp} from '../../../../Type/CommonTypes';
-import {Screens} from '../../../../Adapter/Navigation/screenTypes';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../../Type/CommonTypes';
+import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 import RBSheetWrapper from '../../../../Adapter/BottomSheet/RBSheetWraper';
-import {createRef, useState} from 'react';
-import {getHeightPercentage} from '../../../../Utils/PercentageCalculator';
-import {TextInput} from 'react-native-gesture-handler';
-import {produce} from 'immer';
+import { createRef, useState } from 'react';
+import { getHeightPercentage } from '../../../../Utils/PercentageCalculator';
+import { TextInput } from 'react-native-gesture-handler';
+import { produce } from 'immer';
 
 export const HomeScreen = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
   const navigation = useNavigation<NavigationProp>();
   const [modalVisible, setModalVisible] = useState(false);
@@ -84,21 +84,21 @@ export const HomeScreen = () => {
             fontFamily: FontsVariant.FigtreeRegular,
             marginLeft: i === 4 ? 0 : wp(2),
           }}
-          onKeyPress={({nativeEvent: {key}}) => {
+          onKeyPress={({ nativeEvent: { key } }) => {
             // update tpin
             !isRetype
               ? setTpin(
-                  produce(draft => {
-                    draft[i] = key === 'Backspace' ? '' : key;
-                    return draft;
-                  }),
-                )
+                produce(draft => {
+                  draft[i] = key === 'Backspace' ? '' : key;
+                  return draft;
+                }),
+              )
               : setConfirmTpin(
-                  produce(draft => {
-                    draft[i - TPIN_INPUTSIZE] = key === 'Backspace' ? '' : key;
-                    return draft;
-                  }),
-                );
+                produce(draft => {
+                  draft[i - TPIN_INPUTSIZE] = key === 'Backspace' ? '' : key;
+                  return draft;
+                }),
+              );
 
             //change focus of tpin
             if (key === 'Backspace') {
@@ -134,14 +134,14 @@ export const HomeScreen = () => {
   );
 
   return (
-    <View style={{flex: 1}}>
+    <View style={{ flex: 1 }}>
       <Defaultbackground>
         {renderHeader()}
         <BlankSpace height={hp(2)} />
         <ScrollView
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={{flexGrow: 1}}>
-          <View style={{width: wp(90)}}>
+          contentContainerStyle={{ flexGrow: 1 }}>
+          <View style={{ width: wp(90) }}>
             <ClockInCard
               showClockModal={modalVisible}
               setShowClockModal={setModalVisible}
@@ -154,7 +154,7 @@ export const HomeScreen = () => {
               renderComponent={
                 <Carousel
                   data={[1, 3, 4, 5]}
-                  renderItem={({item}: {item: any}) => (
+                  renderItem={({ item }: { item: any }) => (
                     <AppointmentCard cardWidth={wp(80)} />
                   )}
                   itemWidth={wp(80)}
@@ -180,7 +180,7 @@ export const HomeScreen = () => {
               renderComponent={
                 <Carousel
                   data={[1, 3, 4, 5]}
-                  renderItem={({item}: {item: any}) => (
+                  renderItem={({ item }: { item: any }) => (
                     <UpcomingSiftCard cardWidth={wp(80)} />
                   )}
                   itemWidth={wp(80)}
@@ -197,7 +197,7 @@ export const HomeScreen = () => {
               renderComponent={
                 <Carousel
                   data={[1, 3, 4, 5]}
-                  renderItem={({item}: {item: any}) => (
+                  renderItem={({ item }: { item: any }) => (
                     <CertificateCard cardWidth={wp(37)} />
                   )}
                   itemWidth={wp(37)}
@@ -219,7 +219,7 @@ export const HomeScreen = () => {
             fontFamily={FontsVariant.FigtreeSemiBold}
             fontSize={textSize.medium_3x}
             color={'black'}
-            style={{textAlign: 'center', marginTop: hp(2)}}
+            style={{ textAlign: 'center', marginTop: hp(2) }}
           />
           <BlankSpace height={hp(4)} />
           <CustomText
@@ -227,7 +227,7 @@ export const HomeScreen = () => {
             fontFamily={FontsVariant.FigtreeSemiBold}
             fontSize={textSize.small_4x}
             color={Colors.secondary_003}
-            style={{textAlign: 'center'}}
+            style={{ textAlign: 'center' }}
           />
           <BlankSpace height={hp(1)} />
           {renderTPINInput(true)}
@@ -239,7 +239,7 @@ export const HomeScreen = () => {
             variant={ButtonVariant.defaultBackground}
             onPress={() => setModalVisible(false)}
             titleSize={useSize().getSize(SizeType.small_4x)}
-            style={{alignSelf: 'center'}}
+            style={{ alignSelf: 'center' }}
           />
         </View>
       </RBSheetWrapper>

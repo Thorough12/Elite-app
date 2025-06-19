@@ -1,32 +1,32 @@
-import {View, StyleSheet, TouchableOpacity} from 'react-native';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import React from 'react';
 
-import {ColorObject} from '../../../Model/Color/ColorName';
-import {CustomImage} from '../CustomImage';
-import {BlankSpace} from '../BlankSpace';
-import {CustomText} from '../CustomText';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
-import {textSize} from '../../../Utils/textSize';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {Button, ButtonVariant} from '../Button';
-import {useNavigation} from '@react-navigation/native';
-import {NavigationProp} from '../../../Type/CommonTypes';
+import { ColorObject } from '../../../Model/Color/ColorName';
+import { CustomImage } from '../CustomImage';
+import { BlankSpace } from '../BlankSpace';
+import { CustomText } from '../CustomText';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
+import { textSize } from '../../../Utils/textSize';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { Button, ButtonVariant } from '../Button';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../Type/CommonTypes';
 import { Screens } from '../../../Adapter/Navigation/screenTypes';
 
-const UpcomingSiftCard = ({cardWidth}: {cardWidth: number}) => {
-  const {wp, hp} = useResponsive();
+const UpcomingSiftCard = ({ cardWidth }: { cardWidth: number }) => {
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   const navigation = useNavigation<NavigationProp>();
   return (
     <TouchableOpacity
       activeOpacity={0.8}
-      onPress={() => {navigation.navigate(Screens.PatientDetails)}}
-      style={[styles.cardContainer, {width: cardWidth}]}>
+      onPress={() => { navigation.navigate(Screens.PatientDetails) }}
+      style={[styles.cardContainer, { width: cardWidth }]}>
       <View style={styles.profileSection}>
         <View style={styles.profileRow}>
           <CustomImage
@@ -106,8 +106,9 @@ const UpcomingSiftCard = ({cardWidth}: {cardWidth: number}) => {
           height={hp(4.8)}
           width={'95%'}
           title="Cancel"
+          isButtonDisabled={false}
           variant={ButtonVariant.defaultBackground}
-          onPress={() => {}}
+          onPress={() => { }}
         />
       </View>
     </TouchableOpacity>
@@ -124,9 +125,15 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       borderRadius: 25,
       borderWidth: 0.5,
       borderColor: Colors.default_001,
-      borderLeftWidth: 4,
+
       overflow: 'hidden',
       marginRight: 15,
+
+      // elevation: 10, // Android only
+      // shadowColor: '#000', // iOS only
+      // shadowOffset: { width: 0, height: 4 },
+      // shadowOpacity: 0.3,
+      // shadowRadius: 4.65,
     },
     profileSection: {
       position: 'relative',

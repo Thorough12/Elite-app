@@ -1,8 +1,8 @@
-import {ColorName, ColorObject} from './ColorName';
+import { ColorName, ColorObject } from './ColorName';
 
 export const light: ColorObject = {
   [ColorName.default_001]: '#9667E0',
-  [ColorName.secondary_001]: '#fff',
+  [ColorName.secondary_001]: '#FFFFFF',
   [ColorName.secondary_002]: '#D4D4D4',
   [ColorName.secondary_003]: '#2C2C2C',
   [ColorName.secondary_004]: '#7C7C7C',
@@ -54,7 +54,8 @@ export const light: ColorObject = {
   [ColorName.secondary_050]: '#FCFAFF',
   [ColorName.secondary_051]: 'rgba(230, 205, 255, 0.28)',
   [ColorName.secondary_052]: 'rgba(238, 227, 255, 1)',
-  [ColorName.secondary_053]:'rgba(35, 33, 37, 0.21)',
-  [ColorName.secondary_054]:"#8F9BB2",
-  [ColorName.secondary_055]:"#FF0000"
+  [ColorName.secondary_053]: 'rgba(35, 33, 37, 0.21)',
+  [ColorName.secondary_054]: "#8F9BB2",
+  [ColorName.secondary_055]: "#FF0000",
+  [ColorName.secondary_056]: "#9667E0"
 };

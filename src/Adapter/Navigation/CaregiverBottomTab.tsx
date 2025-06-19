@@ -8,14 +8,14 @@ import {
   StatusBar,
 } from 'react-native';
 import React from 'react';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
-import {Screens} from './screenTypes';
-import {images} from '../../Utils/ImagePath';
-import {useColor} from '../../Model/Color/useColor';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { useResponsive } from '../../Controller/Styles/useResponsive';
+import { Screens } from './screenTypes';
+import { images } from '../../Utils/ImagePath';
+import { useColor } from '../../Model/Color/useColor';
 
-import {FontsVariant} from '../../Utils/fontsVariant';
-import {HomeScreen} from '../../View/Screens/Caregiver /Home/HomeScreen';
+import { FontsVariant } from '../../Utils/fontsVariant';
+import { HomeScreen } from '../../View/Screens/Caregiver /Home/HomeScreen';
 import CaregiverEmergencyScreen from '../../View/Screens/Caregiver /Emergency/CaregiverEmergencyScreen';
 import Settings from '../../View/Screens/Home/Settings';
 import EvvDetailsScreen from '../../View/Screens/Caregiver /EVV/EvvDetailsScreen';
@@ -24,18 +24,18 @@ import TrainingScreen from '../../View/Screens/Caregiver /Training/TrainingScree
 const Bottom = createBottomTabNavigator();
 
 // Custom TabBar component
-const CustomTabBar = ({state, descriptors, navigation}: any) => {
-  const {wp, hp} = useResponsive();
+const CustomTabBar = ({ state, descriptors, navigation }: any) => {
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
   console.log(wp(5.3));
   return (
     <View
       style={[
         styles.tabBar,
-        {backgroundColor: Colors.secondary_001, height: hp(9)},
+        { backgroundColor: Colors.secondary_001, height: hp(9) },
       ]}>
       {state.routes.map((route: any, index: number) => {
-        const {options} = descriptors[route.key];
+        const { options } = descriptors[route.key];
         const label = options.tabBarLabel || route.name;
         const isFocused = state.index === index;
 
@@ -90,7 +90,7 @@ const CustomTabBar = ({state, descriptors, navigation}: any) => {
 
                 resizeMode: 'contain',
                 alignSelf: 'center',
-                borderWidth: 1,
+
               }}
             />
             <Text
@@ -118,7 +118,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center',
     shadowColor: '#000000',
-    shadowOffset: {width: 0, height: -3},
+    shadowOffset: { width: 0, height: -3 },
     shadowOpacity: 0.2,
     shadowRadius: 8,
     elevation: 10,
