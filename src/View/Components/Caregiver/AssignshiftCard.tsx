@@ -13,13 +13,13 @@ import {textSize} from '../../../Utils/textSize';
 import {FontsVariant} from '../../../Utils/fontsVariant';
 import {Button, ButtonVariant} from '../Button';
 import {useNavigation} from '@react-navigation/native';
-import {NavigationProp} from '../../../Type/CommonTypes';
+import {NavigationProp} from '../../../Types/CommonTypes';
 import {Screens} from '../../../Adapter/Navigation/screenTypes';
 
 type AppointmentCardProps = {
-  cardWidth: number;
-  showModal: boolean;
-  setShowConfirmModal: (val: boolean) => void;
+  cardWidth?: number;
+  showModal?: boolean;
+  setShowConfirmModal?: (val: boolean) => void;
 };
 
 const AppointmentCard = ({

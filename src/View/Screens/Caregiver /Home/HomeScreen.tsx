@@ -18,18 +18,33 @@ import UpcomingSiftCard from '../../../Components/Caregiver/UpcomingSiftCard';
 import CurrentShiftCard from '../../../Components/Caregiver/CurrentShiftCard';
 import CertificateCard from '../../../Components/Caregiver/CertificateCard';
 import { useNavigation } from '@react-navigation/native';
-import { NavigationProp } from '../../../../Type/CommonTypes';
+import { NavigationProp } from '../../../../Types/CommonTypes';
 import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 import RBSheetWrapper from '../../../../Adapter/BottomSheet/RBSheetWraper';
-import { createRef, useState } from 'react';
+import { createRef, useEffect, useState } from 'react';
 import { getHeightPercentage } from '../../../../Utils/PercentageCalculator';
 import { TextInput } from 'react-native-gesture-handler';
 import { produce } from 'immer';
+import { END_POINTS } from '../../../../Utils/constants';
+import { useMutation } from '@tanstack/react-query';
+import { apiServices } from '../../../../Adapter/Axios/axiosService';
+import { errorTypes } from '../../../../Model/Types/types';
+import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
+import { ScheduleResponse } from '../../../../Types/AppointmentSchedule';
 
 export const HomeScreen = () => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const navigation = useNavigation<NavigationProp>();
+
+  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
+
+  const [pendingAppointment, setPendingAppointment] = useState<any[]>([]);
+  const [upcomingAppointment, setUpcomingAppointment] = useState<any[]>([]);
+
+
+  console.log('pendingAppointment', pendingAppointment);
+  console.log('upcomingAppointment', upcomingAppointment);
   const [modalVisible, setModalVisible] = useState(false);
 
   const TPIN_INPUTSIZE = 4;
@@ -133,6 +148,48 @@ export const HomeScreen = () => {
     />
   );
 
+
+
+  const {mutate:getPendingAppointment, isPending:isPendingPendingAppointment} = useMutation({
+    mutationKey: [END_POINTS.PENDING_APPOINTMENT],
+    mutationFn: async (): Promise<any> => {
+      return await apiServices.getCall(END_POINTS.PENDING_APPOINTMENT,{},{
+        Authorization: `Bearer ${access_token}`,
+      });
+    },
+    onSuccess: async (data: ScheduleResponse) => {
+      console.log('data pending', data);
+      setPendingAppointment(data?.data?.schedules);
+    },
+    onError: (error: errorTypes) => {
+  
+    },
+  });
+
+  const {mutate:getUpcomingAppointment, isPending:isPendingUpcomingAppointment} = useMutation({
+    mutationKey: [END_POINTS.UPCOMING_APPOINTMENT],
+    mutationFn: async (): Promise<any> => {
+      return await apiServices.getCall(END_POINTS.UPCOMING_APPOINTMENT,{},{
+        Authorization: `Bearer ${access_token}`,
+      });
+    },
+    onSuccess: async (data: ScheduleResponse) => {
+
+      console.log('data upcoming', data);
+      setUpcomingAppointment(data?.data?.schedules);
+    },
+    onError: (error: errorTypes) => {
+  
+    },
+  });
+
+
+  useEffect(() => {
+    getPendingAppointment();
+    getUpcomingAppointment();
+  }, []);
+
+
   return (
     <View style={{ flex: 1 }}>
       <Defaultbackground>
@@ -153,13 +210,23 @@ export const HomeScreen = () => {
               headText={'New Assigned Shift'}
               renderComponent={
                 <Carousel
-                  data={[1, 3, 4, 5]}
+                loading={isPendingPendingAppointment}
+                  data={pendingAppointment}
                   renderItem={({ item }: { item: any }) => (
-                    <AppointmentCard cardWidth={wp(80)} />
+                    <AppointmentCard 
+                    cardWidth={wp(80)} />
                   )}
                   itemWidth={wp(80)}
                   space={60}
                 />
+
+                // <View style={{
+                //   height:hp(30),
+                //   flex:1, justifyContent:'center', alignItems:'center'
+
+                // }}>
+                //   <CustomText text={'No data found'} />
+                // </View>
               }
               onPressViewAll={() =>
                 navigation.navigate(Screens.NewAssignedShiftScreen)
@@ -179,7 +246,8 @@ export const HomeScreen = () => {
               headText={'Upcoming Shifts'}
               renderComponent={
                 <Carousel
-                  data={[1, 3, 4, 5]}
+                  loading={isPendingUpcomingAppointment}
+                  data={upcomingAppointment}
                   renderItem={({ item }: { item: any }) => (
                     <UpcomingSiftCard cardWidth={wp(80)} />
                   )}

@@ -4,15 +4,33 @@ import {
   Animated,
   FlatList,
   Dimensions,
+  Text,
+  ActivityIndicator,
 } from 'react-native';
 
 const { width: screenWidth } = Dimensions.get('window');
 
-const Carousel = ({ data, itemWidth, space, renderItem,containerStyle }:any) => {
+const Carousel = ({ data, itemWidth, space, renderItem,containerStyle,loading }:any) => {
   const scrollX = useRef(new Animated.Value(0)).current;
 
   const itemsPerPage = Math.floor(screenWidth / (itemWidth + space));
   const totalPages = Math.ceil(data.length / itemsPerPage);
+
+  // Loader or empty state logic
+  let listEmptyComponent = null;
+  if (loading) {
+    listEmptyComponent = (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', height: 100 ,width:screenWidth }}>
+        <ActivityIndicator size="large" />
+      </View>
+    );
+  } else {
+    listEmptyComponent = (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', height: 100 ,width:screenWidth}}>
+        <Text>No data found</Text>
+      </View>
+    );
+  }
 
   return (
     <View style={containerStyle}>
@@ -29,6 +47,7 @@ const Carousel = ({ data, itemWidth, space, renderItem,containerStyle }:any) => 
           { useNativeDriver: false }
         )}
         renderItem={renderItem}
+        ListEmptyComponent={listEmptyComponent}
         // ----------This code is require for the bottom dot indicator. -------
         // getItemLayout={(_, index) => ({
         //   length: itemWidth + space,
