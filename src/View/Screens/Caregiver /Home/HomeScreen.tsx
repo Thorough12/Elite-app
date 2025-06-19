@@ -37,6 +37,8 @@ export const HomeScreen = () => {
   const Colors = useColor();
   const navigation = useNavigation<NavigationProp>();
 
+  const userDetails = useAppSelector((state) => state.AuthSlice.USER);
+
   const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
 
   const [pendingAppointment, setPendingAppointment] = useState<any[]>([]);
@@ -140,7 +142,7 @@ export const HomeScreen = () => {
 
   const renderHeader = () => (
     <DashboardHeader
-      userName="Jane Deo"
+      userName={userDetails?.full_name || ''}
       isSearch
       onIconPress={() => navigation.navigate(Screens.ProfileDetails)}
       onBellPress={() => navigation.navigate(Screens.CareGiverNotification)}
@@ -150,10 +152,10 @@ export const HomeScreen = () => {
 
 
 
-  const {mutate:getPendingAppointment, isPending:isPendingPendingAppointment} = useMutation({
+  const { mutate: getPendingAppointment, isPending: isPendingPendingAppointment } = useMutation({
     mutationKey: [END_POINTS.PENDING_APPOINTMENT],
     mutationFn: async (): Promise<any> => {
-      return await apiServices.getCall(END_POINTS.PENDING_APPOINTMENT,{},{
+      return await apiServices.getCall(END_POINTS.PENDING_APPOINTMENT, {}, {
         Authorization: `Bearer ${access_token}`,
       });
     },
@@ -162,14 +164,14 @@ export const HomeScreen = () => {
       setPendingAppointment(data?.data?.schedules);
     },
     onError: (error: errorTypes) => {
-  
+
     },
   });
 
-  const {mutate:getUpcomingAppointment, isPending:isPendingUpcomingAppointment} = useMutation({
+  const { mutate: getUpcomingAppointment, isPending: isPendingUpcomingAppointment } = useMutation({
     mutationKey: [END_POINTS.UPCOMING_APPOINTMENT],
     mutationFn: async (): Promise<any> => {
-      return await apiServices.getCall(END_POINTS.UPCOMING_APPOINTMENT,{},{
+      return await apiServices.getCall(END_POINTS.UPCOMING_APPOINTMENT, {}, {
         Authorization: `Bearer ${access_token}`,
       });
     },
@@ -179,7 +181,7 @@ export const HomeScreen = () => {
       setUpcomingAppointment(data?.data?.schedules);
     },
     onError: (error: errorTypes) => {
-  
+
     },
   });
 
@@ -210,11 +212,11 @@ export const HomeScreen = () => {
               headText={'New Assigned Shift'}
               renderComponent={
                 <Carousel
-                loading={isPendingPendingAppointment}
+                  loading={isPendingPendingAppointment}
                   data={pendingAppointment}
                   renderItem={({ item }: { item: any }) => (
-                    <AppointmentCard 
-                    cardWidth={wp(80)} />
+                    <AppointmentCard
+                      cardWidth={wp(80)} />
                   )}
                   itemWidth={wp(80)}
                   space={60}

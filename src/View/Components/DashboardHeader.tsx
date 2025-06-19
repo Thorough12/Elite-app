@@ -70,21 +70,54 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
         </View>
 
         {/* Icons and Profile Image */}
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: wp(3),
-            backgroundColor: 'white',
-            borderRadius: wp(7),
-          }}>
-          {/* Chat Icon */}
-          <BlankSpace width={wp(2)} />
-          {!hideChatIcon && (
-            <TouchableOpacity onPress={onChatPress}>
+
+        <View style={{
+          flexDirection: 'row', alignItems: 'center',
+          backgroundColor: 'white',
+          borderRadius: wp(7),
+          height: wp(14),
+          paddingLeft: wp(4),
+          justifyContent: 'space-between',
+        }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: wp(4),
+
+            }}>
+            {/* Chat Icon */}
+
+            {!hideChatIcon && (
+              <TouchableOpacity onPress={onChatPress}>
+                <View>
+                  <CustomImage
+                    source={images.chaton}
+                    height={wp(7)}
+                    width={wp(7)}
+                    resizeMode="contain"
+                  />
+                  {/* Purple dot */}
+                  <View
+                    style={{
+                      position: 'absolute',
+                      top: -2,
+                      right: -2,
+                      height: wp(2.5),
+                      width: wp(2.5),
+                      borderRadius: wp(1.25),
+                      backgroundColor: Colors.secondary_008,
+                    }}
+                  />
+                </View>
+              </TouchableOpacity>
+            )}
+
+            {/* Bell Icon */}
+            <TouchableOpacity onPress={onBellPress}>
               <View>
                 <CustomImage
-                  source={images.chaton}
+                  source={images.notificationbell}
                   height={wp(7)}
                   width={wp(7)}
                   resizeMode="contain"
@@ -98,54 +131,35 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                     height: wp(2.5),
                     width: wp(2.5),
                     borderRadius: wp(1.25),
-                    backgroundColor: Colors.secondary_008,
+                    backgroundColor: Colors.default_001,
                   }}
                 />
               </View>
             </TouchableOpacity>
-          )}
 
-          {/* Bell Icon */}
-          <TouchableOpacity onPress={onBellPress}>
-            <View>
+            <TouchableOpacity
+
+              onPress={onIconPress}>
               <CustomImage
-                source={images.notificationbell}
-                height={wp(7)}
-                width={wp(7)}
-                resizeMode="contain"
-              />
-              {/* Purple dot */}
-              <View
+                source={
+                  userDetails?.profile_picture_url != ''
+                    ? { uri: userDetails?.profile_picture_url }
+                    : require('../../Assets/Images/user.png')
+                }
+                resizeMode="cover"
+                height={hp(7.5)}
+                width={hp(7.5)}
                 style={{
-                  position: 'absolute',
-                  top: -2,
-                  right: -2,
-                  height: wp(2.5),
-                  width: wp(2.5),
-                  borderRadius: wp(1.25),
-                  backgroundColor: Colors.default_001,
+                  borderRadius: hp(7.5) / 2,
+                  borderWidth: 2,
+                  borderColor: Colors.secondary_001,
                 }}
               />
-            </View>
-          </TouchableOpacity>
+            </TouchableOpacity>
 
-          <TouchableOpacity onPress={onIconPress}>
-            <CustomImage
-              source={
-                userDetails?.profile_picture_url != ''
-                  ? { uri: userDetails?.profile_picture_url }
-                  : require('../../Assets/Images/user.png')
-              }
-              resizeMode="contain"
-              height={wp(12)}
-              width={wp(12)}
-              style={{
-                borderRadius: wp(14) / 2,
-                borderWidth: 2,
-                borderColor: Colors.secondary_001,
-              }}
-            />
-          </TouchableOpacity>
+
+          </View>
+
         </View>
       </View>
 

@@ -35,7 +35,8 @@ type Props = NativeStackScreenProps<ScreenParamList, Screens.Dashboard>;
 const Dashboard = ({ navigation }: Props): JSX.Element => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
+  const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID); // why Session ID
+  const userDetails = useAppSelector((state) => state.AuthSlice.USER);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const { getSize } = useSize();
   const styles = StyleSheet.create({});
@@ -102,7 +103,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
     return (
       <>
         <DashboardHeader
-          userName={sessionId.full_name}
+          userName={userDetails?.full_name || ''}
           isSearch={true}
           onIconPress={() => navigation.navigate(Screens.ProfileDetails)}
           onChatPress={() => navigation.navigate(Screens.Chat)}
