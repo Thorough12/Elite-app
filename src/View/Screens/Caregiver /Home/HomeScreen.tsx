@@ -25,29 +25,33 @@ import { createRef, useEffect, useState } from 'react';
 import { getHeightPercentage } from '../../../../Utils/PercentageCalculator';
 import { TextInput } from 'react-native-gesture-handler';
 import { produce } from 'immer';
-import { END_POINTS } from '../../../../Utils/constants';
-import { useMutation } from '@tanstack/react-query';
-import { apiServices } from '../../../../Adapter/Axios/axiosService';
-import { errorTypes } from '../../../../Model/Types/types';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
-import { ScheduleResponse } from '../../../../Types/AppointmentSchedule';
+import { usePendingAppointments, useScheduleAcceptOrRejectAPI, useUpcomingAppointments } from '../../../../Utils/apiCommonMethods';
+import { Schedule } from '../../../../Types/AppointmentSchedule';
+import ConfirmScheduleModal from './ConfirmScheduleModal';
+import { RescheduleRequest } from '../../../../Types/Schedule';
+import { colorLog } from '../../../../Utils/colorLog';
+import { filterNewAppointment } from '../../../../Model/Appointment/appointmentSlice';
+import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 
 export const HomeScreen = () => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const navigation = useNavigation<NavigationProp>();
-
+  const dispatch = useAppDispatch();
   const userDetails = useAppSelector((state) => state.AuthSlice.USER);
 
   const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
+  const pendingAppointment = useAppSelector((state) => state.AppointmentSlice.NEW_APPOINTMENT);
+  const upcomingAppointment = useAppSelector((state) => state.AppointmentSlice.UPCOMING_APPOINTMENT);
 
-  const [pendingAppointment, setPendingAppointment] = useState<any[]>([]);
-  const [upcomingAppointment, setUpcomingAppointment] = useState<any[]>([]);
 
+  const { fetchPendingAppointments, isFetchingPendingAppointments } = usePendingAppointments(access_token);
+  const { fetchUpcomingAppointments, isFetchingUpcomingAppointments } = useUpcomingAppointments(access_token);
+  const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
 
-  console.log('pendingAppointment', pendingAppointment);
-  console.log('upcomingAppointment', upcomingAppointment);
   const [modalVisible, setModalVisible] = useState(false);
+  const [showConfirmModal, setShowConfirmModal] = useState<{status: boolean, body: RescheduleRequest, schedule_id: string} | null>({status: false, body: {}, schedule_id: ''});
 
   const TPIN_INPUTSIZE = 4;
 
@@ -151,45 +155,14 @@ export const HomeScreen = () => {
   );
 
 
-
-  const { mutate: getPendingAppointment, isPending: isPendingPendingAppointment } = useMutation({
-    mutationKey: [END_POINTS.PENDING_APPOINTMENT],
-    mutationFn: async (): Promise<any> => {
-      return await apiServices.getCall(END_POINTS.PENDING_APPOINTMENT, {}, {
-        Authorization: `Bearer ${access_token}`,
-      });
-    },
-    onSuccess: async (data: ScheduleResponse) => {
-      console.log('data pending', data);
-      setPendingAppointment(data?.data?.schedules);
-    },
-    onError: (error: errorTypes) => {
-
-    },
-  });
-
-  const { mutate: getUpcomingAppointment, isPending: isPendingUpcomingAppointment } = useMutation({
-    mutationKey: [END_POINTS.UPCOMING_APPOINTMENT],
-    mutationFn: async (): Promise<any> => {
-      return await apiServices.getCall(END_POINTS.UPCOMING_APPOINTMENT, {}, {
-        Authorization: `Bearer ${access_token}`,
-      });
-    },
-    onSuccess: async (data: ScheduleResponse) => {
-
-      console.log('data upcoming', data);
-      setUpcomingAppointment(data?.data?.schedules);
-    },
-    onError: (error: errorTypes) => {
-
-    },
-  });
-
-
   useEffect(() => {
-    getPendingAppointment();
-    getUpcomingAppointment();
+    fetchPendingAppointments({ page: 1, limit: 5 });
+    fetchUpcomingAppointments({ page: 1, limit: 5 });
   }, []);
+
+
+
+
 
 
   return (
@@ -209,26 +182,23 @@ export const HomeScreen = () => {
             <EmergencyCard />
             <BlankSpace height={hp(3)} />
             <CategoryHeader
+              hideViewAllBtn={pendingAppointment?.length <= 4}
               headText={'New Assigned Shift'}
               renderComponent={
                 <Carousel
-                  loading={isPendingPendingAppointment}
+                  loading={isFetchingPendingAppointments}
                   data={pendingAppointment}
-                  renderItem={({ item }: { item: any }) => (
+                  renderItem={({ item }: { item: Schedule }) => (
                     <AppointmentCard
-                      cardWidth={wp(80)} />
+
+                      item={item}
+                      cardWidth={wp(80)}
+                      setShowConfirmModal={(val) => setShowConfirmModal(val)}
+                    />
                   )}
                   itemWidth={wp(80)}
                   space={60}
                 />
-
-                // <View style={{
-                //   height:hp(30),
-                //   flex:1, justifyContent:'center', alignItems:'center'
-
-                // }}>
-                //   <CustomText text={'No data found'} />
-                // </View>
               }
               onPressViewAll={() =>
                 navigation.navigate(Screens.NewAssignedShiftScreen)
@@ -245,10 +215,11 @@ export const HomeScreen = () => {
             <CurrentShiftCard />
             <BlankSpace height={hp(3)} />
             <CategoryHeader
+              hideViewAllBtn={upcomingAppointment?.length <= 4}
               headText={'Upcoming Shifts'}
               renderComponent={
                 <Carousel
-                  loading={isPendingUpcomingAppointment}
+                  loading={isFetchingUpcomingAppointments}
                   data={upcomingAppointment}
                   renderItem={({ item }: { item: any }) => (
                     <UpcomingSiftCard cardWidth={wp(80)} />
@@ -278,6 +249,28 @@ export const HomeScreen = () => {
           <BlankSpace height={hp(3)} />
         </ScrollView>
       </Defaultbackground>
+
+      <ConfirmScheduleModal
+        visible={showConfirmModal?.status}
+        onClose={() => setShowConfirmModal({status: false, body: {}, schedule_id: ''})}
+        onConfirm={() => {
+          if (showConfirmModal && showConfirmModal.schedule_id && showConfirmModal.body) {
+            scheduleAcceptOrReject({
+              scheduleId: showConfirmModal.schedule_id,
+              body: showConfirmModal.body,
+            }).then((res) => {
+              colorLog.green(res);
+              setShowConfirmModal({status: false, body: {}, schedule_id: ''});
+              dispatch(filterNewAppointment(showConfirmModal.schedule_id));
+              fetchPendingAppointments({ page: 1, limit: 5 });
+            }).catch((err) => {
+              colorLog.red(err);
+            });
+          }
+         
+        }}
+      />
+     
 
       <RBSheetWrapper
         height={hp(30)}

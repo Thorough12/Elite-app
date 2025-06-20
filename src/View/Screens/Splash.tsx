@@ -20,7 +20,7 @@ import {
   SetTokenType,
   SigninUserResponseType,
   UserType,
-} from '../../Model/Types/AuthTypes';
+} from '../../Types/AuthTypes';
 import { errorTypes, LanguageType, UserTypes } from '../../Model/Types/types';
 import { useAppDispatch } from '../../Adapter/Redux/Store/useAppDispatch';
 import {

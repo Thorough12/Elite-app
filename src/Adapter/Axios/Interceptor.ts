@@ -13,7 +13,7 @@ import {errorTypes} from '../../Model/Types/types';
 import {ErrorMethods} from '../../Utils/ErrorHandler';
 import {ToastMessage} from '../Alert/ToastMessage';
 import { END_POINTS } from '../../Utils/constants';
-import { SetTokenType } from '../../Model/Types/AuthTypes';
+import { SetTokenType } from '../../Types/AuthTypes';
 // import { UNAUTHORIZED_USER } from '../../Utils/constants';
 
 type Props = {

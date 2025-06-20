@@ -30,7 +30,7 @@ import {
   createAccountInformationTypes,
   EditProfileType,
   UserType,
-} from '../../../Model/Types/AuthTypes';
+} from '../../../Types/AuthTypes';
 import {
   formatDateOfBirth,
   parseDateString,

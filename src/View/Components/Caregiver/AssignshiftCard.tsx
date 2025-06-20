@@ -15,17 +15,20 @@ import {Button, ButtonVariant} from '../Button';
 import {useNavigation} from '@react-navigation/native';
 import {NavigationProp} from '../../../Types/CommonTypes';
 import {Screens} from '../../../Adapter/Navigation/screenTypes';
+import { Schedule } from '../../../Types/AppointmentSchedule';
+import { convertToScheduleDaysMap, formatDate, formatToAmPm } from '../../../Utils/utilsMethods';
+import { RescheduleRequest } from '../../../Types/Schedule';
 
 type AppointmentCardProps = {
   cardWidth?: number;
-  showModal?: boolean;
-  setShowConfirmModal?: (val: boolean) => void;
+  setShowConfirmModal?: (val: {status: boolean, body:RescheduleRequest, schedule_id: string}) => void;
+  item: Schedule;
 };
 
 const AppointmentCard = ({
   cardWidth,
-  showModal,
   setShowConfirmModal,
+  item,
 }: AppointmentCardProps) => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
@@ -50,7 +53,7 @@ const AppointmentCard = ({
           />
           <BlankSpace width={wp(4)} />
           <CustomText
-            text="Denim Zain"
+            text={item?.client_name}
             fontSize={textSize.small_4x}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_003}
@@ -66,7 +69,8 @@ const AppointmentCard = ({
         </View>
       </View>
 
-      <View style={styles.dateTimeContainer}>
+     {item?.schedule_days?.length > 0 ?
+     <View style={styles.dateTimeContainer}>
         <View style={styles.dateRow}>
           <CustomImage
             source={require('../../../Assets/Images/calender.png')}
@@ -76,7 +80,7 @@ const AppointmentCard = ({
           />
           <BlankSpace width={wp(2)} />
           <CustomText
-            text="23rd Mar, 2025"
+            text={formatDate(item?.schedule_days[0]?.date)}
             fontSize={textSize.small_3x}
             fontFamily={FontsVariant.FigtreeRegular}
             color={Colors.secondary_004}
@@ -92,13 +96,22 @@ const AppointmentCard = ({
           />
           <BlankSpace width={wp(2)} />
           <CustomText
-            text="2:00 PM"
+            text={formatToAmPm(item?.schedule_days[0]?.start_time)}
             fontSize={textSize.small_3x}
             fontFamily={FontsVariant.FigtreeRegular}
             color={Colors.secondary_004}
           />
         </View>
-      </View>
+      </View> :
+      <View style={[styles.dateTimeContainer, {justifyContent: 'center'}]}>
+        <CustomText
+          text="No schedule available"
+          fontSize={textSize.small_3x}
+          fontFamily={FontsVariant.FigtreeRegular}
+          color={Colors.secondary_004}
+         style={{alignSelf: 'center', }}
+        />
+      </View>} 
 
       <View style={styles.locationRow}>
         <CustomImage
@@ -128,8 +141,17 @@ const AppointmentCard = ({
             width={'95%'}
             title="Accept"
             variant={ButtonVariant.defaultBackground}
-            onPress={() => setShowConfirmModal(true)}
-          />
+            onPress={() => setShowConfirmModal?.({status:true ,body:{
+              
+              start_date: item?.schedule_days[0]?.date,
+              end_date: item?.schedule_days[0]?.date,
+              schedule_days: convertToScheduleDaysMap(item?.schedule_days),
+              schedule_status: 'Accept',
+              reason: 'I need to reschedule the shift',
+            }, schedule_id: item?.id })} 
+            isButtonDisabled={false}
+
+            />
         </View>
         <View style={styles.rejectButtonWrapper}>
           <Button
@@ -138,8 +160,8 @@ const AppointmentCard = ({
             width={'95%'}
             title="Reject"
             variant={ButtonVariant.blueTransparent}
-            onPress={() => {}}
-          />
+            onPress={() => { } }
+             isButtonDisabled={false}          />
         </View>
       </View>
     </TouchableOpacity>

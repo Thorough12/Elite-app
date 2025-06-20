@@ -29,7 +29,7 @@ import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
 import { colorLog } from '../../../Utils/colorLog';
 import { ErrorMethods } from '../../../Utils/ErrorHandler';
 import { errorTypes, NavigationProp } from '../../../Model/Types/types';
-import { verifyUserBody } from '../../../Model/Types/AuthTypes';
+import { verifyUserBody } from '../../../Types/AuthTypes';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { TPinInput } from '../../Components/TPinInput';
 import { useNavigation } from '@react-navigation/native';

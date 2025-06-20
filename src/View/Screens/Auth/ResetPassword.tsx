@@ -34,7 +34,7 @@ import {
   createAccountInformationTypes,
   ResetPasswordResponse,
   ResetPasswordTypes,
-} from '../../../Model/Types/AuthTypes';
+} from '../../../Types/AuthTypes';
 import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
 import {useMutation} from '@tanstack/react-query';
 import {END_POINTS} from '../../../Utils/constants';

@@ -19,7 +19,7 @@ import {Button, ButtonVariant} from '../../Components/Button';
 import {CustomImage} from '../../Components/CustomImage';
 import {useFormik} from 'formik';
 import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
-import {ForgotPasswordtypes} from '../../../Model/Types/AuthTypes';
+import {ForgotPasswordtypes} from '../../../Types/AuthTypes';
 import {colorLog} from '../../../Utils/colorLog';
 import {END_POINTS} from '../../../Utils/constants';
 import {apiServices} from '../../../Adapter/Axios/axiosService';

@@ -36,7 +36,7 @@ import {
   SigninUserInformationTypes,
   SigninUserResponseType,
   UserType,
-} from '../../../Model/Types/AuthTypes';
+} from '../../../Types/AuthTypes';
 import { useMutation } from '@tanstack/react-query';
 import { apiServices } from '../../../Adapter/Axios/axiosService';
 import { colorLog } from '../../../Utils/colorLog';

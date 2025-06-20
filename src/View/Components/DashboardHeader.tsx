@@ -16,7 +16,7 @@ import { CustomImage } from './CustomImage';
 import { images } from '../../Utils/ImagePath';
 import { useNavigation } from '@react-navigation/native';
 import { BlankSpace } from './BlankSpace';
-import { UserType } from '../../Model/Types/AuthTypes';
+import { UserType } from '../../Types/AuthTypes';
 import { useAppSelector } from '../../Adapter/Redux/Store/useAppSelector';
 
 type CommonHeaderPropType = {

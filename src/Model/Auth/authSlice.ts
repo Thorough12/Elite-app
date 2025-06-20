@@ -2,7 +2,7 @@ import {createSlice} from '@reduxjs/toolkit';
 import type {PayloadAction} from '@reduxjs/toolkit';
 import {RootState} from '../../Adapter/Redux/Store/Store';
 import {LanguageType} from '../Types/types';
-import {AuthStateType, SessionId, UserType} from '../Types/AuthTypes';
+import {AuthStateType, SessionId, UserType} from '../../Types/AuthTypes';
 
 
 

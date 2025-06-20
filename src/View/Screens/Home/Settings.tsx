@@ -33,7 +33,7 @@ import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
 import {logout} from '../../../Model/Auth/authSlice';
 import {AsyncStorageController} from '../../../Adapter/AsyncStorage/AsyncStorageController';
 import {getLanguage} from '../../../Utils/utilsMethods';
-import {UserType} from '../../../Model/Types/AuthTypes';
+import {UserType} from '../../../Types/AuthTypes';
 // import LogoutSheet from '../../Components/LogoutSheet'; // ✅ Import the modal
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Settings>;

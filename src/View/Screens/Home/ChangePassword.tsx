@@ -28,7 +28,7 @@ import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
 import {
   ChangePasswordResponse,
   ChangePasswordTypes,
-} from '../../../Model/Types/AuthTypes';
+} from '../../../Types/AuthTypes';
 import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
 import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
 import {useMutation} from '@tanstack/react-query';

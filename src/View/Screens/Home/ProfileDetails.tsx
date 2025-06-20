@@ -42,7 +42,7 @@ import {
   ImagePickerResponse,
   CameraOptions,
 } from 'react-native-image-picker';
-import {UserType} from '../../../Model/Types/AuthTypes';
+import {UserType} from '../../../Types/AuthTypes';
 import {isCaregiver, returnTheLanguage} from '../../../Utils/utilsMethods';
 import {AsyncStorageController} from '../../../Adapter/AsyncStorage/AsyncStorageController';
 import {ProfileDetailsListCard} from '../../Components/ProfileDetailsListCard';

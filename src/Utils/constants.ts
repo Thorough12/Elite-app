@@ -26,6 +26,8 @@ export const END_POINTS = {
   REJECT_APPOINTMENT:'/agency/view-schedule/reject',
   FINISHED_APPOINTMENT:'/agency/view-schedule/finished',
 
+  CHANGE_SCHEDULE:'/agency/change-schedule/',
+
 };
 
 export const USER_TYPE = [

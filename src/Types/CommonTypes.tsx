@@ -11,6 +11,7 @@ export interface NavigationTypes<
   reset: (state: any) => void;
 }
 
+
 export interface CategoryItemType {
   id: number;
   name?: string;

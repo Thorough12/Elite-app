@@ -6,7 +6,7 @@ import {
   ForgotPasswordtypes,
   ResetPasswordTypes,
   SigninUserInformationTypes,
-} from '../../Model/Types/AuthTypes';
+} from '../../Types/AuthTypes';
 import {getLanguage} from '../../Utils/utilsMethods';
 
 export const Schemas = {

@@ -36,3 +36,10 @@ export interface ScheduleDay {
     message: string;
     data: ScheduleData;
   }
+
+
+  export interface AppointmentStateType {
+    NEW_APPOINTMENT: Schedule[];
+    UPCOMING_APPOINTMENT: Schedule[];
+    ONGOING_APPOINTMENT: Schedule[];
+}

@@ -4,9 +4,12 @@ import {
 } from '../Adapter/AsyncStorage/AsyncStorageController';
 import {store} from '../Adapter/Redux/Store/Store';
 import {AuthSlice} from '../Model/Auth/authSlice';
-import {SetTokenType} from '../Model/Types/AuthTypes';
+import {SetTokenType} from '../Types/AuthTypes';
 import {LanguageType} from '../Model/Types/types';
 import {LanguageSelectionData} from '../View/Components/Const';
+import moment from 'moment';
+import { ScheduleDaysMap } from '../Types/Schedule';
+import { ScheduleDay } from '../Types/AppointmentSchedule';
 
 // Function to check if the year is a leap year
 const isLeapYear = (year: number) => {
@@ -143,3 +146,37 @@ export const returnTheLanguage  = (value:string) =>{
    const details = LanguageSelectionData.find(lang => lang.value === value);
    return details?.language || ''
 }
+
+
+export const formatDate = (dateString: string): string => {
+  return moment(dateString).format('Do MMM, YYYY');
+};
+
+export const formatToAmPm = (timeString: string): string => {
+  return moment(timeString, 'HH:mm:ss').format('h:mm A');
+};
+
+
+export const convertToScheduleDaysMap = (schedules: ScheduleDay[]): ScheduleDaysMap => {
+  if(!schedules) return {};
+  if(schedules.length === 0) return {};
+  const result: ScheduleDaysMap = {};
+
+  schedules.forEach(({ day, start_time, end_time }) => {
+    const key = day.toLowerCase() as keyof ScheduleDaysMap;
+
+    // Convert "14:00:00" to "14:00"
+    const formattedStart = moment(start_time, 'HH:mm:ss').format('HH:mm');
+    const formattedEnd = moment(end_time, 'HH:mm:ss').format('HH:mm');
+
+    result[key] = {
+      start_time: formattedStart,
+      end_time: formattedEnd,
+    };
+  });
+
+  return result;
+};
+
+
+

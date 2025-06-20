@@ -35,7 +35,7 @@ import {
   SigninUserResponseType,
   UserType,
   verifyUserBody,
-} from '../../../Model/Types/AuthTypes';
+} from '../../../Types/AuthTypes';
 import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
 import {
   AuthSlice,

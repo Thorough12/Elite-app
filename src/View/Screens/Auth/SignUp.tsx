@@ -34,7 +34,7 @@ import CustomSwitch from '../../Components/CustomSwitch';
 import {TextInput} from 'react-native-gesture-handler';
 import {useFormik} from 'formik';
 import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
-import {createAccountInformationTypes} from '../../../Model/Types/AuthTypes';
+import {createAccountInformationTypes} from '../../../Types/AuthTypes';
 import {useTranslate} from '../../../i18n/useTranslate';
 import {lngKey} from '../../../i18n/lngKey';
 import {CustomGoogleAutoComplete} from '../../Components/CustomGoogleAutoComplete';

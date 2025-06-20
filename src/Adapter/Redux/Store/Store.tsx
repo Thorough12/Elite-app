@@ -1,17 +1,14 @@
 import {combineReducers, configureStore, Reducer} from '@reduxjs/toolkit';
 import themeReducer from '../../../Model/Theme/themeSlice';
 import logger from 'redux-logger';
-import drawer from '../../../Model/Drawer/DrawerSlice';
 import AuthSlice from '../../../Model/Auth/authSlice';
-import OnboardingSlice  from '../../../Model/Onboarding/OnBoardingSlice';
+import AppointmentSlice from '../../../Model/Appointment/appointmentSlice';
 
 
 const appReducer: any = combineReducers({
   theme: themeReducer,
-  drawer,
-  // UserSlice,
   AuthSlice,
-  OnboardingSlice,
+  AppointmentSlice,
 });
 
 const rootReducer: Reducer | any = (state: RootState, action: any) => {
