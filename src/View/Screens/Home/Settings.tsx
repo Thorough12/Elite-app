@@ -166,7 +166,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                   ? { uri: userDetails?.profile_picture_url }
                   : images.emptyProfile
               }
-              resizeMode="contain"
+              resizeMode='cover'
               height={wp(13)}
               width={wp(13)}
               style={{

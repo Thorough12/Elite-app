@@ -278,7 +278,7 @@ const ProfileDetails = () => {
         }}>
         <ProfileDetailsListCard
           heading={'Gender'}
-          details={userDetails.gender || ''}
+          details={userDetails.gender.charAt(0).toUpperCase() + userDetails.gender.slice(1) || ''}
         />
         <ProfileDetailsListCard
           heading={'Date of Birth'}

@@ -7,25 +7,25 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useRef} from 'react';
+import React, { useRef } from 'react';
 import Background from '../../Components/Background';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {InputField, InputVariant} from '../../Components/InputField';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {images} from '../../../Utils/ImagePath';
-import {CustomDropdown} from '../../Components/CustomDropdown';
-import {Dropdowndata, GenderList} from '../../Components/Const';
-import {CustomText} from '../../Components/CustomText';
-import {Button, ButtonVariant} from '../../Components/Button';
-import {CustomImage} from '../../Components/CustomImage';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { InputField, InputVariant } from '../../Components/InputField';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { images } from '../../../Utils/ImagePath';
+import { CustomDropdown } from '../../Components/CustomDropdown';
+import { Dropdowndata, GenderList } from '../../Components/Const';
+import { CustomText } from '../../Components/CustomText';
+import { Button, ButtonVariant } from '../../Components/Button';
+import { CustomImage } from '../../Components/CustomImage';
 import ProfilePhotoUploader from '../../Components/ProfilePhotoUploader';
-import {useFormik} from 'formik';
-import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
+import { useFormik } from 'formik';
+import { initialFormValues, Schemas } from '../../../Adapter/Yup/Schemas';
 import {
   createAccountInformationTypes,
   EditProfileType,
@@ -36,22 +36,22 @@ import {
   parseDateString,
   validateDateOfBirth,
 } from '../../../Utils/utilsMethods';
-import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
-import {useMutation} from '@tanstack/react-query';
-import {END_POINTS} from '../../../Utils/constants';
-import {apiServices} from '../../../Adapter/Axios/axiosService';
-import {colorLog} from '../../../Utils/colorLog';
-import {ErrorMethods} from '../../../Utils/ErrorHandler';
-import {errorTypes, NavigationProp} from '../../../Model/Types/types';
-import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
-import {CustomGoogleAutoComplete} from '../../Components/CustomGoogleAutoComplete';
-import {useFetchUserProfile} from '../../../Utils/apiCommonMethods';
-import {useNavigation} from '@react-navigation/native';
+import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
+import { useMutation } from '@tanstack/react-query';
+import { END_POINTS } from '../../../Utils/constants';
+import { apiServices } from '../../../Adapter/Axios/axiosService';
+import { colorLog } from '../../../Utils/colorLog';
+import { ErrorMethods } from '../../../Utils/ErrorHandler';
+import { errorTypes, NavigationProp } from '../../../Model/Types/types';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { CustomGoogleAutoComplete } from '../../Components/CustomGoogleAutoComplete';
+import { useFetchUserProfile } from '../../../Utils/apiCommonMethods';
+import { useNavigation } from '@react-navigation/native';
 
 const EditProfile = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   const styles = StyleSheet.create({});
   const navigation = useNavigation<NavigationProp>();
 
@@ -62,6 +62,9 @@ const EditProfile = () => {
   //Redux
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const token = useAppSelector(state => state.AuthSlice.TOKEN);
+
+
+
 
   //initial state update.
   const buildInitialUserInfoValues = (
@@ -105,7 +108,7 @@ const EditProfile = () => {
       Keyboard.dismiss();
       if (validateDateOfBirth(values.dob)) {
         mutateUserEdit({
-          body: {...values, dob: formatDateOfBirth(values.dob)},
+          body: { ...values, dob: formatDateOfBirth(values.dob) },
           token: token,
         });
       } else {
@@ -115,7 +118,7 @@ const EditProfile = () => {
   });
 
   //Edit user API.
-  const {mutate: mutateUserEdit, isPending: isPendingUserEdit} = useMutation({
+  const { mutate: mutateUserEdit, isPending: isPendingUserEdit } = useMutation({
     mutationKey: [END_POINTS.PROFILE_EDIT],
     mutationFn: async ({
       body,
@@ -137,7 +140,7 @@ const EditProfile = () => {
   });
 
   //Get user.
-  const {mutate: fetchUserProfile, isPending: isFetchingUser} =
+  const { mutate: fetchUserProfile, isPending: isFetchingUser } =
     useFetchUserProfile(async (userDetails: UserType) => {
       navigation.goBack();
     });
@@ -180,7 +183,7 @@ const EditProfile = () => {
 
   const renderInputFields = () => {
     return (
-      <View style={{paddingHorizontal: wp(5)}}>
+      <View style={{ paddingHorizontal: wp(5) }}>
         <ProfilePhotoUploader
           returnUploadedURL={(item: string) => {
             setFieldValue('profile_picture_url', item);
@@ -256,7 +259,7 @@ const EditProfile = () => {
           color={Colors.secondary_003}
         />
         <BlankSpace height={hp(1)} />
-        <View style={{flexDirection: 'row'}}>
+        <View style={{ flexDirection: 'row' }}>
           <InputField
             ref={dayRef}
             maxLength={2}
@@ -375,7 +378,7 @@ const EditProfile = () => {
 
   const renderButton = () => {
     return (
-      <View style={{paddingHorizontal: wp(5)}}>
+      <View style={{ paddingHorizontal: wp(5) }}>
         <Button
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6.9)}
@@ -394,7 +397,7 @@ const EditProfile = () => {
       {renderHeader()}
       <BlankSpace height={hp(1)} />
       <ScrollView
-        contentContainerStyle={{paddingBottom: hp(2)}}
+        contentContainerStyle={{ paddingBottom: hp(2) }}
         showsVerticalScrollIndicator={false}>
         {renderInputFields()}
         <BlankSpace height={hp(4)} />
