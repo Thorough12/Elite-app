@@ -46,6 +46,7 @@ import { UserType } from '../../../Model/Types/AuthTypes';
 import { isCaregiver, returnTheLanguage } from '../../../Utils/utilsMethods';
 import { AsyncStorageController } from '../../../Adapter/AsyncStorage/AsyncStorageController';
 import { ProfileDetailsListCard } from '../../Components/ProfileDetailsListCard';
+import LinearGradientWrapper from '../../../Utils/LinearGradientWrapper';
 
 const ProfileDetails = () => {
   const { wp, hp } = useResponsive();
@@ -143,27 +144,20 @@ const ProfileDetails = () => {
 
   const renderProfileBodySection = () => {
     return (
-      <View style={{ paddingTop: hp(10) }}>
-        <View
-          style={{
-            backgroundColor: Colors.default_001,
-            borderRadius: wp(5),
-            width: '100%',
-            alignSelf: 'center',
-            overflow: 'visible',
-          }}>
-          <View style={styles.profileImageMainView}>
-            <CustomImage
-              source={
-                userDetails?.profile_picture_url != ''
-                  ? { uri: userDetails?.profile_picture_url }
-                  : images.emptyProfile
-              }
-              height={wp(32)}
-              width={wp(32)}
-              style={styles.img}
-            />
-            {/* <TouchableOpacity
+      <View style={{ paddingTop: hp(10), }}>
+
+        <View style={{ position: 'absolute', alignSelf: 'center', zIndex: 90 }}>
+          <CustomImage
+            source={
+              userDetails?.profile_picture_url != ''
+                ? { uri: userDetails?.profile_picture_url }
+                : images.emptyProfile
+            }
+            height={wp(32)}
+            width={wp(32)}
+            style={styles.img}
+          />
+          {/* <TouchableOpacity
               style={styles.cameraView}
               onPress={openImagePicker}>
               <CustomImage
@@ -172,13 +166,26 @@ const ProfileDetails = () => {
                 width={wp(5)}
               />
             </TouchableOpacity> */}
-          </View>
+        </View>
+        <LinearGradientWrapper
+          colors={['#8855D8', '#B78AFE']}
+          style={{
+
+            borderRadius: wp(5),
+            width: '100%',
+            alignSelf: 'center',
+            padding: wp(10),
+            paddingTop: hp(10)
+
+
+          }}>
+
           <CustomText
             text={userDetails.full_name}
             fontFamily={FontsVariant.FigtreeBold}
             fontSize={textSize.medium_3x}
             color={Colors.secondary_001}
-            style={{ textAlign: 'center', bottom: hp(6) }}
+            style={{ textAlign: 'center', marginBottom: isCaregiver(userDetails?.role) ? hp(0.5) : hp(0.5) }}
           />
 
           {isCaregiver(userDetails?.role) && (
@@ -188,7 +195,7 @@ const ProfileDetails = () => {
                 fontFamily={FontsVariant.FigtreeSemiBold}
                 fontSize={textSize.small_1x}
                 color={Colors.secondary_001}
-                style={{ textAlign: 'center', bottom: hp(5) }}
+                style={{ textAlign: 'center', marginBottom: hp(0.5) }}
               />
               <View
                 style={{
@@ -197,7 +204,7 @@ const ProfileDetails = () => {
                   height: wp(10),
                   alignItems: 'center',
                   justifyContent: 'center',
-                  bottom: hp(4),
+
                   alignSelf: 'center',
                   borderRadius: wp(3),
                   borderWidth: wp(0.8),
@@ -223,7 +230,7 @@ const ProfileDetails = () => {
               // width: wp(60),
               borderRadius: wp(8),
               alignSelf: 'center',
-              bottom: hp(4),
+
               flexDirection: 'row',
               alignItems: 'center',
             }}>
@@ -254,7 +261,7 @@ const ProfileDetails = () => {
             />
             <BlankSpace width={wp(2)} />
           </View>
-        </View>
+        </LinearGradientWrapper>
       </View>
     );
   };
@@ -262,7 +269,7 @@ const ProfileDetails = () => {
     return (
       <View
         style={{
-          backgroundColor: Colors.secondary_007,
+          backgroundColor: Colors.secondary_060,
           width: wp(90),
           borderRadius: wp(5),
           borderWidth: wp(0.3),
@@ -299,7 +306,7 @@ const ProfileDetails = () => {
       <>
         <View
           style={{
-            backgroundColor: Colors.secondary_007,
+            backgroundColor: Colors.secondary_060,
             width: wp(90),
             // height: wp(230),
             borderRadius: wp(5),
