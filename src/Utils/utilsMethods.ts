@@ -10,6 +10,7 @@ import {LanguageSelectionData} from '../View/Components/Const';
 import moment from 'moment';
 import { ScheduleDaysMap } from '../Types/Schedule';
 import { ScheduleDay } from '../Types/AppointmentSchedule';
+import { CarePlan } from '../Types/CommonTypes';
 
 // Function to check if the year is a leap year
 const isLeapYear = (year: number) => {
@@ -177,6 +178,40 @@ export const convertToScheduleDaysMap = (schedules: ScheduleDay[]): ScheduleDays
 
   return result;
 };
+
+
+export const getCarePlanSchedule = (carePlan: CarePlan): string => {
+  const dayMapping: Record<string, string> = {
+    is_monday: "Monday",
+    is_tuesday: "Tuesday",
+    is_wednesday: "Wednesday",
+    is_thursday: "Thursday",
+    is_friday: "Friday",
+    is_saturday: "Saturday",
+    is_sunday: "Sunday",
+  };
+
+  const selectedDays = Object.entries(dayMapping)
+    .filter(([key]) => carePlan[key as keyof CarePlan] === "Yes")
+    .map(([_, day]) => day);
+
+  if (selectedDays.length === 7) {
+    return "Daily";
+  }
+
+  if (selectedDays.length === 0) {
+    return "No Scheduled Days";
+  }
+
+  // Join with comma and '&' for last element
+  if (selectedDays.length === 1) {
+    return selectedDays[0];
+  }
+
+  const lastDay = selectedDays.pop();
+  return `${selectedDays.join(", ")} & ${lastDay}`;
+};
+
 
 
 

@@ -17,8 +17,15 @@ import { Screens } from '../../../Adapter/Navigation/screenTypes';
 import { Schedule } from '../../../Types/AppointmentSchedule';
 import { convertToScheduleDaysMap, formatDate, formatToAmPm } from '../../../Utils/utilsMethods';
 import { RescheduleRequest } from '../../../Types/Schedule';
+import { images } from '../../../Utils/ImagePath';
 
-const UpcomingSiftCard = ({ cardWidth, item,mainContainerStyle,setShowCancelModal }: { cardWidth: number, item: Schedule,mainContainerStyle?: StyleProp<ViewStyle>,setShowCancelModal?: (val: {status: boolean, body:RescheduleRequest, schedule_id: string}) => void }) => {
+const UpcomingSiftCard = ({
+  cardWidth, item, mainContainerStyle, setShowCancelModal, onPress }:
+  {
+    cardWidth: number, item: Schedule,
+    mainContainerStyle?: StyleProp<ViewStyle>,
+    setShowCancelModal?: (val: { status: boolean, body: RescheduleRequest, schedule_id: string }) => void, onPress?: () => void
+  }) => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
@@ -27,12 +34,15 @@ const UpcomingSiftCard = ({ cardWidth, item,mainContainerStyle,setShowCancelModa
   return (
     <TouchableOpacity
       activeOpacity={0.8}
-      onPress={() => { navigation.navigate(Screens.PatientDetails) }}
-      style={[styles.cardContainer, { width: cardWidth },mainContainerStyle]}>
+      // onPress={() => { navigation.navigate(Screens.PatientDetails) }}
+      onPress={() => onPress?.()}
+      style={[styles.cardContainer, { width: cardWidth }, mainContainerStyle]}>
       <View style={styles.profileSection}>
         <View style={styles.profileRow}>
           <CustomImage
-            source={require('../../../Assets/Images/staticuser.png')}
+            source={ item?.client_photo != '' && item?.client_photo != null
+              ? { uri: item?.client_photo }
+              : images.emptyProfile}
             height={wp(13.3)}
             width={wp(13.3)}
             resizeMode="contain"
@@ -49,48 +59,48 @@ const UpcomingSiftCard = ({ cardWidth, item,mainContainerStyle,setShowCancelModa
       </View>
 
       {item?.schedule_days?.length > 0 ?
-     <View style={styles.dateTimeContainer}>
-        <View style={styles.dateRow}>
-          <CustomImage
-            source={require('../../../Assets/Images/calender.png')}
-            height={wp(5.5)}
-            width={wp(5.5)}
-            resizeMode="contain"
-          />
-          <BlankSpace width={wp(2)} />
-          <CustomText
-            text={formatDate(item?.schedule_days[0]?.date)}
-            fontSize={textSize.small_3x}
-            fontFamily={FontsVariant.FigtreeRegular}
-            color={Colors.secondary_004}
-          />
-        </View>
+        <View style={styles.dateTimeContainer}>
+          <View style={styles.dateRow}>
+            <CustomImage
+              source={require('../../../Assets/Images/calender.png')}
+              height={wp(5.5)}
+              width={wp(5.5)}
+              resizeMode="contain"
+            />
+            <BlankSpace width={wp(2)} />
+            <CustomText
+              text={formatDate(item?.schedule_days[0]?.date)}
+              fontSize={textSize.small_3x}
+              fontFamily={FontsVariant.FigtreeRegular}
+              color={Colors.secondary_004}
+            />
+          </View>
 
-        <View style={styles.timeRow}>
-          <CustomImage
-            source={require('../../../Assets/Images/clock.png')}
-            height={wp(5.5)}
-            width={wp(5.5)}
-            resizeMode="contain"
-          />
-          <BlankSpace width={wp(2)} />
+          <View style={styles.timeRow}>
+            <CustomImage
+              source={require('../../../Assets/Images/clock.png')}
+              height={wp(5.5)}
+              width={wp(5.5)}
+              resizeMode="contain"
+            />
+            <BlankSpace width={wp(2)} />
+            <CustomText
+              text={formatToAmPm(item?.schedule_days[0]?.start_time)}
+              fontSize={textSize.small_3x}
+              fontFamily={FontsVariant.FigtreeRegular}
+              color={Colors.secondary_004}
+            />
+          </View>
+        </View> :
+        <View style={[styles.dateTimeContainer, { justifyContent: 'center' }]}>
           <CustomText
-            text={formatToAmPm(item?.schedule_days[0]?.start_time)}
+            text="No schedule available"
             fontSize={textSize.small_3x}
             fontFamily={FontsVariant.FigtreeRegular}
             color={Colors.secondary_004}
+            style={{ alignSelf: 'center', }}
           />
-        </View>
-      </View> :
-      <View style={[styles.dateTimeContainer, {justifyContent: 'center'}]}>
-        <CustomText
-          text="No schedule available"
-          fontSize={textSize.small_3x}
-          fontFamily={FontsVariant.FigtreeRegular}
-          color={Colors.secondary_004}
-         style={{alignSelf: 'center', }}
-        />
-      </View>} 
+        </View>}
 
       <View style={styles.locationRow}>
         <CustomImage
@@ -107,7 +117,7 @@ const UpcomingSiftCard = ({ cardWidth, item,mainContainerStyle,setShowCancelModa
           color={Colors.secondary_004}
           numberOfLines={1}
           ellipsizeMode="tail"
-          style={{width: '90%'}}
+          style={{ width: '90%' }}
         />
       </View>
 
@@ -123,12 +133,14 @@ const UpcomingSiftCard = ({ cardWidth, item,mainContainerStyle,setShowCancelModa
           title="Cancel"
           isButtonDisabled={false}
           variant={ButtonVariant.defaultBackground}
-          onPress={() => setShowCancelModal?.({status:true ,body:{
-            start_date: item?.schedule_days[0]?.date,
-            end_date: item?.schedule_days[0]?.date,
-            schedule_days: convertToScheduleDaysMap(item?.schedule_days),
-            schedule_status: 'Reject',
-          }, schedule_id: item?.id })} 
+          onPress={() => setShowCancelModal?.({
+            status: true, body: {
+              start_date: item?.schedule_days[0]?.date,
+              end_date: item?.schedule_days[0]?.date,
+              schedule_days: convertToScheduleDaysMap(item?.schedule_days),
+              schedule_status: 'Reject',
+            }, schedule_id: item?.id
+          })}
         />
       </View>
     </TouchableOpacity>

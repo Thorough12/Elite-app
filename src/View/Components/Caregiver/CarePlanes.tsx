@@ -15,6 +15,8 @@ import RoundCheckBox from '../RoundCheckBox';
 import {BlankSpace} from '../BlankSpace';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {ColorObject} from '../../../Model/Color/ColorName';
+import { CarePlan } from '../../../Types/CommonTypes';
+import { getCarePlanSchedule } from '../../../Utils/utilsMethods';
 
 const data = [
   {id: 1, title: 'Bathing & Grooming', day: 'Monday & Friday'},
@@ -26,10 +28,12 @@ const data = [
   {id: 7, title: 'Bathing & Grooming', day: 'Monday & Friday'},
 ];
 
-const CarePlans = ({disable = false}: {disable?: boolean}) => {
+const CarePlans = ({disable = false, plans}: {disable?: boolean, plans?: CarePlan[]}) => {
   const Colors = useColor();
   const {wp, hp} = useResponsive();
   const styles = makeStyleSheet(Colors, wp, hp);
+ 
+
   return (
     <View style={styles.cardWrapper}>
       <View style={styles.cardHeader}>
@@ -43,11 +47,11 @@ const CarePlans = ({disable = false}: {disable?: boolean}) => {
 
       <View style={styles.cardBody}>
         <FlatList
-          data={data}
+          data={plans}
           keyExtractor={item => item.id.toString()}
           numColumns={2}
           showsVerticalScrollIndicator={false}
-          renderItem={({item}) => (
+          renderItem={({item}: {item: CarePlan}) => (
             <TouchableOpacity style={styles.cardItem}>
               {!disable && (
                 <RoundCheckBox
@@ -60,14 +64,14 @@ const CarePlans = ({disable = false}: {disable?: boolean}) => {
                 {disable && <View style={styles.dot} />}
                 <View>
                   <CustomText
-                    text={item.title}
+                    text={item.care_plan}
                     fontFamily={FontsVariant.FigtreeRegular}
                     fontSize={textSize.small_2x}
                     color={Colors.secondary_006}
                   />
                   <BlankSpace height={hp(0.5)} />
                   <CustomText
-                    text={item.day}
+                    text={getCarePlanSchedule(item)}
                     fontFamily={FontsVariant.FigtreeRegular}
                     fontSize={textSize.extraSmall_4x}
                     color={Colors.secondary_004}

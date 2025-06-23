@@ -31,7 +31,7 @@ import { Schedule } from '../../../../Types/AppointmentSchedule';
 import ConfirmScheduleModal from './ConfirmScheduleModal';
 import { RescheduleRequest } from '../../../../Types/Schedule';
 import { colorLog } from '../../../../Utils/colorLog';
-import { filterNewAppointment, rejectNewAppointment } from '../../../../Model/Appointment/appointmentSlice';
+import { filterNewAppointment, rejectNewAppointment, rejectUpcomingAppointment, setAppointmentDetails, setAppointmentId } from '../../../../Model/Appointment/appointmentSlice';
 import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import RejectScheduleModal from './RejectScheduleModal';
 
@@ -216,6 +216,11 @@ export const HomeScreen = () => {
                   data={pendingAppointment.slice(0, 4)}
                   renderItem={({ item }: { item: Schedule }) => (
                     <AppointmentCard
+                      onPress={() => {
+                     
+                        dispatch(setAppointmentId(item.id))
+                        navigation.navigate(Screens.PatientDetails)
+                      }}
                       mainContainerStyle={{ marginRight: 15 }}
                       item={item}
                       cardWidth={wp(80)}
@@ -250,11 +255,15 @@ export const HomeScreen = () => {
                   data={upcomingAppointment?.slice(0, 4)}
                   renderItem={({ item }: { item: any }) => (
                     <UpcomingSiftCard
+                      onPress={() => {
+                        dispatch(setAppointmentId(item.id))
+                        navigation.navigate(Screens.PatientDetails)
+                      }}
                       mainContainerStyle={{ marginRight: 15 }}
                       item={item}
                       cardWidth={wp(80)}
                       setShowCancelModal={(val) => setShowRejectModal(val)}
-                      />
+                    />
                   )}
                   itemWidth={wp(80)}
                 />
@@ -305,10 +314,10 @@ export const HomeScreen = () => {
       <RejectScheduleModal
         isLoading={isAcceptingOrRejecting}
         visible={showRejectModal?.status ?? false}
-        onClose={() => 
-        {  
+        onClose={() => {
           Keyboard.dismiss();
-          setShowRejectModal({ status: false, body: {}, schedule_id: '' })}}
+          setShowRejectModal({ status: false, body: {}, schedule_id: '' })
+        }}
         onReject={(reason) => {
           if (showRejectModal && showRejectModal.schedule_id && showRejectModal.body) {
             scheduleAcceptOrReject({
@@ -318,6 +327,7 @@ export const HomeScreen = () => {
               colorLog.green(res);
               setShowRejectModal({ status: false, body: {}, schedule_id: '' });
               dispatch(rejectNewAppointment(showRejectModal.schedule_id));
+              dispatch(rejectUpcomingAppointment(showRejectModal.schedule_id));
             }).catch((err) => {
               colorLog.red(err);
             });

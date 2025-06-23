@@ -18,6 +18,8 @@ export interface ScheduleDay {
     page: number | null;
     page_size: number | null;
     address: string;
+    caregiver_photo: string;
+    client_photo: string;
   }
   
   export interface Pagination {
@@ -43,4 +45,45 @@ export interface ScheduleDay {
     NEW_APPOINTMENT: Schedule[];
     UPCOMING_APPOINTMENT: Schedule[];
     ONGOING_APPOINTMENT: Schedule[];
+    APPOINTMENT_DETAILS: ScheduleDetailsStateType;
+    APPOINTMENT_ID: string;
+}
+
+export interface ScheduleDetails {
+  id: string;
+  caregiver_name: string;
+  caregiver_photo: string | null;
+  client_name: string;
+  client_photo: string | null;
+  residence_status: string;
+  service_type: string;
+  start_date: string;
+  end_date: string;
+  address: string;
+  state: string;
+  city: string;
+  zipcode: string;
+  country: string;
+  lat: number;
+  lon: number;
+  status: string;
+  schedule_days: ScheduleDay[];
+  schedule_days_total: number;
+  page: number;
+  page_size: number;
+  caregiver_phone: string;
+  client_phone: string;
+  caregiver_rate_per_hour: string;
+  special_notes: string;
+}
+
+export interface ScheduleDetailsResponse {
+  success: boolean;
+  message: string;
+  data: ScheduleDetailsStateType;
+}
+
+export interface ScheduleDetailsStateType {
+  schedule: ScheduleDetails;
+  care_plan: any[];
 }

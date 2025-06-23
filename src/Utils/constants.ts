@@ -12,27 +12,45 @@ export const END_POINTS = {
   RESET_PASS: '/auth/resetpassword',
   CHANGE_PASSWORD: '/profile/change-password',
   DELETE_ACCOUNT: '/profile/delete-account',
-  REFRESH_TOKEN:'/auth/token-refresh',
-  GET_USER:'/profile/view-profile',
-  FILE_UPLOAD:'/core/upload-file',
-  PROFILE_EDIT:'/profile/edit-profile',
+  REFRESH_TOKEN: '/auth/token-refresh',
+  GET_USER: '/profile/view-profile',
+  FILE_UPLOAD: '/core/upload-file',
+  PROFILE_EDIT: '/profile/edit-profile',
   // for reset pass// http://127.0.0.1:8000/api/v1/auth/resetpassword
 
 
-  RESCHEDULE_APPOINTMENT:'/agency/view-schedule/reschedule',
-  ON_GOING_APPOINTMENT:'/agency/view-schedule/ongoing',
-  PENDING_APPOINTMENT:'/agency/view-schedule/pending',
-  UPCOMING_APPOINTMENT:'/agency/view-schedule/accept',
-  REJECT_APPOINTMENT:'/agency/view-schedule/reject',
-  FINISHED_APPOINTMENT:'/agency/view-schedule/finished',
+  RESCHEDULE_APPOINTMENT: '/agency/view-schedule/reschedule',
+  ON_GOING_APPOINTMENT: '/agency/view-schedule/ongoing',
+  PENDING_APPOINTMENT: '/agency/view-schedule/pending',
+  UPCOMING_APPOINTMENT: '/agency/view-schedule/accept',
+  REJECT_APPOINTMENT: '/agency/view-schedule/reject',
+  FINISHED_APPOINTMENT: '/agency/view-schedule/finished',
 
-  CHANGE_SCHEDULE:'/agency/change-schedule/',
+  CHANGE_SCHEDULE: '/agency/change-schedule/',
+  APPOINTMENT_DETAILS: '/agency/view-schedule-detail/',
+  CHANGE_RESCHEDULE_STATUS: '/agency/change-residence-status',
 
 };
 
-export const USER_TYPE = [
-  {label: 'Patient', value: 'client'},
-  {label: 'For Caregiver', value: 'caregiver'},
+
+export const RESCHEDULE_STATUS = [
+  { label: 'Hospitalized', value: 'Hospitalized' },
+  { label: 'Home', value: 'Home' },
 ];
+
+export const USER_TYPE = [
+  { label: 'Patient', value: 'client' },
+  { label: 'For Caregiver', value: 'caregiver' },
+];
+
+export const ScheduleStatus = {
+  ACCEPT: "Accept",
+  REJECT: "Reject",
+  RESCHEDULE: "Reschedule",
+  PENDING: "Pending",
+  ONGOING: "Ongoing",
+  FINISHED: "Finished",
+  MISSED: "Missed"
+}
 
 

@@ -18,6 +18,7 @@ import {Screens} from '../../../Adapter/Navigation/screenTypes';
 import { Schedule } from '../../../Types/AppointmentSchedule';
 import { convertToScheduleDaysMap, formatDate, formatToAmPm } from '../../../Utils/utilsMethods';
 import { RescheduleRequest } from '../../../Types/Schedule';
+import { images } from '../../../Utils/ImagePath';
 
 type AppointmentCardProps = {
   cardWidth?: number;
@@ -25,7 +26,7 @@ type AppointmentCardProps = {
   item: Schedule;
   mainContainerStyle?: StyleProp<ViewStyle>;
   setShowRejectModal?: (val: {status: boolean, body:RescheduleRequest, schedule_id: string}) => void;
-
+  onPress?: () => void;
 };
 
 const AppointmentCard = ({
@@ -33,7 +34,8 @@ const AppointmentCard = ({
   setShowConfirmModal,
   item,
   mainContainerStyle,
-  setShowRejectModal
+  setShowRejectModal,
+  onPress
 }: AppointmentCardProps) => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
@@ -43,14 +45,14 @@ const AppointmentCard = ({
   return (
     <TouchableOpacity
       activeOpacity={0.8}
-      onPress={() => {
-        navigation.navigate(Screens.PatientDetails);
-      }}
+      onPress={() => onPress?.()}
       style={[styles.cardContainer, {width: cardWidth,},mainContainerStyle]}>
       <View style={styles.profileSection}>
         <View style={styles.profileRow}>
           <CustomImage
-            source={require('../../../Assets/Images/staticuser.png')}
+            source={ item?.client_photo != '' && item?.client_photo != null
+              ? { uri: item?.client_photo }
+              : images.emptyProfile}
             height={wp(13.3)}
             width={wp(13.3)}
             resizeMode="contain"
