@@ -29,6 +29,7 @@ type CommonHeaderPropType = {
   hideChatIcon?: boolean;
 };
 
+// SOUGATA SET NAME ACCORDING TO USER TYPE
 const DashboardHeader: React.FC<CommonHeaderPropType> = ({
   userName = 'Jane Deo',
   isSearch,
@@ -144,7 +145,7 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                 source={
                   userDetails?.profile_picture_url != ''
                     ? { uri: userDetails?.profile_picture_url }
-                    : require('../../Assets/Images/user.png')
+                    : images.emptyProfile
                 }
                 resizeMode="cover"
                 height={hp(7.5)}

@@ -1,31 +1,30 @@
-import {ActivityIndicator, Alert, TouchableOpacity, View} from 'react-native';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
-import {useColor} from '../../Model/Color/useColor';
-import {CustomImage} from './CustomImage';
-import {images} from '../../Utils/ImagePath';
+import { ActivityIndicator, Alert, TouchableOpacity, View } from 'react-native';
+import { useResponsive } from '../../Controller/Styles/useResponsive';
+import { useColor } from '../../Model/Color/useColor';
+import { CustomImage } from './CustomImage';
+import { images } from '../../Utils/ImagePath';
 import {
   CameraOptions,
   ImageLibraryOptions,
   launchCamera,
   launchImageLibrary,
 } from 'react-native-image-picker';
-import {permission} from '../../Utils/Permissions';
-import {useCallback, useState} from 'react';
-import {colorLog} from '../../Utils/colorLog';
-import {errorTypes} from '../../Model/Types/types';
-import {ErrorMethods} from '../../Utils/ErrorHandler';
-import {useMutation} from '@tanstack/react-query';
-import {apiServices} from '../../Adapter/Axios/axiosService';
-import {END_POINTS} from '../../Utils/constants';
-import {useAppSelector} from '../../Adapter/Redux/Store/useAppSelector';
-import { UserType } from '../../Types/AuthTypes';
+import { permission } from '../../Utils/Permissions';
+import { useCallback, useState } from 'react';
+import { colorLog } from '../../Utils/colorLog';
+import { errorTypes } from '../../Model/Types/types';
+import { ErrorMethods } from '../../Utils/ErrorHandler';
+import { useMutation } from '@tanstack/react-query';
+import { apiServices } from '../../Adapter/Axios/axiosService';
+import { END_POINTS } from '../../Utils/constants';
+import { useAppSelector } from '../../Adapter/Redux/Store/useAppSelector';
 
 const ProfilePhotoUploader = ({
   returnUploadedURL,
 }: {
   returnUploadedURL: (url: string) => void;
 }) => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
 
   //Redux
@@ -34,10 +33,10 @@ const ProfilePhotoUploader = ({
 
   const [image, setImages] = useState<any>(
     userDetails?.profile_picture_url != ''
-      ? {uri: userDetails?.profile_picture_url}
+      ? { uri: userDetails?.profile_picture_url }
       : require('../../Assets/Images/user.png'),
   );
- 
+
   const openImagePicker = () => {
     Alert.alert(
       'Select Photo',
@@ -60,7 +59,7 @@ const ProfilePhotoUploader = ({
           style: 'cancel',
         },
       ],
-      {cancelable: true}, // Allows dismissing the alert by tapping outside
+      { cancelable: true }, // Allows dismissing the alert by tapping outside
     );
   };
 
@@ -133,10 +132,10 @@ const ProfilePhotoUploader = ({
       type: data.type,
     });
 
-    mutate({body: formData, token: token});
+    mutate({ body: formData, token: token });
   };
 
-  const {mutate, isPending} = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationKey: [END_POINTS.FILE_UPLOAD],
     mutationFn: async ({
       body,
@@ -157,7 +156,7 @@ const ProfilePhotoUploader = ({
     },
     onSuccess: (data: any) => {
       colorLog.green(data.data);
-      setImages({uri: data.data?.image_url});
+      setImages({ uri: data.data?.image_url });
       returnUploadedURL(data.data?.image_url);
     },
     onError: (error: errorTypes) => {
@@ -182,7 +181,7 @@ const ProfilePhotoUploader = ({
         alignItems: 'center',
       }}>
       <CustomImage
-        source={image}
+        source={images.emptyProfile}
         height={wp(32)}
         width={wp(32)}
         style={{

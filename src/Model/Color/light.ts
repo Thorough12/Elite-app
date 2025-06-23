@@ -57,5 +57,8 @@ export const light: ColorObject = {
   [ColorName.secondary_053]: 'rgba(35, 33, 37, 0.21)',
   [ColorName.secondary_054]: "#8F9BB2",
   [ColorName.secondary_055]: "#FF0000",
-  [ColorName.secondary_056]: "#9667E0"
+  [ColorName.secondary_056]: "#9667E0",
+  [ColorName.secondary_057]: 'rgba(150, 103, 224, 0.05)',
+  [ColorName.secondary_058]: "#9667E040",
+  [ColorName.secondary_059]: "#9667E033",
 };
