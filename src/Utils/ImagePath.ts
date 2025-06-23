@@ -144,5 +144,5 @@ export const images = {
   e: require('../Assets/Images/e.png') as ImageRequireSource,
   editpen: require('../Assets/Images/editpen.png') as ImageRequireSource,
   shadowAlert: require('../Assets/Images/shadowAlert.png') as ImageRequireSource,
-
+  emptyProfile: require('../Assets/Images/emptyProfile.png') as ImageRequireSource,
 };
