@@ -146,4 +146,5 @@ export const images = {
   shadowAlert: require('../Assets/Images/shadowAlert.png') as ImageRequireSource,
   emptyProfile: require('../Assets/Images/emptyProfile.png') as ImageRequireSource,
   defultPlaceholder: require('../Assets/Images/profile_placeholder.png') as ImageRequireSource,
+  emergencyShadowIcon: require('../Assets/Images/emergencyShadowIcon.png') as ImageRequireSource,
 };

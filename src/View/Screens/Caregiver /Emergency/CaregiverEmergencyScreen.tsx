@@ -13,6 +13,7 @@ import { ColorObject } from '../../../../Model/Color/ColorName';
 import { Button, ButtonVariant } from '../../../Components/Button';
 import { SizeType, useSize } from '../../../../Utils/useSize';
 import { images } from '../../../../Utils/ImagePath';
+import LinearGradientWrapper from '../../../../Utils/LinearGradientWrapper';
 // import { Image } from 'react-native-reanimated/lib/typescript/Animated';
 
 const CaregiverEmergencyScreen = () => {
@@ -33,117 +34,141 @@ const CaregiverEmergencyScreen = () => {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}>
 
-        <View style={styles.emergencyIconWrapper}>
-          <CustomImage
-            source={images.siren}
-            height={wp(12)}
-            width={wp(12)}
-            resizeMode="contain"
-            onPress={() => { }}
-          />
-        </View>
 
-        <BlankSpace height={hp(9.4)} />
+        <CustomImage
+          source={images.emergencyShadowIcon}
+          height={wp(40)}
+          width={wp(40)}
+          resizeMode="stretch"
+          onPress={() => { }}
+        />
 
-        <LinearGradient
-          colors={[Colors.secondary_031, Colors.secondary_032]}
-          style={styles.gradientContainer}>
-          <CustomImage
-            source={require('../../../../Assets/Images/staticuser.png')}
-            height={hp(9.4)}
-            width={hp(9.4)}
-            resizeMode="cover"
-            onPress={() => { }}
-            style={styles.userImage}
-            containerStyle={styles.userImageContainer}
-          />
-          <BlankSpace height={hp(6)} />
 
-          <CustomText
-            text="Denim Zain"
-            fontSize={textSize.small_4x}
-            fontFamily={FontsVariant.FigtreeMedium}
-            color={Colors.secondary_001}
-          />
 
-          <BlankSpace height={hp(1.5)} />
+        <View style={{ paddingTop: hp(10) }}>
 
-          <View style={styles.rowWrapper}>
-            <CustomText
-              text="Service Type:"
-              fontSize={textSize.small_4x}
-              fontFamily={FontsVariant.FigtreeMedium}
-              color={Colors.secondary_001}
+          <View style={{ position: 'absolute', alignSelf: 'center', zIndex: 90 }}>
+            <CustomImage
+              source={images.emptyProfile}
+              height={hp(9.4)}
+              width={hp(9.4)}
+              resizeMode="cover"
+              onPress={() => { }}
+              style={{ position: 'absolute', top: 40, }}
             />
-            <BlankSpace width={wp(2)} />
-            <CustomText
-              text="Home Therapy"
-              fontSize={textSize.small_4x}
-              fontFamily={FontsVariant.FigtreeMedium}
-              color={Colors.secondary_001}
-            />
+            {/* <TouchableOpacity
+              style={styles.cameraView}
+              onPress={openImagePicker}>
+              <CustomImage
+                source={images.camera}
+                height={wp(5)}
+                width={wp(5)}
+              />
+            </TouchableOpacity> */}
           </View>
 
-          <BlankSpace height={hp(1.5)} />
 
-          <View style={styles.dateTimeContainer}>
-            <View style={styles.dateRow}>
-              <CustomImage
-                source={require('../../../../Assets/Images/fill_calender_white.png')}
-                height={wp(5.5)}
-                width={wp(5.5)}
-                resizeMode="contain"
+
+
+          <LinearGradientWrapper
+            colors={[Colors.secondary_031, Colors.secondary_032]}
+            style={{
+              borderRadius: wp(5),
+              padding: wp(5), alignItems: 'center'
+            }}>
+
+
+
+            <BlankSpace height={hp(6)} />
+
+            <CustomText
+              text="Denim Zain"
+              fontSize={textSize.small_4x}
+              fontFamily={FontsVariant.FigtreeBold}
+              color={Colors.secondary_001}
+            />
+
+            <BlankSpace height={hp(1.5)} />
+
+            <View style={styles.rowWrapper}>
+              <CustomText
+                text="Service Type:"
+                fontSize={textSize.small_4x}
+                fontFamily={FontsVariant.FigtreeMedium}
+                color={Colors.secondary_001}
               />
               <BlankSpace width={wp(2)} />
               <CustomText
-                text="23rd Mar, 2025"
-                fontSize={textSize.small_3x}
-                fontFamily={FontsVariant.FigtreeRegular}
+                text="Home Therapy"
+                fontSize={textSize.small_4x}
+                fontFamily={FontsVariant.FigtreeBold}
                 color={Colors.secondary_001}
               />
             </View>
 
-            <View style={styles.timeRow}>
-              {/* <CustomImage
+            <BlankSpace height={hp(1.5)} />
+
+            <View style={styles.dateTimeContainer}>
+              <View style={styles.dateRow}>
+                <CustomImage
+                  source={require('../../../../Assets/Images/fill_calender_white.png')}
+                  height={wp(5.5)}
+                  width={wp(5.5)}
+                  resizeMode="contain"
+                />
+                <BlankSpace width={wp(2)} />
+                <CustomText
+                  text="23rd Mar, 2025"
+                  fontSize={textSize.small_3x}
+                  fontFamily={FontsVariant.FigtreeRegular}
+                  color={Colors.secondary_001}
+                />
+              </View>
+
+              <View style={styles.timeRow}>
+                {/* <CustomImage
                 source={require('../../../../Assets/Images/clock.png')}
                 height={wp(5.5)}
                 width={wp(5.5)}
                 resizeMode="contain"
               tintColor={Colors.secondary_001}
               /> */}
-              <Image
-                source={require('../../../../Assets/Images/clock.png')}
-                style={{
-                  height: wp(5.5),
-                  width: wp(5.5),
-                }}
-                resizeMode="contain"
-                tintColor={Colors.secondary_001}
-              />
-              <BlankSpace width={wp(2)} />
-              <CustomText
-                text="2:00 PM"
-                fontSize={textSize.small_3x}
-                fontFamily={FontsVariant.FigtreeRegular}
-                color={Colors.secondary_001}
-              />
+                <Image
+                  source={require('../../../../Assets/Images/clock.png')}
+                  style={{
+                    height: wp(5.5),
+                    width: wp(5.5),
+                  }}
+                  resizeMode="contain"
+                  tintColor={Colors.secondary_001}
+                />
+                <BlankSpace width={wp(2)} />
+                <CustomText
+                  text="2:00 PM"
+                  fontSize={textSize.small_3x}
+                  fontFamily={FontsVariant.FigtreeRegular}
+                  color={Colors.secondary_001}
+                />
+              </View>
             </View>
-          </View>
 
-          <BlankSpace height={hp(1.5)} />
+            <BlankSpace height={hp(1.5)} />
 
-          <Button
-            titleSize={getSize(SizeType.small_4x)}
-            height={hp(6.2)}
-            width={wp(82)}
-            isButtonDisabled={false}
-            title={'Accept'}
-            variant={ButtonVariant.whiteBackground}
-            onPress={() => { }}
-          />
+            <Button
+              titleSize={getSize(SizeType.small_4x)}
+              height={hp(6.2)}
+              width={wp(82)}
+              isButtonDisabled={false}
+              title={'Accept'}
+              variant={ButtonVariant.whiteBackground}
+              onPress={() => { }}
+            />
 
-          <BlankSpace height={hp(2)} />
-        </LinearGradient>
+            <BlankSpace height={hp(2)} />
+          </LinearGradientWrapper>
+
+
+        </View>
 
         <BlankSpace height={hp(2)} />
 
@@ -192,10 +217,9 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
     emergencyIconWrapper: {
       alignItems: 'center',
       justifyContent: 'center',
-      height: 90,
-      width: 90,
-      borderRadius: 45,
-      backgroundColor: '#fff',
+      height: wp(25),
+      width: wp(25),
+      padding: wp(2),
       shadowColor: 'rgba(180, 146, 234, 0.9)',
       shadowOffset: { width: 0, height: 4 },
       shadowOpacity: 1,

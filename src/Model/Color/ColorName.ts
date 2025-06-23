@@ -64,6 +64,7 @@ export enum ColorName {
   secondary_062 = 'secondary_062',
   secondary_063 = 'secondary_063',
   secondary_064 = 'secondary_064',
+  secondary_065 = 'secondary_065',
 
 }
 

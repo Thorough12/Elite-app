@@ -34,7 +34,7 @@ const ProfilePhotoUploader = ({
   const [image, setImages] = useState<any>(
     userDetails?.profile_picture_url != ''
       ? { uri: userDetails?.profile_picture_url }
-      : require('../../Assets/Images/user.png'),
+      : images.emptyProfile,
   );
 
   const openImagePicker = () => {
@@ -65,6 +65,10 @@ const ProfilePhotoUploader = ({
 
   const onImageGalleryClick = useCallback(async () => {
     const isGalleryPermitted = await permission.getGalleryPermission();
+
+    console.log('isGalleryPermitted', isGalleryPermitted);
+
+
 
     if (!isGalleryPermitted) return;
     setTimeout(() => {
@@ -181,7 +185,7 @@ const ProfilePhotoUploader = ({
         alignItems: 'center',
       }}>
       <CustomImage
-        source={images.emptyProfile}
+        source={image}
         height={wp(32)}
         width={wp(32)}
         style={{

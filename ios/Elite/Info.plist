@@ -35,12 +35,14 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	  <key>NSPhotoLibraryUsageDescription</key>
   <string>We need access to your photo library to upload photos</string>
-  <key>NSPhotoLibraryAddUsageDescription</key>
-  <string>We need access to your photo library to upload photos</string>
+  <!-- <key>NSPhotoLibraryAddUsageDescription</key>
+  <string>We need access to your photo library to upload photos</string> -->
     <key>NSCameraUsageDescription</key>
   <string>We need access to your camera to upload photos</string>
   <key>NSMicrophoneUsageDescription</key>
   <string>We need access to your microphone to upload photos</string>
+  <key>NSAppleMusicUsageDescription</key>
+  <string>We need access to your Apple Music to upload photos</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>

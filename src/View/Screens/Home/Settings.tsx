@@ -57,34 +57,32 @@ const Settings = ({ navigation }: Props): JSX.Element => {
     mainContainer: {
       backgroundColor: Colors.secondary_057,
       width: wp(44),
-      height: wp(30),
+      height: wp(35),
       borderRadius: wp(8),
       borderWidth: wp(0.2),
       borderColor: Colors.secondary_058,
       borderBottomWidth: wp(0.7),
-      alignItems: 'center',
       // elevation: 8, elevation is not working properly on android
       shadowColor: Colors.secondary_059,
 
     },
     iconCircle: {
-      position: 'absolute',
-      top: wp(3),
-      left: wp(3),
+
+
+
       backgroundColor: '#F0E7FF',
       borderRadius: wp(50),
       width: wp(13),
       height: wp(13),
-      borderWidth: wp(0.3),
-      borderColor: '#9667E01A',
-      elevation: 2,
-      shadowColor: Colors.secondary_016,
+
+
+
       justifyContent: 'center',
       alignItems: 'center',
     },
     itemText: {
       textAlign: 'center',
-      marginTop: wp(10),
+
       flexDirection: 'row',
       alignItems: 'center',
     },
@@ -168,7 +166,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                   ? { uri: userDetails?.profile_picture_url }
                   : images.emptyProfile
               }
-              resizeMode="contain"
+              resizeMode='cover'
               height={wp(13)}
               width={wp(13)}
               style={{
@@ -217,7 +215,11 @@ const Settings = ({ navigation }: Props): JSX.Element => {
           keyExtractor={(item, index) => index.toString()}
           renderItem={({ item }) => (
             <TouchableOpacity
-              style={[styles.mainContainer, { marginBottom: hp(2), marginHorizontal: wp(2) }]}
+              style={[styles.mainContainer,
+              {
+                marginBottom: hp(2),
+                marginHorizontal: wp(1.5)
+              }]}
               // activeOpacity={0.8}
               onPress={() => {
                 setSelectedItem(item.id);
@@ -238,23 +240,44 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                 }, 200);
               }}
             >
-              <View >
-                <View style={styles.iconCircle}>
-                  <CustomImage
-                    source={item.icon}
-                    resizeMode="contain"
-                    height={wp(7)}
-                    width={wp(7)}
-                  />
+              <View style={{ flex: 1 }}>
+                <View style={[styles.iconCircle, { marginTop: wp(4), marginLeft: wp(4) }]}>
+
+                  <View style={{
+                    backgroundColor: '#9667E01A',
+                    borderRadius: wp(50),
+                    width: wp(10),
+                    height: wp(10),
+                    justifyContent: 'center',
+                    alignItems: 'center',
+
+                    shadowColor: Colors.default_001,
+                    shadowOffset: {
+                      width: 0,
+                      height: 2,
+                    },
+                    shadowRadius: 1,
+                  }}>
+                    <CustomImage
+                      source={item.icon}
+                      resizeMode="contain"
+                      height={wp(6)}
+                      width={wp(6)}
+                    />
+                  </View>
                 </View>
-                <BlankSpace height={hp(0.5)} />
-                <View style={styles.itemText}>
+                <BlankSpace height={hp(1.5)} />
+                <View style={{
+                  flexDirection: 'row', alignItems: 'center',
+                  marginHorizontal: wp(4),
+                  justifyContent: 'space-between'
+                }}>
                   <CustomText
                     text={item.title}
                     fontFamily={FontsVariant.FigtreeSemiBold}
                     fontSize={textSize.small_3x}
                     color={Colors.secondary_006}
-                    style={{ right: wp(3) }}
+
                   />
                   <View
                     style={{
@@ -265,9 +288,9 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                       alignContent: 'center',
                       justifyContent: 'center',
                       borderColor: Colors.secondary_015,
-                      marginLeft: wp(5),
+
                       alignItems: 'center',
-                      left: wp(4),
+
                     }}>
                     <CustomImage
                       source={images.sidearrow}

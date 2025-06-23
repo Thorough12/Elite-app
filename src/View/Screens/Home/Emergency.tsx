@@ -17,6 +17,7 @@ import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
+import LinearGradientWrapper from '../../../Utils/LinearGradientWrapper';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Emergency>;
 const Emergency = ({ navigation }: Props): JSX.Element => {
@@ -31,13 +32,13 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
 
   const renderBody = () => {
     return (
-      <View style={{ alignSelf: 'center' }}>
+      <LinearGradientWrapper colors={['#8855D8', '#B78AFE']} style={{ alignSelf: 'center', borderRadius: wp(5) }}>
         <View
           style={{
-            borderRadius: wp(5),
+
             paddingVertical: wp(10),
             width: wp(90),
-            backgroundColor: Colors.default_001,
+
           }}>
           <View style={{ top: hp(16) }}>
             <View
@@ -103,7 +104,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
             </View>
           </View>
         </View>
-      </View>
+      </LinearGradientWrapper>
     );
   };
   return (
