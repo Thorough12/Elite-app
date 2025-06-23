@@ -1,4 +1,4 @@
-import {View, StyleSheet, TouchableOpacity} from 'react-native';
+import {View, StyleSheet, TouchableOpacity, StyleProp, ViewStyle} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import React from 'react';
 
@@ -23,12 +23,17 @@ type AppointmentCardProps = {
   cardWidth?: number;
   setShowConfirmModal?: (val: {status: boolean, body:RescheduleRequest, schedule_id: string}) => void;
   item: Schedule;
+  mainContainerStyle?: StyleProp<ViewStyle>;
+  setShowRejectModal?: (val: {status: boolean, body:RescheduleRequest, schedule_id: string}) => void;
+
 };
 
 const AppointmentCard = ({
   cardWidth,
   setShowConfirmModal,
   item,
+  mainContainerStyle,
+  setShowRejectModal
 }: AppointmentCardProps) => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
@@ -41,7 +46,7 @@ const AppointmentCard = ({
       onPress={() => {
         navigation.navigate(Screens.PatientDetails);
       }}
-      style={[styles.cardContainer, {width: cardWidth}]}>
+      style={[styles.cardContainer, {width: cardWidth,},mainContainerStyle]}>
       <View style={styles.profileSection}>
         <View style={styles.profileRow}>
           <CustomImage
@@ -122,10 +127,13 @@ const AppointmentCard = ({
         />
         <BlankSpace width={wp(2)} />
         <CustomText
-          text="Indore, Madhya pradesh"
+          text={item?.address ?? ''}
           fontSize={textSize.small_3x}
           fontFamily={FontsVariant.FigtreeRegular}
           color={Colors.secondary_004}
+          numberOfLines={1}
+          ellipsizeMode="tail"
+          style={{width: '90%'}}
         />
       </View>
 
@@ -147,7 +155,6 @@ const AppointmentCard = ({
               end_date: item?.schedule_days[0]?.date,
               schedule_days: convertToScheduleDaysMap(item?.schedule_days),
               schedule_status: 'Accept',
-              reason: 'I need to reschedule the shift',
             }, schedule_id: item?.id })} 
             isButtonDisabled={false}
 
@@ -160,8 +167,15 @@ const AppointmentCard = ({
             width={'95%'}
             title="Reject"
             variant={ButtonVariant.blueTransparent}
-            onPress={() => { } }
-             isButtonDisabled={false}          />
+            onPress={() => setShowRejectModal?.({status:true ,body:{
+              
+              start_date: item?.schedule_days[0]?.date,
+              end_date: item?.schedule_days[0]?.date,
+              schedule_days: convertToScheduleDaysMap(item?.schedule_days),
+              schedule_status: 'Reject',
+            }, schedule_id: item?.id })} 
+             isButtonDisabled={false}          
+             />
         </View>
       </View>
     </TouchableOpacity>
@@ -180,7 +194,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       borderColor: Colors.default_001,
       borderLeftWidth: 4,
       overflow: 'hidden',
-      marginRight: 15,
+      // marginRight: 15,
     },
     profileSection: {
       position: 'relative',

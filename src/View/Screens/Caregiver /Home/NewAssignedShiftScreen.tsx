@@ -1,4 +1,4 @@
-import { FlatList, StatusBar, Text, TouchableOpacity, View } from 'react-native';
+import { FlatList, Keyboard, StatusBar, Text, TouchableOpacity, View } from 'react-native';
 import { useResponsive } from '../../../../Controller/Styles/useResponsive';
 import { BlankSpace } from '../../../Components/BlankSpace';
 import AppointmentCard from '../../../Components/Caregiver/AssignshiftCard';
@@ -16,23 +16,39 @@ import { Button, ButtonVariant } from '../../../Components/Button';
 import { SizeType, useSize } from '../../../../Utils/useSize';
 import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
-import { usePendingAppointments } from '../../../../Utils/apiCommonMethods';
+import { usePendingAppointments, useScheduleAcceptOrRejectAPI } from '../../../../Utils/apiCommonMethods';
 import React from 'react';
 import { Schedule } from '../../../../Types/AppointmentSchedule';
 import ConfirmScheduleModal from './ConfirmScheduleModal';
+import { RescheduleRequest } from '../../../../Types/Schedule';
+import { filterNewAppointment, rejectNewAppointment } from '../../../../Model/Appointment/appointmentSlice';
+import { colorLog } from '../../../../Utils/colorLog';
+import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
+import RejectScheduleModal from './RejectScheduleModal';
 
 const NewAssignedShiftScreen = () => {
   const { wp, hp } = useResponsive();
   const { getSize } = useSize();
-  const [modalVisible, setModalVisible] = useState<boolean>(false);
+  const dispatch = useAppDispatch();
+
+
+  //Redux State
   const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
   const pendingAppointment = useAppSelector((state) => state.AppointmentSlice.NEW_APPOINTMENT);
-  const { fetchPendingAppointments, isFetchingPendingAppointments, currentPage } = usePendingAppointments(access_token);
 
-  console.log('currentPage', pendingAppointment);
+
+  //API Call hooks
+  const { fetchPendingAppointments, isFetchingPendingAppointments, currentPage } = usePendingAppointments(access_token);
+  const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
+
+
+  //UseState
+  const [showRejectModal, setShowRejectModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
+  const [modalVisible, setModalVisible] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
+
   return (
     <>
-      <Defaultbackground>
+      <Defaultbackground isFullWidthEnabled>
         <StatusBar backgroundColor="white" barStyle="dark-content" />
         <BlankSpace height={hp(2)} />
         <CommonHeader
@@ -41,29 +57,71 @@ const NewAssignedShiftScreen = () => {
           mainContainerStyle={{ top: 0 }}
         />
         <BlankSpace height={hp(2)} />
-        <CustomPaginatedFlatList
-          data={pendingAppointment}
-          renderItem={({ item }: { item: Schedule }) => (
-            <>
-              <AppointmentCard
-                item={item}
-                cardWidth={wp(90)}
-                setShowConfirmModal={(val) => setModalVisible(val)}
-              />
-              <BlankSpace height={hp(1.5)} />
-            </>
-          )}
-          isLoading={isFetchingPendingAppointments}
-          onRefresh={() => fetchPendingAppointments({ page: 1, limit: 5 })}
-          onEndReached={() => fetchPendingAppointments({ page: currentPage + 1, limit: 5 })}
-        />
+        <View style={{ flex: 1, width: '100%' }}>
+          <CustomPaginatedFlatList
+
+            data={pendingAppointment}
+            renderItem={({ item }: { item: Schedule }) => (
+              <View style={{ alignItems: 'center', width: '100%' }}>
+                <AppointmentCard
+                  item={item}
+                  cardWidth={wp(90)}
+                  setShowConfirmModal={(val) => setModalVisible(val)}
+                  setShowRejectModal={(val) => setShowRejectModal(val)}
+                />
+                <BlankSpace height={hp(1.5)} />
+              </View>
+            )}
+            isLoading={isFetchingPendingAppointments}
+            isRefreshing={isFetchingPendingAppointments}
+            onRefresh={() => fetchPendingAppointments({ page: 1, limit: 5 })}
+            onEndReached={() => fetchPendingAppointments({ page: currentPage + 1, limit: 5 })}
+          />
+        </View>
       </Defaultbackground>
+
+
       <ConfirmScheduleModal
-        visible={modalVisible}
-        onClose={() => setModalVisible(false)}
+        visible={modalVisible?.status ?? false}
+        onClose={() => setModalVisible({ status: false, body: {}, schedule_id: '' })}
         onConfirm={() => {
-          // handle confirm action
-          setModalVisible(false);
+          if (modalVisible && modalVisible.schedule_id && modalVisible.body) {
+            scheduleAcceptOrReject({
+              scheduleId: modalVisible.schedule_id,
+              body: modalVisible.body,
+            }).then((res) => {
+              colorLog.green(res);
+              setModalVisible({ status: false, body: {}, schedule_id: '' });
+              dispatch(filterNewAppointment(modalVisible.schedule_id));
+            }).catch((err) => {
+              colorLog.red(err);
+            });
+          }
+
+        }}
+      />
+
+
+      <RejectScheduleModal
+       isLoading={isAcceptingOrRejecting}
+        visible={showRejectModal?.status ?? false}
+        onClose={() => {
+          Keyboard.dismiss();
+          setShowRejectModal({ status: false, body: {}, schedule_id: '' })
+        }}
+        onReject={(reason) => {
+          if (showRejectModal && showRejectModal.schedule_id && showRejectModal.body) {
+            scheduleAcceptOrReject({
+              scheduleId: showRejectModal.schedule_id,
+              body: { ...showRejectModal.body, reason: reason },
+            }).then((res) => {
+              colorLog.green(res);
+              setShowRejectModal({ status: false, body: {}, schedule_id: '' });
+              dispatch(rejectNewAppointment(showRejectModal.schedule_id));
+            }).catch((err) => {
+              colorLog.red(err);
+            });
+          }
         }}
       />
     </>

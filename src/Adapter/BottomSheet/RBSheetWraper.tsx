@@ -3,6 +3,7 @@ import {Dimensions, View, StyleSheet, ViewStyle} from 'react-native';
 import RBSheet from 'react-native-raw-bottom-sheet';
 import BlurWrapper from '../Blur/BlurWrapper';
 import {useColor} from '../../Model/Color/useColor';
+import { useResponsive } from '../../Controller/Styles/useResponsive';
 
 interface RBSheetWrapperProps {
   visible: boolean;
@@ -19,6 +20,7 @@ const RBSheetWrapper: React.FC<RBSheetWrapperProps> = ({
 }) => {
   const refRBSheet = useRef<any>(null);
   const Colors = useColor();
+  const { hp } = useResponsive();
   useEffect(() => {
     if (visible) {
       refRBSheet.current?.open();
@@ -53,6 +55,7 @@ const RBSheetWrapper: React.FC<RBSheetWrapperProps> = ({
             borderTopLeftRadius: 20,
             borderTopRightRadius: 20,
             // paddingHorizontal: 16,
+            marginBottom: hp(2),
           } as ViewStyle,
         }}
         onClose={onClose}>

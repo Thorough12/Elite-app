@@ -1,34 +1,96 @@
-import {FlatList, StatusBar, View} from 'react-native';
-import {useResponsive} from '../../../../Controller/Styles/useResponsive';
-import {BlankSpace} from '../../../Components/BlankSpace';
+import { FlatList, Keyboard, StatusBar, View } from 'react-native';
+import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { BlankSpace } from '../../../Components/BlankSpace';
 import AppointmentCard from '../../../Components/Caregiver/AssignshiftCard';
 import CommonHeader from '../../../Components/CommonHeader';
 import Defaultbackground from '../../../Components/Defaultbackground';
 import UpcomingSiftCard from '../../../Components/Caregiver/UpcomingSiftCard';
+import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
+import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
+import { Schedule } from '../../../../Types/AppointmentSchedule';
+import { useScheduleAcceptOrRejectAPI, useUpcomingAppointments } from '../../../../Utils/apiCommonMethods';
+import { useState } from 'react';
+import { RescheduleRequest } from '../../../../Types/Schedule';
+import RejectScheduleModal from './RejectScheduleModal';
+import { colorLog } from '../../../../Utils/colorLog';
+import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
+import { rejectNewAppointment } from '../../../../Model/Appointment/appointmentSlice';
+import React from 'react';
 
 const UpcomingShiftScreen = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
+  const dispatch = useAppDispatch();
+
+  //Redux State
+  const upcomingAppointment = useAppSelector((state) => state.AppointmentSlice.UPCOMING_APPOINTMENT);
+  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
+
+  //API Call hooks
+  const { fetchUpcomingAppointments, isFetchingUpcomingAppointments, currentPage } = useUpcomingAppointments(access_token);
+  const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
+
+
+  //UseState
+  const [showRejectModal, setShowRejectModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
+
   return (
-    <Defaultbackground>
-      <StatusBar backgroundColor="white" barStyle="dark-content" />
-      <BlankSpace height={hp(2)} />
-      <CommonHeader
-        title={'Upcoming Shift Listing'}
-        isBack
-        mainContainerStyle={{top: 0}}
+    <>
+      <Defaultbackground>
+        <StatusBar backgroundColor="white" barStyle="dark-content" />
+        <BlankSpace height={hp(2)} />
+        <CommonHeader
+          title={'Upcoming Shift Listing'}
+          isBack
+          mainContainerStyle={{ top: 0 }}
+        />
+        <BlankSpace height={hp(2)} />
+
+        <View style={{ flex: 1, width: '100%' }}>
+          <CustomPaginatedFlatList
+
+            data={upcomingAppointment}
+            renderItem={({ item }: { item: Schedule }) => (
+              <View style={{ alignItems: 'center', width: '100%' }}>
+                <UpcomingSiftCard
+                  cardWidth={wp(90)}
+                  item={item}
+                  setShowCancelModal={(val) => setShowRejectModal(val)}
+                />
+                <BlankSpace height={hp(1.5)} />
+              </View>
+            )}
+            isLoading={isFetchingUpcomingAppointments}
+            isRefreshing={isFetchingUpcomingAppointments}
+            onRefresh={() => fetchUpcomingAppointments({ page: 1, limit: 5 })}
+            onEndReached={() => fetchUpcomingAppointments({ page: currentPage + 1, limit: 5 })}
+          />
+        </View>
+      </Defaultbackground>
+
+
+      <RejectScheduleModal
+        isLoading={isAcceptingOrRejecting}
+        visible={showRejectModal?.status ?? false}
+        onClose={() => {
+          Keyboard.dismiss();
+          setShowRejectModal({ status: false, body: {}, schedule_id: '' })
+        }}
+        onReject={(reason) => {
+          if (showRejectModal && showRejectModal.schedule_id && showRejectModal.body) {
+            scheduleAcceptOrReject({
+              scheduleId: showRejectModal.schedule_id,
+              body: { ...showRejectModal.body, reason: reason },
+            }).then((res) => {
+              colorLog.green(res);
+              setShowRejectModal({ status: false, body: {}, schedule_id: '' });
+              dispatch(rejectNewAppointment(showRejectModal.schedule_id));
+            }).catch((err) => {
+              colorLog.red(err);
+            });
+          }
+        }}
       />
-      <BlankSpace height={hp(2)} />
-      <FlatList
-        contentContainerStyle={{paddingTop: hp(1)}}
-        data={[1, 2, 3, 4, 5, 6, 7]}
-        renderItem={({item}) => (
-          <>
-            <UpcomingSiftCard cardWidth={wp(90)} />
-            <BlankSpace height={hp(1.5)} />
-          </>
-        )}
-      />
-    </Defaultbackground>
+    </>
   );
 };
 

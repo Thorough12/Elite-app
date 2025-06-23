@@ -17,6 +17,7 @@ export interface ScheduleDay {
     schedule_days_total: number;
     page: number | null;
     page_size: number | null;
+    address: string;
   }
   
   export interface Pagination {

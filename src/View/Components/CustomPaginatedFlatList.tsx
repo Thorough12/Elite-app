@@ -8,6 +8,7 @@ interface CustomFlatListProps<T> {
   onRefresh?: () => void;
   onEndReached?: () => void;
   isLoading?: boolean;
+  isRefreshing?: boolean;
   contentContainerStyle?: any;
   ListEmptyComponent?: JSX.Element;
 }
@@ -19,6 +20,7 @@ export function CustomPaginatedFlatList<T>({
   onRefresh,
   onEndReached,
   isLoading = false,
+  isRefreshing = false,
   contentContainerStyle,
   ListEmptyComponent,
 }: CustomFlatListProps<T>) {
@@ -42,7 +44,7 @@ export function CustomPaginatedFlatList<T>({
       showsVerticalScrollIndicator={false}
       refreshControl={
         onRefresh ? (
-          <RefreshControl refreshing={false} onRefresh={onRefresh} />
+          <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />
         ) : undefined
       }
       onEndReached={onEndReached}

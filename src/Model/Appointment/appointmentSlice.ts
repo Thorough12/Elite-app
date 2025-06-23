@@ -6,9 +6,9 @@ import { AppointmentStateType } from '../../Types/AppointmentSchedule';
 
 
 export const initialState: AppointmentStateType = {
-NEW_APPOINTMENT: [],
-UPCOMING_APPOINTMENT: [],
-ONGOING_APPOINTMENT: [],
+    NEW_APPOINTMENT: [],
+    UPCOMING_APPOINTMENT: [],
+    ONGOING_APPOINTMENT: [],
 };
 
 export const AppointmentSlice = createSlice({
@@ -25,6 +25,22 @@ export const AppointmentSlice = createSlice({
             state.UPCOMING_APPOINTMENT = action.payload;
         },
         filterNewAppointment: (state, action: PayloadAction<any>) => {
+            // add the appointment to the upcoming appointment list
+            const upcomingAppointment = state.NEW_APPOINTMENT.filter((item) => item.id === action.payload);
+            console.log('upcomingAppointment', upcomingAppointment);
+            const newAppointment = {
+                ...upcomingAppointment[0],
+                status: 'Accept'
+            }
+            state.UPCOMING_APPOINTMENT.push(newAppointment);
+            // remove the appointment from the new appointment list
+            state.NEW_APPOINTMENT = state.NEW_APPOINTMENT.filter((item) => item.id !== action.payload);
+
+
+        },
+
+
+        rejectNewAppointment: (state, action: PayloadAction<any>) => {
             state.NEW_APPOINTMENT = state.NEW_APPOINTMENT.filter((item) => item.id !== action.payload);
         },
         addUpcomingAppointment: (state, action: PayloadAction<any>) => {
@@ -42,7 +58,8 @@ export const {
     setOngoingAppointment,
     addNewAppointment,
     addUpcomingAppointment,
-    filterNewAppointment
+    filterNewAppointment,
+    rejectNewAppointment
 } = AppointmentSlice.actions;
 
 export const newAppointment = (state: RootState) => state.AppointmentSlice.NEW_APPOINTMENT;

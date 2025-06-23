@@ -1,5 +1,4 @@
-import { View, StyleSheet, TouchableOpacity } from 'react-native';
-import LinearGradient from 'react-native-linear-gradient';
+import { View, StyleSheet, TouchableOpacity, StyleProp, ViewStyle } from 'react-native';
 import React from 'react';
 
 import { ColorObject } from '../../../Model/Color/ColorName';
@@ -13,10 +12,13 @@ import { textSize } from '../../../Utils/textSize';
 import { FontsVariant } from '../../../Utils/fontsVariant';
 import { Button, ButtonVariant } from '../Button';
 import { useNavigation } from '@react-navigation/native';
-import { NavigationProp } from '../../../Type/CommonTypes';
+import { NavigationProp } from '../../../Types/CommonTypes';
 import { Screens } from '../../../Adapter/Navigation/screenTypes';
+import { Schedule } from '../../../Types/AppointmentSchedule';
+import { convertToScheduleDaysMap, formatDate, formatToAmPm } from '../../../Utils/utilsMethods';
+import { RescheduleRequest } from '../../../Types/Schedule';
 
-const UpcomingSiftCard = ({ cardWidth }: { cardWidth: number }) => {
+const UpcomingSiftCard = ({ cardWidth, item,mainContainerStyle,setShowCancelModal }: { cardWidth: number, item: Schedule,mainContainerStyle?: StyleProp<ViewStyle>,setShowCancelModal?: (val: {status: boolean, body:RescheduleRequest, schedule_id: string}) => void }) => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
@@ -26,7 +28,7 @@ const UpcomingSiftCard = ({ cardWidth }: { cardWidth: number }) => {
     <TouchableOpacity
       activeOpacity={0.8}
       onPress={() => { navigation.navigate(Screens.PatientDetails) }}
-      style={[styles.cardContainer, { width: cardWidth }]}>
+      style={[styles.cardContainer, { width: cardWidth },mainContainerStyle]}>
       <View style={styles.profileSection}>
         <View style={styles.profileRow}>
           <CustomImage
@@ -38,7 +40,7 @@ const UpcomingSiftCard = ({ cardWidth }: { cardWidth: number }) => {
           />
           <BlankSpace width={wp(4)} />
           <CustomText
-            text="Denim Zain"
+            text={item?.client_name}
             fontSize={textSize.small_4x}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_003}
@@ -46,7 +48,8 @@ const UpcomingSiftCard = ({ cardWidth }: { cardWidth: number }) => {
         </View>
       </View>
 
-      <View style={styles.dateTimeContainer}>
+      {item?.schedule_days?.length > 0 ?
+     <View style={styles.dateTimeContainer}>
         <View style={styles.dateRow}>
           <CustomImage
             source={require('../../../Assets/Images/calender.png')}
@@ -56,7 +59,7 @@ const UpcomingSiftCard = ({ cardWidth }: { cardWidth: number }) => {
           />
           <BlankSpace width={wp(2)} />
           <CustomText
-            text="23rd Mar, 2025"
+            text={formatDate(item?.schedule_days[0]?.date)}
             fontSize={textSize.small_3x}
             fontFamily={FontsVariant.FigtreeRegular}
             color={Colors.secondary_004}
@@ -72,13 +75,22 @@ const UpcomingSiftCard = ({ cardWidth }: { cardWidth: number }) => {
           />
           <BlankSpace width={wp(2)} />
           <CustomText
-            text="2:00 PM"
+            text={formatToAmPm(item?.schedule_days[0]?.start_time)}
             fontSize={textSize.small_3x}
             fontFamily={FontsVariant.FigtreeRegular}
             color={Colors.secondary_004}
           />
         </View>
-      </View>
+      </View> :
+      <View style={[styles.dateTimeContainer, {justifyContent: 'center'}]}>
+        <CustomText
+          text="No schedule available"
+          fontSize={textSize.small_3x}
+          fontFamily={FontsVariant.FigtreeRegular}
+          color={Colors.secondary_004}
+         style={{alignSelf: 'center', }}
+        />
+      </View>} 
 
       <View style={styles.locationRow}>
         <CustomImage
@@ -89,10 +101,13 @@ const UpcomingSiftCard = ({ cardWidth }: { cardWidth: number }) => {
         />
         <BlankSpace width={wp(2)} />
         <CustomText
-          text="Indore, Madhya pradesh"
+          text={item?.address ?? ''}
           fontSize={textSize.small_3x}
           fontFamily={FontsVariant.FigtreeRegular}
           color={Colors.secondary_004}
+          numberOfLines={1}
+          ellipsizeMode="tail"
+          style={{width: '90%'}}
         />
       </View>
 
@@ -108,7 +123,12 @@ const UpcomingSiftCard = ({ cardWidth }: { cardWidth: number }) => {
           title="Cancel"
           isButtonDisabled={false}
           variant={ButtonVariant.defaultBackground}
-          onPress={() => { }}
+          onPress={() => setShowCancelModal?.({status:true ,body:{
+            start_date: item?.schedule_days[0]?.date,
+            end_date: item?.schedule_days[0]?.date,
+            schedule_days: convertToScheduleDaysMap(item?.schedule_days),
+            schedule_status: 'Reject',
+          }, schedule_id: item?.id })} 
         />
       </View>
     </TouchableOpacity>
@@ -127,7 +147,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       borderColor: Colors.default_001,
 
       overflow: 'hidden',
-      marginRight: 15,
+      // marginRight: 15,
 
       // elevation: 10, // Android only
       // shadowColor: '#000', // iOS only
