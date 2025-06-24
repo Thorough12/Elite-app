@@ -17,7 +17,7 @@ import { ColorObject } from '../../../../Model/Color/ColorName';
 import { CustomText } from '../../../Components/CustomText';
 import { textSize } from '../../../../Utils/textSize';
 import { FontsVariant } from '../../../../Utils/fontsVariant';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import TrainingCard from '../../../Components/Caregiver/TrainingCard';
 import CategoryHeader from '../../../Components/CategoryHeader';
 import Carousel from '../../../Components/Carousel';
@@ -27,6 +27,11 @@ import AllCourseCard from '../../../Components/Caregiver/AllCourseCard';
 import { useNavigation } from '@react-navigation/native';
 import { NavigationProp } from '../../../../Model/Types/CommonTypes';
 import { Screens } from '../../../../Adapter/Navigation/screenTypes';
+import { useQuery } from '@tanstack/react-query';
+import { END_POINTS } from '../../../../Utils/constants';
+import { colorLog } from '../../../../Utils/colorLog';
+import { useGetAllCourses, } from '../../../../Utils/apiTrainingMethods';
+import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
 
 const TrainingScreen = () => {
   const { hp, wp } = useResponsive();
@@ -34,10 +39,20 @@ const TrainingScreen = () => {
   const styles = makeStyles(Colors, hp, wp);
   const navigation = useNavigation<NavigationProp>();
 
+  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
   const [searchText, setSearchText] = useState('');
   const [selectTopic, setSelectTopic] = useState('All');
 
   const scrollY = useRef(new Animated.Value(0)).current;
+  const { fetchAllCourses, allCoursesPending } = useGetAllCourses(access_token);
+  // const currentPage = useRef(1);
+
+  const allCourses = useAppSelector((state) => state.TrainingSlice.courses);
+
+
+  useEffect(() => {
+    fetchAllCourses({ page: 1, limit: 8 })
+  }, [])
 
   const topicHeight = scrollY.interpolate({
     inputRange: [0, 50],
@@ -195,10 +210,11 @@ const TrainingScreen = () => {
           renderComponent={
             <FlatList
               contentContainerStyle={{ paddingHorizontal: wp(4) }}
-              data={[1, 2, 3]}
+              data={allCourses.length > 3 ? allCourses.slice(0, 3) : allCourses}
               renderItem={({ item }) => (
                 <AllCourseCard
-                  onPress={() => navigation.navigate(Screens.TrainingDetailsScreen)}
+                  item={item}
+                  onPress={() => navigation.navigate(Screens.TrainingDetailsScreen, { courseId: item.course_id })}
                   containerStyle={{ marginBottom: wp(4) }} />
               )}
             />

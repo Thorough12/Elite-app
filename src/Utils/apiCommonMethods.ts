@@ -55,7 +55,7 @@ export const usePendingAppointments = (accessToken: string) => {
     isPending: isFetchingPendingAppointments,
   } = useMutation({
     mutationKey: [END_POINTS.PENDING_APPOINTMENT],
-    mutationFn: async ({ page , limit  }: { page: number; limit?: number }): Promise<ScheduleResponse> => {
+    mutationFn: async ({ page, limit }: { page: number; limit?: number }): Promise<ScheduleResponse> => {
       currentPage.current = page; // store current page
       const queryParams = {
         page: page,
@@ -73,10 +73,10 @@ export const usePendingAppointments = (accessToken: string) => {
     onSuccess: (data: ScheduleResponse) => {
       colorLog.green(data?.data);
 
-      if(data?.data?.pagination?.total_pages < currentPage.current){
+      if (data?.data?.pagination?.total_pages < currentPage.current) {
         return;
       }
-      
+
       if (data?.data?.pagination?.page > 1) {
         dispatch(addNewAppointment(data?.data?.schedules));
       } else {
@@ -105,7 +105,7 @@ export const useUpcomingAppointments = (accessToken: string) => {
     isPending: isFetchingUpcomingAppointments,
   } = useMutation({
     mutationKey: [END_POINTS.UPCOMING_APPOINTMENT],
-    mutationFn: async ({ page , limit }: { page: number; limit?: number }): Promise<ScheduleResponse> => {
+    mutationFn: async ({ page, limit }: { page: number; limit?: number }): Promise<ScheduleResponse> => {
       currentPage.current = page; // store current page
       const queryParams = {
         page: page,
@@ -124,8 +124,8 @@ export const useUpcomingAppointments = (accessToken: string) => {
     },
     onSuccess: (data: ScheduleResponse) => {
       colorLog.green(data?.data);
-      
-      if(data?.data?.pagination?.total_pages < currentPage.current){
+
+      if (data?.data?.pagination?.total_pages < currentPage.current) {
         return;
       }
 
@@ -176,5 +176,8 @@ export const useScheduleAcceptOrRejectAPI = (accessToken: string) => {
 
   return { scheduleAcceptOrReject, isAcceptingOrRejecting };
 };
- 
+
+
+
+
 

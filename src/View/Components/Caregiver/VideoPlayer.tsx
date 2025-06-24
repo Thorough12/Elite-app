@@ -1,4 +1,4 @@
-import React, {useRef, useState} from 'react';
+import React, { useRef, useState } from 'react';
 import {
   View,
   TouchableOpacity,
@@ -11,13 +11,13 @@ import {
   GestureResponderEvent,
 } from 'react-native';
 import Video from 'react-native-video';
-import {CustomImage} from '../CustomImage';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import { CustomImage } from '../CustomImage';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
 
-const {width} = Dimensions.get('window');
+const { width } = Dimensions.get('window');
 
-const VideoPlayer = ({source}: {source: any}) => {
-  const {wp, hp} = useResponsive();
+const VideoPlayer = ({ source }: { source: any }) => {
+  const { wp, hp } = useResponsive();
 
   const playerRef = useRef<Video>(null);
   const [paused, setPaused] = useState(false);
@@ -58,10 +58,10 @@ const VideoPlayer = ({source}: {source: any}) => {
       />
 
       <TouchableWithoutFeedback onPress={showAndHideControls}>
-        <View style={[StyleSheet.absoluteFill, {marginBottom: 30}]}>
-          <Video
+        <View style={[StyleSheet.absoluteFill, { marginBottom: 30 }]}>
+          {/* <Video
             ref={playerRef}
-            source={source}
+            source={{ uri: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4' }}
             style={styles.video}
             resizeMode="cover"
             paused={paused}
@@ -75,7 +75,18 @@ const VideoPlayer = ({source}: {source: any}) => {
             }}
             onProgress={data => setCurrentTime(data.currentTime)}
             onLoadStart={() => setIsBuffering(true)}
-            onBuffer={({isBuffering}) => setIsBuffering(isBuffering)}
+            onBuffer={({ isBuffering }) => setIsBuffering(isBuffering)}
+            onError={e => console.log('Video error:', e)}
+          /> */}
+
+          <Video
+            source={{ uri: source }}
+            // style={{ width: '100%', aspectRatio: 16 / 9 }}
+            style={styles.video}
+            controls={true}
+            onProgress={data => setCurrentTime(data.currentTime)}
+            onLoadStart={() => setIsBuffering(true)}
+            onBuffer={({ isBuffering }) => setIsBuffering(isBuffering)}
             onError={e => console.log('Video error:', e)}
           />
 
@@ -85,29 +96,29 @@ const VideoPlayer = ({source}: {source: any}) => {
               color="#fff"
               style={[
                 StyleSheet.absoluteFillObject,
-                {justifyContent: 'center', alignItems: 'center'},
+                { justifyContent: 'center', alignItems: 'center' },
               ]}
             />
           )}
 
-          {showControls && (
+          {/* {showControls && (
             <>
               <View style={styles.overlay}>
                 <TouchableOpacity
                   onPress={togglePlay}
                   style={styles.playButton}>
-                 {!paused ? <CustomImage
+                  {!paused ? <CustomImage
                     source={require('../../../Assets/Images/video_play.png')}
                     height={wp(8)}
                     width={wp(8)}
                     resizeMode="contain"
-                  />  : <CustomImage
+                  /> : <CustomImage
                     source={require('../../../Assets/Images/video_pause.png')}
                     height={wp(8)}
                     width={wp(8)}
                     resizeMode="contain"
-                  />} 
-                   
+                  />}
+
                 </TouchableOpacity>
               </View>
 
@@ -119,17 +130,17 @@ const VideoPlayer = ({source}: {source: any}) => {
                     <View
                       style={[
                         styles.progress,
-                        {width: `${(currentTime / duration) * 100}%`},
+                        { width: `${(currentTime / duration) * 100}%` },
                       ]}
                     />
                     <TouchableOpacity
                       onPress={handleSeek}
-                      hitSlop={{top: 10, left: 10, right: 10}}
+                      hitSlop={{ top: 10, left: 10, right: 10 }}
                       style={[
                         styles.thumb,
                         {
                           left: `${(currentTime / duration) * 100}%`,
-                          transform: [{translateX: -6}],
+                          transform: [{ translateX: -6 }],
                         },
                       ]}
                     />
@@ -139,7 +150,7 @@ const VideoPlayer = ({source}: {source: any}) => {
                 <Text style={styles.time}>{formatTime(duration)}</Text>
               </View>
             </>
-          )}
+          )} */}
         </View>
       </TouchableWithoutFeedback>
     </View>
@@ -157,6 +168,7 @@ const styles = StyleSheet.create({
   video: {
     width: '100%',
     height: '100%',
+
   },
   overlay: {
     ...StyleSheet.absoluteFillObject,
@@ -169,10 +181,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     height: 64,
     width: 64,
-    backgroundColor:'rgba(0, 0, 0, 0.2)',
-    borderWidth:1,
-    borderRadius:64/2,
-    borderColor:'rgba(255, 255, 255, 1)'
+    backgroundColor: 'rgba(0, 0, 0, 0.2)',
+    borderWidth: 1,
+    borderRadius: 64 / 2,
+    borderColor: 'rgba(255, 255, 255, 1)'
   },
   bottomBar: {
     position: 'absolute',

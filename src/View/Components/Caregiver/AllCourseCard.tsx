@@ -1,19 +1,21 @@
-import {Image, StyleSheet, TouchableOpacity, View, ViewStyle} from 'react-native';
-import {CustomText} from '../CustomText';
-import {BlankSpace} from '../BlankSpace';
-import {textSize} from '../../../Utils/textSize';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {ColorObject} from '../../../Model/Color/ColorName';
+import { Image, StyleSheet, TouchableOpacity, View, ViewStyle } from 'react-native';
+import { CustomText } from '../CustomText';
+import { BlankSpace } from '../BlankSpace';
+import { textSize } from '../../../Utils/textSize';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { ColorObject } from '../../../Model/Color/ColorName';
+import { Course } from '../../../Types/TrainingType';
+import { CustomImage } from '../CustomImage';
 
-const AllCourseCard = ({containerStyle,onPress}:{containerStyle:ViewStyle,onPress?:()=>void}) => {
-  const {hp, wp} = useResponsive();
+const AllCourseCard = ({ containerStyle, onPress, item }: { containerStyle: ViewStyle, onPress?: () => void, item: Course }) => {
+  const { hp, wp } = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
   return (
     <TouchableOpacity
-    onPress={onPress}
+      onPress={onPress}
       style={[{
         flexDirection: 'row',
         flex: 1,
@@ -24,18 +26,26 @@ const AllCourseCard = ({containerStyle,onPress}:{containerStyle:ViewStyle,onPres
         borderWidth: 1,
         borderColor: 'rgba(150, 103, 224, 0.15)',
         borderRadius: 20,
-      },containerStyle]}>
-      <View style={{flex: 1, marginRight: 15}}>
-        <Image
-          source={require('../../../Assets/Images/training_image.png')}
-          style={{height: '100%', width: '100%', borderRadius: 15}}
+      }, containerStyle]}>
+      <View style={{ flex: 1, marginRight: 15 }}>
+        {/* <Image
+          source={item?.banner_url ? item?.banner_url : require('../../../Assets/Images/training_image.png')}
+          style={{ height: '100%', width: '100%', borderRadius: 15 }}
+          resizeMode="cover"
+        /> */}
+
+        <CustomImage
+          width={wp(26)}
+          height={hp(8)}
+          source={item?.banner_url ? { uri: item?.banner_url } : require('../../../Assets/Images/training_image.png')}
+          style={{ borderRadius: 10 }}
           resizeMode="cover"
         />
       </View>
       <View style={styles.content}>
         <View style={styles.headerRow}>
           <CustomText
-            text="Safe Lifting Techniques"
+            text={item?.course_name}
             fontSize={textSize.small_4x}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_003}
@@ -53,14 +63,15 @@ const AllCourseCard = ({containerStyle,onPress}:{containerStyle:ViewStyle,onPres
             }}>
             <Image
               source={require('../../../Assets/Images/right_top.png')}
-              style={{height: hp(2.5), width: hp(2.5)}}
+              style={{ height: hp(2.5), width: hp(2.5) }}
               resizeMode="cover"
             />
           </View>
         </View>
         <BlankSpace height={hp(0.5)} />
         <CustomText
-          text="It is a long established fact that a reader will be distracted."
+          text={item?.course_description}
+          numberOfLines={2}
           fontSize={textSize.small_3x}
           fontFamily={FontsVariant.FigtreeRegular}
           color={Colors.secondary_004}

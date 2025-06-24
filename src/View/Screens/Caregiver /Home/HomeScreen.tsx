@@ -213,11 +213,11 @@ export const HomeScreen = () => {
               renderComponent={
                 <Carousel
                   loading={!isRefreshing && isFetchingPendingAppointments}
-                  data={pendingAppointment.slice(0, 4)}
+                  data={pendingAppointment?.slice(0, 4)}
                   renderItem={({ item }: { item: Schedule }) => (
                     <AppointmentCard
                       onPress={() => {
-                     
+
                         dispatch(setAppointmentId(item.id))
                         navigation.navigate(Screens.PatientDetails)
                       }}

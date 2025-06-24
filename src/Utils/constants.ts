@@ -30,6 +30,12 @@ export const END_POINTS = {
   APPOINTMENT_DETAILS: '/agency/view-schedule-detail/',
   CHANGE_RESCHEDULE_STATUS: '/agency/change-residence-status',
 
+
+  // Training Video API EndPoint
+  ALL_COURSES: '/agency/courses-all',
+  GET_COURSE_DETAILS: '/agency/course-videos/course/',
+
+
 };
 
 

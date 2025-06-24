@@ -115,7 +115,7 @@ export type ScreenParamList = {
   [Screens.CareGiverAssesment]: undefined;
 
   // ------Notification------------
-  [Screens.CareGiverNotification]: {activeTab: string};
+  [Screens.CareGiverNotification]: { activeTab: string };
   [Screens.CareGiverOpenShiftListing]: undefined;
 
   // --------------CaregiverServiceHistory-----------------
@@ -123,5 +123,5 @@ export type ScreenParamList = {
   [Screens.WrittenNote]: undefined;
 
   [Screens.TrainingScreen]: undefined;
-  [Screens.TrainingDetailsScreen]: undefined;
+  [Screens.TrainingDetailsScreen]: { courseId: string };
 };
