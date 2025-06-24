@@ -172,7 +172,7 @@ const ProfileDetails = () => {
           style={{
 
             borderRadius: wp(5),
-            width: '100%',
+            width: '90%',
             alignSelf: 'center',
             padding: wp(10),
             paddingTop: hp(10)
@@ -394,10 +394,10 @@ const ProfileDetails = () => {
   };
 
   return (
-    <Background isFullWidthEnabled={true}>
+    <Background isFullWidthEnabled={true} >
       {renderHeader()}
       <ScrollView
-        contentContainerStyle={{ paddingHorizontal: wp(5), overflow: 'visible' }}
+        contentContainerStyle={{ width: '100%' }}
         showsVerticalScrollIndicator={false}>
         {renderProfileBodySection()}
         <BlankSpace height={hp(2.5)} />

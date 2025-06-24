@@ -1,19 +1,21 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { RootState } from '../../Adapter/Redux/Store/Store';
-import { AllCoursesResponse, Course, CourseDetails } from '../../Types/TrainingType';
+import { AllCoursesResponse, Course, CourseDetails, Video } from '../../Types/TrainingType';
 
 
 interface TrainingState {
     courses: Course[];
     courseDetails: CourseDetails | null;
+    currentVideo: Video | null;
 }
 
 
 
 const initialState: TrainingState = {
     courses: [],
-    courseDetails: null
+    courseDetails: null,
+    currentVideo: null
 };
 
 export const TrainingSlice = createSlice({
@@ -28,10 +30,14 @@ export const TrainingSlice = createSlice({
             state.courseDetails = action.payload;
         },
 
+        setCurrentVideo: (state, action: PayloadAction<Video>) => {
+            state.currentVideo = action.payload;
+        },
+
     },
 });
 
 
 
-export const { setAllCourses, setCourseDetails } = TrainingSlice.actions;
+export const { setAllCourses, setCourseDetails, setCurrentVideo } = TrainingSlice.actions;
 export default TrainingSlice.reducer; 

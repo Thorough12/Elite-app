@@ -1,3 +1,9 @@
+export enum VideoStatus {
+    COMPLETED = 'completed',
+    NOT_STARTED = 'notstarted'
+}
+
+
 export interface AllCoursesResponse {
     courses: Course[]
     pagination: Pagination
@@ -51,7 +57,7 @@ export interface Video {
     description: string
     video_url: string
     duration: string
-    video_status: string
+    video_status: VideoStatus
     watched: boolean
     watched_at?: string
 }

@@ -14,21 +14,25 @@ import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { NavigationProp } from '../../../../Types/CommonTypes';
 import { useGetCourseDetails } from '../../../../Utils/apiTrainingMethods';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
+import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ScreenParamList, Screens } from '../../../../Adapter/Navigation/screenTypes';
 import { colorLog } from '../../../../Utils/colorLog';
+import { setCurrentVideo } from '../../../../Model/TrainingModule/trainingSlice';
+import { Video, VideoStatus } from '../../../../Types/TrainingType';
+
 type Props = NativeStackScreenProps<ScreenParamList, Screens.TrainingDetailsScreen>;
 const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
   const Colors = useColor();
   const { wp, hp } = useResponsive();
+  const dispatch = useAppDispatch();
   // const navigation = useNavigation<NavigationProp>();
   const accessToken = useAppSelector((state) => state.AuthSlice.accessToken);
   const courseId = route.params.courseId;
   const courseDetails = useAppSelector((state) => state.TrainingSlice.courseDetails);
+  const currentVideo = useAppSelector((state) => state.TrainingSlice.currentVideo);
 
   const { fetchCourseDetails, pendingCourseDetails } = useGetCourseDetails(accessToken, courseId);
-
-
 
   useEffect(() => {
     colorLog.green(courseId);
@@ -36,6 +40,32 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
     fetchCourseDetails();
   }, []);
 
+  // Effect to find and set the first 'notstarted' video
+  useEffect(() => {
+    if (courseDetails?.videos && courseDetails.videos.length > 0) {
+      colorLog.blue('Available videos:', courseDetails.videos.map((v: Video) => ({ title: v.title, status: v.video_status })));
+
+      const firstNotStartedVideo = courseDetails.videos.find(
+        (video: Video) => video.video_status === VideoStatus.NOT_STARTED
+      );
+
+      if (firstNotStartedVideo) {
+        colorLog.green('Setting current video:', firstNotStartedVideo.title);
+        dispatch(setCurrentVideo(firstNotStartedVideo));
+      } else {
+        colorLog.yellow('No video with status "notstarted" found, using first video');
+        // Fallback to first video if no 'notstarted' video found
+        dispatch(setCurrentVideo(courseDetails.videos[0]));
+      }
+    }
+  }, [courseDetails, dispatch]);
+
+  // Log current video changes
+  useEffect(() => {
+    if (currentVideo) {
+      colorLog.cyan('Current video updated:', currentVideo.title);
+    }
+  }, [currentVideo]);
 
   return (
     <View style={{ flex: 1, backgroundColor: 'white' }}>
@@ -67,10 +97,8 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
       </TouchableOpacity> */}
       <VideoPlayer
         source={
-          'https://www.w3schools.com/html/mov_bbb.mp4'
+          currentVideo?.video_url || 'https://www.w3schools.com/html/mov_bbb.mp4'
         }
-
-
       />
       <View
         style={{

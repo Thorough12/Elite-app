@@ -183,7 +183,7 @@ const EditProfile = () => {
 
   const renderInputFields = () => {
     return (
-      <View style={{ paddingHorizontal: wp(5) }}>
+      <View style={{ width: '90%', marginLeft: wp(5), marginRight: wp(2.5) }}>
         <ProfilePhotoUploader
           returnUploadedURL={(item: string) => {
             setFieldValue('profile_picture_url', item);
