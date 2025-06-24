@@ -1,4 +1,4 @@
-import { Image, StyleSheet, View, ViewStyle } from 'react-native';
+import { Image, StyleSheet, View, ViewStyle, ActivityIndicator } from 'react-native';
 import { CustomText } from '../CustomText';
 import { BlankSpace } from '../BlankSpace';
 import { textSize } from '../../../Utils/textSize';
@@ -9,11 +9,33 @@ import { ColorObject } from '../../../Model/Color/ColorName';
 import { Video } from '../../../Types/TrainingType';
 import { CustomImage } from '../CustomImage';
 import { images } from '../../../Utils/ImagePath';
+import { useVideoThumbnail } from '../../../Utils/imageExtraction';
+import { colorLog } from '../../../Utils/colorLog';
 
 const ContentPlayCard = ({ containerStyle, item }: { containerStyle?: ViewStyle, item: Video }) => {
   const { hp, wp } = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
+
+  // Extract thumbnail from video URL
+  const { thumbnail, loading, error } = useVideoThumbnail(item?.video_url);
+
+  // colorLog.green('Video URL', item?.video_url);
+
+  // Determine image source
+  const getImageSource = () => {
+    if (loading) {
+      return require('../../../Assets/Images/training_image.png');
+    }
+
+    if (thumbnail && !error) {
+      return { uri: `file://${thumbnail.path}` };
+    }
+
+    // Fallback to default image if no video URL or error
+    return require('../../../Assets/Images/training_image.png');
+  };
+
   return (
     <View
       style={[{
@@ -24,12 +46,50 @@ const ContentPlayCard = ({ containerStyle, item }: { containerStyle?: ViewStyle,
         height: hp(13),
         backgroundColor: Colors.secondary_001,
       }, containerStyle]}>
-      <View style={{ flex: 1, marginRight: 15 }}>
+      <View style={{ flex: 1, marginRight: 15, position: 'relative' }}>
         <Image
-          source={item?.video_url ? { uri: item?.video_url } : require('../../../Assets/Images/training_image.png')}
+          source={getImageSource()}
           style={{ height: '100%', width: '100%', borderRadius: 15 }}
           resizeMode="cover"
         />
+
+        {/* Loading indicator overlay */}
+        {loading && (
+          <View style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            justifyContent: 'center',
+            alignItems: 'center',
+            backgroundColor: 'rgba(0, 0, 0, 0.3)',
+            borderRadius: 15,
+          }}>
+            <ActivityIndicator size="small" color={Colors.default_001} />
+          </View>
+        )}
+
+        {/* Play button overlay */}
+        <View style={{
+          position: 'absolute',
+          top: '50%',
+          left: '50%',
+          transform: [{ translateX: -15 }, { translateY: -15 }],
+          width: 30,
+          height: 30,
+          borderRadius: 15,
+          backgroundColor: 'rgba(0, 0, 0, 0.6)',
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}>
+          <CustomImage
+            source={require('../../../Assets/Images/play.png')}
+            height={15}
+            width={15}
+            resizeMode="contain"
+          />
+        </View>
       </View>
       <View style={styles.content}>
 
