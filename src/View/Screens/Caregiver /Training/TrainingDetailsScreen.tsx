@@ -12,13 +12,13 @@ import ContentPlayCard from '../../../Components/Caregiver/ContentPlayCard';
 import CategoryHeader from '../../../Components/CategoryHeader';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { NavigationProp } from '../../../../Types/CommonTypes';
-import { useEndVideo, useGetCourseDetails, useStartVideo } from '../../../../Utils/apiTrainingMethods';
+import { useCreateCertificate, useEndVideo, useGetCourseDetails, useStartVideo } from '../../../../Utils/apiTrainingMethods';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
 import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { ScreenParamList, Screens } from '../../../../Adapter/Navigation/screenTypes';
 import { colorLog } from '../../../../Utils/colorLog';
-import { setCurrentVideo } from '../../../../Model/TrainingModule/trainingSlice';
+import { setCurrentVideo, updateVideoStatus } from '../../../../Model/TrainingModule/trainingSlice';
 import { Video, VideoStatus } from '../../../../Types/TrainingType';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.TrainingDetailsScreen>;
@@ -27,6 +27,8 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
   const { wp, hp } = useResponsive();
   const dispatch = useAppDispatch();
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [hasStartedVideo, setHasStartedVideo] = useState(false);
+  const [resetVideo, setResetVideo] = useState(false);
   // const navigation = useNavigation<NavigationProp>();
   const accessToken = useAppSelector((state) => state.AuthSlice.accessToken);
   const courseId = route.params.courseId;
@@ -36,6 +38,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
   const { fetchCourseDetails, pendingCourseDetails } = useGetCourseDetails(accessToken, courseId);
   const { startVideoWatch, isStartingVideo } = useStartVideo(accessToken, currentVideo?.id);
   const { endVideoWatch, isEndingVideo } = useEndVideo(accessToken, currentVideo?.id);
+  const { createCertificate, isCreatingCertificate } = useCreateCertificate(accessToken);
   useEffect(() => {
     colorLog.green(courseId);
     // return
@@ -47,32 +50,70 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
     if (courseDetails?.videos && courseDetails.videos.length > 0) {
       colorLog.blue('Available videos:', courseDetails.videos.map((v: Video) => ({ title: v.title, status: v.video_status })));
 
-      // First priority: Find the first 'notstarted' video
+      setIsVideoPlaying(false);
+      setResetVideo(true);
+
+      // Reset the reset flag after a short delay
+      setTimeout(() => setResetVideo(false), 100);
+
+      // Find the first ongoing video that comes before any not started video
+      let firstOngoingBeforeNotStarted = null;
+      let firstNotStartedIndex = -1;
+
+      // First, find the index of the first NOT_STARTED video
+      for (let i = 0; i < courseDetails.videos.length; i++) {
+        if (courseDetails.videos[i].video_status === VideoStatus.NOT_STARTED) {
+          firstNotStartedIndex = i;
+          break;
+        }
+      }
+
+      // If there's a NOT_STARTED video, look for ONGOING videos before it
+      if (firstNotStartedIndex !== -1) {
+        for (let i = 0; i < firstNotStartedIndex; i++) {
+          if (courseDetails.videos[i].video_status === VideoStatus.ONGOING) {
+            firstOngoingBeforeNotStarted = courseDetails.videos[i];
+            break;
+          }
+        }
+      }
+
+      // If no ONGOING before NOT_STARTED, look for any ONGOING video
+      if (!firstOngoingBeforeNotStarted) {
+        firstOngoingBeforeNotStarted = courseDetails.videos.find(
+          (video: Video) => video.video_status === VideoStatus.ONGOING
+        );
+      }
+
+      // Find the first NOT_STARTED video
       const firstNotStartedVideo = courseDetails.videos.find(
         (video: Video) => video.video_status === VideoStatus.NOT_STARTED
       );
 
-      // Second priority: Find the first 'ongoing' video
-      const firstOngoingVideo = courseDetails.videos.find(
-        (video: Video) => video.video_status === VideoStatus.ONGOING
-      );
-
-      if (firstNotStartedVideo) {
+      // Priority: ONGOING before NOT_STARTED > NOT_STARTED > any ONGOING
+      if (firstOngoingBeforeNotStarted) {
+        colorLog.green('Setting current video (ONGOING before NOT_STARTED):', firstOngoingBeforeNotStarted.title);
+        dispatch(setCurrentVideo(firstOngoingBeforeNotStarted));
+        setHasStartedVideo(true);
+      } else if (firstNotStartedVideo) {
         colorLog.green('Setting current video (NOT_STARTED):', firstNotStartedVideo.title);
         dispatch(setCurrentVideo(firstNotStartedVideo));
-        startVideoWatch();
-      } else if (firstOngoingVideo) {
-        colorLog.green('Setting current video (ONGOING):', firstOngoingVideo.title);
-        dispatch(setCurrentVideo(firstOngoingVideo));
-        // startVideoWatch();
+        setHasStartedVideo(false);
       }
 
-      // else {
-      //   colorLog.yellow('No video with status "notstarted" or "ongoing" found, using first video');
-      //   // Fallback to first video if no 'notstarted' or 'ongoing' video found
-      //   startVideoWatch();
-      //   dispatch(setCurrentVideo(courseDetails.videos[0]));
-      // }
+      if (courseDetails?.videos) {
+        const allVideosCompleted = courseDetails.videos.every(
+          (video: Video) => video.video_status === VideoStatus.COMPLETED
+        );
+
+        if (allVideosCompleted) {
+          console.log('All videos completed, creating certificate');
+          createCertificate({
+            course_id: courseId,
+            agency_id: courseDetails?.agency_id || ''
+          });
+        }
+      }
     }
   }, [courseDetails, dispatch]);
 
@@ -86,7 +127,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
   return (
     <View style={{ flex: 1, backgroundColor: 'white' }}>
 
-      {/* <TouchableOpacity
+      <TouchableOpacity
         style={{
           borderRadius: wp(11) / 2,
           height: wp(11),
@@ -110,16 +151,42 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
           resizeMode="contain"
           onPress={() => navigation.goBack()}
         />
-      </TouchableOpacity> */}
+      </TouchableOpacity>
       <VideoPlayer
         source={
           currentVideo?.video_url || 'https://www.w3schools.com/html/mov_bbb.mp4'
         }
         paused={!isVideoPlaying}
+        reset={resetVideo}
         onEnd={() => {
           console.log('Video ended', currentVideo?.id);
           if (currentVideo?.id) {
             endVideoWatch();
+
+            // Update the video status to completed in Redux
+            dispatch(updateVideoStatus({
+              videoId: currentVideo.id,
+              status: VideoStatus.COMPLETED
+            }));
+
+
+
+
+            // Check if all videos are completed after ending this video
+            if (courseDetails?.videos) {
+              const allVideosCompleted = courseDetails.videos.every(
+                (video: Video) => video.video_status === VideoStatus.COMPLETED ||
+                  (video.id === currentVideo.id && video.video_status === VideoStatus.ONGOING)
+              );
+
+              if (allVideosCompleted) {
+                console.log('All videos completed, creating certificate');
+                createCertificate({
+                  course_id: courseId,
+                  agency_id: courseDetails?.agency_id || ''
+                });
+              }
+            }
           }
         }}
       />
@@ -215,7 +282,18 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
               renderItem={({ item }) => <ContentPlayCard
                 item={item}
                 isPlaying={isVideoPlaying}
-                onPlayPause={setIsVideoPlaying}
+                onPlayPause={(playing) => {
+                  setIsVideoPlaying(playing);
+
+                  // Call startVideoWatch only once when a NOT_STARTED video is first played
+                  if (playing &&
+                    item.video_status === VideoStatus.NOT_STARTED &&
+                    !hasStartedVideo &&
+                    currentVideo?.id === item.id) {
+                    startVideoWatch();
+                    setHasStartedVideo(true);
+                  }
+                }}
               />}
             />
           }

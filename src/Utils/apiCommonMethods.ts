@@ -8,7 +8,7 @@ import {
   SigninUserResponseType,
   UserType,
 } from '../Types/AuthTypes';
-import { setUser } from '../Model/Auth/authSlice';
+import { setCertificates, setUser } from '../Model/Auth/authSlice';
 import { ScheduleResponse } from '../Types/AppointmentSchedule';
 import { errorTypes } from '../Types/types';
 import { addNewAppointment, addUpcomingAppointment, setNewAppointment, setUpcomingAppointment } from '../Model/Appointment/appointmentSlice';
@@ -176,6 +176,44 @@ export const useScheduleAcceptOrRejectAPI = (accessToken: string) => {
 
   return { scheduleAcceptOrReject, isAcceptingOrRejecting };
 };
+
+
+
+export const useGetMyCertificates = (accessToken: string) => {
+  const dispatch = useDispatch();
+  // const currentPage = useRef(1); // tracks the latest page fetched
+
+  const {
+    mutate: getMyCertificates,
+    isPending: certificateLoding,
+  } = useMutation({
+    mutationKey: [END_POINTS.GET_MY_CERTIFICATES],
+    mutationFn: async (): Promise<any> => {
+
+
+      return await apiServices.getCall(
+        END_POINTS.GET_MY_CERTIFICATES,
+
+        {
+          Authorization: `Bearer ${accessToken}`,
+        }
+      );
+    },
+    onSuccess: (data: any) => {
+      colorLog.green(data);
+      dispatch(setCertificates(data?.data?.certificates));
+    },
+    onError: (error: errorTypes) => {
+      console.error('Pending appointment fetch failed', error);
+    },
+  });
+
+  return {
+    getMyCertificates,
+    certificateLoding,
+  };
+};
+
 
 
 

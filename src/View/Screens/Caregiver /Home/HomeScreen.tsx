@@ -26,7 +26,7 @@ import { getHeightPercentage } from '../../../../Utils/PercentageCalculator';
 import { TextInput } from 'react-native-gesture-handler';
 import { produce } from 'immer';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
-import { usePendingAppointments, useScheduleAcceptOrRejectAPI, useUpcomingAppointments } from '../../../../Utils/apiCommonMethods';
+import { useGetMyCertificates, usePendingAppointments, useScheduleAcceptOrRejectAPI, useUpcomingAppointments } from '../../../../Utils/apiCommonMethods';
 import { Schedule } from '../../../../Types/AppointmentSchedule';
 import ConfirmScheduleModal from './ConfirmScheduleModal';
 import { RescheduleRequest } from '../../../../Types/Schedule';
@@ -34,6 +34,7 @@ import { colorLog } from '../../../../Utils/colorLog';
 import { filterNewAppointment, rejectNewAppointment, rejectUpcomingAppointment, setAppointmentDetails, setAppointmentId } from '../../../../Model/Appointment/appointmentSlice';
 import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import RejectScheduleModal from './RejectScheduleModal';
+import { Certificate } from '../../../../Types/CaregiverType';
 
 export const HomeScreen = () => {
   const { wp, hp } = useResponsive();
@@ -45,11 +46,13 @@ export const HomeScreen = () => {
   const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
   const pendingAppointment = useAppSelector((state) => state.AppointmentSlice.NEW_APPOINTMENT);
   const upcomingAppointment = useAppSelector((state) => state.AppointmentSlice.UPCOMING_APPOINTMENT);
+  const certificates = useAppSelector((state) => state.AuthSlice.CERTIFICATES);
 
 
   const { fetchPendingAppointments, isFetchingPendingAppointments } = usePendingAppointments(access_token);
   const { fetchUpcomingAppointments, isFetchingUpcomingAppointments } = useUpcomingAppointments(access_token);
   const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
+  const { getMyCertificates, certificateLoding } = useGetMyCertificates(access_token);
 
   const [modalVisible, setModalVisible] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
@@ -162,6 +165,7 @@ export const HomeScreen = () => {
     console.log('call the useEffect');
     fetchPendingAppointments({ page: 1, limit: 5 });
     fetchUpcomingAppointments({ page: 1, limit: 5 });
+    getMyCertificates()
   }, []);
 
 
@@ -172,6 +176,7 @@ export const HomeScreen = () => {
       await Promise.all([
         fetchPendingAppointments({ page: 1, limit: 5 }),
         fetchUpcomingAppointments({ page: 1, limit: 5 }),
+        getMyCertificates()
       ]);
     } catch (err) {
       setIsRefreshing(false);
@@ -272,22 +277,25 @@ export const HomeScreen = () => {
                 navigation.navigate(Screens.UpcomingShiftScreen)
               }
             />
-            <BlankSpace height={hp(3)} />
-            <CategoryHeader
-              headText={'Certificate'}
-              hideViewAllBtn
-              renderComponent={
-                <Carousel
-                  data={[1, 3, 4, 5]}
-                  renderItem={({ item }: { item: any }) => (
-                    <CertificateCard cardWidth={wp(37)} />
-                  )}
-                  itemWidth={wp(37)}
-                />
-              }
-            />
+
+            {
+              certificates.length > 0 && (
+                <View>
+                  <BlankSpace height={hp(3)} />
+                  <CategoryHeader
+                    headText={'Certificates'}
+                    renderComponent={
+                      <Carousel data={certificates}
+                        itemWidth={wp(80)} space={60} renderItem={({ item }: { item: Certificate }) => (
+                          <CertificateCard cardWidth={wp(34)} item={item} />
+                        )} />
+                    }
+                  />
+                </View>
+              )
+            }
           </View>
-          <BlankSpace height={hp(3)} />
+
         </ScrollView>
       </Defaultbackground>
 

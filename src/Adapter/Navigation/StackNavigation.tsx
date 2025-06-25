@@ -1,6 +1,6 @@
 import React from 'react';
-import {createNativeStackNavigator} from '@react-navigation/native-stack';
-import {ScreenParamList, Screens} from './screenTypes';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { ScreenParamList, Screens } from './screenTypes';
 import SignIn from '../../View/Screens/Auth/SignIn';
 import ForgotPassword from '../../View/Screens/Auth/ForgotPassword';
 import Verification from '../../View/Screens/Auth/Verification';
@@ -24,7 +24,7 @@ import Notification from '../../View/Screens/Home/Notification';
 import AppointmentDetails from '../../View/Screens/Home/AppointmentDetails';
 import History from '../../View/Screens/Home/History';
 import Assesment from '../../View/Screens/Home/Assesment';
-import {HomeScreen} from '../../View/Screens/Caregiver /Home/HomeScreen';
+import { HomeScreen } from '../../View/Screens/Caregiver /Home/HomeScreen';
 import CaregiverBottomTab from './CaregiverBottomTab';
 import PatientDetails from '../../View/Screens/Caregiver /Home/PatientDetailsScreen';
 import NewAssignedShiftScreen from '../../View/Screens/Caregiver /Home/NewAssignedShiftScreen';
@@ -40,6 +40,7 @@ import CareGiverOpenShiftListing from '../../View/Screens/Caregiver /Notificatio
 import WrittenNote from '../../View/Screens/Caregiver /CareGiverHistory/WrittenNote';
 import TrainingScreen from '../../View/Screens/Caregiver /Training/TrainingScreen';
 import TrainingDetailsScreen from '../../View/Screens/Caregiver /Training/TrainingDetailsScreen';
+import AllCourse from '../../View/Screens/Caregiver /Training/AllCourse';
 import ForgetPassVerification from '../../View/Screens/Auth/ForgetPassVerification';
 import EditProfile from '../../View/Screens/Home/EditProfile';
 const Stack = createNativeStackNavigator<ScreenParamList>();
@@ -49,7 +50,7 @@ export const StackNavigation = (): JSX.Element => {
   return (
     <Stack.Navigator
       initialRouteName={Screens.Splash}
-      screenOptions={{headerShown: false, animation: 'slide_from_right'}}>
+      screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
       {/* -------------AUth----------------- */}
       <Stack.Screen name={Screens.Splash} component={Splash} />
       <Stack.Screen name={Screens.SignIn} component={SignIn} />
@@ -146,6 +147,7 @@ export const StackNavigation = (): JSX.Element => {
         name={Screens.TrainingDetailsScreen}
         component={TrainingDetailsScreen}
       />
+      <Stack.Screen name={Screens.AllCourse} component={AllCourse} />
     </Stack.Navigator>
   );
 };

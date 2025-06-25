@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import {
   View,
   TouchableOpacity,
@@ -16,7 +16,7 @@ import { useResponsive } from '../../../Controller/Styles/useResponsive';
 
 const { width } = Dimensions.get('window');
 
-const VideoPlayer = ({ source, paused = true, onEnd }: { source: any, paused?: boolean, onEnd?: () => void }) => {
+const VideoPlayer = ({ source, paused = true, onEnd, reset = false }: { source: any, paused?: boolean, onEnd?: () => void, reset?: boolean }) => {
   const { wp, hp } = useResponsive();
 
   const playerRef = useRef<any>(null);
@@ -25,6 +25,14 @@ const VideoPlayer = ({ source, paused = true, onEnd }: { source: any, paused?: b
   const [isBuffering, setIsBuffering] = useState(true);
   const [showControls, setShowControls] = useState(true);
   const controlTimeout = useRef<NodeJS.Timeout | null>(null);
+
+  // Reset video to beginning when reset prop changes
+  useEffect(() => {
+    if (reset && playerRef.current) {
+      playerRef.current.seek(0);
+      setCurrentTime(0);
+    }
+  }, [reset]);
 
   const formatTime = (seconds: number) => {
     const m = Math.floor(seconds / 60);
@@ -77,6 +85,7 @@ const VideoPlayer = ({ source, paused = true, onEnd }: { source: any, paused?: b
           /> */}
 
           <Video
+            ref={playerRef}
             source={{ uri: source }}
             // style={{ width: '100%', aspectRatio: 16 / 9 }}
             style={styles.video}

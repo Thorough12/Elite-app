@@ -1,25 +1,37 @@
-import {StyleSheet, View} from 'react-native';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {useSize} from '../../../Utils/useSize';
-import {ColorObject} from '../../../Model/Color/ColorName';
-import {CustomImage} from '../CustomImage';
+import { StyleSheet, View } from 'react-native';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { useSize } from '../../../Utils/useSize';
+import { ColorObject } from '../../../Model/Color/ColorName';
+import { CustomImage } from '../CustomImage';
 import FastImage from 'react-native-fast-image';
+import { Certificate } from '../../../Types/CaregiverType';
+import PDFView from 'react-native-view-pdf';
 
-const CertificateCard = ({cardWidth}: {cardWidth: number}) => {
-  const {wp, hp} = useResponsive();
+const CertificateCard = ({ cardWidth, item }: { cardWidth: number, item: Certificate }) => {
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
-  const {getSize} = useSize();
+  const { getSize } = useSize();
 
   return (
-    <View style={[styles.cardContainer, {width: cardWidth}]}>
+    <View style={[styles.cardContainer, { width: cardWidth }]}>
       <FastImage
-        source={require('../../../Assets/Images/certificate.png')}
+        source={item.certificate_url_image ? { uri: item.certificate_url_image } : require('../../../Assets/Images/training_image.png')}
         resizeMode="contain"
-        style={{width: wp(34), height: wp(22), borderRadius:15}}
+        style={{ width: wp(30), height: wp(22), borderRadius: 15 }}
 
       />
+      {/* 
+      <PDFView
+        fadeInDuration={250.0}
+        style={{ flex: 1 }}
+        resource={item.certificate_url}
+        resourceType={'url'}
+        onLoad={() => console.log(`PDF rendered from ${item.certificate_url}`)}
+        onError={(error) => console.log('Cannot render PDF', error)}
+      /> */}
+
     </View>
   );
 };

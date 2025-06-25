@@ -1,4 +1,5 @@
-import {LanguageType} from './types';
+import { Certificate } from './CaregiverType';
+import { LanguageType } from './types';
 
 export interface createAccountInformationTypes {
   first_name: string;
@@ -26,13 +27,13 @@ export interface EditProfileType {
   first_name: string;
   last_name: string;
   email: string;
-  phone:string;
+  phone: string;
   dob: {
     day: number | null;
     month: number | null;
     year: number | null;
   };
- 
+
   state: string;
   city: string;
   zipcode: string;
@@ -41,7 +42,7 @@ export interface EditProfileType {
   street_address: string;
   gender: string,
   profile_picture_url: string,
-  country:string
+  country: string
 }
 export interface AuthResponse {
   success: boolean;
@@ -95,7 +96,7 @@ export interface SigninUserResponseType {
 }
 
 export interface UserType {
-   SSN: string;
+  SSN: string;
   city: string;
   country: string | null;
   dob: string;
@@ -118,14 +119,14 @@ export interface UserType {
   street_address: string;
   unique_code: number;
   year_of_experience: number;
-  zipcode: string ;
-  refresh_token:string
-  access_token:string
-  lat:number
-  lon:number
-  gender:string
+  zipcode: string;
+  refresh_token: string
+  access_token: string
+  lat: number
+  lon: number
+  gender: string
   first_name: string
-last_name:string
+  last_name: string
 }
 
 export interface ForgotPasswordtypes {
@@ -141,6 +142,7 @@ export interface AuthStateType {
   USER: UserType | {};
   TOKEN: string;
   REF_TOKEN: string;
+  CERTIFICATES: Certificate[];
 }
 
 export interface SetTokenType {

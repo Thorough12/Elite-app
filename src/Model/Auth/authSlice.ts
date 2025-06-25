@@ -1,15 +1,16 @@
-import {createSlice} from '@reduxjs/toolkit';
-import type {PayloadAction} from '@reduxjs/toolkit';
-import {RootState} from '../../Adapter/Redux/Store/Store';
-import {LanguageType} from '../Types/types';
-import {AuthStateType, SessionId, UserType} from '../../Types/AuthTypes';
+import { createSlice } from '@reduxjs/toolkit';
+import type { PayloadAction } from '@reduxjs/toolkit';
+import { RootState } from '../../Adapter/Redux/Store/Store';
+import { LanguageType } from '../Types/types';
+import { AuthStateType, SessionId, UserType } from '../../Types/AuthTypes';
+import { Certificate } from '../../Types/CaregiverType';
 
 
 
 const initialState: AuthStateType = {
   LANGUAGE: {
-    language:'',
-    value:''
+    language: '',
+    value: ''
   },
   SESSION_ID: {
     session: '',
@@ -17,6 +18,7 @@ const initialState: AuthStateType = {
   USER: {} as UserType,
   TOKEN: '',
   REF_TOKEN: '',
+  CERTIFICATES: [] as Certificate[],
 };
 
 export const AuthSlice = createSlice({
@@ -38,6 +40,9 @@ export const AuthSlice = createSlice({
     setRefreshToken: (state, action: PayloadAction<string>) => {
       state.REF_TOKEN = action.payload;
     },
+    setCertificates: (state, action: PayloadAction<Certificate[]>) => {
+      state.CERTIFICATES = action.payload;
+    },
 
     // added logout for logout api call
     logout: state => {
@@ -53,6 +58,7 @@ export const {
   setToken,
   setRefreshToken,
   logout,
+  setCertificates,
 } = AuthSlice.actions;
 
 export const selectTheme = (state: RootState) => state.theme.themePreference;

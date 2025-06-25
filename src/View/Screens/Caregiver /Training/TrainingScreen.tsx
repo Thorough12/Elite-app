@@ -3,6 +3,7 @@ import {
   FlatList,
   Image,
   Platform,
+  RefreshControl,
   ScrollView,
   StatusBar,
   StyleSheet,
@@ -25,13 +26,14 @@ import { Button, ButtonVariant } from '../../../Components/Button';
 import { SizeType, useSize } from '../../../../Utils/useSize';
 import AllCourseCard from '../../../Components/Caregiver/AllCourseCard';
 import { useNavigation } from '@react-navigation/native';
-import { NavigationProp } from '../../../../Model/Types/CommonTypes';
+import { NavigationProp } from '../../../../Types/CommonTypes';
 import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 import { useQuery } from '@tanstack/react-query';
 import { END_POINTS } from '../../../../Utils/constants';
 import { colorLog } from '../../../../Utils/colorLog';
-import { useGetAllCourses, } from '../../../../Utils/apiTrainingMethods';
+import { useGetAllCourses, useGetOngoingCourses, useGetPopularCourses, } from '../../../../Utils/apiTrainingMethods';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
+import { CourseDetails } from '../../../../Types/TrainingType';
 
 const TrainingScreen = () => {
   const { hp, wp } = useResponsive();
@@ -42,16 +44,36 @@ const TrainingScreen = () => {
   const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
   const [searchText, setSearchText] = useState('');
   const [selectTopic, setSelectTopic] = useState('All');
+  const [refreshing, setRefreshing] = useState(false);
 
   const scrollY = useRef(new Animated.Value(0)).current;
   const { fetchAllCourses, allCoursesPending } = useGetAllCourses(access_token);
+  const { getOngoingCourses, ongoingCoursesPending } = useGetOngoingCourses(access_token);
+  const { getPopularCourses, popularCoursesPending } = useGetPopularCourses(access_token);
   // const currentPage = useRef(1);
 
   const allCourses = useAppSelector((state) => state.TrainingSlice.courses);
+  const ongoingCourses = useAppSelector((state) => state.TrainingSlice.ongoingCourses);
+  const popularCourses = useAppSelector((state) => state.TrainingSlice.popularCourses);
 
+  const onRefresh = async () => {
+    setRefreshing(true);
+    try {
+      await fetchAllCourses({ page: 1, limit: 8 });
+      await getOngoingCourses({ page: 1, limit: 8 });
+      await getPopularCourses({ page: 1, limit: 8 })
+
+    } catch (error) {
+      console.error('Refresh failed:', error);
+    } finally {
+      setRefreshing(false);
+    }
+  };
 
   useEffect(() => {
     fetchAllCourses({ page: 1, limit: 8 })
+    getOngoingCourses({ page: 1, limit: 8 })
+    getPopularCourses({ page: 1, limit: 8 })
   }, [])
 
   const topicHeight = scrollY.interpolate({
@@ -170,6 +192,14 @@ const TrainingScreen = () => {
       <BlankSpace height={hp(2)} />
       <Animated.ScrollView
         showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            colors={[Colors.default_001]}
+            tintColor={Colors.default_001}
+          />
+        }
         onScroll={Animated.event(
           [{ nativeEvent: { contentOffset: { y: scrollY } } }],
           { useNativeDriver: false }
@@ -181,9 +211,9 @@ const TrainingScreen = () => {
           renderComponent={
             <Carousel
               containerStyle={{ paddingLeft: wp(4) }}
-              data={[1, 3, 4, 5]}
-              renderItem={({ item }: { item: any }) => (
-                <TrainingCard itemWidth={wp(78)} />
+              data={ongoingCourses?.courses}
+              renderItem={({ item }: { item: CourseDetails }) => (
+                <TrainingCard itemWidth={wp(78)} item={item} />
               )}
               itemWidth={wp(78)}
             />
@@ -195,9 +225,9 @@ const TrainingScreen = () => {
           renderComponent={
             <Carousel
               containerStyle={{ paddingLeft: wp(4) }}
-              data={[1, 3, 4, 5]}
-              renderItem={({ item }: { item: any }) => (
-                <TrainingCard hideProgressBar itemWidth={wp(78)} />
+              data={popularCourses?.courses}
+              renderItem={({ item }: { item: CourseDetails }) => (
+                <TrainingCard hideProgressBar itemWidth={wp(78)} item={item} />
               )}
               itemWidth={wp(78)}
             />
@@ -207,6 +237,7 @@ const TrainingScreen = () => {
         <CategoryHeader
           topContainerStyle={{ paddingHorizontal: wp(4) }}
           headText={'All courses'}
+          onPressViewAll={() => navigation.navigate(Screens.AllCourse)}
           renderComponent={
             <FlatList
               contentContainerStyle={{ paddingHorizontal: wp(4) }}

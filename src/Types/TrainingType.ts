@@ -20,6 +20,8 @@ export interface Course {
     total_duration: string
 }
 
+
+
 export interface Pagination {
     page: number
     page_size: number
@@ -63,6 +65,30 @@ export interface Video {
     watched: boolean
     watched_at?: string
 }
+
+
+
+
+export interface OngoingCoursesResponse {
+    sucess: boolean
+    message: string
+    data: OngoingCoursesData
+}
+
+export interface OngoingCoursesData {
+    courses: CourseDetails[]
+    pagination: Pagination
+}
+
+export interface CourseDetails {
+    course: Course
+    total_videos: number
+    watched_videos: number
+}
+
+
+
+
 
 
 
