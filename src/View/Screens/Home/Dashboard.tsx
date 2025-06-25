@@ -28,23 +28,23 @@ import { CustomImage } from '../../Components/CustomImage';
 import AllServiceListing from '../../Components/AllServiceListing';
 import { AllServiceData, DashboardServiceData } from '../../Components/Const';
 import Dashboardlisting from '../../Components/Dashboardlisting';
-import CaregiverComp from '../../Components/CaregiverComp';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { useGetServices } from '../../../Utils/ClientApi/Services';
 import DashboardSkeleton from '../../../Model/Skeleton/DashboardSkeleton';
 import { useGetCaregiver, useGetScheduleCaregiver } from '../../../Utils/ClientApi/Caregiver';
 import { CaregiverCardForClient } from '../../Components/CaregiverCardForClient';
 import { CaregiverProfile } from '../../../Types/ClientTypes';
+import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import { setTheCaregiverId } from '../../../Model/Client/dashboardSlice';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Dashboard>;
 const Dashboard = ({ navigation }: Props): JSX.Element => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID); // why Session ID
+  const dispatch = useAppDispatch()
   const userDetails = useAppSelector((state) => state.AuthSlice.USER);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
-  const { getSize } = useSize();
-  const styles = StyleSheet.create({});
+ 
 
   const CaregiverData = [
     {
@@ -399,7 +399,11 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
         {caregiversList?.map((item: CaregiverProfile) => {
           return (
             <>
-              <CaregiverCardForClient item={item} />
+              <CaregiverCardForClient 
+              onPress={()=> {
+                dispatch(setTheCaregiverId(item?.others?.profile_id))
+                navigation.navigate(Screens.CaregiverAboutDetails)}}
+              item={item} />
             </>
           )
         })}
