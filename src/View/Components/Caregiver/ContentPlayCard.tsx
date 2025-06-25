@@ -47,9 +47,15 @@ const ContentPlayCard = ({
       break;
 
     case VideoStatus.NOT_STARTED:
-      rightIcon = images.play;
-      iconBg = '#E6E6E6';
+      if (isCurrentVideo) {
+        rightIcon = isPlaying ? images.pause_icon : images.play;
+        iconBg = '#A259FF';
+      } else {
+        rightIcon = images.play;
+        iconBg = '#E6E6E6';
+      }
       break;
+
 
     case VideoStatus.Started:
     case VideoStatus.ONGOING:
@@ -64,7 +70,7 @@ const ContentPlayCard = ({
   }
 
   const handlePlayPause = () => {
-    if (isCurrentVideo && (item.video_status === VideoStatus.ONGOING || item.video_status === VideoStatus.Started)) {
+    if (isCurrentVideo && (item.video_status === VideoStatus.ONGOING || item.video_status === VideoStatus.NOT_STARTED)) {
       onPlayPause && onPlayPause(!isPlaying);
     }
   };
@@ -124,7 +130,7 @@ const ContentPlayCard = ({
             <TouchableOpacity
               style={[styles.rightIconContainer, { backgroundColor: iconBg }]}
               onPress={handlePlayPause}
-              disabled={item.video_status === VideoStatus.COMPLETED || item.video_status === VideoStatus.NOT_STARTED}
+              disabled={item.video_status === VideoStatus.COMPLETED}
             >
               <Image
                 source={rightIcon}

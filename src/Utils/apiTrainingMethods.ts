@@ -14,12 +14,18 @@ import { errorTypes } from '../Types/types';
 import { addNewAppointment, addUpcomingAppointment, setNewAppointment, setUpcomingAppointment } from '../Model/Appointment/appointmentSlice';
 import { useRef } from 'react';
 import { RescheduleRequest } from '../Types/Schedule';
-import { setAllCourses, setCourseDetails } from '../Model/TrainingModule/trainingSlice';
-import { AllCourseData, AllCoursesResponse, CourseDetailsResponse } from '../Types/TrainingType';
+import { setAllCourses, setCourseDetails, setOngoingCourses, setPopularCourses } from '../Model/TrainingModule/trainingSlice';
+import { AllCourseData, AllCoursesResponse, CourseDetailsResponse, OngoingCoursesResponse, Course, Pagination } from '../Types/TrainingType';
 
-
-
-
+// Add type for popular courses response
+export interface PopularCoursesResponse {
+    sucess: boolean;
+    message: string;
+    data: {
+        popular_courses: Course[];
+        pagination: Pagination;
+    };
+}
 
 export const useGetAllCourses = (accessToken: string) => {
     const dispatch = useDispatch();
@@ -70,6 +76,54 @@ export const useGetAllCourses = (accessToken: string) => {
     };
 };
 
+export const useGetOngoingCourses = (accessToken: string) => {
+    const dispatch = useDispatch();
+    const currentPage = useRef(1); // tracks the latest page fetched
+
+    const {
+        mutate: getOngoingCourses,
+        isPending: ongoingCoursesPending,
+    } = useMutation({
+        mutationKey: [END_POINTS.GET_ONGOING_COURSES],
+        mutationFn: async ({ page, limit }: { page: number; limit?: number }): Promise<OngoingCoursesResponse> => {
+            currentPage.current = page; // store current page
+            const queryParams = {
+                page: page,
+                page_size: limit,
+            };
+
+            return await apiServices.getCall(
+                END_POINTS.GET_ONGOING_COURSES,
+                queryParams,
+                {
+                    Authorization: `Bearer ${accessToken}`,
+                }
+            );
+        },
+        onSuccess: (data: OngoingCoursesResponse) => {
+            // colorLog.green('ongoing courses', data);
+
+            // if (data?.data?.pagination?.total_pages < currentPage.current) {
+            //     return;
+            // }
+
+            if (data?.data?.pagination?.page > 1) {
+                dispatch(setOngoingCourses(data?.data));
+            } else {
+                dispatch(setOngoingCourses(data?.data));
+            }
+        },
+        onError: (error: errorTypes) => {
+            console.error('Pending appointment fetch failed', error);
+        },
+    });
+
+    return {
+        getOngoingCourses,
+        ongoingCoursesPending,
+        currentPage: currentPage.current, // expose current page
+    };
+};
 
 export const useGetCourseDetails = (accessToken: string, courseId: string) => {
     const dispatch = useDispatch();
@@ -93,7 +147,7 @@ export const useGetCourseDetails = (accessToken: string, courseId: string) => {
             );
         },
         onSuccess: (data: CourseDetailsResponse) => {
-            colorLog.green('Course details', data);
+            colorLog.green('Popular courses details', data);
 
             if (data?.sucess) {
                 dispatch(setCourseDetails(data?.data));
@@ -120,7 +174,6 @@ export const useGetCourseDetails = (accessToken: string, courseId: string) => {
     };
 }
 
-
 export const useStartVideo = (accessToken: string, videoId: string) => {
     const {
         mutateAsync: startVideoWatch, // this returns a Promise
@@ -146,7 +199,6 @@ export const useStartVideo = (accessToken: string, videoId: string) => {
 
     return { startVideoWatch, isStartingVideo };
 };
-
 
 // {{global_url}}/agency/videos/0f2c8178-2543-4d9a-ba3f-8934b9cd9cda/mark-watched
 
@@ -175,16 +227,15 @@ export const useEndVideo = (accessToken: string, videoId: string) => {
     return { endVideoWatch, isEndingVideo };
 };
 
-
 //  data: {
 //     course_id: string,
 //     agency_id: string
 // }
 
-export const createCertificate = (accessToken: string) => {
+export const useCreateCertificate = (accessToken: string) => {
     const {
-        mutateAsync: endVideoWatch, // this returns a Promise
-        isPending: isEndingVideo,
+        mutateAsync: createCertificate, // this returns a Promise
+        isPending: isCreatingCertificate,
     } = useMutation({
         mutationKey: [`${END_POINTS.CREATE_CERTIFICATE}`],
         mutationFn: async (body: {
@@ -207,7 +258,52 @@ export const createCertificate = (accessToken: string) => {
         },
     });
 
-    return { endVideoWatch, isEndingVideo };
+    return { createCertificate, isCreatingCertificate };
+};
+
+export const useGetPopularCourses = (accessToken: string) => {
+    const dispatch = useDispatch();
+    const currentPage = useRef(1); // tracks the latest page fetched
+
+    const {
+        mutate: getPopularCourses,
+        isPending: popularCoursesPending,
+    } = useMutation({
+        mutationKey: [END_POINTS.GET_POPULAR_COURSES],
+        mutationFn: async ({ page, limit }: { page: number; limit?: number }): Promise<PopularCoursesResponse> => {
+            currentPage.current = page; // store current page
+            const queryParams = {
+                page: page,
+                page_size: limit,
+            };
+
+            return await apiServices.getCall(
+                END_POINTS.GET_POPULAR_COURSES,
+                queryParams,
+                {
+                    Authorization: `Bearer ${accessToken}`,
+                }
+            );
+        },
+        onSuccess: (data: PopularCoursesResponse) => {
+            colorLog.green('popular courses', data);
+
+            if (data?.data?.pagination?.page > 1) {
+                dispatch(setPopularCourses({ courses: data?.data.popular_courses }));
+            } else {
+                dispatch(setPopularCourses({ courses: data?.data.popular_courses }));
+            }
+        },
+        onError: (error: errorTypes) => {
+            console.error('Popular courses fetch failed', error);
+        },
+    });
+
+    return {
+        getPopularCourses,
+        popularCoursesPending,
+        currentPage: currentPage.current, // expose current page
+    };
 };
 
 

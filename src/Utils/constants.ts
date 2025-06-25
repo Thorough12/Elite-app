@@ -38,6 +38,10 @@ export const END_POINTS = {
   START_VIDEO: '/agency/videos',// dont add slash here
   END_VIDEO: '/agency/videos',// dont add slash here
   CREATE_CERTIFICATE: '/agency/generate-certificate',
+  GET_MY_CERTIFICATES: '/agency/certificates',
+  GET_ONGOING_COURSES: '/agency/courses-ongoing',
+  GET_POPULAR_COURSES: '/agency/courses-popular',
+
 
 
 
