@@ -1,0 +1,82 @@
+import { View } from "react-native"
+import { images } from "../../Utils/ImagePath"
+import { useResponsive } from "../../Controller/Styles/useResponsive";
+import { useColor } from "../../Model/Color/useColor";
+import { useSize } from "../../Utils/useSize";
+import { CustomImage } from "./CustomImage";
+import { CustomText } from "./CustomText";
+import { CaregiverProfile } from "../../Types/ClientTypes";
+import { FontsVariant } from "../../Utils/fontsVariant";
+import { textSize } from "../../Utils/textSize";
+import { BlankSpace } from "./BlankSpace";
+
+export const CaregiverCardForClient = ({item}:{item:CaregiverProfile})=>{
+    const { wp, hp } = useResponsive();
+    const Colors = useColor();
+    const { getSize } = useSize();
+    return(
+        <View
+                style={{
+                  backgroundColor: Colors.secondary_007,
+                  width: wp(88),
+                   height: hp(16),
+                  borderRadius: wp(5),
+                  marginTop: hp(2),
+                  borderWidth: wp(0.1),
+                  borderColor: Colors.default_001,
+                  elevation: 5,
+                  shadowColor: Colors.default_001,
+                }}>
+                <View style={{ flexDirection: 'row' }}>
+
+                  <View style={{ flex: 0.7, alignItems: 'center', justifyContent: 'center', height: hp(16), }}>
+                    <CustomImage
+                      source={images.staticuser5}
+                      resizeMode="contain"
+                      height={wp(30)}
+                      width={wp(30)}
+                      style={{ alignSelf: 'center', borderRadius: 25, }}
+                    />
+                  </View>
+                  <View style={{ flex: 1, height: hp(16), }}>
+                    <CustomText
+                      text={item.name}
+                      fontFamily={FontsVariant.FigtreeSemiBold}
+                      fontSize={textSize.small_5x}
+                      color={Colors.secondary_003}
+                      style={{ marginTop: hp(2) }}
+                    />
+                    <BlankSpace height={hp(1.5)} />
+                    <View
+                      style={{
+                        backgroundColor: Colors.secondary_026,
+                        borderWidth: wp(0.4),
+                        borderColor: Colors.secondary_027,
+                        borderRadius: wp(5),
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        paddingHorizontal: wp(4),
+                        paddingVertical: hp(0.8),
+                        alignSelf: 'flex-start',
+                      }}>
+                      <CustomText
+                        text={'Home Health Aide'}
+                        fontFamily={FontsVariant.FigtreeRegular}
+                        fontSize={textSize.small_2x}
+                        color={Colors.default_001}
+                        style={{ textAlign: 'center' }}
+                      />
+                    </View>
+                    <BlankSpace height={hp(1.5)} />
+                    <CustomText
+                      text={'Home Health Aide'}
+                      fontFamily={FontsVariant.FigtreeRegular}
+                      fontSize={textSize.small_2xl}
+                      color={Colors.secondary_003}
+                      
+                    />
+                  </View>
+                </View>
+              </View>
+    )
+}

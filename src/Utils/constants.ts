@@ -31,12 +31,20 @@ export const END_POINTS = {
   CHANGE_RESCHEDULE_STATUS: '/agency/change-residence-status',
 
 
+
   // Training Video API EndPoint
   ALL_COURSES: '/agency/courses-all',
   GET_COURSE_DETAILS: '/agency/course-videos/course/',
   START_VIDEO: '/agency/videos',// dont add slash here
   END_VIDEO: '/agency/videos',// dont add slash here
   CREATE_CERTIFICATE: '/agency/generate-certificate',
+
+
+
+  //Client
+  SERVICES:'/agency/care-plans',
+  CAREGIVER:'/agency/caregivers',
+  SCHEDULE_CAREGIVER:'/agency/view-schedule-caregivers'
 
 
 };

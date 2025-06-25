@@ -4,6 +4,7 @@ import logger from 'redux-logger';
 import AuthSlice from '../../../Model/Auth/authSlice';
 import AppointmentSlice from '../../../Model/Appointment/appointmentSlice';
 import TrainingSlice from '../../../Model/TrainingModule/trainingSlice';
+import  DashboardSlice  from '../../../Model/Client/dashboardSlice';
 
 
 const appReducer: any = combineReducers({
@@ -11,6 +12,7 @@ const appReducer: any = combineReducers({
   AuthSlice,
   AppointmentSlice,
   TrainingSlice,
+  DashboardSlice
 });
 
 const rootReducer: Reducer | any = (state: RootState, action: any) => {

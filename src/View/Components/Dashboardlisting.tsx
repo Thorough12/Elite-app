@@ -9,18 +9,25 @@ import {CustomImage} from './CustomImage';
 import {CustomText} from './CustomText';
 import {textSize} from '../../Utils/textSize';
 import {FontsVariant} from '../../Utils/fontsVariant';
+import { useAppSelector } from '../../Adapter/Redux/Store/useAppSelector';
+import { images } from '../../Utils/ImagePath';
+import DashboardSkeleton from '../../Model/Skeleton/DashboardSkeleton';
 
 const Dashboardlisting = () => {
   const {wp, hp} = useResponsive();
   const [selectedLanguage, setSelectedLanguage] = useState<string>('English');
   const Colors = useColor();
+
+  const carePlans = useAppSelector((state) => state.DashboardSlice.CARE_PLAN);
+
+  const { careplans: careServiceList, pagination } = carePlans
+
+
   const styles = StyleSheet.create({
     itemContainer: {
       alignItems: 'center',
-      // margin: 23,
       width: wp(20),
         marginRight:wp(3),
-      //   backgroundColor: 'red',
       marginTop: hp(3.5),
     },
     imageContainer: {
@@ -32,50 +39,43 @@ const Dashboardlisting = () => {
       backgroundColor: Colors.secondary_001,
       justifyContent: 'center',
       borderColor: Colors.secondary_013,
-    //   borderBottomWidth: wp(1),
       alignItems: 'center',
       shadowColor: Colors.default_001,
-    //   shadowOffset: {width: 0, height: 5},
-    //   shadowOpacity: 0.1,
-    //   shadowRadius: 4,
       elevation: 6,
-    // borderBottomWidth:wp(0.5)
-      //   right: wp(3),
     },
   });
   return (
     <>
-      <FlatList
-        showsVerticalScrollIndicator={false}
-        numColumns={4}
-        data={DashboardServiceData}
-        // ListFooterComponent={() => {
-        //   return <BlankSpace height={hp(10)} />;
-        // }}
-        renderItem={({item}) => (
-          <View>
-            <View style={styles.itemContainer}>
-              <View style={styles.imageContainer}>
-                <CustomImage
-                  source={item.img}
-                  height={wp(8)}
-                  width={wp(8)}
-                  resizeMode='contain'
-               
-                />
-                <BlankSpace height={hp(1)} />
-                <CustomText
-                  text={item.title}
-                  fontSize={textSize.small_2x}
-                  fontFamily={FontsVariant.FigtreeMedium}
-                  color={Colors.secondary_014}
-                  style={{textAlign:'center'}}
-                />
+        <FlatList
+        contentContainerStyle={{marginBottom:hp(2)}}
+          showsVerticalScrollIndicator={false}
+          numColumns={4}
+          data={careServiceList}
+          renderItem={({item}) => (
+            <View>
+              <View style={styles.itemContainer}>
+                <View style={styles.imageContainer}>
+                  <CustomImage
+                    source={images.homedoctor}
+                    height={wp(8)}
+                    width={wp(8)}
+                    resizeMode='contain'
+                 
+                  />
+                  <BlankSpace height={hp(1)} />
+                  <CustomText
+                    text={item.care_plan}
+                    fontSize={textSize.small_2x}
+                    fontFamily={FontsVariant.FigtreeMedium}
+                    color={Colors.secondary_014}
+                    style={{textAlign:'center'}}
+                  />
+                </View>
               </View>
             </View>
-          </View>
-        )}
-      />
+          )}
+        />
+    
     </>
   );
 };

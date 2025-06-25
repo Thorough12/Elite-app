@@ -20,8 +20,6 @@ export interface CategoryItemType {
 }
 export type NavigationProp = NativeStackNavigationProp<ScreenParamList>;
 
-
-
 export interface CarePlan {
   id: string;
   user: string;
@@ -41,3 +39,12 @@ export interface CarePlan {
   is_saturday: "Yes" | "No";
   is_sunday: "Yes" | "No";
 }
+
+
+
+export interface pagination {
+  page: number,
+  page_size: number,
+  total_pages: number,
+  total_items: number
+} 

@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import Defaultbackground from '../../Components/Defaultbackground';
 import { useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
@@ -30,6 +30,11 @@ import { AllServiceData, DashboardServiceData } from '../../Components/Const';
 import Dashboardlisting from '../../Components/Dashboardlisting';
 import CaregiverComp from '../../Components/CaregiverComp';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { useGetServices } from '../../../Utils/ClientApi/Services';
+import DashboardSkeleton from '../../../Model/Skeleton/DashboardSkeleton';
+import { useGetCaregiver, useGetScheduleCaregiver } from '../../../Utils/ClientApi/Caregiver';
+import { CaregiverCardForClient } from '../../Components/CaregiverCardForClient';
+import { CaregiverProfile } from '../../../Types/ClientTypes';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Dashboard>;
 const Dashboard = ({ navigation }: Props): JSX.Element => {
@@ -99,6 +104,26 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
     },
   ];
 
+
+  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
+  const carePlans = useAppSelector((state) => state.DashboardSlice.CARE_PLAN);
+  const caregiverData = useAppSelector((state) => state.DashboardSlice.CAREGIVER);
+
+
+  const { caregivers: caregiversList, pagination: paginationOfCaregiver } = caregiverData
+  const { careplans: careServiceList, pagination: paginationOfCareplan } = carePlans
+
+  const { fetchServices, isFetchingService, currentPageNumber: currentPageOfTheServices } = useGetServices(access_token);
+  const { fetchCaregiver, isFetchingCaregiver, currentPageNumber: currentPageOfTheCaregiver } = useGetCaregiver(access_token);
+  const { fetchScheduleCaregiver, isFetchingScheduleCaregiver, } = useGetScheduleCaregiver(access_token);
+
+
+
+  useEffect(() => {
+    fetchServices({ page: 1, limit: 10, care_plan: '' })
+    fetchCaregiver({ page: 1, limit: 10, name: '' })
+    fetchScheduleCaregiver({page:1, limit:10,schedule_status:''})
+  }, [])
   const renderHeader = () => {
     return (
       <>
@@ -310,6 +335,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
             fontSize={textSize.small_5x}
             color={Colors.secondary_006}
           />
+          {/* {careServiceList?.length > 8 &&  */}
           <TouchableOpacity
             onPress={() => navigation.navigate(Screens.CategoryListing)}
             style={{ flexDirection: 'row' }}>
@@ -327,8 +353,13 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
               width={wp(5)}
             />
           </TouchableOpacity>
+          {/* } */}
         </View>
-        <Dashboardlisting />
+        {isFetchingService ? (
+          <DashboardSkeleton />
+        ) : (
+          <Dashboardlisting />
+        )}
       </>
     );
   };
@@ -343,6 +374,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
             fontSize={textSize.small_5x}
             color={Colors.secondary_006}
           />
+          {/* {caregiversList?.length > 3 &&  */}
           <TouchableOpacity
             onPress={() => navigation.navigate(Screens.CaregiverListing)}
             style={{ flexDirection: 'row' }}>
@@ -360,9 +392,18 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
               width={wp(5)}
             />
           </TouchableOpacity>
+          {/* } */}
         </View>
         <BlankSpace height={hp(3)} />
-        <CaregiverComp />
+
+        {caregiversList?.map((item: CaregiverProfile) => {
+          return (
+            <>
+              <CaregiverCardForClient item={item} />
+            </>
+          )
+        })}
+
       </>
     );
   };
@@ -379,42 +420,41 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
         <BlankSpace height={hp(4)} />
         {renderCareGivers()}
 
-        <TouchableOpacity
-          onPress={() => navigation.navigate(Screens.Emergency)}
-          style={{
-            position: 'absolute',
-            bottom: wp(5),
-            backgroundColor: '#D62E2E',
-            paddingVertical: hp(1.5),
-            paddingHorizontal: wp(5),
-            borderRadius: wp(10),
-            flexDirection: 'row',
-            alignSelf: 'center',
-            alignItems: 'center',
-            zIndex: 10,
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.25,
-            shadowRadius: 3.84,
-            elevation: 5,
-          }}>
-          <CustomImage
-            source={images.whitealert}
-            resizeMode="contain"
-            height={wp(7)}
-            width={wp(7)}
-          />
-          <BlankSpace width={wp(2)} />
-          <CustomText
-            text={'Emergency'}
-            fontFamily={FontsVariant.FigtreeSemiBold}
-            fontSize={textSize.small_5x}
-            color={Colors.secondary_001}
-          />
-        </TouchableOpacity>
-
-        <BlankSpace height={hp(3)} />
+        <BlankSpace height={hp(12)} />
       </ScrollView>
+      <TouchableOpacity
+        onPress={() => navigation.navigate(Screens.Emergency)}
+        style={{
+          position: 'absolute',
+          bottom: wp(5),
+          backgroundColor: '#D62E2E',
+          paddingVertical: hp(1.5),
+          paddingHorizontal: wp(5),
+          borderRadius: wp(10),
+          flexDirection: 'row',
+          alignSelf: 'center',
+          alignItems: 'center',
+          zIndex: 10,
+          shadowColor: '#000',
+          shadowOffset: { width: 0, height: 2 },
+          shadowOpacity: 0.25,
+          shadowRadius: 3.84,
+          elevation: 5,
+        }}>
+        <CustomImage
+          source={images.whitealert}
+          resizeMode="contain"
+          height={wp(7)}
+          width={wp(7)}
+        />
+        <BlankSpace width={wp(2)} />
+        <CustomText
+          text={'Emergency'}
+          fontFamily={FontsVariant.FigtreeSemiBold}
+          fontSize={textSize.small_5x}
+          color={Colors.secondary_001}
+        />
+      </TouchableOpacity>
       {/* </View> */}
     </Defaultbackground>
   );
