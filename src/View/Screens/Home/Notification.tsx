@@ -1,22 +1,22 @@
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import React, {useState} from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {useSize} from '../../../Utils/useSize';
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useState } from 'react';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { useSize } from '../../../Utils/useSize';
 import Defaultbackground from '../../Components/Defaultbackground';
 import CommonHeader from '../../Components/CommonHeader';
-import {CustomText} from '../../Components/CustomText';
-import {textSize} from '../../../Utils/textSize';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {BlankSpace} from '../../Components/BlankSpace';
+import { CustomText } from '../../Components/CustomText';
+import { textSize } from '../../../Utils/textSize';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { BlankSpace } from '../../Components/BlankSpace';
 import GeneralComp from './GeneralComp';
 import ComplianceForm from './ComplianceForm';
 import JobPostComp from './JobPostComp';
 
 const Notification = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   const [selectedTab, setselectedTab] = useState<
     'General' | 'Complaince Form' | 'Job Post'
   >('General');
@@ -148,6 +148,7 @@ const Notification = () => {
 
   return (
     <Defaultbackground isFullWidthEnabled={true}>
+      <BlankSpace height={Platform.OS === 'ios' ? hp(2) : hp(0)} />
       {renderHeader()}
       <BlankSpace height={hp(2)} />
       {renderTopTab()}

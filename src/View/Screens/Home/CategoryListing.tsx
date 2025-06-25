@@ -1,24 +1,24 @@
-import { View} from 'react-native';
+import { View } from 'react-native';
 import React from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
 // import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import { SizeType, useSize } from '../../../Utils/useSize';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
 import CommonHeader from '../../Components/CommonHeader';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {Button, ButtonVariant} from '../../Components/Button';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { Button, ButtonVariant } from '../../Components/Button';
 import AllServiceListing from '../../Components/AllServiceListing';
 import Defaultbackground from '../../Components/Defaultbackground';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.CategoryListing>;
-const CategoryListing = ({navigation}: Props): JSX.Element => {
-  const {wp, hp} = useResponsive();
+const CategoryListing = ({ navigation }: Props): JSX.Element => {
+  const { wp, hp } = useResponsive();
 
-  const {getSize} = useSize();
+  const { getSize } = useSize();
 
 
   const renderHeader = () => {
