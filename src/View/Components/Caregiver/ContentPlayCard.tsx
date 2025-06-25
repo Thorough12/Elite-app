@@ -1,5 +1,5 @@
-import React from 'react';
-import { Image, StyleSheet, View, ViewStyle, ActivityIndicator } from 'react-native';
+import React, { useState } from 'react';
+import { Image, StyleSheet, View, ViewStyle, ActivityIndicator, TouchableOpacity } from 'react-native';
 import { CustomText } from '../CustomText';
 import { BlankSpace } from '../BlankSpace';
 import { textSize } from '../../../Utils/textSize';
@@ -14,7 +14,17 @@ import { useVideoThumbnail } from '../../../Utils/imageExtraction';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { Card } from 'react-native-paper';
 
-const ContentPlayCard = ({ containerStyle, item }: { containerStyle?: ViewStyle, item: Video }) => {
+const ContentPlayCard = ({
+  containerStyle,
+  item,
+  isPlaying = false,
+  onPlayPause
+}: {
+  containerStyle?: ViewStyle,
+  item: Video,
+  isPlaying?: boolean,
+  onPlayPause?: (playing: boolean) => void
+}) => {
   const { hp, wp } = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
@@ -29,16 +39,35 @@ const ContentPlayCard = ({ containerStyle, item }: { containerStyle?: ViewStyle,
   // Determine right icon and color
   let rightIcon = null;
   let iconBg = 'transparent';
-  if (item.video_status === VideoStatus.COMPLETED) {
-    rightIcon = images.check;
-    iconBg = '#A259FF';
-  } else if (isCurrentVideo) {
-    rightIcon = images.pause;
-    iconBg = '#A259FF';
-  } else {
-    rightIcon = images.play;
-    iconBg = '#E6E6E6';
+
+  switch (item.video_status) {
+    case VideoStatus.COMPLETED:
+      rightIcon = images.check;
+      iconBg = '#A259FF';
+      break;
+
+    case VideoStatus.NOT_STARTED:
+      rightIcon = images.play;
+      iconBg = '#E6E6E6';
+      break;
+
+    case VideoStatus.Started:
+    case VideoStatus.ONGOING:
+      if (isCurrentVideo) {
+        rightIcon = isPlaying ? images.pause_icon : images.play;
+        iconBg = '#A259FF';
+      } else {
+        rightIcon = images.play;
+        iconBg = '#E6E6E6';
+      }
+      break;
   }
+
+  const handlePlayPause = () => {
+    if (isCurrentVideo && (item.video_status === VideoStatus.ONGOING || item.video_status === VideoStatus.Started)) {
+      onPlayPause && onPlayPause(!isPlaying);
+    }
+  };
 
   // Determine image source
   const getImageSource = () => {
@@ -92,13 +121,17 @@ const ContentPlayCard = ({ containerStyle, item }: { containerStyle?: ViewStyle,
                 />
               </View>
             </View>
-            <View style={[styles.rightIconContainer, { backgroundColor: iconBg }]}>
+            <TouchableOpacity
+              style={[styles.rightIconContainer, { backgroundColor: iconBg }]}
+              onPress={handlePlayPause}
+              disabled={item.video_status === VideoStatus.COMPLETED || item.video_status === VideoStatus.NOT_STARTED}
+            >
               <Image
                 source={rightIcon}
                 style={{ height: hp(2), width: hp(2), tintColor: 'white' }}
                 resizeMode="contain"
               />
-            </View>
+            </TouchableOpacity>
           </View>
         </Card>
       ) : (
@@ -133,13 +166,17 @@ const ContentPlayCard = ({ containerStyle, item }: { containerStyle?: ViewStyle,
                 />
               </View>
             </View>
-            <View style={[styles.rightIconContainer, { backgroundColor: iconBg }]}>
+            <TouchableOpacity
+              style={[styles.rightIconContainer, { backgroundColor: iconBg }]}
+              onPress={handlePlayPause}
+              disabled={item.video_status === VideoStatus.COMPLETED || item.video_status === VideoStatus.NOT_STARTED}
+            >
               <Image
                 source={rightIcon}
                 style={{ height: hp(2), width: hp(2), tintColor: 'white' }}
                 resizeMode="contain"
               />
-            </View>
+            </TouchableOpacity>
           </View>
         </View>
       )}

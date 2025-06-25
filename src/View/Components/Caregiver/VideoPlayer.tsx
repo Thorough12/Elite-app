@@ -16,18 +16,15 @@ import { useResponsive } from '../../../Controller/Styles/useResponsive';
 
 const { width } = Dimensions.get('window');
 
-const VideoPlayer = ({ source }: { source: any }) => {
+const VideoPlayer = ({ source, paused = true, onEnd }: { source: any, paused?: boolean, onEnd?: () => void }) => {
   const { wp, hp } = useResponsive();
 
-  const playerRef = useRef<Video>(null);
-  const [paused, setPaused] = useState(false);
+  const playerRef = useRef<any>(null);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [isBuffering, setIsBuffering] = useState(true);
   const [showControls, setShowControls] = useState(true);
   const controlTimeout = useRef<NodeJS.Timeout | null>(null);
-
-  const togglePlay = () => setPaused(!paused);
 
   const formatTime = (seconds: number) => {
     const m = Math.floor(seconds / 60);
@@ -84,8 +81,14 @@ const VideoPlayer = ({ source }: { source: any }) => {
             // style={{ width: '100%', aspectRatio: 16 / 9 }}
             style={styles.video}
             controls={true}
+            paused={paused}
             onProgress={data => setCurrentTime(data.currentTime)}
             onLoadStart={() => setIsBuffering(true)}
+            onEnd={() => {
+              console.log('Video ended');
+              onEnd?.();
+            }}
+            // onEnd={onEnd}
             onBuffer={({ isBuffering }) => setIsBuffering(isBuffering)}
             onError={e => console.log('Video error:', e)}
           />

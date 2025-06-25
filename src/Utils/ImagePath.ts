@@ -148,4 +148,5 @@ export const images = {
   defultPlaceholder: require('../Assets/Images/profile_placeholder.png') as ImageRequireSource,
   emergencyShadowIcon: require('../Assets/Images/emergencyShadowIcon.png') as ImageRequireSource,
   clock_gray: require('../Assets/Images/clock_gray.png') as ImageRequireSource,
+  pause_icon: require('../Assets/Images/pause_icon.png') as ImageRequireSource,
 };

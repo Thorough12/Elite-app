@@ -1,6 +1,8 @@
 export enum VideoStatus {
     COMPLETED = 'completed',
-    NOT_STARTED = 'notstarted'
+    NOT_STARTED = 'notstarted',
+    Started = 'started',
+    ONGOING = 'ongoing'
 }
 
 

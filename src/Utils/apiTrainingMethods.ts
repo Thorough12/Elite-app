@@ -121,3 +121,96 @@ export const useGetCourseDetails = (accessToken: string, courseId: string) => {
 }
 
 
+export const useStartVideo = (accessToken: string, videoId: string) => {
+    const {
+        mutateAsync: startVideoWatch, // this returns a Promise
+        isPending: isStartingVideo,
+    } = useMutation({
+        mutationKey: [`${END_POINTS.START_VIDEO}/${videoId}/start`],
+        mutationFn: async (): Promise<any> => {
+            return await apiServices.postCall(
+                `${END_POINTS.START_VIDEO}/${videoId}/start`,
+                {},
+                {
+                    Authorization: `Bearer ${accessToken}`,
+                }
+            );
+        },
+        onSuccess: (data: any) => {
+            colorLog.green(data);
+        },
+        onError: (error: errorTypes) => {
+            console.error('start a video failed', error);
+        },
+    });
+
+    return { startVideoWatch, isStartingVideo };
+};
+
+
+// {{global_url}}/agency/videos/0f2c8178-2543-4d9a-ba3f-8934b9cd9cda/mark-watched
+
+export const useEndVideo = (accessToken: string, videoId: string) => {
+    const {
+        mutateAsync: endVideoWatch, // this returns a Promise
+        isPending: isEndingVideo,
+    } = useMutation({
+        mutationKey: [`${END_POINTS.END_VIDEO}/${videoId}/mark-watched`],
+        mutationFn: async (): Promise<any> => {
+            return await apiServices.postCall(
+                `${END_POINTS.END_VIDEO}/${videoId}/mark-watched`,
+                {
+                    Authorization: `Bearer ${accessToken}`,
+                }
+            );
+        },
+        onSuccess: (data: any) => {
+            colorLog.green(data);
+        },
+        onError: (error: errorTypes) => {
+            console.error('start a mark-watched ', error);
+        },
+    });
+
+    return { endVideoWatch, isEndingVideo };
+};
+
+
+//  data: {
+//     course_id: string,
+//     agency_id: string
+// }
+
+export const createCertificate = (accessToken: string) => {
+    const {
+        mutateAsync: endVideoWatch, // this returns a Promise
+        isPending: isEndingVideo,
+    } = useMutation({
+        mutationKey: [`${END_POINTS.CREATE_CERTIFICATE}`],
+        mutationFn: async (body: {
+            course_id: string,
+            agency_id: string
+        }): Promise<any> => {
+            return await apiServices.postCall(
+                `${END_POINTS.CREATE_CERTIFICATE}`,
+                body,
+                {
+                    Authorization: `Bearer ${accessToken}`,
+                }
+            );
+        },
+        onSuccess: (data: any) => {
+            colorLog.green(data);
+        },
+        onError: (error: errorTypes) => {
+            console.error('start a mark-watched ', error);
+        },
+    });
+
+    return { endVideoWatch, isEndingVideo };
+};
+
+
+
+
+

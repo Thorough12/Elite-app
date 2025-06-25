@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, ScrollView, FlatList, TouchableOpacity } from 'react-native';
 import VideoPlayer from '../../../Components/Caregiver/VideoPlayer';
 import { CustomText } from '../../../Components/CustomText';
@@ -12,7 +12,7 @@ import ContentPlayCard from '../../../Components/Caregiver/ContentPlayCard';
 import CategoryHeader from '../../../Components/CategoryHeader';
 import { RouteProp, useNavigation, useRoute } from '@react-navigation/native';
 import { NavigationProp } from '../../../../Types/CommonTypes';
-import { useGetCourseDetails } from '../../../../Utils/apiTrainingMethods';
+import { useEndVideo, useGetCourseDetails, useStartVideo } from '../../../../Utils/apiTrainingMethods';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
 import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -26,6 +26,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
   const Colors = useColor();
   const { wp, hp } = useResponsive();
   const dispatch = useAppDispatch();
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   // const navigation = useNavigation<NavigationProp>();
   const accessToken = useAppSelector((state) => state.AuthSlice.accessToken);
   const courseId = route.params.courseId;
@@ -33,7 +34,8 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
   const currentVideo = useAppSelector((state) => state.TrainingSlice.currentVideo);
 
   const { fetchCourseDetails, pendingCourseDetails } = useGetCourseDetails(accessToken, courseId);
-
+  const { startVideoWatch, isStartingVideo } = useStartVideo(accessToken, currentVideo?.id);
+  const { endVideoWatch, isEndingVideo } = useEndVideo(accessToken, currentVideo?.id);
   useEffect(() => {
     colorLog.green(courseId);
     // return
@@ -45,18 +47,32 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
     if (courseDetails?.videos && courseDetails.videos.length > 0) {
       colorLog.blue('Available videos:', courseDetails.videos.map((v: Video) => ({ title: v.title, status: v.video_status })));
 
+      // First priority: Find the first 'notstarted' video
       const firstNotStartedVideo = courseDetails.videos.find(
         (video: Video) => video.video_status === VideoStatus.NOT_STARTED
       );
 
+      // Second priority: Find the first 'ongoing' video
+      const firstOngoingVideo = courseDetails.videos.find(
+        (video: Video) => video.video_status === VideoStatus.ONGOING
+      );
+
       if (firstNotStartedVideo) {
-        colorLog.green('Setting current video:', firstNotStartedVideo.title);
+        colorLog.green('Setting current video (NOT_STARTED):', firstNotStartedVideo.title);
         dispatch(setCurrentVideo(firstNotStartedVideo));
-      } else {
-        colorLog.yellow('No video with status "notstarted" found, using first video');
-        // Fallback to first video if no 'notstarted' video found
-        dispatch(setCurrentVideo(courseDetails.videos[0]));
+        startVideoWatch();
+      } else if (firstOngoingVideo) {
+        colorLog.green('Setting current video (ONGOING):', firstOngoingVideo.title);
+        dispatch(setCurrentVideo(firstOngoingVideo));
+        // startVideoWatch();
       }
+
+      // else {
+      //   colorLog.yellow('No video with status "notstarted" or "ongoing" found, using first video');
+      //   // Fallback to first video if no 'notstarted' or 'ongoing' video found
+      //   startVideoWatch();
+      //   dispatch(setCurrentVideo(courseDetails.videos[0]));
+      // }
     }
   }, [courseDetails, dispatch]);
 
@@ -99,6 +115,13 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
         source={
           currentVideo?.video_url || 'https://www.w3schools.com/html/mov_bbb.mp4'
         }
+        paused={!isVideoPlaying}
+        onEnd={() => {
+          console.log('Video ended', currentVideo?.id);
+          if (currentVideo?.id) {
+            endVideoWatch();
+          }
+        }}
       />
       <View
         style={{
@@ -191,6 +214,8 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
               data={courseDetails?.videos}
               renderItem={({ item }) => <ContentPlayCard
                 item={item}
+                isPlaying={isVideoPlaying}
+                onPlayPause={setIsVideoPlaying}
               />}
             />
           }
