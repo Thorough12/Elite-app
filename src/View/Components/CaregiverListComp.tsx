@@ -16,10 +16,14 @@ import { useNavigation } from '@react-navigation/native';
 import { Screens } from '../../Adapter/Navigation/screenTypes';
 import { CaregiverCardForClient } from './CaregiverCardForClient';
 import { useAppSelector } from '../../Adapter/Redux/Store/useAppSelector';
+import { NavigationProp } from '../../Types/types';
+import { useAppDispatch } from '../../Adapter/Redux/Store/useAppDispatch';
+import { setTheCaregiverId } from '../../Model/Client/dashboardSlice';
 
 const CaregiverListComp = ({ onScroll }: { onScroll?: (...args: any[]) => void; }) => {
   const { hp } = useResponsive();
-
+const navigation = useNavigation<NavigationProp>()
+const dispatch = useAppDispatch()
 
   const caregiverData = useAppSelector((state) => state.DashboardSlice.CAREGIVER);
   const { caregivers: caregiversList, pagination: paginationOfCaregiver } = caregiverData
@@ -32,7 +36,11 @@ const CaregiverListComp = ({ onScroll }: { onScroll?: (...args: any[]) => void; 
         data={caregiversList}
         renderItem={({ item }) => {
           return (
-            <CaregiverCardForClient item={item} />
+            <CaregiverCardForClient
+            onPress={()=>{
+              dispatch(setTheCaregiverId(item?.others?.profile_id))
+              navigation.navigate(Screens.CaregiverAboutDetails)}}
+             item={item} />
           );
         }}
       />

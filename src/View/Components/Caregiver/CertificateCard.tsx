@@ -6,7 +6,7 @@ import { ColorObject } from '../../../Model/Color/ColorName';
 import { CustomImage } from '../CustomImage';
 import FastImage from 'react-native-fast-image';
 import { Certificate } from '../../../Types/CaregiverType';
-import PDFView from 'react-native-view-pdf';
+
 
 const CertificateCard = ({ cardWidth, item }: { cardWidth: number, item: Certificate }) => {
   const { wp, hp } = useResponsive();

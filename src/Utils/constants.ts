@@ -48,8 +48,8 @@ export const END_POINTS = {
   //Client
   SERVICES:'/agency/care-plans',
   CAREGIVER:'/agency/caregivers',
-  SCHEDULE_CAREGIVER:'/agency/view-schedule-caregivers'
-
+  SCHEDULE_CAREGIVER:'/agency/view-schedule-caregivers',
+  VIEW_CAREGIVER:'/agency/view-caregiver/'
 
 };
 

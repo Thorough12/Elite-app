@@ -9,10 +9,16 @@ import {CustomImage} from './CustomImage';
 import {CustomText} from './CustomText';
 import {textSize} from '../../Utils/textSize';
 import {FontsVariant} from '../../Utils/fontsVariant';
+import { useAppSelector } from '../../Adapter/Redux/Store/useAppSelector';
+import { images } from '../../Utils/ImagePath';
 
 const AllServiceListing = () => {
   const {wp, hp} = useResponsive();
-  // const [selectedLanguage, setSelectedLanguage] = useState<string>('English');
+  
+  const carePlans = useAppSelector((state) => state.DashboardSlice.CARE_PLAN);
+
+  const { careplans: careServiceList, pagination } = carePlans
+
   const Colors = useColor();
   const styles = StyleSheet.create({
     itemContainer: {
@@ -39,16 +45,14 @@ const AllServiceListing = () => {
       <FlatList
         showsVerticalScrollIndicator={false}
         numColumns={3}
-        data={AllServiceData}
-        // ListFooterComponent={() => {
-        //   return <BlankSpace height={hp(10)} />;
-        // }}
+        data={careServiceList}
+       
         renderItem={({item}) => (
           <View style={{paddingHorizontal: wp(0.2)}}>
             <View style={styles.itemContainer}>
               <View style={styles.imageContainer}>
                 <CustomImage
-                  source={item.img}
+                source={images.homedoctor}
                   height={wp(8)}
                   width={wp(8)}
                   resizeMode="contain"
@@ -56,7 +60,7 @@ const AllServiceListing = () => {
                 />
                 <BlankSpace height={hp(1)} />
                 <CustomText
-                  text={item.title}
+                   text={item.care_plan}
                   fontSize={textSize.small_2xl}
                   fontFamily={FontsVariant.FigtreeMedium}
                   color={Colors.secondary_014}

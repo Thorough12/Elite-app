@@ -41,7 +41,7 @@ const CategoryListing = ({navigation}: Props): JSX.Element => {
             height={hp(6.9)}
             width={wp(90)}
             title={'Continue'}
-            onPress={() => navigation.navigate(Screens.CaregiverListing)}
+            // onPress={() => navigation.navigate(Screens.CaregiverListing)}
             variant={ButtonVariant.defaultBackground}
           />
         </View>
@@ -51,7 +51,7 @@ const CategoryListing = ({navigation}: Props): JSX.Element => {
   return (
     <Defaultbackground isFullWidthEnabled={true}>
       {renderHeader()}
-      <BlankSpace height={hp(13)} />
+      <BlankSpace height={hp(10)} />
       <AllServiceListing />
       {renderButton()}
     </Defaultbackground>

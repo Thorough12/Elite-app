@@ -1,18 +1,22 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
-import { CareGiverData, CareServices } from '../../Types/ClientTypes';
+import { CareGiverData, CaregiverProfileDetails, CareServices } from '../../Types/ClientTypes';
 
 
 export interface DashboardInterface {
     CARE_PLAN: CareServices
     CAREGIVER : CareGiverData
     SCHEDULE_CAREGIVER:CareGiverData
+    CAREGIVER_DETAILS:CaregiverProfileDetails
+    CAREGIVER_ID:string
 }
 
 export const initialState: DashboardInterface = {
     CARE_PLAN: {} as CareServices,
     CAREGIVER:{} as CareGiverData,
-    SCHEDULE_CAREGIVER:{} as CareGiverData
+    SCHEDULE_CAREGIVER:{} as CareGiverData,
+    CAREGIVER_DETAILS:{} as CaregiverProfileDetails,
+    CAREGIVER_ID:''
 };
 
 export const DashboardSlice = createSlice({
@@ -43,6 +47,15 @@ export const DashboardSlice = createSlice({
             };
         },
 
+
+        setTheCaregiverDetails:(state, action: PayloadAction<CaregiverProfileDetails>) => {
+            state.CAREGIVER_DETAILS = action.payload;
+        },
+        setTheCaregiverId:(state, action: PayloadAction<string>) => {
+            state.CAREGIVER_ID = action.payload;
+        }
+
+
     },
 });
 
@@ -52,6 +65,8 @@ export const {
     addCaregiver,
     setScheduleCaregiver,
     addScheduleCaregiver,
+    setTheCaregiverDetails,
+    setTheCaregiverId
 } = DashboardSlice.actions;
 
 export default DashboardSlice.reducer;
