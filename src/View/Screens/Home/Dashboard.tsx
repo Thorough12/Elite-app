@@ -25,7 +25,6 @@ import { FontsVariant } from '../../../Utils/fontsVariant';
 import { textSize } from '../../../Utils/textSize';
 import { images } from '../../../Utils/ImagePath';
 import { CustomImage } from '../../Components/CustomImage';
-import AllServiceListing from '../../Components/AllServiceListing';
 import { AllServiceData, DashboardServiceData } from '../../Components/Const';
 import Dashboardlisting from '../../Components/Dashboardlisting';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
@@ -36,6 +35,8 @@ import { CaregiverCardForClient } from '../../Components/CaregiverCardForClient'
 import { CaregiverProfile } from '../../../Types/ClientTypes';
 import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
 import { setTheCaregiverId } from '../../../Model/Client/dashboardSlice';
+import CaregiverCardSkeleton from '../../../Model/Skeleton/CaregiverCardSkeleton';
+import LinearGradientWrapper from '../../../Utils/LinearGradientWrapper';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Dashboard>;
 const Dashboard = ({ navigation }: Props): JSX.Element => {
@@ -44,74 +45,19 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
   const dispatch = useAppDispatch()
   const userDetails = useAppSelector((state) => state.AuthSlice.USER);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
- 
 
-  const CaregiverData = [
-    {
-      id: 1,
-      profimg: images.staticuser4,
-      name: 'Lucy Zain',
-      role: 'Palliative & Hospice Care',
-      title: 'With the online text generator you can process your personal.',
-      rating: '4.6',
-      star: images.ratestar,
-      badge: images.badge,
-      experience: '2 years',
-    },
-    {
-      id: 2,
-      profimg: images.staticuser4,
-      name: 'Lucy Zain',
-      role: 'Palliative & Hospice Care',
-      title: 'With the online text generator you can process your personal.',
-      rating: '4.6',
-      star: images.ratestar,
-      badge: images.badge,
-      experience: '2 years',
-    },
-    {
-      id: 3,
-      profimg: images.staticuser4,
-      name: 'Lucy Zain',
-      role: 'Palliative & Hospice Care',
-      title: 'With the online text generator you can process your personal.',
-      rating: '4.6',
-      star: images.ratestar,
-      badge: images.badge,
-      experience: '2 years',
-    },
-    {
-      id: 4,
-      profimg: images.staticuser4,
-      name: 'Lucy Zain',
-      role: 'Palliative & Hospice Care',
-      title: 'With the online text generator you can process your personal.',
-      rating: '4.6',
-      star: images.ratestar,
-      badge: images.badge,
-      experience: '2 years',
-    },
-    {
-      id: 5,
-      profimg: images.staticuser4,
-      name: 'Lucy Zain',
-      role: 'Palliative & Hospice Care',
-      title: 'With the online text generator you can process your personal.',
-      rating: '4.6',
-      star: images.ratestar,
-      badge: images.badge,
-      experience: '2 years',
-    },
-  ];
+
+
 
 
   const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
-  const carePlans = useAppSelector((state) => state.DashboardSlice.CARE_PLAN);
+  // const carePlans = useAppSelector((state) => state.DashboardSlice.CARE_PLAN);
   const caregiverData = useAppSelector((state) => state.DashboardSlice.CAREGIVER);
-
+  const scheduleCaregiver = useAppSelector((state) => state.DashboardSlice.SCHEDULE_CAREGIVER);
 
   const { caregivers: caregiversList, pagination: paginationOfCaregiver } = caregiverData
-  const { careplans: careServiceList, pagination: paginationOfCareplan } = carePlans
+  // const { careplans: careServiceList, pagination: paginationOfCareplan } = carePlans
+  const { caregivers: schedule_caregiver, pagination: schedule_caregiver_pagination } = scheduleCaregiver
 
   const { fetchServices, isFetchingService, currentPageNumber: currentPageOfTheServices } = useGetServices(access_token);
   const { fetchCaregiver, isFetchingCaregiver, currentPageNumber: currentPageOfTheCaregiver } = useGetCaregiver(access_token);
@@ -122,7 +68,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
   useEffect(() => {
     fetchServices({ page: 1, limit: 10, care_plan: '' })
     fetchCaregiver({ page: 1, limit: 10, name: '' })
-    fetchScheduleCaregiver({page:1, limit:10,schedule_status:''})
+    fetchScheduleCaregiver({ page: 1, limit: 10, schedule_status: '' })
   }, [])
   const renderHeader = () => {
     return (
@@ -151,8 +97,8 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
         <BlankSpace height={hp(3)} />
         <View>
           <FlatList
-            data={CaregiverData}
-            keyExtractor={item => item.id.toString()}
+            data={schedule_caregiver}
+            keyExtractor={(_, index) => index.toString()}
             horizontal
             pagingEnabled
             showsHorizontalScrollIndicator={false}
@@ -161,143 +107,155 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
               setCurrentIndex(index);
             }}
             renderItem={({ item }) => (
-              <View
+
+              <LinearGradientWrapper colors={['#8855D8', '#B78AFE']}
                 style={{
                   width: wp(80),
-                  backgroundColor: Colors.default_001,
                   marginHorizontal: wp(2),
                   borderRadius: wp(7),
                   padding: wp(4),
-                  height: hp(22),
+                  // height: hp(22),
                 }}>
-                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                  <View
-                    style={{
-                      backgroundColor: Colors.secondary_001,
-                      borderRadius: wp(50),
-                      height: wp(10),
-                      width: wp(10),
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}>
-                    <Image
-                      source={item.profimg}
+                <TouchableOpacity
+                activeOpacity={0.8}
+                // onPress={() => {
+                //   dispatch(setTheCaregiverId(item?.others?.profile_id));
+                //   navigation.navigate(Screens.CaregiverAboutDetails);
+                // }}
+                >
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <View
                       style={{
-                        width: wp(9),
-                        height: wp(9),
-                        resizeMode: 'contain',
-                        // alignItems: 'center',
-                        // justifyContent: 'center',
-                      }}
-                    />
-                  </View>
-                  <BlankSpace width={wp(2)} />
-                  <View>
-                    <CustomText
-                      text={item.name}
-                      fontFamily={FontsVariant.FigtreeSemiBold}
-                      fontSize={textSize.small_4x}
-                      color={Colors.secondary_001}
-                    />
-                    <BlankSpace height={hp(0.5)} />
-                    <CustomText
-                      text={item.role}
-                      fontFamily={FontsVariant.FigtreeRegular}
-                      fontSize={textSize.small_2x}
-                      color={Colors.secondary_001}
-                    />
-                  </View>
-                  <View
-                    style={{
-                      marginLeft: wp(9),
-                      backgroundColor: Colors.secondary_001,
-                      borderRadius: wp(4),
-                      width: wp(15),
-                      height: wp(8),
-                      // paddingHorizontal: wp(2),
-                      flexDirection: 'row',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}>
-                    <Image
-                      source={item.star}
-                      style={{
-                        width: wp(3.5),
-                        height: wp(3.5),
-                        marginRight: wp(1),
-                      }}
-                      resizeMode="contain"
-                    />
-                    <Text
-                      style={{
-                        color: Colors.secondary_006,
-                        fontFamily: FontsVariant.FigtreeRegular,
-                        fontSize: textSize.small_2x,
+                        backgroundColor: Colors.secondary_001,
+                        borderRadius: wp(13) / 2,
+                        height: wp(13),
+                        width: wp(13),
+                        alignItems: 'center',
+                        justifyContent: 'center',
                       }}>
-                      {item.rating}
-                    </Text>
+                      <Image
+                        source={
+                          item.profile_picture && item.profile_picture !== ''
+                            ? { uri: item.profile_picture }
+                            : images.defultPlaceholder
+                        }
+                        style={{
+                          width: wp(12),
+                          height: wp(12),
+                          resizeMode: 'contain',
+                          borderRadius: wp(12) / 2
+                        }}
+                      />
+                    </View>
+                    <BlankSpace width={wp(2)} />
+                    <View>
+                      <CustomText
+                        text={item?.name ?? ''}
+                        fontFamily={FontsVariant.FigtreeSemiBold}
+                        fontSize={textSize.small_4x}
+                        color={Colors.secondary_001}
+                      />
+                      <BlankSpace height={hp(0.5)} />
+                      <CustomText
+                        text={'Palliative & Hospice Care'}
+                        fontFamily={FontsVariant.FigtreeRegular}
+                        fontSize={textSize.small_2x}
+                        color={Colors.secondary_001}
+                      />
+                    </View>
+                    <View
+                      style={{
+                        marginLeft: wp(9),
+                        backgroundColor: Colors.secondary_001,
+                        borderRadius: wp(4),
+                        width: wp(15),
+                        height: wp(8),
+                        // paddingHorizontal: wp(2),
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        marginBottom: wp(4)
+                      }}>
+                      <Image
+                        source={images.ratestar}
+                        style={{
+                          width: wp(3.5),
+                          height: wp(3.5),
+                          marginRight: wp(1),
+                        }}
+                        resizeMode="contain"
+                      />
+                      <Text
+                        style={{
+                          color: Colors.secondary_006,
+                          fontFamily: FontsVariant.FigtreeRegular,
+                          fontSize: textSize.small_2x,
+                        }}>
+                        {item.rating}
+                      </Text>
+                    </View>
                   </View>
-                </View>
-                <BlankSpace height={hp(1.5)} />
-                <Text
-                  style={{
-                    maxWidth: wp(50),
-                    // marginTop: hp(1),
-                    color: Colors.secondary_001,
-                    fontSize: textSize.small_2x,
-                    fontFamily: FontsVariant.FigtreeRegular,
-                  }}>
-                  {item.title}
-                </Text>
-                <BlankSpace height={hp(2)} />
-                <View
-                  style={{
-                    // marginTop: hp(2),
-                    backgroundColor: 'rgba(255,255,255,0.2)',
-                    // padding: wp(2),
-                    width: wp(70),
-                    height: wp(12),
-                    borderRadius: wp(6),
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                  }}>
-                  <BlankSpace width={wp(2)} />
-                  <View
-                    style={{
-                      backgroundColor: Colors.secondary_021,
-                      borderRadius: wp(50),
-                      height: wp(9),
-                      width: wp(9),
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                    }}>
-                    <CustomImage
-                      source={item.badge}
-                      resizeMode="contain"
-                      height={wp(4.5)}
-                      width={wp(4.5)}
-                      style={{ marginRight: wp(1) }}
-                    />
-                  </View>
-                  <BlankSpace width={wp(2)} />
+                  <BlankSpace height={hp(1.5)} />
                   <Text
                     style={{
+                      maxWidth: wp(50),
+                      // marginTop: hp(1),
                       color: Colors.secondary_001,
-                      fontFamily: FontsVariant.FigtreeSemiBold,
-                      fontSize: textSize.small_3x,
+                      fontSize: textSize.small_2x,
+                      fontFamily: FontsVariant.FigtreeRegular,
                     }}>
-                    Experience:{'   '}
+                    {'With the online text generator you can process your personal.'}
+                  </Text>
+                  <BlankSpace height={hp(2)} />
+                  <View
+                    style={{
+                      // marginTop: hp(2),
+                      backgroundColor: 'rgba(255,255,255,0.2)',
+                      // padding: wp(2),
+                      width: wp(70),
+                      height: wp(12),
+                      borderRadius: wp(6),
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                    }}>
+                    <BlankSpace width={wp(2)} />
+                    <View
+                      style={{
+                        backgroundColor: Colors.secondary_021,
+                        borderRadius: wp(50),
+                        height: wp(9),
+                        width: wp(9),
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                      }}>
+                      <CustomImage
+                        source={images.badge}
+                        resizeMode="contain"
+                        height={wp(4.5)}
+                        width={wp(4.5)}
+                        style={{ marginRight: wp(1) }}
+                      />
+                    </View>
+                    <BlankSpace width={wp(2)} />
                     <Text
                       style={{
-                        fontFamily: FontsVariant.FigtreeBold,
-                        fontSize: textSize.small_3x,
                         color: Colors.secondary_001,
+                        fontFamily: FontsVariant.FigtreeSemiBold,
+                        fontSize: textSize.small_3x,
                       }}>
-                      {item.experience}
+                      Experience:{'   '}
+                      <Text
+                        style={{
+                          fontFamily: FontsVariant.FigtreeBold,
+                          fontSize: textSize.small_3x,
+                          color: Colors.secondary_001,
+                        }}>
+                        {`${item.experience} years`}
+                      </Text>
                     </Text>
-                  </Text>
-                </View>
-              </View>
+                  </View>
+                </TouchableOpacity>
+              </LinearGradientWrapper>
             )}
           />
         </View>
@@ -306,13 +264,14 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
           style={{
             flexDirection: 'row',
             justifyContent: 'center',
+            alignItems: 'center'
           }}>
-          {CaregiverData.map((_, index) => (
+          {schedule_caregiver?.map((_, index) => (
             <View
               key={index}
               style={{
-                width: wp(2.5),
-                height: wp(2.5),
+                width: currentIndex != index ? wp(1.8) : wp(2.5),
+                height: currentIndex != index ? wp(1.8) : wp(2.5),
                 borderRadius: wp(1.25),
                 backgroundColor:
                   currentIndex === index ? '#000' : 'rgba(0,0,0,0.2)',
@@ -396,17 +355,23 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
         </View>
         <BlankSpace height={hp(3)} />
 
-        {caregiversList?.map((item: CaregiverProfile) => {
-          return (
-            <>
-              <CaregiverCardForClient 
-              onPress={()=> {
-                dispatch(setTheCaregiverId(item?.others?.profile_id))
-                navigation.navigate(Screens.CaregiverAboutDetails)}}
-              item={item} />
-            </>
-          )
-        })}
+        {isFetchingCaregiver ? (
+          <>
+            <CaregiverCardSkeleton />
+            <CaregiverCardSkeleton />
+          </>
+        ) : (
+          caregiversList?.map((item: CaregiverProfile) => (
+            <CaregiverCardForClient
+              key={item?.others?.profile_id}
+              onPress={() => {
+                dispatch(setTheCaregiverId(item?.others?.profile_id));
+                navigation.navigate(Screens.CaregiverAboutDetails);
+              }}
+              item={item}
+            />
+          ))
+        )}
 
       </>
     );
@@ -418,7 +383,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
       {renderHeader()}
       <BlankSpace height={hp(3.5)} />
       <ScrollView showsVerticalScrollIndicator={false}>
-        {renderCaregiver()}
+        {schedule_caregiver?.length > 0 && renderCaregiver()}
         <BlankSpace height={hp(3)} />
         {renderAllService()}
         <BlankSpace height={hp(4)} />

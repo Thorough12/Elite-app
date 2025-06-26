@@ -116,6 +116,9 @@ const Verification = ({navigation}: Props): JSX.Element => {
       colorLog.green(data.data);
       const {refresh_token, access_token} = data.data;
 
+      AsyncStorageController.SET_DATA(PersistanceStorageKey.REMEMBER_ME, 'true');
+
+      
       setTokenLocalStorage({
         refresh_token: refresh_token,
         access_token: access_token,

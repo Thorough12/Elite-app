@@ -88,6 +88,7 @@ const EditProfile = () => {
     gender: overrides.gender || '',
     profile_picture_url: overrides.profile_picture_url || '',
     country: overrides?.country || '',
+    user_description:overrides?.about || ''
   });
 
   //Formik
@@ -339,6 +340,23 @@ const EditProfile = () => {
           placeData={handelPlaces}
         />
         <BlankSpace height={hp(2)} />
+
+        <InputField
+          inputTextFont={FontsVariant.FigtreeRegular}
+          inputTextSize={textSize.small_2xl}
+          variant={InputVariant.SECONDARY}
+          placeHolder={'Enter bio'}
+          keyboardType="default"
+          label={'Description'}
+          leftIcon={true}
+          leftImage={images.inactiveassesment}
+          onBlur={handleBlur('user_description')}
+          value={values.user_description}
+          error={errors.user_description}
+          isEnableError={!!(errors.user_description && touched.user_description)}
+          onChangeText={handleChange('user_description')}
+          multiline
+        />
 
         {/* <InputField
           inputTextFont={FontsVariant.FigtreeRegular}

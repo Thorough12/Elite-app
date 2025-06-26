@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList, ActivityIndicator, View, RefreshControl, StyleSheet } from 'react-native';
+import { FlatList, ActivityIndicator, View, RefreshControl, StyleSheet, Text } from 'react-native';
 
 interface CustomFlatListProps<T> {
   data: T[];
@@ -9,11 +9,16 @@ interface CustomFlatListProps<T> {
   onEndReached?: () => void;
   isLoading?: boolean;
   isRefreshing?: boolean;
+  isPaginating?: boolean;
   contentContainerStyle?: any;
   ListEmptyComponent?: JSX.Element;
+  showsVerticalScrollIndicator?: boolean
+  numColumns?: number
+  onScroll?: () => void
 }
 
 export function CustomPaginatedFlatList<T>({
+
   data,
   renderItem,
   keyExtractor,
@@ -21,11 +26,21 @@ export function CustomPaginatedFlatList<T>({
   onEndReached,
   isLoading = false,
   isRefreshing = false,
+  isPaginating,
   contentContainerStyle,
   ListEmptyComponent,
+  showsVerticalScrollIndicator = false,
+  numColumns,
+  onScroll
 }: CustomFlatListProps<T>) {
   const isInitialLoading = isLoading && data.length === 0;
-  const isPaginating = isLoading && data.length > 0;
+  // Fallback to old logic if isPaginating is not provided
+  const showPaginating = typeof isPaginating === 'boolean'
+    ? isPaginating
+    : (isLoading && data.length > 0);
+
+  const showNoData =
+    !isLoading && !isRefreshing && !showPaginating && data.length === 0;
 
   if (isInitialLoading) {
     return (
@@ -37,11 +52,13 @@ export function CustomPaginatedFlatList<T>({
 
   return (
     <FlatList
+      onScroll={onScroll}
       data={data}
+      numColumns={numColumns}
       renderItem={renderItem}
       keyExtractor={keyExtractor ?? ((_, index) => index.toString())}
       contentContainerStyle={contentContainerStyle}
-      showsVerticalScrollIndicator={false}
+      showsVerticalScrollIndicator={showsVerticalScrollIndicator}
       refreshControl={
         onRefresh ? (
           <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />
@@ -50,13 +67,25 @@ export function CustomPaginatedFlatList<T>({
       onEndReached={onEndReached}
       onEndReachedThreshold={0.5}
       ListFooterComponent={
-        isPaginating ? (
+        showPaginating ? (
           <View style={styles.footerLoader}>
             <ActivityIndicator size="small" color="#007bff" />
           </View>
         ) : null
       }
-      ListEmptyComponent={ListEmptyComponent}
+      ListEmptyComponent={
+        showNoData ? (
+          ListEmptyComponent || (
+            <View style={styles.emptyContainer}>
+              <ActivityIndicator style={{ opacity: 0 }} />
+              {/* To keep vertical centering if needed */}
+              <View>
+                <Text style={styles.emptyText}>No data found</Text>
+              </View>
+            </View>
+          )
+        ) : null
+      }
     />
   );
 }
@@ -69,5 +98,16 @@ const styles = StyleSheet.create({
   },
   footerLoader: {
     paddingVertical: 16,
+  },
+  emptyContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    paddingVertical: 40,
+  },
+  emptyText: {
+    fontSize: 16,
+    color: '#888',
+    textAlign: 'center',
   },
 });

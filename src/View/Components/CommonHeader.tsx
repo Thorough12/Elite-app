@@ -31,6 +31,8 @@ type CommonHeaderPropType = {
   isSearch?: boolean;
   mainContainerStyle?: ViewStyle;
   onEditPress?: () => void;
+  onChangeText?:(txt:string) => void
+  value?: string
 };
 
 const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
@@ -42,10 +44,12 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
   isProfilePage,
   onEditPress,
   mainContainerStyle,
+  onChangeText,
+  value = ""
 }) => {
   const {hp, wp} = useResponsive();
   const Colors = useColor();
-  const [searchText, setSearchText] = useState('');
+  
   const navigation = useNavigation();
 
   return (
@@ -150,50 +154,42 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
           </TouchableOpacity>
         ) : null}
       </View>
+    </View>
+    {/* Search Bar below header */}
+    {isSearch ? (
       <View
         style={{
+          flexDirection: 'row',
+          width: wp(90),
           alignItems: 'center',
-          position: 'absolute',
-          bottom: 15,
-          width: 370,
-          marginHorizontal: 24,
+          backgroundColor: '#fff',
+          borderWidth: wp(0.3),
+          borderColor: Colors.secondary_025,
+          borderRadius: 30,
+          paddingHorizontal: 10,
+          paddingVertical: 5,
+          alignSelf: 'center', // Center horizontally
+          marginTop: hp(2),    // Space below header
         }}>
-        {isSearch ? (
-          <View
-            style={{
-              flexDirection: 'row',
-              width: wp(90),
-              alignItems: 'center',
-              backgroundColor: '#fff',
-              borderWidth: wp(0.3),
-              borderColor: Colors.secondary_025,
-              borderRadius: 30,
-              paddingHorizontal: 10,
-              paddingVertical: 5,
-              top: hp(12),
-              right: wp(4),
-            }}>
-            <Image
-              source={images.search}
-              style={{width: 20, height: 20, margin: 10}}
-            />
-            <TextInput
-              style={{
-                flex: 1,
-                fontSize: 16,
-                color: '#FFFFFF',
-                fontWeight: '500',
-                fontFamily: FontsVariant.FigtreeMedium,
-              }}
-              placeholder="Search"
-              placeholderTextColor="#7C7C7C"
-              value={searchText}
-              onChangeText={setSearchText}
-            />
-          </View>
-        ) : null}
+        <Image
+          source={images.search}
+          style={{ width: 20, height: 20, margin: 10 }}
+        />
+        <TextInput
+          style={{
+            flex: 1,
+            fontSize: 16,
+            color: '#7C7C7C',
+            fontWeight: '500',
+            fontFamily: FontsVariant.FigtreeMedium,
+          }}
+          placeholder="Search"
+          placeholderTextColor="#7C7C7C"
+          value={value}
+          onChangeText={(txt) => onChangeText && onChangeText(txt)}
+        />
       </View>
-    </View>
+    ) : null}
     <BlankSpace height={hp(1)}/>
     </>
   );

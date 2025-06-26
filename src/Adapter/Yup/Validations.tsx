@@ -77,4 +77,5 @@ export const Validations = {
 
   profile_picture_url: string(),
   gender: string().required('Gender is required'),
+  user_description:string().required('Bio is required')
 };

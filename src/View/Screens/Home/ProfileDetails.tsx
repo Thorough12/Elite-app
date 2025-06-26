@@ -144,7 +144,7 @@ const ProfileDetails = () => {
 
   const renderProfileBodySection = () => {
     return (
-      <View style={{ paddingTop: hp(10), }}>
+      <View style={{ paddingTop: hp(10),width:'100%' }}>
 
         <View style={{ position: 'absolute', alignSelf: 'center', zIndex: 90 }}>
           <CustomImage
@@ -397,7 +397,7 @@ const ProfileDetails = () => {
     <Background isFullWidthEnabled={true} >
       {renderHeader()}
       <ScrollView
-        contentContainerStyle={{ width: '100%' }}
+       contentContainerStyle={{ width: wp(100), alignItems: 'center' }}
         showsVerticalScrollIndicator={false}>
         {renderProfileBodySection()}
         <BlankSpace height={hp(2.5)} />

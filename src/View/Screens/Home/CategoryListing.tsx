@@ -1,31 +1,96 @@
-import { View} from 'react-native';
-import React from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import { StyleSheet, View } from 'react-native';
+import React, { useEffect, useState, useRef } from 'react';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
 // import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import { SizeType, useSize } from '../../../Utils/useSize';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
 import CommonHeader from '../../Components/CommonHeader';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {Button, ButtonVariant} from '../../Components/Button';
-import AllServiceListing from '../../Components/AllServiceListing';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { Button, ButtonVariant } from '../../Components/Button';
 import Defaultbackground from '../../Components/Defaultbackground';
+import { useGetServices } from '../../../Utils/ClientApi/Services';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { useDebounce } from '../../../Utils/useDebouunc';
+import { CustomPaginatedFlatList } from '../../Components/CustomPaginatedFlatList';
+import { CustomImage } from '../../Components/CustomImage';
+import { useColor } from '../../../Model/Color/useColor';
+import { images } from '../../../Utils/ImagePath';
+import { CustomText } from '../../Components/CustomText';
+import { textSize } from '../../../Utils/textSize';
+import { FontsVariant } from '../../../Utils/fontsVariant';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.CategoryListing>;
-const CategoryListing = ({navigation}: Props): JSX.Element => {
-  const {wp, hp} = useResponsive();
+const CategoryListing = ({ navigation }: Props): JSX.Element => {
+  const { wp, hp } = useResponsive();
+  const { getSize } = useSize();
+  const Colors = useColor();
+  //Redux
+  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
+  const carePlans = useAppSelector((state) => state.DashboardSlice.CARE_PLAN);
 
-  const {getSize} = useSize();
+  //Api hooks
+  const { fetchServices, isFetchingService, currentPageNumber: currentPageOfTheServices } = useGetServices(access_token);
 
+  //States
+  const [searchText, setSearchText] = useState('');
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [isFetchingMore, setIsFetchingMore] = useState(false);
+
+  const { careplans: careServiceList, pagination } = carePlans
+
+  // Debounced search
+  const debouncedSearchText = useDebounce(searchText, 500);
+
+  // Only call API when debouncedSearchText changes (skip initial mount)
+  const isFirstRender = useRef(true);
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    fetchServices({ page: 1, limit: 10, care_plan: debouncedSearchText });
+  }, [debouncedSearchText]);
+
+  // Pagination helpers
+  const hasMoreData = pagination?.total > careServiceList.length;
+  const nextPage = pagination?.page ? pagination.page + 1 : 2;
+
+  // Handlers
+  const handleRefresh = () => {
+    setIsRefreshing(true);
+    fetchServices({ page: 1, limit: 10, care_plan: '' });
+  };
+
+  useEffect(() => {
+    if (!isFetchingService && isRefreshing) {
+      setIsRefreshing(false);
+    }
+  }, [isFetchingService, isRefreshing]);
+
+  const handleEndReached = () => {
+    if (!isFetchingMore && hasMoreData && !isRefreshing && !isFetchingService) {
+      setIsFetchingMore(true);
+      fetchServices({ page: nextPage, limit: 10, care_plan: searchText });
+      setIsFetchingMore(false);
+    }
+  };
 
   const renderHeader = () => {
     return (
-      <CommonHeader title={'All Services'} isBack={true} isSearch={true} />
+      <CommonHeader
+        title={'All Services'}
+        isBack={true}
+        isSearch={true}
+        onChangeText={setSearchText}
+        value={searchText}
+      />
     );
   };
+
 
   const renderButton = () => {
     return (
@@ -43,16 +108,73 @@ const CategoryListing = ({navigation}: Props): JSX.Element => {
             title={'Continue'}
             // onPress={() => navigation.navigate(Screens.CaregiverListing)}
             variant={ButtonVariant.defaultBackground}
+            onPress={() => { }}
+            isButtonDisabled={false}
           />
         </View>
       </>
     );
   };
+
+
+  const styles = StyleSheet.create({
+    itemContainer: {
+      alignItems: 'center',
+      width: wp(33),
+      marginTop: hp(3.5),
+    },
+    imageContainer: {
+      width: wp(27),
+      height: wp(30),
+      borderRadius: wp(6),
+      borderWidth: wp(0.2),
+      borderBottomColor: Colors.secondary_013,
+      backgroundColor: Colors.secondary_001,
+      justifyContent: 'center',
+      borderColor: Colors.secondary_013,
+      alignItems: 'center',
+      shadowColor: Colors.default_001,
+      elevation: 6,
+    },
+  });
+
   return (
     <Defaultbackground isFullWidthEnabled={true}>
       {renderHeader()}
-      <BlankSpace height={hp(10)} />
-      <AllServiceListing />
+      <View style={{ flex: 1, width: '100%' }}>
+      <CustomPaginatedFlatList
+        showsVerticalScrollIndicator={false}
+        numColumns={3}
+        data={careServiceList || []}
+        renderItem={({ item }: { item: any }) => (
+          <View style={{ paddingHorizontal: wp(0.2) }}>
+            <View style={styles.itemContainer}>
+              <View style={styles.imageContainer}>
+                <CustomImage
+                  source={images.homedoctor}
+                  height={wp(8)}
+                  width={wp(8)}
+                  resizeMode="contain"
+                />
+                <BlankSpace height={hp(1)} />
+                <CustomText
+                  text={item.care_plan}
+                  fontSize={textSize.small_2xl}
+                  fontFamily={FontsVariant.FigtreeMedium}
+                  color={Colors.secondary_014}
+                  style={{ textAlign: 'center' }}
+                />
+              </View>
+            </View>
+          </View>
+        )}
+        isLoading={isFetchingService && !isRefreshing}
+        isRefreshing={isRefreshing}
+        isPaginating={isFetchingMore}
+        onRefresh={handleRefresh}
+        onEndReached={handleEndReached}
+      />
+      </View>
       {renderButton()}
     </Defaultbackground>
   );

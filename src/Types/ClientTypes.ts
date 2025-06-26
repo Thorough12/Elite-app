@@ -28,6 +28,7 @@ export interface CareServices {
     name: string;
     role: string;
     others: CaregiverOthers;
+    profile_picture:string
   }
 
 

@@ -45,7 +45,7 @@ import {useMutation} from '@tanstack/react-query';
 import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
 import {colorLog} from '../../../Utils/colorLog';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
-import {errorTypes} from '../../../Model/Types/types';
+// @ts-ignore
 import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
 import {
   formatDateOfBirth,
@@ -54,6 +54,7 @@ import {
 } from '../../../Utils/utilsMethods';
 import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
 import {setSessionId} from '../../../Model/Auth/authSlice';
+import { errorTypes } from '../../../Types/types';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignUp>;
 const SignUp = ({navigation}: Props): JSX.Element => {
@@ -366,7 +367,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
             keyboardType="numeric"
             onChangeText={text =>{ 
               setFieldValue('dob.year', text)
-               if (text.length === 4) Keyboard.dismiss();
+              //  if (text.length === 4) Keyboard.dismiss();
             }}
             onBlur={handleBlur('dob.year')}
             error={errors.dob?.year}
@@ -374,6 +375,23 @@ const SignUp = ({navigation}: Props): JSX.Element => {
             width={wp(20)}
           />
         </View>
+        <BlankSpace height={hp(2)} />
+        <InputField
+          inputTextFont={FontsVariant.FigtreeRegular}
+          inputTextSize={textSize.small_2xl}
+          variant={InputVariant.SECONDARY}
+          placeHolder={'Enter bio'}
+          keyboardType="default"
+          label={'Description'}
+          leftIcon={true}
+          leftImage={images.inactiveassesment}
+          onBlur={handleBlur('user_description')}
+          value={values.user_description}
+          error={errors.user_description}
+          isEnableError={!!(errors.user_description && touched.user_description)}
+          onChangeText={handleChange('user_description')}
+        />
+         <BlankSpace height={hp(2)} />
       </View>
     );
   };
@@ -557,6 +575,8 @@ const SignUp = ({navigation}: Props): JSX.Element => {
               </View>
             )}
             <BlankSpace height={hp(3)} />
+
+
             {renderButton()}
             <BlankSpace height={hp(3)} />
           </ScrollView>

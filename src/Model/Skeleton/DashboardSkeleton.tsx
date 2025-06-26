@@ -2,13 +2,17 @@ import React from 'react';
 import { View } from 'react-native';
 import SkeletonPlaceholder from 'react-native-skeleton-placeholder';
 import { useResponsive } from '../../Controller/Styles/useResponsive';
+import { useColor } from '../Color/useColor';
 
 const DashboardSkeleton = () => {
   const { wp, hp } = useResponsive();
   const items = Array.from({ length: 8 }); // 4 per row, 2 rows
 
+  const Colors = useColor()
   return (
-    <SkeletonPlaceholder borderRadius={4}>
+    <SkeletonPlaceholder
+    backgroundColor={Colors.secondary_007}
+     borderRadius={4}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-start' }}>
         {items.map((_, idx) => (
           <View

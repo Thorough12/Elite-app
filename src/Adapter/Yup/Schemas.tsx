@@ -27,6 +27,7 @@ export const Schemas = {
     street_address: Validations.street_address,
     language: Validations.language,
     country: Validations.country,
+    user_description:Validations.user_description
   }),
   signInSchema: object().shape({
     email: Validations.email,
@@ -59,6 +60,7 @@ export const Schemas = {
     street_address: Validations.street_address,
     profile_picture_url: Validations.profile_picture_url,
     country: Validations.country,
+    user_description:Validations.user_description
   }),
 };
 
@@ -84,6 +86,7 @@ export const initialFormValues = {
     street_address: '',
     country: '',
     language: getLanguage()?.value,
+    user_description:''
   } as createAccountInformationTypes,
 
   signinInitialFormValues: {

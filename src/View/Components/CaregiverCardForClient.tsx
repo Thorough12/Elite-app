@@ -32,8 +32,12 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
 
                 <View style={{ flex: 0.7, alignItems: 'center', justifyContent: 'center', height: hp(16), }}>
                     <CustomImage
-                        source={images.staticuser5}
-                        resizeMode="contain"
+                         source={
+                            item?.profile_picture && item?.profile_picture !== ''
+                              ? { uri: item?.profile_picture }
+                              : images.defultPlaceholder
+                          }
+                        resizeMode="cover"
                         height={wp(30)}
                         width={wp(30)}
                         style={{ alignSelf: 'center', borderRadius: 25, }}
