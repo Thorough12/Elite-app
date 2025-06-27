@@ -5,7 +5,7 @@ import AppointmentCard from '../../../Components/Caregiver/AssignshiftCard';
 import CommonHeader from '../../../Components/CommonHeader';
 import Defaultbackground from '../../../Components/Defaultbackground';
 import RBSheetWrapper from '../../../../Adapter/BottomSheet/RBSheetWraper';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CustomImage } from '../../../Components/CustomImage';
 import { images } from '../../../../Utils/ImagePath';
 import { CustomText } from '../../../Components/CustomText';
@@ -37,14 +37,36 @@ const NewAssignedShiftScreen = () => {
   const pendingAppointment = useAppSelector((state) => state.AppointmentSlice.NEW_APPOINTMENT);
 
 
+  const {schedules:pendingAppointmentSchedule,pagination:paginationForPendingAppointment} = pendingAppointment
+
   //API Call hooks
   const { fetchPendingAppointments, isFetchingPendingAppointments, currentPage } = usePendingAppointments(access_token);
   const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
 
 
   //UseState
-  const [showRejectModal, setShowRejectModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
-  const [modalVisible, setModalVisible] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
+  const defaultRescheduleRequest: RescheduleRequest = {
+    start_date: '',
+    end_date: '',
+    schedule_days: {},
+    schedule_status: '',
+    reason: '',
+  };
+  const [showRejectModal, setShowRejectModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: defaultRescheduleRequest, schedule_id: '' });
+  const [modalVisible, setModalVisible] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: defaultRescheduleRequest, schedule_id: '' });
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+
+  const handelRefresh = ()=>{
+    setIsRefreshing(true);
+    fetchPendingAppointments({ page: 1, limit: 5 });
+  }
+
+  useEffect(()=>{
+    if (isRefreshing && !isFetchingPendingAppointments) {
+      setIsRefreshing(false);
+    }
+  },[isFetchingPendingAppointments, isRefreshing])
 
   return (
     <>
@@ -60,7 +82,7 @@ const NewAssignedShiftScreen = () => {
         <View style={{ flex: 1, width: '100%' }}>
           <CustomPaginatedFlatList
 
-            data={pendingAppointment}
+            data={pendingAppointmentSchedule}
             renderItem={({ item }: { item: Schedule }) => (
               <View style={{ alignItems: 'center', width: '100%' }}>
                 <AppointmentCard
@@ -72,10 +94,16 @@ const NewAssignedShiftScreen = () => {
                 <BlankSpace height={hp(1.5)} />
               </View>
             )}
-            isLoading={isFetchingPendingAppointments}
-            isRefreshing={isFetchingPendingAppointments}
-            onRefresh={() => fetchPendingAppointments({ page: 1, limit: 5 })}
-            onEndReached={() => fetchPendingAppointments({ page: currentPage + 1, limit: 5 })}
+            isLoading={isFetchingPendingAppointments && !isRefreshing}
+            isRefreshing={isRefreshing}
+            onRefresh={handelRefresh}
+            onEndReached={() => {
+              if (isFetchingPendingAppointments) return;
+              if (currentPage > paginationForPendingAppointment.total_pages) {
+                return;
+              }
+              fetchPendingAppointments({ page: currentPage + 1, limit: 5 })
+            }}
           />
         </View>
       </Defaultbackground>
@@ -83,7 +111,7 @@ const NewAssignedShiftScreen = () => {
 
       <ConfirmScheduleModal
         visible={modalVisible?.status ?? false}
-        onClose={() => setModalVisible({ status: false, body: {}, schedule_id: '' })}
+        onClose={() => setModalVisible({ status: false, body: defaultRescheduleRequest, schedule_id: '' })}
         onConfirm={() => {
           if (modalVisible && modalVisible.schedule_id && modalVisible.body) {
             scheduleAcceptOrReject({
@@ -91,7 +119,7 @@ const NewAssignedShiftScreen = () => {
               body: modalVisible.body,
             }).then((res) => {
               colorLog.green(res);
-              setModalVisible({ status: false, body: {}, schedule_id: '' });
+              setModalVisible({ status: false, body: defaultRescheduleRequest, schedule_id: '' });
               dispatch(filterNewAppointment(modalVisible.schedule_id));
             }).catch((err) => {
               colorLog.red(err);
@@ -107,7 +135,7 @@ const NewAssignedShiftScreen = () => {
         visible={showRejectModal?.status ?? false}
         onClose={() => {
           Keyboard.dismiss();
-          setShowRejectModal({ status: false, body: {}, schedule_id: '' })
+          setShowRejectModal({ status: false, body: defaultRescheduleRequest, schedule_id: '' })
         }}
         onReject={(reason) => {
           if (showRejectModal && showRejectModal.schedule_id && showRejectModal.body) {
@@ -116,7 +144,7 @@ const NewAssignedShiftScreen = () => {
               body: { ...showRejectModal.body, reason: reason },
             }).then((res) => {
               colorLog.green(res);
-              setShowRejectModal({ status: false, body: {}, schedule_id: '' });
+              setShowRejectModal({ status: false, body: defaultRescheduleRequest, schedule_id: '' });
               dispatch(rejectNewAppointment(showRejectModal.schedule_id));
             }).catch((err) => {
               colorLog.red(err);

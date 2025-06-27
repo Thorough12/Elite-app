@@ -26,16 +26,20 @@ import { apiServices } from '../../../Adapter/Axios/axiosService';
 import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
 import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
 import { CommonActions } from '@react-navigation/native';
-import { errorTypes } from '../../../Model/Types/types';
+
 import { ErrorMethods } from '../../../Utils/ErrorHandler';
 import { END_POINTS } from '../../../Utils/constants';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
-import { logout } from '../../../Model/Auth/authSlice';
+import {  logoutAuth } from '../../../Model/Auth/authSlice';
 import { AsyncStorageController } from '../../../Adapter/AsyncStorage/AsyncStorageController';
 import { getLanguage } from '../../../Utils/utilsMethods';
-import { UserType } from '../../../Model/Types/AuthTypes';
+
 import LinearGradientWrapper from '../../../Utils/LinearGradientWrapper';
 import { ColorName } from '../../../Model/Color/ColorName';
+import { logoutDashboard } from '../../../Model/Client/dashboardSlice';
+import { logoutAppointment } from '../../../Model/Appointment/appointmentSlice';
+import { UserType } from '../../../Types/AuthTypes';
+import { errorTypes } from '../../../Types/types';
 // import LogoutSheet from '../../Components/LogoutSheet'; // ✅ Import the modal
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Settings>;
@@ -108,7 +112,10 @@ const Settings = ({ navigation }: Props): JSX.Element => {
       setShowLogoutModal(false);
       //Clear storage...
       AsyncStorageController.CLEAR_ALL();
-      dispatch(logout());
+      dispatch(logoutAuth());
+      dispatch(logoutDashboard())
+      dispatch(logoutAppointment())
+
 
       setTimeout(() => {
         navigation.dispatch(
@@ -297,9 +304,6 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                       resizeMode="contain"
                       height={wp(4)}
                       width={wp(4)}
-                    // tintColor={
-                    //   item.id === selected ? Colors.secondary_001 : '#B78AFE'
-                    // }
                     />
                   </View>
                 </View>

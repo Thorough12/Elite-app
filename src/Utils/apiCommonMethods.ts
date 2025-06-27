@@ -11,9 +11,10 @@ import {
 import { setCertificates, setUser } from '../Model/Auth/authSlice';
 import { ScheduleResponse } from '../Types/AppointmentSchedule';
 import { errorTypes } from '../Types/types';
-import { addNewAppointment, addUpcomingAppointment, setNewAppointment, setUpcomingAppointment } from '../Model/Appointment/appointmentSlice';
+import { addNewAppointment, addOngoingAppointment, addUpcomingAppointment, setNewAppointment, setOngoingAppointment, setUpcomingAppointment } from '../Model/Appointment/appointmentSlice';
 import { useRef } from 'react';
 import { RescheduleRequest } from '../Types/Schedule';
+import { setServices } from '../Model/MasterData/MasterDataSlice';
 
 export const useFetchUserProfile = (
   onSuccessCallback?: (item: UserType) => void,
@@ -24,6 +25,7 @@ export const useFetchUserProfile = (
     mutationFn: async (
       token: string,
     ): Promise<SigninUserResponseType> => {
+      console.log('token',token)
       return await apiServices.getCall(
         END_POINTS.GET_USER,
         {},
@@ -78,9 +80,9 @@ export const usePendingAppointments = (accessToken: string) => {
       }
 
       if (data?.data?.pagination?.page > 1) {
-        dispatch(addNewAppointment(data?.data?.schedules));
+        dispatch(addNewAppointment(data?.data));
       } else {
-        dispatch(setNewAppointment(data?.data?.schedules));
+        dispatch(setNewAppointment(data?.data));
       }
     },
     onError: (error: errorTypes) => {
@@ -130,9 +132,9 @@ export const useUpcomingAppointments = (accessToken: string) => {
       }
 
       if (data?.data?.pagination?.page > 1) {
-        dispatch(addUpcomingAppointment(data?.data?.schedules)); // set into redux
+        dispatch(addUpcomingAppointment(data?.data)); // set into redux
       } else {
-        dispatch(setUpcomingAppointment(data?.data?.schedules)); // set into redux
+        dispatch(setUpcomingAppointment(data?.data)); // set into redux
       }
     },
     onError: (error: errorTypes) => {
@@ -215,6 +217,79 @@ export const useGetMyCertificates = (accessToken: string) => {
 };
 
 
+export const useOngoingAppointments = (accessToken: string) => {
+  const dispatch = useDispatch();
+  const currentPage = useRef(1); // tracks the latest page fetched
+
+  const {
+    mutate: fetchOngoingAppointments,
+    isPending: isFetchingOngoingAppointments,
+  } = useMutation({
+    mutationKey: [END_POINTS.ON_GOING_APPOINTMENT],
+    mutationFn: async ({ page, limit }: { page: number; limit?: number }): Promise<ScheduleResponse> => {
+      currentPage.current = page; // store current page
+      const queryParams = {
+        page: page,
+        page_size: limit,
+      };
+
+      colorLog.green(queryParams);
+
+      return await apiServices.getCall(
+        END_POINTS.ON_GOING_APPOINTMENT,
+        queryParams,
+        {
+          Authorization: `Bearer ${accessToken}`,
+        }
+      );
+    },
+    onSuccess: (data: ScheduleResponse) => {
+      colorLog.green(data?.data);
+
+      if (data?.data?.pagination?.total_pages < currentPage.current) {
+        return;
+      }
+
+      if (data?.data?.pagination?.page > 1) {
+        dispatch(addOngoingAppointment(data?.data)); // set into redux
+      } else {
+        dispatch(setOngoingAppointment(data?.data)); // set into redux
+      }
+    },
+    onError: (error: errorTypes) => {
+      console.error('Upcoming appointment fetch failed', error);
+    },
+  });
+
+  return { fetchOngoingAppointments, isFetchingOngoingAppointments, currentPage: currentPage.current, };
+};
+
+
+
+
+export const useFetchServices = () => {
+  const dispatch = useDispatch();
+  const mutation = useMutation({
+    mutationKey: [END_POINTS.GET_SERVICES],
+    mutationFn: async (): Promise<any> => {
+   
+      return await apiServices.getCall(
+        END_POINTS.GET_SERVICES,
+        {},
+        {},
+      );
+    },
+    onSuccess: (data: any) => {
+      colorLog.green(data.data);
+      dispatch(setServices(data.data));
+    },
+    onError: (error: any) => {
+      ErrorMethods.errorHandler(error);
+    },
+  });
+
+  return mutation;
+};
 
 
 

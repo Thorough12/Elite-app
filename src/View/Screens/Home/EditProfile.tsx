@@ -24,7 +24,7 @@ import { CustomText } from '../../Components/CustomText';
 import { Button, ButtonVariant } from '../../Components/Button';
 import { CustomImage } from '../../Components/CustomImage';
 import ProfilePhotoUploader from '../../Components/ProfilePhotoUploader';
-import { useFormik } from 'formik';
+import { isEmptyArray, useFormik } from 'formik';
 import { initialFormValues, Schemas } from '../../../Adapter/Yup/Schemas';
 import {
   createAccountInformationTypes,
@@ -32,6 +32,7 @@ import {
   UserType,
 } from '../../../Types/AuthTypes';
 import {
+  extractServicesByIds,
   formatDateOfBirth,
   parseDateString,
   validateDateOfBirth,
@@ -62,7 +63,7 @@ const EditProfile = () => {
   //Redux
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const token = useAppSelector(state => state.AuthSlice.TOKEN);
-
+  const service = useAppSelector((state) => state.MasterDataSlice.SERVICE)
 
 
 
@@ -88,8 +89,15 @@ const EditProfile = () => {
     gender: overrides.gender || '',
     profile_picture_url: overrides.profile_picture_url || '',
     country: overrides?.country || '',
-    user_description:overrides?.about || ''
+    user_description: overrides?.about || '',
+    services: extracId(overrides.services) || []
+    
   });
+
+  const extracId = (item:any) => {
+    if (!Array.isArray(item) || item.length === 0) return [];
+    return item.map(x => x.id);
+  }
 
   //Formik
   const {
@@ -181,6 +189,8 @@ const EditProfile = () => {
   const renderHeader = () => {
     return <CommonHeader title={'Edit Details'} isBack={true} />;
   };
+
+  console.log('values..........',values)
 
   const renderInputFields = () => {
     return (
@@ -358,6 +368,16 @@ const EditProfile = () => {
           multiline
         />
 
+        <CustomDropdown
+          dropdownPosition={'top'}
+          label={'Services'}
+          data={service}
+          values={values?.services || []} // Formik current value
+          onSelect={value => setFieldValue('services', value)}
+          placeholder={'Select your service'}
+          leftIcon={images.person}
+          multiSelector
+        />
         {/* <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}

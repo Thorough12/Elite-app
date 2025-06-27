@@ -22,6 +22,7 @@ export interface createAccountInformationTypes {
   street_address: string;
   language: string | undefined;
   user_description:string
+  services:string[]
 }
 
 export interface EditProfileType {
@@ -45,6 +46,7 @@ export interface EditProfileType {
   profile_picture_url: string,
   country: string,
   user_description:string
+  services:string[]
 }
 export interface AuthResponse {
   success: boolean;
@@ -130,6 +132,7 @@ export interface UserType {
   first_name: string
   last_name: string
   about:string
+  services:string[]
 }
 
 export interface ForgotPasswordtypes {

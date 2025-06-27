@@ -9,7 +9,7 @@ import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
 import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
 import { Schedule } from '../../../../Types/AppointmentSchedule';
 import { useScheduleAcceptOrRejectAPI, useUpcomingAppointments } from '../../../../Utils/apiCommonMethods';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { RescheduleRequest } from '../../../../Types/Schedule';
 import RejectScheduleModal from './RejectScheduleModal';
 import { colorLog } from '../../../../Utils/colorLog';
@@ -25,6 +25,8 @@ const UpcomingShiftScreen = () => {
   const upcomingAppointment = useAppSelector((state) => state.AppointmentSlice.UPCOMING_APPOINTMENT);
   const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
 
+  const {schedules:upComingAppointmentSchedule,pagination:paginationForUpcomingAppointment} = upcomingAppointment
+
   //API Call hooks
   const { fetchUpcomingAppointments, isFetchingUpcomingAppointments, currentPage } = useUpcomingAppointments(access_token);
   const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
@@ -32,7 +34,23 @@ const UpcomingShiftScreen = () => {
 
   //UseState
   const [showRejectModal, setShowRejectModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
+  const [isRefreshing, setIsRefreshing] = useState(false);
 
+
+   //Handel the refresh
+   const handelRefresh =  ()=>{
+    setIsRefreshing(true)
+    fetchUpcomingAppointments({ page: 1, limit: 5 })
+  }
+
+  //Handel the refresh state change
+  useEffect(() => {
+    if (!isFetchingUpcomingAppointments && isRefreshing) {
+      setIsRefreshing(false);
+    }
+  }, [isFetchingUpcomingAppointments, isRefreshing]);
+
+  
   return (
     <>
       <Defaultbackground>
@@ -48,7 +66,7 @@ const UpcomingShiftScreen = () => {
         <View style={{ flex: 1, width: '100%' }}>
           <CustomPaginatedFlatList
 
-            data={upcomingAppointment}
+            data={upComingAppointmentSchedule}
             renderItem={({ item }: { item: Schedule }) => (
               <View style={{ alignItems: 'center', width: '100%' }}>
                 <UpcomingSiftCard
@@ -59,10 +77,16 @@ const UpcomingShiftScreen = () => {
                 <BlankSpace height={hp(1.5)} />
               </View>
             )}
-            isLoading={isFetchingUpcomingAppointments}
-            isRefreshing={isFetchingUpcomingAppointments}
-            onRefresh={() => fetchUpcomingAppointments({ page: 1, limit: 5 })}
-            onEndReached={() => fetchUpcomingAppointments({ page: currentPage + 1, limit: 5 })}
+            isLoading={isFetchingUpcomingAppointments && !isRefreshing}
+            isRefreshing={isRefreshing}
+            onRefresh={handelRefresh}
+            onEndReached={() => {
+              if (isFetchingUpcomingAppointments) return;
+              if (currentPage > paginationForUpcomingAppointment.total_pages) {
+                return;
+              }
+              fetchUpcomingAppointments({ page: currentPage + 1, limit: 5 })
+            }}
           />
         </View>
       </Defaultbackground>

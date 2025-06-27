@@ -131,6 +131,11 @@ const ProfileDetails = () => {
     },
   });
 
+  const extractNamesString = (items:any) => {
+    if (!Array.isArray(items) || items.length === 0) return '';
+    return items?.map(x => x?.name).join(',');
+  };
+
   const renderHeader = () => {
     return (
       <CommonHeader
@@ -297,6 +302,9 @@ const ProfileDetails = () => {
           details={'Abcd'}
         />
         <ProfileDetailsListCard heading={'Medical Notes'} details={'Abcd'} />
+
+        <ProfileDetailsListCard heading={'About'} details={userDetails?.about || "" } />
+      
       </View>
     );
   };
@@ -369,6 +377,8 @@ const ProfileDetails = () => {
             heading={'Social Security No.'}
             details={userDetails?.SSN || ''}
           />
+          <ProfileDetailsListCard heading={'About'} details={userDetails?.about || "" } />
+          <ProfileDetailsListCard heading={'Services'} details={extractNamesString(userDetails?.services) || "" } />
         </View>
       </>
     );

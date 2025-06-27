@@ -45,7 +45,7 @@ export const AuthSlice = createSlice({
     },
 
     // added logout for logout api call
-    logout: state => {
+    logoutAuth: state => {
       Object.assign(state, initialState);
     },
   },
@@ -57,7 +57,7 @@ export const {
   setUser,
   setToken,
   setRefreshToken,
-  logout,
+  logoutAuth,
   setCertificates,
 } = AuthSlice.actions;
 

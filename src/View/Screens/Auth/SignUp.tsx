@@ -10,61 +10,63 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useEffect, useRef} from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import React, { useEffect, useRef } from 'react';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
 import Background from '../../Components/Background';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {CustomText} from '../../Components/CustomText';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {InputField, InputVariant} from '../../Components/InputField';
-import {images} from '../../../Utils/ImagePath';
-import {Button, ButtonVariant} from '../../Components/Button';
-import {CustomDropdown} from '../../Components/CustomDropdown';
-import {Dropdowndata} from '../../Components/Const';
-import {CustomImage} from '../../Components/CustomImage';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { CustomText } from '../../Components/CustomText';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { InputField, InputVariant } from '../../Components/InputField';
+import { images } from '../../../Utils/ImagePath';
+import { Button, ButtonVariant } from '../../Components/Button';
+import { CustomDropdown } from '../../Components/CustomDropdown';
+import { Dropdowndata } from '../../Components/Const';
+import { CustomImage } from '../../Components/CustomImage';
 import CustomSwitch from '../../Components/CustomSwitch';
-import {TextInput} from 'react-native-gesture-handler';
-import {useFormik} from 'formik';
-import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
-import {createAccountInformationTypes} from '../../../Types/AuthTypes';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {lngKey} from '../../../i18n/lngKey';
-import {CustomGoogleAutoComplete} from '../../Components/CustomGoogleAutoComplete';
+import { TextInput } from 'react-native-gesture-handler';
+import { useFormik } from 'formik';
+import { initialFormValues, Schemas } from '../../../Adapter/Yup/Schemas';
+import { createAccountInformationTypes } from '../../../Types/AuthTypes';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
+import { CustomGoogleAutoComplete } from '../../Components/CustomGoogleAutoComplete';
 // import RegisterPinForCaregiver from '../../Components/Caregiver/RegisterPinModal';
-import {END_POINTS, USER_TYPE} from '../../../Utils/constants';
-import {apiServices} from '../../../Adapter/Axios/axiosService';
-import {useMutation} from '@tanstack/react-query';
-import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
-import {colorLog} from '../../../Utils/colorLog';
-import {ErrorMethods} from '../../../Utils/ErrorHandler';
+import { END_POINTS, USER_TYPE } from '../../../Utils/constants';
+import { apiServices } from '../../../Adapter/Axios/axiosService';
+import { useMutation } from '@tanstack/react-query';
+import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
+import { colorLog } from '../../../Utils/colorLog';
+import { ErrorMethods } from '../../../Utils/ErrorHandler';
 // @ts-ignore
-import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import {
   formatDateOfBirth,
   getLanguage,
   validateDateOfBirth,
 } from '../../../Utils/utilsMethods';
-import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
-import {setSessionId} from '../../../Model/Auth/authSlice';
+import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import { setSessionId } from '../../../Model/Auth/authSlice';
 import { errorTypes } from '../../../Types/types';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignUp>;
-const SignUp = ({navigation}: Props): JSX.Element => {
-  const {wp, hp} = useResponsive();
+const SignUp = ({ navigation }: Props): JSX.Element => {
+  const { wp, hp } = useResponsive();
 
   const Colors = useColor();
-  const {getSize} = useSize();
-  const {translate} = useTranslate();
+  const { getSize } = useSize();
+  const { translate } = useTranslate();
 
   const dispatch = useAppDispatch();
+
+  const service = useAppSelector((state) => state.MasterDataSlice.SERVICE)
 
   const dayRef = useRef<TextInput>(null);
   const monthRef = useRef<TextInput>(null);
@@ -86,22 +88,22 @@ const SignUp = ({navigation}: Props): JSX.Element => {
       console.log('values', values);
       Keyboard.dismiss();
       if (validateDateOfBirth(values.dob)) {
-        mutate({...values, dob: formatDateOfBirth(values.dob)});
+        mutate({ ...values, dob: formatDateOfBirth(values.dob) });
       } else {
         ToastMessage.TOAST_LONG_BOTTOM('Invalid date range');
       }
-      // mutate(values);
+      mutate(values);
     },
   });
 
-  console.log('values', values);
+
   console.log('errors', errors);
-  console.log('touched', touched);
+
 
   const renderTitle = () => {
     return (
       <>
-        <View style={{paddingHorizontal: wp(5)}}>
+        <View style={{ paddingHorizontal: wp(5) }}>
           <CustomText
             text={'Sign Up'}
             fontFamily={FontsVariant.FigtreeBold}
@@ -122,19 +124,23 @@ const SignUp = ({navigation}: Props): JSX.Element => {
 
   const renderUserSelection = () => {
     return (
-      <View style={{height: hp(6)}}>
+      <View style={{ height: hp(6) }}>
         <FlatList
           data={USER_TYPE}
           horizontal
-          contentContainerStyle={{paddingHorizontal: wp(5)}}
+          contentContainerStyle={{ paddingHorizontal: wp(5) }}
           keyExtractor={item => item.value}
           ItemSeparatorComponent={() => <BlankSpace width={wp(3)} />}
-          renderItem={({item}) => {
+          renderItem={({ item }) => {
             const isSelected = values.role === item.value;
 
             return (
               <TouchableOpacity
-                onPress={() => setFieldValue('role', item.value)}
+                onPress={() => {
+                  setFieldValue('social_security_no', "")
+                  setFieldValue('services', [])
+                  setFieldValue('role', item.value)
+                }}
                 style={{
                   height: hp(4.5),
                   paddingHorizontal: wp(4),
@@ -202,7 +208,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
 
   const renderInputFields = () => {
     return (
-      <View style={{paddingHorizontal: wp(5)}}>
+      <View style={{ paddingHorizontal: wp(5) }}>
         <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
@@ -320,7 +326,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           color={Colors.secondary_003}
         />
         <BlankSpace height={hp(1)} />
-        <View style={{flexDirection: 'row'}}>
+        <View style={{ flexDirection: 'row' }}>
           <InputField
             ref={dayRef}
             maxLength={2}
@@ -365,7 +371,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
             variant={InputVariant.SECONDARY}
             placeHolder={'YYYY'}
             keyboardType="numeric"
-            onChangeText={text =>{ 
+            onChangeText={text => {
               setFieldValue('dob.year', text)
               //  if (text.length === 4) Keyboard.dismiss();
             }}
@@ -391,7 +397,9 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           isEnableError={!!(errors.user_description && touched.user_description)}
           onChangeText={handleChange('user_description')}
         />
-         <BlankSpace height={hp(2)} />
+        <BlankSpace height={hp(2)} />
+
+
       </View>
     );
   };
@@ -399,15 +407,15 @@ const SignUp = ({navigation}: Props): JSX.Element => {
   const renderCareGiverInputFields = () => {
     return (
       <>
-        <View style={{paddingHorizontal: wp(5)}}>
+        <View style={{ paddingHorizontal: wp(5) }}>
           <BlankSpace height={hp(1.5)} />
           <View>
             <CustomDropdown
               label={'Role'}
               data={[
-                {label: 'Client', value: 'client'},
-                {label: 'Caregiver', value: 'caregiver'},
-                {label: 'Agency', value: 'agency'},
+                { label: 'Client', value: 'client' },
+                { label: 'Caregiver', value: 'caregiver' },
+                { label: 'Agency', value: 'agency' },
               ]}
               values={values.role} // Formik current value
               onSelect={value => setFieldValue('role', value)}
@@ -456,7 +464,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
                 />
               </View>
 
-              <View style={{flex: 1}}>
+              <View style={{ flex: 1 }}>
                 <CustomText
                   text="Location"
                   fontFamily={FontsVariant.FigtreeSemiBold}
@@ -489,7 +497,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
 
   const renderButton = () => {
     return (
-      <View style={{paddingHorizontal: wp(5)}}>
+      <View style={{ paddingHorizontal: wp(5) }}>
         <Button
           isButtonDisabled={isPending}
           isButtonLoading={isPending}
@@ -508,7 +516,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
     );
   };
 
-  const {mutate, isPending} = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationKey: [END_POINTS.REGISTER],
     mutationFn: async (body: createAccountInformationTypes): Promise<any> => {
       return await apiServices.postCall(
@@ -543,17 +551,17 @@ const SignUp = ({navigation}: Props): JSX.Element => {
         <BlankSpace height={hp(3)} />
         {renderUserSelection()}
         <KeyboardAvoidingView
-          style={{flex: 1}}
+          style={{ flex: 1 }}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}>
           <ScrollView
-            style={{flex: 1}}
+            style={{ flex: 1 }}
             keyboardShouldPersistTaps="handled"
-            contentContainerStyle={{paddingBottom: hp(3)}} // Adjusted padding here
+            contentContainerStyle={{ paddingBottom: hp(3) }} // Adjusted padding here
             showsVerticalScrollIndicator={false}>
             {renderInputFields()}
             {values.role === 'caregiver' && (
-              <View style={{paddingHorizontal: wp(5)}}>
+              <View style={{ paddingHorizontal: wp(5) }}>
                 <BlankSpace height={hp(1.5)} />
                 <InputField
                   inputTextFont={FontsVariant.FigtreeRegular}
@@ -571,6 +579,17 @@ const SignUp = ({navigation}: Props): JSX.Element => {
                     !!(errors.social_security_no && touched.social_security_no)
                   }
                   onChangeText={handleChange('social_security_no')}
+                />
+                <BlankSpace height={hp(2)} />
+                <CustomDropdown
+                  dropdownPosition={'top'}
+                  label={'Services'}
+                  data={service}
+                  values={values?.services || []} // Formik current value
+                  onSelect={value => setFieldValue('services', value)}
+                  placeholder={'Select your service'}
+                  leftIcon={images.person}
+                  multiSelector
                 />
               </View>
             )}

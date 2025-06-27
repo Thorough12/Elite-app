@@ -245,30 +245,85 @@ const CaregiverAboutDetails = () => {
           </View>
         </BlurWrapper>
 
-        <TouchableOpacity
-          onPress={() => nav.goBack()}
-          style={{
-            borderRadius: wp(11) / 2,
-            height: wp(11),
-            width: wp(11),
-            alignItems: 'center',
-            justifyContent: 'center',
-            position: 'absolute',
-            top: hp(6), // adjust for status bar
-            left: wp(4),
-            backgroundColor: 'white',
-            zIndex: 10, // ensures it's above the image
-          }}>
-          <CustomImage
-            source={require('../../../Assets/Images/backarrow.png')}
-            height={wp(5)}
-            width={wp(5)}
-            resizeMode="contain"
-            onPress={() => nav.goBack()}
-            style={{ alignSelf: 'center' }}
-          />
-        </TouchableOpacity>
+        <View style={{
+          position: 'absolute',
+          top: hp(6), // adjust for status bar
+          left: wp(4),
+          zIndex: 10, // ensures it's above the image
+        }}>
 
+
+          <TouchableOpacity
+            onPress={() => nav.goBack()}
+            style={{
+              borderRadius: wp(11) / 2,
+              height: wp(11),
+              width: wp(11),
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: 'white',
+
+            }}>
+            <CustomImage
+              source={require('../../../Assets/Images/backarrow.png')}
+              height={wp(5)}
+              width={wp(5)}
+              resizeMode="contain"
+              onPress={() => nav.goBack()}
+              style={{ alignSelf: 'center' }}
+            />
+          </TouchableOpacity>
+
+          <View style={{ paddingTop: hp(5) }}>
+
+            <View
+              style={{
+                // marginLeft: wp(9),
+                backgroundColor: Colors.secondary_001,
+                borderRadius: wp(4),
+                width: wp(13),
+                height: wp(8),
+                // paddingHorizontal: wp(2),
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                // marginBottom: wp(4)
+              }}>
+              <Image
+                source={images.ratestar}
+                style={{
+                  width: wp(3.5),
+                  height: wp(3.5),
+                  marginRight: wp(1),
+                }}
+                resizeMode="contain"
+              />
+              <Text
+                style={{
+                  color: Colors.secondary_006,
+                  fontFamily: FontsVariant.FigtreeRegular,
+                  fontSize: textSize.small_2x,
+                }}>
+                {profile?.rating || '0'}
+              </Text>
+            </View>
+            <BlankSpace height={hp(0.5)} />
+            <CustomText
+              text={user?.full_name}
+              fontSize={textSize.medium_3x}
+              fontFamily={FontsVariant.FigtreeBold}
+              color={Colors.secondary_006}
+            />
+            <BlankSpace height={hp(1)} />
+            <CustomText
+              text={'Home Health Aide'}
+              fontSize={textSize.small_3x}
+              fontFamily={FontsVariant.FigtreeRegular}
+              color={Colors.secondary_006}
+            />
+            <BlankSpace height={hp(2)} />
+          </View>
+        </View>
       </View>
       <View
         style={{

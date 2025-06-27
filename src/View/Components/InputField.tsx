@@ -71,7 +71,7 @@ export const InputField = forwardRef<TextInput, InputProp>(({
   onFocus,
   onBlur,
   style,
-  multiline,
+  multiline = false,
   numberOfLines,
   borderRadius,
   textAlignVertical,

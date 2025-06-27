@@ -1,4 +1,4 @@
-import {View, Text, StyleSheet, FlatList} from 'react-native';
+import {View, Text, StyleSheet, FlatList, TouchableOpacity} from 'react-native';
 import React, {useState} from 'react';
 import {useResponsive} from '../../Controller/Styles/useResponsive';
 import {useColor} from '../../Model/Color/useColor';
@@ -11,7 +11,6 @@ import {textSize} from '../../Utils/textSize';
 import {FontsVariant} from '../../Utils/fontsVariant';
 import { useAppSelector } from '../../Adapter/Redux/Store/useAppSelector';
 import { images } from '../../Utils/ImagePath';
-import DashboardSkeleton from '../../Model/Skeleton/DashboardSkeleton';
 
 const Dashboardlisting = () => {
   const {wp, hp} = useResponsive();
@@ -52,19 +51,26 @@ const Dashboardlisting = () => {
           numColumns={4}
           data={careServiceList}
           renderItem={({item}) => (
-            <View>
+            <TouchableOpacity 
+activeOpacity={0.8}
+            onPress={()=>{
+
+            }}>
               <View style={styles.itemContainer}>
                 <View style={styles.imageContainer}>
                   <CustomImage
-                    source={images.homedoctor}
+                    source={
+                      item?.service_logo && item?.service_logo !== ''
+                        ? { uri: item?.service_logo }
+                        : images.defultPlaceholder
+                    }
                     height={wp(8)}
                     width={wp(8)}
                     resizeMode='contain'
-                 
                   />
                   <BlankSpace height={hp(1)} />
                   <CustomText
-                    text={item.care_plan}
+                    text={item.service_name}
                     fontSize={textSize.small_2x}
                     fontFamily={FontsVariant.FigtreeMedium}
                     color={Colors.secondary_014}
@@ -72,7 +78,7 @@ const Dashboardlisting = () => {
                   />
                 </View>
               </View>
-            </View>
+            </TouchableOpacity>
           )}
         />
     

@@ -53,9 +53,11 @@ export const DashboardSlice = createSlice({
         },
         setTheCaregiverId:(state, action: PayloadAction<string>) => {
             state.CAREGIVER_ID = action.payload;
+        },
+
+        logoutDashboard: (state) => {
+            Object.assign(state, initialState);
         }
-
-
     },
 });
 
@@ -66,7 +68,8 @@ export const {
     setScheduleCaregiver,
     addScheduleCaregiver,
     setTheCaregiverDetails,
-    setTheCaregiverId
+    setTheCaregiverId,
+    logoutDashboard
 } = DashboardSlice.actions;
 
 export default DashboardSlice.reducer;

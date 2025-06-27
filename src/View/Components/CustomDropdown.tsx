@@ -1,29 +1,31 @@
-import React, {useState} from 'react';
-import {StyleSheet, View, Text, ImageSourcePropType} from 'react-native';
-import {Dropdown} from 'react-native-element-dropdown';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
-import {useSize} from '../../Utils/useSize';
-import {useColor} from '../../Model/Color/useColor';
-import {textSize} from '../../Utils/textSize';
-import {FontsVariant} from '../../Utils/fontsVariant';
-import {CustomText} from './CustomText';
-import {BlankSpace} from './BlankSpace';
-import {Dropdowndata} from './Const';
-import {t} from 'i18next';
-import {CustomImage} from './CustomImage';
-import {images} from '../../Utils/ImagePath';
-import {boolean} from 'yup';
+import React, { useState } from 'react';
+import { StyleSheet, View, Text, ImageSourcePropType } from 'react-native';
+import { Dropdown, MultiSelect } from 'react-native-element-dropdown';
+import { useResponsive } from '../../Controller/Styles/useResponsive';
+import { useSize } from '../../Utils/useSize';
+import { useColor } from '../../Model/Color/useColor';
+import { textSize } from '../../Utils/textSize';
+import { FontsVariant } from '../../Utils/fontsVariant';
+import { CustomText } from './CustomText';
+import { BlankSpace } from './BlankSpace';
+import { Dropdowndata } from './Const';
+import { t } from 'i18next';
+import { CustomImage } from './CustomImage';
+import { images } from '../../Utils/ImagePath';
+import { boolean } from 'yup';
 
 type DropDownProp = {
   label: string;
   placeholder: string;
-  data: {label: string; value: string}[];
+  data: { label: string; value: string }[];
   isRequired?: boolean;
   leftIcon?: any;
-  values?: string | null; // current selected value from outside (Formik)
-  onSelect?: (value: string) => void;
+  values?: string | string[] | null; // allow array for multi
+  onSelect?: (value: string | string[]) => void;
   isEnableError?: boolean;
   error?: string;
+  multiSelector?: boolean;
+  dropdownPosition?: 'auto' | 'bottom' | 'top';
 };
 
 // export const CustomDropdown: React.FC<InputProp>=({
@@ -40,9 +42,11 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
   onSelect,
   isEnableError,
   error,
+  multiSelector = false,
+  dropdownPosition = 'bottom'
 }) => {
-  const {wp, hp} = useResponsive();
-  const {getSize} = useSize();
+  const { wp, hp } = useResponsive();
+  const { getSize } = useSize();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const Colors = useColor();
@@ -83,7 +87,7 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
 
   return (
     <>
-      <View style={{flexDirection: 'row'}}>
+      <View style={{ flexDirection: 'row' }}>
         <CustomText
           text={label}
           fontSize={textSize.small_4x}
@@ -102,51 +106,94 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
       </View>
 
       <BlankSpace height={hp(1)} />
-      <Dropdown
-        style={styles.dropdown}
-        data={data ? data : Dropdowndata}
-        value={values}
-        itemTextStyle={styles.itemtextstyle}
-        placeholderStyle={styles.placeholderStyle}
-        selectedTextStyle={styles.selectedTextStyle}
-        placeholder={placeholder}
-        labelField="label"
-        valueField="value"
-        onFocus={() => setIsDropdownOpen(true)}
-        onBlur={() => setIsDropdownOpen(false)}
-        onChange={item => {
-          onSelect?.(item.value); // notify parent of selection
-        }}
-        renderLeftIcon={() =>
-          leftIcon ? (
+      {multiSelector ? (
+        <MultiSelect
+          inside
+          dropdownPosition={dropdownPosition}
+          style={[styles.dropdown, { height: 'auto',minHeight: hp(6.5) }]}
+          data={data ? data : Dropdowndata}
+          value={Array.isArray(values) ? values : values ? [values] : []}
+          itemTextStyle={styles.itemtextstyle}
+          placeholderStyle={styles.placeholderStyle}
+          selectedTextStyle={styles.selectedTextStyle}
+          placeholder={placeholder}
+          labelField="name"
+          valueField="id"
+          onFocus={() => setIsDropdownOpen(true)}
+          onBlur={() => setIsDropdownOpen(false)}
+          onChange={selected => {
+            onSelect?.(selected);
+          }}
+          renderLeftIcon={() =>
+            leftIcon ? (
+              <CustomImage
+                source={leftIcon}
+                height={wp(5)}
+                width={wp(5)}
+                resizeMode="contain"
+                style={{ marginRight: wp(2) }}
+              />
+            ) : null
+          }
+          renderRightIcon={() => (
             <CustomImage
-              source={leftIcon}
-              height={wp(5)}
-              width={wp(5)}
+              source={isDropdownOpen ? images.uparrow : images.downarrow}
+              height={wp(3)}
+              width={wp(3)}
               resizeMode="contain"
-              style={{marginRight: wp(2)}}
+              style={{
+                marginRight: wp(0.1),
+              }}
             />
-          ) : null
-        }
-        renderRightIcon={() => (
-          <CustomImage
-            source={isDropdownOpen ? images.uparrow : images.downarrow}
-            height={wp(3)}
-            width={wp(3)}
-            resizeMode="contain"
-            style={{
-              marginRight: wp(0.1),
-            }}
-          />
-        )}
-      />
+          )}
+        />
+      ) : (
+        <Dropdown
+          style={styles.dropdown}
+          data={data ? data : Dropdowndata}
+          value={values}
+          itemTextStyle={styles.itemtextstyle}
+          placeholderStyle={styles.placeholderStyle}
+          selectedTextStyle={styles.selectedTextStyle}
+          placeholder={placeholder}
+          labelField="label"
+          valueField="value"
+          onFocus={() => setIsDropdownOpen(true)}
+          onBlur={() => setIsDropdownOpen(false)}
+          onChange={item => {
+            onSelect?.(item.value);
+          }}
+          renderLeftIcon={() =>
+            leftIcon ? (
+              <CustomImage
+                source={leftIcon}
+                height={wp(5)}
+                width={wp(5)}
+                resizeMode="contain"
+                style={{ marginRight: wp(2) }}
+              />
+            ) : null
+          }
+          renderRightIcon={() => (
+            <CustomImage
+              source={isDropdownOpen ? images.uparrow : images.downarrow}
+              height={wp(3)}
+              width={wp(3)}
+              resizeMode="contain"
+              style={{
+                marginRight: wp(0.1),
+              }}
+            />
+          )}
+        />
+      )}
       {isEnableError && (
         <CustomText
           text={error || ''}
           fontSize={textSize.small_2x}
           fontFamily={FontsVariant.FigtreeRegular}
           color={Colors.secondary_055}
-          style={{marginTop: 3, marginLeft: 5}}
+          style={{ marginTop: 3, marginLeft: 5 }}
         />
       )}
     </>

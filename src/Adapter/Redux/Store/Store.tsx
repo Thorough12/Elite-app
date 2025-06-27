@@ -5,6 +5,7 @@ import AuthSlice from '../../../Model/Auth/authSlice';
 import AppointmentSlice from '../../../Model/Appointment/appointmentSlice';
 import TrainingSlice from '../../../Model/TrainingModule/trainingSlice';
 import  DashboardSlice  from '../../../Model/Client/dashboardSlice';
+import MasterDataSlice from '../../../Model/MasterData/MasterDataSlice';
 
 
 const appReducer: any = combineReducers({
@@ -12,7 +13,8 @@ const appReducer: any = combineReducers({
   AuthSlice,
   AppointmentSlice,
   TrainingSlice,
-  DashboardSlice
+  DashboardSlice,
+  MasterDataSlice
 });
 
 const rootReducer: Reducer | any = (state: RootState, action: any) => {

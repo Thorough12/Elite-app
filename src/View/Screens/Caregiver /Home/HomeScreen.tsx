@@ -48,6 +48,9 @@ export const HomeScreen = () => {
   const upcomingAppointment = useAppSelector((state) => state.AppointmentSlice.UPCOMING_APPOINTMENT);
   const certificates = useAppSelector((state) => state.AuthSlice.CERTIFICATES);
 
+  const {schedules:upComingAppointmentSchedule,pagination:paginationForUpcomingAppointment} = upcomingAppointment
+  const {schedules:pendingAppointmentSchedule,pagination:paginationForPendingAppointment} = pendingAppointment
+
 
   const { fetchPendingAppointments, isFetchingPendingAppointments } = usePendingAppointments(access_token);
   const { fetchUpcomingAppointments, isFetchingUpcomingAppointments } = useUpcomingAppointments(access_token);
@@ -213,12 +216,12 @@ export const HomeScreen = () => {
             <EmergencyCard />
             <BlankSpace height={hp(3)} />
             <CategoryHeader
-              hideViewAllBtn={pendingAppointment?.length <= 4}
+              hideViewAllBtn={pendingAppointmentSchedule?.length <= 4}
               headText={'New Assigned Shift'}
               renderComponent={
                 <Carousel
                   loading={!isRefreshing && isFetchingPendingAppointments}
-                  data={pendingAppointment?.slice(0, 4)}
+                  data={pendingAppointmentSchedule?.slice(0, 4)}
                   renderItem={({ item }: { item: Schedule }) => (
                     <AppointmentCard
                       onPress={() => {
@@ -252,12 +255,12 @@ export const HomeScreen = () => {
             <CurrentShiftCard />
             <BlankSpace height={hp(3)} />
             <CategoryHeader
-              hideViewAllBtn={upcomingAppointment?.length <= 4}
+              hideViewAllBtn={upComingAppointmentSchedule?.length <= 4}
               headText={'Upcoming Shifts'}
               renderComponent={
                 <Carousel
                   loading={!isRefreshing && isFetchingUpcomingAppointments}
-                  data={upcomingAppointment?.slice(0, 4)}
+                  data={upComingAppointmentSchedule?.slice(0, 4)}
                   renderItem={({ item }: { item: any }) => (
                     <UpcomingSiftCard
                       onPress={() => {

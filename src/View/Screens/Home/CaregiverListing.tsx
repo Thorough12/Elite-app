@@ -40,6 +40,7 @@ const CaregiverListing = () => {
 //Redux
   const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
   const caregiverData = useAppSelector((state) => state.DashboardSlice.CAREGIVER);
+  const carePlans = useAppSelector((state) => state.DashboardSlice.CARE_PLAN);
 
 //De-structure
   const { caregivers: caregiversList, pagination: paginationOfCaregiver } = caregiverData
@@ -101,7 +102,7 @@ const CaregiverListing = () => {
         <View style={{ height: hp(6),marginLeft:wp(1) }}>
           <FlatList
             showsHorizontalScrollIndicator={false}
-            data={FilterData}
+            data={[{service_name:'All',id:1},...carePlans?.careplans]}
             horizontal
             renderItem={({ item, index }) => {
               const isSelected = SelectedValue === item.id;
@@ -117,16 +118,14 @@ const CaregiverListing = () => {
                         : 'transparent',
                       borderRadius: wp(10),
                       marginRight: index === FilterData.length - 1 ? wp(5) : 0,
-                      height: wp(10),
-                      width: [2, 3, 4, 5, 6, 7].includes(item.id)
-                        ? wp(40)
-                        : wp(12),
+                      height: wp(8),
                       alignItems: 'center',
                       justifyContent: 'center',
                       borderColor: Colors.secondary_013,
+                      paddingHorizontal:15
                     }}>
                     <CustomText
-                      text={item.title}
+                      text={item?.service_name}
                       fontFamily={FontsVariant.FigtreeMedium}
                       fontSize={textSize.small_2xl}
                       color={

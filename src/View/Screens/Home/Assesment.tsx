@@ -20,7 +20,7 @@ const Assesment = () => {
   const {getSize} = useSize();
   const styles = StyleSheet.create({
     tabContainer: {
-      marginTop: hp(4),
+      marginTop: hp(1),
       flexDirection: 'row',
       backgroundColor: '#F4EEFD',
       borderColor: Colors.secondary_043,
@@ -132,16 +132,17 @@ const Assesment = () => {
     }
   };
 
-  // const renderHeader = () => {
-  //   return (
-  //     <>
-  //       <CommonHeader title={'Assesment'} isBack={true} />
-  //     </>
-  //   );
-  // };
+  const renderHeader = () => {
+    return (
+      <>
+        <CommonHeader title={'Assesment'} isBack={true} />
+      </>
+    );
+  };
 
   return (
-    <View>
+    <View style={{flex: 1,}}>
+      {renderHeader()}
       {renderTopTab()}
       {renderContent()}
     </View>

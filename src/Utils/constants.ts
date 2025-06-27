@@ -49,7 +49,11 @@ export const END_POINTS = {
   SERVICES:'/agency/care-plans',
   CAREGIVER:'/agency/caregivers',
   SCHEDULE_CAREGIVER:'/agency/view-schedule-caregivers',
-  VIEW_CAREGIVER:'/agency/view-caregiver/'
+  VIEW_CAREGIVER:'/agency/view-caregiver/',
+
+
+  //MasterData
+  GET_SERVICES:'/agency/service-list'
 
 };
 

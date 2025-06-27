@@ -15,10 +15,10 @@ export const useGetServices = (accessToken: string) => {
         isPending: isFetchingService,
     } = useMutation({
         mutationKey: [END_POINTS.SERVICES],
-        mutationFn: async ({ page, limit, care_plan }: { page: number; limit?: number, care_plan: string }): Promise<any> => {
+        mutationFn: async ({ page, limit, service }: { page: number; limit?: number, service: string }): Promise<any> => {
             currentPage.current = page
             const queryParams = {
-                ...(care_plan !== '' && { care_plan: care_plan }),
+                ...(service !== '' && { service: service }),
                 page: page,
                 page_size: limit,
             };

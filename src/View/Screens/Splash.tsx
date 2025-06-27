@@ -35,7 +35,7 @@ import { apiServices } from '../../Adapter/Axios/axiosService';
 import { ToastMessage } from '../../Adapter/Alert/ToastMessage';
 import { colorLog } from '../../Utils/colorLog';
 import { ErrorMethods } from '../../Utils/ErrorHandler';
-import { useFetchUserProfile } from '../../Utils/apiCommonMethods';
+import { useFetchServices, useFetchUserProfile } from '../../Utils/apiCommonMethods';
 import { isCaregiver, setTheUserLanguage } from '../../Utils/utilsMethods';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Splash>;
@@ -43,6 +43,18 @@ const Splash = ({ navigation }: Props): JSX.Element => {
   const { wp, hp } = useResponsive();
   const dispatch = useAppDispatch();
   const Colors = useColor();
+
+
+  const {mutate:getTheServices,isPending} = useFetchServices()
+
+  const { mutate: fetchUserProfile, isPending: isFetchingUser } =
+    useFetchUserProfile(async (userDetails: UserType) => {
+      setTheUserLanguage(userDetails.language);
+      isCaregiver(userDetails?.role)
+        ? navigation.replace(Screens.CaregiverBottomTab)
+        : navigation.replace(Screens.TabScreen);
+    });
+
 
   useEffect(() => {
     const checkToken = async () => {
@@ -78,16 +90,15 @@ const Splash = ({ navigation }: Props): JSX.Element => {
         }, 1000);
       }
     };
+    //Check the token and get the details
     checkToken();
+
+    //Get the service
+    getTheServices();
+
   }, []);
 
-  const { mutate: fetchUserProfile, isPending: isFetchingUser } =
-    useFetchUserProfile(async (userDetails: UserType) => {
-      setTheUserLanguage(userDetails.language);
-      isCaregiver(userDetails?.role)
-        ? navigation.replace(Screens.CaregiverBottomTab)
-        : navigation.replace(Screens.TabScreen);
-    });
+ 
 
   return (
     <View style={{ flex: 1 }}>

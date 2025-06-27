@@ -1,5 +1,6 @@
 import React from 'react';
 import { FlatList, ActivityIndicator, View, RefreshControl, StyleSheet, Text } from 'react-native';
+import { useColor } from '../../Model/Color/useColor';
 
 interface CustomFlatListProps<T> {
   data: T[];
@@ -33,19 +34,21 @@ export function CustomPaginatedFlatList<T>({
   numColumns,
   onScroll
 }: CustomFlatListProps<T>) {
-  const isInitialLoading = isLoading && data.length === 0;
+
+  const colors = useColor()
+  const isInitialLoading = isLoading && data?.length === 0;
   // Fallback to old logic if isPaginating is not provided
   const showPaginating = typeof isPaginating === 'boolean'
     ? isPaginating
-    : (isLoading && data.length > 0);
+    : (isLoading && data?.length > 0);
 
   const showNoData =
-    !isLoading && !isRefreshing && !showPaginating && data.length === 0;
+    !isLoading && !isRefreshing && !showPaginating && data?.length === 0;
 
   if (isInitialLoading) {
     return (
       <View style={styles.loaderContainer}>
-        <ActivityIndicator size="large" color="#007bff" />
+        <ActivityIndicator size="large" color={colors.default_001} />
       </View>
     );
   }
@@ -69,7 +72,7 @@ export function CustomPaginatedFlatList<T>({
       ListFooterComponent={
         showPaginating ? (
           <View style={styles.footerLoader}>
-            <ActivityIndicator size="small" color="#007bff" />
+            <ActivityIndicator size="small" color={colors.default_001} />
           </View>
         ) : null
       }
