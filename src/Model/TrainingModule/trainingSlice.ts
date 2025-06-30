@@ -9,7 +9,7 @@ interface TrainingState {
     searchResults: Course[];
     courseDetails: CourseDetails | null;
     ongoingCourses: OngoingCoursesData | null;
-    popularCourses: { courses: Course[] } | null;
+    popularCourses: { courses: Course[]; pagination?: Pagination } | null;
     courseCategories: CourseCategory[] | null;
     currentVideo: Video | null;
 }
@@ -52,8 +52,16 @@ export const TrainingSlice = createSlice({
             state.ongoingCourses = action.payload;
         },
 
-        setPopularCourses: (state, action: PayloadAction<{ courses: Course[] }>) => {
+        setPopularCourses: (state, action: PayloadAction<{ courses: Course[]; pagination?: Pagination }>) => {
             state.popularCourses = action.payload;
+        },
+
+        appendPopularCourses: (state, action: PayloadAction<Course[]>) => {
+            if (state.popularCourses) {
+                state.popularCourses.courses = [...state.popularCourses.courses, ...action.payload];
+            } else {
+                state.popularCourses = { courses: action.payload };
+            }
         },
 
         setCourseCategories: (state, action: PayloadAction<CourseCategory[]>) => {
@@ -79,5 +87,5 @@ export const TrainingSlice = createSlice({
     },
 });
 
-export const { setAllCourses, setCourseDetails, setCurrentVideo, updateVideoStatus, setOngoingCourses, setPopularCourses, setCourseCategories, clearCourses, setSearchResults, clearSearchResults, appendSearchResults } = TrainingSlice.actions;
+export const { setAllCourses, setCourseDetails, setCurrentVideo, updateVideoStatus, setOngoingCourses, setPopularCourses, setCourseCategories, clearCourses, setSearchResults, clearSearchResults, appendSearchResults, appendPopularCourses } = TrainingSlice.actions;
 export default TrainingSlice.reducer; 

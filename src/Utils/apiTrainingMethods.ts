@@ -14,7 +14,7 @@ import { errorTypes } from '../Types/types';
 import { addNewAppointment, addUpcomingAppointment, setNewAppointment, setUpcomingAppointment } from '../Model/Appointment/appointmentSlice';
 import { useRef } from 'react';
 import { RescheduleRequest } from '../Types/Schedule';
-import { setAllCourses, setCourseDetails, setOngoingCourses, setPopularCourses, setCourseCategories, setSearchResults, clearSearchResults, appendSearchResults } from '../Model/TrainingModule/trainingSlice';
+import { setAllCourses, setCourseDetails, setOngoingCourses, setPopularCourses, setCourseCategories, setSearchResults, clearSearchResults, appendSearchResults, appendPopularCourses } from '../Model/TrainingModule/trainingSlice';
 import { AllCourseData, AllCoursesResponse, CourseDetailsResponse, OngoingCoursesResponse, Course, Pagination } from '../Types/TrainingType';
 
 // Add type for popular courses response
@@ -360,10 +360,15 @@ export const useGetPopularCourses = (accessToken: string) => {
             colorLog.green('popular courses', data);
             console.log('Popular courses API response:', data);
 
-            if (data?.data?.pagination?.page > 1) {
-                dispatch(setPopularCourses({ courses: data?.data.popular_courses }));
+            if (data?.data?.pagination?.page === 1) {
+                // For first page, replace the data
+                dispatch(setPopularCourses({
+                    courses: data?.data.popular_courses,
+                    pagination: data?.data.pagination
+                }));
             } else {
-                dispatch(setPopularCourses({ courses: data?.data.popular_courses }));
+                // For subsequent pages, append the data
+                dispatch(appendPopularCourses(data?.data.popular_courses));
             }
         },
         onError: (error: errorTypes) => {

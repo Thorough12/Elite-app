@@ -35,6 +35,7 @@ const PopularCourses = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [loadingMore, setLoadingMore] = useState(false);
     const [hasMoreData, setHasMoreData] = useState(true);
+    const [totalPages, setTotalPages] = useState(1);
 
     // Debug logging for access token
     console.log('PopularCourses - access_token available:', !!access_token);
@@ -42,16 +43,23 @@ const PopularCourses = () => {
 
     const { getPopularCourses, popularCoursesPending } = useGetPopularCourses(access_token);
     const popularCourses = useAppSelector((state) => state.TrainingSlice.popularCourses?.courses || []);
+    const popularCoursesData = useAppSelector((state) => state.TrainingSlice.popularCourses);
 
     // Debug logging
     console.log('PopularCourses - popularCoursesPending:', popularCoursesPending);
     console.log('PopularCourses - popularCourses:', popularCourses);
     console.log('PopularCourses - popularCourses length:', popularCourses.length);
+    console.log('PopularCourses - popularCoursesData:', popularCoursesData);
+    console.log('PopularCourses - currentPage:', currentPage);
+    console.log('PopularCourses - totalPages:', totalPages);
+    console.log('PopularCourses - hasMoreData:', hasMoreData);
+    console.log('PopularCourses - loadingMore:', loadingMore);
 
     const onRefresh = async () => {
         setRefreshing(true);
         setCurrentPage(1);
         setHasMoreData(true);
+        setTotalPages(1);
         try {
             console.log('PopularCourses - Fetching popular courses on refresh...');
             await getPopularCourses({ page: 1, limit: 10 });
@@ -63,15 +71,18 @@ const PopularCourses = () => {
     };
 
     const loadMoreData = async () => {
-        if (loadingMore || !hasMoreData) return;
+        const currentTotalPages = popularCoursesData?.pagination?.total_pages || totalPages;
+        if (loadingMore || !hasMoreData || currentPage >= currentTotalPages) return;
 
         setLoadingMore(true);
         const nextPage = currentPage + 1;
         try {
+            console.log('PopularCourses - Loading more data, page:', nextPage, 'of', currentTotalPages);
             await getPopularCourses({ page: nextPage, limit: 10 });
             setCurrentPage(nextPage);
-            // Check if we have more data (you might need to adjust this based on your API response)
-            if (popularCourses.length < nextPage * 10) {
+
+            // Update hasMoreData based on total pages
+            if (nextPage >= currentTotalPages) {
                 setHasMoreData(false);
             }
         } catch (error) {
@@ -87,6 +98,14 @@ const PopularCourses = () => {
             getPopularCourses({ page: 1, limit: 10 });
         }
     }, [access_token]);
+
+    // Update totalPages when pagination data is available
+    useEffect(() => {
+        if (popularCoursesData?.pagination) {
+            setTotalPages(popularCoursesData.pagination.total_pages);
+            console.log('PopularCourses - Updated totalPages:', popularCoursesData.pagination.total_pages);
+        }
+    }, [popularCoursesData?.pagination]);
 
     return (
         <View style={styles.container}>
@@ -122,11 +141,20 @@ const PopularCourses = () => {
                         />
                     }
                     ListFooterComponent={() =>
-                        loadingMore && (
+                        loadingMore ? (
                             <View style={styles.loaderContainer}>
                                 <ActivityIndicator size="large" color={Colors.default_001} />
                             </View>
-                        )
+                        ) : !hasMoreData && popularCourses.length > 0 ? (
+                            <View style={styles.loaderContainer}>
+                                <CustomText
+                                    text="No more courses to load"
+                                    fontSize={textSize.small_4x}
+                                    fontFamily={FontsVariant.FigtreeMedium}
+                                    color={Colors.secondary_004}
+                                />
+                            </View>
+                        ) : null
                     }
                     ListEmptyComponent={() =>
                         popularCoursesPending ? (
