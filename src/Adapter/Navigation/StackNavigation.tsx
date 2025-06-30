@@ -41,6 +41,8 @@ import WrittenNote from '../../View/Screens/Caregiver /CareGiverHistory/WrittenN
 import TrainingScreen from '../../View/Screens/Caregiver /Training/TrainingScreen';
 import TrainingDetailsScreen from '../../View/Screens/Caregiver /Training/TrainingDetailsScreen';
 import AllCourse from '../../View/Screens/Caregiver /Training/AllCourse';
+import OngoingCourses from '../../View/Screens/Caregiver /Training/OngoingCourses';
+import PopularCourses from '../../View/Screens/Caregiver /Training/PopularCourses';
 import ForgetPassVerification from '../../View/Screens/Auth/ForgetPassVerification';
 import EditProfile from '../../View/Screens/Home/EditProfile';
 const Stack = createNativeStackNavigator<ScreenParamList>();
@@ -148,6 +150,8 @@ export const StackNavigation = (): JSX.Element => {
         component={TrainingDetailsScreen}
       />
       <Stack.Screen name={Screens.AllCourse} component={AllCourse} />
+      <Stack.Screen name={Screens.OngoingCourses} component={OngoingCourses} />
+      <Stack.Screen name={Screens.PopularCourses} component={PopularCourses} />
     </Stack.Navigator>
   );
 };

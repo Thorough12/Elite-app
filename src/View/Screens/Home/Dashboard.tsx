@@ -2,6 +2,7 @@ import {
   Alert,
   FlatList,
   Image,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -44,7 +45,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
   const dispatch = useAppDispatch()
   const userDetails = useAppSelector((state) => state.AuthSlice.USER);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
- 
+
 
   const CaregiverData = [
     {
@@ -122,7 +123,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
   useEffect(() => {
     fetchServices({ page: 1, limit: 10, care_plan: '' })
     fetchCaregiver({ page: 1, limit: 10, name: '' })
-    fetchScheduleCaregiver({page:1, limit:10,schedule_status:''})
+    fetchScheduleCaregiver({ page: 1, limit: 10, schedule_status: '' })
   }, [])
   const renderHeader = () => {
     return (
@@ -399,11 +400,12 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
         {caregiversList?.map((item: CaregiverProfile) => {
           return (
             <>
-              <CaregiverCardForClient 
-              onPress={()=> {
-                dispatch(setTheCaregiverId(item?.others?.profile_id))
-                navigation.navigate(Screens.CaregiverAboutDetails)}}
-              item={item} />
+              <CaregiverCardForClient
+                onPress={() => {
+                  dispatch(setTheCaregiverId(item?.others?.profile_id))
+                  navigation.navigate(Screens.CaregiverAboutDetails)
+                }}
+                item={item} />
             </>
           )
         })}
@@ -415,6 +417,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
   return (
     <Defaultbackground>
       {/* <View style={{paddingHorizontal:wp(5)}}> */}
+      <BlankSpace height={Platform.OS === 'ios' ? hp(3.5) : hp(0)} />
       {renderHeader()}
       <BlankSpace height={hp(3.5)} />
       <ScrollView showsVerticalScrollIndicator={false}>

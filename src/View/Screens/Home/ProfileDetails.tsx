@@ -397,7 +397,7 @@ const ProfileDetails = () => {
     <Background isFullWidthEnabled={true} >
       {renderHeader()}
       <ScrollView
-        contentContainerStyle={{ width: '100%' }}
+        contentContainerStyle={{ width: '90%', marginHorizontal: wp(5) }}
         showsVerticalScrollIndicator={false}>
         {renderProfileBodySection()}
         <BlankSpace height={hp(2.5)} />

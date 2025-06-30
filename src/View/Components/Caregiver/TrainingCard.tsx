@@ -13,7 +13,7 @@ import LinearGradient from 'react-native-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 import { NavigationProp } from '../../../Types/CommonTypes';
 import { Screens } from '../../../Adapter/Navigation/screenTypes';
-import { CourseDetails } from '../../../Types/TrainingType';
+import { CourseDetails, OngoingCourseDetails, Course } from '../../../Types/TrainingType';
 
 const TrainingCard = ({
   itemWidth,
@@ -22,7 +22,7 @@ const TrainingCard = ({
 }: {
   itemWidth?: number;
   hideProgressBar?: boolean;
-  item: CourseDetails;
+  item: CourseDetails | OngoingCourseDetails | Course;
 }) => {
   const { hp, wp } = useResponsive();
   const Colors = useColor();
@@ -30,10 +30,21 @@ const TrainingCard = ({
   const cardWidth = itemWidth ?? wp(78);
   const styles = makeStyles(Colors, hp, wp, cardWidth);
   const navigation = useNavigation<NavigationProp>();
+
+  // Helper function to get course data regardless of type
+  const getCourseData = () => {
+    if ('course' in item) {
+      return item.course;
+    }
+    return item as Course;
+  };
+
+  const courseData = getCourseData();
+  // courseData?.banner_url ? { uri: courseData?.banner_url } :
   return (
     <View style={[styles.card, { shadowColor: Colors.secondary_001 }]}>
       <Image
-        source={item?.course?.banner_url ? { uri: item?.course?.banner_url } : require('../../../Assets/Images/training_image.png')} // Replace with your actual image
+        source={require('../../../Assets/Images/training_image.png')} // Replace with your actual image
         style={[
           styles.image,
           {
@@ -49,7 +60,7 @@ const TrainingCard = ({
         <BlankSpace height={hp(2)} />
         <View style={styles.headerRow}>
           <CustomText
-            text={item?.course?.course_name}
+            text={courseData?.course_name}
             fontSize={textSize.small_4x}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_003}
@@ -61,13 +72,13 @@ const TrainingCard = ({
             width={wp(20)}
             title={'View'}
             isButtonDisabled={false}
-            onPress={() => navigation.navigate(Screens.TrainingDetailsScreen, { courseId: item?.course?.course_id })}
+            onPress={() => navigation.navigate(Screens.TrainingDetailsScreen, { courseId: courseData?.course_id })}
             variant={ButtonVariant.defaultBackground}
           />
         </View>
         <BlankSpace height={hp(1)} />
         <CustomText
-          text={item?.course?.course_description}
+          text={courseData?.course_description}
           fontSize={textSize.small_3x}
           numberOfLines={2}
           ellipsizeMode="tail"
@@ -86,7 +97,7 @@ const TrainingCard = ({
                 style={[
                   styles.progressFill,
                   {
-                    width: `${item?.total_videos > 0
+                    width: `${('total_videos' in item && 'watched_videos' in item && item?.total_videos > 0)
                       ? Math.round((item?.watched_videos / item?.total_videos) * 100)
                       : 0}%`
                   }
@@ -96,7 +107,7 @@ const TrainingCard = ({
             </View>
             <BlankSpace height={hp(1)} />
             <CustomText
-              text={`Completed ${item?.watched_videos} modules of ${item?.total_videos}`}
+              text={`Completed ${('watched_videos' in item ? item?.watched_videos : 0)} modules of ${('total_videos' in item ? item?.total_videos : 0)}`}
               fontSize={textSize.small_2xl}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_004}

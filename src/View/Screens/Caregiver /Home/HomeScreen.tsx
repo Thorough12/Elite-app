@@ -1,4 +1,4 @@
-import { Keyboard, RefreshControl, ScrollView, View } from 'react-native';
+import { Keyboard, Platform, RefreshControl, ScrollView, View } from 'react-native';
 import Defaultbackground from '../../../Components/Defaultbackground';
 import { BlankSpace } from '../../../Components/BlankSpace';
 import DashboardHeader from '../../../Components/DashboardHeader';
@@ -195,6 +195,7 @@ export const HomeScreen = () => {
   return (
     <View style={{ flex: 1 }}>
       <Defaultbackground>
+        <BlankSpace height={Platform.OS === 'ios' ? hp(3.5) : hp(0)} />
         {renderHeader()}
         <BlankSpace height={hp(2)} />
         <ScrollView

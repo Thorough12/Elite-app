@@ -33,7 +33,7 @@ import { END_POINTS } from '../../../../Utils/constants';
 import { colorLog } from '../../../../Utils/colorLog';
 import { useGetAllCourses, useGetOngoingCourses, useGetPopularCourses, } from '../../../../Utils/apiTrainingMethods';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
-import { CourseDetails } from '../../../../Types/TrainingType';
+import { CourseDetails, OngoingCourseDetails, Course } from '../../../../Types/TrainingType';
 
 const TrainingScreen = () => {
   const { hp, wp } = useResponsive();
@@ -121,13 +121,14 @@ const TrainingScreen = () => {
             style={{
               flex: 1,
               fontSize: 16,
-              color: '#FFFFFF',
+              color: Colors.secondary_003,
               fontWeight: '500',
               fontFamily: FontsVariant.FigtreeMedium,
             }}
             placeholder="Search..."
             placeholderTextColor={Colors.secondary_004}
             value={searchText}
+            // cursorColor={Colors.secondary_001}
             onChangeText={setSearchText}
           />
         </View>
@@ -208,11 +209,12 @@ const TrainingScreen = () => {
         <CategoryHeader
           topContainerStyle={{ paddingHorizontal: wp(4) }}
           headText={'Ongoing courses'}
+          onPressViewAll={() => navigation.navigate(Screens.OngoingCourses)}
           renderComponent={
             <Carousel
               containerStyle={{ paddingLeft: wp(4) }}
               data={ongoingCourses?.courses}
-              renderItem={({ item }: { item: CourseDetails }) => (
+              renderItem={({ item }: { item: OngoingCourseDetails }) => (
                 <TrainingCard itemWidth={wp(78)} item={item} />
               )}
               itemWidth={wp(78)}
@@ -222,11 +224,12 @@ const TrainingScreen = () => {
         <CategoryHeader
           topContainerStyle={{ paddingHorizontal: wp(4) }}
           headText={'Popular courses'}
+          onPressViewAll={() => navigation.navigate(Screens.PopularCourses)}
           renderComponent={
             <Carousel
               containerStyle={{ paddingLeft: wp(4) }}
               data={popularCourses?.courses}
-              renderItem={({ item }: { item: CourseDetails }) => (
+              renderItem={({ item }: { item: Course }) => (
                 <TrainingCard hideProgressBar itemWidth={wp(78)} item={item} />
               )}
               itemWidth={wp(78)}

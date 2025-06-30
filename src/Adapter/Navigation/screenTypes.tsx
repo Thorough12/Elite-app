@@ -62,6 +62,8 @@ export enum Screens {
   TrainingScreen = 'TrainingScreen',
   TrainingDetailsScreen = 'TrainingDetailsScreen',
   AllCourse = 'AllCourse',
+  OngoingCourses = 'OngoingCourses',
+  PopularCourses = 'PopularCourses',
 }
 
 export type ScreenParamList = {
@@ -126,4 +128,6 @@ export type ScreenParamList = {
   [Screens.TrainingScreen]: undefined;
   [Screens.TrainingDetailsScreen]: { courseId: string };
   [Screens.AllCourse]: undefined;
+  [Screens.OngoingCourses]: undefined;
+  [Screens.PopularCourses]: undefined;
 };

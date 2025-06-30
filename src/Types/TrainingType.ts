@@ -76,11 +76,11 @@ export interface OngoingCoursesResponse {
 }
 
 export interface OngoingCoursesData {
-    courses: CourseDetails[]
+    courses: OngoingCourseDetails[]
     pagination: Pagination
 }
 
-export interface CourseDetails {
+export interface OngoingCourseDetails {
     course: Course
     total_videos: number
     watched_videos: number

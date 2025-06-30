@@ -101,11 +101,11 @@ export const useGetOngoingCourses = (accessToken: string) => {
             );
         },
         onSuccess: (data: OngoingCoursesResponse) => {
-            // colorLog.green('ongoing courses', data);
+            colorLog.green('ongoing courses', data);
 
-            // if (data?.data?.pagination?.total_pages < currentPage.current) {
-            //     return;
-            // }
+            if (data?.data?.pagination?.total_pages < currentPage.current) {
+                return;
+            }
 
             if (data?.data?.pagination?.page > 1) {
                 dispatch(setOngoingCourses(data?.data));
@@ -287,6 +287,7 @@ export const useGetPopularCourses = (accessToken: string) => {
         },
         onSuccess: (data: PopularCoursesResponse) => {
             colorLog.green('popular courses', data);
+            console.log('Popular courses API response:', data);
 
             if (data?.data?.pagination?.page > 1) {
                 dispatch(setPopularCourses({ courses: data?.data.popular_courses }));
@@ -296,6 +297,7 @@ export const useGetPopularCourses = (accessToken: string) => {
         },
         onError: (error: errorTypes) => {
             console.error('Popular courses fetch failed', error);
+            console.log('Popular courses error details:', error);
         },
     });
 
