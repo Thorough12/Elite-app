@@ -1,20 +1,20 @@
-import {FlatList, StyleSheet, Text, View} from 'react-native';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
 import React from 'react';
-import {useColor} from '../../../Model/Color/useColor';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useSize} from '../../../Utils/useSize';
-import {PastAppointmentData} from '../../Components/Const';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {CustomText} from '../../Components/CustomText';
-import {CustomImage} from '../../Components/CustomImage';
-import {images} from '../../../Utils/ImagePath';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
+import { useColor } from '../../../Model/Color/useColor';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useSize } from '../../../Utils/useSize';
+import { PastAppointmentData } from '../../Components/Const';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { CustomText } from '../../Components/CustomText';
+import { CustomImage } from '../../Components/CustomImage';
+import { images } from '../../../Utils/ImagePath';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
 
 const Past = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
 
   const styles = StyleSheet.create({});
 
@@ -22,12 +22,12 @@ const Past = () => {
     <View>
       <FlatList
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{paddingBottom: hp(45)}}
+        contentContainerStyle={{ paddingBottom: hp(45) }}
         data={PastAppointmentData}
-        renderItem={({item}) => {
+        renderItem={({ item }) => {
           return (
             <>
-            {/* <CustomText text={'Recent Complete Service'}/> */}
+              {/* <CustomText text={'Recent Complete Service'}/> */}
               <View
                 style={{
                   width: wp(90),
@@ -60,7 +60,7 @@ const Past = () => {
                   </View>
                 )}
 
-                <View style={{flexDirection: 'row'}}>
+                <View style={{ flexDirection: 'row' }}>
                   <View
                     style={{
                       borderRadius: wp(50),
@@ -76,7 +76,7 @@ const Past = () => {
                       resizeMode="contain"
                       height={wp(9)}
                       width={wp(9)}
-                      style={{borderRadius: wp(50)}}
+                      style={{ borderRadius: wp(50) }}
                     />
                   </View>
                   <BlankSpace width={wp(3)} />
@@ -85,7 +85,7 @@ const Past = () => {
                     fontFamily={FontsVariant.FigtreeSemiBold}
                     fontSize={textSize.small_4x}
                     color={Colors.secondary_003}
-                    style={{marginTop: hp(2)}}
+                    style={{ marginTop: hp(2) }}
                   />
                 </View>
                 <CustomText
@@ -93,7 +93,7 @@ const Past = () => {
                   fontFamily={FontsVariant.FigtreeRegular}
                   fontSize={textSize.small_2xl}
                   color={Colors.secondary_003}
-                  style={{bottom: hp(2), marginLeft: wp(18)}}
+                  style={{ bottom: hp(2), marginLeft: wp(18) }}
                 />
 
                 <View
@@ -104,13 +104,13 @@ const Past = () => {
                     borderRadius: wp(4),
                     backgroundColor: '#F1EAFD',
                   }}>
-                  <View style={{flexDirection: 'row'}}>
+                  <View style={{ flexDirection: 'row' }}>
                     <CustomText
                       text={'Start Treatment'}
                       fontFamily={FontsVariant.FigtreeSemiBold}
                       fontSize={textSize.small_2x}
                       color={Colors.secondary_003}
-                      style={{paddingHorizontal: wp(5), marginTop: hp(2)}}
+                      style={{ paddingHorizontal: wp(5), marginTop: hp(2) }}
                     />
                     <BlankSpace width={wp(5)} />
                     <CustomText
@@ -118,18 +118,18 @@ const Past = () => {
                       fontFamily={FontsVariant.FigtreeSemiBold}
                       fontSize={textSize.small_2x}
                       color={Colors.secondary_003}
-                      style={{paddingHorizontal: wp(10), marginTop: hp(2)}}
+                      style={{ paddingHorizontal: wp(10), marginTop: hp(2) }}
                     />
                   </View>
                   <BlankSpace height={hp(2)} />
-                  <View style={{flexDirection: 'row'}}>
+                  <View style={{ flexDirection: 'row' }}>
                     <CustomImage
                       source={images.whitecalender}
-                      tintColor={Colors.default_001}
+                      // tintColor={Colors.default_001}
                       resizeMode="contain"
                       height={wp(5.5)}
                       width={wp(5.5)}
-                      style={{marginLeft: wp(8), marginBottom: hp(2)}}
+                      style={{ marginLeft: wp(8), marginBottom: hp(2) }}
                     />
                     <BlankSpace width={wp(6)} />
                     <CustomText
@@ -137,7 +137,7 @@ const Past = () => {
                       fontFamily={FontsVariant.FigtreeSemiBold}
                       fontSize={textSize.small_4x}
                       color={Colors.secondary_004}
-                      style={{bottom: hp(0.5)}}
+                      style={{ bottom: hp(0.5) }}
                     />
                     <View
                       style={{
@@ -150,11 +150,11 @@ const Past = () => {
                     <BlankSpace width={wp(5)} />
                     <CustomImage
                       source={images.whitecalender}
-                      tintColor={Colors.default_001}
+                      // tintColor={Colors.default_001}
                       resizeMode="contain"
                       height={wp(5.5)}
                       width={wp(5.5)}
-                      style={{marginBottom: hp(2), paddingHorizontal: wp(4)}}
+                      style={{ marginBottom: hp(2), paddingHorizontal: wp(4) }}
                     />
                     <BlankSpace width={wp(7)} />
                     <CustomText
@@ -162,12 +162,12 @@ const Past = () => {
                       fontFamily={FontsVariant.FigtreeSemiBold}
                       fontSize={textSize.small_4x}
                       color={Colors.secondary_004}
-                      style={{bottom: hp(0.5), right: wp(7)}}
+                      style={{ bottom: hp(0.5), right: wp(7) }}
                     />
                   </View>
                 </View>
                 <BlankSpace height={hp(1.5)} />
-                <View style={{flexDirection: 'row', paddingHorizontal: wp(5)}}>
+                <View style={{ flexDirection: 'row', paddingHorizontal: wp(5) }}>
                   <CustomText
                     text={'Service Type: '}
                     fontFamily={FontsVariant.FigtreeRegular}

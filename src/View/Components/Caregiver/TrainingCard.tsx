@@ -40,11 +40,11 @@ const TrainingCard = ({
   };
 
   const courseData = getCourseData();
-  // courseData?.banner_url ? { uri: courseData?.banner_url } :
+  // 
   return (
     <View style={[styles.card, { shadowColor: Colors.secondary_001 }]}>
       <Image
-        source={require('../../../Assets/Images/training_image.png')} // Replace with your actual image
+        source={courseData?.banner_url ? { uri: courseData?.banner_url } : require('../../../Assets/Images/training_image.png')} // Replace with your actual image
         style={[
           styles.image,
           {

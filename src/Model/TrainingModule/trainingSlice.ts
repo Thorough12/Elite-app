@@ -2,23 +2,25 @@ import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 import { RootState } from '../../Adapter/Redux/Store/Store';
 import { AllCoursesResponse, Course, CourseDetails, OngoingCoursesData, Video, Pagination } from '../../Types/TrainingType';
-
+import { CourseCategory } from '../../Utils/apiTrainingMethods';
 
 interface TrainingState {
     courses: Course[];
+    searchResults: Course[];
     courseDetails: CourseDetails | null;
     ongoingCourses: OngoingCoursesData | null;
     popularCourses: { courses: Course[] } | null;
+    courseCategories: CourseCategory[] | null;
     currentVideo: Video | null;
 }
 
-
-
 const initialState: TrainingState = {
     courses: [],
+    searchResults: [],
     courseDetails: null,
     ongoingCourses: null,
     popularCourses: null,
+    courseCategories: null,
     currentVideo: null
 };
 
@@ -28,6 +30,18 @@ export const TrainingSlice = createSlice({
     reducers: {
         setAllCourses: (state, action: PayloadAction<any>) => {
             state.courses = action.payload;
+        },
+
+        setSearchResults: (state, action: PayloadAction<Course[]>) => {
+            state.searchResults = action.payload;
+        },
+
+        appendSearchResults: (state, action: PayloadAction<Course[]>) => {
+            state.searchResults = [...state.searchResults, ...action.payload];
+        },
+
+        clearSearchResults: (state) => {
+            state.searchResults = [];
         },
 
         setCourseDetails: (state, action: PayloadAction<CourseDetails>) => {
@@ -42,8 +56,16 @@ export const TrainingSlice = createSlice({
             state.popularCourses = action.payload;
         },
 
+        setCourseCategories: (state, action: PayloadAction<CourseCategory[]>) => {
+            state.courseCategories = action.payload;
+        },
+
         setCurrentVideo: (state, action: PayloadAction<Video>) => {
             state.currentVideo = action.payload;
+        },
+
+        clearCourses: (state) => {
+            state.courses = [];
         },
 
         updateVideoStatus: (state, action: PayloadAction<{ videoId: string, status: string }>) => {
@@ -57,7 +79,5 @@ export const TrainingSlice = createSlice({
     },
 });
 
-
-
-export const { setAllCourses, setCourseDetails, setCurrentVideo, updateVideoStatus, setOngoingCourses, setPopularCourses } = TrainingSlice.actions;
+export const { setAllCourses, setCourseDetails, setCurrentVideo, updateVideoStatus, setOngoingCourses, setPopularCourses, setCourseCategories, clearCourses, setSearchResults, clearSearchResults, appendSearchResults } = TrainingSlice.actions;
 export default TrainingSlice.reducer; 

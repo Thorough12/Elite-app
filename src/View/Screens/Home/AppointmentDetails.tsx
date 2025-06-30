@@ -6,19 +6,19 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import CommonHeader from '../../Components/CommonHeader';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {CustomImage} from '../../Components/CustomImage';
-import {images} from '../../../Utils/ImagePath';
-import {CustomText} from '../../Components/CustomText';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {CarePlansdata} from '../../Components/Const';
-import {Button, ButtonVariant} from '../../Components/Button';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { CustomImage } from '../../Components/CustomImage';
+import { images } from '../../../Utils/ImagePath';
+import { CustomText } from '../../Components/CustomText';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { CarePlansdata } from '../../Components/Const';
+import { Button, ButtonVariant } from '../../Components/Button';
 import VoiceNoteComp from '../Caregiver /CareGiverHistory/VoiceNoteComp';
 import WrittenNoteComp from '../Caregiver /CareGiverHistory/WrittenNoteComp';
 
@@ -26,13 +26,13 @@ type VoiceAndNotePropTypes = {
   isShowTab?: boolean;
 };
 
-const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
-  const {wp, hp} = useResponsive();
+const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
+  const { wp, hp } = useResponsive();
   const [selectedTab, setselectedTab] = useState<'Voice Note' | 'Written Note'>(
     'Voice Note',
   );
   const Colors = useColor();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   const styles = StyleSheet.create({
     tabContainer: {
       marginTop: hp(4),
@@ -114,13 +114,13 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
               width={wp(20)}
             />
           </View>
-          <View style={{bottom: hp(2)}}>
+          <View style={{ bottom: hp(2) }}>
             <CustomText
               text={'Lucy Zain'}
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_4x}
               color={Colors.secondary_006}
-              style={{textAlign: 'center'}}
+              style={{ textAlign: 'center' }}
             />
             <BlankSpace height={hp(0.5)} />
             <CustomText
@@ -128,7 +128,7 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_2x}
               color={Colors.secondary_006}
-              style={{textAlign: 'center'}}
+              style={{ textAlign: 'center' }}
             />
           </View>
           <View
@@ -139,13 +139,13 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
               borderRadius: wp(4),
               backgroundColor: Colors.secondary_044,
             }}>
-            <View style={{flexDirection: 'row'}}>
+            <View style={{ flexDirection: 'row' }}>
               <CustomText
                 text={'Start Treatment'}
                 fontFamily={FontsVariant.FigtreeSemiBold}
                 fontSize={textSize.small_2x}
                 color={Colors.secondary_006}
-                style={{paddingHorizontal: wp(5), marginTop: hp(2)}}
+                style={{ paddingHorizontal: wp(5), marginTop: hp(2) }}
               />
               <BlankSpace width={wp(12)} />
               <CustomText
@@ -153,18 +153,18 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
                 fontFamily={FontsVariant.FigtreeSemiBold}
                 fontSize={textSize.small_2x}
                 color={Colors.secondary_006}
-                style={{paddingHorizontal: wp(5), marginTop: hp(2)}}
+                style={{ paddingHorizontal: wp(5), marginTop: hp(2) }}
               />
             </View>
             <BlankSpace height={hp(2)} />
-            <View style={{flexDirection: 'row'}}>
+            <View style={{ flexDirection: 'row' }}>
               <CustomImage
                 source={images.whitecalender}
-                tintColor={Colors.default_001}
+                // tintColor={Colors.default_001}
                 resizeMode="contain"
                 height={wp(5.5)}
                 width={wp(5.5)}
-                style={{marginLeft: wp(8), marginBottom: hp(2)}}
+                style={{ marginLeft: wp(8), marginBottom: hp(2) }}
               />
               <BlankSpace width={wp(6)} />
               <CustomText
@@ -172,7 +172,7 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
                 fontFamily={FontsVariant.FigtreeSemiBold}
                 fontSize={textSize.small_2x}
                 color={Colors.secondary_006}
-                style={{bottom: hp(0.5)}}
+                style={{ bottom: hp(0.5) }}
               />
               <View
                 style={{
@@ -186,10 +186,10 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
               <CustomImage
                 source={images.whitecalender}
                 resizeMode="contain"
-                tintColor={Colors.default_001}
+                // tintColor={Colors.default_001}
                 height={wp(5.5)}
                 width={wp(5.5)}
-                style={{marginBottom: hp(2), marginRight: wp(1)}}
+                style={{ marginBottom: hp(2), marginRight: wp(1) }}
               />
               <BlankSpace width={wp(7)} />
               <CustomText
@@ -197,7 +197,7 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
                 fontFamily={FontsVariant.FigtreeSemiBold}
                 fontSize={textSize.small_2x}
                 color={Colors.secondary_006}
-                style={{bottom: hp(0.5), right: wp(5)}}
+                style={{ bottom: hp(0.5), right: wp(5) }}
               />
             </View>
           </View>
@@ -230,7 +230,7 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_3x}
             color={Colors.secondary_004}
-            style={{width: wp(85), paddingHorizontal: wp(5)}}
+            style={{ width: wp(85), paddingHorizontal: wp(5) }}
           />
         </View>
       </>
@@ -256,14 +256,14 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
             fontFamily={FontsVariant.FigtreeSemiBold}
             fontSize={textSize.small_4x}
             color={Colors.secondary_001}
-            style={{paddingHorizontal: wp(5), bottom: hp(4)}}
+            style={{ paddingHorizontal: wp(5), bottom: hp(4) }}
           />
-          <View style={{alignSelf: 'center', marginRight: wp(2)}}>
+          <View style={{ alignSelf: 'center', marginRight: wp(2) }}>
             <FlatList
               data={CarePlansdata}
               numColumns={2}
               showsVerticalScrollIndicator={false}
-              renderItem={({item}) => {
+              renderItem={({ item }) => {
                 return (
                   <>
                     <View
@@ -292,14 +292,14 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
                         fontFamily={FontsVariant.FigtreeRegular}
                         fontSize={textSize.small_2x}
                         color={Colors.secondary_006}
-                        style={{paddingHorizontal: wp(4)}}
+                        style={{ paddingHorizontal: wp(4) }}
                       />
                       <CustomText
                         text={item.day}
                         fontFamily={FontsVariant.FigtreeRegular}
                         fontSize={textSize.extraSmall_4x}
                         color={Colors.secondary_004}
-                        style={{marginTop: hp(0.5), paddingHorizontal: wp(4)}}
+                        style={{ marginTop: hp(0.5), paddingHorizontal: wp(4) }}
                       />
                     </View>
                   </>
@@ -314,7 +314,7 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
 
   const renderButton = () => {
     return (
-      <View style={{alignSelf: 'center'}}>
+      <View style={{ alignSelf: 'center' }}>
         <Button
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6)}
@@ -390,7 +390,7 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
   };
 
   return (
-    <View style={{flex: 1}}>
+    <View style={{ flex: 1 }}>
       {renderHeader()}
       <BlankSpace height={hp(2)} />
       {renderProfileSection()}
@@ -399,7 +399,7 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
         {isShowTab ? (
           <>
             {renderTopTab()}
-             <BlankSpace height={hp(2)}/>
+            <BlankSpace height={hp(2)} />
             {renderContent()}
           </>
         ) : (

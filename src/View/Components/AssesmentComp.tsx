@@ -1,15 +1,15 @@
-import {StyleSheet, Text, View} from 'react-native';
-import React, {PropsWithChildren} from 'react';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
-import {useColor} from '../../Model/Color/useColor';
-import {SizeType, useSize} from '../../Utils/useSize';
-import {CustomText} from './CustomText';
-import {FontsVariant} from '../../Utils/fontsVariant';
-import {textSize} from '../../Utils/textSize';
-import {BlankSpace} from './BlankSpace';
-import {CustomImage} from './CustomImage';
-import {images} from '../../Utils/ImagePath';
-import {Button, ButtonVariant} from './Button';
+import { StyleSheet, Text, View } from 'react-native';
+import React, { PropsWithChildren } from 'react';
+import { useResponsive } from '../../Controller/Styles/useResponsive';
+import { useColor } from '../../Model/Color/useColor';
+import { SizeType, useSize } from '../../Utils/useSize';
+import { CustomText } from './CustomText';
+import { FontsVariant } from '../../Utils/fontsVariant';
+import { textSize } from '../../Utils/textSize';
+import { BlankSpace } from './BlankSpace';
+import { CustomImage } from './CustomImage';
+import { images } from '../../Utils/ImagePath';
+import { Button, ButtonVariant } from './Button';
 
 type AssesmentCompProp = {
   title: string;
@@ -18,9 +18,9 @@ type AssesmentCompProp = {
 const AssesmentComp: React.FC<PropsWithChildren<AssesmentCompProp>> = ({
   title,
 }) => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
 
   const styles = StyleSheet.create({});
   return (
@@ -42,7 +42,7 @@ const AssesmentComp: React.FC<PropsWithChildren<AssesmentCompProp>> = ({
           fontFamily={FontsVariant.FigtreeSemiBold}
           fontSize={textSize.small_4x}
           color={Colors.secondary_003}
-          style={{marginTop: hp(2), paddingHorizontal: wp(5)}}
+          style={{ marginTop: hp(2), paddingHorizontal: wp(5) }}
         />
         <BlankSpace height={hp(1.5)} />
         <View
@@ -53,21 +53,21 @@ const AssesmentComp: React.FC<PropsWithChildren<AssesmentCompProp>> = ({
             backgroundColor: '#F1EAFD',
             alignSelf: 'center',
           }}>
-          <View style={{flexDirection: 'row'}}>
+          <View style={{ flexDirection: 'row' }}>
             <CustomText
               text={'Schedule Date: '}
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_4x}
               color={Colors.secondary_003}
-              style={{paddingHorizontal: wp(5), marginTop: hp(1)}}
+              style={{ paddingHorizontal: wp(5), marginTop: hp(1) }}
             />
             <CustomImage
               source={images.calender}
-              tintColor={Colors.default_001}
+              // tintColor={Colors.default_001}
               resizeMode="contain"
               height={wp(6)}
               width={wp(6)}
-              style={{marginTop: hp(1)}}
+              style={{ marginTop: hp(1) }}
             />
             <BlankSpace width={wp(2)} />
             <CustomText
@@ -75,7 +75,7 @@ const AssesmentComp: React.FC<PropsWithChildren<AssesmentCompProp>> = ({
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_4x}
               color={Colors.secondary_004}
-              style={{marginTop: hp(1)}}
+              style={{ marginTop: hp(1) }}
             />
           </View>
         </View>
@@ -88,21 +88,21 @@ const AssesmentComp: React.FC<PropsWithChildren<AssesmentCompProp>> = ({
             backgroundColor: '#F1EAFD',
             alignSelf: 'center',
           }}>
-          <View style={{flexDirection: 'row'}}>
+          <View style={{ flexDirection: 'row' }}>
             <CustomText
               text={'Schedule Time: '}
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_4x}
               color={Colors.secondary_003}
-              style={{paddingHorizontal: wp(5), marginTop: hp(1)}}
+              style={{ paddingHorizontal: wp(5), marginTop: hp(1) }}
             />
             <CustomImage
               source={images.clock}
-              tintColor={Colors.default_001}
+              // tintColor={Colors.default_001}
               resizeMode="contain"
               height={wp(6)}
               width={wp(6)}
-              style={{marginTop: hp(1)}}
+              style={{ marginTop: hp(1) }}
             />
             <BlankSpace width={wp(2)} />
             <CustomText
@@ -110,12 +110,12 @@ const AssesmentComp: React.FC<PropsWithChildren<AssesmentCompProp>> = ({
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_4x}
               color={Colors.secondary_004}
-              style={{marginTop: hp(1)}}
+              style={{ marginTop: hp(1) }}
             />
           </View>
         </View>
         <BlankSpace height={hp(2)} />
-        <View style={{alignSelf: 'center'}}>
+        <View style={{ alignSelf: 'center' }}>
           <Button
             titleSize={getSize(SizeType.small_4x)}
             height={hp(5.5)}

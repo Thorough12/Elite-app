@@ -1,26 +1,26 @@
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import React, {useState} from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {useSize} from '../../../Utils/useSize';
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useState } from 'react';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { useSize } from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
-import {textSize} from '../../../Utils/textSize';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {CustomText} from '../../Components/CustomText';
+import { textSize } from '../../../Utils/textSize';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { CustomText } from '../../Components/CustomText';
 import AssesmentOngoing from './AssesmentOngoing';
 import AssesmentUpcomming from './AssesmentUpcomming';
 import AssesmentCompleted from './AssesmentCompleted';
 
 const Assesment = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const [selectedTab, setselectedTab] = useState<
     'On going' | 'Upcomming' | 'Completed'
   >('On going');
   const Colors = useColor();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   const styles = StyleSheet.create({
     tabContainer: {
-      marginTop: hp(4),
+      marginTop: Platform.OS === 'ios' ? hp(8) : hp(4),
       flexDirection: 'row',
       backgroundColor: '#F4EEFD',
       borderColor: Colors.secondary_043,

@@ -34,6 +34,7 @@ export const END_POINTS = {
 
   // Training Video API EndPoint
   ALL_COURSES: '/agency/courses-all',
+  SEARCH_COURSES: '/agency/search-courses',
   GET_COURSE_DETAILS: '/agency/course-videos/course/',
   START_VIDEO: '/agency/videos',// dont add slash here
   END_VIDEO: '/agency/videos',// dont add slash here
@@ -41,15 +42,16 @@ export const END_POINTS = {
   GET_MY_CERTIFICATES: '/agency/certificates',
   GET_ONGOING_COURSES: '/agency/courses-ongoing',
   GET_POPULAR_COURSES: '/agency/courses-popular',
+  GET_COURSE_CATEGORIES: '/agency/course-category-dropdown',
 
 
 
 
   //Client
-  SERVICES:'/agency/care-plans',
-  CAREGIVER:'/agency/caregivers',
-  SCHEDULE_CAREGIVER:'/agency/view-schedule-caregivers',
-  VIEW_CAREGIVER:'/agency/view-caregiver/'
+  SERVICES: '/agency/care-plans',
+  CAREGIVER: '/agency/caregivers',
+  SCHEDULE_CAREGIVER: '/agency/view-schedule-caregivers',
+  VIEW_CAREGIVER: '/agency/view-caregiver/'
 
 };
 
