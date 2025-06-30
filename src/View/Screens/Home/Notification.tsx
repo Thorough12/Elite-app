@@ -148,7 +148,7 @@ const Notification = () => {
 
   return (
     <Defaultbackground isFullWidthEnabled={true}>
-      <BlankSpace height={Platform.OS === 'ios' ? hp(2) : hp(0)} />
+      {/* <BlankSpace height={Platform.OS === 'ios' ? hp(2) : hp(0)} /> */}
       {renderHeader()}
       <BlankSpace height={hp(2)} />
       {renderTopTab()}

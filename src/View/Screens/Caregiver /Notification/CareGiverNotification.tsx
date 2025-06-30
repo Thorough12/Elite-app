@@ -11,18 +11,22 @@ import JobPost from './JobPost';
 import ComplianceForm from './ComplianceForm';
 import General from './General';
 import { BlankSpace } from '../../../Components/BlankSpace';
+import { useSafeArea } from '../../../../Adapter/SafeAreaView/useSafeArea';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const CareGiverNotification = () => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const { getSize } = useSize();
+  const { hasNotch } = useSafeArea();
+  const insets = useSafeAreaInsets();
   const [selectedTab, setselectedTab] = useState<
     'General' | 'Compliance Form' | 'Job Post'
   >('General');
 
   const styles = StyleSheet.create({
     tabContainer: {
-      marginTop: hp(4),
+      marginTop: hp(1),
       flexDirection: 'row',
       backgroundColor: '#F4EEFD',
       borderColor: Colors.secondary_043,
@@ -145,10 +149,8 @@ const CareGiverNotification = () => {
   };
 
   return (
-    <View>
-      <BlankSpace height={Platform.OS === 'ios' ? hp(2) : hp(0)} />
+    <View style={{flex:1 ,  paddingTop: hasNotch() ? insets.top / 2 : 0}}>
       {renderHeader()}
-      <BlankSpace height={hp(2)} />
       {renderTopTab()}
       <View style={styles.contentContainer}>{renderContent()}</View>
     </View>

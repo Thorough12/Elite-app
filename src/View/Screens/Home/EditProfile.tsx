@@ -191,7 +191,7 @@ const EditProfile = () => {
     return <CommonHeader title={'Edit Details'} isBack={true} />;
   };
 
-  console.log('values..........', values)
+
 
   const renderInputFields = () => {
     return (

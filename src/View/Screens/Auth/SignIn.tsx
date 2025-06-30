@@ -262,8 +262,8 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
         'email',
         'https://www.googleapis.com/auth/drive.readonly',
       ],
-      webClientId:
-        '253665144930-omu6j1ukvhim4tdk5lmvq8r44eijh42a.apps.googleusercontent.com',
+      // webClientId:
+      //   '253665144930-omu6j1ukvhim4tdk5lmvq8r44eijh42a.apps.googleusercontent.com',
 
       offlineAccess: false,
       hostedDomain: '',

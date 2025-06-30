@@ -1,52 +1,26 @@
 {
   "project_info": {
-    "project_number": "253665144930",
-    "project_id": "elite-8f144",
-    "storage_bucket": "elite-8f144.firebasestorage.app"
+    "project_number": "740810938609",
+    "project_id": "elite-app-81c64",
+    "storage_bucket": "elite-app-81c64.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:253665144930:android:6d3fe80f31fb3927eea13b",
+        "mobilesdk_app_id": "1:740810938609:android:0d7ebad322eb6a7f227150",
         "android_client_info": {
           "package_name": "com.elite"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "253665144930-f59hgn6gvjpkv94tnoqf9r09rg9lcsfk.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.elite",
-            "certificate_hash": "f9aac8af5a2eb0165d638d2e0fd6f0b755d93159"
-          }
-        },
-        {
-          "client_id": "253665144930-ktu6uusdfn355e8matrdm2tjlkdlsq34.apps.googleusercontent.com",
-          "client_type": 1,
-          "android_info": {
-            "package_name": "com.elite",
-            "certificate_hash": "5e8f16062ea3cd2c4a0d547876baa6f38cabf625"
-          }
-        },
-        {
-          "client_id": "253665144930-omu6j1ukvhim4tdk5lmvq8r44eijh42a.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBcwqxMHMXoXFPyofUHkKnae0hkbpf7l6E"
+          "current_key": "AIzaSyA7vlk2KUAjUt_COwxINOxqnddCc0CNdjo"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "253665144930-omu6j1ukvhim4tdk5lmvq8r44eijh42a.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

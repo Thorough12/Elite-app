@@ -37,6 +37,7 @@ import { colorLog } from '../../Utils/colorLog';
 import { ErrorMethods } from '../../Utils/ErrorHandler';
 import { useFetchServices, useFetchUserProfile } from '../../Utils/apiCommonMethods';
 import { isCaregiver, setTheUserLanguage } from '../../Utils/utilsMethods';
+import { getMessaging } from '@react-native-firebase/messaging';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Splash>;
 const Splash = ({ navigation }: Props): JSX.Element => {
@@ -54,7 +55,6 @@ const Splash = ({ navigation }: Props): JSX.Element => {
         ? navigation.replace(Screens.CaregiverBottomTab)
         : navigation.replace(Screens.TabScreen);
     });
-
 
   useEffect(() => {
     const checkToken = async () => {
@@ -96,9 +96,15 @@ const Splash = ({ navigation }: Props): JSX.Element => {
     //Get the service
     getTheServices();
 
+    getToken()
+   
   }, []);
 
- 
+ const getToken = async ()=>{
+  const messaging = getMessaging();
+  const token = await messaging.getToken();
+  console.log('messaging',messaging,token)
+ }
 
   return (
     <View style={{ flex: 1 }}>

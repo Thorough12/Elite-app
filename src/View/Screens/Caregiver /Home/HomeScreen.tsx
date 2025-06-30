@@ -287,6 +287,7 @@ export const HomeScreen = () => {
                 <View>
                   <BlankSpace height={hp(3)} />
                   <CategoryHeader
+                  hideViewAllBtn
                     headText={'Certificates'}
                     renderComponent={
                       <Carousel data={certificates}
@@ -298,6 +299,7 @@ export const HomeScreen = () => {
                 </View>
               )
             }
+            <BlankSpace height={hp(2)}/>
           </View>
 
         </ScrollView>

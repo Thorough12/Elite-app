@@ -1,31 +1,34 @@
-import {ScrollView, StyleSheet, Text, View} from 'react-native';
-import React, {useState} from 'react';
+import { ScrollView, StyleSheet, Text, View, Image } from 'react-native';
+import React, { useCallback, useState } from 'react';
 
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
-import {useResponsive} from '../../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../../Utils/useSize';
-import {CustomText} from '../../../Components/CustomText';
-import {FontsVariant} from '../../../../Utils/fontsVariant';
-import {textSize} from '../../../../Utils/textSize';
-import {BlankSpace} from '../../../Components/BlankSpace';
-import {Button, ButtonVariant} from '../../../Components/Button';
-import {CustomImage} from '../../../Components/CustomImage';
-import {images} from '../../../../Utils/ImagePath';
-import SignatureComp from '../../../Components/SignatureComp';
-import LinearGradient from 'react-native-linear-gradient';
+import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../../Utils/useSize';
+import { CustomText } from '../../../Components/CustomText';
+import { FontsVariant } from '../../../../Utils/fontsVariant';
+import { textSize } from '../../../../Utils/textSize';
+import { BlankSpace } from '../../../Components/BlankSpace';
+import { Button, ButtonVariant } from '../../../Components/Button';
+import { CustomImage } from '../../../Components/CustomImage';
+import { images } from '../../../../Utils/ImagePath';
+import SignatureModal from '../../../Components/SignatureModal';
 import CalendarView from '../../../Components/CalenderView';
+import Checkbox from '../../../Components/Checkbox';
+import SignatureComp from '../../../Components/SignatureComp';
+import { permission } from '../../../../Utils/Permissions';
+import { launchImageLibrary } from 'react-native-image-picker';
 
-const ComplianceForm = ({navigation}: any) => {
-  const {wp, hp} = useResponsive();
+const ComplianceForm = ({ navigation }: any) => {
+  const { wp, hp } = useResponsive();
   const [DobValue, setDobValue] = useState<string>('Select date');
-  const [isDatePickerVisible, setDatePickerVisibility] =
-    useState<boolean>(false);
-
+  const [isDatePickerVisible, setDatePickerVisibility] = useState<boolean>(false);
   const [showDetails, setShowDetails] = useState<boolean>(false);
   const Colors = useColor();
-  const {getSize} = useSize();
-
+  const { getSize } = useSize();
+  const [signature, setSignature] = useState<string | null>(null);
+  const [isModalVisible, setModalVisible] = useState(false);
+  const [isCheckBox, setCheckBox] = useState(false)
   const styles = StyleSheet.create({});
 
   const showDatePicker = () => {
@@ -37,12 +40,52 @@ const ComplianceForm = ({navigation}: any) => {
   };
 
   const handleConfirm = (date: Date) => {
-    console.log('date');
     setDobValue(date.toLocaleDateString());
     hideDatePicker();
   };
 
-  console.log(DobValue);
+  const onImageGalleryClick = useCallback(async () => {
+    const isGalleryPermitted = await permission.getGalleryPermission();
+
+    console.log('isGalleryPermitted', isGalleryPermitted);
+
+
+
+    if (!isGalleryPermitted) return;
+    setTimeout(() => {
+      const options = {
+        selectionLimit: 1,
+        mediaType: 'photo',
+        includeBase64: false,
+      };
+
+      launchImageLibrary(
+        {
+          selectionLimit: 1,
+          mediaType: 'photo',
+          includeBase64: false,
+          maxWidth: 2000,
+          maxHeight: 2000,
+          quality: 0.5,
+        },
+        res => {
+          if (res.didCancel) {
+            console.log('User cancelled');
+          } else if (res.errorCode) {
+            console.log('ImagePickerError: ', res.errorMessage);
+          } else {
+            console.log('onImageGalleryClick', options, res);
+            setSignature(res?.assets?.[0]?.uri ?? null);
+          }
+        },
+      );
+    }, 200);
+  }, []);
+
+  const handleSignatureCaptured = (signature: string) => {
+    console.log('signature', signature)
+    setSignature(signature);
+  };
 
   const renderHomeHealthService = () => {
     return (
@@ -62,7 +105,7 @@ const ComplianceForm = ({navigation}: any) => {
             fontFamily={FontsVariant.FigtreeSemiBold}
             fontSize={textSize.small_5x}
             color={Colors.secondary_006}
-            style={{marginTop: hp(1.5), paddingHorizontal: wp(5)}}
+            style={{ marginTop: hp(1.5), paddingHorizontal: wp(5) }}
           />
           <BlankSpace height={hp(2)} />
           <View
@@ -158,7 +201,7 @@ const ComplianceForm = ({navigation}: any) => {
             </View>
           </View>
           <BlankSpace height={hp(1.5)} />
-          <View style={{alignSelf: 'center'}}>
+          <View style={{ alignSelf: 'center' }}>
             <Button
               titleSize={getSize(SizeType.small_4x)}
               height={hp(5.5)}
@@ -166,6 +209,7 @@ const ComplianceForm = ({navigation}: any) => {
               title={'View'}
               onPress={() => setShowDetails(true)}
               variant={ButtonVariant.defaultBackground}
+              isButtonDisabled={false}
             />
           </View>
         </View>
@@ -178,7 +222,7 @@ const ComplianceForm = ({navigation}: any) => {
       <>
         <BlankSpace height={hp(2)} />
         <ScrollView
-          contentContainerStyle={{paddingBottom: hp(45)}}
+          contentContainerStyle={{ paddingBottom: hp(45) }}
           showsVerticalScrollIndicator={false}>
           <View
             style={{
@@ -199,24 +243,24 @@ const ComplianceForm = ({navigation}: any) => {
                 bottom: hp(3),
               }}>
               <View
-                style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+                style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                 <CustomText
                   text={'Date'}
                   fontFamily={FontsVariant.FigtreeSemiBold}
                   fontSize={textSize.small_2x}
                   color={Colors.secondary_003}
-                  style={{paddingHorizontal: wp(5), marginTop: hp(2)}}
+                  style={{ paddingHorizontal: wp(5), marginTop: hp(2) }}
                 />
                 <CustomText
                   text={'Time'}
                   fontFamily={FontsVariant.FigtreeSemiBold}
                   fontSize={textSize.small_2x}
                   color={Colors.secondary_003}
-                  style={{right: wp(25), marginTop: hp(2)}}
+                  style={{ right: wp(25), marginTop: hp(2) }}
                 />
               </View>
               <BlankSpace height={hp(1)} />
-              <View style={{flexDirection: 'row', marginLeft: wp(5)}}>
+              <View style={{ flexDirection: 'row', marginLeft: wp(5) }}>
                 <CustomImage
                   source={images.calender}
                   resizeMode="contain"
@@ -257,7 +301,7 @@ const ComplianceForm = ({navigation}: any) => {
             </View>
 
             {/* -----------------patient details------------- */}
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Patient Name: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -273,7 +317,7 @@ const ComplianceForm = ({navigation}: any) => {
               />
             </View>
             <BlankSpace height={hp(2)} />
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Address: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -290,7 +334,7 @@ const ComplianceForm = ({navigation}: any) => {
             </View>
             <BlankSpace height={hp(2)} />
 
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Phone no: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -307,7 +351,7 @@ const ComplianceForm = ({navigation}: any) => {
             </View>
             <BlankSpace height={hp(2)} />
 
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Date of birth: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -324,7 +368,7 @@ const ComplianceForm = ({navigation}: any) => {
             </View>
             <BlankSpace height={hp(2)} />
 
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Diagnosis: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -341,7 +385,7 @@ const ComplianceForm = ({navigation}: any) => {
             </View>
             <BlankSpace height={hp(2)} />
 
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Anticipated discharge date: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -358,7 +402,7 @@ const ComplianceForm = ({navigation}: any) => {
             </View>
             <BlankSpace height={hp(2)} />
 
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Discharge Instructions: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -375,7 +419,7 @@ const ComplianceForm = ({navigation}: any) => {
             </View>
             <BlankSpace height={hp(2)} />
 
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Current care settings: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -392,7 +436,7 @@ const ComplianceForm = ({navigation}: any) => {
             </View>
             <BlankSpace height={hp(2)} />
 
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Primary doctor: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -409,7 +453,7 @@ const ComplianceForm = ({navigation}: any) => {
             </View>
             <BlankSpace height={hp(2)} />
 
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Location: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -426,7 +470,7 @@ const ComplianceForm = ({navigation}: any) => {
             </View>
             <BlankSpace height={hp(2)} />
 
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Emergency Contact: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -443,7 +487,7 @@ const ComplianceForm = ({navigation}: any) => {
             </View>
             <BlankSpace height={hp(2)} />
 
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Phone no.: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -460,7 +504,7 @@ const ComplianceForm = ({navigation}: any) => {
             </View>
             <BlankSpace height={hp(2)} />
 
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Relationship: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -477,7 +521,7 @@ const ComplianceForm = ({navigation}: any) => {
             </View>
             <BlankSpace height={hp(2)} />
 
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Care conference Date/Location: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -494,7 +538,7 @@ const ComplianceForm = ({navigation}: any) => {
             </View>
             <BlankSpace height={hp(1)} />
 
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'FHC Apt. Date/Location:'}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -525,11 +569,11 @@ const ComplianceForm = ({navigation}: any) => {
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_5x}
               color={Colors.secondary_003}
-              style={{paddingHorizontal: wp(5)}}
+              style={{ paddingHorizontal: wp(5) }}
             />
             <BlankSpace height={hp(2)} />
 
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Contact: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -545,7 +589,7 @@ const ComplianceForm = ({navigation}: any) => {
               />
             </View>
             <BlankSpace height={hp(1)} />
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Title: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -561,7 +605,7 @@ const ComplianceForm = ({navigation}: any) => {
               />
             </View>
             <BlankSpace height={hp(1)} />
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Phone: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -577,7 +621,7 @@ const ComplianceForm = ({navigation}: any) => {
               />
             </View>
             <BlankSpace height={hp(1)} />
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Follow-up Requested: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -607,11 +651,11 @@ const ComplianceForm = ({navigation}: any) => {
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_5x}
               color={Colors.secondary_003}
-              style={{paddingHorizontal: wp(5)}}
+              style={{ paddingHorizontal: wp(5) }}
             />
             <BlankSpace height={hp(2)} />
 
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Contact: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -627,7 +671,7 @@ const ComplianceForm = ({navigation}: any) => {
               />
             </View>
             <BlankSpace height={hp(1)} />
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Title: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -643,7 +687,7 @@ const ComplianceForm = ({navigation}: any) => {
               />
             </View>
             <BlankSpace height={hp(1)} />
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Phone: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -659,7 +703,7 @@ const ComplianceForm = ({navigation}: any) => {
               />
             </View>
             <BlankSpace height={hp(1)} />
-            <View style={{paddingHorizontal: wp(5), flexDirection: 'row'}}>
+            <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
               <CustomText
                 text={'Follow-up Requested: '}
                 fontFamily={FontsVariant.FigtreeRegular}
@@ -681,7 +725,7 @@ const ComplianceForm = ({navigation}: any) => {
             fontFamily={FontsVariant.FigtreeSemiBold}
             fontSize={textSize.small_5x}
             color={Colors.secondary_003}
-            style={{paddingHorizontal: wp(1)}}
+            style={{ paddingHorizontal: wp(1) }}
           />
           <BlankSpace height={hp(2)} />
           <View
@@ -698,7 +742,7 @@ const ComplianceForm = ({navigation}: any) => {
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_4x}
               color={'#482A78'}
-              style={{bottom: hp(5.5), marginLeft: wp(3)}}
+              style={{ bottom: hp(5.5), marginLeft: wp(3) }}
             />
             <View
               style={{
@@ -780,7 +824,7 @@ const ComplianceForm = ({navigation}: any) => {
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_4x}
               color={'#482A78'}
-              style={{bottom: hp(4), marginLeft: wp(3)}}
+              style={{ bottom: hp(4), marginLeft: wp(3) }}
             />
             <View
               style={{
@@ -840,7 +884,7 @@ const ComplianceForm = ({navigation}: any) => {
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_4x}
               color={'#482A78'}
-              style={{bottom: hp(4), marginLeft: wp(3)}}
+              style={{ bottom: hp(4), marginLeft: wp(3) }}
             />
             <View
               style={{
@@ -879,7 +923,7 @@ const ComplianceForm = ({navigation}: any) => {
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_4x}
               color={'#482A78'}
-              style={{bottom: hp(5.5), marginLeft: wp(3)}}
+              style={{ bottom: hp(5.5), marginLeft: wp(3) }}
             />
             <View
               style={{
@@ -946,57 +990,83 @@ const ComplianceForm = ({navigation}: any) => {
             </View>
           </View>
           <BlankSpace height={hp(3)} />
-          <Button
-            title={'I Agree & Sign'}
-            width={wp(90)}
-            height={hp(6)}
-            variant={ButtonVariant.defaultBackground}
-            onPress={() => console.log('test1')}
-            titleSize={getSize(SizeType.small_4x)}
-            style={{alignSelf: 'center'}}
-          />
-          <BlankSpace height={hp(3)} />
-          <CustomText
-            text={'Draw your signature:'}
-            fontFamily={FontsVariant.FigtreeSemiBold}
-            fontSize={textSize.small_5x}
-            color={Colors.secondary_003}
-          />
-          <BlankSpace height={hp(2)} />
-          <LinearGradient
-            colors={['#F7F2FF', '#F1E9FF']}
-            style={{
-              width: wp(90),
-              paddingVertical: hp(2),
-              borderRadius: wp(5),
-              borderWidth: wp(0.1),
-              borderColor: '#7B689840',
-            }}>
-            <View style={{bottom: hp(2)}}>
-              <SignatureComp />
-            </View>
-            <BlankSpace height={hp(10)} />
-            <BlankSpace
-              width={wp(75)}
-              height={wp(0.2)}
-              backgroundColor={'#7B689866'}
-              style={{alignSelf: 'center'}}
+
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Checkbox
+              initialChecked={isCheckBox}
+              onChange={(item: boolean) => setCheckBox(item)}
+
             />
-            {/* <BlankSpace height={hp(10)} /> */}
-          </LinearGradient>
+            <BlankSpace width={wp(3)} />
+            <CustomText
+              text={'I Agree & Sign'}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_3x}
+              color={Colors.secondary_004}
+            />
+          </View>
           <BlankSpace height={hp(3)} />
-          <CalendarView
-            label={'Date of agreement'}
-            isEditTeachingScreen={true}
-            widthPercentage={90}
-            DobValue={DobValue}
-            DobValueData={DobValue}
-            placeHolder={'dd/mm/yyyy'}
-            onPress={() => {
-              showDatePicker();
-            }}
-          />
-          <BlankSpace height={hp(2.5)} />
+          {isCheckBox && <>
+
+            <CustomText
+              text={'Draw your signature:'}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_5x}
+              color={Colors.secondary_003}
+            />
+            <BlankSpace height={hp(2)} />
+            <SignatureComp onPress={(type: string) => {
+              if (type === 'Draw') {
+                setModalVisible(true)
+              }
+              else {
+                onImageGalleryClick()
+              }
+
+            }} />
+
+            {signature && (
+              <View style={{ marginTop: hp(2), alignItems: 'center' }}>
+
+                <View style={{
+                  width: wp(90),
+                  height: hp(20),
+                  borderRadius: wp(5),
+                  borderWidth: wp(0.2),
+                  borderColor: '#7B689840',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  backgroundColor: '#F7F2FF',
+                  padding: hp(1)
+                }}>
+                  <Image
+                    source={{ uri: signature }}
+                    style={{ width: '90%', height: '80%' }}
+                    resizeMode="contain"
+                  />
+                </View>
+                <BlankSpace height={hp(2)} />
+
+              </View>
+            )}
+
+            <BlankSpace height={hp(3)} />
+            <CalendarView
+              label={'Date of agreement'}
+              isEditTeachingScreen={true}
+              widthPercentage={90}
+              DobValue={DobValue}
+              DobValueData={DobValue}
+              placeHolder={'dd/mm/yyyy'}
+              onPress={() => {
+                showDatePicker();
+              }}
+            />
+
+            <BlankSpace height={hp(2.5)} />
+          </>}
+
+
           <Button
             title={'Submit Signature'}
             width={wp(90)}
@@ -1004,7 +1074,8 @@ const ComplianceForm = ({navigation}: any) => {
             variant={ButtonVariant.defaultBackground}
             onPress={() => console.log('test1')}
             titleSize={getSize(SizeType.small_4x)}
-            style={{alignSelf: 'center'}}
+            style={{ alignSelf: 'center' }}
+            isButtonDisabled={false}
           />
         </ScrollView>
       </>
@@ -1012,9 +1083,13 @@ const ComplianceForm = ({navigation}: any) => {
   };
 
   return (
-    <View style={{flexGrow: 1}}>
+    <View style={{ flexGrow: 1, alignItems: 'center' }}>
       {showDetails ? renderViewDetails() : renderHomeHealthService()}
-      {/* {renderViewDetails()} */}
+      <SignatureModal
+        visible={isModalVisible}
+        onClose={() => setModalVisible(false)}
+        onSignature={handleSignatureCaptured}
+      />
       <DateTimePickerModal
         isVisible={isDatePickerVisible}
         mode="date"
