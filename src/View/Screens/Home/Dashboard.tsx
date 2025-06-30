@@ -2,6 +2,7 @@ import {
   Alert,
   FlatList,
   Image,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -74,7 +75,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
   const handleRefresh = () => {
     setIsRefreshing(true);
     fetchServices({ page: 1, limit: 10, service: '' });
-    fetchCaregiver({ page: 1, limit: 10, name: '' });
+    fetchCaregiver({ page: 1, limit: 10, name: '',service_id:'' });
     fetchScheduleCaregiver({ page: 1, limit: 10, schedule_status: '' });
   };
 
@@ -94,8 +95,8 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
   };
 
   useEffect(() => {
-    fetchServices({ page: 1, limit: 10, care_plan: '' })
-    fetchCaregiver({ page: 1, limit: 10, name: '' })
+    fetchServices({ page: 1, limit: 10, service: '' })
+    fetchCaregiver({ page: 1, limit: 10, name: '' ,service_id:''})
     fetchScheduleCaregiver({ page: 1, limit: 10, schedule_status: '' })
   }, [])
   const renderHeader = () => {
@@ -458,6 +459,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
 
   return (
     <Defaultbackground>
+      {/* <View style={{paddingHorizontal:wp(5)}}> */}
       {renderHeader()}
       <BlankSpace height={hp(3.5)} />
 

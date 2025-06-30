@@ -14,7 +14,7 @@ import { errorTypes } from '../Types/types';
 import { addNewAppointment, addUpcomingAppointment, setNewAppointment, setUpcomingAppointment } from '../Model/Appointment/appointmentSlice';
 import { useRef } from 'react';
 import { RescheduleRequest } from '../Types/Schedule';
-import { setAllCourses, setCourseDetails, setOngoingCourses, setPopularCourses } from '../Model/TrainingModule/trainingSlice';
+import { setAllCourses, setCourseDetails, setOngoingCourses, setPopularCourses, setCourseCategories, setSearchResults, clearSearchResults, appendSearchResults } from '../Model/TrainingModule/trainingSlice';
 import { AllCourseData, AllCoursesResponse, CourseDetailsResponse, OngoingCoursesResponse, Course, Pagination } from '../Types/TrainingType';
 
 // Add type for popular courses response
@@ -25,6 +25,22 @@ export interface PopularCoursesResponse {
         popular_courses: Course[];
         pagination: Pagination;
     };
+}
+
+// Add type for course categories response
+export interface CourseCategory {
+    id: string;
+    course_category: string;
+    agency_id: string;
+    agency_name: string;
+}
+
+export interface CourseCategoriesResponse {
+    sucess: boolean;
+    message: string;
+    data: CourseCategory[];
+
+
 }
 
 export const useGetAllCourses = (accessToken: string) => {
@@ -76,6 +92,61 @@ export const useGetAllCourses = (accessToken: string) => {
     };
 };
 
+export const useSearchCourses = (accessToken: string) => {
+    const dispatch = useDispatch();
+    const currentPage = useRef(1); // tracks the latest page fetched
+
+    const {
+        mutate: searchCourses,
+        isPending: searchCoursesPending,
+    } = useMutation({
+        mutationKey: [END_POINTS.ALL_COURSES],
+        mutationFn: async ({ page, limit, course_category, name }: { page: number; limit?: number, course_category?: string, name?: string, }): Promise<AllCourseData> => {
+            currentPage.current = page; // store current page
+            const queryParams = {
+                page: page,
+                page_size: limit,
+                course_category: course_category,
+                name: name,
+            };
+
+            colorLog.green('queryParams', queryParams);
+
+            return await apiServices.getCall(
+                END_POINTS.ALL_COURSES,
+                queryParams,
+                {
+                    Authorization: `Bearer ${accessToken}`,
+                }
+            );
+        },
+        onSuccess: (data: AllCourseData) => {
+            colorLog.green(data);
+
+            if (data?.data?.pagination?.total_pages < currentPage.current) {
+                return;
+            }
+
+            // For search results, replace data for first page, append for subsequent pages
+            if (data?.data?.pagination?.page === 1) {
+                dispatch(setSearchResults(data?.data?.courses));
+            } else {
+                // For pagination, append to existing results
+                dispatch(appendSearchResults(data?.data?.courses));
+            }
+        },
+        onError: (error: errorTypes) => {
+            console.error('Search courses failed', error);
+        },
+    });
+
+    return {
+        searchCourses,
+        searchCoursesPending,
+        currentPage: currentPage.current, // expose current page
+    };
+};
+
 export const useGetOngoingCourses = (accessToken: string) => {
     const dispatch = useDispatch();
     const currentPage = useRef(1); // tracks the latest page fetched
@@ -101,11 +172,11 @@ export const useGetOngoingCourses = (accessToken: string) => {
             );
         },
         onSuccess: (data: OngoingCoursesResponse) => {
-            // colorLog.green('ongoing courses', data);
+            colorLog.green('ongoing courses', data);
 
-            // if (data?.data?.pagination?.total_pages < currentPage.current) {
-            //     return;
-            // }
+            if (data?.data?.pagination?.total_pages < currentPage.current) {
+                return;
+            }
 
             if (data?.data?.pagination?.page > 1) {
                 dispatch(setOngoingCourses(data?.data));
@@ -287,6 +358,7 @@ export const useGetPopularCourses = (accessToken: string) => {
         },
         onSuccess: (data: PopularCoursesResponse) => {
             colorLog.green('popular courses', data);
+            console.log('Popular courses API response:', data);
 
             if (data?.data?.pagination?.page > 1) {
                 dispatch(setPopularCourses({ courses: data?.data.popular_courses }));
@@ -296,6 +368,7 @@ export const useGetPopularCourses = (accessToken: string) => {
         },
         onError: (error: errorTypes) => {
             console.error('Popular courses fetch failed', error);
+            console.log('Popular courses error details:', error);
         },
     });
 
@@ -303,6 +376,50 @@ export const useGetPopularCourses = (accessToken: string) => {
         getPopularCourses,
         popularCoursesPending,
         currentPage: currentPage.current, // expose current page
+    };
+};
+
+export const useGetCourseCategories = (accessToken: string) => {
+    const dispatch = useDispatch();
+
+    const {
+        mutate: getCourseCategories,
+        isPending: courseCategoriesPending,
+    } = useMutation({
+        mutationKey: [END_POINTS.GET_COURSE_CATEGORIES],
+        mutationFn: async (): Promise<CourseCategoriesResponse> => {
+            // const queryParams = {
+            //     page: page,
+            //     page_size: limit,
+            // };
+
+            return await apiServices.getCall(
+                END_POINTS.GET_COURSE_CATEGORIES,
+                {
+                    Authorization: `Bearer ${accessToken}`,
+                }
+            );
+        },
+        onSuccess: (data: CourseCategoriesResponse) => {
+            colorLog.green('course categories', data);
+            console.log('Course categories API response:', data);
+
+            if (data?.sucess) {
+                // Always add 'All' at index 0
+                const allItem = { id: 'all', course_category: 'All', agency_id: '', agency_name: '' };
+                const categoriesWithAll = [allItem, ...(data?.data || [])];
+                dispatch(setCourseCategories(categoriesWithAll));
+            }
+        },
+        onError: (error: errorTypes) => {
+            console.error('Course categories fetch failed', error);
+            console.log('Course categories error details:', error);
+        },
+    });
+
+    return {
+        getCourseCategories,
+        courseCategoriesPending,
     };
 };
 

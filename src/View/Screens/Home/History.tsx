@@ -1,20 +1,24 @@
-import {StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import React, {useState} from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {useSize} from '../../../Utils/useSize';
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useState } from 'react';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { useSize } from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
-import {textSize} from '../../../Utils/textSize';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {CustomText} from '../../Components/CustomText';
+import { textSize } from '../../../Utils/textSize';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { CustomText } from '../../Components/CustomText';
 import Ongoing from './Ongoing';
 import Past from './Past';
-import {BlankSpace} from '../../Components/BlankSpace';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { useSafeArea } from '../../../Adapter/SafeAreaView/useSafeArea';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const History = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
+  const { hasNotch } = useSafeArea();
+  const insets = useSafeAreaInsets();
   const [selectedTab, setselectedTab] = useState<'On going' | 'Past'>(
     'On going',
   );
@@ -125,8 +129,9 @@ const History = () => {
   };
 
   return (
-    <View style={{flex:1}}>
+    <View style={{flex:1 ,  paddingTop: hasNotch() ? insets.top / 2 : 0}}>
       {renderHeader()}
+      <BlankSpace height={hp(1)} />
       {renderTopTab()}
       <View style={styles.contentContainer}>{renderContent()}</View>
     </View>

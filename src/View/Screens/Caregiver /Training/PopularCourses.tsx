@@ -1,0 +1,189 @@
+import React, { useEffect, useState } from 'react';
+import {
+    FlatList,
+    Platform,
+    RefreshControl,
+    StatusBar,
+    StyleSheet,
+    View,
+} from 'react-native';
+import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../../Model/Color/useColor';
+import { ColorObject } from '../../../../Model/Color/ColorName';
+import { CustomText } from '../../../Components/CustomText';
+import { textSize } from '../../../../Utils/textSize';
+import { FontsVariant } from '../../../../Utils/fontsVariant';
+import TrainingCard from '../../../Components/Caregiver/TrainingCard';
+import CommonHeader from '../../../Components/CommonHeader';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../../Types/CommonTypes';
+import { Screens } from '../../../../Adapter/Navigation/screenTypes';
+import { useGetPopularCourses } from '../../../../Utils/apiTrainingMethods';
+import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
+import { ActivityIndicator } from 'react-native';
+import { BlankSpace } from '../../../Components/BlankSpace';
+import { Course } from '../../../../Types/TrainingType';
+
+const PopularCourses = () => {
+    const { hp, wp } = useResponsive();
+    const Colors = useColor();
+    const styles = makeStyles(Colors, hp, wp);
+    const navigation = useNavigation<NavigationProp>();
+
+    const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
+    const [refreshing, setRefreshing] = useState(false);
+    const [currentPage, setCurrentPage] = useState(1);
+    const [loadingMore, setLoadingMore] = useState(false);
+    const [hasMoreData, setHasMoreData] = useState(true);
+
+    // Debug logging for access token
+    console.log('PopularCourses - access_token available:', !!access_token);
+    console.log('PopularCourses - access_token length:', access_token?.length);
+
+    const { getPopularCourses, popularCoursesPending } = useGetPopularCourses(access_token);
+    const popularCourses = useAppSelector((state) => state.TrainingSlice.popularCourses?.courses || []);
+
+    // Debug logging
+    console.log('PopularCourses - popularCoursesPending:', popularCoursesPending);
+    console.log('PopularCourses - popularCourses:', popularCourses);
+    console.log('PopularCourses - popularCourses length:', popularCourses.length);
+
+    const onRefresh = async () => {
+        setRefreshing(true);
+        setCurrentPage(1);
+        setHasMoreData(true);
+        try {
+            console.log('PopularCourses - Fetching popular courses on refresh...');
+            await getPopularCourses({ page: 1, limit: 10 });
+        } catch (error) {
+            console.error('Refresh failed:', error);
+        } finally {
+            setRefreshing(false);
+        }
+    };
+
+    const loadMoreData = async () => {
+        if (loadingMore || !hasMoreData) return;
+
+        setLoadingMore(true);
+        const nextPage = currentPage + 1;
+        try {
+            await getPopularCourses({ page: nextPage, limit: 10 });
+            setCurrentPage(nextPage);
+            // Check if we have more data (you might need to adjust this based on your API response)
+            if (popularCourses.length < nextPage * 10) {
+                setHasMoreData(false);
+            }
+        } catch (error) {
+            console.error('Load more failed:', error);
+        } finally {
+            setLoadingMore(false);
+        }
+    };
+
+    useEffect(() => {
+        console.log('PopularCourses - Initial useEffect - fetching popular courses...');
+        if (access_token) {
+            getPopularCourses({ page: 1, limit: 10 });
+        }
+    }, [access_token]);
+
+    return (
+        <View style={styles.container}>
+            <StatusBar
+                backgroundColor={Colors.secondary_050}
+                barStyle="dark-content"
+            />
+
+            <BlankSpace height={Platform.OS === 'ios' ? hp(2) : hp(0)} />
+
+            <CommonHeader
+                title="Popular Courses"
+                isBack
+                mainContainerStyle={styles.headerStyle}
+            />
+
+            <BlankSpace height={Platform.OS === 'ios' ? hp(2) : hp(2)} />
+
+            <View style={styles.content}>
+                <FlatList
+                    data={popularCourses}
+                    renderItem={({ item }: { item: Course }) => (
+                        <TrainingCard hideProgressBar itemWidth={wp(95)} item={item} />
+                    )}
+                    keyExtractor={(item) => item.course_id}
+                    onEndReached={loadMoreData}
+                    onEndReachedThreshold={0.5}
+                    showsVerticalScrollIndicator={false}
+                    refreshControl={
+                        <RefreshControl
+                            refreshing={refreshing}
+                            onRefresh={onRefresh}
+                        />
+                    }
+                    ListFooterComponent={() =>
+                        loadingMore && (
+                            <View style={styles.loaderContainer}>
+                                <ActivityIndicator size="large" color={Colors.default_001} />
+                            </View>
+                        )
+                    }
+                    ListEmptyComponent={() =>
+                        popularCoursesPending ? (
+                            <View style={styles.emptyContainer}>
+                                <ActivityIndicator size="large" color={Colors.default_001} />
+                                <BlankSpace height={hp(2)} />
+                                <CustomText
+                                    text="Loading popular courses..."
+                                    fontSize={textSize.small_4x}
+                                    fontFamily={FontsVariant.FigtreeMedium}
+                                    color={Colors.secondary_004}
+                                />
+                            </View>
+                        ) : !popularCoursesPending && popularCourses.length === 0 ? (
+                            <View style={styles.emptyContainer}>
+                                <CustomText
+                                    text="No popular courses available"
+                                    fontSize={textSize.small_4x}
+                                    fontFamily={FontsVariant.FigtreeMedium}
+                                    color={Colors.secondary_004}
+                                />
+                            </View>
+                        ) : null
+                    }
+                />
+            </View>
+        </View>
+    );
+};
+
+export default PopularCourses;
+
+const makeStyles = (
+    Colors: ColorObject,
+    hp: (i: number) => number,
+    wp: (i: number) => number,
+) =>
+    StyleSheet.create({
+        container: {
+            backgroundColor: Colors.secondary_050,
+            flex: 1,
+        },
+        headerStyle: {
+            backgroundColor: Colors.secondary_050,
+        },
+        content: {
+            flex: 1,
+            paddingHorizontal: wp(4),
+        },
+        loaderContainer: {
+            paddingVertical: hp(2),
+            alignItems: 'center',
+        },
+        emptyContainer: {
+            flex: 1,
+            justifyContent: 'center',
+            alignItems: 'center',
+            paddingVertical: hp(20),
+        },
+    }); 

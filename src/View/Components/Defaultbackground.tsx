@@ -7,12 +7,12 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import React, {PropsWithChildren} from 'react';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
-import {images} from '../../Utils/ImagePath';
-import {SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
-import {useColor} from '../../Model/Color/useColor';
-import {useSafeArea} from '../../Adapter/SafeAreaView/useSafeArea';
+import React, { PropsWithChildren } from 'react';
+import { useResponsive } from '../../Controller/Styles/useResponsive';
+import { images } from '../../Utils/ImagePath';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useColor } from '../../Model/Color/useColor';
+import { useSafeArea } from '../../Adapter/SafeAreaView/useSafeArea';
 type BackgroundProp = {
   styleFrmProp?: StyleProp<ViewStyle>;
   isFullHeightEnabled?: boolean;
@@ -34,15 +34,15 @@ const Defaultbackground: React.FC<PropsWithChildren<BackgroundProp>> = ({
   removeTopGap,
   backgroundColor,
 }) => {
-  const {wp, hp} = useResponsive();
-  const {hasNotch} = useSafeArea();
+  const { wp, hp } = useResponsive();
+  const { hasNotch } = useSafeArea();
   const Colors = useColor();
   const insets = useSafeAreaInsets();
   return (
     <View
       style={[
         styles.safeAreaView,
-        {backgroundColor: backgroundColor ?? Colors.secondary_001},
+        { backgroundColor: backgroundColor ?? Colors.secondary_001 },
       ]}>
       <ImageBackground
         source={images.Defaultbackground}
@@ -52,10 +52,10 @@ const Defaultbackground: React.FC<PropsWithChildren<BackgroundProp>> = ({
             width: wp(100),
             paddingHorizontal: isFullWidthEnabled ? undefined : wp(5),
           },
-          {paddingVertical: Platform.OS === 'ios' ? hp(0) : hp(0)},
+          { paddingVertical: Platform.OS === 'ios' ? hp(0) : hp(0) },
           removeBottomGap ? styles.paddingBottom : null,
           removeTopGap ? styles.paddingTop : null,
-          {justifyContent: 'flex-start', alignItems: 'flex-start'},
+          { justifyContent: 'flex-start', alignItems: 'flex-start' },
           styleFrmProp,
           {paddingTop: hasNotch() ? insets.top / 2 : 0},
         ]}>

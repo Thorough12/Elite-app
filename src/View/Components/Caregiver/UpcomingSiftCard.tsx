@@ -40,12 +40,12 @@ const UpcomingSiftCard = ({
       <View style={styles.profileSection}>
         <View style={styles.profileRow}>
           <CustomImage
-            source={ item?.client_photo != '' && item?.client_photo != null
+            source={item?.client_photo != '' && item?.client_photo != null
               ? { uri: item?.client_photo }
               : images.emptyProfile}
             height={wp(13.3)}
             width={wp(13.3)}
-            resizeMode="contain"
+            resizeMode="cover"
             style={styles.profileImage}
           />
           <BlankSpace width={wp(4)} />

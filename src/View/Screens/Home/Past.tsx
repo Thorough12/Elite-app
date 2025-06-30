@@ -18,6 +18,7 @@ import { Schedule } from '../../../Types/AppointmentSchedule';
 const Past = () => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
+  const { getSize } = useSize();
 
   //Redux State
   const completedAppointment = useAppSelector((state) => state.AppointmentSlice.COMPLETED_APPOINTMENT);
@@ -156,8 +157,8 @@ const Past = () => {
                   <BlankSpace height={hp(2)} />
                   <View style={{ flexDirection: 'row' }}>
                     <CustomImage
-                      source={images.whitecalender}
-                      tintColor={Colors.default_001}
+                      source={images.calender}
+                      // tintColor={Colors.default_001}
                       resizeMode="contain"
                       height={wp(5.5)}
                       width={wp(5.5)}
@@ -181,8 +182,8 @@ const Past = () => {
                     />
                     <BlankSpace width={wp(5)} />
                     <CustomImage
-                      source={images.whitecalender}
-                      tintColor={Colors.default_001}
+                      source={images.calender}
+                      // tintColor={Colors.default_001}
                       resizeMode="contain"
                       height={wp(5.5)}
                       width={wp(5.5)}
