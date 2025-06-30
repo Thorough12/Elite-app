@@ -32,15 +32,15 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
 
                 <View style={{ flex: 0.7, alignItems: 'center', justifyContent: 'center', height: hp(16), }}>
                     <CustomImage
-                         source={
+                        source={
                             item?.profile_picture && item?.profile_picture !== ''
-                              ? { uri: item?.profile_picture }
-                              : images.defultPlaceholder
-                          }
+                                ? { uri: item?.profile_picture }
+                                : images.defultPlaceholder
+                        }
                         resizeMode="cover"
                         height={wp(30)}
                         width={wp(30)}
-                        style={{ alignSelf: 'center', borderRadius: 25, }}
+                        style={{ alignSelf: 'center', borderRadius: 25, backgroundColor: 'white' }}
                     />
                 </View>
                 <View style={{ flex: 1, height: hp(16), }}>
@@ -52,26 +52,81 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
                         style={{ marginTop: hp(2) }}
                     />
                     <BlankSpace height={hp(1.5)} />
-                    <View
-                        style={{
-                            backgroundColor: Colors.secondary_026,
-                            borderWidth: wp(0.4),
-                            borderColor: Colors.secondary_027,
-                            borderRadius: wp(5),
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            paddingHorizontal: wp(4),
-                            paddingVertical: hp(0.8),
-                            alignSelf: 'flex-start',
-                        }}>
-                        <CustomText
-                            text={'Home Health Aide'}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_2x}
-                            color={Colors.default_001}
-                            style={{ textAlign: 'center' }}
-                        />
-                    </View>
+                    {(!item?.services || item?.services?.length === 0) ? (
+                        <View
+                            style={{
+                                backgroundColor: Colors.secondary_026,
+                                borderWidth: wp(0.4),
+                                borderColor: Colors.secondary_027,
+                                borderRadius: wp(5),
+                                alignItems: 'center',
+                                justifyContent: 'center',
+                                paddingHorizontal: wp(4),
+                                paddingVertical: hp(0.8),
+                                alignSelf: 'flex-start',
+                            }}>
+                            <CustomText
+                                text="No service available"
+                                fontFamily={FontsVariant.FigtreeRegular}
+                                fontSize={textSize.small_2x}
+                                color={Colors.default_001}
+                                style={{ textAlign: 'center' }}
+                            />
+                        </View>
+                    ) : (
+                        item?.services?.slice(0, 1).map((service, index) => (
+                            <View
+                                key={index}
+                                style={{
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    gap: wp(2),
+                                }}>
+                                <View
+                                    style={{
+                                        backgroundColor: Colors.secondary_026,
+                                        borderWidth: wp(0.4),
+                                        borderColor: Colors.secondary_027,
+                                        borderRadius: wp(5),
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                        paddingHorizontal: wp(4),
+                                        paddingVertical: hp(0.8),
+                                        alignSelf: 'flex-start',
+                                    }}>
+                                    <CustomText
+                                        text={service?.name || ''}
+                                        fontFamily={FontsVariant.FigtreeRegular}
+                                        fontSize={textSize.small_2x}
+                                        color={Colors.default_001}
+                                        style={{ textAlign: 'center' }}
+                                    />
+                                </View>
+                                {item?.services?.length > 1 && (
+                                    <View
+                                        style={{
+                                            backgroundColor: Colors.secondary_026,
+                                            borderWidth: wp(0.4),
+                                            borderColor: Colors.secondary_027,
+                                            borderRadius: wp(5),
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            paddingHorizontal: wp(2),
+                                            paddingVertical: hp(0.8),
+                                            alignSelf: 'flex-start',
+                                        }}>
+                                        <CustomText
+                                            text={`+${item?.services?.length - 1}`}
+                                            fontFamily={FontsVariant.FigtreeMedium}
+                                            fontSize={textSize.small_2x}
+                                            color={Colors.default_001}
+                                        />
+                                    </View>
+                                )}
+                            </View>
+                        ))
+                    )}
+
                     <BlankSpace height={hp(1.5)} />
                     <CustomText
                         text={'Home Health Aide'}

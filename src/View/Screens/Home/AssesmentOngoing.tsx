@@ -38,33 +38,33 @@ const AssesmentOngoing = () => {
   }
 
   //Handel the refresh state change
-  useEffect(() => {
-    if (!isFetchingOngoingAppointments && isRefreshing) {
-      setIsRefreshing(false);
-    }
-  }, [isFetchingOngoingAppointments, isRefreshing]);
+  // useEffect(() => {
+  //   if (!isFetchingOngoingAppointments && isRefreshing) {
+  //     setIsRefreshing(false);
+  //   }
+  // }, [isFetchingOngoingAppointments, isRefreshing]);
 
   
   return (
     <View style={{ flex: 1, width: '100%', height: '100%' }}>
       <CustomPaginatedFlatList
-        data={ongoingAppointmentSchedule}
+        data={[1,2,3]}
         renderItem={({ item }: { item: Schedule }) => (
           <View style={{ alignItems: 'center', width: '100%' }}>
             <AssesmentComp title={'Fall Risk Assessment'} />
             <BlankSpace height={hp(1.5)} />
           </View>
         )}
-        isLoading={isFetchingOngoingAppointments && !isRefreshing}
-        isRefreshing={isRefreshing}
-        onRefresh={handelRefresh}
-        onEndReached={() => {
-          if (isFetchingOngoingAppointments) return;
-          if (currentPage > paginationForOngoingAppointment.total_pages) {
-            return;
-          }
-          fetchOngoingAppointments({ page: currentPage + 1, limit: 5 })
-        }}
+        // isLoading={isFetchingOngoingAppointments && !isRefreshing}
+        // isRefreshing={isRefreshing}
+        // onRefresh={handelRefresh}
+        // onEndReached={() => {
+        //   if (isFetchingOngoingAppointments) return;
+        //   if (currentPage > paginationForOngoingAppointment.total_pages) {
+        //     return;
+        //   }
+        //   fetchOngoingAppointments({ page: currentPage + 1, limit: 5 })
+        // }}
       />
     </View>
   );

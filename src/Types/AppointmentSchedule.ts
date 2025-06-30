@@ -57,6 +57,10 @@ export interface AppointmentStateType {
     pagination: pagination
   };
   APPOINTMENT_DETAILS: ScheduleDetailsStateType;
+  COMPLETED_APPOINTMENT: {
+    schedules: Schedule[],
+    pagination: pagination
+  },
   APPOINTMENT_ID: string;
 }
 

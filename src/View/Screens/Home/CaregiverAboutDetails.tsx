@@ -37,7 +37,7 @@ import { setTheCaregiverDetails } from '../../../Model/Client/dashboardSlice';
 import PatientDetailsSkeleton from '../../../Model/Skeleton/PatientDetailsSkeleton';
 import BlurWrapper from '../../../Adapter/Blur/BlurWrapper';
 import { ProfileDetailsListCard } from '../../Components/ProfileDetailsListCard';
-import { capitalizeFirstLetter } from '../../../Utils/utilsMethods';
+import { capitalizeFirstLetter, getLanguageName } from '../../../Utils/utilsMethods';
 
 const CaregiverAboutDetails = () => {
   const { hp, wp } = useResponsive();
@@ -315,12 +315,46 @@ const CaregiverAboutDetails = () => {
               color={Colors.secondary_006}
             />
             <BlankSpace height={hp(1)} />
-            <CustomText
-              text={'Home Health Aide'}
-              fontSize={textSize.small_3x}
-              fontFamily={FontsVariant.FigtreeRegular}
-              color={Colors.secondary_006}
-            />
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: wp(2) }}>
+              {profile?.services?.map((service: { name: string }, index: number) => (
+                <View
+                  key={index}
+                  style={{
+                    backgroundColor: Colors.secondary_026,
+                    borderWidth: wp(0.4),
+                    borderColor: Colors.secondary_027,
+                    borderRadius: wp(5),
+                    paddingHorizontal: wp(4),
+                    paddingVertical: hp(0.8),
+                    marginBottom: hp(1),
+                  }}>
+                  <CustomText
+                    text={service?.name || ''}
+                    fontSize={textSize.small_3x}
+                    fontFamily={FontsVariant.FigtreeRegular}
+                    color={Colors.secondary_006}
+                  />
+                </View>
+              ))}
+              {(!profile?.services || profile?.services?.length === 0) && (
+                <View
+                  style={{
+                    backgroundColor: Colors.secondary_026,
+                    borderWidth: wp(0.4),
+                    borderColor: Colors.secondary_027,
+                    borderRadius: wp(5),
+                    paddingHorizontal: wp(4),
+                    paddingVertical: hp(0.8),
+                  }}>
+                  <CustomText
+                    text="No services available"
+                    fontSize={textSize.small_3x}
+                    fontFamily={FontsVariant.FigtreeRegular}
+                    color={Colors.secondary_006}
+                  />
+                </View>
+              )}
+            </View>
             <BlankSpace height={hp(2)} />
           </View>
         </View>
@@ -343,7 +377,7 @@ const CaregiverAboutDetails = () => {
           />
           <BlankSpace height={hp(1)} />
           <CustomText
-            text="It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout."
+            text={user?.user_description || ''}
             fontSize={textSize.small_3x}
             fontFamily={FontsVariant.FigtreeRegular}
             color={Colors.secondary_004}
@@ -363,9 +397,9 @@ const CaregiverAboutDetails = () => {
               details={user ? `${user.address ?? ""}, ${user.city ?? ""}, ${user.country ?? ""}` : ""}
 
             />
-            {user?.language != null || user?.language != "" && <ProfileDetailsListCard
+            {user?.language !== null && user?.language !== "" && <ProfileDetailsListCard
               heading={'Language'}
-              details={`${user?.language}`}
+              details={getLanguageName(user?.language)}
             />}
           </View>
           <BlankSpace height={hp(2)} />

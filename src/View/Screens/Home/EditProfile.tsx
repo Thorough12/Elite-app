@@ -34,6 +34,7 @@ import {
 import {
   extractServicesByIds,
   formatDateOfBirth,
+  isCaregiver,
   parseDateString,
   validateDateOfBirth,
 } from '../../../Utils/utilsMethods';
@@ -91,10 +92,10 @@ const EditProfile = () => {
     country: overrides?.country || '',
     user_description: overrides?.about || '',
     services: extracId(overrides.services) || []
-    
+
   });
 
-  const extracId = (item:any) => {
+  const extracId = (item: any) => {
     if (!Array.isArray(item) || item.length === 0) return [];
     return item.map(x => x.id);
   }
@@ -190,7 +191,7 @@ const EditProfile = () => {
     return <CommonHeader title={'Edit Details'} isBack={true} />;
   };
 
-  console.log('values..........',values)
+  console.log('values..........', values)
 
   const renderInputFields = () => {
     return (
@@ -368,7 +369,7 @@ const EditProfile = () => {
           multiline
         />
 
-        <CustomDropdown
+        {isCaregiver(userDetails?.role) && <CustomDropdown
           dropdownPosition={'top'}
           label={'Services'}
           data={service}
@@ -377,7 +378,7 @@ const EditProfile = () => {
           placeholder={'Select your service'}
           leftIcon={images.person}
           multiSelector
-        />
+        />}
         {/* <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}

@@ -39,33 +39,33 @@ const AssesmentUpcomming = () => {
   }
 
   //Handel the refresh state change
-  useEffect(() => {
-    if (!isFetchingUpcomingAppointments && isRefreshing) {
-      setIsRefreshing(false);
-    }
-  }, [isFetchingUpcomingAppointments, isRefreshing]);
+  // useEffect(() => {
+  //   if (!isFetchingUpcomingAppointments && isRefreshing) {
+  //     setIsRefreshing(false);
+  //   }
+  // }, [isFetchingUpcomingAppointments, isRefreshing]);
 
   console.log('upcomingAppointment', upcomingAppointment)
   return (
     <View style={{ flex: 1, width: '100%', height: '100%' }}>
       <CustomPaginatedFlatList
-        data={upComingAppointmentSchedule}
+        data={[1,2]}
         renderItem={({ item }: { item: Schedule }) => (
           <View style={{ alignItems: 'center', width: '100%' }}>
-            <AssesmentComp title={'Fall Risk Assessment'} />
-            <BlankSpace height={hp(1.5)} />
+            <AssesmentComp title={'Fall Risk Assessment'}/>
+            <BlankSpace height={hp(1)} />
           </View>
         )}
-        isLoading={isFetchingUpcomingAppointments && !isRefreshing}
-        isRefreshing={isRefreshing}
-        onRefresh={handelRefresh}
-        onEndReached={() => {
-          if (isFetchingUpcomingAppointments) return;
-          if (currentPage > paginationForUpcomingAppointment.total_pages) {
-            return;
-          }
-          fetchUpcomingAppointments({ page: currentPage + 1, limit: 5 })
-        }}
+        // isLoading={isFetchingUpcomingAppointments && !isRefreshing}
+        // isRefreshing={isRefreshing}
+        // onRefresh={handelRefresh}
+        // onEndReached={() => {
+        //   if (isFetchingUpcomingAppointments) return;
+        //   if (currentPage > paginationForUpcomingAppointment.total_pages) {
+        //     return;
+        //   }
+        //   fetchUpcomingAppointments({ page: currentPage + 1, limit: 5 })
+        // }}
       />
     </View>
 

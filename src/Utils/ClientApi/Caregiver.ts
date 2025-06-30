@@ -15,14 +15,18 @@ export const useGetCaregiver = (accessToken: string) => {
         isPending: isFetchingCaregiver,
     } = useMutation({
         mutationKey: [END_POINTS.CAREGIVER],
-        mutationFn: async ({ page, limit,name  }: { page: number; limit?: number,name:string }): Promise<any> => {
+        mutationFn: async ({ page, limit,name,service_id  }: { page: number; limit?: number,name:string,service_id:string }): Promise<any> => {
             currentPage.current = page
+
+
             const queryParams = {
                 ...(name !== '' && { name: name }),
+                ...(service_id !== '' && { service_id: service_id }),
                 page: page,
                 page_size: limit,
             };
 
+            console.log('queryParams',queryParams)
             return await apiServices.getCall(
                 END_POINTS.CAREGIVER,
                 queryParams,

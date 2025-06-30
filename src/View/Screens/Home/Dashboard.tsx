@@ -35,7 +35,7 @@ import { useGetCaregiver, useGetScheduleCaregiver } from '../../../Utils/ClientA
 import { CaregiverCardForClient } from '../../Components/CaregiverCardForClient';
 import { CaregiverProfile } from '../../../Types/ClientTypes';
 import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
-import { setTheCaregiverId } from '../../../Model/Client/dashboardSlice';
+import { setCarePlanDetails, setTheCaregiverId } from '../../../Model/Client/dashboardSlice';
 import CaregiverCardSkeleton from '../../../Model/Skeleton/CaregiverCardSkeleton';
 import LinearGradientWrapper from '../../../Utils/LinearGradientWrapper';
 import DashboardScreenSkeleton from '../../../Model/Skeleton/DashboardScreenSkeleton';
@@ -324,7 +324,27 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
           />
           {/* {careServiceList?.length > 8 &&  */}
           <TouchableOpacity
-            onPress={() => navigation.navigate(Screens.CategoryListing)}
+            onPress={() => {
+              dispatch(setCarePlanDetails({
+                id: '',
+                care_plan_type: '',
+                care_plan_duration: '',
+                care_plan_frequency: '',
+                care_plan_note: '',
+                care_plan_status: '',
+                is_monday: '',
+                is_tuesday: '',
+                is_wednesday: '',
+                is_thursday: '',
+                is_friday: '',
+                is_saturday: '',
+                is_sunday: '',
+                service_id: '',
+                service_name: '',
+                service_logo: '',
+                user: ''
+              }))
+              navigation.navigate(Screens.CategoryListing)}}
             style={{ flexDirection: 'row' }}>
             <CustomText
               text={'View all'}
@@ -359,7 +379,27 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
           />
           {/* {caregiversList?.length > 3 &&  */}
           <TouchableOpacity
-            onPress={() => navigation.navigate(Screens.CaregiverListing)}
+            onPress={() => {
+              dispatch(setCarePlanDetails({
+                id: '',
+                care_plan_type: '',
+                care_plan_duration: '',
+                care_plan_frequency: '',
+                care_plan_note: '',
+                care_plan_status: '',
+                is_monday: '',
+                is_tuesday: '',
+                is_wednesday: '',
+                is_thursday: '',
+                is_friday: '',
+                is_saturday: '',
+                is_sunday: '',
+                service_id: '',
+                service_name: '',
+                service_logo: '',
+                user: ''
+              }))
+              navigation.navigate(Screens.CaregiverListing)}}
             style={{ flexDirection: 'row' }}>
             <CustomText
               text={'View all'}
@@ -380,7 +420,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
         <BlankSpace height={hp(3)} />
 
 
-        {caregiversList?.map((item: CaregiverProfile) => (
+        {caregiversList?.slice(0, 3)?.map((item: CaregiverProfile) => (
           <CaregiverCardForClient
             key={item?.others?.profile_id}
             onPress={() => {

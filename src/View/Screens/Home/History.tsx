@@ -21,7 +21,7 @@ const History = () => {
 
   const styles = StyleSheet.create({
     tabContainer: {
-      marginTop: hp(4),
+      marginTop: hp(1),
       flexDirection: 'row',
       backgroundColor: '#F4EEFD',
       borderColor: Colors.secondary_043,
@@ -58,6 +58,7 @@ const History = () => {
     },
     contentContainer: {
       paddingHorizontal: wp(5),
+      flex:1
       //   marginTop: hp(5),
     },
   });
@@ -124,9 +125,8 @@ const History = () => {
   };
 
   return (
-    <View>
+    <View style={{flex:1}}>
       {renderHeader()}
-      <BlankSpace height={hp(1.5)} />
       {renderTopTab()}
       <View style={styles.contentContainer}>{renderContent()}</View>
     </View>

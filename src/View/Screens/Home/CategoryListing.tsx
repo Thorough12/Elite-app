@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
 import React, { useEffect, useState, useRef } from 'react';
 import { useResponsive } from '../../../Controller/Styles/useResponsive';
 // import {useColor} from '../../../Model/Color/useColor';
@@ -22,16 +22,19 @@ import { images } from '../../../Utils/ImagePath';
 import { CustomText } from '../../Components/CustomText';
 import { textSize } from '../../../Utils/textSize';
 import { FontsVariant } from '../../../Utils/fontsVariant';
+import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import { setCarePlanDetails } from '../../../Model/Client/dashboardSlice';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.CategoryListing>;
 const CategoryListing = ({ navigation }: Props): JSX.Element => {
   const { wp, hp } = useResponsive();
   const { getSize } = useSize();
   const Colors = useColor();
+  const dispatch = useAppDispatch();
   //Redux
   const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
   const carePlans = useAppSelector((state) => state.DashboardSlice.CARE_PLAN);
-
+  const carePlansDetails = useAppSelector((state) => state.DashboardSlice.CAREPLAN_DETAILS);
   //Api hooks
   const { fetchServices, isFetchingService, currentPageNumber: currentPageOfTheServices } = useGetServices(access_token);
 
@@ -52,7 +55,7 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
       isFirstRender.current = false;
       return;
     }
-    fetchServices({ page: 1, limit: 10, care_plan: debouncedSearchText });
+    fetchServices({ page: 1, limit: 10, service: debouncedSearchText || '' });
   }, [debouncedSearchText]);
 
   // Pagination helpers
@@ -62,7 +65,7 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
   // Handlers
   const handleRefresh = () => {
     setIsRefreshing(true);
-    fetchServices({ page: 1, limit: 10, care_plan: '' });
+    fetchServices({ page: 1, limit: 10, service: '' });
   };
 
   useEffect(() => {
@@ -74,7 +77,7 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
   const handleEndReached = () => {
     if (!isFetchingMore && hasMoreData && !isRefreshing && !isFetchingService) {
       setIsFetchingMore(true);
-      fetchServices({ page: nextPage, limit: 10, care_plan: searchText });
+      fetchServices({ page: nextPage, limit: 10, service: searchText || '' });
       setIsFetchingMore(false);
     }
   };
@@ -106,9 +109,8 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
             height={hp(6.9)}
             width={wp(90)}
             title={'Continue'}
-            // onPress={() => navigation.navigate(Screens.CaregiverListing)}
+            onPress={() => navigation.navigate(Screens.CaregiverListing)}
             variant={ButtonVariant.defaultBackground}
-            onPress={() => { }}
             isButtonDisabled={false}
           />
         </View>
@@ -124,8 +126,6 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
       marginTop: hp(3.5),
     },
     imageContainer: {
-      width: wp(27),
-      height: wp(30),
       borderRadius: wp(6),
       borderWidth: wp(0.2),
       borderBottomColor: Colors.secondary_013,
@@ -135,6 +135,22 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
       alignItems: 'center',
       shadowColor: Colors.default_001,
       elevation: 6,
+      overflow:'hidden'
+    },
+    selectedItem: {
+      backgroundColor: Colors.default_001,
+      borderWidth: wp(0.5),
+      borderColor: Colors.default_001,
+      borderRadius: wp(6),
+      shadowColor: Colors.default_001,
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.2,
+      shadowRadius: 4,
+      // elevation: 8,
+      transform: [{ scale: 1.05 }],
+    },
+    selectedText: {
+      color: Colors.secondary_001,
     },
   });
 
@@ -142,38 +158,66 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
     <Defaultbackground isFullWidthEnabled={true}>
       {renderHeader()}
       <View style={{ flex: 1, width: '100%' }}>
-      <CustomPaginatedFlatList
-        showsVerticalScrollIndicator={false}
-        numColumns={3}
-        data={careServiceList || []}
-        renderItem={({ item }: { item: any }) => (
-          <View style={{ paddingHorizontal: wp(0.2) }}>
-            <View style={styles.itemContainer}>
-              <View style={styles.imageContainer}>
-                <CustomImage
-                  source={images.homedoctor}
-                  height={wp(8)}
-                  width={wp(8)}
-                  resizeMode="contain"
-                />
-                <BlankSpace height={hp(1)} />
-                <CustomText
-                  text={item.care_plan}
-                  fontSize={textSize.small_2xl}
-                  fontFamily={FontsVariant.FigtreeMedium}
-                  color={Colors.secondary_014}
-                  style={{ textAlign: 'center' }}
-                />
-              </View>
-            </View>
-          </View>
-        )}
-        isLoading={isFetchingService && !isRefreshing}
-        isRefreshing={isRefreshing}
-        isPaginating={isFetchingMore}
-        onRefresh={handleRefresh}
-        onEndReached={handleEndReached}
-      />
+        <CustomPaginatedFlatList
+          showsVerticalScrollIndicator={false}
+          numColumns={3}
+          data={careServiceList || []}
+          renderItem={({ item }: { item: any }) => {
+
+            const isSelected = item?.service_id == carePlansDetails?.service_id;
+            return (
+
+              <TouchableOpacity
+                onPress={() => {
+                  dispatch(setCarePlanDetails(item))
+                }}
+                style={{ paddingHorizontal: wp(0.2) }}>
+                <View style={[styles.itemContainer]}>
+                  <View style={[styles.imageContainer]}>
+                    <View
+                      style={[
+                        {
+                          width: wp(27),
+                          height: wp(30),
+                          backgroundColor: isSelected ? Colors.default_001 : Colors.secondary_001,
+                          justifyContent: 'center',
+                          alignItems: 'center',
+                        },
+                        isSelected && styles.selectedItem,
+                      ]}
+                    >
+                      <Image
+                        source={
+                          item?.service_logo && item?.service_logo !== ''
+                            ? { uri: item?.service_logo }
+                            : images.defultPlaceholder
+                        }
+                        height={wp(8)}
+                        width={wp(8)}
+                        resizeMode="contain"
+                        tintColor={isSelected ? Colors.secondary_001: ''}
+                      />
+                      <BlankSpace height={hp(1)} />
+                      <CustomText
+                        text={item.service_name}
+                        fontSize={textSize.small_2xl}
+                        fontFamily={FontsVariant.FigtreeMedium}
+                        color={isSelected ? Colors.secondary_001 : Colors.secondary_014}
+                        style={[{paddingHorizontal:5},
+                          isSelected ? [ { textAlign: 'center' }, styles.selectedText ] : { textAlign: 'center' }]}
+                      />
+                    </View>
+                  </View>
+                </View>
+              </TouchableOpacity>
+            )
+          }}
+          isLoading={isFetchingService && !isRefreshing}
+          isRefreshing={isRefreshing}
+          isPaginating={isFetchingMore}
+          onRefresh={handleRefresh}
+          onEndReached={handleEndReached}
+        />
       </View>
       {renderButton()}
     </Defaultbackground>

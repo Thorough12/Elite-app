@@ -218,3 +218,8 @@ export const capitalizeFirstLetter = (text: string): string => {
   return text?.charAt(0)?.toUpperCase() + text?.slice(1)?.toLowerCase();
 };
 
+export const getLanguageName = (languageCode: string): string => {
+  const language = LanguageSelectionData.find(lang => lang.value === languageCode);
+  return language?.language || "";
+};
+

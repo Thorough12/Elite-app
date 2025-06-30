@@ -11,7 +11,7 @@ import {
 import { setCertificates, setUser } from '../Model/Auth/authSlice';
 import { ScheduleResponse } from '../Types/AppointmentSchedule';
 import { errorTypes } from '../Types/types';
-import { addNewAppointment, addOngoingAppointment, addUpcomingAppointment, setNewAppointment, setOngoingAppointment, setUpcomingAppointment } from '../Model/Appointment/appointmentSlice';
+import { addCompleteAppointment, addNewAppointment, addOngoingAppointment, addUpcomingAppointment, setCompleteAppointment, setNewAppointment, setOngoingAppointment, setUpcomingAppointment } from '../Model/Appointment/appointmentSlice';
 import { useRef } from 'react';
 import { RescheduleRequest } from '../Types/Schedule';
 import { setServices } from '../Model/MasterData/MasterDataSlice';
@@ -146,6 +146,52 @@ export const useUpcomingAppointments = (accessToken: string) => {
 };
 
 
+export const useCompleteAppointments = (accessToken: string) => {
+  const dispatch = useDispatch();
+  const currentPage = useRef(1); // tracks the latest page fetched
+
+  const {
+    mutate: fetchCompleteAppointments,
+    isPending: isFetchingCompleteAppointments,
+  } = useMutation({
+    mutationKey: [END_POINTS.FINISHED_APPOINTMENT],
+    mutationFn: async ({ page, limit }: { page: number; limit?: number }): Promise<ScheduleResponse> => {
+      currentPage.current = page; // store current page
+      const queryParams = {
+        page: page,
+        page_size: limit,
+      };
+
+      colorLog.green(queryParams);
+
+      return await apiServices.getCall(
+        END_POINTS.FINISHED_APPOINTMENT,
+        queryParams,
+        {
+          Authorization: `Bearer ${accessToken}`,
+        }
+      );
+    },
+    onSuccess: (data: ScheduleResponse) => {
+      colorLog.green(data?.data);
+
+      if (data?.data?.pagination?.total_pages < currentPage.current) {
+        return;
+      }
+
+      if (data?.data?.pagination?.page > 1) {
+        dispatch(addCompleteAppointment(data?.data)); // set into redux
+      } else {
+        dispatch(setCompleteAppointment(data?.data)); // set into redux
+      }
+    },
+    onError: (error: errorTypes) => {
+      console.error('Complete appointment fetch failed', error);
+    },
+  });
+
+  return { fetchCompleteAppointments, isFetchingCompleteAppointments, currentPage: currentPage.current, };
+};
 
 export const useScheduleAcceptOrRejectAPI = (accessToken: string) => {
   const {

@@ -1,33 +1,61 @@
-import {FlatList, StyleSheet, Text, View} from 'react-native';
-import React from 'react';
-import {useColor} from '../../../Model/Color/useColor';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useSize} from '../../../Utils/useSize';
-import {PastAppointmentData} from '../../Components/Const';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {CustomText} from '../../Components/CustomText';
-import {CustomImage} from '../../Components/CustomImage';
-import {images} from '../../../Utils/ImagePath';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { useColor } from '../../../Model/Color/useColor';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useSize } from '../../../Utils/useSize';
+import { PastAppointmentData } from '../../Components/Const';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { CustomText } from '../../Components/CustomText';
+import { CustomImage } from '../../Components/CustomImage';
+import { images } from '../../../Utils/ImagePath';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { useCompleteAppointments } from '../../../Utils/apiCommonMethods';
+import { CustomPaginatedFlatList } from '../../Components/CustomPaginatedFlatList';
+import { Schedule } from '../../../Types/AppointmentSchedule';
 
 const Past = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {getSize} = useSize();
 
-  const styles = StyleSheet.create({});
+  //Redux State
+  const completedAppointment = useAppSelector((state) => state.AppointmentSlice.COMPLETED_APPOINTMENT);
+  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
 
+  const { schedules: completedAppointmentSchedule, pagination: paginationForCompletedAppointment } = completedAppointment
+
+  //API Call hooks
+  const { fetchCompleteAppointments, isFetchingCompleteAppointments, currentPage } = useCompleteAppointments(access_token);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  //Call the api at the initial
+  useEffect(() => {
+    fetchCompleteAppointments({ page: 1, limit: 5 })
+  }, [])
+
+  //Handle the refresh
+  const handleRefresh = () => {
+    setIsRefreshing(true)
+    fetchCompleteAppointments({ page: 1, limit: 5 })
+  }
+
+  //  Handle the refresh state change
+  useEffect(() => {
+    if (!isFetchingCompleteAppointments && isRefreshing) {
+      setIsRefreshing(false);
+    }
+  }, [isFetchingCompleteAppointments, isRefreshing]);
   return (
-    <View>
-      <FlatList
+    <View style={{ flex: 1, width: '100%', height: '100%' }}>
+      <CustomPaginatedFlatList
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{paddingBottom: hp(45)}}
-        data={PastAppointmentData}
-        renderItem={({item}) => {
+        contentContainerStyle={{ paddingBottom: hp(45) }}
+        // data={PastAppointmentData}
+        data={completedAppointmentSchedule}
+        renderItem={({ item }: { item: Schedule }) => {
           return (
             <>
-            {/* <CustomText text={'Recent Complete Service'}/> */}
               <View
                 style={{
                   width: wp(90),
@@ -38,13 +66,13 @@ const Past = () => {
                   borderWidth: wp(0.1),
                   borderColor: Colors.default_001,
                 }}>
-                {(item.isCompleted || item.isCancel) && (
+                {(item?.status === 'Finished' || item?.status === 'Canceled') && (
                   <View
                     style={{
                       position: 'absolute',
                       top: 0,
                       right: 0,
-                      backgroundColor: item.isCompleted ? '#4CAF50' : '#F44336',
+                      backgroundColor: item?.status === 'Finished' ? '#4CAF50' : '#F44336',
                       paddingHorizontal: wp(4),
                       paddingVertical: hp(0.5),
                       borderTopRightRadius: wp(5),
@@ -52,7 +80,7 @@ const Past = () => {
                       zIndex: 1,
                     }}>
                     <CustomText
-                      text={item.isCompleted ? 'Completed' : 'Cancel'}
+                      text={item?.status === 'Finished' ? 'Completed' : 'Cancel'}
                       fontFamily={FontsVariant.FigtreeSemiBold}
                       fontSize={textSize.small_2x}
                       color={'white'}
@@ -60,7 +88,7 @@ const Past = () => {
                   </View>
                 )}
 
-                <View style={{flexDirection: 'row'}}>
+                <View style={{ flexDirection: 'row' }}>
                   <View
                     style={{
                       borderRadius: wp(50),
@@ -72,20 +100,24 @@ const Past = () => {
                       justifyContent: 'center',
                     }}>
                     <CustomImage
-                      source={item.icon}
-                      resizeMode="contain"
-                      height={wp(9)}
-                      width={wp(9)}
-                      style={{borderRadius: wp(50)}}
+                       source={
+                        item?.caregiver_photo != ''
+                          ? { uri: item?.caregiver_photo }
+                          : images.emptyProfile
+                      }
+                      resizeMode="cover"
+                      height={wp(12)}
+                      width={wp(12)}
+                      style={{ borderRadius: wp(12)/2 }}
                     />
                   </View>
                   <BlankSpace width={wp(3)} />
                   <CustomText
-                    text={item.name}
+                    text={item.caregiver_name}
                     fontFamily={FontsVariant.FigtreeSemiBold}
                     fontSize={textSize.small_4x}
                     color={Colors.secondary_003}
-                    style={{marginTop: hp(2)}}
+                    style={{ marginTop: hp(2) }}
                   />
                 </View>
                 <CustomText
@@ -93,10 +125,10 @@ const Past = () => {
                   fontFamily={FontsVariant.FigtreeRegular}
                   fontSize={textSize.small_2xl}
                   color={Colors.secondary_003}
-                  style={{bottom: hp(2), marginLeft: wp(18)}}
+                  style={{ bottom: hp(2), marginLeft: wp(18) }}
                 />
 
-                <View
+                {item?.schedule_days?.length > 0 && <View
                   style={{
                     width: wp(85),
                     alignSelf: 'center',
@@ -104,13 +136,13 @@ const Past = () => {
                     borderRadius: wp(4),
                     backgroundColor: '#F1EAFD',
                   }}>
-                  <View style={{flexDirection: 'row'}}>
+                  <View style={{ flexDirection: 'row' }}>
                     <CustomText
                       text={'Start Treatment'}
                       fontFamily={FontsVariant.FigtreeSemiBold}
                       fontSize={textSize.small_2x}
                       color={Colors.secondary_003}
-                      style={{paddingHorizontal: wp(5), marginTop: hp(2)}}
+                      style={{ paddingHorizontal: wp(5), marginTop: hp(2) }}
                     />
                     <BlankSpace width={wp(5)} />
                     <CustomText
@@ -118,26 +150,26 @@ const Past = () => {
                       fontFamily={FontsVariant.FigtreeSemiBold}
                       fontSize={textSize.small_2x}
                       color={Colors.secondary_003}
-                      style={{paddingHorizontal: wp(10), marginTop: hp(2)}}
+                      style={{ paddingHorizontal: wp(10), marginTop: hp(2) }}
                     />
                   </View>
                   <BlankSpace height={hp(2)} />
-                  <View style={{flexDirection: 'row'}}>
+                  <View style={{ flexDirection: 'row' }}>
                     <CustomImage
                       source={images.whitecalender}
                       tintColor={Colors.default_001}
                       resizeMode="contain"
                       height={wp(5.5)}
                       width={wp(5.5)}
-                      style={{marginLeft: wp(8), marginBottom: hp(2)}}
+                      style={{ marginLeft: wp(8), marginBottom: hp(2) }}
                     />
                     <BlankSpace width={wp(6)} />
                     <CustomText
-                      text={item.startdate}
+                      text={item?.schedule_days?.[0]?.date}
                       fontFamily={FontsVariant.FigtreeSemiBold}
                       fontSize={textSize.small_4x}
                       color={Colors.secondary_004}
-                      style={{bottom: hp(0.5)}}
+                      style={{ bottom: hp(0.5) }}
                     />
                     <View
                       style={{
@@ -154,20 +186,20 @@ const Past = () => {
                       resizeMode="contain"
                       height={wp(5.5)}
                       width={wp(5.5)}
-                      style={{marginBottom: hp(2), paddingHorizontal: wp(4)}}
+                      style={{ marginBottom: hp(2), paddingHorizontal: wp(4) }}
                     />
                     <BlankSpace width={wp(7)} />
                     <CustomText
-                      text={item.enddate}
+                        text={item?.schedule_days?.[1]?.date}
                       fontFamily={FontsVariant.FigtreeSemiBold}
                       fontSize={textSize.small_4x}
                       color={Colors.secondary_004}
-                      style={{bottom: hp(0.5), right: wp(7)}}
+                      style={{ bottom: hp(0.5), right: wp(7) }}
                     />
                   </View>
-                </View>
+                </View>}
                 <BlankSpace height={hp(1.5)} />
-                <View style={{flexDirection: 'row', paddingHorizontal: wp(5)}}>
+                <View style={{ flexDirection: 'row', paddingHorizontal: wp(5) }}>
                   <CustomText
                     text={'Service Type: '}
                     fontFamily={FontsVariant.FigtreeRegular}
@@ -176,7 +208,7 @@ const Past = () => {
                   />
                   <BlankSpace width={wp(2)} />
                   <CustomText
-                    text={item.servicetype}
+                    text={item.service_type}
                     fontFamily={FontsVariant.FigtreeSemiBold}
                     fontSize={textSize.small_4x}
                     color={Colors.secondary_003}
@@ -185,6 +217,17 @@ const Past = () => {
               </View>
             </>
           );
+        }}
+
+        isLoading={isFetchingCompleteAppointments && !isRefreshing}
+        isRefreshing={isRefreshing}
+        onRefresh={handleRefresh}
+        onEndReached={() => {
+          if (isFetchingCompleteAppointments) return;
+          if (currentPage > paginationForCompletedAppointment.total_pages) {
+            return;
+          }
+          fetchCompleteAppointments({ page: currentPage + 1, limit: 5 })
         }}
       />
     </View>

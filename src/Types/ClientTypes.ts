@@ -29,6 +29,11 @@ export interface CareServices {
     role: string;
     others: CaregiverOthers;
     profile_picture:string
+    services:{
+      id:string
+      logo:string
+      name:string
+    }[]
   }
 
 
@@ -55,6 +60,7 @@ export interface CareServices {
     language: string;
     date_of_birth: string;
     gender: string;
+    user_description:string
   }
   
   export interface Profile {

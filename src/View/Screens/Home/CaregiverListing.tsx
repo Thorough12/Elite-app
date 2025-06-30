@@ -21,9 +21,10 @@ import { setTheCaregiverId } from '../../../Model/Client/dashboardSlice';
 import { CareGiverData, CaregiverProfile } from '../../../Types/ClientTypes';
 import { Screens } from '../../../Adapter/Navigation/screenTypes';
 import { useNavigation } from '@react-navigation/native';
-import { NavigationTypes } from '../../../Types/CommonTypes';
+import { CarePlan, NavigationTypes } from '../../../Types/CommonTypes';
 import { useDebounce } from '../../../Utils/useDebouunc';
 import { useGetCaregiver } from '../../../Utils/ClientApi/Caregiver';
+import { colorLog } from '../../../Utils/colorLog';
 
 const CaregiverListing = () => {
   const { wp, hp } = useResponsive();
@@ -32,15 +33,19 @@ const CaregiverListing = () => {
   const dispatch = useAppDispatch();
   const navigation = useNavigation<NavigationTypes>()
 
-  const [SelectedValue, setSelectedValue] = useState<number | null>(null);
-  const [searchText, setSearchText] = useState('');
-  const [isRefreshing, setIsRefreshing] = useState(false);
-  const [isFetchingMore, setIsFetchingMore] = useState(false);
+ 
  
 //Redux
   const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
   const caregiverData = useAppSelector((state) => state.DashboardSlice.CAREGIVER);
   const carePlans = useAppSelector((state) => state.DashboardSlice.CARE_PLAN);
+  const carePlansDetails = useAppSelector((state) => state.DashboardSlice.CAREPLAN_DETAILS);
+
+//usestate
+  const [SelectedValue, setSelectedValue] = useState<CarePlan | null>(carePlansDetails || {service_name:'All',service_id:1});
+  const [searchText, setSearchText] = useState('');
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [isFetchingMore, setIsFetchingMore] = useState(false);
 
 //De-structure
   const { caregivers: caregiversList, pagination: paginationOfCaregiver } = caregiverData
@@ -50,15 +55,24 @@ const CaregiverListing = () => {
   const { handleScroll, getAnimatedStyle } = useScrollVisibility();
   const debouncedSearchText = useDebounce(searchText, 500);
 
+
+  const getCaregiverParams = (page = 1) => ({
+    page,
+    limit: 10,
+    name: debouncedSearchText,
+    service_id: SelectedValue?.service_name === 'All' ? '' : (SelectedValue?.service_id || ''),
+  });
+
   const isFirstRender = useRef(true);
   
   useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false;
-      return;
-    }
-    fetchCaregiver({ page: 1, limit: 10, name: debouncedSearchText });
-  }, [debouncedSearchText]);
+    colorLog.green('call the use effect.........')
+    // if (isFirstRender.current) {
+    //   isFirstRender.current = false;
+    //   return;
+    // }
+    fetchCaregiver(getCaregiverParams());
+  }, [debouncedSearchText, SelectedValue,carePlansDetails]);
 
   useEffect(() => {
     if (!isFetchingCaregiver && isRefreshing) {
@@ -73,16 +87,20 @@ const CaregiverListing = () => {
   // Handlers
   const handleRefresh = () => {
     setIsRefreshing(true);
-    fetchCaregiver({ page: 1, limit: 10, name: '' });
+    fetchCaregiver(getCaregiverParams(1));
   };
 
   const handleEndReached = () => {
     if (!isFetchingMore && hasMoreData && !isRefreshing && !isFetchingCaregiver) {
       setIsFetchingMore(true);
-      fetchCaregiver({ page: nextPage, limit: 10, name: searchText });
+      fetchCaregiver(getCaregiverParams(nextPage));
       setIsFetchingMore(false);
     }
   };
+
+ 
+ 
+
   const renderHeader = () => {
     return (
       <>
@@ -102,14 +120,15 @@ const CaregiverListing = () => {
         <View style={{ height: hp(6),marginLeft:wp(1) }}>
           <FlatList
             showsHorizontalScrollIndicator={false}
-            data={[{service_name:'All',id:1},...carePlans?.careplans]}
+            data={[{service_name:'All',service_id:1},...carePlans?.careplans]}
             horizontal
             renderItem={({ item, index }) => {
-              const isSelected = SelectedValue === item.id;
+              const isSelected = SelectedValue?.service_id === item?.service_id;
+
               return (
                 <>
                   <TouchableOpacity
-                    onPress={() => setSelectedValue(item.id)}
+                    onPress={() => setSelectedValue(item)}
                     style={{
                       marginLeft: wp(3),
                       borderWidth: wp(0.3),
