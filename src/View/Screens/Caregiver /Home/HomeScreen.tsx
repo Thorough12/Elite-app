@@ -48,8 +48,8 @@ export const HomeScreen = () => {
   const upcomingAppointment = useAppSelector((state) => state.AppointmentSlice.UPCOMING_APPOINTMENT);
   const certificates = useAppSelector((state) => state.AuthSlice.CERTIFICATES);
 
-  const {schedules:upComingAppointmentSchedule,pagination:paginationForUpcomingAppointment} = upcomingAppointment
-  const {schedules:pendingAppointmentSchedule,pagination:paginationForPendingAppointment} = pendingAppointment
+  const { schedules: upComingAppointmentSchedule, pagination: paginationForUpcomingAppointment } = upcomingAppointment
+  const { schedules: pendingAppointmentSchedule, pagination: paginationForPendingAppointment } = pendingAppointment
 
 
   const { fetchPendingAppointments, isFetchingPendingAppointments } = usePendingAppointments(access_token);
@@ -198,7 +198,7 @@ export const HomeScreen = () => {
   return (
     <View style={{ flex: 1 }}>
       <Defaultbackground>
-        <BlankSpace height={Platform.OS === 'ios' ? hp(3.5) : hp(0)} />
+        {/* <BlankSpace height={Platform.OS === 'ios' ? hp(3.5) : hp(0)} /> */}
         {renderHeader()}
         <BlankSpace height={hp(2)} />
         <ScrollView
