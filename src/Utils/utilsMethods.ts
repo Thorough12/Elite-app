@@ -11,6 +11,10 @@ import moment from 'moment';
 import { ScheduleDaysMap } from '../Types/Schedule';
 import { ScheduleDay } from '../Types/AppointmentSchedule';
 import { CarePlan } from '../Types/CommonTypes';
+import { Platform } from 'react-native';
+import { getMessaging } from '@react-native-firebase/messaging';
+import { apiServices } from '../Adapter/Axios/axiosService';
+import { END_POINTS } from './constants';
 
 // Function to check if the year is a leap year
 const isLeapYear = (year: number) => {
@@ -221,5 +225,40 @@ export const capitalizeFirstLetter = (text: string): string => {
 export const getLanguageName = (languageCode: string): string => {
   const language = LanguageSelectionData.find(lang => lang.value === languageCode);
   return language?.language || "";
+};
+
+
+export const getAndSetFcmToken = async (accessToken?: string) => {
+  try {
+    const messaging = getMessaging();
+    // get permission, I'm using notify for local notifications
+
+    if (Platform.OS === 'ios') {
+      await messaging.registerDeviceForRemoteMessages();
+    }
+
+    const token = await messaging.getToken();
+    console.log(`FCM token ${Platform.OS}`, token);
+    if (token) {
+      try {
+        await apiServices.postCall(
+          END_POINTS.SEND_FCM,
+          {
+            token: token,
+          },
+          {},
+          {
+            Authorization: `Bearer ${accessToken}`,
+          },
+        );
+        console.log('FCM token registered successfully');
+      } catch (error) {
+        console.log('Error registering FCM token:', error);
+      }
+    }
+  } catch (error) {
+    console.error('Failed to get FCM token:', error);
+    return null;
+  }
 };
 

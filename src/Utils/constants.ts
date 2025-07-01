@@ -32,6 +32,9 @@ export const END_POINTS = {
 
 
 
+
+
+
   // Training Video API EndPoint
   ALL_COURSES: '/agency/courses-all',
   SEARCH_COURSES: '/agency/search-courses',
@@ -55,7 +58,9 @@ export const END_POINTS = {
 
 
   //MasterData
-  GET_SERVICES:'/agency/service-list'
+  GET_SERVICES:'/agency/service-list',
+
+  SEND_FCM:'/core/fcm-token'
 
 };
 

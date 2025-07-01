@@ -1,150 +1,256 @@
 import {
   FlatList,
-  StyleSheet,
+  StatusBar,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
-import React from 'react';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {useSize} from '../../../Utils/useSize';
-import {useColor} from '../../../Model/Color/useColor';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { useSize } from '../../../Utils/useSize';
+import { useColor } from '../../../Model/Color/useColor';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
 import Background from '../../Components/Background';
 import CommonHeader from '../../Components/CommonHeader';
-import {ChatData} from '../../Components/Const';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {CustomText} from '../../Components/CustomText';
-import {CustomImage} from '../../Components/CustomImage';
-import {images} from '../../../Utils/ImagePath';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { CustomText } from '../../Components/CustomText';
+import { CustomImage } from '../../Components/CustomImage';
+import { images } from '../../../Utils/ImagePath';
 import ChatBackground from '../../Components/ChatBackground';
+import firestore from '@react-native-firebase/firestore';
+import { permission } from '../../../Utils/Permissions';
+import { launchImageLibrary } from 'react-native-image-picker';
+import { pick, saveDocuments } from '@react-native-documents/picker';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Chat>;
-const Chat = ({navigation}: Props): JSX.Element => {
-  const {wp, hp} = useResponsive();
-  const Colors = useColor();
-  const {getSize} = useSize();
 
-  const styles = StyleSheet.create({});
+const Chat = ({ navigation }: Props): JSX.Element => {
+  const { wp, hp } = useResponsive();
+  const Colors = useColor();
+
+  const [messages, setMessages] = useState<any[]>([]);
+  const [input, setInput] = useState('');
+  const flatListRef = useRef<FlatList>(null);
+  const [showAttachmentOptions, setShowAttachmentOptions] = useState(false);
+  const [selectedFile, setSelectedFile] = useState<any>(null);
+  // Dummy IDs - replace with your real logic
+  const chatRoomId = 'wfe3vzD4pCvxQyBrTLkC';
+  const userId = '1977f5c2-bfb6-4f6b-9213-353cff4758e8';
+  const adminId = '61fdca24-8364-4aa6-a1e2-bf4466355296';
+
+  useEffect(() => {
+    const unsubscribe = firestore()
+      .collection('chatRooms')
+      .doc(chatRoomId)
+      .collection('messages')
+      .orderBy('createdAt', 'desc')
+      .onSnapshot(snapshot => {
+        const fetchedMessages = snapshot.docs.map(doc => ({
+          id: doc.id,
+          ...doc.data(),
+        }));
+        console.log('fetchedMessages', fetchedMessages);
+        setMessages(fetchedMessages);
+      });
+
+    return () => unsubscribe();
+  }, []);
+
+  const sendMessage = async () => {
+    if (input.trim() === '') return;
+
+    const messageData = {
+      text: input,
+      createdAt: firestore.FieldValue.serverTimestamp(),
+      senderId: userId,
+      read: false,
+    };
+
+    const messageRef = firestore()
+      .collection('chatRooms')
+      .doc(chatRoomId)
+      .collection('messages')
+      .doc();
+
+    await messageRef.set(messageData);
+
+    // Update lastMessage field in chatRoom document
+    await firestore()
+      .collection('chatRooms')
+      .doc(chatRoomId)
+      .update({
+        lastMessage: {
+          ...messageData,
+          createdAt: new Date(),
+        },
+      });
+
+    setInput('');
+  };
+
+  // Placeholder handlers for selecting image and file
+  const handleSelectImage = () => {
+    setShowAttachmentOptions(false);
+    // TODO: Implement image picker logic
+    onImageGalleryClick()
+    console.log('Select Image');
+  };
+
+  const handleSelectFile = () => {
+    setShowAttachmentOptions(false);
+    // TODO: Implement file picker logic
+    handleFilePick()
+    console.log('Select File');
+  };
+
+
+  const onImageGalleryClick = useCallback(async () => {
+    const isGalleryPermitted = await permission.getGalleryPermission();
+
+    console.log('isGalleryPermitted', isGalleryPermitted);
+
+
+
+    if (!isGalleryPermitted) return;
+    setTimeout(() => {
+      const options = {
+        selectionLimit: 1,
+        mediaType: 'photo',
+        includeBase64: false,
+      };
+
+      launchImageLibrary(
+        {
+          selectionLimit: 1,
+          mediaType: 'photo',
+          includeBase64: false,
+          maxWidth: 2000,
+          maxHeight: 2000,
+          quality: 0.5,
+        },
+        res => {
+          if (res.didCancel) {
+            console.log('User cancelled');
+          } else if (res.errorCode) {
+            console.log('ImagePickerError: ', res.errorMessage);
+          } else {
+            console.log('onImageGalleryClick', options, res);
+            // doApiCall(res?.assets?.[0]);
+            setSelectedFile(res?.assets?.[0]);
+          }
+        },
+      );
+    }, 200);
+  }, []);
+
+
+  const handleFilePick = async () => {
+    console.log('handleFilePick');
+    try {
+      const [file] = await pick({
+        mode: 'import',
+        type: [
+          'com.adobe.pdf',
+          'com.microsoft.word.doc',
+          'org.openxmlformats.wordprocessingml.document',
+          'application/msword',
+          'application/pdf',
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+        ], // pdf, doc, docx
+      });
+
+      console.log('File', file)
+      setSelectedFile(file);
+
+    } catch (error: any) {
+      setSelectedFile(null);
+      console.warn('Document selection error:', error);
+    }
+  };
 
   const renderHeader = () => {
     return (
       <View>
-        <CommonHeader title={'Elite'} isBack={true} isThreedot={true} />
+        <CommonHeader title={'Elite'} isBack={true} isThreedot={false} />
       </View>
     );
   };
 
   const renderChat = () => {
     return (
-      <>
-        <FlatList
-          data={ChatData}
-          renderItem={({item}) => (
-            <View>
-              <View
-                style={{
-                  width: wp(100),
-                  alignItems: item?.isSender ? 'flex-end' : 'flex-start',
-                  // alignContent: 'flex-end',
-                  paddingHorizontal: wp(5),
-                }}>
-                <View style={{flexDirection: 'row'}}>
-                  <CustomImage
-                    source={item?.isSender ? images.staticuser4 : images.user}
-                    resizeMode="contain"
-                    height={item.isSender ? wp(10) : wp(8)}
-                    width={item.isSender ? wp(10) : wp(8)}
-                    // style={{left: !item?.isSender?wp(5):0, paddingRight: wp(20)}}
-                    tintColor={!item.isSender ? Colors.default_001 : null}
-                  />
-                  <BlankSpace width={wp(2)} />
-                  <View
-                    style={{
-                      position: item.isSender ? 'absolute' : 'relative',
-                      right: item.isSender ? wp(15) : 0,
-                      // backgroundColor:'green',
-                      flexDirection: 'row',
-                      justifyContent: 'space-around',
-                      top: hp(2),
-                      alignItems: 'center',
-                    }}>
-                    <Text
-                      style={{
-                        bottom: !item.isSender ? wp(2) : 0,
-                      }}>
-                      {item.time}
-                    </Text>
-                    <BlankSpace width={wp(1)} />
-                    {item.isSender ? (
-                      <Text
-                        style={{
-                          //
-                          bottom: wp(1),
-                        }}>
-                        .
-                      </Text>
-                    ) : null}
-                    <BlankSpace width={wp(1)} />
-                    {item.isSender ? (
-                      <CustomImage
-                        source={item.tickmark}
-                        resizeMode="contain"
-                        height={wp(4)}
-                        width={wp(4)}
-                      />
-                    ) : null}
-                  </View>
-                </View>
-              </View>
-              <BlankSpace height={hp(1)} />
-              <View
-                style={{
-                  width: wp(100),
-                  alignSelf: 'center',
-                  // backgroundColor: 'red',
-                  paddingHorizontal: wp(5),
-                }}>
-                <View
-                  style={{
-                    maxWidth: wp(80),
-                    elevation: 5,
-                    paddingHorizontal: wp(2),
-                    paddingVertical: wp(2),
-                    borderBottomLeftRadius: wp(3),
-                    borderTopRightRadius: wp(3),
-                    borderTopLeftRadius: wp(3),
-                    backgroundColor: item.isSender
-                      ? Colors.default_001
-                      : Colors.secondary_001,
-                    marginBottom: wp(6),
-                    alignSelf: item.isSender ? 'flex-end' : 'flex-start',
-                  }}>
-                  <CustomText
-                    text={item.text}
-                    fontFamily={FontsVariant.FigtreeRegular}
-                    fontSize={textSize.small_3x}
-                    color={
-                      item.isSender
-                        ? Colors.secondary_001
-                        : Colors.secondary_006
-                    }
-                  />
-                </View>
+      <FlatList
+        ref={flatListRef}
+        data={messages}
+        inverted
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View>
+            <View
+              style={{
+                width: wp(100),
+                alignItems: item?.senderId === userId ? 'flex-end' : 'flex-start',
+                paddingHorizontal: wp(5),
+              }}>
+              <View style={{ flexDirection: 'row' }}>
+                <CustomImage
+                  source={
+                    item?.senderId === userId ? images.staticuser4 : images.user
+                  }
+                  resizeMode="contain"
+                  height={item.senderId === userId ? wp(10) : wp(8)}
+                  width={item.senderId === userId ? wp(10) : wp(8)}
+                />
               </View>
             </View>
-          )}
-        />
-      </>
+            <BlankSpace height={hp(1)} />
+            <View
+              style={{
+                width: wp(100),
+                alignSelf: 'center',
+                paddingHorizontal: wp(5),
+              }}>
+              <View
+                style={{
+                  maxWidth: wp(80),
+                  elevation: 5,
+                  paddingHorizontal: wp(2),
+                  paddingVertical: wp(2),
+                  borderBottomLeftRadius: wp(3),
+                  borderTopRightRadius: wp(3),
+                  borderTopLeftRadius: wp(3),
+                  backgroundColor:
+                    item.senderId === userId
+                      ? Colors.default_001
+                      : Colors.secondary_001,
+                  marginBottom: wp(6),
+                  alignSelf:
+                    item.senderId === userId ? 'flex-end' : 'flex-start',
+                }}>
+                <CustomText
+                  text={item.text}
+                  fontFamily={FontsVariant.FigtreeRegular}
+                  fontSize={textSize.small_3x}
+                  color={
+                    item.senderId === userId
+                      ? Colors.secondary_001
+                      : Colors.secondary_006
+                  }
+                />
+              </View>
+            </View>
+          </View>
+        )}
+      />
     );
   };
+
 
   const renderChatTypingSection = () => {
     return (
@@ -154,8 +260,8 @@ const Chat = ({navigation}: Props): JSX.Element => {
           width: wp(100),
           height: hp(9),
           shadowColor: '#000',
-          shadowOffset: {width: 0, height: -3},
-          shadowOpacity: 0.1,
+          shadowOffset: { width: 0, height: -3 },
+          shadowOpacity: 0.5,
           shadowRadius: 4,
           elevation: 8,
         }}>
@@ -163,37 +269,107 @@ const Chat = ({navigation}: Props): JSX.Element => {
           style={{
             flexDirection: 'row',
             alignItems: 'center',
-
             marginHorizontal: wp(5),
             marginBottom: hp(2),
             borderRadius: wp(10),
             paddingHorizontal: wp(2),
             backgroundColor: Colors.secondary_001,
             borderWidth: wp(0.3),
-            height: wp(12),
+            height: wp(13),
             marginTop: hp(1.5),
             borderColor: Colors.secondary_002,
           }}>
           {/* Plus Button */}
-          <TouchableOpacity
-            style={{
-              height: wp(10),
-              width: wp(10),
-              borderRadius: wp(5),
-              backgroundColor: Colors.secondary_024,
-              justifyContent: 'center',
-              alignItems: 'center',
-              borderWidth: 1,
-              borderColor: Colors.secondary_002,
-            }}>
-            <CustomImage
-              source={images.add} 
-              resizeMode="contain"
-              height={wp(5)}
-              width={wp(5)}
-            />
-          </TouchableOpacity>
+          <View style={{ position: 'relative' }}>
+            <TouchableOpacity
+              style={{
+                height: wp(10),
+                width: wp(10),
+                borderRadius: wp(5),
+                backgroundColor: Colors.secondary_024,
+                justifyContent: 'center',
+                alignItems: 'center',
+                borderWidth: 1,
+                borderColor: Colors.secondary_002,
+              }}
+              onPress={() => setShowAttachmentOptions(!showAttachmentOptions)}
+            >
+              <CustomImage
+                source={images.add}
+                resizeMode="contain"
+                height={wp(5)}
+                width={wp(5)}
+              />
+            </TouchableOpacity>
 
+            {showAttachmentOptions && (
+              <View
+                style={{
+                  position: 'absolute',
+                  left: -wp(5),
+                  bottom: wp(12) + 8,
+                  width: wp(100),
+                  height: hp(100),
+                  zIndex: 100,
+                  justifyContent: 'flex-end',
+                  alignItems: 'flex-start',
+                }}
+              >
+                <TouchableOpacity
+                  style={{
+                    position: 'absolute',
+                    width: '100%',
+                    height: '100%',
+                  }}
+                  activeOpacity={1}
+                  onPress={() => setShowAttachmentOptions(false)}
+                />
+
+                {/* Floating Menu */}
+                <View
+                  style={{
+                    width: 160,
+                    alignSelf: 'flex-start',
+                    // No background, no elevation here!
+                  }}
+                >
+                  <TouchableOpacity
+                    onPress={handleSelectImage}
+                    style={{
+                      marginBottom: 12, // space between items
+                      borderRadius: 12,
+                      backgroundColor: '#fff',
+                      elevation: 8,
+                      shadowColor: '#000',
+                      shadowOffset: { width: 0, height: 2 },
+                      shadowOpacity: 0.2,
+                      shadowRadius: 8,
+                      paddingVertical: 12,
+                      paddingHorizontal: 16,
+                    }}
+                  >
+                    <Text style={{ color: '#333', fontWeight: '500' }}>Select Image</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={handleSelectFile}
+                    style={{
+                      borderRadius: 12,
+                      backgroundColor: '#fff',
+                      elevation: 8,
+                      shadowColor: '#000',
+                      shadowOffset: { width: 0, height: 2 },
+                      shadowOpacity: 0.2,
+                      shadowRadius: 8,
+                      paddingVertical: 12,
+                      paddingHorizontal: 16,
+                    }}
+                  >
+                    <Text style={{ color: '#333', fontWeight: '500' }}>Select File</Text>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            )}
+          </View>
           {/* TextInput Area */}
           <View
             style={{
@@ -213,6 +389,8 @@ const Chat = ({navigation}: Props): JSX.Element => {
                 paddingVertical: 0,
               }}
               multiline={true}
+              value={input}
+              onChangeText={setInput}
             />
           </View>
 
@@ -227,13 +405,14 @@ const Chat = ({navigation}: Props): JSX.Element => {
               backgroundColor: Colors.default_001,
               justifyContent: 'center',
               alignItems: 'center',
-            }}>
+            }}
+            // onPress={sendMessage}
+            >
             <CustomImage
               source={images.share}
               resizeMode="contain"
               height={wp(5)}
               width={wp(5)}
-              tintColor={Colors.secondary_001}
             />
           </TouchableOpacity>
         </View>
@@ -241,11 +420,65 @@ const Chat = ({navigation}: Props): JSX.Element => {
     );
   };
 
+
+  const renderSelectFile = ()=>{
+    return(
+      <View
+          style={{
+            width: '100%',
+            minHeight: hp(10),
+            backgroundColor: '#fff',
+            marginBottom: hp(1),
+            flexDirection: 'row',
+            alignItems: 'center',
+            paddingHorizontal: 16,
+            borderRadius: 12,
+            elevation: 4,
+            shadowColor: '#000',
+            shadowOffset: { width: 0, height: 2 },
+            shadowOpacity: 0.1,
+            shadowRadius: 4,
+            
+          }}
+        >
+          {/* Preview */}
+          {selectedFile.uri && selectedFile.type && selectedFile.type.startsWith('image') ? (
+            <CustomImage
+              source={{ uri: selectedFile.uri }}
+              width={60}
+              height={60}
+              style={{ borderRadius: 8, marginRight: 16 }}
+              resizeMode="cover"
+            />
+          ) : (
+            <View style={{ marginRight: 16 }}>
+              <Text style={{ fontSize: 32 }}>📄</Text>
+            </View>
+          )}
+          {/* File name or info */}
+          <View style={{ flex: 1 }}>
+            <Text numberOfLines={1} style={{ fontWeight: '500', color: '#333' }}>
+              {selectedFile.fileName || selectedFile.name || 'Selected File'}
+            </Text>
+            {selectedFile.type && !selectedFile.type.startsWith('image') && (
+              <Text style={{ color: '#888', fontSize: 12 }}>{selectedFile.type}</Text>
+            )}
+          </View>
+          {/* Cross button */}
+          <TouchableOpacity onPress={() => setSelectedFile(null)}>
+            <Text style={{ fontSize: 24, color: '#888', marginLeft: 12 }}>✕</Text>
+          </TouchableOpacity>
+        </View>
+    )
+  }
+
   return (
     <ChatBackground isFullWidthEnabled={true}>
+      <StatusBar barStyle="dark-content" hidden={true} />
       {renderHeader()}
       <BlankSpace height={hp(10)} />
       {renderChat()}
+      {selectedFile && renderSelectFile()}
       {renderChatTypingSection()}
     </ChatBackground>
   );

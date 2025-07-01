@@ -39,6 +39,8 @@ import { CourseDetails, OngoingCourseDetails, Course } from '../../../../Types/T
 import { CourseCategory } from '../../../../Utils/apiTrainingMethods';
 import { debounce } from 'lodash';
 import { clearSearchResults } from '../../../../Model/TrainingModule/trainingSlice';
+import SkeletonPlaceholder from 'react-native-skeleton-placeholder';
+import TrainingScreenSkeleton from '../../../../Model/Skeleton/TrainingScreenSkeleton';
 
 const TrainingScreen = () => {
   const { hp, wp } = useResponsive();
@@ -150,236 +152,247 @@ const TrainingScreen = () => {
         barStyle="dark-content"
       />
       <BlankSpace height={Platform.OS === 'ios' ? hp(10) : hp(2)} />
-      <View style={{ paddingHorizontal: wp(4) }}>
-        <CustomText
-          text={'Medical Training Modules'}
-          fontSize={textSize.medium_3x}
-          fontFamily={FontsVariant.FigtreeMedium}
-          color={Colors.secondary_014}
-        />
-        <BlankSpace height={hp(2)} />
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            backgroundColor: '#fff',
-            borderWidth: wp(0.3),
-            borderColor: Colors.secondary_025,
-            borderRadius: 30,
-            paddingHorizontal: 10,
-            paddingVertical: 5,
-          }}>
-          <Image
-            source={require('../../../../Assets/Images/search.png')}
-            style={{ width: 20, height: 20, margin: 10 }}
-          />
-          <TextInput
-            style={{
-              flex: 1,
-              fontSize: 16,
-              color: Colors.secondary_003,
-              fontWeight: '500',
-              fontFamily: FontsVariant.FigtreeMedium,
-            }}
-            placeholder="Search..."
-            placeholderTextColor={Colors.secondary_004}
-            value={searchText}
-            // cursorColor={Colors.secondary_001}
-            onChangeText={handleSearchTextChange}
-            returnKeyType="search"
-          />
-          {isSearching && (
-            <ActivityIndicator
-              size="small"
-              color={Colors.default_001}
-              style={{ marginRight: 10 }}
-            />
-          )}
-        </View>
-      </View>
-      <Animated.View
-        style={{
-          height: topicHeight,
-          opacity: topicOpacity,
-          overflow: 'hidden',
-          paddingLeft: wp(4),
-        }}>
-        <BlankSpace height={hp(2)} />
-        <View>
+      {/* Main Content Wrapper */}
+      <View style={{ flex: 1 }}>
 
+        <View style={{ paddingHorizontal: wp(4) }}>
           <CustomText
-            text={'Topics'}
-            fontSize={textSize.small_5x}
+            text={'Medical Training Modules'}
+            fontSize={textSize.medium_3x}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_014}
           />
-          <FlatList
-            showsHorizontalScrollIndicator={false}
-            data={courseCategories.length > 0 ? courseCategories : []}
-            horizontal
-            contentContainerStyle={{
-              paddingTop: hp(1.5),
-              gap: 5,
-              paddingRight: wp(4),
-            }}
-            keyExtractor={(item) => typeof item === 'string' ? item : item.id}
-            renderItem={({ item }) => {
-              const isSelected = selectTopic === (typeof item === 'string' ? item : item.course_category);
-              const isSearchingThisTopic = isSearching && isSelected && searchText.trim();
-              return (
-                <TouchableOpacity
-                  onPress={() => handleTopicChange(typeof item === 'string' ? item : item.course_category)}
-                  style={{
-                    borderWidth: isSelected ? 0 : 1,
-                    borderRadius: 15,
-                    paddingHorizontal: wp(3),
-                    paddingVertical: hp(1),
-                    borderColor: 'rgba(150, 103, 224, 0.39)',
-                    backgroundColor: isSelected
-                      ? Colors.default_001
-                      : Colors.secondary_001,
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                  }}>
-                  <CustomText
-                    text={typeof item === 'string' ? item : item.course_category}
-                    fontSize={textSize.small_2xl}
-                    fontFamily={FontsVariant.FigtreeMedium}
-                    color={
-                      isSelected ? Colors.secondary_001 : Colors.secondary_003
-                    }
-                  />
-                  {isSearchingThisTopic && (
-                    <ActivityIndicator
-                      size="small"
-                      color={Colors.secondary_001}
-                      style={{ marginLeft: wp(2) }}
-                    />
-                  )}
-                </TouchableOpacity>
-              );
-            }}
-          />
-        </View>
-      </Animated.View>
-      <BlankSpace height={hp(2)} />
-      <Animated.ScrollView
-        showsVerticalScrollIndicator={false}
-        refreshControl={
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={onRefresh}
-            colors={[Colors.default_001]}
-            tintColor={Colors.default_001}
-          />
-        }
-        onScroll={Animated.event(
-          [{ nativeEvent: { contentOffset: { y: scrollY } } }],
-          { useNativeDriver: false }
-        )}
-        scrollEventThrottle={16}>
-
-        {isCurrentlySearching ? (
-          // Show search results
-          <View style={{ paddingHorizontal: wp(4) }}>
-            <BlankSpace height={hp(2)} />
-            <CustomText
-              text={`Search Results for "${searchText}"`}
-              fontSize={textSize.medium_2x}
-              fontFamily={FontsVariant.FigtreeMedium}
-              color={Colors.secondary_014}
+          <BlankSpace height={hp(2)} />
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              backgroundColor: '#fff',
+              borderWidth: wp(0.3),
+              borderColor: Colors.secondary_025,
+              borderRadius: 30,
+              paddingHorizontal: 10,
+              paddingVertical: 5,
+            }}>
+            <Image
+              source={require('../../../../Assets/Images/search.png')}
+              style={{ width: 20, height: 20, margin: 10 }}
             />
-            <BlankSpace height={hp(2)} />
-            {isSearching ? (
-              <View style={{ alignItems: 'center', paddingVertical: hp(10) }}>
-                <ActivityIndicator size="large" color={Colors.default_001} />
-                <BlankSpace height={hp(2)} />
-                <CustomText
-                  text="Searching..."
-                  fontSize={textSize.small_4x}
-                  fontFamily={FontsVariant.FigtreeMedium}
-                  color={Colors.secondary_004}
-                />
-              </View>
-            ) : searchResults.length > 0 ? (
-              <FlatList
-                data={searchResults}
-                renderItem={({ item }) => (
-                  <AllCourseCard
-                    item={item}
-                    onPress={() => navigation.navigate(Screens.TrainingDetailsScreen, { courseId: item.course_id })}
-                    containerStyle={{ marginBottom: wp(4) }}
-                  />
-                )}
-                keyExtractor={(item) => item.course_id}
-                scrollEnabled={false}
+            <TextInput
+              style={{
+                flex: 1,
+                fontSize: 16,
+                color: Colors.secondary_003,
+                fontWeight: '500',
+                fontFamily: FontsVariant.FigtreeMedium,
+              }}
+              placeholder="Search..."
+              placeholderTextColor={Colors.secondary_004}
+              value={searchText}
+              // cursorColor={Colors.secondary_001}
+              onChangeText={handleSearchTextChange}
+              returnKeyType="search"
+            />
+            {isSearching && (
+              <ActivityIndicator
+                size="small"
+                color={Colors.default_001}
+                style={{ marginRight: 10 }}
               />
-            ) : (
-              <View style={{ alignItems: 'center', paddingVertical: hp(10) }}>
-                <CustomText
-                  text={`No courses found for "${searchText}"`}
-                  fontSize={textSize.small_4x}
-                  fontFamily={FontsVariant.FigtreeMedium}
-                  color={Colors.secondary_004}
-                />
-              </View>
             )}
           </View>
+        </View>
+        {/* Skeleton Placeholder */}
+        {(allCoursesPending || ongoingCoursesPending || popularCoursesPending || courseCategoriesPending) ? (
+          <TrainingScreenSkeleton />
         ) : (
-          // Show regular content
           <>
-            <CategoryHeader
-              topContainerStyle={{ paddingHorizontal: wp(4) }}
-              headText={'Ongoing courses'}
-              onPressViewAll={() => navigation.navigate(Screens.OngoingCourses)}
-              renderComponent={
-                <Carousel
-                  containerStyle={{ paddingLeft: wp(4) }}
-                  data={ongoingCourses?.courses}
-                  renderItem={({ item }: { item: OngoingCourseDetails }) => (
-                    <TrainingCard itemWidth={wp(78)} item={item} />
-                  )}
-                  itemWidth={wp(78)}
-                />
-              }
-            />
-            <CategoryHeader
-              topContainerStyle={{ paddingHorizontal: wp(4) }}
-              headText={'Popular courses'}
-              onPressViewAll={() => navigation.navigate(Screens.PopularCourses)}
-              renderComponent={
-                <Carousel
-                  containerStyle={{ paddingLeft: wp(4) }}
-                  data={popularCourses?.courses}
-                  renderItem={({ item }: { item: Course }) => (
-                    <TrainingCard hideProgressBar itemWidth={wp(78)} item={item} />
-                  )}
-                  itemWidth={wp(78)}
-                />
-              }
-            />
+            <Animated.View
+              style={{
+                height: topicHeight,
+                opacity: topicOpacity,
+                overflow: 'hidden',
+                paddingLeft: wp(4),
+              }}>
+              <BlankSpace height={hp(2)} />
+              <View>
 
-            <CategoryHeader
-              topContainerStyle={{ paddingHorizontal: wp(4) }}
-              headText={'All courses'}
-              onPressViewAll={() => navigation.navigate(Screens.AllCourse)}
-              renderComponent={
+                <CustomText
+                  text={'Topics'}
+                  fontSize={textSize.small_5x}
+                  fontFamily={FontsVariant.FigtreeMedium}
+                  color={Colors.secondary_014}
+                />
                 <FlatList
-                  contentContainerStyle={{ paddingHorizontal: wp(4) }}
-                  data={allCourses.length > 3 ? allCourses.slice(0, 3) : allCourses}
-                  renderItem={({ item }) => (
-                    <AllCourseCard
-                      item={item}
-                      onPress={() => navigation.navigate(Screens.TrainingDetailsScreen, { courseId: item.course_id })}
-                      containerStyle={{ marginBottom: wp(4) }} />
-                  )}
+                  showsHorizontalScrollIndicator={false}
+                  data={courseCategories.length > 0 ? courseCategories : []}
+                  horizontal
+                  contentContainerStyle={{
+                    paddingTop: hp(1.5),
+                    gap: 5,
+                    paddingRight: wp(4),
+                  }}
+                  keyExtractor={(item) => typeof item === 'string' ? item : item.id}
+                  renderItem={({ item }) => {
+                    const isSelected = selectTopic === (typeof item === 'string' ? item : item.course_category);
+                    const isSearchingThisTopic = isSearching && isSelected && searchText.trim();
+                    return (
+                      <TouchableOpacity
+                        onPress={() => handleTopicChange(typeof item === 'string' ? item : item.course_category)}
+                        style={{
+                          borderWidth: isSelected ? 0 : 1,
+                          borderRadius: 15,
+                          paddingHorizontal: wp(3),
+                          paddingVertical: hp(1),
+                          borderColor: 'rgba(150, 103, 224, 0.39)',
+                          backgroundColor: isSelected
+                            ? Colors.default_001
+                            : Colors.secondary_001,
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                        }}>
+                        <CustomText
+                          text={typeof item === 'string' ? item : item.course_category}
+                          fontSize={textSize.small_2xl}
+                          fontFamily={FontsVariant.FigtreeMedium}
+                          color={
+                            isSelected ? Colors.secondary_001 : Colors.secondary_003
+                          }
+                        />
+                        {isSearchingThisTopic && (
+                          <ActivityIndicator
+                            size="small"
+                            color={Colors.secondary_001}
+                            style={{ marginLeft: wp(2) }}
+                          />
+                        )}
+                      </TouchableOpacity>
+                    );
+                  }}
+                />
+              </View>
+            </Animated.View>
+            <BlankSpace height={hp(2)} />
+            <Animated.ScrollView
+              showsVerticalScrollIndicator={false}
+              refreshControl={
+                <RefreshControl
+                  refreshing={refreshing}
+                  onRefresh={onRefresh}
+                  colors={[Colors.default_001]}
+                  tintColor={Colors.default_001}
                 />
               }
-            />
+              onScroll={Animated.event(
+                [{ nativeEvent: { contentOffset: { y: scrollY } } }],
+                { useNativeDriver: false }
+              )}
+              scrollEventThrottle={16}>
+
+              {isCurrentlySearching ? (
+                // Show search results
+                <View style={{ paddingHorizontal: wp(4) }}>
+                  <BlankSpace height={hp(2)} />
+                  <CustomText
+                    text={`Search Results for "${searchText}"`}
+                    fontSize={textSize.medium_2x}
+                    fontFamily={FontsVariant.FigtreeMedium}
+                    color={Colors.secondary_014}
+                  />
+                  <BlankSpace height={hp(2)} />
+                  {isSearching ? (
+                    <View style={{ alignItems: 'center', paddingVertical: hp(10) }}>
+                      <ActivityIndicator size="large" color={Colors.default_001} />
+                      <BlankSpace height={hp(2)} />
+                      <CustomText
+                        text="Searching..."
+                        fontSize={textSize.small_4x}
+                        fontFamily={FontsVariant.FigtreeMedium}
+                        color={Colors.secondary_004}
+                      />
+                    </View>
+                  ) : searchResults.length > 0 ? (
+                    <FlatList
+                      data={searchResults}
+                      renderItem={({ item }) => (
+                        <AllCourseCard
+                          item={item}
+                          onPress={() => navigation.navigate(Screens.TrainingDetailsScreen, { courseId: item.course_id })}
+                          containerStyle={{ marginBottom: wp(4) }}
+                        />
+                      )}
+                      keyExtractor={(item) => item.course_id}
+                      scrollEnabled={false}
+                    />
+                  ) : (
+                    <View style={{ alignItems: 'center', paddingVertical: hp(10) }}>
+                      <CustomText
+                        text={`No courses found for "${searchText}"`}
+                        fontSize={textSize.small_4x}
+                        fontFamily={FontsVariant.FigtreeMedium}
+                        color={Colors.secondary_004}
+                      />
+                    </View>
+                  )}
+                </View>
+              ) : (
+                // Show regular content
+                <>
+                  <CategoryHeader
+                    topContainerStyle={{ paddingHorizontal: wp(4) }}
+                    headText={'Ongoing courses'}
+                    onPressViewAll={() => navigation.navigate(Screens.OngoingCourses)}
+                    renderComponent={
+                      <Carousel
+                        containerStyle={{ paddingLeft: wp(4) }}
+                        data={ongoingCourses?.courses}
+                        renderItem={({ item }: { item: OngoingCourseDetails }) => (
+                          <TrainingCard itemWidth={wp(78)} item={item} />
+                        )}
+                        itemWidth={wp(78)}
+                      />
+                    }
+                  />
+                  <CategoryHeader
+                    topContainerStyle={{ paddingHorizontal: wp(4) }}
+                    headText={'Popular courses'}
+                    onPressViewAll={() => navigation.navigate(Screens.PopularCourses)}
+                    renderComponent={
+                      <Carousel
+                        containerStyle={{ paddingLeft: wp(4) }}
+                        data={popularCourses?.courses}
+                        renderItem={({ item }: { item: Course }) => (
+                          <TrainingCard hideProgressBar itemWidth={wp(78)} item={item} />
+                        )}
+                        itemWidth={wp(78)}
+                      />
+                    }
+                  />
+
+                  <CategoryHeader
+                    topContainerStyle={{ paddingHorizontal: wp(4) }}
+                    headText={'All courses'}
+                    onPressViewAll={() => navigation.navigate(Screens.AllCourse)}
+                    renderComponent={
+                      <FlatList
+                        contentContainerStyle={{ paddingHorizontal: wp(4) }}
+                        data={allCourses.length > 3 ? allCourses.slice(0, 3) : allCourses}
+                        renderItem={({ item }) => (
+                          <AllCourseCard
+                            item={item}
+                            onPress={() => navigation.navigate(Screens.TrainingDetailsScreen, { courseId: item.course_id })}
+                            containerStyle={{ marginBottom: wp(4) }} />
+                        )}
+                      />
+                    }
+                  />
+                </>
+              )}
+
+            </Animated.ScrollView>
           </>
         )}
-
-      </Animated.ScrollView>
+      </View>
     </View>
   );
 };

@@ -62,6 +62,7 @@ import {
   LoginManager,
 } from 'react-native-fbsdk-next';
 import {
+  getAndSetFcmToken,
   isCaregiver,
   setTheUserLanguage,
   setTokenLocalStorage,
@@ -113,7 +114,8 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
 
       //Fetch user
       fetchUserProfile(access_token);
-
+      //get and set fcm token
+      getAndSetFcmToken(access_token);
       setTokenLocalStorage({
         refresh_token: refresh_token,
         access_token: access_token,

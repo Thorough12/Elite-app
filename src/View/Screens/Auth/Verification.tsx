@@ -49,7 +49,7 @@ import {
   AsyncStorageController,
   PersistanceStorageKey,
 } from '../../../Adapter/AsyncStorage/AsyncStorageController';
-import {isCaregiver, setTokenLocalStorage} from '../../../Utils/utilsMethods';
+import {getAndSetFcmToken, isCaregiver, setTokenLocalStorage} from '../../../Utils/utilsMethods';
 import {useFetchUserProfile} from '../../../Utils/apiCommonMethods';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Verification>;
@@ -130,6 +130,8 @@ const Verification = ({navigation}: Props): JSX.Element => {
 
       //Fetch user
       fetchUserProfile(access_token);
+      //get and set fcm token
+      getAndSetFcmToken(access_token);
     },
     onError: (error: errorTypes) => {
       ErrorMethods.errorHandler(error);

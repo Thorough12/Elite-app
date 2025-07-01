@@ -36,7 +36,7 @@ import { ToastMessage } from '../../Adapter/Alert/ToastMessage';
 import { colorLog } from '../../Utils/colorLog';
 import { ErrorMethods } from '../../Utils/ErrorHandler';
 import { useFetchServices, useFetchUserProfile } from '../../Utils/apiCommonMethods';
-import { isCaregiver, setTheUserLanguage } from '../../Utils/utilsMethods';
+import { getAndSetFcmToken, isCaregiver, setTheUserLanguage } from '../../Utils/utilsMethods';
 import { getMessaging } from '@react-native-firebase/messaging';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Splash>;
@@ -78,6 +78,8 @@ const Splash = ({ navigation }: Props): JSX.Element => {
           dispatch(setToken(tokens.access_token));
           dispatch(setRefreshToken(tokens.refresh_token));
           fetchUserProfile(tokens.access_token);
+          //get and set fcm token
+          getAndSetFcmToken(tokens.access_token);
         } else {
           setTimeout(() => {
             navigation.replace(Screens.Welcome);
@@ -96,15 +98,11 @@ const Splash = ({ navigation }: Props): JSX.Element => {
     //Get the service
     getTheServices();
 
-    getToken()
+   
    
   }, []);
 
- const getToken = async ()=>{
-  const messaging = getMessaging();
-  const token = await messaging.getToken();
-  console.log('messaging',messaging,token)
- }
+
 
   return (
     <View style={{ flex: 1 }}>
