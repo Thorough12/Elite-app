@@ -90,7 +90,7 @@ const ComplianceForm = ({ navigation }: any) => {
   const renderHomeHealthService = () => {
     return (
       <>
-        <BlankSpace height={hp(3)} />
+        {/* <BlankSpace height={hp(3)} /> */}
         <View
           style={{
             borderRadius: wp(5),

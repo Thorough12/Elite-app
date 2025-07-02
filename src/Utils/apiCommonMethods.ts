@@ -15,6 +15,8 @@ import { addCompleteAppointment, addNewAppointment, addOngoingAppointment, addUp
 import { useRef } from 'react';
 import { RescheduleRequest } from '../Types/Schedule';
 import { setServices } from '../Model/MasterData/MasterDataSlice';
+import { addNotification, setNotification } from '../Model/Notification/notificationSlice';
+import { NotificationResponse } from '../Types/NotificationType';
 
 export const useFetchUserProfile = (
   onSuccessCallback?: (item: UserType) => void,
@@ -339,4 +341,49 @@ export const useFetchServices = () => {
 
 
 
+export const useNotification = (accessToken: string) => {
+  const dispatch = useDispatch();
+  const currentPage = useRef(1); // tracks the latest page fetched
 
+  const {
+    mutate: fetchNotification,
+    isPending: isFetchingNotification,
+  } = useMutation({
+    mutationKey: [END_POINTS.GET_NOTIFICATION],
+    mutationFn: async ({ page, limit }: { page: number; limit?: number }): Promise<NotificationResponse> => {
+      currentPage.current = page; // store current page
+      const queryParams = {
+        page: page,
+        page_size: limit,
+      };
+
+      colorLog.green(queryParams);
+
+      return await apiServices.getCall(
+        END_POINTS.GET_NOTIFICATION,
+        queryParams,
+        {
+          Authorization: `Bearer ${accessToken}`,
+        }
+      );
+    },
+    onSuccess: (data: NotificationResponse) => {
+      colorLog.green(data?.data);
+
+      if (data?.data?.pagination?.total_pages < currentPage.current) {
+        return;
+      }
+
+      if (data?.data?.pagination?.page > 1) {
+        dispatch(addNotification(data?.data)); // set into redux
+      } else {
+        dispatch(setNotification(data?.data)); // set into redux
+      }
+    },
+    onError: (error: errorTypes) => {
+      console.error('Upcoming appointment fetch failed', error);
+    },
+  });
+
+  return { fetchNotification, isFetchingNotification, currentPage: currentPage.current, };
+};

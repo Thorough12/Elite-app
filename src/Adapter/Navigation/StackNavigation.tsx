@@ -107,10 +107,7 @@ export const StackNavigation = (): JSX.Element => {
       />
       {/* --------------------Screen For Caregiver-------------------------- */}
       <Stack.Screen name={Screens.HomeScreen} component={HomeScreen} />
-      <Stack.Screen
-        name={Screens.CareGiverNotification}
-        component={CareGiverNotification}
-      />
+     
       <Stack.Screen
         name={Screens.CaregiverBottomTab}
         component={CaregiverBottomTab}

@@ -60,7 +60,11 @@ export const END_POINTS = {
   //MasterData
   GET_SERVICES:'/agency/service-list',
 
-  SEND_FCM:'/core/fcm-token'
+  //Send FCM
+  SEND_FCM:'/core/fcm-token',
+
+  //Notification
+  GET_NOTIFICATION:'/core/notification'
 
 };
 

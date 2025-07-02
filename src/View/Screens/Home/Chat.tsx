@@ -5,6 +5,7 @@ import {
   TextInput,
   TouchableOpacity,
   View,
+  Linking,
 } from 'react-native';
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { FontsVariant } from '../../../Utils/fontsVariant';
@@ -28,6 +29,14 @@ import firestore from '@react-native-firebase/firestore';
 import { permission } from '../../../Utils/Permissions';
 import { launchImageLibrary } from 'react-native-image-picker';
 import { pick, saveDocuments } from '@react-native-documents/picker';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { UserType } from '../../../Types/AuthTypes';
+import { useMutation } from '@tanstack/react-query';
+import { END_POINTS } from '../../../Utils/constants';
+import { apiServices } from '../../../Adapter/Axios/axiosService';
+import { colorLog } from '../../../Utils/colorLog';
+import { errorTypes } from '../../../Types/types';
+import { ErrorMethods } from '../../../Utils/ErrorHandler';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Chat>;
 
@@ -40,18 +49,30 @@ const Chat = ({ navigation }: Props): JSX.Element => {
   const flatListRef = useRef<FlatList>(null);
   const [showAttachmentOptions, setShowAttachmentOptions] = useState(false);
   const [selectedFile, setSelectedFile] = useState<any>(null);
-  // Dummy IDs - replace with your real logic
-  const chatRoomId = 'wfe3vzD4pCvxQyBrTLkC';
-  const userId = '1977f5c2-bfb6-4f6b-9213-353cff4758e8';
-  const adminId = '61fdca24-8364-4aa6-a1e2-bf4466355296';
+  const [url, setUrl] = useState(null)
+  const [isUploading, setIsUploading] = useState(false);
+
+  const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
+  const token = useAppSelector(state => state.AuthSlice.TOKEN);
+
+
+
+  console.log('selectedFile', selectedFile)
+
+
+  const userId = userDetails?.id;
+  const chatDocRef = (id: string) => firestore()
+    .collection('chatRooms')
+    .doc(id)
+
+
+  const msgCollectionRef = (id: string) => chatDocRef(id).collection('messages')
 
   useEffect(() => {
-    const unsubscribe = firestore()
-      .collection('chatRooms')
-      .doc(chatRoomId)
-      .collection('messages')
+    const unsubscribe = msgCollectionRef(userId)
       .orderBy('createdAt', 'desc')
       .onSnapshot(snapshot => {
+        console.log('snapshot', snapshot)
         const fetchedMessages = snapshot.docs.map(doc => ({
           id: doc.id,
           ...doc.data(),
@@ -61,38 +82,77 @@ const Chat = ({ navigation }: Props): JSX.Element => {
       });
 
     return () => unsubscribe();
-  }, []);
+  }, [userId]);
 
   const sendMessage = async () => {
-    if (input.trim() === '') return;
+    if ((input.trim() === '' && !selectedFile) || isUploading) return;
 
-    const messageData = {
+    setIsUploading(true);
+    let fileUrl = null;
+    let fileType = null;
+
+    // If a file is selected, upload it first
+    if (selectedFile) {
+      try {
+        const formData = new FormData();
+        formData.append('file', {
+          uri: selectedFile.uri,
+          name: selectedFile.fileName || selectedFile.name,
+          type: selectedFile.type,
+        });
+
+        // Upload the file and get the URL
+        const response: any = await apiServices.postCall(
+          END_POINTS.FILE_UPLOAD,
+          formData,
+          {},
+          {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'multipart/form-data',
+          }
+        );
+
+        console.log('response', response)
+        // Adjust this according to your API response structure
+        fileUrl = response.data?.image_url || response.data?.file_url;
+        fileType = selectedFile.type;
+      } catch (error) {
+        ErrorMethods.errorHandler(error);
+        setIsUploading(false);
+        return; // Don't send the message if upload fails
+      }
+    }
+
+    // Build the message data
+    const messageData: any = {
       text: input,
       createdAt: firestore.FieldValue.serverTimestamp(),
       senderId: userId,
       read: false,
     };
 
-    const messageRef = firestore()
-      .collection('chatRooms')
-      .doc(chatRoomId)
-      .collection('messages')
-      .doc();
+    if (fileUrl && fileType?.startsWith('image')) {
+      messageData.image = fileUrl;
+    } else if (fileUrl) {
+      messageData.doc = fileUrl;
+    }
 
-    await messageRef.set(messageData);
+    // Send the message
+    await msgCollectionRef(userId).add(messageData);
 
     // Update lastMessage field in chatRoom document
-    await firestore()
-      .collection('chatRooms')
-      .doc(chatRoomId)
-      .update({
-        lastMessage: {
-          ...messageData,
-          createdAt: new Date(),
-        },
-      });
+    await chatDocRef(userId).set(
+      {
+        lastMessage: { ...messageData },
+        updatedAt: firestore.FieldValue.serverTimestamp(),
+        user: { ...userDetails },
+      },
+      { merge: true }
+    );
 
     setInput('');
+    setSelectedFile(null);
+    setIsUploading(false);
   };
 
   // Placeholder handlers for selecting image and file
@@ -115,8 +175,6 @@ const Chat = ({ navigation }: Props): JSX.Element => {
     const isGalleryPermitted = await permission.getGalleryPermission();
 
     console.log('isGalleryPermitted', isGalleryPermitted);
-
-
 
     if (!isGalleryPermitted) return;
     setTimeout(() => {
@@ -141,8 +199,7 @@ const Chat = ({ navigation }: Props): JSX.Element => {
           } else if (res.errorCode) {
             console.log('ImagePickerError: ', res.errorMessage);
           } else {
-            console.log('onImageGalleryClick', options, res);
-            // doApiCall(res?.assets?.[0]);
+            console.log('onImageGalleryClick', res);
             setSelectedFile(res?.assets?.[0]);
           }
         },
@@ -175,6 +232,7 @@ const Chat = ({ navigation }: Props): JSX.Element => {
     }
   };
 
+
   const renderHeader = () => {
     return (
       <View>
@@ -190,63 +248,133 @@ const Chat = ({ navigation }: Props): JSX.Element => {
         data={messages}
         inverted
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <View>
-            <View
-              style={{
-                width: wp(100),
-                alignItems: item?.senderId === userId ? 'flex-end' : 'flex-start',
-                paddingHorizontal: wp(5),
-              }}>
-              <View style={{ flexDirection: 'row' }}>
-                <CustomImage
-                  source={
-                    item?.senderId === userId ? images.staticuser4 : images.user
-                  }
-                  resizeMode="contain"
-                  height={item.senderId === userId ? wp(10) : wp(8)}
-                  width={item.senderId === userId ? wp(10) : wp(8)}
-                />
-              </View>
-            </View>
-            <BlankSpace height={hp(1)} />
-            <View
-              style={{
-                width: wp(100),
-                alignSelf: 'center',
-                paddingHorizontal: wp(5),
-              }}>
+        renderItem={({ item }) => {
+          const isMe = item.senderId === userId;
+          const showImage = !!item.image;
+          const showDoc = !!item.doc;
+
+          // Convert Firestore timestamp to JS Date
+          let timeString = '';
+          if (item.createdAt?.seconds) {
+            const date = new Date(item.createdAt.seconds * 1000);
+            timeString = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+          }
+
+          console.log(timeString)
+
+          return (
+            <View>
               <View
                 style={{
-                  maxWidth: wp(80),
-                  elevation: 5,
-                  paddingHorizontal: wp(2),
-                  paddingVertical: wp(2),
-                  borderBottomLeftRadius: wp(3),
-                  borderTopRightRadius: wp(3),
-                  borderTopLeftRadius: wp(3),
-                  backgroundColor:
-                    item.senderId === userId
-                      ? Colors.default_001
-                      : Colors.secondary_001,
-                  marginBottom: wp(6),
-                  alignSelf:
-                    item.senderId === userId ? 'flex-end' : 'flex-start',
+                  width: wp(100),
+                  alignItems: isMe ? 'flex-end' : 'flex-start',
+                  paddingHorizontal: wp(5),
+                  flexDirection: 'row',
+                  justifyContent: isMe ? 'flex-end' : 'flex-start',
                 }}>
-                <CustomText
-                  text={item.text}
-                  fontFamily={FontsVariant.FigtreeRegular}
-                  fontSize={textSize.small_3x}
-                  color={
-                    item.senderId === userId
-                      ? Colors.secondary_001
-                      : Colors.secondary_006
-                  }
-                />
+                {isMe ? (
+                  <React.Fragment>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', marginRight: 6 }}>
+                      <CustomText
+                        text={`${timeString} ·`}
+                        fontFamily={FontsVariant.FigtreeRegular}
+                        fontSize={textSize.small_2x}
+                        color={'#333'}
+                        style={{ marginRight: 6, minWidth: 48 }}
+                      />
+                      
+                      {item.read ? (
+                        <CustomText
+                          text={`✔✔`}
+                          fontFamily={FontsVariant.FigtreeRegular}
+                          fontSize={textSize.small_2x}
+                          color={Colors.default_001}
+                        />
+                      ) : (
+                        <CustomText
+                          text={`✔✔`}
+                          fontFamily={FontsVariant.FigtreeRegular}
+                          fontSize={textSize.small_2x}
+                          color={Colors.secondary_053}
+                        />
+                      )}
+
+                    </View>
+                    <CustomImage
+                      source={
+                        userDetails.profile_picture_url && userDetails.profile_picture_url !== ''
+                          ? { uri: userDetails?.profile_picture_url }
+                          : images.defultPlaceholder
+                      }
+                      resizeMode="cover"
+                      height={wp(11)}
+                      width={wp(11)}
+                      style={{ borderRadius: wp(11) / 2, backgroundColor: Colors.secondary_031 }}
+                    />
+                  </React.Fragment>
+                ) : (
+                  <CustomImage
+                    source={images.user}
+                    resizeMode="contain"
+                    height={wp(11)}
+                    width={wp(11)}
+                    style={{ borderRadius: wp(11) / 2, backgroundColor: Colors.secondary_031 }}
+                  />
+                )}
+              </View>
+              <BlankSpace height={hp(1)} />
+              <View
+                style={{
+                  width: wp(100),
+                  alignSelf: 'center',
+                  paddingHorizontal: wp(5),
+                }}>
+                <View
+                  style={{
+                    maxWidth: wp(80),
+                    elevation: 5,
+                    paddingHorizontal: wp(2),
+                    paddingVertical: wp(2),
+                    borderBottomLeftRadius: wp(3),
+                    borderTopRightRadius: wp(3),
+                    borderTopLeftRadius: wp(3),
+                    backgroundColor: isMe ? Colors.default_001 : Colors.secondary_001,
+                    marginBottom: wp(6),
+                    alignSelf: isMe ? 'flex-end' : 'flex-start',
+                  }}>
+                  {/* Message Text */}
+                  <CustomText
+                    text={item.text}
+                    fontFamily={FontsVariant.FigtreeRegular}
+                    fontSize={textSize.small_3x}
+                    color={isMe ? Colors.secondary_001 : Colors.secondary_006}
+                  />
+                  {/* Image */}
+                  {showImage && (
+                    <CustomImage
+                      source={{ uri: item.image }}
+                      width={120}
+                      height={120}
+                      style={{ borderRadius: 8, marginTop: 8 }}
+                      resizeMode='cover'
+                    />
+                  )}
+                  {/* Document */}
+                  {showDoc && (
+                    <TouchableOpacity
+                      onPress={() => Linking.openURL(item.doc)}
+                      style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8 }}>
+                      <Text style={{ fontSize: 24 }}>📄</Text>
+                      <Text style={{ color: '#007AFF', marginLeft: 8 }}>
+                        {item.doc.split('/').pop()}
+                      </Text>
+                    </TouchableOpacity>
+                  )}
+                </View>
               </View>
             </View>
-          </View>
-        )}
+          );
+        }}
       />
     );
   };
@@ -406,8 +534,8 @@ const Chat = ({ navigation }: Props): JSX.Element => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            // onPress={sendMessage}
-            >
+            onPress={sendMessage}
+          >
             <CustomImage
               source={images.share}
               resizeMode="contain"
@@ -421,54 +549,54 @@ const Chat = ({ navigation }: Props): JSX.Element => {
   };
 
 
-  const renderSelectFile = ()=>{
-    return(
+  const renderSelectFile = () => {
+    return (
       <View
-          style={{
-            width: '100%',
-            minHeight: hp(10),
-            backgroundColor: '#fff',
-            marginBottom: hp(1),
-            flexDirection: 'row',
-            alignItems: 'center',
-            paddingHorizontal: 16,
-            borderRadius: 12,
-            elevation: 4,
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 2 },
-            shadowOpacity: 0.1,
-            shadowRadius: 4,
-            
-          }}
-        >
-          {/* Preview */}
-          {selectedFile.uri && selectedFile.type && selectedFile.type.startsWith('image') ? (
-            <CustomImage
-              source={{ uri: selectedFile.uri }}
-              width={60}
-              height={60}
-              style={{ borderRadius: 8, marginRight: 16 }}
-              resizeMode="cover"
-            />
-          ) : (
-            <View style={{ marginRight: 16 }}>
-              <Text style={{ fontSize: 32 }}>📄</Text>
-            </View>
-          )}
-          {/* File name or info */}
-          <View style={{ flex: 1 }}>
-            <Text numberOfLines={1} style={{ fontWeight: '500', color: '#333' }}>
-              {selectedFile.fileName || selectedFile.name || 'Selected File'}
-            </Text>
-            {selectedFile.type && !selectedFile.type.startsWith('image') && (
-              <Text style={{ color: '#888', fontSize: 12 }}>{selectedFile.type}</Text>
-            )}
+        style={{
+          width: '100%',
+          minHeight: hp(10),
+          backgroundColor: '#fff',
+          marginBottom: hp(1),
+          flexDirection: 'row',
+          alignItems: 'center',
+          paddingHorizontal: 16,
+          borderRadius: 12,
+          elevation: 4,
+          shadowColor: '#000',
+          shadowOffset: { width: 0, height: 2 },
+          shadowOpacity: 0.1,
+          shadowRadius: 4,
+
+        }}
+      >
+        {/* Preview */}
+        {selectedFile.uri && selectedFile.type && selectedFile.type.startsWith('image') ? (
+          <CustomImage
+            source={{ uri: selectedFile.uri }}
+            width={60}
+            height={60}
+            style={{ borderRadius: 8, marginRight: 16 }}
+            resizeMode="cover"
+          />
+        ) : (
+          <View style={{ marginRight: 16 }}>
+            <Text style={{ fontSize: 32 }}>📄</Text>
           </View>
-          {/* Cross button */}
-          <TouchableOpacity onPress={() => setSelectedFile(null)}>
-            <Text style={{ fontSize: 24, color: '#888', marginLeft: 12 }}>✕</Text>
-          </TouchableOpacity>
+        )}
+        {/* File name or info */}
+        <View style={{ flex: 1 }}>
+          <Text numberOfLines={1} style={{ fontWeight: '500', color: '#333' }}>
+            {selectedFile.fileName || selectedFile.name || 'Selected File'}
+          </Text>
+          {selectedFile.type && !selectedFile.type.startsWith('image') && (
+            <Text style={{ color: '#888', fontSize: 12 }}>{selectedFile.type}</Text>
+          )}
         </View>
+        {/* Cross button */}
+        <TouchableOpacity onPress={() => setSelectedFile(null)}>
+          <Text style={{ fontSize: 24, color: '#888', marginLeft: 12 }}>✕</Text>
+        </TouchableOpacity>
+      </View>
     )
   }
 
@@ -476,7 +604,6 @@ const Chat = ({ navigation }: Props): JSX.Element => {
     <ChatBackground isFullWidthEnabled={true}>
       <StatusBar barStyle="dark-content" hidden={true} />
       {renderHeader()}
-      <BlankSpace height={hp(10)} />
       {renderChat()}
       {selectedFile && renderSelectFile()}
       {renderChatTypingSection()}

@@ -18,6 +18,7 @@ import { useMutation } from '@tanstack/react-query';
 import { apiServices } from '../../Adapter/Axios/axiosService';
 import { END_POINTS } from '../../Utils/constants';
 import { useAppSelector } from '../../Adapter/Redux/Store/useAppSelector';
+import { UserType } from '../../Types/AuthTypes';
 
 const ProfilePhotoUploader = ({
   returnUploadedURL,

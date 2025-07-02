@@ -9,9 +9,15 @@ import { CustomText } from '../../Components/CustomText';
 import { textSize } from '../../../Utils/textSize';
 import { FontsVariant } from '../../../Utils/fontsVariant';
 import { BlankSpace } from '../../Components/BlankSpace';
-import GeneralComp from './GeneralComp';
-import ComplianceForm from './ComplianceForm';
 import JobPostComp from './JobPostComp';
+import ComplianceForm from '../Caregiver /Notification/ComplianceForm';
+import { useSafeArea } from '../../../Adapter/SafeAreaView/useSafeArea';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import General from '../Caregiver /Notification/General';
+import JobPost from '../Caregiver /Notification/JobPost';
+import { isCaregiver } from '../../../Utils/utilsMethods';
+import { UserType } from '../../../Types/AuthTypes';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 
 const Notification = () => {
   const { wp, hp } = useResponsive();
@@ -21,9 +27,15 @@ const Notification = () => {
     'General' | 'Complaince Form' | 'Job Post'
   >('General');
 
+
+  const { hasNotch } = useSafeArea();
+  const insets = useSafeAreaInsets();
+  const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
+
+
   const styles = StyleSheet.create({
     tabContainer: {
-      marginTop: hp(4),
+      marginTop: hp(1),
       flexDirection: 'row',
       backgroundColor: '#F4EEFD',
       borderColor: Colors.secondary_043,
@@ -33,6 +45,7 @@ const Notification = () => {
       width: wp(95),
       borderWidth: wp(0.4),
       elevation: 5,
+
       //   shadowColor: Colors.default_001,
     },
     tabButton: {
@@ -61,6 +74,7 @@ const Notification = () => {
     },
     contentContainer: {
       paddingHorizontal: wp(5),
+      flex:1
       //   marginTop: hp(5),
     },
   });
@@ -112,9 +126,10 @@ const Notification = () => {
               selectedTab === 'Complaince Form' && styles.activeTabText,
             ]}
           />
+          
         </TouchableOpacity>
 
-        {/* <TouchableOpacity
+       { isCaregiver(userDetails?.role) && <TouchableOpacity
           onPress={() => handleTabPress('Job Post')}
           style={[
             styles.tabButton,
@@ -128,7 +143,7 @@ const Notification = () => {
               selectedTab === 'Job Post' && styles.activeTabText,
             ]}
           />
-        </TouchableOpacity> */}
+        </TouchableOpacity>} 
       </View>
     );
   };
@@ -136,25 +151,23 @@ const Notification = () => {
   const renderContent = () => {
     switch (selectedTab) {
       case 'General':
-        return <GeneralComp />;
+        return <General />;
       case 'Complaince Form':
         return <ComplianceForm />;
-      // case 'Job Post':
-      //   return <JobPostComp />;
+      case 'Job Post':
+        return <JobPost />;
       default:
         return null;
     }
   };
 
   return (
-    <Defaultbackground isFullWidthEnabled={true}>
-      {/* <BlankSpace height={Platform.OS === 'ios' ? hp(2) : hp(0)} /> */}
+    <View style={{ flex: 1, paddingTop: hasNotch() ? insets.top / 2 : 0, backgroundColor: 'white' }}>
       {renderHeader()}
-      <BlankSpace height={hp(2)} />
       {renderTopTab()}
-      <BlankSpace height={hp(3)} />
+      <BlankSpace height={hp(1.5)} />
       <View style={styles.contentContainer}>{renderContent()}</View>
-    </Defaultbackground>
+    </View>
   );
 };
 

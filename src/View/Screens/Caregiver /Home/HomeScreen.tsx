@@ -158,7 +158,7 @@ export const HomeScreen = () => {
       userName={userDetails?.full_name || ''}
       isSearch
       onIconPress={() => navigation.navigate(Screens.ProfileDetails)}
-      onBellPress={() => navigation.navigate(Screens.CareGiverNotification)}
+      onBellPress={() => navigation.navigate(Screens.Notification)}
       hideChatIcon
     />
   );

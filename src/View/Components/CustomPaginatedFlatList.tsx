@@ -16,10 +16,10 @@ interface CustomFlatListProps<T> {
   showsVerticalScrollIndicator?: boolean
   numColumns?: number
   onScroll?: () => void
+  ListHeaderComponent?: React.ReactElement | null;
 }
 
 export function CustomPaginatedFlatList<T>({
-
   data,
   renderItem,
   keyExtractor,
@@ -32,7 +32,8 @@ export function CustomPaginatedFlatList<T>({
   ListEmptyComponent,
   showsVerticalScrollIndicator = false,
   numColumns,
-  onScroll
+  onScroll,
+  ListHeaderComponent
 }: CustomFlatListProps<T>) {
 
   const colors = useColor()
@@ -69,6 +70,7 @@ export function CustomPaginatedFlatList<T>({
       }
       onEndReached={onEndReached}
       onEndReachedThreshold={0.5}
+      ListHeaderComponent={ListHeaderComponent}
       ListFooterComponent={
         showPaginating ? (
           <View style={styles.footerLoader}>

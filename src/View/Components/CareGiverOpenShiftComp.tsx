@@ -110,7 +110,7 @@ const CareGiverOpenShiftComp = ({cardWidth}: {cardWidth: number}) => {
           title="Accept"
           variant={ButtonVariant.defaultBackground}
           onPress={() => {
-            navigation.navigate(Screens.CareGiverNotification, {
+            navigation.navigate(Screens.Notification, {
               activeTab: 'General',
             });
           }}
