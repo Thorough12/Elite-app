@@ -22,13 +22,17 @@ import { useGetAllCourses } from '../../../../Utils/apiTrainingMethods';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
 import { ActivityIndicator } from 'react-native';
 import { BlankSpace } from '../../../Components/BlankSpace';
+import { useSafeArea } from '../../../../Adapter/SafeAreaView/useSafeArea';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const AllCourse = () => {
     const { hp, wp } = useResponsive();
     const Colors = useColor();
     const styles = makeStyles(Colors, hp, wp);
     const navigation = useNavigation<NavigationProp>();
-
+    const { hasNotch } = useSafeArea();
+    const insets = useSafeAreaInsets();
+    
     const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
     const [refreshing, setRefreshing] = useState(false);
     const [currentPage, setCurrentPage] = useState(1);
@@ -84,7 +88,7 @@ const AllCourse = () => {
     };
 
     return (
-        <View style={styles.container}>
+        <View style={[styles.container,{paddingTop: hasNotch() ? insets.top / 2 : 0}]}>
             <StatusBar
                 backgroundColor={Colors.secondary_050}
                 barStyle="dark-content"

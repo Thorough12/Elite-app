@@ -54,7 +54,7 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
 
   return (
     <>
-    <BlankSpace height={hp(4)}/>
+    <BlankSpace height={hp(3)}/>
     <View
       style={[
         {

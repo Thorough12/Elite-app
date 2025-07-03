@@ -366,7 +366,7 @@ const EditProfile = () => {
           error={errors.user_description}
           isEnableError={!!(errors.user_description && touched.user_description)}
           onChangeText={handleChange('user_description')}
-          multiline
+          multiline ={true}
         />
 
         {isCaregiver(userDetails?.role) && <CustomDropdown

@@ -127,10 +127,10 @@ export const InputField = forwardRef<TextInput, InputProp>(({
               paddingHorizontal: wp(5),
               borderWidth: wp(0.2),
               borderColor: isEnableError ? Colors.secondary_055 : Colors.secondary_005,
-              paddingVertical: wp(5),
+              // paddingVertical: wp(5),
               borderRadius: borderRadius ?? wp(14.5),
               width: width ? width : wp(90),
-              height: height ? height : hp(6.5),
+              minHeight: height ? height : hp(6.5),
               right: wp(2),
               justifyContent: 'space-between',
             },
@@ -138,8 +138,9 @@ export const InputField = forwardRef<TextInput, InputProp>(({
           <View
             style={{
               flexDirection: 'row',
-              height: height ? height : hp(6.5),
+              // height: height ? height : hp(6.5),
               alignItems: 'center',
+              // backgroundColor:'red'
             }}>
             {leftIcon && leftImage && (
               <Image
@@ -157,7 +158,7 @@ export const InputField = forwardRef<TextInput, InputProp>(({
               style={[
                 {
                   color: editable ? Colors.secondary_003 : Colors.secondary_002,
-                  height: height ? height : hp(6.5),
+                  // height: height ? height : hp(6.5),
                   fontSize: textSize.small_4x,
                   elevation: 9999,
                   width: showPasswordEye
@@ -171,6 +172,7 @@ export const InputField = forwardRef<TextInput, InputProp>(({
                   paddingVertical: paddingVertical ?? hp(0),
                   marginVertical: wp(5),
                   marginLeft: leftIcon ? wp(2) : 0,
+                  textAlignVertical: 'center',
                 },
                 style,
               ]}

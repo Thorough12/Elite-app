@@ -396,6 +396,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
           error={errors.user_description}
           isEnableError={!!(errors.user_description && touched.user_description)}
           onChangeText={handleChange('user_description')}
+          multiline
         />
         <BlankSpace height={hp(2)} />
 

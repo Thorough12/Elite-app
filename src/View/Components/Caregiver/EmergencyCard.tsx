@@ -48,14 +48,14 @@ const EmergencyCard = () => {
           alignItems: 'center',
 
         }}>
-        {/* <View style={styles.iconCircle}> */}
+       
         <CustomImage
           source={images.shadowAlert}
           height={wp(25)}
           width={wp(25)}
           resizeMode="contain"
         />
-        {/* </View> */}
+
       </View>
 
       <BlankSpace height={hp(6)} />

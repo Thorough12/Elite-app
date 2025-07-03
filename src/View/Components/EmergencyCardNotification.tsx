@@ -1,23 +1,23 @@
 import React from 'react';
-import {View, Text, Image, TouchableOpacity, StyleSheet} from 'react-native';
+import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
-import {useColor} from '../../Model/Color/useColor';
-import {SizeType, useSize} from '../../Utils/useSize';
-import {CustomText} from './CustomText';
-import {textSize} from '../../Utils/textSize';
-import {FontsVariant} from '../../Utils/fontsVariant';
-import {CustomImage} from './CustomImage';
-import {BlankSpace} from './BlankSpace';
-import {Button, ButtonVariant} from './Button';
-import {ColorObject} from '../../Model/Color/ColorName';
-import {images} from '../../Utils/ImagePath';
+import { useResponsive } from '../../Controller/Styles/useResponsive';
+import { useColor } from '../../Model/Color/useColor';
+import { SizeType, useSize } from '../../Utils/useSize';
+import { CustomText } from './CustomText';
+import { textSize } from '../../Utils/textSize';
+import { FontsVariant } from '../../Utils/fontsVariant';
+import { CustomImage } from './CustomImage';
+import { BlankSpace } from './BlankSpace';
+import { Button, ButtonVariant } from './Button';
+import { ColorObject } from '../../Model/Color/ColorName';
+import { images } from '../../Utils/ImagePath';
 
-const EmergencyCardNotification = ({onYessPress}:any) => {
-  const {wp, hp} = useResponsive();
+const EmergencyCardNotification = ({ onYessPress }: any) => {
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   return (
     <LinearGradient
       colors={[Colors.secondary_037, Colors.secondary_038]}
@@ -31,29 +31,30 @@ const EmergencyCardNotification = ({onYessPress}:any) => {
           fontFamily={FontsVariant.FigtreeMedium}
           color={Colors.secondary_001}
         />
-
-        <View
-          style={{
-            width: 83,
-            height: 83,
-            backgroundColor: Colors.secondary_037,
-            borderRadius: 41,
-            position: 'absolute',
-            bottom: -50,
-            alignSelf: 'center',
-            justifyContent: 'center',
-            alignItems: 'center',
-          }}>
-          <View style={styles.iconCircle}>
-            <CustomImage
-              source={images.siren}
-              height={wp(10)}
-              width={wp(10)}
-              resizeMode="contain"
-            />
-          </View>
-        </View>
       </LinearGradient>
+      <View
+        style={{
+          width: 83,
+          height: 83,
+          backgroundColor: Colors.secondary_037,
+          borderRadius: 41,
+          position: 'absolute',
+          top: 65,
+          alignSelf: 'center',
+          justifyContent: 'center',
+          alignItems: 'center',
+
+        }}>
+
+        <CustomImage
+          source={images.shadowAlert}
+          height={wp(25)}
+          width={wp(25)}
+          resizeMode="contain"
+        />
+
+      </View>
+
 
       <BlankSpace height={hp(6)} />
       <View style={styles.profileSection}>
@@ -80,10 +81,10 @@ const EmergencyCardNotification = ({onYessPress}:any) => {
             fontSize={textSize.small_4x}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_003}
-            style={{bottom: hp(1.5)}}
+            style={{ bottom: hp(1.5) }}
           />
         </View>
-        <View style={{flexDirection: 'row', left: wp(14.9), bottom: hp(2.5)}}>
+        <View style={{ flexDirection: 'row', left: wp(14.9), bottom: hp(2.5) }}>
           <CustomImage
             source={images.marker}
             height={wp(5)}
@@ -101,7 +102,7 @@ const EmergencyCardNotification = ({onYessPress}:any) => {
         <BlankSpace height={hp(1)} />
       </View>
       <View style={styles.buttonRow}>
-        <View style={{alignSelf: 'center'}}>
+        <View style={{ alignSelf: 'center' }}>
           <Button
             titleSize={getSize(SizeType.small_4x)}
             height={hp(4.8)}
@@ -109,7 +110,7 @@ const EmergencyCardNotification = ({onYessPress}:any) => {
             title="Accept"
             variant={ButtonVariant.defaultBackground}
             onPress={onYessPress}
-          />
+            isButtonDisabled={false} />
         </View>
       </View>
     </LinearGradient>

@@ -15,6 +15,7 @@ import {
 import messaging, {
   AuthorizationStatus,
 } from '@react-native-firebase/messaging';
+import { changeNewNotificationStatus } from "../../Model/Notification/notificationSlice";
 
 export const NavigationContainerStack = (): JSX.Element => {
 
@@ -81,11 +82,14 @@ export const NavigationContainerStack = (): JSX.Element => {
     // Foreground
     const unsubscribeForeground = messaging().onMessage(async remoteMessage => {
       console.log("Foreground FCM message:", remoteMessage);
+      dispatch(changeNewNotificationStatus(true))
+
     });
 
     // When app opened from background
     const unsubscribeBackground = messaging().onNotificationOpenedApp(remoteMessage => {
       console.log("Notification caused app to open from background:", remoteMessage);
+      dispatch(changeNewNotificationStatus(true))
     });
 
     // When app opened from quit state
@@ -94,6 +98,7 @@ export const NavigationContainerStack = (): JSX.Element => {
       .then(remoteMessage => {
         if (remoteMessage) {
           console.log("Notification caused app to open from quit state:", remoteMessage);
+          dispatch(changeNewNotificationStatus(true))
         }
       });
 

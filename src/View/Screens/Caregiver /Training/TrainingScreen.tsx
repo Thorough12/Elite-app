@@ -70,25 +70,39 @@ const TrainingScreen = () => {
   const searchResults = useAppSelector((state) => state.TrainingSlice.searchResults);
 
   // Check if we're currently searching
-  const isCurrentlySearching = searchText.trim().length > 0;
+  const isCurrentlySearching = searchText.trim().length > 0  ;
+  const isSelctAnyTopic = selectTopic.trim() !== 'All'
+
+  console.log('isSelctAnyTopic',isSelctAnyTopic)
+
+  // Helper function to fetch courses by topic
+  const fetchCoursesByTopic = (topic: string) => {
+    if (topic === 'All') {
+      fetchAllCourses({ page: 1, limit: 8 });
+    } else {
+      searchCourses({
+        page: 1,
+        limit: 20,
+        course_category: topic,
+      });
+    }
+  };
 
   // Debounced search function with 3-second delay
   const debouncedSearch = useCallback(
     debounce(async (searchQuery: string, category: string) => {
-      if (searchQuery.trim()) {
-        setIsSearching(true);
-        try {
-          await searchCourses({
-            page: 1,
-            limit: 20,
-            course_category: category === 'All' ? undefined : category,
-            name: searchQuery.trim()
-          });
-        } catch (error) {
-          console.error('Search failed:', error);
-        } finally {
-          setIsSearching(false);
-        }
+      setIsSearching(true);
+      try {
+        await searchCourses({
+          page: 1,
+          limit: 20,
+          course_category: category === 'All' ? undefined : category,
+          name: searchQuery.trim()
+        });
+      } catch (error) {
+        console.error('Search failed:', error);
+      } finally {
+        setIsSearching(false);
       }
     }, 3000), // 3 seconds delay
     [searchCourses]
@@ -101,13 +115,18 @@ const TrainingScreen = () => {
     } else {
       // Clear search results when text is empty
       dispatch(clearSearchResults());
+       // If search is cleared, fetch courses for the selected topic
+       fetchCoursesByTopic(selectTopic);
     }
   };
 
+  // Update topic change handler
   const handleTopicChange = (topic: string) => {
     setSelectTopic(topic);
     if (searchText.trim()) {
       debouncedSearch(searchText, topic);
+    } else {
+      fetchCoursesByTopic(topic);
     }
   };
 
@@ -289,12 +308,12 @@ const TrainingScreen = () => {
               )}
               scrollEventThrottle={16}>
 
-              {isCurrentlySearching ? (
+              {(isCurrentlySearching || isSelctAnyTopic) ? (
                 // Show search results
                 <View style={{ paddingHorizontal: wp(4) }}>
                   <BlankSpace height={hp(2)} />
                   <CustomText
-                    text={`Search Results for "${searchText}"`}
+                    text={`Search Results for "${searchText || selectTopic}"`}
                     fontSize={textSize.medium_2x}
                     fontFamily={FontsVariant.FigtreeMedium}
                     color={Colors.secondary_014}
@@ -327,7 +346,7 @@ const TrainingScreen = () => {
                   ) : (
                     <View style={{ alignItems: 'center', paddingVertical: hp(10) }}>
                       <CustomText
-                        text={`No courses found for "${searchText}"`}
+                        text={`No courses found for "${searchText || selectTopic}"`}
                         fontSize={textSize.small_4x}
                         fontFamily={FontsVariant.FigtreeMedium}
                         color={Colors.secondary_004}

@@ -117,6 +117,10 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
     }
   }, [courseDetails, dispatch]);
 
+
+
+
+  console.log('currentVideo?.video_url',currentVideo?.video_url)
   // Log current video changes
   useEffect(() => {
     if (currentVideo) {

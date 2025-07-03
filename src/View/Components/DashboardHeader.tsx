@@ -45,6 +45,8 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
   const navigation = useNavigation();
 
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
+  const newNotification: boolean = useAppSelector(state => state.NotificationSlice.NEW_NOTIFICATION);
+
   return (
     <View style={{ paddingTop: hp(4), width: wp(90) }}>
       {/* Top Section */}
@@ -124,17 +126,19 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                   resizeMode="contain"
                 />
                 {/* Purple dot */}
-                <View
+                {newNotification && <View
                   style={{
                     position: 'absolute',
-                    top: -2,
-                    right: -2,
-                    height: wp(2.5),
-                    width: wp(2.5),
-                    borderRadius: wp(1.25),
+                    top: -1,
+                    right: 2,
+                    height: wp(2.8),
+                    width: wp(2.8),
+                    borderRadius: wp(2.8) / 2,
                     backgroundColor: Colors.default_001,
+                    borderWidth: 0.5,
+                    borderColor: 'white'
                   }}
-                />
+                />}
               </View>
             </TouchableOpacity>
 

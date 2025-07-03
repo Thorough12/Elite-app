@@ -1,6 +1,7 @@
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import {ImageSourcePropType} from 'react-native';
-import { ScreenParamList } from '../../Adapter/Navigation/screenTypes';
+import { ScreenParamList } from '../Adapter/Navigation/screenTypes';
+
 
 export type errorTypes = {
   response: {

@@ -25,6 +25,7 @@ import { useNotification } from '../../../../Utils/apiCommonMethods';
 import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
 import { NofificationDetails, Notification } from '../../../../Types/NotificationType';
 import { isCaregiver } from '../../../../Utils/utilsMethods';
+import NotificationScreenSkeleton from '../../../../Model/Skeleton/NotificationScreenSkeleton';
 
 const General = () => {
   const { wp, hp } = useResponsive();
@@ -46,7 +47,7 @@ const General = () => {
       backgroundColor: Colors.secondary_001,
       paddingVertical: hp(2),
       paddingHorizontal: wp(5),
-      marginHorizontal: wp(3),
+      // marginHorizontal: wp(3),
       marginBottom: hp(1.5),
       borderWidth: wp(0.1),
       borderColor: Colors.default_001,
@@ -54,6 +55,7 @@ const General = () => {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
+      
     },
     leftContent: { flexDirection: 'row', alignItems: 'center', flex: 1 },
     iconContainer: {
@@ -92,7 +94,7 @@ const General = () => {
   });
 
 
-
+console.log(isFetchingNotification && (!notifications || notifications.length === 0))
 
   useEffect(()=>{
     if (isRefreshing && !isFetchingNotification) {
@@ -366,10 +368,13 @@ const General = () => {
 
           </View> */}
 
+      {isFetchingNotification && (!notifications || notifications?.length === 0) ? (
+        <NotificationScreenSkeleton />
+      ) : (
         <CustomPaginatedFlatList
           data={notifications}
           renderItem={renderItem}
-          isLoading={isFetchingNotification && !isRefreshing}
+          isLoading={isFetchingNotification && notifications && notifications?.length > 0}
           isRefreshing={isRefreshing}
           onRefresh={handelRefresh}
           onEndReached={() => {
@@ -388,7 +393,7 @@ const General = () => {
             </View>
           }
         />
-     
+      )}
     </View>
   );
 };
