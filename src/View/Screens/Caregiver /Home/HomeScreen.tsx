@@ -159,7 +159,7 @@ export const HomeScreen = () => {
       isSearch
       onIconPress={() => navigation.navigate(Screens.ProfileDetails)}
       onBellPress={() => navigation.navigate(Screens.Notification)}
-      hideChatIcon
+      onChatPress={() => navigation.navigate(Screens.ChatList)}
     />
   );
 
@@ -287,7 +287,7 @@ export const HomeScreen = () => {
                 <View>
                   <BlankSpace height={hp(3)} />
                   <CategoryHeader
-                  hideViewAllBtn
+                    hideViewAllBtn
                     headText={'Certificates'}
                     renderComponent={
                       <Carousel data={certificates}
@@ -299,7 +299,7 @@ export const HomeScreen = () => {
                 </View>
               )
             }
-            <BlankSpace height={hp(2)}/>
+            <BlankSpace height={hp(2)} />
           </View>
 
         </ScrollView>

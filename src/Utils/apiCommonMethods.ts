@@ -39,6 +39,7 @@ export const useFetchUserProfile = (
     onSuccess: (data: SigninUserResponseType) => {
       colorLog.green(data.data);
       dispatch(setUser(data.data));
+      
       onSuccessCallback?.(data.data);
     },
     onError: (error: any) => {

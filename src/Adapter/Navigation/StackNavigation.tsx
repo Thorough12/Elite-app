@@ -46,6 +46,8 @@ import PopularCourses from '../../View/Screens/Caregiver /Training/PopularCourse
 import SearchResults from '../../View/Screens/Caregiver /Training/SearchResults';
 import ForgetPassVerification from '../../View/Screens/Auth/ForgetPassVerification';
 import EditProfile from '../../View/Screens/Home/EditProfile';
+import ChatList from '../../View/Screens/Chat/ChatList';
+import ChatScreen from '../../View/Screens/Chat/ChatScreen';
 const Stack = createNativeStackNavigator<ScreenParamList>();
 
 export const StackNavigation = (): JSX.Element => {
@@ -151,6 +153,9 @@ export const StackNavigation = (): JSX.Element => {
       <Stack.Screen name={Screens.OngoingCourses} component={OngoingCourses} />
       <Stack.Screen name={Screens.PopularCourses} component={PopularCourses} />
       <Stack.Screen name={Screens.SearchResults} component={SearchResults} />
+
+      <Stack.Screen name={Screens.ChatList} component={ChatList}/>
+      <Stack.Screen name={Screens.ChatScreen} component={ChatScreen}/>
     </Stack.Navigator>
   );
 };

@@ -2089,6 +2089,11 @@
   dependencies:
     firebase "11.3.1"
 
+"@react-native-firebase/database@^22.2.1":
+  version "22.2.1"
+  resolved "https://registry.yarnpkg.com/@react-native-firebase/database/-/database-22.2.1.tgz#9eb692ce80c8b14cf46e5cbb32f247680ac7c68a"
+  integrity sha512-DC/02/gsYbRuWuXUpLSUPkiIbckMC7vDII+uqY/p+xuWbn0CtvBuGo6bPrmA7FP4A5wUzGhGlBxySe7V32NsfA==
+
 "@react-native-firebase/firestore@^22.2.1":
   version "22.2.1"
   resolved "https://registry.yarnpkg.com/@react-native-firebase/firestore/-/firestore-22.2.1.tgz#6446b1215d8109fc0a152fc1e445fd27b05e9bf0"

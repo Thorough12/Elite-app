@@ -106,7 +106,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
           userName={userDetails?.full_name || ''}
           isSearch={!isAllListsEmpty()}
           onIconPress={() => navigation.navigate(Screens.ProfileDetails)}
-          onChatPress={() => navigation.navigate(Screens.Chat)}
+          onChatPress={() => navigation.navigate(Screens.ChatList)}
           onBellPress={() => navigation.navigate(Screens.Notification)}
         />
       </>

@@ -61,6 +61,7 @@ const Chat = ({ navigation }: Props): JSX.Element => {
 
 
   const userId = userDetails?.id;
+  
   const chatDocRef = (id: string) => firestore()
     .collection('chatRooms')
     .doc(id)

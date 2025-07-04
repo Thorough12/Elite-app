@@ -65,6 +65,9 @@ export enum Screens {
   OngoingCourses = 'OngoingCourses',
   PopularCourses = 'PopularCourses',
   SearchResults = 'SearchResults',
+
+  ChatList='ChatList',
+  ChatScreen='ChatScreen'
 }
 
 export type ScreenParamList = {
@@ -132,4 +135,7 @@ export type ScreenParamList = {
   [Screens.OngoingCourses]: undefined;
   [Screens.PopularCourses]: undefined;
   [Screens.SearchResults]: { searchText: string; selectedCategory: string };
+
+  [Screens.ChatList]:undefined;
+  [Screens.ChatScreen]:undefined
 };

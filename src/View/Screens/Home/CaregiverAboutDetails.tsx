@@ -38,14 +38,19 @@ import PatientDetailsSkeleton from '../../../Model/Skeleton/PatientDetailsSkelet
 import BlurWrapper from '../../../Adapter/Blur/BlurWrapper';
 import { ProfileDetailsListCard } from '../../Components/ProfileDetailsListCard';
 import { capitalizeFirstLetter, getLanguageName } from '../../../Utils/utilsMethods';
+import { Button, ButtonVariant } from '../../Components/Button';
+import { SizeType, useSize } from '../../../Utils/useSize';
+import { NavigationProp } from '../../../Types/CommonTypes';
+import { Screen } from 'react-native-screens';
+import { Screens } from '../../../Adapter/Navigation/screenTypes';
 
 const CaregiverAboutDetails = () => {
   const { hp, wp } = useResponsive();
-  const nav = useNavigation();
+  const navigation = useNavigation<NavigationProp>();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
   const dispatch = useAppDispatch()
-
+  const { getSize } = useSize();
 
   const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
   const caregiverDetails = useAppSelector((state) => state.DashboardSlice.CAREGIVER_DETAILS);
@@ -254,7 +259,7 @@ const CaregiverAboutDetails = () => {
 
 
           <TouchableOpacity
-            onPress={() => nav.goBack()}
+            onPress={() => navigation.goBack()}
             style={{
               borderRadius: wp(11) / 2,
               height: wp(11),
@@ -269,7 +274,7 @@ const CaregiverAboutDetails = () => {
               height={wp(5)}
               width={wp(5)}
               resizeMode="contain"
-              onPress={() => nav.goBack()}
+              onPress={() => navigation.goBack()}
               style={{ alignSelf: 'center' }}
             />
           </TouchableOpacity>
@@ -417,6 +422,28 @@ const CaregiverAboutDetails = () => {
               />
             }
           />}
+          <BlankSpace height={hp(2)} />
+
+          <Button
+            titleSize={getSize(SizeType.small_4x)}
+            height={hp(6.3)}
+            width={'100%'}
+            title={'Chat'}
+            variant={ButtonVariant.defaultBackground}
+            onPress={() => (navigation as any).navigate(Screens.ChatScreen, {
+              roomId: '',
+              otherUserId: user.id,
+              otherUser: {
+                id: user.id,
+                name: user.full_name,
+                profilePhoto: user.profile_picture,
+              }
+            })}
+            isButtonDisabled={false}
+            isButtonLoading={false}
+          />
+          <BlankSpace height={hp(2)} />
+
         </View>
       </View>
     </ScrollView>

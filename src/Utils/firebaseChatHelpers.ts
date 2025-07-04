@@ -1,0 +1,218 @@
+import firestore from '@react-native-firebase/firestore';
+import type { FirebaseFirestoreTypes } from '@react-native-firebase/firestore';
+import database from '@react-native-firebase/database';
+import { useEffect, useState } from 'react';
+
+// --- Types ---
+export interface UserDetails {
+  name: string;
+  avatarUrl?: string;
+  [key: string]: any;
+}
+
+export interface UserChatRef {
+  chat: FirebaseFirestoreTypes.DocumentReference;
+  receiver: FirebaseFirestoreTypes.DocumentReference;
+  userDetails: UserDetails;
+  lastMessage?: FirebaseFirestoreTypes.DocumentReference;
+  unreadCount?: number;
+  pinned?: boolean;
+  lastMessageData?: any;
+  receiverData?: any;
+}
+
+export interface Message {
+  messageId: string;
+  senderId: string;
+  text: string;
+  timestamp: any;
+  type: string;
+  fileUrl?: string;
+  isSeen: boolean;
+}
+
+// --- Helpers ---
+
+// Ensure a user exists in Firestore, create if not
+export const ensureUserExists = async (userId: string, userInfo: any) => {
+    console.log('ensureUserExists',userInfo,userId)
+
+  const userRef = firestore().collection('users').doc(userId);
+  const userSnap = await userRef.get();
+  if (!userSnap.exists()) {
+    console.log('ensureUserExists',userInfo,userId)
+    await userRef.set(userInfo, { merge: true });
+  }
+};
+
+// Get or create a chatId for two users, and ensure user chat refs are set
+export const getOrCreateChatId = async (
+  userId1: string,
+  userId2: string,
+  userInfo: Record<string, any>
+): Promise<string> => {
+
+
+    console.log(userId1,userId2,userInfo)
+  // Ensure both users exist in Firestore
+  await Promise.all([
+    ensureUserExists(userId1, userInfo[userId1]),
+    ensureUserExists(userId2, userInfo[userId2]),
+  ]);
+  // Sort user IDs to ensure unique chat for any pair
+  const members = [userId1, userId2].sort();
+  const chatsCol = firestore().collection('chats');
+  const chatQuery = await chatsCol.where('members', '==', members).get();
+  let chatId: string;
+  let chatRef: FirebaseFirestoreTypes.DocumentReference;
+  if (!chatQuery.empty) {
+    chatId = chatQuery.docs[0].id;
+    chatRef = chatsCol.doc(chatId);
+  } else {
+    const chatDoc = await chatsCol.add({
+      members,
+      isGroup: false,
+      createdAt: firestore.FieldValue.serverTimestamp(),
+    });
+    chatId = chatDoc.id;
+    chatRef = chatDoc;
+  }
+  // Set user chat refs for both users
+  const user1Ref = firestore().collection('users').doc(userId1);
+  const user2Ref = firestore().collection('users').doc(userId2);
+  await Promise.all([
+    user1Ref.collection('chats').doc(chatId).set({
+      chat: chatRef,
+      receiver: user2Ref,
+      unreadCount: 0,
+      pinned: false,
+    }, { merge: true }),
+    user2Ref.collection('chats').doc(chatId).set({
+      chat: chatRef,
+      receiver: user1Ref,
+      unreadCount: 0,
+      pinned: false,
+    }, { merge: true }),
+  ]);
+  return chatId;
+};
+
+// Send a message and update chatRefs for both users
+export const sendMessage = async (
+  chatId: string,
+  senderId: string,
+  receiverId: string,
+  messageText: string,
+  type: string = 'text',
+  fileUrl: string = ''
+) => {
+  const timestamp = firestore.FieldValue.serverTimestamp();
+  const chatRef = firestore().collection('chats').doc(chatId);
+  const messageRef = chatRef.collection('messages').doc();
+  const messageData: Message = {
+    messageId: messageRef.id,
+    senderId,
+    text: messageText,
+    timestamp,
+    type,
+    fileUrl,
+    isSeen: false,
+  };
+  console.log('messageData',messageData)
+  await messageRef.set(messageData);
+  // Update lastMessage field in chat doc (as a ref)
+  await chatRef.set({
+    lastMessage: messageRef,
+    lastMessageTime: timestamp,
+  }, { merge: true });
+  // Update user chatRefs
+  const user1Ref = firestore().collection('users').doc(senderId);
+  const user2Ref = firestore().collection('users').doc(receiverId);
+  await Promise.all([
+    user1Ref.collection('chats').doc(chatId).set({
+      lastMessage: messageRef,
+      unreadCount: 0,
+    }, { merge: true }),
+    user2Ref.collection('chats').doc(chatId).set({
+      lastMessage: messageRef,
+      unreadCount: firestore.FieldValue.increment(1),
+    }, { merge: true }),
+  ]);
+};
+
+// Mark all unseen messages as seen for the current user
+export const markUnseenMessagesAsSeen = async (chatId: string, userId: string) => {
+  const snapshot = await firestore()
+    .collection('chats')
+    .doc(chatId)
+    .collection('messages')
+    .where('isSeen', '==', false)
+    .where('senderId', '!=', userId)
+    .get();
+  const batch = firestore().batch();
+  snapshot.forEach((doc) => batch.update(doc.ref, { isSeen: true }));
+  await batch.commit();
+  // Reset unreadCount for this user
+  await firestore().collection('users').doc(userId).collection('chats').doc(chatId).set({
+    unreadCount: 0,
+  }, { merge: true });
+};
+
+// React hook to listen to user chatRefs
+export const useChatList = (currentUserId: string) => {
+  const [chatList, setChatList] = useState<UserChatRef[]>([]);
+  useEffect(() => {
+    if (!currentUserId) return;
+    const unsubscribe = firestore()
+      .collection('users')
+      .doc(currentUserId)
+      .collection('chats')
+      .orderBy('lastMessage', 'desc')
+      .onSnapshot(async (snapshot) => {
+        // For each chatRef, resolve lastMessage and receiver details
+        const chats: UserChatRef[] = await Promise.all(snapshot.docs.map(async (doc) => {
+          const data = doc.data() as UserChatRef;
+          let lastMessageData = null;
+          if (data.lastMessage) {
+            const msgSnap = await data.lastMessage.get();
+            lastMessageData = msgSnap.exists() ? msgSnap.data() : null;
+          }
+          let receiverData = null;
+          if (data.receiver) {
+            const receiverSnap = await data.receiver.get();
+            receiverData = receiverSnap.exists() ? receiverSnap.data() : null;
+          }
+          return {
+            ...data,
+            lastMessageData,
+            receiverData,
+          };
+        }));
+        
+        setChatList(chats);
+      });
+    return () => unsubscribe();
+  }, [currentUserId]);
+  return chatList;
+};
+
+// Setup presence in RTDB and Firestore
+export const setupPresence = (userId: string) => {
+  const userStatusDatabaseRef = database().ref(`/status/${userId}`);
+  const userDocRef = firestore().collection('users').doc(userId);
+  database().ref('.info/connected').on('value', async (snapshot) => {
+    if (snapshot.val() === false) return;
+    await userStatusDatabaseRef.onDisconnect().set({
+      state: 'offline',
+      lastChanged: database.ServerValue.TIMESTAMP,
+    });
+    userStatusDatabaseRef.set({
+      state: 'online',
+      lastChanged: database.ServerValue.TIMESTAMP,
+    });
+    userDocRef.update({
+      isOnline: true,
+      lastSeen: firestore.FieldValue.serverTimestamp(),
+    });
+  });
+}; 

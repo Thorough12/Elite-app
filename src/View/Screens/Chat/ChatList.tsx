@@ -1,0 +1,223 @@
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React from 'react';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { useSize } from '../../../Utils/useSize';
+import Defaultbackground from '../../Components/Defaultbackground';
+import CommonHeader from '../../Components/CommonHeader';
+import { CustomText } from '../../Components/CustomText';
+import { textSize } from '../../../Utils/textSize';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { BlankSpace } from '../../Components/BlankSpace';
+import ComplianceForm from '../Caregiver /Notification/ComplianceForm';
+import { useSafeArea } from '../../../Adapter/SafeAreaView/useSafeArea';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import General from '../Caregiver /Notification/General';
+import JobPost from '../Caregiver /Notification/JobPost';
+import { isCaregiver } from '../../../Utils/utilsMethods';
+import { UserType } from '../../../Types/AuthTypes';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { CustomPaginatedFlatList } from '../../Components/CustomPaginatedFlatList';
+import { useNavigation } from '@react-navigation/native';
+import { useChatList } from '../../../Utils/firebaseChatHelpers';
+
+const ChatList = () => {
+  const { wp, hp } = useResponsive();
+  const Colors = useColor();
+  const { hasNotch } = useSafeArea();
+  const insets = useSafeAreaInsets();
+  type typeOfTab = 'Agency' | 'Client' | 'Caregiver'
+
+  const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
+  const preSelectedTab = isCaregiver(userDetails?.role) ? 'Client' : 'Caregiver'
+  const [selectedTab, setselectedTab] = React.useState<typeOfTab>(preSelectedTab);
+
+  const navigation = useNavigation();
+  const chatRooms = useChatList(userDetails?.id);
+  const loading = !chatRooms;
+
+  console.log('chatRooms.....',chatRooms)
+
+  // Helper to format Firestore timestamp
+  const formatMessageTime = (timestamp: any) => {
+    if (!timestamp) return '';
+    const date = timestamp.seconds ? new Date(timestamp.seconds * 1000) : new Date();
+    const now = new Date();
+    const diff = now.getTime() - date.getTime();
+    const dayDiff = Math.floor(diff / (1000 * 60 * 60 * 24));
+    if (dayDiff === 0) {
+      return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    } else if (dayDiff === 1) {
+      return 'Yesterday';
+    } else if (dayDiff < 7) {
+      return date.toLocaleDateString([], { weekday: 'long' });
+    } else {
+      return date.toLocaleDateString();
+    }
+  };
+
+  const styles = StyleSheet.create({
+    tabContainer: {
+      marginTop: hp(1),
+      flexDirection: 'row',
+      backgroundColor: '#F4EEFD',
+      borderColor: Colors.secondary_043,
+      borderRadius: wp(8),
+      paddingVertical: hp(0.8),
+      alignSelf: 'center',
+      width: wp(95),
+      borderWidth: wp(0.4),
+      elevation: 5,
+    },
+    tabButton: {
+      flex: 1,
+      paddingVertical: wp(3.5),
+      borderRadius: wp(7),
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    activeTabButton: {
+      backgroundColor: '#a879ee',
+      width: wp(20),
+      marginLeft: wp(2),
+      marginRight: wp(2),
+      borderRadius: wp(7),
+      alignSelf: 'center',
+    },
+    tabText: {
+      color: Colors.default_001,
+      fontSize: textSize.small_3x,
+      fontFamily: FontsVariant.FigtreeSemiBold,
+    },
+    activeTabText: {
+      color: 'white',
+    },
+    contentContainer: {
+      paddingHorizontal: wp(5),
+      flex: 1
+    },
+  });
+
+  const handleTabPress = (
+    tabName: typeOfTab,
+  ) => {
+    setselectedTab(tabName);
+  };
+
+  const renderHeader = () => {
+    return (
+      <>
+        <CommonHeader title={'Chat List'} isBack={true} />
+      </>
+    );
+  };
+
+  const renderTopTab = () => {
+    return (
+      <View style={styles.tabContainer}>
+       <TouchableOpacity
+          onPress={() => handleTabPress(preSelectedTab)}
+          style={[
+            styles.tabButton,
+            selectedTab === preSelectedTab && styles.activeTabButton,
+          ]}>
+          <CustomText
+            text={preSelectedTab}
+            fontSize={textSize.small_3x}
+            style={[
+              styles.tabText,
+              selectedTab === preSelectedTab && styles.activeTabText,
+            ]}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity
+          onPress={() => handleTabPress('Agency')}
+          style={[
+            styles.tabButton,
+            selectedTab === 'Agency' && styles.activeTabButton,
+          ]}>
+          <CustomText
+            text={'Agency'}
+            fontSize={textSize.small_3x}
+            style={[
+              styles.tabText,
+              selectedTab === 'Agency' && styles.activeTabText,
+            ]}
+          />
+        </TouchableOpacity>
+      </View>
+    );
+  };
+
+  const renderContent = () => {
+    switch (selectedTab) {
+      case preSelectedTab:
+        return <RenderAllChatList />;
+      case 'Agency':
+        return <RenderAgentChatList />;
+      default:
+        return null;
+    }
+  };
+
+  const RenderAllChatList = () => {
+    return (
+      <CustomPaginatedFlatList
+        data={chatRooms}
+        isLoading={loading}
+        renderItem={({ item }) => {
+          const otherUser = {
+            id: item.receiver?.id,
+            name: item.receiverData?.full_name || item.receiverData?.name,
+            profilePhoto: item.receiverData?.profile_picture_url || item.receiverData?.avatarUrl,
+          };
+          return (
+            <TouchableOpacity
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                paddingVertical: hp(1.5),
+                borderBottomWidth: 1,
+                borderColor: '#eee',
+              }}
+              onPress={() => (navigation as any).navigate('ChatScreen', { chatId: item.chat.id, otherUserId: otherUser.id, otherUser })}
+            >
+              <View style={{ marginRight: wp(3) }}>
+                <CustomText text={otherUser.name || 'User'} fontSize={textSize.small_3x} fontFamily={FontsVariant.FigtreeSemiBold} />
+                <CustomText text={item.lastMessageData?.text || ''} fontSize={textSize.small_2x} color={'#888'} numberOfLines={1} />
+              </View>
+              <View style={{ marginLeft: 'auto', alignItems: 'flex-end' }}>
+                <CustomText text={formatMessageTime(item.lastMessageData?.timestamp)} fontSize={textSize.small_2x} color={'#aaa'} />
+              </View>
+            </TouchableOpacity>
+          );
+        }}
+        keyExtractor={item => item.chat.id}
+      />
+    );
+  };
+
+  const RenderAgentChatList = () => {
+    return (
+      <CustomPaginatedFlatList
+        data={[]}
+        renderItem={({ item }) => {
+          return (
+            <View></View>
+          )
+        }}
+      />
+    )
+  }
+
+  return (
+    <View style={{ flex: 1, paddingTop: hasNotch() ? insets.top / 2 : 0, backgroundColor: 'white' }}>
+      {renderHeader()}
+      {renderTopTab()}
+      <BlankSpace height={hp(1.5)} />
+      <View style={styles.contentContainer}>{renderContent()}</View>
+    </View>
+  );
+};
+
+export default ChatList;

@@ -14,6 +14,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NavigationProp } from '../../../Types/CommonTypes';
 import { Screens } from '../../../Adapter/Navigation/screenTypes';
 import { CourseDetails, OngoingCourseDetails, Course } from '../../../Types/TrainingType';
+import { CustomImage } from '../CustomImage';
 
 const TrainingCard = ({
   itemWidth,
@@ -43,18 +44,20 @@ const TrainingCard = ({
   // 
   return (
     <View style={[styles.card, { shadowColor: Colors.secondary_001 }]}>
-      <Image
+      <CustomImage
         source={courseData?.banner_url ? { uri: courseData?.banner_url } : require('../../../Assets/Images/training_image.png')} // Replace with your actual image
-        style={[
-          styles.image,
+        style={
           {
-            width: cardWidth,
-            height: hp(20),
+            borderTopLeftRadius: 15,
+            borderTopRightRadius: 15,
+            zIndex: 999,
             borderRadius: 30,
-          },
-        ]}
-        resizeMode="cover"
-      />
+          } 
+        }
+        resizeMode="cover" 
+        width={cardWidth}
+        height={hp(20)}      
+        />
 
       <View style={styles.content}>
         <BlankSpace height={hp(2)} />
