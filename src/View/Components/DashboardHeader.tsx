@@ -101,7 +101,7 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                     resizeMode="contain"
                   />
                   {/* Purple dot */}
-                  <View
+                  {/* <View
                     style={{
                       position: 'absolute',
                       top: -2,
@@ -111,7 +111,7 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                       borderRadius: wp(1.25),
                       backgroundColor: Colors.secondary_008,
                     }}
-                  />
+                  /> */}
                 </View>
               </TouchableOpacity>
             )}

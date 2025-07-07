@@ -34,7 +34,7 @@ import { END_POINTS, RESCHEDULE_STATUS, ScheduleStatus } from '../../../../Utils
 import { apiServices } from '../../../../Adapter/Axios/axiosService';
 import { colorLog } from '../../../../Utils/colorLog';
 import { ErrorMethods } from '../../../../Utils/ErrorHandler';
-import { ScheduleDetailsResponse } from '../../../../Types/AppointmentSchedule';
+import { ScheduleDay, ScheduleDetailsResponse } from '../../../../Types/AppointmentSchedule';
 import { rejectNewAppointment, rejectUpcomingAppointment, setAppointmentDetails } from '../../../../Model/Appointment/appointmentSlice';
 import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import CustomLoader from '../../../Components/CustomLoader';
@@ -218,111 +218,117 @@ const PatientDetails = () => {
           />
           <BlankSpace height={hp(1)} />
 
-          {appointmentDetails?.schedule?.schedule_days?.length > 0 ? <View style={styles.dateTimeContainer}>
-            <View style={{ flex: 1 }}>
+          {appointmentDetails?.schedule?.schedule_days?.length > 0 ? (
+            <View>
+              {appointmentDetails.schedule.schedule_days.map((day: ScheduleDay, idx: number) => (
+                <View key={idx} style={styles.dateTimeContainer}>
+                  <View style={{ flex: 1 }}>
+                    <CustomText
+                      text="Start Treatment"
+                      fontSize={textSize.small_2x}
+                      fontFamily={FontsVariant.FigtreeMedium}
+                      color={Colors.secondary_003}
+                    />
+                    <BlankSpace height={hp(1)} />
+                    <View style={styles.dateRow}>
+                      <CustomImage
+                        source={require('../../../../Assets/Images/calender.png')}
+                        height={wp(5.1)}
+                        width={wp(5.1)}
+                        resizeMode="contain"
+                      />
+                      <BlankSpace width={wp(2)} />
+                      <CustomText
+                        text={formatDate(day.date)}
+                        fontSize={textSize.small_4x}
+                        fontFamily={FontsVariant.FigtreeRegular}
+                        color={Colors.secondary_004}
+                      />
+                    </View>
+                    <BlankSpace height={hp(1)} />
+                    <View style={styles.dateRow}>
+                      <CustomImage
+                        source={require('../../../../Assets/Images/clock.png')}
+                        height={wp(5.1)}
+                        width={wp(5.1)}
+                        resizeMode="contain"
+                      />
+                      <BlankSpace width={wp(2)} />
+                      <CustomText
+                        text={formatToAmPm(day.start_time)}
+                        fontSize={textSize.small_4x}
+                        fontFamily={FontsVariant.FigtreeRegular}
+                        color={Colors.secondary_004}
+                      />
+                    </View>
+                  </View>
+                  <View
+                    style={{
+                      flex: 0.6,
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                    }}>
+                    <View
+                      style={{
+                        backgroundColor: Colors.secondary_004,
+                        height: 1,
+                        width: 15,
+                      }}
+                    />
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <CustomText
+                      text="End Treatment"
+                      fontSize={textSize.small_2x}
+                      fontFamily={FontsVariant.FigtreeMedium}
+                      color={Colors.secondary_003}
+                    />
+                    <BlankSpace height={hp(1)} />
+                    <View style={styles.dateRow}>
+                      <CustomImage
+                        source={require('../../../../Assets/Images/calender.png')}
+                        height={wp(5.1)}
+                        width={wp(5.1)}
+                        resizeMode="contain"
+                      />
+                      <BlankSpace width={wp(2)} />
+                      <CustomText
+                        text={formatDate(day.date)}
+                        fontSize={textSize.small_4x}
+                        fontFamily={FontsVariant.FigtreeRegular}
+                        color={Colors.secondary_004}
+                      />
+                    </View>
+                    <BlankSpace height={hp(1)} />
+                    <View style={styles.dateRow}>
+                      <CustomImage
+                        source={require('../../../../Assets/Images/clock.png')}
+                        height={wp(5.1)}
+                        width={wp(5.1)}
+                        resizeMode="contain"
+                      />
+                      <BlankSpace width={wp(2)} />
+                      <CustomText
+                        text={formatToAmPm(day.end_time)}
+                        fontSize={textSize.small_4x}
+                        fontFamily={FontsVariant.FigtreeRegular}
+                        color={Colors.secondary_004}
+                      />
+                    </View>
+                  </View>
+                </View>
+              ))}
+            </View>
+          ) : (
+            <View style={[styles.dateTimeContainer, { justifyContent: 'center', alignItems: 'center' }]}> 
               <CustomText
-                text="Start Treatment"
-                fontSize={textSize.small_2x}
-                fontFamily={FontsVariant.FigtreeMedium}
-                color={Colors.secondary_003}
-              />
-              <BlankSpace height={hp(1)} />
-              <View style={styles.dateRow}>
-                <CustomImage
-                  source={require('../../../../Assets/Images/calender.png')}
-                  height={wp(5.1)}
-                  width={wp(5.1)}
-                  resizeMode="contain"
-                />
-                <BlankSpace width={wp(2)} />
-                <CustomText
-                  text={formatDate(appointmentDetails?.schedule?.schedule_days[0]?.date)}
-                  fontSize={textSize.small_4x}
-                  fontFamily={FontsVariant.FigtreeRegular}
-                  color={Colors.secondary_004}
-                />
-              </View>
-              <BlankSpace height={hp(1)} />
-              <View style={styles.dateRow}>
-                <CustomImage
-                  source={require('../../../../Assets/Images/clock.png')}
-                  height={wp(5.1)}
-                  width={wp(5.1)}
-                  resizeMode="contain"
-                />
-                <BlankSpace width={wp(2)} />
-                <CustomText
-                  text={formatToAmPm(appointmentDetails?.schedule?.schedule_days[0]?.start_time)}
-                  fontSize={textSize.small_4x}
-                  fontFamily={FontsVariant.FigtreeRegular}
-                  color={Colors.secondary_004}
-                />
-              </View>
-            </View>
-
-            <View
-              style={{
-                flex: 0.6,
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}>
-              <View
-                style={{
-                  backgroundColor: Colors.secondary_004,
-                  height: 1,
-                  width: 15,
-                }}
+                text="No schedule available"
+                fontSize={textSize.small_4x}
+                fontFamily={FontsVariant.FigtreeRegular}
+                color={Colors.secondary_004}
               />
             </View>
-
-            <View style={{ flex: 1 }}>
-              <CustomText
-                text="Start Treatment"
-                fontSize={textSize.small_2x}
-                fontFamily={FontsVariant.FigtreeMedium}
-                color={Colors.secondary_003}
-              />
-              <BlankSpace height={hp(1)} />
-              <View style={styles.dateRow}>
-                <CustomImage
-                  source={require('../../../../Assets/Images/calender.png')}
-                  height={wp(5.1)}
-                  width={wp(5.1)}
-                  resizeMode="contain"
-                />
-                <BlankSpace width={wp(2)} />
-                <CustomText
-                  text={formatDate(appointmentDetails?.schedule?.schedule_days[0]?.date)}
-                  fontSize={textSize.small_4x}
-                  fontFamily={FontsVariant.FigtreeRegular}
-                  color={Colors.secondary_004}
-                />
-              </View>
-              <BlankSpace height={hp(1)} />
-              <View style={styles.dateRow}>
-                <CustomImage
-                  source={require('../../../../Assets/Images/clock.png')}
-                  height={wp(5.1)}
-                  width={wp(5.1)}
-                  resizeMode="contain"
-                />
-                <BlankSpace width={wp(2)} />
-                <CustomText
-                  text={formatToAmPm(appointmentDetails?.schedule?.schedule_days[0]?.end_time)}
-                  fontSize={textSize.small_4x}
-                  fontFamily={FontsVariant.FigtreeRegular}
-                  color={Colors.secondary_004}
-                />
-              </View>
-            </View>
-          </View> : <View style={[styles.dateTimeContainer, { justifyContent: 'center', alignItems: 'center' }]}>
-            <CustomText
-              text="No schedule available"
-              fontSize={textSize.small_4x}
-              fontFamily={FontsVariant.FigtreeRegular}
-              color={Colors.secondary_004}
-            />
-          </View>}
+          )}
 
           <BlankSpace height={hp(2)} />
           <CustomText
@@ -333,7 +339,7 @@ const PatientDetails = () => {
           />
           <BlankSpace height={hp(1)} />
           <CustomText
-            text="It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout."
+            text={appointmentDetails?.schedule?.client_description || ''}
             fontSize={textSize.small_3x}
             fontFamily={FontsVariant.FigtreeRegular}
             color={Colors.secondary_004}
@@ -391,6 +397,25 @@ const PatientDetails = () => {
             isButtonDisabled={isChangingRescheduleStatus}
             isButtonLoading={isChangingRescheduleStatus}
           />}
+          <BlankSpace height={hp(1)} />
+          <Button
+            titleSize={getSize(SizeType.small_4x)}
+            height={hp(6.3)}
+            width={'100%'}
+            title={'Chat'}
+            variant={ButtonVariant.defaultBackground}
+            onPress={() => (navigation as any).navigate(Screens.ChatScreen, {
+              roomId: '',
+              otherUserId: appointmentDetails?.schedule.client_userid,
+              otherUser: {
+                id: appointmentDetails?.schedule.client_userid,
+                name: appointmentDetails?.schedule.client_name,
+                profilePhoto: appointmentDetails?.schedule?.client_photo || '',
+              }
+            })}
+            isButtonDisabled={false}
+            isButtonLoading={false}
+          />
           <BlankSpace height={hp(1)} />
           <Button
             titleSize={getSize(SizeType.small_4x)}
@@ -514,6 +539,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       borderRadius: 12,
       flexDirection: 'row',
       padding: 15,
+      marginBottom:5
     },
     dateRow: {
       flexDirection: 'row',

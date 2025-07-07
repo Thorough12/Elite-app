@@ -4,6 +4,7 @@ import { RootState } from '../../Adapter/Redux/Store/Store';
 import { AuthStateType, SessionId, UserType } from '../../Types/AuthTypes';
 import { Certificate } from '../../Types/CaregiverType';
 import { LanguageType } from '../../Types/types';
+import { string } from 'yup';
 
 
 
@@ -19,6 +20,7 @@ const initialState: AuthStateType = {
   TOKEN: '',
   REF_TOKEN: '',
   CERTIFICATES: [] as Certificate[],
+  FCM_TOKEN:''
 };
 
 export const AuthSlice = createSlice({
@@ -43,6 +45,9 @@ export const AuthSlice = createSlice({
     setCertificates: (state, action: PayloadAction<Certificate[]>) => {
       state.CERTIFICATES = action.payload;
     },
+    setFCMToken: (state, action: PayloadAction<string>) => {
+      state.FCM_TOKEN = action.payload;
+    },
 
     // added logout for logout api call
     logoutAuth: state => {
@@ -59,6 +64,7 @@ export const {
   setRefreshToken,
   logoutAuth,
   setCertificates,
+  setFCMToken
 } = AuthSlice.actions;
 
 export const selectTheme = (state: RootState) => state.theme.themePreference;

@@ -149,5 +149,6 @@ export const images = {
   emergencyShadowIcon: require('../Assets/Images/emergencyShadowIcon.png') as ImageRequireSource,
   clock_gray: require('../Assets/Images/clock_gray.png') as ImageRequireSource,
   pause_icon: require('../Assets/Images/pause_icon.png') as ImageRequireSource,
-  welcome_note:require('../Assets/Images/welcome_note.png') as ImageRequireSource
+  welcome_note:require('../Assets/Images/welcome_note.png') as ImageRequireSource,
+  doubleCheck:require('../Assets/Images/double_check.png') as ImageRequireSource
 };

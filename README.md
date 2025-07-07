@@ -77,3 +77,47 @@ To learn more about React Native, take a look at the following resources:
 - [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
 - [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
 - [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+
+## Firestore Chat Data Structure
+
+```
+users
+  └── userId1
+      ├── full_name: "John Doe"
+      ├── profile_picture_url: "https://..."
+      ├── ...
+      └── chats
+          └── chatId123
+              ├── chat: (ref to chats/chatId123)
+              ├── receiver: (ref to users/userId2)
+              ├── lastMessage: (ref to chats/chatId123/messages/messageId456)
+              ├── unreadCount: 2
+              └── pinned: false
+
+chats
+  └── chatId123
+      ├── members: ["userId1", "userId2"]
+      ├── isGroup: false
+      ├── createdAt: <timestamp>
+      ├── lastMessage: (ref to messages/messageId456)
+      ├── lastMessageTime: <timestamp>
+      └── messages
+          └── messageId456
+              ├── messageId: "messageId456"
+              ├── senderId: "userId1"
+              ├── text: "Hello!"
+              ├── timestamp: <timestamp>
+              ├── type: "text"
+              ├── isSeen: false
+              └── ...etc
+```
+
+### Field Descriptions
+
+- `users/{userId}`: User profile document.
+- `users/{userId}/chats/{chatId}`: Reference to each chat the user is part of, with metadata for fast chat list queries.
+- `chats/{chatId}`: Chat room document, with members and metadata.
+- `chats/{chatId}/messages/{messageId}`: Each message in the chat, with sender, content, timestamp, and type.
+
+
+

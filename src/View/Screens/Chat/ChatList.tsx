@@ -1,4 +1,4 @@
-import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Platform, StyleSheet, Text, TouchableOpacity, View, Image } from 'react-native';
 import React from 'react';
 import { useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
@@ -20,6 +20,7 @@ import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { CustomPaginatedFlatList } from '../../Components/CustomPaginatedFlatList';
 import { useNavigation } from '@react-navigation/native';
 import { useChatList } from '../../../Utils/firebaseChatHelpers';
+import { images } from '../../../Utils/ImagePath';
 
 const ChatList = () => {
   const { wp, hp } = useResponsive();
@@ -36,23 +37,30 @@ const ChatList = () => {
   const chatRooms = useChatList(userDetails?.id);
   const loading = !chatRooms;
 
-  console.log('chatRooms.....',chatRooms)
+  console.log('chatRooms.....', chatRooms)
 
   // Helper to format Firestore timestamp
   const formatMessageTime = (timestamp: any) => {
     if (!timestamp) return '';
-    const date = timestamp.seconds ? new Date(timestamp.seconds * 1000) : new Date();
+    const date = timestamp.seconds ? new Date(timestamp.seconds * 1000) : new Date(timestamp);
     const now = new Date();
-    const diff = now.getTime() - date.getTime();
-    const dayDiff = Math.floor(diff / (1000 * 60 * 60 * 24));
-    if (dayDiff === 0) {
-      return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    } else if (dayDiff === 1) {
+    const diffMs = now.getTime() - date.getTime();
+    const diffMins = Math.floor(diffMs / (1000 * 60));
+    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
+    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+
+    if (diffMins < 1) {
+      return 'Just now';
+    } else if (diffMins < 60) {
+      return `${diffMins} min ago`;
+    } else if (diffHours < 24 && now.getDate() === date.getDate()) {
+      return `${diffHours} hour${diffHours > 1 ? 's' : ''} ago`;
+    } else if (diffDays === 1 || (diffHours < 48 && now.getDate() !== date.getDate())) {
       return 'Yesterday';
-    } else if (dayDiff < 7) {
+    } else if (diffDays < 7) {
       return date.toLocaleDateString([], { weekday: 'long' });
     } else {
-      return date.toLocaleDateString();
+      return date.toLocaleDateString([], { day: '2-digit', month: 'long', year: 'numeric' });
     }
   };
 
@@ -115,7 +123,7 @@ const ChatList = () => {
   const renderTopTab = () => {
     return (
       <View style={styles.tabContainer}>
-       <TouchableOpacity
+        <TouchableOpacity
           onPress={() => handleTabPress(preSelectedTab)}
           style={[
             styles.tabButton,
@@ -171,6 +179,8 @@ const ChatList = () => {
             name: item.receiverData?.full_name || item.receiverData?.name,
             profilePhoto: item.receiverData?.profile_picture_url || item.receiverData?.avatarUrl,
           };
+          const unreadCount = typeof item?.unreadCount === 'number' ? item.unreadCount : 0;
+
           return (
             <TouchableOpacity
               style={{
@@ -182,12 +192,43 @@ const ChatList = () => {
               }}
               onPress={() => (navigation as any).navigate('ChatScreen', { chatId: item.chat.id, otherUserId: otherUser.id, otherUser })}
             >
-              <View style={{ marginRight: wp(3) }}>
+              <Image
+                source={otherUser.profilePhoto ? { uri: otherUser.profilePhoto } : images.defultPlaceholder}
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: 20,
+                  backgroundColor: Colors.secondary_065,
+                  marginRight: wp(3),
+                }}
+                resizeMode="cover"
+              />
+              <View style={{ flex: 1 }}>
                 <CustomText text={otherUser.name || 'User'} fontSize={textSize.small_3x} fontFamily={FontsVariant.FigtreeSemiBold} />
                 <CustomText text={item.lastMessageData?.text || ''} fontSize={textSize.small_2x} color={'#888'} numberOfLines={1} />
               </View>
-              <View style={{ marginLeft: 'auto', alignItems: 'flex-end' }}>
+              <View style={{ marginLeft: wp(2), alignItems: 'flex-end' }}>
                 <CustomText text={formatMessageTime(item.lastMessageData?.timestamp)} fontSize={textSize.small_2x} color={'#aaa'} />
+                {
+
+                  unreadCount > 0 ? (
+                    <View style={{
+                      marginTop: 4,
+                      alignSelf: 'center',
+                      backgroundColor: Colors.default_001,
+                      borderRadius: 10,
+                      minWidth: 18,
+                      height: 18,
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      paddingHorizontal: 6,
+                    }}>
+                      <Text style={{ color: 'white', fontSize: 12, fontWeight: 'bold' }}>
+                        {unreadCount.toString()}
+                      </Text>
+                    </View>
+                  ) : null
+                }
               </View>
             </TouchableOpacity>
           );
@@ -213,9 +254,9 @@ const ChatList = () => {
   return (
     <View style={{ flex: 1, paddingTop: hasNotch() ? insets.top / 2 : 0, backgroundColor: 'white' }}>
       {renderHeader()}
-      {renderTopTab()}
+      {/* {renderTopTab()} */}
       <BlankSpace height={hp(1.5)} />
-      <View style={styles.contentContainer}>{renderContent()}</View>
+      <View style={styles.contentContainer}><RenderAllChatList /></View>
     </View>
   );
 };

@@ -33,15 +33,26 @@ export interface Message {
 
 // --- Helpers ---
 
-// Ensure a user exists in Firestore, create if not
-export const ensureUserExists = async (userId: string, userInfo: any) => {
-    console.log('ensureUserExists',userInfo,userId)
+// Update or add the user's FCM token in Firestore
+export const updateUserFcmToken = async (userId: string, fcmToken: string) => {
+  if (!userId || !fcmToken) return;
+  await firestore().collection('users').doc(userId).set(
+    { fcmToken },
+    { merge: true }
+  );
+};
 
+// Ensure a user exists in Firestore, create if not, and update FCM token if provided
+export const ensureUserExists = async (userId: string, userInfo: any, fcmToken?: string) => {
   const userRef = firestore().collection('users').doc(userId);
   const userSnap = await userRef.get();
   if (!userSnap.exists()) {
-    console.log('ensureUserExists',userInfo,userId)
-    await userRef.set(userInfo, { merge: true });
+    await userRef.set(
+      { ...userInfo, fcmToken: fcmToken || '' },
+      { merge: true }
+    );
+  } else if (fcmToken) {
+    await userRef.set({ fcmToken }, { merge: true });
   }
 };
 
@@ -49,15 +60,14 @@ export const ensureUserExists = async (userId: string, userInfo: any) => {
 export const getOrCreateChatId = async (
   userId1: string,
   userId2: string,
-  userInfo: Record<string, any>
+  userInfo: Record<string, any>,
+  fcmToken?: string
 ): Promise<string> => {
-
-
     console.log(userId1,userId2,userInfo)
   // Ensure both users exist in Firestore
   await Promise.all([
-    ensureUserExists(userId1, userInfo[userId1]),
-    ensureUserExists(userId2, userInfo[userId2]),
+    ensureUserExists(userId1, userInfo[userId1], fcmToken),
+    ensureUserExists(userId2, userInfo[userId2],''),
   ]);
   // Sort user IDs to ensure unique chat for any pair
   const members = [userId1, userId2].sort();
@@ -118,23 +128,24 @@ export const sendMessage = async (
     fileUrl,
     isSeen: false,
   };
-  console.log('messageData',messageData)
   await messageRef.set(messageData);
-  // Update lastMessage field in chat doc (as a ref)
+  // Update lastMessage and lastMessageTime in chat doc
   await chatRef.set({
     lastMessage: messageRef,
     lastMessageTime: timestamp,
   }, { merge: true });
-  // Update user chatRefs
+  // Update user chatRefs with lastMessageTime
   const user1Ref = firestore().collection('users').doc(senderId);
   const user2Ref = firestore().collection('users').doc(receiverId);
   await Promise.all([
     user1Ref.collection('chats').doc(chatId).set({
       lastMessage: messageRef,
+      lastMessageTime: timestamp,
       unreadCount: 0,
     }, { merge: true }),
     user2Ref.collection('chats').doc(chatId).set({
       lastMessage: messageRef,
+      lastMessageTime: timestamp,
       unreadCount: firestore.FieldValue.increment(1),
     }, { merge: true }),
   ]);
@@ -167,7 +178,7 @@ export const useChatList = (currentUserId: string) => {
       .collection('users')
       .doc(currentUserId)
       .collection('chats')
-      .orderBy('lastMessage', 'desc')
+      .orderBy('lastMessageTime', 'desc')
       .onSnapshot(async (snapshot) => {
         // For each chatRef, resolve lastMessage and receiver details
         const chats: UserChatRef[] = await Promise.all(snapshot.docs.map(async (doc) => {
@@ -188,7 +199,6 @@ export const useChatList = (currentUserId: string) => {
             receiverData,
           };
         }));
-        
         setChatList(chats);
       });
     return () => unsubscribe();

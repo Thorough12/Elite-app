@@ -238,7 +238,9 @@ export const getAndSetFcmToken = async (accessToken?: string) => {
     }
 
     const token = await messaging.getToken();
+    store.dispatch(AuthSlice.actions.setFCMToken(token));
     console.log(`FCM token ${Platform.OS}`, token);
+
     if (token) {
       try {
         await apiServices.postCall(
