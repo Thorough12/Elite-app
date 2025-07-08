@@ -229,6 +229,7 @@ export const getLanguageName = (languageCode: string): string => {
 
 
 export const getAndSetFcmToken = async (accessToken?: string) => {
+  console.log('callling the get FCM method ',accessToken)
   try {
     const messaging = getMessaging();
     // get permission, I'm using notify for local notifications

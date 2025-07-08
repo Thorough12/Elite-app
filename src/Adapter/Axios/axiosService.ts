@@ -47,6 +47,7 @@ class APIServices {
     try {
       console.log('endpoint', endpoint);
       console.log('body', JSON.stringify(body));
+      console.log('header',headers)
       const response = await axiosInstance.post<T>(endpoint, body, {
         headers: {
           // 'Accept-Language':  getLanguage()?.value,

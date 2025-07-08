@@ -23,27 +23,18 @@
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>com.googleusercontent.apps.253665144930-i1udvbi6i5npi7d9rf8kdsqddr9okp6t</string>
+				<string>fb1195419995624928</string>
 			</array>
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
-	  <key>NSPhotoLibraryUsageDescription</key>
-  <string>We need access to your photo library to upload photos</string>
-  <!-- <key>NSPhotoLibraryAddUsageDescription</key>
-  <string>We need access to your photo library to upload photos</string> -->
-    <key>NSCameraUsageDescription</key>
-  <string>We need access to your camera to upload photos</string>
-
-  <key>NSMicrophoneUsageDescription</key>
-  <string>We need access to your microphone to upload photos</string>
-  <key>NSAppleMusicUsageDescription</key>
-  <string>We need access to your Apple Music to upload photos</string>
+	<key>FacebookAppID</key>
+	<string>1195419995624928</string>
+	<key>FacebookDisplayName</key>
+	<string>Elite</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSAppTransportSecurity</key>
@@ -53,8 +44,16 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>We need access to your Apple Music to upload photos</string>
+	<key>NSCameraUsageDescription</key>
+	<string>We need access to your camera to upload photos</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>We need access to your microphone to upload photos</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>We need access to your photo library to upload photos</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Figtree-Black.ttf</string>
@@ -86,18 +85,5 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
-	<key>CFBundleURLTypes</key>
-<array>
-  <dict>
-  <key>CFBundleURLSchemes</key>
-  <array>
-    <string>fb1195419995624928</string>
-  </array>
-  </dict>
-</array>
-<key>FacebookAppID</key>
-<string>1195419995624928</string>
-<key>FacebookDisplayName</key>
-<string>Elite</string>
 </dict>
 </plist>

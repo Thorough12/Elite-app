@@ -1,4 +1,4 @@
-import { Platform, StyleSheet, Text, TouchableOpacity, View, Image } from 'react-native';
+import { Platform, StyleSheet, Text, TouchableOpacity, View, Image, ActivityIndicator } from 'react-native';
 import React from 'react';
 import { useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
@@ -21,6 +21,7 @@ import { CustomPaginatedFlatList } from '../../Components/CustomPaginatedFlatLis
 import { useNavigation } from '@react-navigation/native';
 import { useChatList } from '../../../Utils/firebaseChatHelpers';
 import { images } from '../../../Utils/ImagePath';
+import { CustomImage } from '../../Components/CustomImage';
 
 const ChatList = () => {
   const { wp, hp } = useResponsive();
@@ -37,7 +38,7 @@ const ChatList = () => {
   const chatRooms = useChatList(userDetails?.id);
   const loading = !chatRooms;
 
-  console.log('chatRooms.....', chatRooms)
+  console.log('chatRooms.....', chatRooms,loading)
 
   // Helper to format Firestore timestamp
   const formatMessageTime = (timestamp: any) => {
@@ -171,7 +172,7 @@ const ChatList = () => {
   const RenderAllChatList = () => {
     return (
       <CustomPaginatedFlatList
-        data={chatRooms}
+        data={chatRooms || []}
         isLoading={loading}
         renderItem={({ item }) => {
           const otherUser = {
@@ -179,6 +180,8 @@ const ChatList = () => {
             name: item.receiverData?.full_name || item.receiverData?.name,
             profilePhoto: item.receiverData?.profile_picture_url || item.receiverData?.avatarUrl,
           };
+
+          console.log(otherUser)
           const unreadCount = typeof item?.unreadCount === 'number' ? item.unreadCount : 0;
 
           return (
@@ -192,20 +195,29 @@ const ChatList = () => {
               }}
               onPress={() => (navigation as any).navigate('ChatScreen', { chatId: item.chat.id, otherUserId: otherUser.id, otherUser })}
             >
-              <Image
+              <CustomImage
                 source={otherUser.profilePhoto ? { uri: otherUser.profilePhoto } : images.defultPlaceholder}
                 style={{
-                  width: 40,
-                  height: 40,
+                  // width: 40,
+                  // height: 40,
                   borderRadius: 20,
                   backgroundColor: Colors.secondary_065,
-                  marginRight: wp(3),
+                  // marginRight: wp(3),
+                
                 }}
-                resizeMode="cover"
-              />
-              <View style={{ flex: 1 }}>
+                resizeMode="cover" 
+                width={40} 
+                height={40}              
+                />
+                <BlankSpace width={10}/>
+              <View style={{ flex: 1 , }}>
                 <CustomText text={otherUser.name || 'User'} fontSize={textSize.small_3x} fontFamily={FontsVariant.FigtreeSemiBold} />
-                <CustomText text={item.lastMessageData?.text || ''} fontSize={textSize.small_2x} color={'#888'} numberOfLines={1} />
+                {item.lastMessageData?.text === '' &&  item.lastMessageData?.fileUrl !== '' ? 
+               ( item.lastMessageData?.type === 'image' ? 
+                <CustomText text={'Image'} fontSize={textSize.small_2x} color={'#888'} numberOfLines={1} /> :
+                <CustomText text={'File'} fontSize={textSize.small_2x} color={'#888'} numberOfLines={1} />)
+                :
+                <CustomText text={item.lastMessageData?.text || ''} fontSize={textSize.small_2x} color={'#888'} numberOfLines={1} />}
               </View>
               <View style={{ marginLeft: wp(2), alignItems: 'flex-end' }}>
                 <CustomText text={formatMessageTime(item.lastMessageData?.timestamp)} fontSize={textSize.small_2x} color={'#aaa'} />
@@ -233,7 +245,7 @@ const ChatList = () => {
             </TouchableOpacity>
           );
         }}
-        keyExtractor={item => item.chat.id}
+        // keyExtractor={item => item.chat.id}
       />
     );
   };

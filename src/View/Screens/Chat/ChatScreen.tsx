@@ -7,6 +7,9 @@ import {
   View,
   Linking,
   Image,
+  KeyboardAvoidingView,
+  Platform,
+  ActivityIndicator,
 } from 'react-native';
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { FontsVariant } from '../../../Utils/fontsVariant';
@@ -145,12 +148,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
     }
   }, [activeChatId, userId, messages.length]);
 
-  // On mount, update FCM token in Firestore
-  // useEffect(() => {
-  //   if (userId && FCM_Token) {
-  //     updateUserFcmToken(userId, FCM_Token);
-  //   }
-  // }, [userId, FCM_Token]);
+ 
 
   // Send message
   const handleSendMessage = async () => {
@@ -379,7 +377,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                       onPress={() => Linking.openURL(item.fileUrl)}
                       style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8 }}>
                       <Text style={{ fontSize: 24 }}>📄</Text>
-                      <Text style={{ color: '#007AFF', marginLeft: 8 }}>
+                      <Text style={{ color: isMe ? '#FFFFFF' : Colors.default_001, marginLeft: 8 }}>
                         {item.fileUrl.split('/').pop()}
                       </Text>
                     </TouchableOpacity>
@@ -399,12 +397,13 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
         style={{
           backgroundColor: '#fff',
           width: wp(100),
-          height: hp(9),
-          shadowColor: '#000',
+          height: hp(10),
+          shadowColor: 'gray',
           shadowOffset: { width: 0, height: -3 },
           shadowOpacity: 0.5,
           shadowRadius: 4,
           elevation: 8,
+
         }}>
         <View
           style={{
@@ -518,6 +517,8 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
               borderRadius: wp(10),
               paddingHorizontal: wp(3),
               justifyContent: 'center',
+             paddingVertical:wp(3)
+            
             }}>
             <TextInput
               placeholder="Type Your Message..."
@@ -547,13 +548,18 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
               alignItems: 'center',
             }}
             onPress={handleSendMessage}
+            disabled={isUploading}
           >
-            <CustomImage
-              source={images.share}
-              resizeMode="contain"
-              height={wp(5)}
-              width={wp(5)}
-            />
+            {isUploading ? (
+              <ActivityIndicator size="small" color="#fff" />
+            ) : (
+              <CustomImage
+                source={images.share}
+                resizeMode="contain"
+                height={wp(5)}
+                width={wp(5)}
+              />
+            )}
           </TouchableOpacity>
         </View>
       </View>
@@ -613,10 +619,16 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
   return (
     <ChatBackground isFullWidthEnabled={true}>
       <StatusBar barStyle="dark-content" hidden={true} />
-      {renderHeader()}
-      {renderChat()}
-      {selectedFile && renderSelectFile()}
-      {renderChatTypingSection()}
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
+      >
+        {renderHeader()}
+        {renderChat()}
+        {selectedFile && renderSelectFile()}
+        {renderChatTypingSection()}
+      </KeyboardAvoidingView>
     </ChatBackground>
   );
 };

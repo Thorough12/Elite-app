@@ -107,6 +107,27 @@ export const getOrCreateChatId = async (
   return chatId;
 };
 
+// Update lastUpdated for a user
+export const updateUserLastUpdated = async (userId: string) => {
+  if (!userId) return;
+  const now = new Date();
+  // Format: 8 July 2025 at 16:23:47 UTC+5:30
+  const formatted = now.toLocaleString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+    timeZoneName: 'short'
+  }).replace(',', ' at');
+  await firestore().collection('users').doc(userId).set(
+    { lastUpdated: formatted },
+    { merge: true }
+  );
+};
+
 // Send a message and update chatRefs for both users
 export const sendMessage = async (
   chatId: string,
@@ -149,6 +170,8 @@ export const sendMessage = async (
       unreadCount: firestore.FieldValue.increment(1),
     }, { merge: true }),
   ]);
+  // Update lastUpdated for the sender
+  await updateUserLastUpdated(senderId);
 };
 
 // Mark all unseen messages as seen for the current user
@@ -171,7 +194,7 @@ export const markUnseenMessagesAsSeen = async (chatId: string, userId: string) =
 
 // React hook to listen to user chatRefs
 export const useChatList = (currentUserId: string) => {
-  const [chatList, setChatList] = useState<UserChatRef[]>([]);
+  const [chatList, setChatList] = useState<UserChatRef[] | null>(null); // <-- null means loading
   useEffect(() => {
     if (!currentUserId) return;
     const unsubscribe = firestore()
@@ -180,6 +203,10 @@ export const useChatList = (currentUserId: string) => {
       .collection('chats')
       .orderBy('lastMessageTime', 'desc')
       .onSnapshot(async (snapshot) => {
+        if (snapshot.empty) {
+          setChatList([]);
+          return;
+        }
         // For each chatRef, resolve lastMessage and receiver details
         const chats: UserChatRef[] = await Promise.all(snapshot.docs.map(async (doc) => {
           const data = doc.data() as UserChatRef;

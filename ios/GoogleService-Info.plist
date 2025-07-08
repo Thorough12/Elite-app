@@ -9,7 +9,7 @@
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>com.elite.app</string>
+	<string>com.eliteservice.app</string>
 	<key>PROJECT_ID</key>
 	<string>elite-app-81c64</string>
 	<key>STORAGE_BUCKET</key>
@@ -25,6 +25,8 @@
 	<key>IS_SIGNIN_ENABLED</key>
 	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:740810938609:ios:9aa572e640dc468a227150</string>
+	<string>1:740810938609:ios:998bcd3bcf9686fc227150</string>
+	<key>DATABASE_URL</key>
+	<string>https://elite-app-81c64-default-rtdb.firebaseio.com</string>
 </dict>
 </plist>

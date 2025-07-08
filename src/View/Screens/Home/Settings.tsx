@@ -56,6 +56,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
   //Redux
   const refreshToken = useAppSelector(state => state.AuthSlice.REF_TOKEN);
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
+  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
 
   const styles = StyleSheet.create({
     mainContainer: {
@@ -103,7 +104,8 @@ const Settings = ({ navigation }: Props): JSX.Element => {
         },
         {},
         {
-          'Accept-Language': getLanguage()?.value,
+          Authorization: `Bearer ${access_token}`,
+          // 'Accept-Language': getLanguage()?.value,
         },
       );
     },
