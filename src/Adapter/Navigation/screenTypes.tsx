@@ -67,7 +67,8 @@ export enum Screens {
   SearchResults = 'SearchResults',
 
   ChatList='ChatList',
-  ChatScreen='ChatScreen'
+  ChatScreen='ChatScreen',
+  ComplianceFormDetails='ComplianceFormDetails'
 }
 
 export type ScreenParamList = {
@@ -137,5 +138,6 @@ export type ScreenParamList = {
   [Screens.SearchResults]: { searchText: string; selectedCategory: string };
 
   [Screens.ChatList]:undefined;
-  [Screens.ChatScreen]:undefined
+  [Screens.ChatScreen]:undefined;
+  [Screens.ComplianceFormDetails]:undefined;
 };

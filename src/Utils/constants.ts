@@ -64,7 +64,8 @@ export const END_POINTS = {
   SEND_FCM:'/core/fcm-token',
 
   //Notification
-  GET_NOTIFICATION:'/core/notification'
+  GET_NOTIFICATION:'/core/notification',
+  AGENT_USER:'/agency/user/'
 
 };
 

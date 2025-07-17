@@ -48,6 +48,7 @@ import ForgetPassVerification from '../../View/Screens/Auth/ForgetPassVerificati
 import EditProfile from '../../View/Screens/Home/EditProfile';
 import ChatList from '../../View/Screens/Chat/ChatList';
 import ChatScreen from '../../View/Screens/Chat/ChatScreen';
+import { ComplianceFormDetails } from '../../View/Screens/Caregiver /Notification/ComplanceFormDetails';
 const Stack = createNativeStackNavigator<ScreenParamList>();
 
 export const StackNavigation = (): JSX.Element => {
@@ -156,6 +157,8 @@ export const StackNavigation = (): JSX.Element => {
 
       <Stack.Screen name={Screens.ChatList} component={ChatList}/>
       <Stack.Screen name={Screens.ChatScreen} component={ChatScreen}/>
+
+      <Stack.Screen name={Screens.ComplianceFormDetails} component={ComplianceFormDetails}/>
     </Stack.Navigator>
   );
 };

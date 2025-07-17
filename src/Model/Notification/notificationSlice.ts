@@ -1,9 +1,19 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { NofificationDetails, NotificationSliceType } from '../../Types/NotificationType';
+import { FormSubmission, Pagination } from '../../Types/ComplainsFormType';
 
 export const initialState: NotificationSliceType = {
     NOTIFICATION: {} as NofificationDetails,
-    NEW_NOTIFICATION: false
+    NEW_NOTIFICATION: false,
+    COMPLIANCE_FORM_LIST:{
+        form_submission: [],
+        pagination: {
+            page: 0,
+            page_size: 0,
+            total_pages: 0,
+            total_items: 0
+        }
+      }
 };
 
 export const NotificationSlice = createSlice({
@@ -22,6 +32,25 @@ export const NotificationSlice = createSlice({
             };
         },
 
+        setComplainsFormList:(state,action:PayloadAction<{
+            form_submission: FormSubmission[];
+            pagination: Pagination;
+          }>) =>{
+            state.COMPLIANCE_FORM_LIST = action.payload;
+        },
+        addComplainsFormList:(state,action:PayloadAction<{
+            form_submission: FormSubmission[];
+            pagination: Pagination;
+          }>) =>{
+            state.COMPLIANCE_FORM_LIST = {
+                ...state.COMPLIANCE_FORM_LIST,
+                form_submission: [
+                    ...state.COMPLIANCE_FORM_LIST.form_submission,
+                    ...action.payload.form_submission
+                ],
+                pagination: action.payload.pagination || state.COMPLIANCE_FORM_LIST.pagination,
+            };
+        },
         changeNewNotificationStatus: (state, action: PayloadAction<boolean>) => {
             state.NEW_NOTIFICATION = action.payload;
         },
@@ -37,7 +66,9 @@ export const {
     setNotification,
     addNotification,
     changeNewNotificationStatus,
-    logoutNotificationSlice
+    logoutNotificationSlice,
+    setComplainsFormList,
+    addComplainsFormList
 } = NotificationSlice.actions;
 
 

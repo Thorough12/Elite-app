@@ -1,8 +1,13 @@
 import { pagination } from "./CommonTypes"
+import { FormSubmission, Pagination } from "./ComplainsFormType";
 
 export interface NotificationSliceType {
     NOTIFICATION:NofificationDetails,
     NEW_NOTIFICATION:boolean,
+    COMPLIANCE_FORM_LIST:{
+        form_submission: FormSubmission[];
+        pagination: Pagination;
+      }
 
 }
 
