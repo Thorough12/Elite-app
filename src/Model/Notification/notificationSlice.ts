@@ -13,7 +13,9 @@ export const initialState: NotificationSliceType = {
             total_pages: 0,
             total_items: 0
         }
-      }
+      },
+
+      COMPLIANCE_FORM_DETAILS:{} as FormSubmission
 };
 
 export const NotificationSlice = createSlice({
@@ -51,6 +53,12 @@ export const NotificationSlice = createSlice({
                 pagination: action.payload.pagination || state.COMPLIANCE_FORM_LIST.pagination,
             };
         },
+
+
+        setTheFormDetails:(state,action:PayloadAction<FormSubmission>) =>{
+            state.COMPLIANCE_FORM_DETAILS = action.payload;
+        },
+
         changeNewNotificationStatus: (state, action: PayloadAction<boolean>) => {
             state.NEW_NOTIFICATION = action.payload;
         },
@@ -68,7 +76,8 @@ export const {
     changeNewNotificationStatus,
     logoutNotificationSlice,
     setComplainsFormList,
-    addComplainsFormList
+    addComplainsFormList,
+    setTheFormDetails
 } = NotificationSlice.actions;
 
 

@@ -18,6 +18,9 @@ import { permission } from "../../../../Utils/Permissions";
 import SignatureModal from "../../../Components/SignatureModal";
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import CommonHeader from "../../../Components/CommonHeader";
+import { useAppSelector } from "../../../../Adapter/Redux/Store/useAppSelector";
+import { FormSubmission } from "../../../../Types/ComplainsFormType";
+import moment from 'moment';
 
 export const ComplianceFormDetails = () => {
     const { wp, hp } = useResponsive();
@@ -31,7 +34,92 @@ export const ComplianceFormDetails = () => {
     const [DobValue, setDobValue] = useState<string>('Select date');
     const [isDatePickerVisible, setDatePickerVisibility] = useState<boolean>(false);
 
+    const complianceFormDetails: FormSubmission = useAppSelector(state => state.NotificationSlice.COMPLIANCE_FORM_DETAILS);
 
+    // Helper to render fields recursively with improved design
+    const renderField = (label: string, field: any) => {
+        if (typeof field === 'object' && field.type && field.value !== undefined) {
+            // It's a leaf field
+            if (field.type === 'checkbox') {
+                return (
+                    <View key={label} style={{ flexDirection: 'row', alignItems: 'center', marginVertical: 6 }}>
+                        <CustomText
+                            text={label}
+                            fontFamily={FontsVariant.FigtreeRegular}
+                            fontSize={textSize.small_4x}
+                            color={Colors.secondary_003}
+                            style={{ flex: 1 }}
+                        />
+                        <View style={{
+                            width: 24,
+                            height: 24,
+                            borderRadius: 12,
+                            backgroundColor: field.value === 'true' ? Colors.secondary_003 : '#E0E0E0',
+                            justifyContent: 'center',
+                            alignItems: 'center',
+                        }}>
+                            {field.value === 'true' && (
+                                <CustomText
+                                    text={'✓'}
+                                    fontFamily={FontsVariant.FigtreeSemiBold}
+                                    fontSize={textSize.small_4x}
+                                    color={'#fff'}
+                                />
+                            )}
+                        </View>
+                    </View>
+                );
+            }
+            // For text or other types
+            let displayValue = field.value;
+            if (
+                typeof displayValue === 'string' &&
+                label.toLowerCase().includes('time') &&
+                (moment(displayValue, 'HH:mm', true).isValid() || moment(displayValue, 'HH:mm:ss', true).isValid())
+            ) {
+                // Format as h:mm A
+                displayValue = moment(displayValue, ['HH:mm', 'HH:mm:ss']).format('h:mm A');
+            }
+            return (
+                <View key={label} style={{ flexDirection: 'row', alignItems: 'center', marginVertical: 6 }}>
+                    <CustomText
+                        text={label}
+                        fontFamily={FontsVariant.FigtreeRegular}
+                        fontSize={textSize.small_4x}
+                        color={Colors.secondary_003}
+                        style={{ flex: 1 }}
+                    />
+                    <CustomText
+                        text={displayValue}
+                        fontFamily={FontsVariant.FigtreeSemiBold}
+                        fontSize={textSize.small_4x}
+                        color={Colors.secondary_004}
+                        style={{ textAlign: 'right', maxWidth: '60%' }}
+                    />
+                </View>
+            );
+        } else if (typeof field === 'object') {
+            // It's a nested object (e.g., Medical, Companion, etc.)
+            return (
+                <View key={label} style={{ marginVertical: 10, backgroundColor: '#F7F2FF', borderRadius: 10, padding: 10 }}>
+                    <CustomText
+                        text={label}
+                        fontFamily={FontsVariant.FigtreeSemiBold}
+                        fontSize={textSize.small_5x}
+                        color={'#482A78'}
+                        style={{ marginBottom: 6 }}
+                    />
+                    <View style={{ marginLeft: 6 }}>
+                        {Object.entries(field).map(([subLabel, subField]) => renderField(subLabel, subField))}
+                    </View>
+                </View>
+            );
+        }
+        return null;
+    };
+
+
+    console.log(complianceFormDetails,'complianceFormDetails..')
     const showDatePicker = () => {
         setDatePickerVisibility(true);
     };
@@ -89,779 +177,48 @@ export const ComplianceFormDetails = () => {
     };
 
     return (
-        <View style={{ flexGrow: 1, alignItems: 'center' }}>
+        <View style={{ flexGrow: 1, alignItems: 'center', backgroundColor: Colors.secondary_001 }}>
             <CommonHeader title={'Complaince Form'} isBack={true} />
             <BlankSpace height={hp(2)} />
             <ScrollView
                 contentContainerStyle={{ paddingBottom: hp(45) }}
                 showsVerticalScrollIndicator={false}>
-                <View
-                    style={{
-                        borderRadius: wp(5),
-                        width: wp(90),
-                        paddingVertical: hp(4),
-                        borderWidth: wp(0.1),
-                        borderColor: Colors.default_001,
-                    }}>
-                    <BlankSpace height={hp(1)} />
-                    <View
-                        style={{
-                            backgroundColor: '#F4EEFD',
-                            height: wp(18),
-                            width: wp(80),
-                            alignSelf: 'center',
-                            borderRadius: wp(5),
-                            bottom: hp(3),
-                        }}>
-                        <View
-                            style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                            <CustomText
-                                text={'Date'}
-                                fontFamily={FontsVariant.FigtreeSemiBold}
-                                fontSize={textSize.small_2x}
-                                color={Colors.secondary_003}
-                                style={{ paddingHorizontal: wp(5), marginTop: hp(2) }}
-                            />
-                            <CustomText
-                                text={'Time'}
-                                fontFamily={FontsVariant.FigtreeSemiBold}
-                                fontSize={textSize.small_2x}
-                                color={Colors.secondary_003}
-                                style={{ right: wp(25), marginTop: hp(2) }}
-                            />
-                        </View>
-                        <BlankSpace height={hp(1)} />
-                        <View style={{ flexDirection: 'row', marginLeft: wp(5) }}>
-                            <CustomImage
-                                source={images.calender}
-                                resizeMode="contain"
-                                height={wp(5)}
-                                width={wp(5)}
-                            />
-                            <BlankSpace width={wp(2)} />
-                            <CustomText
-                                text={'23/03/2025'}
-                                fontFamily={FontsVariant.FigtreeRegular}
-                                fontSize={textSize.small_4x}
-                                color={Colors.secondary_004}
-                            />
-                            <BlankSpace width={wp(5)} />
+                {/* DYNAMIC FORM FIELDS RENDERING - BEAUTIFIED */}
+                {complianceFormDetails?.form_filled_data && (
+                    <View style={{ width: wp(90), alignSelf: 'center', marginBottom: hp(2) }}>
+                        {Object.entries(complianceFormDetails.form_filled_data).map(([section, fields]) => (
                             <View
+                                key={section}
                                 style={{
-                                    backgroundColor: Colors.secondary_004,
-                                    height: wp(0.4),
-                                    width: wp(4),
-                                    bottom: hp(-1),
+                                    marginBottom: 20,
+                                    backgroundColor: '#F4EEFD',
+                                    borderRadius: 16,
+                                    padding: 16,
+                                    borderWidth: 1,
+                                    borderColor: Colors.default_001,
+                                    shadowColor: '#482A78',
+                                    shadowOffset: { width: 0, height: 2 },
+                                    shadowOpacity: 0.08,
+                                    shadowRadius: 4,
+                                    elevation: 2,
                                 }}
-                            />
-                            <BlankSpace width={wp(6)} />
-                            <CustomImage
-                                source={images.calender}
-                                resizeMode="contain"
-                                height={wp(5)}
-                                width={wp(5)}
-                            />
-                            <BlankSpace width={wp(2)} />
-                            <CustomText
-                                text={'02:00PM'}
-                                fontFamily={FontsVariant.FigtreeRegular}
-                                fontSize={textSize.small_4x}
-                                color={Colors.secondary_004}
-                            />
-                        </View>
+                            >
+                                <CustomText
+                                    text={section}
+                                    fontFamily={FontsVariant.FigtreeSemiBold}
+                                    fontSize={textSize.small_5x}
+                                    color={'#482A78'}
+                                    style={{ marginBottom: 12 }}
+                                />
+                                <View style={{}}>
+                                    {Object.entries(fields).map(([label, field]) => renderField(label, field))}
+                                </View>
+                            </View>
+                        ))}
                     </View>
-
-                    {/* -----------------patient details------------- */}
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Patient Name: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Jane Deo'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(2)} />
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Address: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Indore, Madhya pradesh'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(2)} />
-
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Phone no: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'5215695487'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(2)} />
-
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Date of birth: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'23/10/1970'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(2)} />
-
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Diagnosis: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Upper Respiratory Infection'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(2)} />
-
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Anticipated discharge date: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'23rd March, 2025'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(2)} />
-
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Discharge Instructions: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Ibuprofen 400mg,\nsaline nasal spray'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(2)} />
-
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Current care settings: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Home Therapy'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(2)} />
-
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Primary doctor: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Jane Deo'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(2)} />
-
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Location: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Indore, Madhya pradesh'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(2)} />
-
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Emergency Contact: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'5215695487'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(2)} />
-
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Phone no.: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'6548956421'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(2)} />
-
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Relationship: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Mother'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(2)} />
-
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Care conference Date/Location: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(0.1)} />
-                        <CustomText
-                            text={'23rd March,\n2025'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(1)} />
-
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'FHC Apt. Date/Location:'}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'23rd March, 2025'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                </View>
-
+                )}
                 <BlankSpace height={hp(2)} />
-                <View
-                    style={{
-                        borderRadius: wp(5),
-                        width: wp(90),
-                        paddingVertical: hp(2),
-                        borderWidth: wp(0.1),
-                        borderColor: Colors.default_001,
-                    }}>
-                    <CustomText
-                        text={'Checked Service Needed'}
-                        fontFamily={FontsVariant.FigtreeSemiBold}
-                        fontSize={textSize.small_5x}
-                        color={Colors.secondary_003}
-                        style={{ paddingHorizontal: wp(5) }}
-                    />
-                    <BlankSpace height={hp(2)} />
-
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Contact: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'5465985465'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(1)} />
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Title: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Indore, Madhya pradesh'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(1)} />
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Phone: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'5215695487'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(1)} />
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Follow-up Requested: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'23/10/1970'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                </View>
-                <BlankSpace height={hp(2)} />
-                <View
-                    style={{
-                        borderRadius: wp(5),
-                        width: wp(90),
-                        paddingVertical: hp(2),
-                        borderWidth: wp(0.1),
-                        borderColor: Colors.default_001,
-                    }}>
-                    <CustomText
-                        text={'Checked Service Needed'}
-                        fontFamily={FontsVariant.FigtreeSemiBold}
-                        fontSize={textSize.small_5x}
-                        color={Colors.secondary_003}
-                        style={{ paddingHorizontal: wp(5) }}
-                    />
-                    <BlankSpace height={hp(2)} />
-
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Contact: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'5465985465'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(1)} />
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Title: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Indore, Madhya pradesh'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(1)} />
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Phone: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'5215695487'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                    <BlankSpace height={hp(1)} />
-                    <View style={{ paddingHorizontal: wp(5), flexDirection: 'row' }}>
-                        <CustomText
-                            text={'Follow-up Requested: '}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'23/10/1970'}
-                            fontFamily={FontsVariant.FigtreeSemiBold}
-                            fontSize={textSize.small_4x}
-                            color={Colors.secondary_003}
-                        />
-                    </View>
-                </View>
-                <BlankSpace height={hp(2)} />
-                <CustomText
-                    text={'Checked Service Needed'}
-                    fontFamily={FontsVariant.FigtreeSemiBold}
-                    fontSize={textSize.small_5x}
-                    color={Colors.secondary_003}
-                    style={{ paddingHorizontal: wp(1) }}
-                />
-                <BlankSpace height={hp(2)} />
-                <View
-                    style={{
-                        borderRadius: wp(5),
-                        width: wp(90),
-                        paddingVertical: hp(2),
-                        borderWidth: wp(0.1),
-                        borderTopWidth: wp(10),
-                        borderColor: '#9667E052',
-                    }}>
-                    <CustomText
-                        text={'Companion'}
-                        fontFamily={FontsVariant.FigtreeSemiBold}
-                        fontSize={textSize.small_4x}
-                        color={'#482A78'}
-                        style={{ bottom: hp(5.5), marginLeft: wp(3) }}
-                    />
-                    <View
-                        style={{
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            paddingHorizontal: wp(3),
-                            bottom: hp(2.5),
-                        }}>
-                        <CustomImage
-                            source={images.tick}
-                            resizeMode="contain"
-                            width={wp(8)}
-                            height={wp(8)}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Support, friendship, socialization'}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_3x}
-                            color={Colors.secondary_004}
-                        />
-                    </View>
-                    <View
-                        style={{
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            paddingHorizontal: wp(3),
-                            bottom: hp(2.5),
-                        }}>
-                        <CustomImage
-                            source={images.tick}
-                            resizeMode="contain"
-                            width={wp(8)}
-                            height={wp(8)}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Support, friendship, socialization'}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_3x}
-                            color={Colors.secondary_004}
-                        />
-                    </View>
-                    <View
-                        style={{
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            paddingHorizontal: wp(3),
-                            bottom: hp(2.5),
-                        }}>
-                        <CustomImage
-                            source={images.tick}
-                            resizeMode="contain"
-                            width={wp(8)}
-                            height={wp(8)}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Support, friendship, socialization'}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_3x}
-                            color={Colors.secondary_004}
-                        />
-                    </View>
-                </View>
-
-                <BlankSpace height={hp(2)} />
-                <View
-                    style={{
-                        borderRadius: wp(5),
-                        width: wp(90),
-                        paddingVertical: hp(0.5),
-                        borderWidth: wp(0.1),
-                        borderTopWidth: wp(10),
-                        borderColor: '#9667E052',
-                    }}>
-                    <CustomText
-                        text={'Personal Assistance'}
-                        fontFamily={FontsVariant.FigtreeSemiBold}
-                        fontSize={textSize.small_4x}
-                        color={'#482A78'}
-                        style={{ bottom: hp(4), marginLeft: wp(3) }}
-                    />
-                    <View
-                        style={{
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            paddingHorizontal: wp(3),
-                            bottom: hp(1.8),
-                        }}>
-                        <CustomImage
-                            source={images.tick}
-                            resizeMode="contain"
-                            width={wp(8)}
-                            height={wp(8)}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Medication reminders'}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_3x}
-                            color={Colors.secondary_004}
-                        />
-                    </View>
-                    <View
-                        style={{
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            paddingHorizontal: wp(3),
-                            bottom: hp(1.8),
-                        }}>
-                        <CustomImage
-                            source={images.tick}
-                            resizeMode="contain"
-                            width={wp(8)}
-                            height={wp(8)}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Laundry/bed linens'}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_3x}
-                            color={Colors.secondary_004}
-                        />
-                    </View>
-                </View>
-                <BlankSpace height={hp(2)} />
-                <View
-                    style={{
-                        borderRadius: wp(5),
-                        width: wp(90),
-                        paddingVertical: hp(0.5),
-                        borderWidth: wp(0.1),
-                        borderTopWidth: wp(10),
-                        borderColor: '#9667E052',
-                    }}>
-                    <CustomText
-                        text={'Medical'}
-                        fontFamily={FontsVariant.FigtreeSemiBold}
-                        fontSize={textSize.small_4x}
-                        color={'#482A78'}
-                        style={{ bottom: hp(4), marginLeft: wp(3) }}
-                    />
-                    <View
-                        style={{
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            paddingHorizontal: wp(3),
-                            bottom: hp(1),
-                        }}>
-                        <CustomImage
-                            source={images.tick}
-                            resizeMode="contain"
-                            width={wp(8)}
-                            height={wp(8)}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Medication management services'}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_3x}
-                            color={Colors.secondary_004}
-                        />
-                    </View>
-                </View>
-                <BlankSpace height={hp(2)} />
-                <View
-                    style={{
-                        borderRadius: wp(5),
-                        width: wp(90),
-                        paddingVertical: hp(2),
-                        borderWidth: wp(0.1),
-                        borderTopWidth: wp(10),
-                        borderColor: '#9667E052',
-                    }}>
-                    <CustomText
-                        text={'Case Management'}
-                        fontFamily={FontsVariant.FigtreeSemiBold}
-                        fontSize={textSize.small_4x}
-                        color={'#482A78'}
-                        style={{ bottom: hp(5.5), marginLeft: wp(3) }}
-                    />
-                    <View
-                        style={{
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            paddingHorizontal: wp(3),
-                            bottom: hp(2.5),
-                        }}>
-                        <CustomImage
-                            source={images.tick}
-                            resizeMode="contain"
-                            width={wp(8)}
-                            height={wp(8)}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Identifying/coordinating resources & services'}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_3x}
-                            color={Colors.secondary_004}
-                        />
-                    </View>
-                    <View
-                        style={{
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            paddingHorizontal: wp(3),
-                            bottom: hp(2.5),
-                        }}>
-                        <CustomImage
-                            source={images.tick}
-                            resizeMode="contain"
-                            width={wp(8)}
-                            height={wp(8)}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Relocation assistance'}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_3x}
-                            color={Colors.secondary_004}
-                        />
-                    </View>
-                    <View
-                        style={{
-                            flexDirection: 'row',
-                            alignItems: 'center',
-                            paddingHorizontal: wp(3),
-                            bottom: hp(2.5),
-                        }}>
-                        <CustomImage
-                            source={images.tick}
-                            resizeMode="contain"
-                            width={wp(8)}
-                            height={wp(8)}
-                        />
-                        <BlankSpace width={wp(2)} />
-                        <CustomText
-                            text={'Crisis intervention consultations'}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            fontSize={textSize.small_3x}
-                            color={Colors.secondary_004}
-                        />
-                    </View>
-                </View>
-                <BlankSpace height={hp(3)} />
-
+                
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Checkbox
                         initialChecked={isCheckBox}

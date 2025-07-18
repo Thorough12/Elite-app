@@ -23,19 +23,26 @@ import { UserType } from '../../../../Types/AuthTypes';
 import { useComplainsListGet } from '../../../../Utils/apiComplainsForm';
 import { ComplainceFormResp } from '../../../../Types/ComplainsFormType';
 import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
+import { CapitalTheFastLetter } from '../../../../Utils/utilsMethods';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../../Types/types';
+import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
+import { Screens } from '../../../../Adapter/Navigation/screenTypes';
+import { setTheFormDetails } from '../../../../Model/Notification/notificationSlice';
 
 const ComplianceForm = () => {
   const { wp, hp } = useResponsive();
 
   const Colors = useColor();
   const { getSize } = useSize();
-
+  const navigation = useNavigation<NavigationProp>();
+  const dispatch = useAppDispatch();
 
   const token = useAppSelector(state => state.AuthSlice.TOKEN);
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const complianceFormResp: ComplainceFormResp = useAppSelector(state => state.NotificationSlice.COMPLIANCE_FORM_LIST);
   const { form_submission, pagination } = complianceFormResp;
-  const { fetchComplainsList, isFetchingComplainsList,currentPage } = useComplainsListGet(token, userDetails?.id);
+  const { fetchComplainsList, isFetchingComplainsList, currentPage } = useComplainsListGet(token, userDetails?.id);
 
   const [isRefreshing, setIsRefreshing] = React.useState(false);
 
@@ -43,7 +50,7 @@ const ComplianceForm = () => {
   // Initial fetch on mount
   React.useEffect(() => {
     fetchComplainsList({ page: 1, limit: 10 });
- 
+
   }, []);
 
   // Set isFirstLoad to false after first fetch completes
@@ -116,6 +123,7 @@ const ComplianceForm = () => {
               color={Colors.secondary_003}
             />
           </View>
+
           <View
             style={{
               paddingHorizontal: wp(5),
@@ -123,14 +131,35 @@ const ComplianceForm = () => {
               flexDirection: 'row',
             }}>
             <CustomText
-              text={'Title: '}
+              text={'Address: '}
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_4x}
               color={Colors.secondary_003}
             />
             <BlankSpace width={wp(2)} />
             <CustomText
-              text={item?.full_name || 'N/A'}
+              text={item?.address || '...'}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_003}
+              style={{ width: '80%' }}
+            />
+          </View>
+          <View
+            style={{
+              paddingHorizontal: wp(5),
+              marginTop: hp(2),
+              flexDirection: 'row',
+            }}>
+            <CustomText
+              text={'Accept Agrement: '}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_003}
+            />
+            <BlankSpace width={wp(2)} />
+            <CustomText
+              text={CapitalTheFastLetter(item?.is_agreed) || 'False'}
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_4x}
               color={Colors.secondary_003}
@@ -144,7 +173,10 @@ const ComplianceForm = () => {
             height={hp(5.5)}
             width={wp(85)}
             title={'View'}
-            onPress={() => {/* handle view details here */}}
+            onPress={() => {
+              dispatch(setTheFormDetails(item))
+              navigation.navigate(Screens.ComplianceFormDetails)
+            }}
             variant={ButtonVariant.defaultBackground}
             isButtonDisabled={false}
           />
@@ -163,7 +195,7 @@ const ComplianceForm = () => {
         isRefreshing={isRefreshing}
         onEndReached={handleLoadMore}
         isPaginating={isFetchingComplainsList && (pagination?.page ?? 1) > 1}
-        isLoading={isFetchingComplainsList && form_submission.length === 0 }
+        isLoading={isFetchingComplainsList && form_submission.length === 0}
         contentContainerStyle={{ paddingVertical: 20, alignItems: 'center' }}
       />
     </View>

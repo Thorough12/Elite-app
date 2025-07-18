@@ -7,7 +7,8 @@ export interface NotificationSliceType {
     COMPLIANCE_FORM_LIST:{
         form_submission: FormSubmission[];
         pagination: Pagination;
-      }
+      },
+      COMPLIANCE_FORM_DETAILS:FormSubmission
 
 }
 

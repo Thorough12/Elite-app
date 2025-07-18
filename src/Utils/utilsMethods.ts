@@ -265,3 +265,14 @@ export const getAndSetFcmToken = async (accessToken?: string) => {
   }
 };
 
+
+export const CapitalTheFastLetter = (text: string | boolean): string => {
+  if (!text) return "";
+  
+  if (typeof text === 'boolean') {
+    const str = text.toString();
+    return str.charAt(0).toUpperCase() + str.slice(1);
+  }
+
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
