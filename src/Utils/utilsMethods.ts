@@ -276,3 +276,10 @@ export const CapitalTheFastLetter = (text: string | boolean): string => {
 
   return text.charAt(0).toUpperCase() + text.slice(1);
 };
+
+
+export const formatToMMDDYYYY = (isoDate: string): string => {
+  if (!isoDate) return '';
+  const formatted = moment(isoDate).format('MM/DD/YYYY');
+  return formatted;
+};

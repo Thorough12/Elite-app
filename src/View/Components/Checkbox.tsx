@@ -14,14 +14,16 @@ import {CustomImage} from './CustomImage';
 type Props = {
   initialChecked?: boolean;
   onChange: (value: boolean) => void;
+  disabled?: boolean;
 };
 
-const Checkbox = ({initialChecked = false, onChange}: Props) => {
+const Checkbox = ({initialChecked = false, onChange, disabled = false}: Props) => {
   const {wp} = useResponsive();
   const [checked, setChecked] = useState(initialChecked);
   const Colors = useColor();
 
   const handleToggle = () => {
+    if (disabled) return;
     const newValue = !checked;
     setChecked(newValue);
     onChange(newValue); // send updated value back
@@ -34,12 +36,13 @@ const Checkbox = ({initialChecked = false, onChange}: Props) => {
       borderRadius: wp(1.5),
       borderWidth: wp(0.3),
       borderColor: checked ? 'transparent' : Colors.secondary_002,
+      // opacity: disabled ? 0.5 : 1,
     },
   });
   return (
     <View
       style={{flexDirection: 'row', alignItems: 'center', marginLeft: wp(2)}}>
-      <Pressable style={styles.checkbox} onPress={() => handleToggle()}>
+      <Pressable style={styles.checkbox} onPress={handleToggle} disabled={disabled}>
         {checked && (
           <View
             style={{

@@ -59,6 +59,21 @@ export const NotificationSlice = createSlice({
             state.COMPLIANCE_FORM_DETAILS = action.payload;
         },
 
+        updateComplianceFormInList: (state, action: PayloadAction<FormSubmission>) => {
+            const updatedForm = action.payload;
+            const idx = state.COMPLIANCE_FORM_LIST.form_submission.findIndex(
+                form => form.form_filled_data_id === updatedForm.form_filled_data_id
+            );
+            console.log('Updating compliance form at index:', idx, 'for ID:', updatedForm.form_filled_data_id);
+            if (idx !== -1) {
+                state.COMPLIANCE_FORM_LIST.form_submission[idx] = updatedForm;
+            }
+            // Optionally, also update the details if it's the same form
+            if (state.COMPLIANCE_FORM_DETAILS.form_filled_data_id === updatedForm.form_filled_data_id) {
+                state.COMPLIANCE_FORM_DETAILS = updatedForm;
+            }
+        },
+
         changeNewNotificationStatus: (state, action: PayloadAction<boolean>) => {
             state.NEW_NOTIFICATION = action.payload;
         },
@@ -77,7 +92,8 @@ export const {
     logoutNotificationSlice,
     setComplainsFormList,
     addComplainsFormList,
-    setTheFormDetails
+    setTheFormDetails,
+    updateComplianceFormInList
 } = NotificationSlice.actions;
 
 

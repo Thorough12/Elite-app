@@ -21,20 +21,45 @@ import CommonHeader from "../../../Components/CommonHeader";
 import { useAppSelector } from "../../../../Adapter/Redux/Store/useAppSelector";
 import { FormSubmission } from "../../../../Types/ComplainsFormType";
 import moment from 'moment';
+import { formatToMMDDYYYY } from "../../../../Utils/utilsMethods";
+import { useMutation } from "@tanstack/react-query";
+import { END_POINTS } from "../../../../Utils/constants";
+import { UserType } from "../../../../Types/AuthTypes";
+import { apiServices } from "../../../../Adapter/Axios/axiosService";
+import { colorLog } from "../../../../Utils/colorLog";
+import { errorTypes } from "../../../../Types/types";
+import { ErrorMethods } from "../../../../Utils/ErrorHandler";
+import { useNavigation } from "@react-navigation/native";
+import { NavigationProp } from "../../../../Types/CommonTypes";
+import { useAppDispatch } from "../../../../Adapter/Redux/Store/useAppDispatch";
+import { updateComplianceFormInList } from "../../../../Model/Notification/notificationSlice";
 
 export const ComplianceFormDetails = () => {
     const { wp, hp } = useResponsive();
     const Colors = useColor();
     const { getSize } = useSize();
+    const navigation = useNavigation<NavigationProp>();
+    const dispatch = useAppDispatch();
+    
+    const complianceFormDetails: FormSubmission = useAppSelector(state => state.NotificationSlice.COMPLIANCE_FORM_DETAILS);
+    const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
+    const token = useAppSelector(state => state.AuthSlice.TOKEN);
+
+    // If already agreed, set initial state accordingly
+    const isAlreadyAgreed = complianceFormDetails?.is_agreed;
+    const signatureUrl = complianceFormDetails?.sign_url;
+
 
 
     const [signature, setSignature] = useState<string | null>(null);
     const [isModalVisible, setModalVisible] = useState(false);
     const [isCheckBox, setCheckBox] = useState(false)
-    const [DobValue, setDobValue] = useState<string>('Select date');
+    const [DobValue, setDobValue] = useState<string>(complianceFormDetails?.date_of_agreement != null ? formatToMMDDYYYY(complianceFormDetails?.date_of_agreement) : moment().format('MM/DD/YYYY'));
     const [isDatePickerVisible, setDatePickerVisibility] = useState<boolean>(false);
 
-    const complianceFormDetails: FormSubmission = useAppSelector(state => state.NotificationSlice.COMPLIANCE_FORM_DETAILS);
+
+
+
 
     // Helper to render fields recursively with improved design
     const renderField = (label: string, field: any) => {
@@ -54,7 +79,7 @@ export const ComplianceFormDetails = () => {
                             width: 24,
                             height: 24,
                             borderRadius: 12,
-                            backgroundColor: field.value === 'true' ? Colors.secondary_003 : '#E0E0E0',
+                            backgroundColor: field.value === 'true' ? Colors.default_001 : '#E0E0E0',
                             justifyContent: 'center',
                             alignItems: 'center',
                         }}>
@@ -119,7 +144,7 @@ export const ComplianceFormDetails = () => {
     };
 
 
-    console.log(complianceFormDetails,'complianceFormDetails..')
+    console.log(complianceFormDetails, 'complianceFormDetails..')
     const showDatePicker = () => {
         setDatePickerVisibility(true);
     };
@@ -176,12 +201,84 @@ export const ComplianceFormDetails = () => {
         setSignature(signature);
     };
 
+
+    const {
+        mutate: submitTheForm,
+        isPending: isSubmitingPending,
+    } = useMutation({
+        mutationKey: [`${END_POINTS.AGENT_USER}${userDetails?.id}/form-response/${complianceFormDetails?.form_filled_data_id}`],
+        mutationFn: async ({ sign_url }: { sign_url: string }): Promise<any> => {
+
+            return await apiServices.patchCall(
+                `${END_POINTS.AGENT_USER}${userDetails?.id}/form-response/${complianceFormDetails?.form_filled_data_id}`,
+                { sign_url: sign_url },
+                {},
+                {
+                    Authorization: `Bearer ${token}`,
+                }
+            );
+        },
+        onSuccess: (data: any) => {
+            colorLog.green(data?.data);
+            dispatch(updateComplianceFormInList(data?.data));
+            navigation.goBack();
+
+        },
+        onError: (error: errorTypes) => {
+            console.error('complaince from error', error);
+        },
+    });
+
+
+    const doApiCall = (data: any) => {
+        const formData = new FormData();
+    
+        formData.append(`file`, {
+          uri: data,
+          name: 'signature_user.png',
+          type: 'image/png',
+        });
+
+        console.log('formData...',formData)
+    
+        mutate({ body: formData, token: token });
+      };
+    
+      const { mutate, isPending } = useMutation({
+        mutationKey: [END_POINTS.FILE_UPLOAD],
+        mutationFn: async ({
+          body,
+          token,
+        }: {
+          body: any;
+          token: string;
+        }): Promise<any> => {
+          return await apiServices.postCall(
+            END_POINTS.FILE_UPLOAD,
+            body,
+            {},
+            {
+              Authorization: `Bearer ${token}`,
+              'Content-Type': 'multipart/form-data',
+            },
+          );
+        },
+        onSuccess: (data: any) => {
+          colorLog.green(data.data);
+          submitTheForm({sign_url : data?.data?.image_url});
+        },
+        onError: (error: errorTypes) => {
+          ErrorMethods.errorHandler(error);
+        },
+      });
+
+
     return (
         <View style={{ flexGrow: 1, alignItems: 'center', backgroundColor: Colors.secondary_001 }}>
             <CommonHeader title={'Complaince Form'} isBack={true} />
             <BlankSpace height={hp(2)} />
             <ScrollView
-                contentContainerStyle={{ paddingBottom: hp(45) }}
+                contentContainerStyle={{ paddingBottom: hp(15) }}
                 showsVerticalScrollIndicator={false}>
                 {/* DYNAMIC FORM FIELDS RENDERING - BEAUTIFIED */}
                 {complianceFormDetails?.form_filled_data && (
@@ -218,12 +315,14 @@ export const ComplianceFormDetails = () => {
                     </View>
                 )}
                 <BlankSpace height={hp(2)} />
-                
+
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                     <Checkbox
-                        initialChecked={isCheckBox}
-                        onChange={(item: boolean) => setCheckBox(item)}
-
+                        disabled={isAlreadyAgreed}
+                        initialChecked={isAlreadyAgreed || isCheckBox}
+                        onChange={(item: boolean) => {
+                            if (!isAlreadyAgreed) setCheckBox(item);
+                        }}
                     />
                     <BlankSpace width={wp(3)} />
                     <CustomText
@@ -234,28 +333,28 @@ export const ComplianceFormDetails = () => {
                     />
                 </View>
                 <BlankSpace height={hp(3)} />
-                {isCheckBox && <>
-
+                {(isAlreadyAgreed || isCheckBox) && <>
                     <CustomText
                         text={'Draw your signature:'}
                         fontFamily={FontsVariant.FigtreeSemiBold}
                         fontSize={textSize.small_5x}
                         color={Colors.secondary_003}
                     />
-                    <BlankSpace height={hp(2)} />
-                    <SignatureComp onPress={(type: string) => {
-                        if (type === 'Draw') {
-                            setModalVisible(true)
-                        }
-                        else {
-                            onImageGalleryClick()
-                        }
-
-                    }} />
-
-                    {signature && (
+                    <BlankSpace height={hp(1)} />
+                    {/* Only allow drawing/uploading signature if not already agreed */}
+                    {!isAlreadyAgreed && (
+                        <SignatureComp onPress={(type: string) => {
+                            if (type === 'Draw') {
+                                setModalVisible(true)
+                            }
+                            else {
+                                onImageGalleryClick()
+                            }
+                        }} />
+                    )}
+                    {/* Show signature image if available */}
+                    {(signature || signatureUrl) && (
                         <View style={{ marginTop: hp(2), alignItems: 'center' }}>
-
                             <View style={{
                                 width: wp(90),
                                 height: hp(20),
@@ -268,18 +367,17 @@ export const ComplianceFormDetails = () => {
                                 padding: hp(1)
                             }}>
                                 <Image
-                                    source={{ uri: signature }}
+                                    source={{ uri: (signatureUrl || signature) ?? undefined }}
                                     style={{ width: '90%', height: '80%' }}
                                     resizeMode="contain"
                                 />
                             </View>
                             <BlankSpace height={hp(2)} />
-
                         </View>
                     )}
-
                     <BlankSpace height={hp(3)} />
                     <CalendarView
+                        disabled
                         label={'Date of agreement'}
                         isEditTeachingScreen={true}
                         widthPercentage={90}
@@ -287,24 +385,28 @@ export const ComplianceFormDetails = () => {
                         DobValueData={DobValue}
                         placeHolder={'dd/mm/yyyy'}
                         onPress={() => {
-                            showDatePicker();
+                            // if (!isAlreadyAgreed) showDatePicker();
                         }}
                     />
-
                     <BlankSpace height={hp(2.5)} />
                 </>}
 
+                {/* Hide the submit button if already agreed */}
+                {!isAlreadyAgreed && (
+                    <Button
+                    
+                        title={'Submit Signature'}
+                        width={wp(90)}
+                        height={hp(6)}
+                        variant={ButtonVariant.defaultBackground}
+                        onPress={() => doApiCall(signature)}
+                        titleSize={getSize(SizeType.small_4x)}
+                        style={{ alignSelf: 'center' }}
+                        isButtonDisabled={false}
+                        isButtonLoading={isPending || isSubmitingPending}
 
-                <Button
-                    title={'Submit Signature'}
-                    width={wp(90)}
-                    height={hp(6)}
-                    variant={ButtonVariant.defaultBackground}
-                    onPress={() => console.log('test1')}
-                    titleSize={getSize(SizeType.small_4x)}
-                    style={{ alignSelf: 'center' }}
-                    isButtonDisabled={false}
-                />
+                    />
+                )}
             </ScrollView>
 
             <SignatureModal
@@ -312,14 +414,14 @@ export const ComplianceFormDetails = () => {
                 onClose={() => setModalVisible(false)}
                 onSignature={handleSignatureCaptured}
             />
-            <DateTimePickerModal
+            {/* <DateTimePickerModal
                 isVisible={isDatePickerVisible}
                 mode="date"
                 onConfirm={handleConfirm}
                 onCancel={hideDatePicker}
                 maximumDate={new Date()}
                 display="spinner"
-            />
+            /> */}
         </View>
     );
 }

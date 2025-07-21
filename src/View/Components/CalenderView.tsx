@@ -21,6 +21,7 @@ type CalendarViewPropType = {
   isEditTeachingScreen?: boolean;
   widthPercentage?: number;
   isOptional?: boolean;
+  disabled?:boolean
 };
 
 const CalendarView: React.FC<PropsWithChildren<CalendarViewPropType>> = ({
@@ -32,6 +33,7 @@ const CalendarView: React.FC<PropsWithChildren<CalendarViewPropType>> = ({
   isEditTeachingScreen,
   isOptional,
   widthPercentage = 40,
+  disabled = false
 }) => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
@@ -69,6 +71,7 @@ const CalendarView: React.FC<PropsWithChildren<CalendarViewPropType>> = ({
 
       <BlankSpace height={hp(2)} />
       <Pressable
+      disabled ={disabled}
         onPress={onPress}
         style={{
           zIndex: 0,

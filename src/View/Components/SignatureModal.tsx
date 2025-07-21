@@ -29,6 +29,7 @@ const SignatureModal: React.FC<SignatureModalProps> = ({
   const ref = useRef<any>(null);
 
   const handleSignature = (signature: string) => {
+    console.log('signature from signature model',signature)
     onSignature(signature);
     onClose();
   };
