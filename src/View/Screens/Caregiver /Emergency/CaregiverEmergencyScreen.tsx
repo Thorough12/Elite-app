@@ -14,6 +14,7 @@ import { Button, ButtonVariant } from '../../../Components/Button';
 import { SizeType, useSize } from '../../../../Utils/useSize';
 import { images } from '../../../../Utils/ImagePath';
 import LinearGradientWrapper from '../../../../Utils/LinearGradientWrapper';
+import EmergencyCard from '../../../Components/Caregiver/EmergencyCard';
 // import { Image } from 'react-native-reanimated/lib/typescript/Animated';
 
 const CaregiverEmergencyScreen = () => {
@@ -25,12 +26,12 @@ const CaregiverEmergencyScreen = () => {
   return (
     <Defaultbackground isFullWidthEnabled>
       <StatusBar backgroundColor="white" barStyle="dark-content" />
-      <BlankSpace height={hp(2)} />
+      {/* <BlankSpace height={hp(2)} /> */}
       <View style={styles.headerWrapper}>
         <CommonHeader title={'Emergency'} isBack mainContainerStyle={{ top: 0 }} />
       </View>
-      <BlankSpace height={hp(3)} />
-      <ScrollView
+       <BlankSpace height={hp(3)} /> 
+      {/* <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}>
 
@@ -56,15 +57,7 @@ const CaregiverEmergencyScreen = () => {
               onPress={() => { }}
               style={{ position: 'absolute', top: 40, }}
             />
-            {/* <TouchableOpacity
-              style={styles.cameraView}
-              onPress={openImagePicker}>
-              <CustomImage
-                source={images.camera}
-                height={wp(5)}
-                width={wp(5)}
-              />
-            </TouchableOpacity> */}
+         
           </View>
 
 
@@ -126,13 +119,7 @@ const CaregiverEmergencyScreen = () => {
               </View>
 
               <View style={styles.timeRow}>
-                {/* <CustomImage
-                source={require('../../../../Assets/Images/clock.png')}
-                height={wp(5.5)}
-                width={wp(5.5)}
-                resizeMode="contain"
-              tintColor={Colors.secondary_001}
-              /> */}
+               
                 <Image
                   source={require('../../../../Assets/Images/clock.png')}
                   style={{
@@ -196,7 +183,12 @@ const CaregiverEmergencyScreen = () => {
         </View>
 
         <BlankSpace height={hp(2)} />
-      </ScrollView>
+      </ScrollView> */}
+
+
+
+
+<EmergencyCard />
     </Defaultbackground>
   );
 };

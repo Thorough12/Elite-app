@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { FlatList, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { google_key } from '../../Utils/constants';
 
 type Prediction = {
   placePrediction: {
@@ -31,7 +32,7 @@ export const CustomGoogleAutoComplete: React.FC<Props> = ({
   placeData,
   children,
 }) => {
-    const google_key ='AIzaSyDnXnqtHLzVHjev9Vs4MHtSa4LZlU8Vqds'
+    
   const [predictions, setPredictions] = useState<Prediction[] | null>(null);
   const [placeDetails, setPlaceDetails] = useState<PlaceDetails | null>(null);
 

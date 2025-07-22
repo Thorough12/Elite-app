@@ -23,6 +23,18 @@ import CalendarView from '../../Components/CalenderView';
 import RoundCheckBox from '../../Components/RoundCheckBox';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import moment from 'moment';
+import {
+  getLocationAddress,
+  grantLocationPermission,
+} from '../../../Utils/utilsMethods';
+import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
+import { END_POINTS } from '../../../Utils/constants';
+import { useMutation } from '@tanstack/react-query';
+import { apiServices } from '../../../Adapter/Axios/axiosService';
+import { verifyUserBody } from '../../../Types/AuthTypes';
+import { errorTypes } from '../../../Types/types';
+import { colorLog } from '../../../Utils/colorLog';
+import { ErrorMethods } from '../../../Utils/ErrorHandler';
 
 const DAYS_OF_WEEK = [
   'Monday',
@@ -43,8 +55,8 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
 
   // Modal state
   const [modalVisible, setModalVisible] = React.useState(false);
-  const [startDate, setStartDate] = React.useState<string>(moment().format('MM/DD/YYYY'));
-  const [endDate, setEndDate] = React.useState<string>(moment().add(1, 'day').format('MM/DD/YYYY'));
+  const [startDate, setStartDate] = React.useState<string>(moment().format('YYYY-MM-DD'));
+  const [endDate, setEndDate] = React.useState<string>(moment().add(1, 'day').format('YYYY-MM-DD'));
   const [selectedDays, setSelectedDays] = React.useState(
     DAYS_OF_WEEK.map(day => ({ day, selected: false, startTime: '00:00', endTime: '00:00' }))
   );
@@ -53,10 +65,27 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
   const [datePickerState, setDatePickerState] = React.useState<'start' | 'end' | null>(null);
   const [timePickerState, setTimePickerState] = React.useState<{ day: string; type: 'start' | 'end' } | null>(null);
 
+  const handleGetLocation = async () => {
+    const permission = await grantLocationPermission();
+    if (permission === true) {
+      const result: any = await getLocationAddress();
+      if (result.success) {
+        console.log('Location fetched:', result.location);
+        return result.location; // Return location on success
+      } else {
+        console.error('Error getting location:', result.message);
+
+      }
+    } else if (permission === 'blocked') {
+      ToastMessage.TOAST_LONG_BOTTOM('Please enable location services from app settings.');
+    }
+    return null; // Return null if it fails
+  };
+
   React.useEffect(() => {
-    const start = moment(startDate, 'MM/DD/YYYY');
-    const end = moment(endDate, 'MM/DD/YYYY');
-    
+    const start = moment(startDate, 'YYYY-MM-DD');
+    const end = moment(endDate, 'YYYY-MM-DD');
+
     if (!start.isValid() || !end.isValid() || end.isBefore(start)) {
       setEnabledDays([]);
       setSelectedDays(prev => prev.map(d => ({ ...d, selected: false })));
@@ -73,7 +102,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
       }
       current.add(1, 'day');
     }
-    
+
     setEnabledDays(daysInRange);
 
     const newSelectedDays = selectedDays.map(d => {
@@ -92,9 +121,9 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
   // Date picker handlers
   const handleDateConfirm = (date: Date) => {
     if (datePickerState === 'start') {
-      setStartDate(moment(date).format('MM/DD/YYYY'));
+      setStartDate(moment(date).format('YYYY-MM-DD'));
     } else if (datePickerState === 'end') {
-      setEndDate(moment(date).format('MM/DD/YYYY'));
+      setEndDate(moment(date).format('YYYY-MM-DD'));
     }
     setDatePickerState(null);
   };
@@ -110,6 +139,83 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
     }
     setTimePickerState(null);
   };
+
+
+  const validateAndFormatDays = (
+    daysArray: any[],
+  ): false | Record<string, { start_time: string; end_time: string }> => {
+    // 1. Check if any day is selected
+    const selectedDays = daysArray.filter(day => day.selected);
+    if (selectedDays.length === 0) {
+      ToastMessage.TOAST_LONG_BOTTOM('Please select at least one day.');
+      return false;
+    }
+
+    // 2. Validate each selected day
+    for (const day of selectedDays) {
+      if (day.startTime === '00:00' || day.endTime === '00:00') {
+        ToastMessage.TOAST_LONG_BOTTOM(`Please set a valid start and end time for ${day.day}.`);
+        return false;
+      }
+      // Parse times using moment (support both 24h and 12h formats)
+      const start = moment(day.startTime, ['HH:mm', 'hh:mm A']);
+      const end = moment(day.endTime, ['HH:mm', 'hh:mm A']);
+      if (!start.isValid() || !end.isValid()) {
+        ToastMessage.TOAST_LONG_BOTTOM(`Invalid time format for ${day.day}.`);
+        return false;
+      }
+      if (!start.isBefore(end)) {
+        ToastMessage.TOAST_LONG_BOTTOM(`Start time must be before end time for ${day.day}.`);
+        return false;
+      }
+    }
+
+    // 3. Structure the data
+    const result: Record<string, { start_time: string; end_time: string }> = {};
+    for (const day of selectedDays) {
+      result[day.day.toLowerCase()] = {
+        start_time: moment(day.startTime, ['HH:mm', 'hh:mm A']).format('HH:mm'),
+        end_time: moment(day.endTime, ['HH:mm', 'hh:mm A']).format('HH:mm'),
+      };
+    }
+
+    return result;
+  }
+
+
+  const { mutate, isPending } = useMutation({
+    mutationKey: [END_POINTS.EMERGENCY_BOOKING],
+    mutationFn: async (body: {
+      start_date:string,
+      end_date:string,
+      schedule_days:any,
+      street_address: string,
+      city: string,
+      state: string,
+      zipcode: string,
+      country: string, 
+      lat: number,
+      lon: number,
+    }): Promise<any> => {
+      return await apiServices.postCall(END_POINTS.EMERGENCY_BOOKING, body);
+    },
+    onSuccess: (data: any) => {
+      console.log('API Success:', data);
+      ToastMessage.TOAST_LONG_BOTTOM( data?.message || 'Your request has been sent successfully');
+      
+      setSelectedDays(prev => prev.map(d => ({ ...d, selected: false, startTime: '00:00', endTime: '00:00' })));
+      setEnabledDays([]);
+      setActiveDay(null);
+      setStartDate(moment().format('YYYY-MM-DD'));
+      setEndDate(moment().add(1, 'day').format('YYYY-MM-DD'));
+      
+      setModalVisible(false);
+    },
+    onError: (error: errorTypes) => {
+      console.log('Verification error:', error);
+      ErrorMethods.errorHandler(error);
+    },
+  });
 
   const renderHeader = () => {
     return <CommonHeader title={'Emergency'} isBack={true} />;
@@ -197,14 +303,13 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
         imagePath={images.siren}
       >
         <View style={{ padding: wp(5), width: wp(100), backgroundColor: '#fff', borderTopLeftRadius: wp(7), borderTopRightRadius: wp(7) }}>
-          <CustomText text={'Emergency Booking'} fontFamily={FontsVariant.FigtreeSemiBold} fontSize={textSize.medium_3x} style={{ textAlign: 'center', marginBottom: hp(2) }} />
-          
+          <BlankSpace height={hp(4)} />
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: hp(2) }}>
             <CalendarView label={'Start Date'} DobValue={startDate} DobValueData={startDate} placeHolder={'Select start date'} onPress={() => setDatePickerState('start')} widthPercentage={43} />
             <CalendarView label={'End Date'} DobValue={endDate} DobValueData={endDate} placeHolder={'Select end date'} onPress={() => setDatePickerState('end')} widthPercentage={43} />
           </View>
 
-          <CustomText text={'Days'} fontFamily={FontsVariant.FigtreeSemiBold} fontSize={textSize.small_5x} style={{ marginBottom: hp(1) }} />
+          <CustomText text={'Days'} fontSize={textSize.small_4x} fontFamily={FontsVariant.FigtreeSemiBold} style={{ marginBottom: hp(1), color: Colors.secondary_014 }} />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={{ paddingBottom: hp(2) }}>
             {DAYS_OF_WEEK.map(day => {
               const dayData = selectedDays.find(d => d.day === day);
@@ -258,13 +363,18 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
 
           {activeDay && activeDayData?.selected && (
             <View style={{ backgroundColor: '#F7F2FF', borderRadius: wp(4), padding: wp(4), marginTop: hp(1) }}>
-              <CustomText text={`Set time for ${activeDay}`} fontFamily={FontsVariant.FigtreeSemiBold} fontSize={textSize.small_5x} style={{ marginBottom: hp(2), textAlign: 'center' }} />
+              <CustomText
+                text={`Set time for ${activeDay}`}
+                fontSize={textSize.small_4x}
+                fontFamily={FontsVariant.FigtreeSemiBold}
+                style={{ marginBottom: hp(2), textAlign: 'center', color: Colors.secondary_014 }}
+              />
               <View style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
                 <TouchableOpacity
                   onPress={() => setTimePickerState({ day: activeDay, type: 'start' })}
                   style={{ backgroundColor: '#fff', padding: wp(3), borderRadius: wp(3), flex: 1, marginRight: wp(2), flexDirection: 'row', alignItems: 'center' }}
                 >
-                  <CustomImage source={images.clock} height={wp(5)} width={wp(5)} style={{  marginRight: wp(2) }} tintColor={Colors.default_001}/>
+                  <CustomImage source={images.clock} height={wp(5)} width={wp(5)} style={{ marginRight: wp(2) }} />
                   <View>
                     <CustomText text={'Start Time'} color={Colors.secondary_004} fontSize={textSize.small_2x} />
                     <CustomText text={activeDayData.startTime || '00:00'} fontFamily={FontsVariant.FigtreeSemiBold} fontSize={textSize.small_4x} />
@@ -274,7 +384,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                   onPress={() => setTimePickerState({ day: activeDay, type: 'end' })}
                   style={{ backgroundColor: '#fff', padding: wp(3), borderRadius: wp(3), flex: 1, marginLeft: wp(2), flexDirection: 'row', alignItems: 'center' }}
                 >
-                  <CustomImage source={images.clock} height={wp(5)} width={wp(5)} style={{ marginRight: wp(2) }} tintColor={Colors.default_001}/>
+                  <CustomImage source={images.clock} height={wp(5)} width={wp(5)} style={{ marginRight: wp(2) }} />
                   <View>
                     <CustomText text={'End Time'} color={Colors.secondary_004} fontSize={textSize.small_2x} />
                     <CustomText text={activeDayData.endTime || '00:00'} fontFamily={FontsVariant.FigtreeSemiBold} fontSize={textSize.small_4x} />
@@ -286,17 +396,62 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
 
           <BlankSpace height={hp(3)} />
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: hp(2) }}>
-            {/* <Button title={'Cancel'} width={wp(40)} height={hp(6)} variant={ButtonVariant.blueTransparent} onPress={() => setModalVisible(false)} titleSize={getSize(SizeType.small_4x)} isButtonDisabled={false} /> */}
-            <Button title={'Save'} width={wp(90)} height={hp(6)} variant={ButtonVariant.defaultBackground} onPress={() => { setModalVisible(false); /* handle save logic */ }} titleSize={getSize(SizeType.small_4x)} isButtonDisabled={false} />
+            <Button 
+            isButtonLoading={isPending}
+            isButtonDisabled={isPending}
+            title={'Send Request'} 
+            width={wp(90)} 
+            height={hp(6)} 
+            variant={ButtonVariant.defaultBackground} 
+            onPress={async () => {
+              const location = await handleGetLocation();
+              if (location) {
+                console.log('Sending request with location:', location);
+                const schedule_days = validateAndFormatDays(selectedDays);
+
+                const body = {
+                  start_date:startDate,
+                  end_date:endDate,
+                  schedule_days:schedule_days,
+                  ...location
+                }
+
+                console.log('body', body);
+                mutate(body);
+
+                // setModalVisible(false);
+                /* handle save logic here, including the location object */
+              }
+            }} titleSize={getSize(SizeType.small_4x)} isButtonDisabled={false} />
           </View>
         </View>
 
         {/* Date & Time Picker Modals */}
-        <DateTimePickerModal isVisible={!!datePickerState} mode="date" onConfirm={handleDateConfirm} onCancel={() => setDatePickerState(null)} display="spinner" />
-        <DateTimePickerModal isVisible={!!timePickerState} mode="time" onConfirm={handleTimeConfirm} onCancel={() => setTimePickerState(null)} display="spinner" />
+        <DateTimePickerModal
+          isVisible={!!datePickerState}
+          mode="date"
+          onConfirm={handleDateConfirm}
+          onCancel={() => setDatePickerState(null)}
+          display="spinner"
+          minimumDate={new Date()}
+        />
+        <DateTimePickerModal
+          isVisible={!!timePickerState}
+          mode="time"
+          onConfirm={handleTimeConfirm}
+          onCancel={() => setTimePickerState(null)}
+          display="spinner"
+
+        />
       </NativeModal>
     );
   };
+
+
+  console.log('selectedDays', selectedDays);
+
+
+
 
   return (
     <Background isFullWidthEnabled={true}>

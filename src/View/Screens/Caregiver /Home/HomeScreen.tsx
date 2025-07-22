@@ -214,7 +214,7 @@ export const HomeScreen = () => {
               setShowClockModal={setModalVisible}
             />
             <BlankSpace height={hp(3)} />
-            <EmergencyCard />
+           
             <BlankSpace height={hp(3)} />
             <CategoryHeader
               hideViewAllBtn={pendingAppointmentSchedule?.length <= 4}

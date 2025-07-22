@@ -5,7 +5,7 @@ import {
 import {store} from '../Adapter/Redux/Store/Store';
 import {AuthSlice} from '../Model/Auth/authSlice';
 import {SetTokenType} from '../Types/AuthTypes';
-import {LanguageType} from '../Model/Types/types';
+import {LanguageType} from '../Types/types';
 import {LanguageSelectionData} from '../View/Components/Const';
 import moment from 'moment';
 import { ScheduleDaysMap } from '../Types/Schedule';
@@ -14,7 +14,9 @@ import { CarePlan } from '../Types/CommonTypes';
 import { Platform } from 'react-native';
 import { getMessaging } from '@react-native-firebase/messaging';
 import { apiServices } from '../Adapter/Axios/axiosService';
-import { END_POINTS } from './constants';
+import { END_POINTS, google_key } from './constants';
+import Geolocation from '@react-native-community/geolocation';
+import { checkMultiple, PERMISSIONS, requestMultiple } from 'react-native-permissions';
 
 // Function to check if the year is a leap year
 const isLeapYear = (year: number) => {
@@ -282,4 +284,218 @@ export const formatToMMDDYYYY = (isoDate: string): string => {
   if (!isoDate) return '';
   const formatted = moment(isoDate).format('MM/DD/YYYY');
   return formatted;
+};
+
+
+
+/**
+ * This method help to get user location permission.
+ */
+export function grantLocationPermission() {
+  return new Promise((resolve, reject) => {
+    if (Platform.OS === 'android') {
+      checkMultiple([
+        PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
+        PERMISSIONS.ANDROID.ACCESS_COARSE_LOCATION,
+      ])
+        .then(statuses => {
+          const isLocationGranted =
+            statuses[PERMISSIONS.ANDROID.ACCESS_COARSE_LOCATION] ===
+            'granted' ||
+            statuses[PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION] === 'granted';
+          if (
+            !isLocationGranted &&
+            (statuses[PERMISSIONS.ANDROID.ACCESS_COARSE_LOCATION] ===
+              'denied' ||
+              statuses[PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION] === 'denied')
+          ) {
+            requestMultiple([
+              PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION,
+              PERMISSIONS.ANDROID.ACCESS_COARSE_LOCATION,
+            ])
+              .then(newStatuses => {
+                if (
+                  newStatuses[PERMISSIONS.ANDROID.ACCESS_COARSE_LOCATION] ===
+                  'granted' ||
+                  newStatuses[PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION] ===
+                  'granted'
+                ) {
+                  const isLocationGrantedNow =
+                    newStatuses[PERMISSIONS.ANDROID.ACCESS_COARSE_LOCATION] ===
+                    'granted' ||
+                    newStatuses[PERMISSIONS.ANDROID.ACCESS_FINE_LOCATION] ===
+                    'granted';
+
+                  resolve(isLocationGrantedNow);
+                } else {
+                  resolve('blocked');
+                }
+              })
+              .catch(error => {
+                reject(error);
+              });
+          } else {
+            resolve(isLocationGranted);
+          }
+        })
+        .catch(error => {
+          reject(error);
+        });
+    } else if (Platform.OS === 'ios') {
+      checkMultiple([
+        PERMISSIONS.IOS.LOCATION_ALWAYS,
+        PERMISSIONS.IOS.LOCATION_WHEN_IN_USE,
+      ])
+        .then(statuses => {
+          const isLocationGranted =
+            statuses[PERMISSIONS.IOS.LOCATION_ALWAYS] === 'granted' ||
+            statuses[PERMISSIONS.IOS.LOCATION_WHEN_IN_USE] === 'granted';
+
+          if (
+            (!isLocationGranted &&
+              statuses[PERMISSIONS.IOS.LOCATION_ALWAYS] === 'denied') ||
+            statuses[PERMISSIONS.IOS.LOCATION_WHEN_IN_USE] === 'denied'
+          ) {
+            requestMultiple([
+              PERMISSIONS.IOS.LOCATION_ALWAYS,
+              PERMISSIONS.IOS.LOCATION_WHEN_IN_USE,
+            ])
+              .then(newStatuses => {
+                const isLocationGrantedNow =
+                  newStatuses[PERMISSIONS.IOS.LOCATION_ALWAYS] === 'granted' ||
+                  newStatuses[PERMISSIONS.IOS.LOCATION_WHEN_IN_USE] ===
+                  'granted';
+                resolve(isLocationGrantedNow);
+              })
+              .catch(error => {
+                reject(error);
+              });
+          } else {
+            if (
+              statuses[PERMISSIONS.IOS.LOCATION_ALWAYS] === 'blocked' ||
+              statuses[PERMISSIONS.IOS.LOCATION_WHEN_IN_USE] === 'blocked'
+            ) {
+              requestMultiple([
+                PERMISSIONS.IOS.LOCATION_ALWAYS,
+                PERMISSIONS.IOS.LOCATION_WHEN_IN_USE,
+              ])
+                .then(newStatuses => {
+                  if (
+                    newStatuses[PERMISSIONS.IOS.LOCATION_ALWAYS] ===
+                    'granted' ||
+                    newStatuses[PERMISSIONS.IOS.LOCATION_WHEN_IN_USE] ===
+                    'granted'
+                  ) {
+                    const isLocationGrantedNow =
+                      newStatuses[PERMISSIONS.IOS.LOCATION_ALWAYS] ===
+                      'granted' ||
+                      newStatuses[PERMISSIONS.IOS.LOCATION_WHEN_IN_USE] ===
+                      'granted';
+                    resolve(isLocationGrantedNow);
+                  } else {
+                    resolve('blocked');
+                  }
+                })
+                .catch(error => {
+                  reject(error);
+                });
+            } else {
+              resolve(isLocationGranted);
+            }
+          }
+        })
+        .catch(error => {
+          reject(error);
+        });
+    } else {
+      // For other platforms, consider handling the location permission logic accordingly.
+      reject(new Error('Unsupported platform.'));
+    }
+  });
+}
+
+const extractAddressFromComponents = (components: any[]) => {
+  let city = '';
+  let state = '';
+  let zipcode = '';
+  let country = '';
+  let street_address = '';
+
+  const address: { [key: string]: string } = {};
+
+  for (const component of components) {
+    const types = component.types;
+    if (types.includes('street_number')) address.street_number = component.long_name;
+    if (types.includes('route')) address.route = component.long_name;
+    if (types.includes('locality')) {
+      city = component.long_name;
+      address.locality = component.long_name;
+    }
+    if (types.includes('administrative_area_level_1')) state = component.long_name;
+    if (types.includes('country')) country = component.long_name;
+    if (types.includes('postal_code')) zipcode = component.long_name;
+    if (types.includes('sublocality_level_1')) address.sublocality = component.long_name;
+
+  }
+  
+  street_address = [address.sublocality, address.locality].filter(Boolean).join(', ');
+
+  return { street_address, city, state, zipcode, country };
+};
+
+/**
+ * This method helps to get current location address.
+ */
+export const getLocationAddress = async () => {
+  return new Promise(resolve => {
+    Geolocation.getCurrentPosition(
+      position => {
+        const { latitude, longitude } = position.coords;
+        const url = `https://maps.googleapis.com/maps/api/geocode/json?address=${latitude},${longitude}&key=${google_key}`;
+
+        fetch(url)
+          .then(res => res.json())
+          .then(resJson => {
+            if (resJson?.status === 'OK' && resJson.results[0]) {
+              const result = resJson.results[0];
+              const { street_address, city, state, zipcode, country } = extractAddressFromComponents(result.address_components);
+
+              resolve({
+                success: true,
+                location: {
+                  street_address: result?.formatted_address || street_address,
+                  city: city,
+                  state: state,
+                  zipcode: zipcode,
+                  country: country,
+                  lat: result.geometry.location.lat,
+                  lon: result.geometry.location.lng,
+                },
+              });
+            } else {
+              resolve({
+                success: false,
+                error_code: 'API_ERROR',
+                message: resJson.error_message || 'Failed to retrieve location data',
+              });
+            }
+          })
+          .catch(error => {
+            resolve({
+              success: false,
+              error_code: 'NETWORK_ERROR',
+              message: 'Network is unavailable. Please check your internet connection.',
+            });
+          });
+      },
+      error => {
+        resolve({
+          success: false,
+          error_code: error.code,
+          message: error.message,
+        });
+      },
+      { enableHighAccuracy: false, timeout: 5000, maximumAge: 10000 },
+    );
+  });
 };

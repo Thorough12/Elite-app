@@ -2720,6 +2720,27 @@ PODS:
     - FBSDKGamingServicesKit (~> 18.0)
     - FBSDKShareKit (~> 18.0)
     - React-Core
+  - react-native-geolocation (3.4.0):
+    - DoubleConversion
+    - glog
+    - hermes-engine
+    - RCT-Folly (= 2024.01.01.00)
+    - RCTRequired
+    - RCTTypeSafety
+    - React-Core
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/bridging
+    - ReactCommon/turbomodule/core
+    - Yoga
   - react-native-image-picker (8.2.1):
     - DoubleConversion
     - glog
@@ -3338,6 +3359,7 @@ DEPENDENCIES:
   - react-native-create-thumbnail (from `../node_modules/react-native-create-thumbnail`)
   - "react-native-document-picker (from `../node_modules/@react-native-documents/picker`)"
   - react-native-fbsdk-next (from `../node_modules/react-native-fbsdk-next`)
+  - "react-native-geolocation (from `../node_modules/@react-native-community/geolocation`)"
   - react-native-image-picker (from `../node_modules/react-native-image-picker`)
   - "react-native-netinfo (from `../node_modules/@react-native-community/netinfo`)"
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
@@ -3506,6 +3528,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/@react-native-documents/picker"
   react-native-fbsdk-next:
     :path: "../node_modules/react-native-fbsdk-next"
+  react-native-geolocation:
+    :path: "../node_modules/@react-native-community/geolocation"
   react-native-image-picker:
     :path: "../node_modules/react-native-image-picker"
   react-native-netinfo:
@@ -3673,6 +3697,7 @@ SPEC CHECKSUMS:
   react-native-create-thumbnail: 733160dca9a548262e1030e7fcdae90a93d203ca
   react-native-document-picker: 7608c398f720032be1db543dc3871f5ef8387028
   react-native-fbsdk-next: 52f81e60eb3e8e0e06cf9728b4572d3509ca9d01
+  react-native-geolocation: 4e579df11fd10f90eae937e6040d71523fc6addc
   react-native-image-picker: be58a7b0ebe9202cdcd745ea1aef9cf816cd71c3
   react-native-netinfo: cec9c4e86083cb5b6aba0e0711f563e2fbbff187
   react-native-safe-area-context: 758e894ca5a9bd1868d2a9cfbca7326a2b6bf9dc
@@ -3716,7 +3741,7 @@ SPEC CHECKSUMS:
   RNFBMessaging: de62448d205095171915d622ed5fb45c2be5e075
   RNGestureHandler: ae56ec9557e0569b3f83c220e3bc5e1f55cb76d6
   RNGoogleSignin: 607fe748d8ca0cf59614dc00771578b1b0e215e8
-  RNPermissions: a0f7a42fe7b2831951b893937a3f25b31541c567
+  RNPermissions: 5a30d12df9e156379a42862b567b7fd1739358dd
   RNReanimated: 3519cc6f8206f78e20b767708e1832348c5e023f
   RNScreens: dde9b75c25556a6ca98531fac67b86b8ab619788
   SDWebImage: a7f831e1a65eb5e285e3fb046a23fcfbf08e696d
@@ -3725,6 +3750,6 @@ SPEC CHECKSUMS:
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
   Yoga: 929fa3162dc47b68bdbd4b7b794b6353ef9b53c5
 
-PODFILE CHECKSUM: a5a9981324e71f5c73531a595160b58bd6e4b75b
+PODFILE CHECKSUM: b11ae89c2a7cfb89b2552616896271af07241ba8
 
 COCOAPODS: 1.16.2

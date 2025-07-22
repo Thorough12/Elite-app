@@ -1,6 +1,6 @@
 export const BASE_URL = 'https://api-elite.weavers-web.com/api/v1';
 export const AxiosTimeout = 5000;
-
+export const google_key ='AIzaSyDnXnqtHLzVHjev9Vs4MHtSa4LZlU8Vqds'
 export const END_POINTS = {
   REGISTER: '/auth/register',
   VERIFY_USER: '/auth/verify-user',
@@ -65,7 +65,10 @@ export const END_POINTS = {
 
   //Notification
   GET_NOTIFICATION:'/core/notification',
-  AGENT_USER:'/agency/user/'
+  AGENT_USER:'/agency/user/',
+
+  //Emergency
+  EMERGENCY_BOOKING:'/agency/add-emergency-schedule',
 
 };
 
