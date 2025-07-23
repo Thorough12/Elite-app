@@ -11,7 +11,7 @@ import { images } from '../../../Utils/ImagePath';
 import { FontsVariant } from '../../../Utils/fontsVariant';
 import { textSize } from '../../../Utils/textSize';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
-import { useCompleteAppointments } from '../../../Utils/apiCommonMethods';
+import { useCompleteAppointments } from '../../../Utils/apiAppointmentsMethods';
 import { CustomPaginatedFlatList } from '../../Components/CustomPaginatedFlatList';
 import { Schedule } from '../../../Types/AppointmentSchedule';
 

@@ -133,7 +133,7 @@ const makeStyles = (
 ) =>
   StyleSheet.create({
     cardContainer: {
-      width: '90%',
+      width: '100%',
       alignSelf: 'center',
       backgroundColor: 'white',
       borderRadius: 20,

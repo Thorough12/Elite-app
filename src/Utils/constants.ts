@@ -25,6 +25,8 @@ export const END_POINTS = {
   UPCOMING_APPOINTMENT: '/agency/view-schedule/accept',
   REJECT_APPOINTMENT: '/agency/view-schedule/reject',
   FINISHED_APPOINTMENT: '/agency/view-schedule/finished',
+  // EMERGENCY_APPOINTMENT: '/agency/view-schedule/emergency',
+  OPEN_SHIFT:'/agency/view-open-shift',
 
   CHANGE_SCHEDULE: '/agency/change-schedule/',
   APPOINTMENT_DETAILS: '/agency/view-schedule-detail/',

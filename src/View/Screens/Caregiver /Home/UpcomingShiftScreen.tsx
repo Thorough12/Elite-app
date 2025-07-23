@@ -8,7 +8,7 @@ import UpcomingSiftCard from '../../../Components/Caregiver/UpcomingSiftCard';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
 import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
 import { Schedule } from '../../../../Types/AppointmentSchedule';
-import { useScheduleAcceptOrRejectAPI, useUpcomingAppointments } from '../../../../Utils/apiCommonMethods';
+import { useScheduleAcceptOrRejectAPI, useUpcomingAppointments } from '../../../../Utils/apiAppointmentsMethods';
 import { useEffect, useState } from 'react';
 import { RescheduleRequest } from '../../../../Types/Schedule';
 import RejectScheduleModal from './RejectScheduleModal';

@@ -8,7 +8,7 @@ import AssesmentComp from '../../Components/AssesmentComp';
 import { CustomPaginatedFlatList } from '../../Components/CustomPaginatedFlatList';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { Schedule } from '../../../Types/AppointmentSchedule';
-import { useCompleteAppointments } from '../../../Utils/apiCommonMethods';
+import { useCompleteAppointments } from '../../../Utils/apiAppointmentsMethods';
 
 const AssesmentCompleted = () => {
   const { hp } = useResponsive();

@@ -8,7 +8,7 @@ import AssesmentComp from '../../Components/AssesmentComp';
 import { CustomPaginatedFlatList } from '../../Components/CustomPaginatedFlatList';
 import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
-import { useUpcomingAppointments } from '../../../Utils/apiCommonMethods';
+import { useUpcomingAppointments } from '../../../Utils/apiAppointmentsMethods';
 import { Schedule } from '../../../Types/AppointmentSchedule';
 
 const AssesmentUpcomming = () => {

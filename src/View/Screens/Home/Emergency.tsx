@@ -1,5 +1,5 @@
-import { Alert, StyleSheet, Text, View, ScrollView, TouchableOpacity } from 'react-native';
-import React from 'react';
+import { Alert, StyleSheet, Text, View, ScrollView, TouchableOpacity, KeyboardAvoidingView, Platform } from 'react-native';
+import React, { useState } from 'react';
 import { useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../Utils/useSize';
@@ -35,6 +35,8 @@ import { verifyUserBody } from '../../../Types/AuthTypes';
 import { errorTypes } from '../../../Types/types';
 import { colorLog } from '../../../Utils/colorLog';
 import { ErrorMethods } from '../../../Utils/ErrorHandler';
+import { InputField, InputVariant } from '../../Components/InputField';
+import RBSheetWrapper from '../../../Adapter/BottomSheet/RBSheetWraper';
 
 const DAYS_OF_WEEK = [
   'Monday',
@@ -51,7 +53,6 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const { getSize } = useSize();
-  const styles = StyleSheet.create({});
 
   // Modal state
   const [modalVisible, setModalVisible] = React.useState(false);
@@ -64,6 +65,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
   const [activeDay, setActiveDay] = React.useState<string | null>(null);
   const [datePickerState, setDatePickerState] = React.useState<'start' | 'end' | null>(null);
   const [timePickerState, setTimePickerState] = React.useState<{ day: string; type: 'start' | 'end' } | null>(null);
+  const [note, setNote] = useState<string>('')
 
   const handleGetLocation = async () => {
     const permission = await grantLocationPermission();
@@ -186,14 +188,14 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
   const { mutate, isPending } = useMutation({
     mutationKey: [END_POINTS.EMERGENCY_BOOKING],
     mutationFn: async (body: {
-      start_date:string,
-      end_date:string,
-      schedule_days:any,
+      start_date: string,
+      end_date: string,
+      schedule_days: any,
       street_address: string,
       city: string,
       state: string,
       zipcode: string,
-      country: string, 
+      country: string,
       lat: number,
       lon: number,
     }): Promise<any> => {
@@ -201,14 +203,14 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
     },
     onSuccess: (data: any) => {
       console.log('API Success:', data);
-      ToastMessage.TOAST_LONG_BOTTOM( data?.message || 'Your request has been sent successfully');
-      
+      ToastMessage.TOAST_LONG_BOTTOM(data?.message || 'Your request has been sent successfully');
+
       setSelectedDays(prev => prev.map(d => ({ ...d, selected: false, startTime: '00:00', endTime: '00:00' })));
       setEnabledDays([]);
       setActiveDay(null);
       setStartDate(moment().format('YYYY-MM-DD'));
       setEndDate(moment().add(1, 'day').format('YYYY-MM-DD'));
-      
+
       setModalVisible(false);
     },
     onError: (error: errorTypes) => {
@@ -294,16 +296,34 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
     const activeDayData = selectedDays.find(d => d.day === activeDay);
 
     return (
-      <NativeModal
+      // <NativeModal
+      //   visible={modalVisible}
+      //   onClose={() => setModalVisible(false)}
+      //   openModal={modalVisible}
+      //   onBackDropPress={() => setModalVisible(false)}
+      //   animationType={AnimationType.bottomToTop}
+      //   imagePath={images.siren}
+      // >
+
+      <RBSheetWrapper
+        height={hp(70)}
         visible={modalVisible}
-        onClose={() => setModalVisible(false)}
-        openModal={modalVisible}
-        onBackDropPress={() => setModalVisible(false)}
-        animationType={AnimationType.bottomToTop}
-        imagePath={images.siren}
-      >
-        <View style={{ padding: wp(5), width: wp(100), backgroundColor: '#fff', borderTopLeftRadius: wp(7), borderTopRightRadius: wp(7) }}>
-          <BlankSpace height={hp(4)} />
+        onClose={() => setModalVisible(false)}>
+
+        <ScrollView
+          style={{ flexGrow: 1 }}
+          contentContainerStyle={{
+            padding: wp(5),
+            paddingBottom: hp(15), // extra space for keyboard
+            width: wp(100),
+            backgroundColor: '#fff',
+            borderTopLeftRadius: wp(7),
+            borderTopRightRadius: wp(7),
+          }}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <BlankSpace height={hp(2)} />
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: hp(2) }}>
             <CalendarView label={'Start Date'} DobValue={startDate} DobValueData={startDate} placeHolder={'Select start date'} onPress={() => setDatePickerState('start')} widthPercentage={43} />
             <CalendarView label={'End Date'} DobValue={endDate} DobValueData={endDate} placeHolder={'Select end date'} onPress={() => setDatePickerState('end')} widthPercentage={43} />
@@ -394,37 +414,70 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
             </View>
           )}
 
+          <BlankSpace height={hp(2)} />
+
+          <InputField
+            inputTextFont={FontsVariant.FigtreeRegular}
+            inputTextSize={textSize.small_2xl}
+            variant={InputVariant.SECONDARY}
+            placeHolder={'Enter note'}
+            keyboardType="default"
+            label={'Note'}
+            leftIcon={true}
+            leftImage={images.inactiveassesment}
+            // onBlur={handleBlur('user_description')}
+            value={note}
+            // error={errors.user_description}
+            // isEnableError={!!(errors.user_description && touched.user_description)}
+            onChangeText={(txt) => { setNote(txt) }}
+            multiline
+          />
+          {/* Service type bullet text */}
+          <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: hp(2) }}>
+            <Text style={{ fontSize: textSize.small_5xl, color: Colors.secondary_014, marginRight: wp(2) }}>•</Text>
+            <CustomText
+              text={"Service type "}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_014}
+              style={{ marginRight: wp(1) }}
+            />
+            <CustomText
+              text={'Home Care'}
+              fontSize={textSize.small_4x}
+              color={Colors.default_001}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+            />
+          </View>
           <BlankSpace height={hp(3)} />
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: hp(2) }}>
-            <Button 
-            isButtonLoading={isPending}
-            isButtonDisabled={isPending}
-            title={'Send Request'} 
-            width={wp(90)} 
-            height={hp(6)} 
-            variant={ButtonVariant.defaultBackground} 
-            onPress={async () => {
-              const location = await handleGetLocation();
-              if (location) {
-                console.log('Sending request with location:', location);
-                const schedule_days = validateAndFormatDays(selectedDays);
+            <Button
+              isButtonLoading={isPending}
+              isButtonDisabled={isPending}
+              title={'Send Request'}
+              width={wp(90)}
+              height={hp(6)}
+              variant={ButtonVariant.defaultBackground}
+              onPress={async () => {
+                const location = await handleGetLocation();
+                if (location) {
+                  console.log('Sending request with location:', location);
+                  const schedule_days = validateAndFormatDays(selectedDays);
 
-                const body = {
-                  start_date:startDate,
-                  end_date:endDate,
-                  schedule_days:schedule_days,
-                  ...location
+                  const body = {
+                    start_date: startDate,
+                    end_date: endDate,
+                    schedule_days: schedule_days,
+                    special_note:note,
+                    service_type:'Home care',
+                    ...location
+                  }
+
+                  console.log('body', body);
+                  mutate(body);
                 }
-
-                console.log('body', body);
-                mutate(body);
-
-                // setModalVisible(false);
-                /* handle save logic here, including the location object */
-              }
-            }} titleSize={getSize(SizeType.small_4x)} isButtonDisabled={false} />
+              }} titleSize={getSize(SizeType.small_4x)} />
           </View>
-        </View>
+        </ScrollView>
 
         {/* Date & Time Picker Modals */}
         <DateTimePickerModal
@@ -443,15 +496,9 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
           display="spinner"
 
         />
-      </NativeModal>
+      </RBSheetWrapper>
     );
   };
-
-
-  console.log('selectedDays', selectedDays);
-
-
-
 
   return (
     <Background isFullWidthEnabled={true}>

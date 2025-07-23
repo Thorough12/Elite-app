@@ -468,8 +468,10 @@ export const getLocationAddress = async () => {
                   state: state,
                   zipcode: zipcode,
                   country: country,
-                  lat: result.geometry.location.lat,
-                  lon: result.geometry.location.lng,
+                  // lat: result.geometry.location.lat,
+                  // lon: result.geometry.location.lng,
+                  lat: 22.600918,
+                  lon: 88.405651,
                 },
               });
             } else {

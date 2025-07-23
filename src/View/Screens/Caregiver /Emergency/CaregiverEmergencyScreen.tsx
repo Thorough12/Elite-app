@@ -15,6 +15,11 @@ import { SizeType, useSize } from '../../../../Utils/useSize';
 import { images } from '../../../../Utils/ImagePath';
 import LinearGradientWrapper from '../../../../Utils/LinearGradientWrapper';
 import EmergencyCard from '../../../Components/Caregiver/EmergencyCard';
+import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
+import { useEmergencyAppointments } from '../../../../Utils/apiAppointmentsMethods';
+import { useEffect, useState } from 'react';
+import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
+import { Schedule } from '../../../../Types/AppointmentSchedule';
 // import { Image } from 'react-native-reanimated/lib/typescript/Animated';
 
 const CaregiverEmergencyScreen = () => {
@@ -23,6 +28,39 @@ const CaregiverEmergencyScreen = () => {
   const styles = makeStyles(Colors, hp, wp);
   const { getSize } = useSize();
 
+  //Redux
+  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
+  const emergencyAppointment = useAppSelector((state) => state.AppointmentSlice.EMERGENCY_APPOINTMENT);
+
+
+  const { schedules: emergencyAppointmentSchedule, pagination: paginationForEmergencyAppointment } = emergencyAppointment;
+
+  //Fetching
+  const { fetchEmergencyAppointments, isFetchingEmergencyAppointments, currentPage } = useEmergencyAppointments(access_token);
+
+  //State
+  const [isRefreshing, setIsRefreshing] = useState(false);
+
+  useEffect(() => {
+    fetchEmergencyAppointments({ page: 1, limit: 5 })
+  }, [])
+
+
+
+
+  //Handel the refresh
+  const handelRefresh = () => {
+    setIsRefreshing(true)
+    fetchEmergencyAppointments({ page: 1, limit: 5 })
+  }
+
+  //Handel the refresh state change
+  useEffect(() => {
+    if (!isFetchingEmergencyAppointments && isRefreshing) {
+      setIsRefreshing(false);
+    }
+  }, [isFetchingEmergencyAppointments, isRefreshing]);
+
   return (
     <Defaultbackground isFullWidthEnabled>
       <StatusBar backgroundColor="white" barStyle="dark-content" />
@@ -30,7 +68,7 @@ const CaregiverEmergencyScreen = () => {
       <View style={styles.headerWrapper}>
         <CommonHeader title={'Emergency'} isBack mainContainerStyle={{ top: 0 }} />
       </View>
-       <BlankSpace height={hp(3)} /> 
+      <BlankSpace height={hp(3)} />
       {/* <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}>
@@ -186,9 +224,33 @@ const CaregiverEmergencyScreen = () => {
       </ScrollView> */}
 
 
+      <CustomPaginatedFlatList
+        data={emergencyAppointmentSchedule}
+        renderItem={({ item }: { item: Schedule }) => (
+          <View style={{ width: '100%', alignItems: 'center' }}>
+            <EmergencyCard />
+            <BlankSpace height={hp(1.5)} />
+          </View>
+        )}
+        contentContainerStyle={{
+          flexGrow: 1,
+          justifyContent: 'center',
+          alignItems: 'center',
+          paddingVertical: hp(2),
+        }}
+        isLoading={isFetchingEmergencyAppointments && !isRefreshing}
+        isRefreshing={isRefreshing}
+        onRefresh={handelRefresh}
+        onEndReached={() => {
+          if (isFetchingEmergencyAppointments) return;
+          if (currentPage > paginationForEmergencyAppointment.total_pages) {
+            return;
+          }
+          fetchEmergencyAppointments({ page: currentPage + 1, limit: 5 })
+        }}
+      />
 
 
-<EmergencyCard />
     </Defaultbackground>
   );
 };

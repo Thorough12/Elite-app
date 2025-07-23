@@ -27,6 +27,10 @@ export const initialState: AppointmentStateType = {
         schedules:[],
         pagination:{} as pagination
     },
+    EMERGENCY_APPOINTMENT:{
+        schedules:[],
+        pagination:{} as pagination
+    },
     APPOINTMENT_ID: '',
 };
 
@@ -58,6 +62,19 @@ export const AppointmentSlice = createSlice({
                 ...state.UPCOMING_APPOINTMENT,
                 schedules: [...state.UPCOMING_APPOINTMENT.schedules, ...action.payload.schedules],
                 pagination: action.payload.pagination || state.UPCOMING_APPOINTMENT.pagination,
+            };
+        },
+
+
+        //Emergency
+        setEmergencyAppointment: (state, action: PayloadAction<{ schedules: Schedule[]; pagination: pagination }>) => {
+            state.EMERGENCY_APPOINTMENT = action.payload;
+        },
+        addEmergencyAppointment: (state, action: PayloadAction<{ schedules: Schedule[]; pagination: pagination }>) => {
+            state.EMERGENCY_APPOINTMENT = {
+                ...state.EMERGENCY_APPOINTMENT,
+                schedules: [...state.EMERGENCY_APPOINTMENT.schedules, ...action.payload.schedules],
+                pagination: action.payload.pagination || state.EMERGENCY_APPOINTMENT.pagination,
             };
         },
 
@@ -139,7 +156,9 @@ export const {
     logoutAppointment,
     addOngoingAppointment,
     addCompleteAppointment,
-    setCompleteAppointment
+    setCompleteAppointment,
+    setEmergencyAppointment,
+    addEmergencyAppointment
 } = AppointmentSlice.actions;
 
 export const newAppointment = (state: RootState) => state.AppointmentSlice.NEW_APPOINTMENT;

@@ -5,7 +5,7 @@ import {useColor} from '../../../Model/Color/useColor';
 import {useSize} from '../../../Utils/useSize';
 import { BlankSpace } from '../../Components/BlankSpace';
 import AssesmentComp from '../../Components/AssesmentComp';
-import { useOngoingAppointments } from '../../../Utils/apiCommonMethods';
+import { useOngoingAppointments } from '../../../Utils/apiAppointmentsMethods';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { CustomPaginatedFlatList } from '../../Components/CustomPaginatedFlatList';
 import { Schedule } from '../../../Types/AppointmentSchedule';

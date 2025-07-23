@@ -26,7 +26,8 @@ import { getHeightPercentage } from '../../../../Utils/PercentageCalculator';
 import { TextInput } from 'react-native-gesture-handler';
 import { produce } from 'immer';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
-import { useGetMyCertificates, usePendingAppointments, useScheduleAcceptOrRejectAPI, useUpcomingAppointments } from '../../../../Utils/apiCommonMethods';
+import { useGetMyCertificates } from '../../../../Utils/apiCommonMethods';
+import { useOngoingAppointments, useOpenAppointments, usePendingAppointments, useScheduleAcceptOrRejectAPI, useUpcomingAppointments } from '../../../../Utils/apiAppointmentsMethods';
 import { Schedule } from '../../../../Types/AppointmentSchedule';
 import ConfirmScheduleModal from './ConfirmScheduleModal';
 import { RescheduleRequest } from '../../../../Types/Schedule';
@@ -56,6 +57,7 @@ export const HomeScreen = () => {
   const { fetchUpcomingAppointments, isFetchingUpcomingAppointments } = useUpcomingAppointments(access_token);
   const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
   const { getMyCertificates, certificateLoding } = useGetMyCertificates(access_token);
+  const { fetchOpenAppointments, isFetchingOpenAppointments } = useOpenAppointments(access_token);
 
   const [modalVisible, setModalVisible] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
@@ -168,6 +170,7 @@ export const HomeScreen = () => {
     console.log('call the useEffect');
     fetchPendingAppointments({ page: 1, limit: 5 });
     fetchUpcomingAppointments({ page: 1, limit: 5 });
+    fetchOpenAppointments({page:1,limit:5});
     getMyCertificates()
   }, []);
 
@@ -214,7 +217,37 @@ export const HomeScreen = () => {
               setShowClockModal={setModalVisible}
             />
             <BlankSpace height={hp(3)} />
-           
+
+            <CategoryHeader
+              hideViewAllBtn={pendingAppointmentSchedule?.length <= 4}
+              headText={'Open Shift'}
+              renderComponent={
+                <Carousel
+                  loading={!isRefreshing && isFetchingPendingAppointments}
+                  data={pendingAppointmentSchedule?.slice(0, 4)}
+                  renderItem={({ item }: { item: Schedule }) => (
+                    <AppointmentCard
+                      onPress={() => {
+
+                        dispatch(setAppointmentId(item.id))
+                        navigation.navigate(Screens.PatientDetails)
+                      }}
+                      mainContainerStyle={{ marginRight: 15 }}
+                      item={item}
+                      cardWidth={wp(80)}
+                      setShowConfirmModal={(val) => setShowConfirmModal(val)}
+                      setShowRejectModal={(val) => setShowRejectModal(val)}
+                    />
+                  )}
+                  itemWidth={wp(80)}
+                  space={60}
+                />
+              }
+              onPressViewAll={() =>
+                navigation.navigate(Screens.NewAssignedShiftScreen)
+              }
+            />
+
             <BlankSpace height={hp(3)} />
             <CategoryHeader
               hideViewAllBtn={pendingAppointmentSchedule?.length <= 4}

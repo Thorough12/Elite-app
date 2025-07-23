@@ -16,7 +16,7 @@ import { Button, ButtonVariant } from '../../../Components/Button';
 import { SizeType, useSize } from '../../../../Utils/useSize';
 import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
-import { usePendingAppointments, useScheduleAcceptOrRejectAPI } from '../../../../Utils/apiCommonMethods';
+import { usePendingAppointments, useScheduleAcceptOrRejectAPI } from '../../../../Utils/apiAppointmentsMethods';
 import React from 'react';
 import { Schedule } from '../../../../Types/AppointmentSchedule';
 import ConfirmScheduleModal from './ConfirmScheduleModal';

@@ -44,7 +44,7 @@ import { images } from '../../../../Utils/ImagePath';
 import PatientDetailsSkeleton from '../../../../Model/Skeleton/PatientDetailsSkeleton';
 import { ToastMessage } from '../../../../Adapter/Alert/ToastMessage';
 import RejectScheduleModal from './RejectScheduleModal';
-import { useScheduleAcceptOrRejectAPI } from '../../../../Utils/apiCommonMethods';
+import { useScheduleAcceptOrRejectAPI } from '../../../../Utils/apiAppointmentsMethods';
 import { RescheduleRequest } from '../../../../Types/Schedule';
 import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 
