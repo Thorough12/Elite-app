@@ -468,10 +468,10 @@ export const getLocationAddress = async () => {
                   state: state,
                   zipcode: zipcode,
                   country: country,
-                  // lat: result.geometry.location.lat,
-                  // lon: result.geometry.location.lng,
-                  lat: 22.600918,
-                  lon: 88.405651,
+                  lat: result.geometry.location.lat,
+                  lon: result.geometry.location.lng,
+                  // lat: 22.600918,
+                  // lon: 88.405651,
                 },
               });
             } else {
@@ -501,3 +501,22 @@ export const getLocationAddress = async () => {
     );
   });
 };
+
+
+
+export function convertToFancyDate(input:string) {
+  const parsedDate = moment(input, "YYYY-MM-DD");
+  if (!parsedDate.isValid()) {
+    return null;
+  }
+  return parsedDate.format("Do MMM, YYYY");
+}
+
+export function getAgeFromDOB(dob:string) {
+  const birthDate = moment(dob, "YYYY-MM-DD");
+  if (!birthDate.isValid()) {
+    return null;
+  }
+
+  return moment().diff(birthDate, 'years'); // returns age in years
+}

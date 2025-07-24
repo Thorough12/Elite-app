@@ -55,13 +55,13 @@ const UpcomingShiftScreen = () => {
     <>
       <Defaultbackground>
         <StatusBar backgroundColor="white" barStyle="dark-content" />
-        <BlankSpace height={hp(2)} />
+        {/* <BlankSpace height={hp(2)} /> */}
         <CommonHeader
           title={'Upcoming Shift Listing'}
           isBack
-          mainContainerStyle={{ top: 0 }}
+           mainContainerStyle={{ top: 0 ,paddingHorizontal:0}}
         />
-        <BlankSpace height={hp(2)} />
+        <BlankSpace height={hp(1)} />
 
         <View style={{ flex: 1, width: '100%' }}>
           <CustomPaginatedFlatList

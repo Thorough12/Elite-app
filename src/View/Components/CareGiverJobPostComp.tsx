@@ -2,9 +2,8 @@ import {StyleSheet, Text, View} from 'react-native';
 import React from 'react';
 import {useResponsive} from '../../Controller/Styles/useResponsive';
 import {useColor} from '../../Model/Color/useColor';
-import {SizeType, useSize} from '../../Utils/useSize';
+import {useSize} from '../../Utils/useSize';
 import {useNavigation} from '@react-navigation/native';
-import {NavigationProp} from '../../Type/CommonTypes';
 import {CustomText} from './CustomText';
 import {FontsVariant} from '../../Utils/fontsVariant';
 import {textSize} from '../../Utils/textSize';
@@ -12,6 +11,7 @@ import {BlankSpace} from './BlankSpace';
 import {CustomImage} from './CustomImage';
 import {images} from '../../Utils/ImagePath';
 import { Button, ButtonVariant } from './Button';
+import { NavigationProp } from '../../Types/types';
 
 const CareGiverJobPostComp = ({cardWidth}: {cardWidth: number}) => {
   const {wp, hp} = useResponsive();

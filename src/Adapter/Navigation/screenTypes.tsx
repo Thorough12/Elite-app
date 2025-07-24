@@ -68,7 +68,9 @@ export enum Screens {
 
   ChatList='ChatList',
   ChatScreen='ChatScreen',
-  ComplianceFormDetails='ComplianceFormDetails'
+  ComplianceFormDetails='ComplianceFormDetails',
+  EmergencyDetailsScreen='EmergencyDetailsScreen',
+  OpenShiftScreen='OpenShiftScreen'
 }
 
 export type ScreenParamList = {
@@ -140,4 +142,6 @@ export type ScreenParamList = {
   [Screens.ChatList]:undefined;
   [Screens.ChatScreen]:undefined;
   [Screens.ComplianceFormDetails]:undefined;
+  [Screens.EmergencyDetailsScreen]:undefined;
+  [Screens.OpenShiftScreen]:undefined
 };

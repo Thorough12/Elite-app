@@ -64,7 +64,11 @@ export interface AppointmentStateType {
   EMERGENCY_APPOINTMENT:{
     schedules: Schedule[],
     pagination: pagination
-  }
+  },
+  OPEN_APPOINTMENT:{
+    schedules: Schedule[],
+    pagination: pagination
+  },
   APPOINTMENT_ID: string;
 }
 

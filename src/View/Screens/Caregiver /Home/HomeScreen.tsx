@@ -32,7 +32,7 @@ import { Schedule } from '../../../../Types/AppointmentSchedule';
 import ConfirmScheduleModal from './ConfirmScheduleModal';
 import { RescheduleRequest } from '../../../../Types/Schedule';
 import { colorLog } from '../../../../Utils/colorLog';
-import { filterNewAppointment, rejectNewAppointment, rejectUpcomingAppointment, setAppointmentDetails, setAppointmentId } from '../../../../Model/Appointment/appointmentSlice';
+import { filterNewAppointment, filterOpenAppointment, rejectNewAppointment, rejectOpenAppointment, rejectUpcomingAppointment, setAppointmentDetails, setAppointmentId } from '../../../../Model/Appointment/appointmentSlice';
 import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import RejectScheduleModal from './RejectScheduleModal';
 import { Certificate } from '../../../../Types/CaregiverType';
@@ -48,9 +48,11 @@ export const HomeScreen = () => {
   const pendingAppointment = useAppSelector((state) => state.AppointmentSlice.NEW_APPOINTMENT);
   const upcomingAppointment = useAppSelector((state) => state.AppointmentSlice.UPCOMING_APPOINTMENT);
   const certificates = useAppSelector((state) => state.AuthSlice.CERTIFICATES);
+  const openAppointment = useAppSelector((state) => state.AppointmentSlice.OPEN_APPOINTMENT);
 
   const { schedules: upComingAppointmentSchedule, pagination: paginationForUpcomingAppointment } = upcomingAppointment
   const { schedules: pendingAppointmentSchedule, pagination: paginationForPendingAppointment } = pendingAppointment
+  const { schedules: openAppointmentSchedule, pagination: paginationForOpenAppointment } = openAppointment
 
 
   const { fetchPendingAppointments, isFetchingPendingAppointments } = usePendingAppointments(access_token);
@@ -58,6 +60,7 @@ export const HomeScreen = () => {
   const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
   const { getMyCertificates, certificateLoding } = useGetMyCertificates(access_token);
   const { fetchOpenAppointments, isFetchingOpenAppointments } = useOpenAppointments(access_token);
+
 
   const [modalVisible, setModalVisible] = useState(false);
   const [showConfirmModal, setShowConfirmModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
@@ -219,16 +222,16 @@ export const HomeScreen = () => {
             <BlankSpace height={hp(3)} />
 
             <CategoryHeader
-              hideViewAllBtn={pendingAppointmentSchedule?.length <= 4}
+              hideViewAllBtn={openAppointmentSchedule?.length <= 4}
               headText={'Open Shift'}
               renderComponent={
                 <Carousel
-                  loading={!isRefreshing && isFetchingPendingAppointments}
-                  data={pendingAppointmentSchedule?.slice(0, 4)}
+                  loading={!isRefreshing && isFetchingOpenAppointments}
+                  data={openAppointmentSchedule?.slice(0, 4)}
                   renderItem={({ item }: { item: Schedule }) => (
                     <AppointmentCard
+                    hideWaiting
                       onPress={() => {
-
                         dispatch(setAppointmentId(item.id))
                         navigation.navigate(Screens.PatientDetails)
                       }}
@@ -259,7 +262,6 @@ export const HomeScreen = () => {
                   renderItem={({ item }: { item: Schedule }) => (
                     <AppointmentCard
                       onPress={() => {
-
                         dispatch(setAppointmentId(item.id))
                         navigation.navigate(Screens.PatientDetails)
                       }}
@@ -339,6 +341,7 @@ export const HomeScreen = () => {
       </Defaultbackground>
 
       <ConfirmScheduleModal
+       isLoading={isAcceptingOrRejecting}
         visible={showConfirmModal?.status ?? false}
         onClose={() => setShowConfirmModal({ status: false, body: {}, schedule_id: '' })}
         onConfirm={() => {
@@ -348,8 +351,12 @@ export const HomeScreen = () => {
               body: showConfirmModal.body,
             }).then((res) => {
               colorLog.green(res);
-              setShowConfirmModal({ status: false, body: {}, schedule_id: '' });
+            
               dispatch(filterNewAppointment(showConfirmModal.schedule_id));
+              dispatch(filterOpenAppointment(showConfirmModal.schedule_id));
+
+              setShowConfirmModal({ status: false, body: {}, schedule_id: '' });
+              
             }).catch((err) => {
               colorLog.red(err);
             });
@@ -372,9 +379,12 @@ export const HomeScreen = () => {
               body: { ...showRejectModal.body, reason: reason },
             }).then((res) => {
               colorLog.green(res);
-              setShowRejectModal({ status: false, body: {}, schedule_id: '' });
+              
               dispatch(rejectNewAppointment(showRejectModal.schedule_id));
               dispatch(rejectUpcomingAppointment(showRejectModal.schedule_id));
+              dispatch(rejectOpenAppointment(showRejectModal.schedule_id));
+
+              setShowRejectModal({ status: false, body: {}, schedule_id: '' });
             }).catch((err) => {
               colorLog.red(err);
             });

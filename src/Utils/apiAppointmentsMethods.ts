@@ -5,9 +5,11 @@ import { END_POINTS } from './constants';
 import { apiServices } from '../Adapter/Axios/axiosService';
 import { ScheduleResponse } from '../Types/AppointmentSchedule';
 import { errorTypes } from '../Types/types';
-import { addCompleteAppointment, addEmergencyAppointment, addNewAppointment, addOngoingAppointment, addUpcomingAppointment, setCompleteAppointment, setEmergencyAppointment, setNewAppointment, setOngoingAppointment, setUpcomingAppointment } from '../Model/Appointment/appointmentSlice';
+import { addCompleteAppointment, addEmergencyAppointment, addNewAppointment, addOngoingAppointment, addOpenShiftAppointment, addUpcomingAppointment, setCompleteAppointment, setEmergencyAppointment, setNewAppointment, setOngoingAppointment, setOpenShiftAppointment, setUpcomingAppointment } from '../Model/Appointment/appointmentSlice';
 import { useRef } from 'react';
 import { RescheduleRequest } from '../Types/Schedule';
+import { ErrorMethods } from './ErrorHandler';
+import { ToastMessage } from '../Adapter/Alert/ToastMessage';
 
 
 export const usePendingAppointments = (accessToken: string) => {
@@ -178,8 +180,10 @@ export const usePendingAppointments = (accessToken: string) => {
       },
       onSuccess: (data: ScheduleResponse) => {
         colorLog.green(data?.data);
+        ToastMessage.TOAST_LONG_BOTTOM('Successfully accept appointment.');
       },
       onError: (error: errorTypes) => {
+        ErrorMethods.errorHandler(error);
         console.error('Schedule accept or reject failed', error);
       },
     });
@@ -316,7 +320,11 @@ export const usePendingAppointments = (accessToken: string) => {
           return;
         }
   
-     
+        if (data?.data?.pagination?.page > 1) {
+          dispatch(addOpenShiftAppointment(data?.data)); // set into redux
+        } else {
+          dispatch(setOpenShiftAppointment(data?.data)); // set into redux
+        }
       },
       onError: (error: errorTypes) => {
         console.error('Upcoming appointment fetch failed', error);

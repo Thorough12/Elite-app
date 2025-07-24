@@ -12,12 +12,21 @@ import { FontsVariant } from '../../../Utils/fontsVariant';
 import { Button, ButtonVariant } from '../Button';
 import { SizeType, useSize } from '../../../Utils/useSize';
 import { images } from '../../../Utils/ImagePath';
+import { Screens } from '../../../Adapter/Navigation/screenTypes';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../Types/types';
+import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import { setAppointmentDetails } from '../../../Model/Appointment/appointmentSlice';
+import { ScheduleDetails } from '../../../Types/AppointmentSchedule';
 
-const EmergencyCard = () => {
+const EmergencyCard = ({ item, onPress, isLoading = false }: { item: ScheduleDetails, onPress: () => void, isLoading: boolean }) => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
   const { getSize } = useSize();
+  const dispatch = useAppDispatch();
+  const navigation = useNavigation<NavigationProp>();
+
   return (
     <LinearGradient
       colors={[Colors.secondary_037, Colors.secondary_038]}
@@ -48,7 +57,7 @@ const EmergencyCard = () => {
           alignItems: 'center',
 
         }}>
-       
+
         <CustomImage
           source={images.shadowAlert}
           height={wp(25)}
@@ -62,10 +71,10 @@ const EmergencyCard = () => {
       <View style={styles.profileSection}>
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <CustomImage
-            source={require('../../../Assets/Images/staticuser.png')}
+            source={item?.client_photo != "" ? { uri: item?.client_photo } : images.emptyProfile}
             height={wp(13)}
             width={wp(13)}
-            resizeMode="contain"
+            resizeMode="cover"
             style={{
               borderRadius: wp(13) / 2,
               borderWidth: 1,
@@ -74,7 +83,7 @@ const EmergencyCard = () => {
           />
           <BlankSpace width={wp(4)} />
           <CustomText
-            text="Denim Zain"
+                text={item?.client_name || ""}
             fontSize={textSize.small_4x}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_003}
@@ -90,10 +99,12 @@ const EmergencyCard = () => {
           />
           <BlankSpace width={wp(2)} />
           <CustomText
-            text="Indore, Madhya pradesh"
+          numberOfLines={2}
+            text={item?.address || ''}
             fontSize={textSize.small_3x}
             fontFamily={FontsVariant.FigtreeRegular}
             color={Colors.secondary_004}
+            style={{width:'60%'}}
           />
         </View>
       </View>
@@ -101,12 +112,15 @@ const EmergencyCard = () => {
       <View style={styles.buttonRow}>
         <View style={{ flex: 1, alignItems: 'flex-start' }}>
           <Button
+            isButtonDisabled={isLoading}
+            isButtonLoading={isLoading}
             titleSize={getSize(SizeType.small_4x)}
             height={hp(4.8)}
             width={'95%'}
             title="Accept"
             variant={ButtonVariant.defaultBackground}
-            onPress={() => { }}
+            onPress={() => onPress && onPress()}
+
           />
         </View>
         <View style={{ flex: 1, alignItems: 'flex-end' }}>
@@ -116,7 +130,12 @@ const EmergencyCard = () => {
             width={'95%'}
             title="View Details"
             variant={ButtonVariant.blueTransparent}
-            onPress={() => { }}
+            onPress={() => {
+              dispatch(setAppointmentDetails({ schedule: item, care_plan: [] }))
+              navigation.navigate(Screens.EmergencyDetailsScreen)
+
+            }}
+            isButtonDisabled={isLoading}
           />
         </View>
       </View>

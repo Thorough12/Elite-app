@@ -49,6 +49,8 @@ import EditProfile from '../../View/Screens/Home/EditProfile';
 import ChatList from '../../View/Screens/Chat/ChatList';
 import ChatScreen from '../../View/Screens/Chat/ChatScreen';
 import { ComplianceFormDetails } from '../../View/Screens/Caregiver /Notification/ComplanceFormDetails';
+import { EmergencyDetailsScreen } from '../../View/Screens/Caregiver /Emergency/EmergencyDetailsScreen';
+import { OpenShiftScreen } from '../../View/Screens/Caregiver /Home/OpenShiftScreen';
 const Stack = createNativeStackNavigator<ScreenParamList>();
 
 export const StackNavigation = (): JSX.Element => {
@@ -159,6 +161,8 @@ export const StackNavigation = (): JSX.Element => {
       <Stack.Screen name={Screens.ChatScreen} component={ChatScreen}/>
 
       <Stack.Screen name={Screens.ComplianceFormDetails} component={ComplianceFormDetails}/>
+      <Stack.Screen name={Screens.EmergencyDetailsScreen} component={EmergencyDetailsScreen}/>
+      <Stack.Screen name={Screens.OpenShiftScreen} component={OpenShiftScreen}/>
     </Stack.Navigator>
   );
 };

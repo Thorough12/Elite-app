@@ -16,9 +16,10 @@ interface ConfirmScheduleModalProps {
   visible: boolean;
   onClose: () => void;
   onConfirm?: () => void;
+  isLoading?:boolean
 }
 
-const ConfirmScheduleModal: React.FC<ConfirmScheduleModalProps> = ({ visible, onClose, onConfirm }) => {
+const ConfirmScheduleModal: React.FC<ConfirmScheduleModalProps> = ({ visible, onClose, onConfirm,isLoading = false }) => {
   const { wp, hp } = useResponsive();
   const { getSize } = useSize();
 
@@ -114,7 +115,8 @@ const ConfirmScheduleModal: React.FC<ConfirmScheduleModalProps> = ({ visible, on
           onPress={onConfirm || onClose}
           titleSize={getSize(SizeType.small_4x)}
           style={{ alignSelf: 'center' }}
-          isButtonDisabled={false}
+          isButtonDisabled={isLoading}
+          isButtonLoading={isLoading}
         />
 
        

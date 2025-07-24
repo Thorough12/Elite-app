@@ -35,7 +35,7 @@ import { apiServices } from '../../../../Adapter/Axios/axiosService';
 import { colorLog } from '../../../../Utils/colorLog';
 import { ErrorMethods } from '../../../../Utils/ErrorHandler';
 import { ScheduleDay, ScheduleDetailsResponse } from '../../../../Types/AppointmentSchedule';
-import { rejectNewAppointment, rejectUpcomingAppointment, setAppointmentDetails } from '../../../../Model/Appointment/appointmentSlice';
+import { rejectNewAppointment, rejectOpenAppointment, rejectUpcomingAppointment, setAppointmentDetails } from '../../../../Model/Appointment/appointmentSlice';
 import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import CustomLoader from '../../../Components/CustomLoader';
 import { convertToScheduleDaysMap, formatDate, formatToAmPm } from '../../../../Utils/utilsMethods';
@@ -451,9 +451,12 @@ const PatientDetails = () => {
               body: { ...showRejectModal.body, reason: reason },
             }).then((res) => {
               colorLog.green(res);
-              setShowRejectModal({ status: false, body: {}, schedule_id: '' });
+              // setShowRejectModal({ status: false, body: {}, schedule_id: '' });
               dispatch(rejectNewAppointment(showRejectModal.schedule_id));
               dispatch(rejectUpcomingAppointment(showRejectModal.schedule_id));
+              dispatch(rejectOpenAppointment(showRejectModal.schedule_id));
+              
+              setShowRejectModal({ status: false, body: {}, schedule_id: '' });
               navigation.reset({
                 index: 0,
                 routes: [{ name: Screens.CaregiverBottomTab }],

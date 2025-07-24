@@ -27,6 +27,7 @@ type AppointmentCardProps = {
   mainContainerStyle?: StyleProp<ViewStyle>;
   setShowRejectModal?: (val: {status: boolean, body:RescheduleRequest, schedule_id: string}) => void;
   onPress?: () => void;
+  hideWaiting?:boolean
 };
 
 const AppointmentCard = ({
@@ -35,7 +36,8 @@ const AppointmentCard = ({
   item,
   mainContainerStyle,
   setShowRejectModal,
-  onPress
+  onPress,
+  hideWaiting = false
 }: AppointmentCardProps) => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
@@ -66,14 +68,15 @@ const AppointmentCard = ({
             color={Colors.secondary_003}
           />
         </View>
-        <View style={styles.statusBadge}>
+        {!hideWaiting && <View style={styles.statusBadge}>
           <CustomText
             text="Waiting"
             fontSize={textSize.small_2x}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_001}
           />
-        </View>
+        </View>}
+        
       </View>
 
      {item?.schedule_days?.length > 0 ?
@@ -152,11 +155,11 @@ const AppointmentCard = ({
             title="Accept"
             variant={ButtonVariant.defaultBackground}
             onPress={() => setShowConfirmModal?.({status:true ,body:{
-              
-              start_date: item?.schedule_days[0]?.date,
-              end_date: item?.schedule_days[0]?.date,
+              start_date: item?.start_date,
+              end_date: item?.end_date,
               schedule_days: convertToScheduleDaysMap(item?.schedule_days),
               schedule_status: 'Accept',
+              reason:''
             }, schedule_id: item?.id })} 
             isButtonDisabled={false}
 
@@ -170,9 +173,8 @@ const AppointmentCard = ({
             title="Reject"
             variant={ButtonVariant.blueTransparent}
             onPress={() => setShowRejectModal?.({status:true ,body:{
-              
-              start_date: item?.schedule_days[0]?.date,
-              end_date: item?.schedule_days[0]?.date,
+              start_date: item?.start_date,
+              end_date: item?.end_date,
               schedule_days: convertToScheduleDaysMap(item?.schedule_days),
               schedule_status: 'Reject',
             }, schedule_id: item?.id })} 
