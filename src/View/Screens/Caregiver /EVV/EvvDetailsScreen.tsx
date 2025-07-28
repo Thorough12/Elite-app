@@ -1,4 +1,5 @@
 import {
+  ActivityIndicator,
   FlatList,
   ScrollView,
   StatusBar,
@@ -7,216 +8,197 @@ import {
   View,
 } from 'react-native';
 import Defaultbackground from '../../../Components/Defaultbackground';
-import {BlankSpace} from '../../../Components/BlankSpace';
-import {useResponsive} from '../../../../Controller/Styles/useResponsive';
+import { BlankSpace } from '../../../Components/BlankSpace';
+import { useResponsive } from '../../../../Controller/Styles/useResponsive';
 import CommonHeader from '../../../Components/CommonHeader';
-import {CustomImage} from '../../../Components/CustomImage';
-import {useColor} from '../../../../Model/Color/useColor';
+import { CustomImage } from '../../../Components/CustomImage';
+import { useColor } from '../../../../Model/Color/useColor';
 import LinearGradient from 'react-native-linear-gradient';
-import {CustomText} from '../../../Components/CustomText';
-import {textSize} from '../../../../Utils/textSize';
-import {FontsVariant} from '../../../../Utils/fontsVariant';
-import {ColorObject} from '../../../../Model/Color/ColorName';
-import {Button, ButtonVariant} from '../../../Components/Button';
-import {SizeType, useSize} from '../../../../Utils/useSize';
+import { CustomText } from '../../../Components/CustomText';
+import { textSize } from '../../../../Utils/textSize';
+import { FontsVariant } from '../../../../Utils/fontsVariant';
+import { ColorObject } from '../../../../Model/Color/ColorName';
+import { Button, ButtonVariant } from '../../../Components/Button';
+import { SizeType, useSize } from '../../../../Utils/useSize';
 import RBSheetWrapper from '../../../../Adapter/BottomSheet/RBSheetWraper';
-import {useState} from 'react';
+import { useEffect, useState } from 'react';
+// import { useGetEVVAPI } from '../../../../Utils/apiAppointmentsMethods';
+import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
 
 const EvvDetailsScreen = () => {
-  const {hp, wp} = useResponsive();
+  const { hp, wp } = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
   const [modalVisible, setModalVisible] = useState(false);
 
-  console.log('wp(5)', wp(8));
-  const evvData = [
-    {
-      day: 'Sun',
-      date: '07',
-      isOff: true,
-    },
-    {
-      day: 'Mon',
-      date: '08',
-      isOff: false,
-      startTime: '02:00',
-      endTime: '02:00',
-      hoursWorked: '02:00',
-    },
-    {
-      day: 'Tue',
-      date: '09',
-      isOff: false,
-      startTime: '02:00',
-      endTime: '02:00',
-      hoursWorked: '02:00',
-    },
-  ];
+  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
+  // const { getCaregiverEvv, isCaregiverEvv } = useGetEVVAPI();
+
+  const [evvData, setEvvData] = useState<any[]>([]); // Adjust type based on ScheduleResponse["data"]
+
+  const start_date = '2025-01-08';
+  const end_date = '2025-01-23';
+
+  // useEffect(() => {
+  //   const fetchEvvDetails = async () => {
+  //     try {
+  //       const startDate = '2025-08-01';
+  //       const endDate = '2025-09-01';
+
+  //       await getCaregiverEvv({
+  //         accessToken: access_token,
+  //         start_date: startDate,
+  //         end_date: endDate,
+  //         body: {},
+  //       });
+  //     } catch (error) {
+  //       console.error('EVV API Error:', error);
+  //     }
+  //   };
+
+  //   fetchEvvDetails();
+  // }, [access_token]);
 
   const serviceItem = [
     'Bathing & Grooming',
     'Light Housekeeping',
     'Dressing',
-    'Light Housekeeping',
     'Bathing',
-    'Bathing & Grooming',
-    'Bathing & Grooming',
-    'Light Housekeeping',
   ];
+
   return (
     <View style={styles.container}>
-      <StatusBar
-        backgroundColor={Colors.secondary_050}
-        barStyle="dark-content"
-      />
+      <StatusBar backgroundColor={Colors.secondary_050} barStyle="dark-content" />
       <BlankSpace height={hp(2)} />
-      <View style={styles.headerWrapper}>
-        <CommonHeader
-          title={'EVV Details'}
-          isBack
-          mainContainerStyle={{top: 0}}
-        />
-      </View>
+      <CommonHeader title="EVV Details" isBack mainContainerStyle={{ top: 0 }} />
       <BlankSpace height={hp(3)} />
+
       <View style={styles.scrollContent}>
         <View style={styles.dateCard}>
           <View style={styles.dateCardIcons}>
-            <CustomImage
-              source={require('../../../../Assets/Images/backarrow.png')}
-              resizeMode="contain"
-              height={wp(5)}
-              width={wp(5)}
-            />
+            <CustomImage source={require('../../../../Assets/Images/backarrow.png')} resizeMode="contain" height={wp(5)} width={wp(5)} />
             <BlankSpace width={wp(2)} />
-            <CustomImage
-              source={require('../../../../Assets/Images/calender.png')}
-              resizeMode="contain"
-              height={wp(5)}
-              width={wp(5)}
-            />
+            <CustomImage source={require('../../../../Assets/Images/calender.png')} resizeMode="contain" height={wp(5)} width={wp(5)} />
             <BlankSpace width={wp(2)} />
-            <CustomImage
-              source={require('../../../../Assets/Images/rightarrow.png')}
-              resizeMode="contain"
-              height={wp(5)}
-              width={wp(5)}
-            />
+            <CustomImage source={require('../../../../Assets/Images/rightarrow.png')} resizeMode="contain" height={wp(5)} width={wp(5)} />
           </View>
           <View style={styles.dateRangeWrapper}>
             <CustomText
-              text={`${'8th Jan, 2025'}   -   ${'23rd Jan, 2025'}`}
+              text={`8th Jan, 2025   -   23rd Jan, 2025`}
               fontSize={textSize.small_4x}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_006}
             />
           </View>
         </View>
+
         <BlankSpace height={hp(2)} />
 
-        <FlatList
-          data={evvData}
-          keyExtractor={(_, index) => index.toString()}
-          renderItem={({item}) => (
-            <View style={styles.dayRow}>
-              <View style={styles.dayInfo}>
-                <CustomText
-                  text={item.day}
-                  fontSize={textSize.small_4x}
-                  fontFamily={FontsVariant.FigtreeMedium}
-                  color={Colors.secondary_006}
-                />
-                <CustomText
-                  text={item.date}
-                  fontSize={textSize.small_4x}
-                  fontFamily={FontsVariant.FigtreeMedium}
-                  color={Colors.secondary_006}
-                />
-              </View>
-
-              {item.isOff ? (
-                <View style={styles.offCard}>
+        {/* {isCaregiverEvv ? (
+          <ActivityIndicator size="large" color={Colors.secondary_065} />
+        ) : ( */}
+          <FlatList
+            data={evvData}
+            keyExtractor={(_, index) => index.toString()}
+            renderItem={({ item }) => (
+              <View style={styles.dayRow}>
+                <View style={styles.dayInfo}>
                   <CustomText
-                    text={'Off'}
+                    text={item.day}
+                    fontSize={textSize.small_4x}
+                    fontFamily={FontsVariant.FigtreeMedium}
+                    color={Colors.secondary_006}
+                  />
+                  <CustomText
+                    text={item.date}
                     fontSize={textSize.small_4x}
                     fontFamily={FontsVariant.FigtreeMedium}
                     color={Colors.secondary_006}
                   />
                 </View>
-              ) : (
-                <View style={styles.detailsContainer}>
-                  <View style={styles.timeRangeCard}>
-                    <View style={styles.timeBlock}>
+
+                {item.isOff ? (
+                  <View style={styles.offCard}>
+                    <CustomText
+                      text={'Off'}
+                      fontSize={textSize.small_4x}
+                      fontFamily={FontsVariant.FigtreeMedium}
+                      color={Colors.secondary_006}
+                    />
+                  </View>
+                ) : (
+                  <View style={styles.detailsContainer}>
+                    <View style={styles.timeRangeCard}>
+                      <View style={styles.timeBlock}>
+                        <CustomText
+                          text={item.startTime}
+                          fontSize={textSize.small_2x}
+                          fontFamily={FontsVariant.FigtreeMedium}
+                          color={Colors.secondary_003}
+                        />
+                        <BlankSpace height={hp(0.5)} />
+                        <CustomText
+                          text={'Start'}
+                          fontSize={textSize.small_2x}
+                          fontFamily={FontsVariant.FigtreeRegular}
+                          color={Colors.secondary_004}
+                        />
+                      </View>
+                      <View style={styles.dashWrapper}>
+                        <View style={styles.dash} />
+                      </View>
+                      <View style={styles.timeBlock}>
+                        <CustomText
+                          text={item.endTime}
+                          fontSize={textSize.small_2x}
+                          fontFamily={FontsVariant.FigtreeMedium}
+                          color={Colors.secondary_003}
+                        />
+                        <BlankSpace height={hp(0.5)} />
+                        <CustomText
+                          text={'End'}
+                          fontSize={textSize.small_2x}
+                          fontFamily={FontsVariant.FigtreeRegular}
+                          color={Colors.secondary_004}
+                        />
+                      </View>
+                    </View>
+
+                    <BlankSpace width={wp(2)} />
+                    <View style={styles.hoursWorkedCard}>
                       <CustomText
-                        text={item.startTime}
+                        text={item.hoursWorked}
                         fontSize={textSize.small_2x}
                         fontFamily={FontsVariant.FigtreeMedium}
-                        color={Colors.secondary_003}
+                        color={Colors.default_001}
                       />
                       <BlankSpace height={hp(0.5)} />
                       <CustomText
-                        text={'Start'}
+                        text={'Hrs Worked'}
                         fontSize={textSize.small_2x}
                         fontFamily={FontsVariant.FigtreeRegular}
                         color={Colors.secondary_004}
                       />
                     </View>
-                    <View style={styles.dashWrapper}>
-                      <View style={styles.dash} />
-                    </View>
-                    <View style={styles.timeBlock}>
+                    <BlankSpace width={wp(2)} />
+                    <TouchableOpacity onPress={() => setModalVisible(true)} style={styles.showTasksButton}>
                       <CustomText
-                        text={item.endTime}
-                        fontSize={textSize.small_2x}
+                        text={'Show tasks'}
+                        fontSize={textSize.small_1x}
                         fontFamily={FontsVariant.FigtreeMedium}
-                        color={Colors.secondary_003}
+                        color={Colors.default_001}
                       />
-                      <BlankSpace height={hp(0.5)} />
-                      <CustomText
-                        text={'End'}
-                        fontSize={textSize.small_2x}
-                        fontFamily={FontsVariant.FigtreeRegular}
-                        color={Colors.secondary_004}
-                      />
-                    </View>
+                    </TouchableOpacity>
                   </View>
-                  <BlankSpace width={wp(2)} />
-                  <View style={styles.hoursWorkedCard}>
-                    <CustomText
-                      text={item.hoursWorked}
-                      fontSize={textSize.small_2x}
-                      fontFamily={FontsVariant.FigtreeMedium}
-                      color={Colors.default_001}
-                    />
-                    <BlankSpace height={hp(0.5)} />
-                    <CustomText
-                      text={'Hrs Worked'}
-                      fontSize={textSize.small_2x}
-                      fontFamily={FontsVariant.FigtreeRegular}
-                      color={Colors.secondary_004}
-                    />
-                  </View>
-                  <BlankSpace width={wp(2)} />
-                  <TouchableOpacity
-                    onPress={() => setModalVisible(true)}
-                    style={styles.showTasksButton}>
-                    <CustomText
-                      onPress={() => setModalVisible(true)}
-                      text={'Show tasks'}
-                      fontSize={textSize.small_1x}
-                      fontFamily={FontsVariant.FigtreeMedium}
-                      color={Colors.default_001}
-                    />
-                  </TouchableOpacity>
-                </View>
-              )}
-            </View>
-          )}
-        />
+                )}
+              </View>
+            )}
+          />
+        {/* )} */}
+
         <BlankSpace height={hp(1)} />
         <View style={styles.shadowWrapper}>
-          <LinearGradient
-            colors={[Colors.secondary_031, Colors.secondary_032]}
-            style={styles.card}>
+          <LinearGradient colors={[Colors.secondary_031, Colors.secondary_032]} style={styles.card}>
             <CustomText
               text={'Total Working hrs'}
               fontSize={textSize.extraSmall_4x}
@@ -233,37 +215,18 @@ const EvvDetailsScreen = () => {
           </LinearGradient>
         </View>
       </View>
-      <RBSheetWrapper
-        height={hp(25)}
-        visible={modalVisible}
-        onClose={() => setModalVisible(false)}>
-        <View
-          style={{
-            flex: 1,
-            backgroundColor: Colors.secondary_001,
-            width: '100%',
-          }}>
+
+      <RBSheetWrapper height={hp(25)} visible={modalVisible} onClose={() => setModalVisible(false)}>
+        <View style={{ flex: 1, backgroundColor: Colors.secondary_001, width: '100%' }}>
           <BlankSpace height={hp(0.5)} />
-          <View
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              justifyContent: 'center',
-              paddingVertical: 10,
-            }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 10 }}>
             <CustomText
               text={'Services of care plans'}
               fontSize={textSize.medium_3x}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_014}
             />
-            <TouchableOpacity
-              onPress={() => setModalVisible(false)}
-              style={{
-                position: 'absolute',
-                top: 10,
-                right: 15,
-              }}>
+            <TouchableOpacity onPress={() => setModalVisible(false)} style={{ position: 'absolute', top: 10, right: 15 }}>
               <CustomImage
                 source={require('../../../../Assets/Images/cross_fill_background.png')}
                 resizeMode="contain"
@@ -276,21 +239,14 @@ const EvvDetailsScreen = () => {
           <FlatList
             data={serviceItem}
             numColumns={3}
-            contentContainerStyle={{
-              paddingHorizontal: wp(4),
-              paddingTop: 10,
-              gap: 10,
-            }}
-            columnWrapperStyle={{
-              justifyContent: 'flex-start',
-              gap: wp(4),
-            }}
-            renderItem={({item}) => (
+            contentContainerStyle={{ paddingHorizontal: wp(4), paddingTop: 10, gap: 10 }}
+            columnWrapperStyle={{ justifyContent: 'flex-start', gap: wp(4) }}
+            renderItem={({ item }) => (
               <View
                 style={{
                   borderWidth: 1,
                   padding: 10,
-                  backgroundColor:Colors.secondary_051,
+                  backgroundColor: Colors.secondary_051,
                   borderColor: Colors.default_001,
                   borderRadius: 8,
                 }}>
@@ -346,7 +302,7 @@ const makeStyles = (
       borderWidth: 1,
       borderColor: Colors.secondary_040,
       shadowColor: Colors.default_001,
-      shadowOffset: {width: 0, height: 6},
+      shadowOffset: { width: 0, height: 6 },
       shadowOpacity: 1,
       shadowRadius: 5,
       elevation: 5,

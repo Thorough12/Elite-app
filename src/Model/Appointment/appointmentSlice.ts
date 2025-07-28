@@ -36,6 +36,9 @@ export const initialState: AppointmentStateType = {
         pagination: {} as pagination
     },
     APPOINTMENT_ID: '',
+    EVV_LIST: {
+        listData: []
+    },
 };
 
 export const AppointmentSlice = createSlice({
@@ -170,6 +173,15 @@ export const AppointmentSlice = createSlice({
         logoutAppointment: (state) => {
             Object.assign(state, initialState);
         },
+
+
+        setEvv: (state, action: PayloadAction<{ evvData: any[] }>) => {
+            state.EVV_LIST.listData = action.payload.evvData;
+        },
+
+        addEvv: (state, action: PayloadAction<{ evvData: any[] }>) => {
+            state.EVV_LIST.listData = [...state.EVV_LIST.listData, ...action.payload.evvData];
+        },
     },
 });
 
@@ -193,7 +205,9 @@ export const {
     addEmergencyAppointment,
     setOpenShiftAppointment,
     addOpenShiftAppointment,
-    filterOpenAppointment
+    filterOpenAppointment,
+    setEvv,
+    addEvv
 } = AppointmentSlice.actions;
 
 export const newAppointment = (state: RootState) => state.AppointmentSlice.NEW_APPOINTMENT;
