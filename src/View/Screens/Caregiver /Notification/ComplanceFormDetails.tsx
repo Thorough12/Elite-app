@@ -402,7 +402,7 @@ export const ComplianceFormDetails = () => {
                         onPress={() => doApiCall(signature)}
                         titleSize={getSize(SizeType.small_4x)}
                         style={{ alignSelf: 'center' }}
-                        isButtonDisabled={false}
+                        isButtonDisabled={((isAlreadyAgreed || isCheckBox) && (signature || signatureUrl)) ? false : true}
                         isButtonLoading={isPending || isSubmitingPending}
 
                     />

@@ -188,7 +188,12 @@ const ComplianceForm = () => {
   return (
     <View style={{ flexGrow: 1, alignItems: 'center' }}>
       <CustomPaginatedFlatList
-        data={form_submission || []}
+        data={
+          (form_submission || []).filter(
+            (item: any) =>
+              item?.is_agreed !== true
+          )
+        }
         renderItem={renderHomeHealthService}
         keyExtractor={(item, index) => item?.form_filled_data_id?.toString?.() || index.toString()}
         onRefresh={handleRefresh}

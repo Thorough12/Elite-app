@@ -18,7 +18,7 @@ const JobPost = () => {
         <FlatList
           contentContainerStyle={{paddingBottom: hp(45)}}
           showsVerticalScrollIndicator={false}
-          data={[1, 2, 3, 4, 5, 6, 7]}
+          data={[]}
           renderItem={({item}) => (
             <>
               <CareGiverJobPostComp cardWidth={wp(90)} />

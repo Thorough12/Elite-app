@@ -8,11 +8,18 @@ import AssesmentComp from '../../Components/AssesmentComp';
 import { CustomPaginatedFlatList } from '../../Components/CustomPaginatedFlatList';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { useComplainsListGet } from '../../../Utils/apiComplainsForm';
+import { Screens } from '../../../Adapter/Navigation/screenTypes';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../Types/types';
+import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import { setTheFormDetails } from '../../../Model/Notification/notificationSlice';
 
 const AssesmentCompleted = () => {
   const { hp } = useResponsive();
   const Colors = useColor();
   const { getSize } = useSize();
+  const navigation = useNavigation<NavigationProp>();
+  const dispatch = useAppDispatch();
 
   // Redux State
   const completedAppointment = useAppSelector((state) => state.NotificationSlice.COMPLIANCE_FORM_LIST);
@@ -54,13 +61,25 @@ const AssesmentCompleted = () => {
     }
   };
 
+  const onAssessmentDetails = (item: any) => {
+    dispatch(setTheFormDetails(item))
+    navigation.navigate(Screens.ComplianceFormDetails)
+  }
+
   return (
     <View style={{ flex: 1, width: '100%', height: '100%' }}>
       <CustomPaginatedFlatList
-        data={completedAppointmentSchedule || []}
+        data={
+          (completedAppointmentSchedule || []).filter(
+            (item: any) =>
+              item?.is_agreed === true &&
+              typeof item?.sign_url === 'string' &&
+              item.sign_url.trim().length > 0
+          )
+        }
         renderItem={({ item }) => (
           <View style={{ alignItems: 'center', width: '100%' }}>
-            <AssesmentComp title={item?.form_title} date={item?.date_of_agreement} time={item?.date_of_agreement} onViewDetails={()=>console.log(">>>>>")}/>
+            <AssesmentComp title={item?.form_title} date={item?.created_at} time={item?.created_at} onViewDetails={() => onAssessmentDetails(item)} />
             <BlankSpace height={hp(1)} />
           </View>
         )}

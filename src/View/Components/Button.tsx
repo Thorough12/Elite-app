@@ -38,7 +38,7 @@ type ButtonPropType = {
   icon?: JSX.Element | null;
   rightIcon?: JSX.Element | null;
   style?: object;
-  isButtonDisabled: boolean;
+  isButtonDisabled?: boolean;
   isButtonLoading?: boolean;
   isNext?: boolean;
   isReload?: boolean;
