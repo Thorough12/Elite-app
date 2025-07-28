@@ -1,131 +1,53 @@
-import React, {createRef, useState} from 'react';
-import {View, StyleSheet, TextInput} from 'react-native';
+import React, { createRef, useState } from 'react';
+import { View, StyleSheet, TextInput, Text } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import {CustomText} from '../CustomText';
-import {textSize} from '../../../Utils/textSize';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {BlankSpace} from '../BlankSpace';
-import {Button, ButtonVariant} from '../Button';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
-import {ColorObject} from '../../../Model/Color/ColorName';
+import { CustomText } from '../CustomText';
+import { textSize } from '../../../Utils/textSize';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { BlankSpace } from '../BlankSpace';
+import { Button, ButtonVariant } from '../Button';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
+import { ColorObject } from '../../../Model/Color/ColorName';
 import RBSheetWrapper from '../../../Adapter/BottomSheet/RBSheetWraper';
-import {produce} from 'immer';
+import { produce } from 'immer';
+import { useApiCheckinTimer } from '../../../Utils/useCheckInOutTimer';
+import { handleGetLocation } from '../../../Utils/utilsMethods';
 
 type ClockInCardProps = {
   showClockModal: boolean;
-  setShowClockModal: (val: boolean) => void;
+  setShowClockModal: (val: any) => void;
+  item: {
+    checkin: string
+    checkin_id: string
+    is_logged_in: boolean
+    schedule_id: string
+  }
 };
 
-const ClockInCard = ({showClockModal, setShowClockModal}: ClockInCardProps) => {
-  const {wp, hp} = useResponsive();
+const ClockInCard = ({ showClockModal, setShowClockModal, item }: ClockInCardProps) => {
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {getSize} = useSize();
-  // const [showClockModal, setShowClockedModal] = useState<boolean>(false);
-  const [isClockedIn, setIsClockedIn] = useState<boolean>(false);
+  const { getSize } = useSize();
 
-  // const TPIN_INPUTSIZE = 4;
 
-  // const [tpin, setTpin] = useState<string[]>(Array(TPIN_INPUTSIZE).fill(''));
-  // const [confirmTpin, setConfirmTpin] = useState<string[]>(
-  //   Array(TPIN_INPUTSIZE).fill(''),
-  // );
+  const [loader, setLoader] = useState(false)
 
-  // const [inputRefs, setInputRefs] = useState(
-  //   Array(TPIN_INPUTSIZE * 2)
-  //     .fill('')
-  //     .map(() => createRef<TextInput>()),
-  // );
 
-  // const renderTPINInput = (isRetype: boolean) => {
-  //   const input_JSX: JSX.Element[] = [];
+  const {
+    formattedTime,           // { hours: '00', minutes: '15', seconds: '30' }
+    localCheckinTime,        // "10:05 PM" (converted to local)
+    elapsedTime,            // 930 seconds
+    timezoneInfo,           // { timezone: "Asia/Kolkata", offset: "UTC+05:30" }
+    isRunning               // true/false
+  } = useApiCheckinTimer(item);
 
-  //   let curr_index = 0;
-  //   let max_limit: number = TPIN_INPUTSIZE;
 
-  //   //if retype tpin continue than
-  //   if (isRetype) {
-  //     curr_index = TPIN_INPUTSIZE;
-  //     max_limit = TPIN_INPUTSIZE * 2;
-  //   }
+  console.log('.... timer ....', formattedTime, localCheckinTime, timezoneInfo, elapsedTime, isRunning)
 
-  //   for (let i = curr_index; i < max_limit; i++) {
-  //     input_JSX.push(
-  //       <TextInput
-  //         // caretHidden={true}
-  //         ref={inputRefs[i]}
-  //         key={i}
-  //         maxLength={1}
-  //         value={!isRetype ? tpin[i] : confirmTpin[i - TPIN_INPUTSIZE]}
-  //         keyboardType="numeric"
-  //         placeholder="0"
-  //         textAlign="center"
-  //         multiline={true}
-  //         placeholderTextColor={Colors.secondary_004}
-  //         style={{
-  //           width: wp(13.2),
-  //           height: wp(13),
-  //           borderWidth: wp(0.2),
-  //           // borderBottomWidth: wp(0.5),
-  //           borderColor: '#D2CEDA',
-  //           borderRadius: wp(4),
-  //           backgroundColor: Colors.secondary_001,
-  //           color: Colors.secondary_002,
-  //           textAlign: 'center',
-  //           fontSize: textSize.medium_1x,
-  //           fontFamily: FontsVariant.FigtreeRegular,
-  //           marginLeft: i === 4 ? 0 : wp(2),
-  //         }}
-  //         onKeyPress={({nativeEvent: {key}}) => {
-  //           // update tpin
-  //           !isRetype
-  //             ? setTpin(
-  //                 produce(draft => {
-  //                   draft[i] = key === 'Backspace' ? '' : key;
-  //                   return draft;
-  //                 }),
-  //               )
-  //             : setConfirmTpin(
-  //                 produce(draft => {
-  //                   draft[i - TPIN_INPUTSIZE] = key === 'Backspace' ? '' : key;
-  //                   return draft;
-  //                 }),
-  //               );
 
-  //           //change focus of tpin
-  //           if (key === 'Backspace') {
-  //             inputRefs[i - 1]?.current?.focus();
-  //           } else {
-  //             inputRefs[i + 1]?.current?.focus();
-  //           }
-  //         }}
-  //       />,
-  //     );
-  //   }
-  //   return (
-  //     <View
-  //       style={{
-  //         width: wp(60),
-  //         flexDirection: 'row',
-  //         justifyContent: 'space-between',
-  //         alignSelf: 'center',
-  //       }}>
-  //       {input_JSX}
-  //     </View>
-  //   );
-  // };
 
-  const handlePress = () => {
-    // setIsClockedIn(prev => !prev);
-    if (isClockedIn) {
-      // If clocked in, show confirmation modal
-      setShowClockModal(true);
-    } else {
-      // Otherwise, clock in directly
-      setIsClockedIn(true);
-    }
-  };
 
   const styles = makeStyles(Colors, hp, wp);
   return (
@@ -143,13 +65,8 @@ const ClockInCard = ({showClockModal, setShowClockModal}: ClockInCardProps) => {
           color={Colors.secondary_001}
           style={styles.centerText}
         />
-        <CustomText
-          text="10:15 am"
-          fontSize={textSize.small_4x}
-          fontFamily={FontsVariant.FigtreeMedium}
-          color={Colors.secondary_001}
-          style={styles.centerText}
-        />
+
+        <Text style={{ color: Colors.secondary_001, fontFamily: FontsVariant.FigtreeMedium, fontSize: textSize.small_4x }}>{localCheckinTime}</Text>
       </LinearGradient>
 
       {/* Body Content */}
@@ -166,7 +83,7 @@ const ClockInCard = ({showClockModal, setShowClockModal}: ClockInCardProps) => {
         <View style={styles.timerContainer}>
           <View style={styles.timeBox}>
             <CustomText
-              text="00"
+              text={formattedTime?.hours || '00'}
               fontSize={textSize.medium_3x}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_001}
@@ -174,18 +91,13 @@ const ClockInCard = ({showClockModal, setShowClockModal}: ClockInCardProps) => {
           </View>
 
           <BlankSpace width={wp(1)} />
-          <CustomText
-            text=":"
-            fontSize={textSize.medium_3x}
-            fontFamily={FontsVariant.FigtreeMedium}
-            color={Colors.secondary_035}
-          />
+          <Text style={{ color: Colors.secondary_035, fontFamily: FontsVariant.FigtreeMedium, fontSize: textSize.medium_3x }} >:</Text>
           <BlankSpace width={wp(1)} />
 
           {/* Minutes */}
           <View style={styles.timeBox}>
             <CustomText
-              text="00"
+              text={formattedTime?.minutes || '00'}
               fontSize={textSize.medium_3x}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_001}
@@ -193,18 +105,13 @@ const ClockInCard = ({showClockModal, setShowClockModal}: ClockInCardProps) => {
           </View>
 
           <BlankSpace width={wp(1)} />
-          <CustomText
-            text=":"
-            fontSize={textSize.medium_3x}
-            fontFamily={FontsVariant.FigtreeMedium}
-            color={Colors.secondary_035}
-          />
+          <Text style={{ color: Colors.secondary_035, fontFamily: FontsVariant.FigtreeMedium, fontSize: textSize.medium_3x }} >:</Text>
           <BlankSpace width={wp(1)} />
 
           {/* Seconds */}
           <View style={styles.timeBox}>
             <CustomText
-              text="00"
+              text={formattedTime?.seconds || '00'}
               fontSize={textSize.medium_3x}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_001}
@@ -219,47 +126,37 @@ const ClockInCard = ({showClockModal, setShowClockModal}: ClockInCardProps) => {
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6.7)}
           width={'100%'}
-          title={isClockedIn ? 'Clock Out' : 'Clock In'}
+          title={'Clock Out'}
           variant={ButtonVariant.whiteBackground}
-          onPress={handlePress}
+          onPress={async () => {
+            setLoader(true)
+            const location = await handleGetLocation();
+            if (location) {
+              console.log('Sending request with location:', location);
+
+              const body = {
+                lat: location.lat,
+                lon: location.lon,
+                schedule_id: item?.schedule_id
+
+              }
+
+              setShowClockModal({
+                status: true, body, attendence_id: item.checkin_id
+              })
+
+              setLoader(false)
+            } else {
+              setLoader(false)
+            }
+
+          }}
+          isButtonDisabled={loader}
+          isButtonLoading={loader}
+
         />
       </View>
-      {/* <RBSheetWrapper
-        height={hp(30)}
-        visible={showClockModal}
-        onClose={() => setShowClockedModal(false)}>
-        <View>
-          <View>
-            <CustomText
-              text={'Enter Verification Code'}
-              fontFamily={FontsVariant.FigtreeSemiBold}
-              fontSize={textSize.medium_3x}
-              color={'black'}
-              style={{textAlign: 'center',marginTop:hp(2)}}
-            />
-            <BlankSpace height={hp(4)} />
-            <CustomText
-              text={'Verification code'}
-              fontFamily={FontsVariant.FigtreeSemiBold}
-              fontSize={textSize.small_4x}
-              color={Colors.secondary_003}
-              style={{textAlign: 'center'}}
-            />
-            <BlankSpace height={hp(1)} />
-            {renderTPINInput(true)}
-            <BlankSpace height={hp(3)} />
-            <Button
-              title={'Verify'}
-              width={wp(90)}
-              height={hp(6.9)}
-              variant={ButtonVariant.defaultBackground}
-              onPress={() => setShowClockedModal(false)}
-              titleSize={getSize(SizeType.small_4x)}
-              style={{alignSelf:'center'}}
-            />
-          </View>
-        </View>
-      </RBSheetWrapper> */}
+
     </LinearGradient>
   );
 };

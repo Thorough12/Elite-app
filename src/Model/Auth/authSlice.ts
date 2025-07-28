@@ -48,6 +48,9 @@ export const AuthSlice = createSlice({
     setFCMToken: (state, action: PayloadAction<string>) => {
       state.FCM_TOKEN = action.payload;
     },
+    updateUserDetails:(state, action: PayloadAction<any>) => {
+      state.USER = {...state.USER,...action.payload};
+    },
 
     // added logout for logout api call
     logoutAuth: state => {
@@ -64,7 +67,8 @@ export const {
   setRefreshToken,
   logoutAuth,
   setCertificates,
-  setFCMToken
+  setFCMToken,
+  updateUserDetails
 } = AuthSlice.actions;
 
 export const selectTheme = (state: RootState) => state.theme.themePreference;

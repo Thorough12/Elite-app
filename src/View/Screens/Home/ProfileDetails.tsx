@@ -7,7 +7,6 @@ import {
   View,
 } from 'react-native';
 import React, { useState } from 'react';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
@@ -31,17 +30,10 @@ import { END_POINTS } from '../../../Utils/constants';
 import { apiServices } from '../../../Adapter/Axios/axiosService';
 import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
 import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
-import { logout } from '../../../Model/Auth/authSlice';
+import { logoutAuth } from '../../../Model/Auth/authSlice';
 import { CommonActions, useNavigation } from '@react-navigation/native';
-import { errorTypes, NavigationProp } from '../../../Model/Types/types';
+import { errorTypes, NavigationProp } from '../../../Types/types';
 import { ErrorMethods } from '../../../Utils/ErrorHandler';
-import {
-  launchImageLibrary,
-  ImageLibraryOptions,
-  launchCamera,
-  ImagePickerResponse,
-  CameraOptions,
-} from 'react-native-image-picker';
 import { UserType } from '../../../Types/AuthTypes';
 import { isCaregiver, returnTheLanguage } from '../../../Utils/utilsMethods';
 import { AsyncStorageController } from '../../../Adapter/AsyncStorage/AsyncStorageController';
@@ -115,7 +107,7 @@ const ProfileDetails = () => {
       setShowProfileDelete(false);
       //Clear storage...
       AsyncStorageController.CLEAR_ALL();
-      dispatch(logout());
+      dispatch(logoutAuth());
 
       setTimeout(() => {
         navigation.dispatch(

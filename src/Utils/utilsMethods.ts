@@ -17,6 +17,7 @@ import { apiServices } from '../Adapter/Axios/axiosService';
 import { END_POINTS, google_key } from './constants';
 import Geolocation from '@react-native-community/geolocation';
 import { checkMultiple, PERMISSIONS, requestMultiple } from 'react-native-permissions';
+import { ToastMessage } from '../Adapter/Alert/ToastMessage';
 
 // Function to check if the year is a leap year
 const isLeapYear = (year: number) => {
@@ -520,3 +521,21 @@ export function getAgeFromDOB(dob:string) {
 
   return moment().diff(birthDate, 'years'); // returns age in years
 }
+
+
+export const handleGetLocation = async () => {
+  const permission = await grantLocationPermission();
+  if (permission === true) {
+    const result: any = await getLocationAddress();
+    if (result.success) {
+      console.log('Location fetched:', result.location);
+      return result.location; // Return location on success
+    } else {
+      console.error('Error getting location:', result.message);
+
+    }
+  } else if (permission === 'blocked') {
+    ToastMessage.TOAST_LONG_BOTTOM('Please enable location services from app settings.');
+  }
+  return null; // Return null if it fails
+};

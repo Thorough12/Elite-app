@@ -16,21 +16,25 @@ import { Button, ButtonVariant } from '../../../Components/Button';
 import { SizeType, useSize } from '../../../../Utils/useSize';
 import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
-import { usePendingAppointments, useScheduleAcceptOrRejectAPI } from '../../../../Utils/apiAppointmentsMethods';
+import { useOpenAppointments, usePendingAppointments, useScheduleAcceptOrRejectAPI } from '../../../../Utils/apiAppointmentsMethods';
 import React from 'react';
 import { Schedule } from '../../../../Types/AppointmentSchedule';
 import ConfirmScheduleModal from './ConfirmScheduleModal';
 import { RescheduleRequest } from '../../../../Types/Schedule';
-import { filterNewAppointment, rejectNewAppointment } from '../../../../Model/Appointment/appointmentSlice';
+import { filterNewAppointment, filterOpenAppointment, rejectNewAppointment, rejectOpenAppointment, setAppointmentId } from '../../../../Model/Appointment/appointmentSlice';
 import { colorLog } from '../../../../Utils/colorLog';
 import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import RejectScheduleModal from './RejectScheduleModal';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../../Types/CommonTypes';
+import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 
 export const OpenShiftScreen = ()=>{
 
   const { wp, hp } = useResponsive();
   const { getSize } = useSize();
   const dispatch = useAppDispatch();
+  const navigation = useNavigation<NavigationProp>();
 
   //Redux State
   const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
@@ -40,7 +44,7 @@ export const OpenShiftScreen = ()=>{
   const { schedules: openAppointmentSchedule, pagination: paginationForOpenAppointment } = openAppointment
 
   //API Call hooks
-  const { fetchPendingAppointments, isFetchingPendingAppointments, currentPage } = usePendingAppointments(access_token);
+  const { fetchOpenAppointments, isFetchingOpenAppointments,currentPage } = useOpenAppointments(access_token);
   const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
 
 
@@ -59,14 +63,14 @@ export const OpenShiftScreen = ()=>{
 
   const handelRefresh = ()=>{
     setIsRefreshing(true);
-    fetchPendingAppointments({ page: 1, limit: 5 });
+    fetchOpenAppointments({ page: 1, limit: 5 });
   }
 
   useEffect(()=>{
-    if (isRefreshing && !isFetchingPendingAppointments) {
+    if (isRefreshing && !isFetchingOpenAppointments) {
       setIsRefreshing(false);
     }
-  },[isFetchingPendingAppointments, isRefreshing])
+  },[isFetchingOpenAppointments, isRefreshing])
 
   return (
     <>
@@ -74,7 +78,7 @@ export const OpenShiftScreen = ()=>{
         <StatusBar backgroundColor="white" barStyle="dark-content" />
         <BlankSpace height={hp(2)} />
         <CommonHeader
-          title={'New Assigned Shift Listing'}
+          title={'Open Shift Listing'}
           isBack
           mainContainerStyle={{ top: 0 }}
         />
@@ -82,10 +86,15 @@ export const OpenShiftScreen = ()=>{
         <View style={{ flex: 1, width: '100%' }}>
           <CustomPaginatedFlatList
 
-            data={pendingAppointmentSchedule}
+            data={openAppointmentSchedule}
             renderItem={({ item }: { item: Schedule }) => (
               <View style={{ alignItems: 'center', width: '100%' }}>
                 <AppointmentCard
+                hideWaiting
+                onPress={() => {
+                  dispatch(setAppointmentId(item?.id))
+                  navigation.navigate(Screens.PatientDetails)
+                }}
                   item={item}
                   cardWidth={wp(90)}
                   setShowConfirmModal={(val) => setModalVisible(val)}
@@ -94,15 +103,15 @@ export const OpenShiftScreen = ()=>{
                 <BlankSpace height={hp(1.5)} />
               </View>
             )}
-            isLoading={isFetchingPendingAppointments && !isRefreshing}
+            isLoading={isFetchingOpenAppointments && !isRefreshing}
             isRefreshing={isRefreshing}
             onRefresh={handelRefresh}
             onEndReached={() => {
-              if (isFetchingPendingAppointments) return;
-              if (currentPage > paginationForPendingAppointment.total_pages) {
+              if (isFetchingOpenAppointments) return;
+              if (currentPage > paginationForOpenAppointment?.total_pages) {
                 return;
               }
-              fetchPendingAppointments({ page: currentPage + 1, limit: 5 })
+              fetchOpenAppointments({ page: currentPage + 1, limit: 5 })
             }}
           />
         </View>
@@ -119,8 +128,11 @@ export const OpenShiftScreen = ()=>{
               body: modalVisible.body,
             }).then((res) => {
               colorLog.green(res);
+             
+              // dispatch(filterNewAppointment(modalVisible.schedule_id));
+              dispatch(filterOpenAppointment(modalVisible.schedule_id));
+
               setModalVisible({ status: false, body: defaultRescheduleRequest, schedule_id: '' });
-              dispatch(filterNewAppointment(modalVisible.schedule_id));
             }).catch((err) => {
               colorLog.red(err);
             });
@@ -144,8 +156,11 @@ export const OpenShiftScreen = ()=>{
               body: { ...showRejectModal.body, reason: reason },
             }).then((res) => {
               colorLog.green(res);
+            
+              // dispatch(rejectNewAppointment(showRejectModal.schedule_id));
+              dispatch(rejectOpenAppointment(showRejectModal.schedule_id));
+
               setShowRejectModal({ status: false, body: defaultRescheduleRequest, schedule_id: '' });
-              dispatch(rejectNewAppointment(showRejectModal.schedule_id));
             }).catch((err) => {
               colorLog.red(err);
             });

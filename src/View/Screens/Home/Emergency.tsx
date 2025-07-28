@@ -26,6 +26,7 @@ import moment from 'moment';
 import {
   getLocationAddress,
   grantLocationPermission,
+  handleGetLocation,
 } from '../../../Utils/utilsMethods';
 import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
 import { END_POINTS } from '../../../Utils/constants';
@@ -67,22 +68,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
   const [timePickerState, setTimePickerState] = React.useState<{ day: string; type: 'start' | 'end' } | null>(null);
   const [note, setNote] = useState<string>('')
 
-  const handleGetLocation = async () => {
-    const permission = await grantLocationPermission();
-    if (permission === true) {
-      const result: any = await getLocationAddress();
-      if (result.success) {
-        console.log('Location fetched:', result.location);
-        return result.location; // Return location on success
-      } else {
-        console.error('Error getting location:', result.message);
 
-      }
-    } else if (permission === 'blocked') {
-      ToastMessage.TOAST_LONG_BOTTOM('Please enable location services from app settings.');
-    }
-    return null; // Return null if it fails
-  };
 
   React.useEffect(() => {
     const start = moment(startDate, 'YYYY-MM-DD');

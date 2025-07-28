@@ -133,6 +133,13 @@ export interface UserType {
   last_name: string
   about:string
   services:string[]
+  attendance:{
+    checkin:string
+    checkin_id:string
+    is_logged_in:boolean
+    schedule_id:string
+  }
+
 }
 
 export interface ForgotPasswordtypes {

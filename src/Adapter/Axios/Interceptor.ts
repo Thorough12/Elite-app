@@ -9,7 +9,7 @@ import {Screens} from '../Navigation/screenTypes';
 import {useMutation} from '@tanstack/react-query';
 import {ApiQueryKeys} from '../TanstackQuery/ApiQueryKeys';
 import {apiServices} from './axiosService';
-import {errorTypes} from '../../Model/Types/types';
+import {errorTypes} from '../../Types/types';
 import {ErrorMethods} from '../../Utils/ErrorHandler';
 import {ToastMessage} from '../Alert/ToastMessage';
 import { END_POINTS } from '../../Utils/constants';

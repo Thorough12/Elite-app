@@ -38,7 +38,7 @@ import { ScheduleDay, ScheduleDetailsResponse } from '../../../../Types/Appointm
 import { rejectNewAppointment, rejectOpenAppointment, rejectUpcomingAppointment, setAppointmentDetails } from '../../../../Model/Appointment/appointmentSlice';
 import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import CustomLoader from '../../../Components/CustomLoader';
-import { convertToScheduleDaysMap, formatDate, formatToAmPm } from '../../../../Utils/utilsMethods';
+import { convertToScheduleDaysMap, formatDate, formatToAmPm, handleGetLocation } from '../../../../Utils/utilsMethods';
 import { ProfileDetailsListCard } from '../../../Components/ProfileDetailsListCard';
 import { images } from '../../../../Utils/ImagePath';
 import PatientDetailsSkeleton from '../../../../Model/Skeleton/PatientDetailsSkeleton';
@@ -47,6 +47,8 @@ import RejectScheduleModal from './RejectScheduleModal';
 import { useScheduleAcceptOrRejectAPI } from '../../../../Utils/apiAppointmentsMethods';
 import { RescheduleRequest } from '../../../../Types/Schedule';
 import { Screens } from '../../../../Adapter/Navigation/screenTypes';
+import { useToClockIn } from '../../../../Utils/apiCheckInAndOut';
+import { updateUserDetails } from '../../../../Model/Auth/authSlice';
 
 const PatientDetails = () => {
   const { hp, wp } = useResponsive();
@@ -62,12 +64,13 @@ const PatientDetails = () => {
   const access_token = useAppSelector((state) => state.AuthSlice.access_token);
 
   const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
+  const { doCheckIn, isDoCheckIn } = useToClockIn(access_token);
 
   const [showRejectModal, setShowRejectModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
 
 
 
-  console.log('appointmentDetails', appointmentDetails, appointmentDetails.schedule?.status !== ScheduleStatus?.ACCEPT , appointmentDetails.schedule?.status);
+  console.log('appointmentDetails', appointmentDetails, appointmentDetails.schedule?.status !== ScheduleStatus?.ACCEPT, appointmentDetails.schedule?.status);
 
   const { mutate: fetchUser, isPending } = useMutation({
     mutationKey: [END_POINTS.APPOINTMENT_DETAILS],
@@ -107,7 +110,7 @@ const PatientDetails = () => {
           appointmentId: string,
           token: string,
           status: string,
-        } 
+        }
     ): Promise<ScheduleDetailsResponse> => {
       return await apiServices.patchCall(
         END_POINTS.CHANGE_RESCHEDULE_STATUS,
@@ -125,9 +128,13 @@ const PatientDetails = () => {
     onSuccess: (data: ScheduleDetailsResponse) => {
       colorLog.green(data);
       ToastMessage.TOAST_SHORT_BOTTOM(data?.message)
-      dispatch(setAppointmentDetails({...appointmentDetails, schedule: 
-        { ...appointmentDetails?.schedule, 
-          residence_status: RESCHEDULE_STATUS[0].value === appointmentDetails?.schedule?.residence_status ? RESCHEDULE_STATUS[1].value : RESCHEDULE_STATUS[0].value }}))
+      dispatch(setAppointmentDetails({
+        ...appointmentDetails, schedule:
+        {
+          ...appointmentDetails?.schedule,
+          residence_status: RESCHEDULE_STATUS[0].value === appointmentDetails?.schedule?.residence_status ? RESCHEDULE_STATUS[1].value : RESCHEDULE_STATUS[0].value
+        }
+      }))
     },
     onError: (error: any) => {
       ErrorMethods.errorHandler(error);
@@ -156,288 +163,337 @@ const PatientDetails = () => {
 
   return (
     <>
-    <ScrollView
-      showsVerticalScrollIndicator={false}
-      contentContainerStyle={{ flexGrow: 1 }}
-    >
-      <StatusBar
-        translucent
-        backgroundColor="transparent"
-        barStyle="dark-content"
-      />
-      <View style={styles.imageContainer}>
-        <Image
-          source={appointmentDetails?.schedule?.client_photo != '' && appointmentDetails?.schedule?.client_photo != null
-            ? { uri: appointmentDetails?.schedule?.client_photo }
-            : images.defultPlaceholder}
-          style={styles.patientImage}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ flexGrow: 1 }}
+      >
+        <StatusBar
+          translucent
+          backgroundColor="transparent"
+          barStyle="dark-content"
         />
-        <BlurWrapper
-          containerStyle={styles.blurWrapper}
-          blurStyle={styles.blurContainer}>
-          <CustomText
-            text={appointmentDetails.schedule?.client_name ?? ''}
-            fontSize={textSize.medium_3x}
-            fontFamily={FontsVariant.FigtreeMedium}
-            color={Colors.secondary_001}
-            style={styles.patientName}
+        <View style={styles.imageContainer}>
+          <Image
+            source={appointmentDetails?.schedule?.client_photo != '' && appointmentDetails?.schedule?.client_photo != null
+              ? { uri: appointmentDetails?.schedule?.client_photo }
+              : images.defultPlaceholder}
+            style={styles.patientImage}
           />
-        </BlurWrapper>
+          <BlurWrapper
+            containerStyle={styles.blurWrapper}
+            blurStyle={styles.blurContainer}>
+            <CustomText
+              text={appointmentDetails.schedule?.client_name ?? ''}
+              fontSize={textSize.medium_3x}
+              fontFamily={FontsVariant.FigtreeMedium}
+              color={Colors.secondary_001}
+              style={styles.patientName}
+            />
+          </BlurWrapper>
 
-        <TouchableOpacity
-          style={styles.backButton}
-          activeOpacity={0.7}
-          onPress={() => navigation.goBack()}>
-          <CustomImage
-            source={require('../../../../Assets/Images/backarrow.png')}
-            height={wp(5)}
-            width={wp(5)}
-            resizeMode="contain"
-            onPress={() => navigation.goBack()}
-            style={{ alignSelf: 'center' }}
-          />
-        </TouchableOpacity>
-      </View>
-
-      <View style={styles.mainContainer}>
-        <View style={styles.homeLabel}>
-          <CustomText
-            text={appointmentDetails?.schedule?.residence_status ?? ''}
-            fontSize={textSize.small_2x}
-            fontFamily={FontsVariant.FigtreeMedium}
-            color={Colors.secondary_001}
-          />
+          <TouchableOpacity
+            style={styles.backButton}
+            activeOpacity={0.7}
+            onPress={() => navigation.goBack()}>
+            <CustomImage
+              source={require('../../../../Assets/Images/backarrow.png')}
+              height={wp(5)}
+              width={wp(5)}
+              resizeMode="contain"
+              onPress={() => navigation.goBack()}
+              style={{ alignSelf: 'center' }}
+            />
+          </TouchableOpacity>
         </View>
 
-        <View style={styles.innerContent}>
-          <CustomText
-            text="Treatment Schedule"
-            fontSize={textSize.small_5x}
-            fontFamily={FontsVariant.FigtreeMedium}
-            color={Colors.secondary_006}
-          />
-          <BlankSpace height={hp(1)} />
-
-          {appointmentDetails?.schedule?.schedule_days?.length > 0 ? (
-            <View>
-              {appointmentDetails.schedule.schedule_days.map((day: ScheduleDay, idx: number) => (
-                <View key={idx} style={styles.dateTimeContainer}>
-                  <View style={{ flex: 1 }}>
-                    <CustomText
-                      text="Start Treatment"
-                      fontSize={textSize.small_2x}
-                      fontFamily={FontsVariant.FigtreeMedium}
-                      color={Colors.secondary_003}
-                    />
-                    <BlankSpace height={hp(1)} />
-                    <View style={styles.dateRow}>
-                      <CustomImage
-                        source={require('../../../../Assets/Images/calender.png')}
-                        height={wp(5.1)}
-                        width={wp(5.1)}
-                        resizeMode="contain"
-                      />
-                      <BlankSpace width={wp(2)} />
-                      <CustomText
-                        text={formatDate(day.date)}
-                        fontSize={textSize.small_4x}
-                        fontFamily={FontsVariant.FigtreeRegular}
-                        color={Colors.secondary_004}
-                      />
-                    </View>
-                    <BlankSpace height={hp(1)} />
-                    <View style={styles.dateRow}>
-                      <CustomImage
-                        source={require('../../../../Assets/Images/clock.png')}
-                        height={wp(5.1)}
-                        width={wp(5.1)}
-                        resizeMode="contain"
-                      />
-                      <BlankSpace width={wp(2)} />
-                      <CustomText
-                        text={formatToAmPm(day.start_time)}
-                        fontSize={textSize.small_4x}
-                        fontFamily={FontsVariant.FigtreeRegular}
-                        color={Colors.secondary_004}
-                      />
-                    </View>
-                  </View>
-                  <View
-                    style={{
-                      flex: 0.6,
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                    }}>
-                    <View
-                      style={{
-                        backgroundColor: Colors.secondary_004,
-                        height: 1,
-                        width: 15,
-                      }}
-                    />
-                  </View>
-                  <View style={{ flex: 1 }}>
-                    <CustomText
-                      text="End Treatment"
-                      fontSize={textSize.small_2x}
-                      fontFamily={FontsVariant.FigtreeMedium}
-                      color={Colors.secondary_003}
-                    />
-                    <BlankSpace height={hp(1)} />
-                    <View style={styles.dateRow}>
-                      <CustomImage
-                        source={require('../../../../Assets/Images/calender.png')}
-                        height={wp(5.1)}
-                        width={wp(5.1)}
-                        resizeMode="contain"
-                      />
-                      <BlankSpace width={wp(2)} />
-                      <CustomText
-                        text={formatDate(day.date)}
-                        fontSize={textSize.small_4x}
-                        fontFamily={FontsVariant.FigtreeRegular}
-                        color={Colors.secondary_004}
-                      />
-                    </View>
-                    <BlankSpace height={hp(1)} />
-                    <View style={styles.dateRow}>
-                      <CustomImage
-                        source={require('../../../../Assets/Images/clock.png')}
-                        height={wp(5.1)}
-                        width={wp(5.1)}
-                        resizeMode="contain"
-                      />
-                      <BlankSpace width={wp(2)} />
-                      <CustomText
-                        text={formatToAmPm(day.end_time)}
-                        fontSize={textSize.small_4x}
-                        fontFamily={FontsVariant.FigtreeRegular}
-                        color={Colors.secondary_004}
-                      />
-                    </View>
-                  </View>
-                </View>
-              ))}
-            </View>
-          ) : (
-            <View style={[styles.dateTimeContainer, { justifyContent: 'center', alignItems: 'center' }]}> 
-              <CustomText
-                text="No schedule available"
-                fontSize={textSize.small_4x}
-                fontFamily={FontsVariant.FigtreeRegular}
-                color={Colors.secondary_004}
-              />
-            </View>
-          )}
-
-          <BlankSpace height={hp(2)} />
-          <CustomText
-            text="Patient Information:"
-            fontSize={textSize.small_5x}
-            fontFamily={FontsVariant.FigtreeMedium}
-            color={Colors.secondary_006}
-          />
-          <BlankSpace height={hp(1)} />
-          <CustomText
-            text={appointmentDetails?.schedule?.client_description || ''}
-            fontSize={textSize.small_3x}
-            fontFamily={FontsVariant.FigtreeRegular}
-            color={Colors.secondary_004}
-          />
-          <BlankSpace height={hp(2)} />
-
-          <View style={styles.infoBox}>
-            <ProfileDetailsListCard
-              heading={'Phone No.'}
-              details={appointmentDetails?.schedule?.client_phone ?? ''}
+        <View style={styles.mainContainer}>
+          <View style={styles.homeLabel}>
+            <CustomText
+              text={appointmentDetails?.schedule?.residence_status ?? ''}
+              fontSize={textSize.small_2x}
+              fontFamily={FontsVariant.FigtreeMedium}
+              color={Colors.secondary_001}
             />
-            <ProfileDetailsListCard
-              heading={'Address'}
-              details={appointmentDetails?.schedule?.address ?? ''}
-            />
-            <ProfileDetailsListCard
-              heading={'Pay Rate'}
-              details={`$${appointmentDetails?.schedule?.caregiver_rate_per_hour ?? ''}/hr`}
-            />
-
           </View>
 
-          <BlankSpace height={hp(2)} />
-          {appointmentDetails?.care_plan?.length > 0 && <CarePlans disable={true} plans={appointmentDetails?.care_plan} />}
-          <BlankSpace height={hp(2)} />
-
-          {appointmentDetails?.schedule?.special_notes != '' && appointmentDetails?.schedule?.special_notes != null && <View style={styles.notesContainer}>
+          <View style={styles.innerContent}>
             <CustomText
-              text="Special Notes"
+              text="Treatment Schedule"
               fontSize={textSize.small_5x}
               fontFamily={FontsVariant.FigtreeMedium}
-              color={Colors.secondary_045}
+              color={Colors.secondary_006}
+            />
+            <BlankSpace height={hp(1)} />
+
+            {appointmentDetails?.schedule?.schedule_days?.length > 0 ? (
+              <View>
+                {appointmentDetails.schedule.schedule_days.map((day: ScheduleDay, idx: number) => (
+                  <View key={idx} style={styles.dateTimeContainer}>
+                    <View style={{ flex: 1 }}>
+                      <CustomText
+                        text="Start Treatment"
+                        fontSize={textSize.small_2x}
+                        fontFamily={FontsVariant.FigtreeMedium}
+                        color={Colors.secondary_003}
+                      />
+                      <BlankSpace height={hp(1)} />
+                      <View style={styles.dateRow}>
+                        <CustomImage
+                          source={require('../../../../Assets/Images/calender.png')}
+                          height={wp(5.1)}
+                          width={wp(5.1)}
+                          resizeMode="contain"
+                        />
+                        <BlankSpace width={wp(2)} />
+                        <CustomText
+                          text={formatDate(day.date)}
+                          fontSize={textSize.small_4x}
+                          fontFamily={FontsVariant.FigtreeRegular}
+                          color={Colors.secondary_004}
+                        />
+                      </View>
+                      <BlankSpace height={hp(1)} />
+                      <View style={styles.dateRow}>
+                        <CustomImage
+                          source={require('../../../../Assets/Images/clock.png')}
+                          height={wp(5.1)}
+                          width={wp(5.1)}
+                          resizeMode="contain"
+                        />
+                        <BlankSpace width={wp(2)} />
+                        <CustomText
+                          text={formatToAmPm(day.start_time)}
+                          fontSize={textSize.small_4x}
+                          fontFamily={FontsVariant.FigtreeRegular}
+                          color={Colors.secondary_004}
+                        />
+                      </View>
+                    </View>
+                    <View
+                      style={{
+                        flex: 0.6,
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                      }}>
+                      <View
+                        style={{
+                          backgroundColor: Colors.secondary_004,
+                          height: 1,
+                          width: 15,
+                        }}
+                      />
+                    </View>
+                    <View style={{ flex: 1 }}>
+                      <CustomText
+                        text="End Treatment"
+                        fontSize={textSize.small_2x}
+                        fontFamily={FontsVariant.FigtreeMedium}
+                        color={Colors.secondary_003}
+                      />
+                      <BlankSpace height={hp(1)} />
+                      <View style={styles.dateRow}>
+                        <CustomImage
+                          source={require('../../../../Assets/Images/calender.png')}
+                          height={wp(5.1)}
+                          width={wp(5.1)}
+                          resizeMode="contain"
+                        />
+                        <BlankSpace width={wp(2)} />
+                        <CustomText
+                          text={formatDate(day.date)}
+                          fontSize={textSize.small_4x}
+                          fontFamily={FontsVariant.FigtreeRegular}
+                          color={Colors.secondary_004}
+                        />
+                      </View>
+                      <BlankSpace height={hp(1)} />
+                      <View style={styles.dateRow}>
+                        <CustomImage
+                          source={require('../../../../Assets/Images/clock.png')}
+                          height={wp(5.1)}
+                          width={wp(5.1)}
+                          resizeMode="contain"
+                        />
+                        <BlankSpace width={wp(2)} />
+                        <CustomText
+                          text={formatToAmPm(day.end_time)}
+                          fontSize={textSize.small_4x}
+                          fontFamily={FontsVariant.FigtreeRegular}
+                          color={Colors.secondary_004}
+                        />
+                      </View>
+                    </View>
+                  </View>
+                ))}
+              </View>
+            ) : (
+              <View style={[styles.dateTimeContainer, { justifyContent: 'center', alignItems: 'center' }]}>
+                <CustomText
+                  text="No schedule available"
+                  fontSize={textSize.small_4x}
+                  fontFamily={FontsVariant.FigtreeRegular}
+                  color={Colors.secondary_004}
+                />
+              </View>
+            )}
+
+            <BlankSpace height={hp(1)}/>
+
+            {(appointmentDetails?.schedule?.status === ScheduleStatus?.ACCEPT && appointmentDetails?.schedule?.is_schedule_today) && <Button
+              titleSize={getSize(SizeType.small_4x)}
+              height={hp(6.3)}
+              width={'100%'}
+              title={'Clock In'}
+              variant={ButtonVariant.defaultBackground}
+              onPress={async () => {
+
+                const location = await handleGetLocation();
+                if (location) {
+                  console.log('Sending request with location:', location);
+
+                  const body = {
+                    lat:location.lat,
+                    lon:location.lon,
+                    schedule_id:appointmentDetails?.schedule?.id
+                 
+                  }
+
+                  console.log('body', body);
+                  doCheckIn({ body }).then((res:any) => {
+                    console.log("Response", res);
+                    dispatch(rejectUpcomingAppointment(appointmentDetails?.schedule?.id));
+                    dispatch(updateUserDetails({
+                      attendance:{
+                        is_logged_in:true,
+                        checkin_id:res.data?.data?.id,
+                        checkin:res.data?.data?.checkin,
+                        schedule_id:appointmentDetails?.schedule?.id
+                      }
+                    }))
+                    navigation.goBack();
+                    
+
+                  }).catch((e)=>{
+
+                  });
+                }
+              }}
+              isButtonDisabled={isChangingRescheduleStatus}
+              isButtonLoading={isChangingRescheduleStatus}
+            />}
+
+
+            <BlankSpace height={hp(2)} />
+            <CustomText
+              text="Patient Information:"
+              fontSize={textSize.small_5x}
+              fontFamily={FontsVariant.FigtreeMedium}
+              color={Colors.secondary_006}
             />
             <BlankSpace height={hp(1)} />
             <CustomText
-              text={appointmentDetails?.schedule?.special_notes ?? ''}
+              text={appointmentDetails?.schedule?.client_description || ''}
               fontSize={textSize.small_3x}
               fontFamily={FontsVariant.FigtreeRegular}
-              color={Colors.secondary_045}
-              style={{ textAlign: 'center' }}
+              color={Colors.secondary_004}
             />
-          </View>}
+            <BlankSpace height={hp(2)} />
 
-          <BlankSpace height={hp(2)} />
-         {appointmentDetails?.schedule?.status === ScheduleStatus?.ACCEPT && <Button
-            titleSize={getSize(SizeType.small_4x)}
-            height={hp(6.3)}
-            width={'100%'}
-            title={RESCHEDULE_STATUS[0].value === appointmentDetails?.schedule?.residence_status ? RESCHEDULE_STATUS[1].label : RESCHEDULE_STATUS[0].label}
-            variant={ButtonVariant.defaultBackground}
-            onPress={() => changeRescheduleStatus({ 
-              appointmentId, 
-              token: access_token, 
-              status:  RESCHEDULE_STATUS[0].value === appointmentDetails?.schedule?.residence_status ? RESCHEDULE_STATUS[1].value : RESCHEDULE_STATUS[0].value })}
-            isButtonDisabled={isChangingRescheduleStatus}
-            isButtonLoading={isChangingRescheduleStatus}
-          />}
-          <BlankSpace height={hp(1)} />
-          <Button
-            titleSize={getSize(SizeType.small_4x)}
-            height={hp(6.3)}
-            width={'100%'}
-            title={'Chat'}
-            variant={ButtonVariant.defaultBackground}
-            onPress={() => (navigation as any).navigate(Screens.ChatScreen, {
-              roomId: '',
-              otherUserId: appointmentDetails?.schedule.client_userid,
-              otherUser: {
-                id: appointmentDetails?.schedule.client_userid,
-                name: appointmentDetails?.schedule.client_name,
-                profilePhoto: appointmentDetails?.schedule?.client_photo || '',
-              }
-            })}
-            isButtonDisabled={false}
-            isButtonLoading={false}
-          />
-          <BlankSpace height={hp(1)} />
-          <Button
-            titleSize={getSize(SizeType.small_4x)}
-            height={hp(6.3)}
-            width={'100%'}
-            title={'Cancel'}
-            variant={ButtonVariant.grayBackground1}
-            onPress={() => { 
-              setShowRejectModal({ status: true, body: {
-                start_date: appointmentDetails?.schedule?.schedule_days[0]?.date,
-                end_date: appointmentDetails?.schedule?.schedule_days[0]?.date,
-                schedule_days: convertToScheduleDaysMap(appointmentDetails?.schedule?.schedule_days),
-                schedule_status: 'Reject',
-              }, schedule_id: appointmentId })
-            }}
-            isButtonDisabled={false}
-          />
+            <View style={styles.infoBox}>
+              <ProfileDetailsListCard
+                heading={'Phone No.'}
+                details={appointmentDetails?.schedule?.client_phone ?? ''}
+              />
+              <ProfileDetailsListCard
+                heading={'Address'}
+                details={appointmentDetails?.schedule?.address ?? ''}
+              />
+              <ProfileDetailsListCard
+                heading={'Pay Rate'}
+                details={`$${appointmentDetails?.schedule?.caregiver_rate_per_hour ?? ''}/hr`}
+              />
+
+            </View>
+
+            <BlankSpace height={hp(2)} />
+            {appointmentDetails?.care_plan?.length > 0 && <CarePlans disable={true} plans={appointmentDetails?.care_plan} />}
+            <BlankSpace height={hp(2)} />
+
+            {appointmentDetails?.schedule?.special_notes != '' && appointmentDetails?.schedule?.special_notes != null && <View style={styles.notesContainer}>
+              <CustomText
+                text="Special Notes"
+                fontSize={textSize.small_5x}
+                fontFamily={FontsVariant.FigtreeMedium}
+                color={Colors.secondary_045}
+              />
+              <BlankSpace height={hp(1)} />
+              <CustomText
+                text={appointmentDetails?.schedule?.special_notes ?? ''}
+                fontSize={textSize.small_3x}
+                fontFamily={FontsVariant.FigtreeRegular}
+                color={Colors.secondary_045}
+                style={{ textAlign: 'center' }}
+              />
+            </View>}
+
+            <BlankSpace height={hp(2)} />
+            {appointmentDetails?.schedule?.status === ScheduleStatus?.ACCEPT && <Button
+              titleSize={getSize(SizeType.small_4x)}
+              height={hp(6.3)}
+              width={'100%'}
+              title={RESCHEDULE_STATUS[0].value === appointmentDetails?.schedule?.residence_status ? RESCHEDULE_STATUS[1].label : RESCHEDULE_STATUS[0].label}
+              variant={ButtonVariant.defaultBackground}
+              onPress={() => changeRescheduleStatus({
+                appointmentId,
+                token: access_token,
+                status: RESCHEDULE_STATUS[0].value === appointmentDetails?.schedule?.residence_status ? RESCHEDULE_STATUS[1].value : RESCHEDULE_STATUS[0].value
+              })}
+              isButtonDisabled={isChangingRescheduleStatus}
+              isButtonLoading={isChangingRescheduleStatus}
+            />}
+            <BlankSpace height={hp(1)} />
+            <Button
+              titleSize={getSize(SizeType.small_4x)}
+              height={hp(6.3)}
+              width={'100%'}
+              title={'Chat'}
+              variant={ButtonVariant.defaultBackground}
+              onPress={() => (navigation as any).navigate(Screens.ChatScreen, {
+                roomId: '',
+                otherUserId: appointmentDetails?.schedule.client_userid,
+                otherUser: {
+                  id: appointmentDetails?.schedule.client_userid,
+                  name: appointmentDetails?.schedule.client_name,
+                  profilePhoto: appointmentDetails?.schedule?.client_photo || '',
+                }
+              })}
+              isButtonDisabled={false}
+              isButtonLoading={false}
+            />
+            <BlankSpace height={hp(1)} />
+            <Button
+              titleSize={getSize(SizeType.small_4x)}
+              height={hp(6.3)}
+              width={'100%'}
+              title={'Cancel'}
+              variant={ButtonVariant.grayBackground1}
+              onPress={() => {
+                setShowRejectModal({
+                  status: true, body: {
+                    start_date: appointmentDetails?.schedule?.schedule_days[0]?.date,
+                    end_date: appointmentDetails?.schedule?.schedule_days[0]?.date,
+                    schedule_days: convertToScheduleDaysMap(appointmentDetails?.schedule?.schedule_days),
+                    schedule_status: 'Reject',
+                  }, schedule_id: appointmentId
+                })
+              }}
+              isButtonDisabled={false}
+            />
+          </View>
         </View>
-      </View>
-    </ScrollView>
-    
-    <RejectScheduleModal
+      </ScrollView>
+
+      <RejectScheduleModal
         isLoading={isAcceptingOrRejecting}
         visible={showRejectModal?.status ?? false}
         onClose={() => {
@@ -455,7 +511,7 @@ const PatientDetails = () => {
               dispatch(rejectNewAppointment(showRejectModal.schedule_id));
               dispatch(rejectUpcomingAppointment(showRejectModal.schedule_id));
               dispatch(rejectOpenAppointment(showRejectModal.schedule_id));
-              
+
               setShowRejectModal({ status: false, body: {}, schedule_id: '' });
               navigation.reset({
                 index: 0,
@@ -542,7 +598,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       borderRadius: 12,
       flexDirection: 'row',
       padding: 15,
-      marginBottom:5
+      marginBottom: 5
     },
     dateRow: {
       flexDirection: 'row',

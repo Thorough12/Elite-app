@@ -36,19 +36,24 @@ import { filterNewAppointment, filterOpenAppointment, rejectNewAppointment, reje
 import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import RejectScheduleModal from './RejectScheduleModal';
 import { Certificate } from '../../../../Types/CaregiverType';
+import { UserType } from '../../../../Types/AuthTypes';
+import ClockOutModal from './ClockOutModal';
 
 export const HomeScreen = () => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
-  const userDetails = useAppSelector((state) => state.AuthSlice.USER);
 
+
+  const userDetails: UserType = useAppSelector((state) => state.AuthSlice.USER);
   const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
   const pendingAppointment = useAppSelector((state) => state.AppointmentSlice.NEW_APPOINTMENT);
   const upcomingAppointment = useAppSelector((state) => state.AppointmentSlice.UPCOMING_APPOINTMENT);
   const certificates = useAppSelector((state) => state.AuthSlice.CERTIFICATES);
   const openAppointment = useAppSelector((state) => state.AppointmentSlice.OPEN_APPOINTMENT);
+
+
 
   const { schedules: upComingAppointmentSchedule, pagination: paginationForUpcomingAppointment } = upcomingAppointment
   const { schedules: pendingAppointmentSchedule, pagination: paginationForPendingAppointment } = pendingAppointment
@@ -60,9 +65,17 @@ export const HomeScreen = () => {
   const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
   const { getMyCertificates, certificateLoding } = useGetMyCertificates(access_token);
   const { fetchOpenAppointments, isFetchingOpenAppointments } = useOpenAppointments(access_token);
+  const { fetchOngoingAppointments, isFetchingOngoingAppointments } = useOngoingAppointments(access_token)
 
 
-  const [modalVisible, setModalVisible] = useState(false);
+  const [modalVisible, setModalVisible] = useState({
+    status: false,
+    body: {
+      lat: 0.0,
+      lon: 0.0,
+      schedule_id: ""
+    }, attendence_id: ""
+  });
   const [showConfirmModal, setShowConfirmModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [showRejectModal, setShowRejectModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
@@ -173,7 +186,8 @@ export const HomeScreen = () => {
     console.log('call the useEffect');
     fetchPendingAppointments({ page: 1, limit: 5 });
     fetchUpcomingAppointments({ page: 1, limit: 5 });
-    fetchOpenAppointments({page:1,limit:5});
+    fetchOpenAppointments({ page: 1, limit: 5 });
+    fetchOngoingAppointments({ page: 1, limit: 5 });
     getMyCertificates()
   }, []);
 
@@ -185,6 +199,8 @@ export const HomeScreen = () => {
       await Promise.all([
         fetchPendingAppointments({ page: 1, limit: 5 }),
         fetchUpcomingAppointments({ page: 1, limit: 5 }),
+        fetchOpenAppointments({ page: 1, limit: 5 }),
+        fetchOngoingAppointments({ page: 1, limit: 5 }),
         getMyCertificates()
       ]);
     } catch (err) {
@@ -195,16 +211,15 @@ export const HomeScreen = () => {
 
   //Pull to refresh end
   useEffect(() => {
-    if (isRefreshing && !isFetchingPendingAppointments && !isFetchingUpcomingAppointments) {
+    if (isRefreshing && !isFetchingPendingAppointments && !isFetchingUpcomingAppointments && !isFetchingOngoingAppointments && !isFetchingOpenAppointments) {
       setIsRefreshing(false);
     }
-  }, [isFetchingPendingAppointments, isFetchingUpcomingAppointments, isRefreshing]);
+  }, [isFetchingPendingAppointments, isFetchingUpcomingAppointments, isRefreshing, isFetchingOngoingAppointments, isFetchingOpenAppointments]);
 
 
   return (
     <View style={{ flex: 1 }}>
       <Defaultbackground>
-        {/* <BlankSpace height={Platform.OS === 'ios' ? hp(3.5) : hp(0)} /> */}
         {renderHeader()}
         <BlankSpace height={hp(2)} />
         <ScrollView
@@ -215,10 +230,12 @@ export const HomeScreen = () => {
           }
         >
           <View style={{ width: wp(90) }}>
-            <ClockInCard
-              showClockModal={modalVisible}
-              setShowClockModal={setModalVisible}
-            />
+            {userDetails?.attendance?.is_logged_in &&
+              <ClockInCard
+                item={userDetails?.attendance}
+                showClockModal={modalVisible.status}
+                setShowClockModal={setModalVisible}
+              />}
             <BlankSpace height={hp(3)} />
 
             <CategoryHeader
@@ -230,7 +247,7 @@ export const HomeScreen = () => {
                   data={openAppointmentSchedule?.slice(0, 4)}
                   renderItem={({ item }: { item: Schedule }) => (
                     <AppointmentCard
-                    hideWaiting
+                      hideWaiting
                       onPress={() => {
                         dispatch(setAppointmentId(item.id))
                         navigation.navigate(Screens.PatientDetails)
@@ -247,7 +264,7 @@ export const HomeScreen = () => {
                 />
               }
               onPressViewAll={() =>
-                navigation.navigate(Screens.NewAssignedShiftScreen)
+                navigation.navigate(Screens.OpenShiftScreen)
               }
             />
 
@@ -341,7 +358,7 @@ export const HomeScreen = () => {
       </Defaultbackground>
 
       <ConfirmScheduleModal
-       isLoading={isAcceptingOrRejecting}
+        isLoading={isAcceptingOrRejecting}
         visible={showConfirmModal?.status ?? false}
         onClose={() => setShowConfirmModal({ status: false, body: {}, schedule_id: '' })}
         onConfirm={() => {
@@ -351,12 +368,12 @@ export const HomeScreen = () => {
               body: showConfirmModal.body,
             }).then((res) => {
               colorLog.green(res);
-            
+
               dispatch(filterNewAppointment(showConfirmModal.schedule_id));
               dispatch(filterOpenAppointment(showConfirmModal.schedule_id));
 
               setShowConfirmModal({ status: false, body: {}, schedule_id: '' });
-              
+
             }).catch((err) => {
               colorLog.red(err);
             });
@@ -379,7 +396,7 @@ export const HomeScreen = () => {
               body: { ...showRejectModal.body, reason: reason },
             }).then((res) => {
               colorLog.green(res);
-              
+
               dispatch(rejectNewAppointment(showRejectModal.schedule_id));
               dispatch(rejectUpcomingAppointment(showRejectModal.schedule_id));
               dispatch(rejectOpenAppointment(showRejectModal.schedule_id));
@@ -392,40 +409,44 @@ export const HomeScreen = () => {
         }}
       />
 
-      <RBSheetWrapper
-        height={hp(30)}
-        visible={modalVisible}
-        onClose={() => setModalVisible(false)}>
-        <View>
-          <CustomText
-            text={'Enter Verification Code'}
-            fontFamily={FontsVariant.FigtreeSemiBold}
-            fontSize={textSize.medium_3x}
-            color={'black'}
-            style={{ textAlign: 'center', marginTop: hp(2) }}
-          />
-          <BlankSpace height={hp(4)} />
-          <CustomText
-            text={'Verification code'}
-            fontFamily={FontsVariant.FigtreeSemiBold}
-            fontSize={textSize.small_4x}
-            color={Colors.secondary_003}
-            style={{ textAlign: 'center' }}
-          />
-          <BlankSpace height={hp(1)} />
-          {renderTPINInput(true)}
-          <BlankSpace height={hp(3)} />
-          <Button
-            title={'Verify'}
-            width={wp(90)}
-            height={hp(6.9)}
-            variant={ButtonVariant.defaultBackground}
-            onPress={() => setModalVisible(false)}
-            titleSize={useSize().getSize(SizeType.small_4x)}
-            style={{ alignSelf: 'center' }}
-          />
-        </View>
-      </RBSheetWrapper>
+
+
+      <ClockOutModal
+        isLoading={isAcceptingOrRejecting}
+        visible={modalVisible?.status ?? false}
+        onClose={() => setModalVisible({ status: false, body: {
+          lat: 0,
+          lon: 0,
+          schedule_id: ''
+        }, attendence_id: '' })}
+        onConfirm={() => {
+          if (modalVisible && modalVisible.attendence_id && modalVisible.body) {
+
+            console.log('modalVisible',modalVisible)
+            // scheduleAcceptOrReject({
+            //   scheduleId: showConfirmModal.schedule_id,
+            //   body: showConfirmModal.body,
+            // }).then((res) => {
+            //   colorLog.green(res);
+
+            //   dispatch(filterNewAppointment(showConfirmModal.schedule_id));
+            //   dispatch(filterOpenAppointment(showConfirmModal.schedule_id));
+
+            //   setModalVisible({ status: false, body: {
+            //     lat: 0,
+            //     lon: 0,
+            //     schedule_id: ''
+            //   }, attendence_id: '' });
+
+            // }).catch((err) => {
+            //   colorLog.red(err);
+            // });
+          }
+
+        }}
+      />
+
+
     </View>
   );
 };

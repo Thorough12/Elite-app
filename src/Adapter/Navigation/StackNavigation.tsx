@@ -32,7 +32,6 @@ import UpcomingShiftScreen from '../../View/Screens/Caregiver /Home/UpcomingShif
 import CaregiverEmergencyScreen from '../../View/Screens/Caregiver /Emergency/CaregiverEmergencyScreen';
 import CaregiverAboutDetails from '../../View/Screens/Home/CaregiverAboutDetails';
 import Help from '../../View/Screens/Home/Help';
-import CareGiverNotification from '../../View/Screens/Caregiver /Notification/CareGiverNotification';
 import EvvDetailsScreen from '../../View/Screens/Caregiver /EVV/EvvDetailsScreen';
 import CareGiverAssesment from '../../View/Screens/Caregiver /Assesment/CareGiverAssesment';
 import VoiceNote from '../../View/Screens/Caregiver /CareGiverHistory/VoiceNote';

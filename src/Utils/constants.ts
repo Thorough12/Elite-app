@@ -72,6 +72,9 @@ export const END_POINTS = {
   //Emergency
   EMERGENCY_BOOKING:'/agency/add-emergency-schedule',
 
+  //CheckIn
+  CHECK_IN:'/agency/schedule/check-in'
+
 };
 
 
