@@ -14,6 +14,7 @@ import RBSheetWrapper from '../../../Adapter/BottomSheet/RBSheetWraper';
 import { produce } from 'immer';
 import { useApiCheckinTimer } from '../../../Utils/useCheckInOutTimer';
 import { handleGetLocation } from '../../../Utils/utilsMethods';
+import moment from 'moment';
 
 type ClockInCardProps = {
   showClockModal: boolean;
@@ -72,7 +73,7 @@ const ClockInCard = ({ showClockModal, setShowClockModal, item }: ClockInCardPro
       {/* Body Content */}
       <View style={styles.bodyContent}>
         <CustomText
-          text="08 January, 2025"
+          text={moment().format('Do MMM, YYYY')}
           fontSize={textSize.small_4x}
           fontFamily={FontsVariant.FigtreeMedium}
           color={Colors.secondary_001}

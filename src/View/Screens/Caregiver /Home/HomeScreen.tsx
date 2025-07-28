@@ -38,6 +38,8 @@ import RejectScheduleModal from './RejectScheduleModal';
 import { Certificate } from '../../../../Types/CaregiverType';
 import { UserType } from '../../../../Types/AuthTypes';
 import ClockOutModal from './ClockOutModal';
+import { useToClockOut } from '../../../../Utils/apiCheckInAndOut';
+import { updateUserDetails } from '../../../../Model/Auth/authSlice';
 
 export const HomeScreen = () => {
   const { wp, hp } = useResponsive();
@@ -50,6 +52,7 @@ export const HomeScreen = () => {
   const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
   const pendingAppointment = useAppSelector((state) => state.AppointmentSlice.NEW_APPOINTMENT);
   const upcomingAppointment = useAppSelector((state) => state.AppointmentSlice.UPCOMING_APPOINTMENT);
+  const ongoingAppointment = useAppSelector((state) => state.AppointmentSlice.ONGOING_APPOINTMENT);
   const certificates = useAppSelector((state) => state.AuthSlice.CERTIFICATES);
   const openAppointment = useAppSelector((state) => state.AppointmentSlice.OPEN_APPOINTMENT);
 
@@ -58,6 +61,7 @@ export const HomeScreen = () => {
   const { schedules: upComingAppointmentSchedule, pagination: paginationForUpcomingAppointment } = upcomingAppointment
   const { schedules: pendingAppointmentSchedule, pagination: paginationForPendingAppointment } = pendingAppointment
   const { schedules: openAppointmentSchedule, pagination: paginationForOpenAppointment } = openAppointment
+  const { schedules: ongoingAppointmentSchedule, pagination: paginationForOngoingAppointment } = ongoingAppointment
 
 
   const { fetchPendingAppointments, isFetchingPendingAppointments } = usePendingAppointments(access_token);
@@ -65,7 +69,8 @@ export const HomeScreen = () => {
   const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
   const { getMyCertificates, certificateLoding } = useGetMyCertificates(access_token);
   const { fetchOpenAppointments, isFetchingOpenAppointments } = useOpenAppointments(access_token);
-  const { fetchOngoingAppointments, isFetchingOngoingAppointments } = useOngoingAppointments(access_token)
+  const { fetchOngoingAppointments, isFetchingOngoingAppointments } = useOngoingAppointments(access_token);
+  const { doCheckOut, isDoCheckOut } = useToClockOut(access_token, userDetails?.attendance?.checkin_id);
 
 
   const [modalVisible, setModalVisible] = useState({
@@ -80,96 +85,6 @@ export const HomeScreen = () => {
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [showRejectModal, setShowRejectModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
 
-  const TPIN_INPUTSIZE = 4;
-
-  const [tpin, setTpin] = useState<string[]>(Array(TPIN_INPUTSIZE).fill(''));
-  const [confirmTpin, setConfirmTpin] = useState<string[]>(
-    Array(TPIN_INPUTSIZE).fill(''),
-  );
-
-  const [inputRefs, setInputRefs] = useState(
-    Array(TPIN_INPUTSIZE * 2)
-      .fill('')
-      .map(() => createRef<TextInput>()),
-  );
-
-  const renderTPINInput = (isRetype: boolean) => {
-    const input_JSX: JSX.Element[] = [];
-
-    let curr_index = 0;
-    let max_limit: number = TPIN_INPUTSIZE;
-
-    //if retype tpin continue than
-    if (isRetype) {
-      curr_index = TPIN_INPUTSIZE;
-      max_limit = TPIN_INPUTSIZE * 2;
-    }
-
-    for (let i = curr_index; i < max_limit; i++) {
-      input_JSX.push(
-        <TextInput
-          // caretHidden={true}
-          ref={inputRefs[i]}
-          key={i}
-          maxLength={1}
-          value={!isRetype ? tpin[i] : confirmTpin[i - TPIN_INPUTSIZE]}
-          keyboardType="numeric"
-          placeholder="0"
-          textAlign="center"
-          multiline={true}
-          placeholderTextColor={Colors.secondary_004}
-          style={{
-            width: wp(13.2),
-            height: wp(13),
-            borderWidth: wp(0.2),
-            // borderBottomWidth: wp(0.5),
-            borderColor: '#D2CEDA',
-            borderRadius: wp(4),
-            backgroundColor: Colors.secondary_001,
-            color: Colors.secondary_002,
-            textAlign: 'center',
-            fontSize: textSize.medium_1x,
-            fontFamily: FontsVariant.FigtreeRegular,
-            marginLeft: i === 4 ? 0 : wp(2),
-          }}
-          onKeyPress={({ nativeEvent: { key } }) => {
-            // update tpin
-            !isRetype
-              ? setTpin(
-                produce(draft => {
-                  draft[i] = key === 'Backspace' ? '' : key;
-                  return draft;
-                }),
-              )
-              : setConfirmTpin(
-                produce(draft => {
-                  draft[i - TPIN_INPUTSIZE] = key === 'Backspace' ? '' : key;
-                  return draft;
-                }),
-              );
-
-            //change focus of tpin
-            if (key === 'Backspace') {
-              inputRefs[i - 1]?.current?.focus();
-            } else {
-              inputRefs[i + 1]?.current?.focus();
-            }
-          }}
-        />,
-      );
-    }
-    return (
-      <View
-        style={{
-          width: wp(60),
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignSelf: 'center',
-        }}>
-        {input_JSX}
-      </View>
-    );
-  };
 
   const renderHeader = () => (
     <DashboardHeader
@@ -236,103 +151,135 @@ export const HomeScreen = () => {
                 showClockModal={modalVisible.status}
                 setShowClockModal={setModalVisible}
               />}
-            <BlankSpace height={hp(3)} />
 
-            <CategoryHeader
-              hideViewAllBtn={openAppointmentSchedule?.length <= 4}
-              headText={'Open Shift'}
-              renderComponent={
-                <Carousel
-                  loading={!isRefreshing && isFetchingOpenAppointments}
-                  data={openAppointmentSchedule?.slice(0, 4)}
-                  renderItem={({ item }: { item: Schedule }) => (
-                    <AppointmentCard
-                      hideWaiting
-                      onPress={() => {
-                        dispatch(setAppointmentId(item.id))
-                        navigation.navigate(Screens.PatientDetails)
-                      }}
-                      mainContainerStyle={{ marginRight: 15 }}
-                      item={item}
-                      cardWidth={wp(80)}
-                      setShowConfirmModal={(val) => setShowConfirmModal(val)}
-                      setShowRejectModal={(val) => setShowRejectModal(val)}
-                    />
-                  )}
-                  itemWidth={wp(80)}
-                  space={60}
-                />
-              }
-              onPressViewAll={() =>
-                navigation.navigate(Screens.OpenShiftScreen)
-              }
-            />
 
-            <BlankSpace height={hp(3)} />
-            <CategoryHeader
-              hideViewAllBtn={pendingAppointmentSchedule?.length <= 4}
-              headText={'New Assigned Shift'}
-              renderComponent={
-                <Carousel
-                  loading={!isRefreshing && isFetchingPendingAppointments}
-                  data={pendingAppointmentSchedule?.slice(0, 4)}
-                  renderItem={({ item }: { item: Schedule }) => (
-                    <AppointmentCard
-                      onPress={() => {
-                        dispatch(setAppointmentId(item.id))
-                        navigation.navigate(Screens.PatientDetails)
-                      }}
-                      mainContainerStyle={{ marginRight: 15 }}
-                      item={item}
-                      cardWidth={wp(80)}
-                      setShowConfirmModal={(val) => setShowConfirmModal(val)}
-                      setShowRejectModal={(val) => setShowRejectModal(val)}
+            {openAppointmentSchedule?.length > 0 &&
+              <>
+                <BlankSpace height={hp(3)} />
+                <CategoryHeader
+                  hideViewAllBtn={openAppointmentSchedule?.length <= 4}
+                  headText={'Open Shift'}
+                  renderComponent={
+                    <Carousel
+                      loading={!isRefreshing && isFetchingOpenAppointments}
+                      data={openAppointmentSchedule?.slice(0, 4)}
+                      renderItem={({ item }: { item: Schedule }) => (
+                        <AppointmentCard
+                          hideWaiting
+                          onPress={() => {
+                            dispatch(setAppointmentId(item.id))
+                            navigation.navigate(Screens.PatientDetails)
+                          }}
+                          mainContainerStyle={{ marginRight: 15 }}
+                          item={item}
+                          cardWidth={wp(80)}
+                          setShowConfirmModal={(val) => setShowConfirmModal(val)}
+                          setShowRejectModal={(val) => setShowRejectModal(val)}
+                        />
+                      )}
+                      itemWidth={wp(80)}
+                      space={60}
                     />
-                  )}
-                  itemWidth={wp(80)}
-                  space={60}
+                  }
+                  onPressViewAll={() =>
+                    navigation.navigate(Screens.OpenShiftScreen)
+                  }
                 />
-              }
-              onPressViewAll={() =>
-                navigation.navigate(Screens.NewAssignedShiftScreen)
-              }
-            />
-            <BlankSpace height={hp(3)} />
-            <CustomText
-              text={'Current Shift'}
-              fontSize={textSize.small_5x}
-              fontFamily={FontsVariant.FigtreeMedium}
-              color={Colors.secondary_014}
-            />
-            <BlankSpace height={hp(2)} />
-            <CurrentShiftCard />
-            <BlankSpace height={hp(3)} />
-            <CategoryHeader
-              hideViewAllBtn={upComingAppointmentSchedule?.length <= 4}
-              headText={'Upcoming Shifts'}
-              renderComponent={
-                <Carousel
-                  loading={!isRefreshing && isFetchingUpcomingAppointments}
-                  data={upComingAppointmentSchedule?.slice(0, 4)}
-                  renderItem={({ item }: { item: any }) => (
-                    <UpcomingSiftCard
-                      onPress={() => {
-                        dispatch(setAppointmentId(item.id))
-                        navigation.navigate(Screens.PatientDetails)
-                      }}
-                      mainContainerStyle={{ marginRight: 15 }}
-                      item={item}
-                      cardWidth={wp(80)}
-                      setShowCancelModal={(val) => setShowRejectModal(val)}
-                    />
-                  )}
-                  itemWidth={wp(80)}
-                />
-              }
-              onPressViewAll={() =>
-                navigation.navigate(Screens.UpcomingShiftScreen)
-              }
-            />
+
+              </>}
+
+
+            {pendingAppointmentSchedule?.length > 0 && <>
+              <BlankSpace height={hp(3)} />
+              <CategoryHeader
+                hideViewAllBtn={pendingAppointmentSchedule?.length <= 4}
+                headText={'New Assigned Shift'}
+                renderComponent={
+                  <Carousel
+                    loading={!isRefreshing && isFetchingPendingAppointments}
+                    data={pendingAppointmentSchedule?.slice(0, 4)}
+                    renderItem={({ item }: { item: Schedule }) => (
+                      <AppointmentCard
+                        onPress={() => {
+                          dispatch(setAppointmentId(item.id))
+                          navigation.navigate(Screens.PatientDetails)
+                        }}
+                        mainContainerStyle={{ marginRight: 15 }}
+                        item={item}
+                        cardWidth={wp(80)}
+                        setShowConfirmModal={(val) => setShowConfirmModal(val)}
+                        setShowRejectModal={(val) => setShowRejectModal(val)}
+                      />
+                    )}
+                    itemWidth={wp(80)}
+                    space={60}
+                  />
+                }
+                onPressViewAll={() =>
+                  navigation.navigate(Screens.NewAssignedShiftScreen)
+                }
+              />
+            </>}
+
+
+            {ongoingAppointmentSchedule?.length > 0 && <>
+
+              <BlankSpace height={hp(3)} />
+              <CategoryHeader
+                hideViewAllBtn={ongoingAppointmentSchedule?.length <= 4}
+                headText={'Current Shift'}
+                renderComponent={
+                  <Carousel
+                    loading={!isRefreshing && isFetchingOngoingAppointments}
+                    data={ongoingAppointmentSchedule?.slice(0, 4)}
+                    renderItem={({ item }: { item: any }) => (
+                      <CurrentShiftCard item={item} onPress={()=>{
+                        dispatch(setAppointmentId(item.id));
+                        navigation.navigate(Screens.AppointmentDetails)
+                      }}/>
+                    )}
+                    itemWidth={wp(80)}
+                  />
+                }
+                onPressViewAll={() =>
+                  navigation.navigate(Screens.UpcomingShiftScreen)
+                }
+              />
+
+            </>}
+
+            {upComingAppointmentSchedule?.length > 0 && <>
+
+              <BlankSpace height={hp(3)} />
+              <CategoryHeader
+                hideViewAllBtn={upComingAppointmentSchedule?.length <= 4}
+                headText={'Upcoming Shifts'}
+                renderComponent={
+                  <Carousel
+                    loading={!isRefreshing && isFetchingUpcomingAppointments}
+                    data={upComingAppointmentSchedule?.slice(0, 4)}
+                    renderItem={({ item }: { item: any }) => (
+                      <UpcomingSiftCard
+                        onPress={() => {
+                          dispatch(setAppointmentId(item.id))
+                          navigation.navigate(Screens.PatientDetails)
+                        }}
+                        mainContainerStyle={{ marginRight: 15 }}
+                        item={item}
+                        cardWidth={wp(80)}
+                        setShowCancelModal={(val) => setShowRejectModal(val)}
+                      />
+                    )}
+                    itemWidth={wp(80)}
+                  />
+                }
+                onPressViewAll={() =>
+                  navigation.navigate(Screens.UpcomingShiftScreen)
+                }
+              />
+
+            </>}
+
 
             {
               certificates.length > 0 && (
@@ -409,38 +356,50 @@ export const HomeScreen = () => {
         }}
       />
 
-
-
       <ClockOutModal
-        isLoading={isAcceptingOrRejecting}
+        isLoading={isDoCheckOut}
         visible={modalVisible?.status ?? false}
-        onClose={() => setModalVisible({ status: false, body: {
-          lat: 0,
-          lon: 0,
-          schedule_id: ''
-        }, attendence_id: '' })}
+        onClose={() => setModalVisible({
+          status: false, body: {
+            lat: 0,
+            lon: 0,
+            schedule_id: ''
+          }, attendence_id: ''
+        })}
         onConfirm={() => {
           if (modalVisible && modalVisible.attendence_id && modalVisible.body) {
 
-            console.log('modalVisible',modalVisible)
-            // scheduleAcceptOrReject({
-            //   scheduleId: showConfirmModal.schedule_id,
-            //   body: showConfirmModal.body,
-            // }).then((res) => {
-            //   colorLog.green(res);
+            console.log('modalVisible', modalVisible)
+            doCheckOut({
+              body: modalVisible.body,
+            }).then((res) => {
+              colorLog.green(res);
 
-            //   dispatch(filterNewAppointment(showConfirmModal.schedule_id));
-            //   dispatch(filterOpenAppointment(showConfirmModal.schedule_id));
+              dispatch(updateUserDetails({
+                attendance: {
+                  ...userDetails?.attendance,
+                  is_logged_in: false,
+                }
+              }))
 
-            //   setModalVisible({ status: false, body: {
-            //     lat: 0,
-            //     lon: 0,
-            //     schedule_id: ''
-            //   }, attendence_id: '' });
+              setModalVisible({
+                status: false, body: {
+                  lat: 0,
+                  lon: 0,
+                  schedule_id: ''
+                }, attendence_id: ''
+              });
 
-            // }).catch((err) => {
-            //   colorLog.red(err);
-            // });
+            }).catch((err) => {
+              setModalVisible({
+                status: false, body: {
+                  lat: 0,
+                  lon: 0,
+                  schedule_id: ''
+                }, attendence_id: ''
+              });
+              colorLog.red(err);
+            });
           }
 
         }}

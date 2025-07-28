@@ -6562,6 +6562,11 @@ react-is@^19.1.0:
   resolved "https://registry.npmjs.org/react-is/-/react-is-19.1.0.tgz"
   integrity sha512-Oe56aUPnkHyyDxxkvqtd7KkdQP5uIUfHxd5XTb3wE9d/kRnZLmKbDB0GWk919tdQ+mxxPtG6EAs6RMT6i1qtHg==
 
+react-native-audio-recorder-player@^4.2.1:
+  version "4.2.1"
+  resolved "https://registry.yarnpkg.com/react-native-audio-recorder-player/-/react-native-audio-recorder-player-4.2.1.tgz#c6ddb373695227aef03e5d1ca093bb2e51f4fde4"
+  integrity sha512-bNMw3yJqcikhEAdHKP3czSVHRF9fuebs+nxLt4F35MKwG5cMT8COM/NrhHJSSKoFGsdvtfAyAIbyras8ujY1AA==
+
 react-native-create-thumbnail@^2.1.1:
   version "2.1.1"
   resolved "https://registry.npmjs.org/react-native-create-thumbnail/-/react-native-create-thumbnail-2.1.1.tgz"
@@ -6614,6 +6619,11 @@ react-native-modal-datetime-picker@^18.0.0:
   integrity sha512-0jdvhhraZQlRACwr7pM6vmZ2kxgzJ4CpnmV6J3TVA6MrXMXK6Zo/upRBKkRp0+fTOiKuNblzesA2U59rYo6SGA==
   dependencies:
     prop-types "^15.7.2"
+
+react-native-nitro-modules@^0.27.1:
+  version "0.27.1"
+  resolved "https://registry.yarnpkg.com/react-native-nitro-modules/-/react-native-nitro-modules-0.27.1.tgz#e8f04fba941c405804ece85fb29554b8653ff74c"
+  integrity sha512-Hc+5fKHbnh9XI+VZ+V6BVPb8h45r/UQZAvXDdb51N1JnsR1hXZlEFfZIAeOpl7s175L6+8qv0ssRxN1jFRsAaA==
 
 react-native-paper@^5.14.5:
   version "5.14.5"

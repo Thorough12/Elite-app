@@ -38,6 +38,8 @@ export interface CarePlan {
   service_name: string;
   service_logo: string;
   user: string;
+  is_completed:boolean
+  careplan_name:string
 }
 
 

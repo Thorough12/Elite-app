@@ -12,8 +12,11 @@ import {SizeType, useSize} from '../../../Utils/useSize';
 import {textSize} from '../../../Utils/textSize';
 import {FontsVariant} from '../../../Utils/fontsVariant';
 import {Button, ButtonVariant} from '../Button';
+import { Schedule } from '../../../Types/AppointmentSchedule';
+import { images } from '../../../Utils/ImagePath';
+import { formatDate, formatToAmPm } from '../../../Utils/utilsMethods';
 
-const CurrentShiftCard = () => {
+const CurrentShiftCard = ({item,onPress}:{item: Schedule,onPress:()=>void}) => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
@@ -33,7 +36,7 @@ const CurrentShiftCard = () => {
         />
         <BlankSpace width={wp(4)} />
         <CustomText
-          text="Denim Zain"
+          text={item?.client_name || ''}
           fontSize={textSize.small_4x}
           fontFamily={FontsVariant.FigtreeMedium}
           color={Colors.secondary_001}
@@ -42,14 +45,14 @@ const CurrentShiftCard = () => {
       <BlankSpace height={hp(1)} />
       <View style={styles.locationRow}>
         <CustomImage
-          source={require('../../../Assets/Images/map-pin-fill.png')}
+          source={images.whitelocation}
           height={wp(5)}
           width={wp(5)}
           resizeMode="contain"
         />
         <BlankSpace width={wp(2)} />
         <CustomText
-          text="Indore, Madhya pradesh"
+          text={item?.address ?? ''}
           fontSize={textSize.small_3x}
           fontFamily={FontsVariant.FigtreeRegular}
           color={Colors.secondary_001}
@@ -75,7 +78,7 @@ const CurrentShiftCard = () => {
             />
             <BlankSpace width={wp(2)} />
             <CustomText
-              text="23/03/2025"
+              text={formatDate(item?.start_date)}
               fontSize={textSize.small_3x}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_001}
@@ -85,15 +88,17 @@ const CurrentShiftCard = () => {
         <View
           style={{
             flex: 0.6,
-            justifyContent: 'flex-end',
+            justifyContent: 'center',
             alignItems: 'center',
-            marginBottom: 5,
+            paddingHorizontal:5,
+            marginTop: hp(2.5),
+            // backgroundColor:'red'
           }}>
-          <View style={{backgroundColor: 'white', height: 1, width: 15}} />
+          <View style={{backgroundColor: 'white', height: 1, width: 15,}} />
         </View>
         <View style={{flex: 1}}>
           <CustomText
-            text="Start Treatment"
+            text="End Treatment"
             fontSize={textSize.small_2x}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_001}
@@ -108,7 +113,7 @@ const CurrentShiftCard = () => {
             />
             <BlankSpace width={wp(2)} />
             <CustomText
-              text="23/03/2025"
+                text={formatDate(item?.end_date)}
               fontSize={textSize.small_4x}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_001}
@@ -125,7 +130,7 @@ const CurrentShiftCard = () => {
         width={'100%'}
         title="View Details"
         variant={ButtonVariant.whiteBackground}
-        onPress={() => {}}
+        onPress={onPress}
       />
     </LinearGradient>
   );
@@ -138,9 +143,10 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
     cardContainer: {
       backgroundColor: Colors.secondary_028,
       // height: hp(30),
-      width: '100%',
+      // width: '100%',
       borderRadius: 25,
       padding: 18,
+      minWidth:wp(80)
     },
 
     profileRow: {

@@ -55,7 +55,7 @@ const CarePlans = ({disable = false, plans}: {disable?: boolean, plans?: CarePla
             <TouchableOpacity style={styles.cardItem}>
               {!disable && (
                 <RoundCheckBox
-                  selected={true}
+                  selected={item?.is_completed}
                   onPress={() => {}}
                   style={styles.checkBox}
                 />
@@ -64,7 +64,7 @@ const CarePlans = ({disable = false, plans}: {disable?: boolean, plans?: CarePla
                 {disable && <View style={styles.dot} />}
                 <View>
                   <CustomText
-                    text={item.care_plan}
+                    text={item.careplan_name}
                     fontFamily={FontsVariant.FigtreeRegular}
                     fontSize={textSize.small_2x}
                     color={Colors.secondary_006}

@@ -40,3 +40,33 @@ export const useToClockIn = (accessToken: string) => {
   
     return { doCheckIn, isDoCheckIn};
   };
+
+
+  export const useToClockOut = (accessToken: string,attendenceId:string) => {
+    const {
+        mutateAsync: doCheckOut,
+        isPending: isDoCheckOut,
+      } = useMutation({
+        mutationKey: [`${END_POINTS.CHECK_OUT}${attendenceId}`],
+        mutationFn: async ({ body }: { body: any }): Promise<FormResponse> => {
+          return await apiServices.postCall(
+            `${END_POINTS.CHECK_OUT}${attendenceId}`,
+            body,
+            {},
+            {
+              Authorization: `Bearer ${accessToken}`,
+            }
+          );
+        },
+        onSuccess: (data: FormResponse) => {
+          colorLog.green(data?.data);
+          ToastMessage.TOAST_LONG_BOTTOM('Clock Out')
+        },
+        onError: (error: errorTypes) => {
+          console.error('Clock out failed', error);
+          ErrorMethods.errorHandler(error);
+        },
+      });
+  
+    return { doCheckOut, isDoCheckOut};
+  };

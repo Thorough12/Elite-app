@@ -49,6 +49,7 @@ import { RescheduleRequest } from '../../../../Types/Schedule';
 import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 import { useToClockIn } from '../../../../Utils/apiCheckInAndOut';
 import { updateUserDetails } from '../../../../Model/Auth/authSlice';
+import { UserType } from '../../../../Types/AuthTypes';
 
 const PatientDetails = () => {
   const { hp, wp } = useResponsive();
@@ -62,6 +63,8 @@ const PatientDetails = () => {
   const appointmentDetails = useAppSelector((state) => state.AppointmentSlice.APPOINTMENT_DETAILS);
   const appointmentId = useAppSelector((state) => state.AppointmentSlice.APPOINTMENT_ID);
   const access_token = useAppSelector((state) => state.AuthSlice.access_token);
+  const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
+
 
   const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
   const { doCheckIn, isDoCheckIn } = useToClockIn(access_token);
@@ -337,9 +340,9 @@ const PatientDetails = () => {
               </View>
             )}
 
-            <BlankSpace height={hp(1)}/>
+            <BlankSpace height={hp(1)} />
 
-            {(appointmentDetails?.schedule?.status === ScheduleStatus?.ACCEPT && appointmentDetails?.schedule?.is_schedule_today) && <Button
+            {(appointmentDetails?.schedule?.status === ScheduleStatus?.ACCEPT && appointmentDetails?.schedule?.is_schedule_today && !userDetails?.attendance?.is_logged_in) && <Button
               titleSize={getSize(SizeType.small_4x)}
               height={hp(6.3)}
               width={'100%'}
@@ -352,28 +355,28 @@ const PatientDetails = () => {
                   console.log('Sending request with location:', location);
 
                   const body = {
-                    lat:location.lat,
-                    lon:location.lon,
-                    schedule_id:appointmentDetails?.schedule?.id
-                 
+                    lat: location.lat,
+                    lon: location.lon,
+                    schedule_id: appointmentDetails?.schedule?.id
+
                   }
 
-                  console.log('body', body);
-                  doCheckIn({ body }).then((res:any) => {
-                    console.log("Response", res);
+                  // console.log('body', body);
+                  doCheckIn({ body }).then((res: any) => {
+                    // console.log("Response", res);
                     dispatch(rejectUpcomingAppointment(appointmentDetails?.schedule?.id));
                     dispatch(updateUserDetails({
-                      attendance:{
-                        is_logged_in:true,
-                        checkin_id:res.data?.data?.id,
-                        checkin:res.data?.data?.checkin,
-                        schedule_id:appointmentDetails?.schedule?.id
+                      attendance: {
+                        is_logged_in: true,
+                        checkin_id: res.data?.data?.id,
+                        checkin: res.data?.data?.checkin,
+                        schedule_id: appointmentDetails?.schedule?.id
                       }
                     }))
                     navigation.goBack();
-                    
 
-                  }).catch((e)=>{
+
+                  }).catch((e) => {
 
                   });
                 }
