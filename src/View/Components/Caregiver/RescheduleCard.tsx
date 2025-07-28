@@ -24,6 +24,8 @@ import { ErrorMethods } from '../../../Utils/ErrorHandler';
 import { handleGetLocation } from '../../../Utils/utilsMethods';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { useScheduleAcceptOrRejectAPI } from '../../../Utils/apiAppointmentsMethods';
+import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import { rejectNewAppointment, rejectOpenAppointment, rejectUpcomingAppointment } from '../../../Model/Appointment/appointmentSlice';
 
 type RescheduleCardProps = {
     scheduleId: string;
@@ -60,7 +62,6 @@ export const RescheduleCard: React.FC<RescheduleCardProps> = ({ visible, onClose
     const Colors = useColor();
     const { getSize } = useSize();
 
-    // State management
     const [modalVisible, setModalVisible] = useState(false);
     const [startDate, setStartDate] = useState<string>(moment().format('YYYY-MM-DD'));
     const [endDate, setEndDate] = useState<string>(moment().add(1, 'day').format('YYYY-MM-DD'));
@@ -72,6 +73,7 @@ export const RescheduleCard: React.FC<RescheduleCardProps> = ({ visible, onClose
     const [note, setNote] = useState<string>('');
     const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
     const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
+    const dispatch = useAppDispatch();
 
     // Memoized active day data
     const activeDayData = useMemo(() =>
@@ -257,8 +259,9 @@ export const RescheduleCard: React.FC<RescheduleCardProps> = ({ visible, onClose
             body,
         })
             .then((res: any) => {
-                console.log(">>>>>>>>res>>>>>>>>", res)
-                ToastMessage.TOAST_LONG_BOTTOM(res?.message || 'Your request has been sent successfully');
+                dispatch(rejectNewAppointment(scheduleId));
+                dispatch(rejectUpcomingAppointment(scheduleId));
+                dispatch(rejectOpenAppointment(scheduleId));
                 resetFormState();
                 setModalVisible(false);
                 onClose?.();

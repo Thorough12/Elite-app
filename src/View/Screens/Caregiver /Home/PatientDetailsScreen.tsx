@@ -38,7 +38,7 @@ import { ScheduleDay, ScheduleDetailsResponse } from '../../../../Types/Appointm
 import { rejectNewAppointment, rejectOpenAppointment, rejectUpcomingAppointment, setAppointmentDetails } from '../../../../Model/Appointment/appointmentSlice';
 import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import CustomLoader from '../../../Components/CustomLoader';
-import { convertToScheduleDaysMap, formatDate, formatToAmPm, handleGetLocation } from '../../../../Utils/utilsMethods';
+import { convertToScheduleDaysMap, formatDate, formatToAmPm, handleGetLocation, isCaregiver } from '../../../../Utils/utilsMethods';
 import { ProfileDetailsListCard } from '../../../Components/ProfileDetailsListCard';
 import { images } from '../../../../Utils/ImagePath';
 import PatientDetailsSkeleton from '../../../../Model/Skeleton/PatientDetailsSkeleton';
@@ -49,6 +49,7 @@ import { RescheduleRequest } from '../../../../Types/Schedule';
 import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 import { useToClockIn } from '../../../../Utils/apiCheckInAndOut';
 import { updateUserDetails } from '../../../../Model/Auth/authSlice';
+import { UserType } from '../../../../Types/AuthTypes';
 
 const PatientDetails = () => {
   const { hp, wp } = useResponsive();
@@ -68,6 +69,7 @@ const PatientDetails = () => {
 
   const [showRejectModal, setShowRejectModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
 
+  const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
 
 
   console.log('appointmentDetails', appointmentDetails, appointmentDetails.schedule?.status !== ScheduleStatus?.ACCEPT, appointmentDetails.schedule?.status);
@@ -174,16 +176,19 @@ const PatientDetails = () => {
         />
         <View style={styles.imageContainer}>
           <Image
-            source={appointmentDetails?.schedule?.client_photo != '' && appointmentDetails?.schedule?.client_photo != null
+            source={isCaregiver(userDetails?.role) ? (appointmentDetails?.schedule?.client_photo != '' && appointmentDetails?.schedule?.client_photo != null)
               ? { uri: appointmentDetails?.schedule?.client_photo }
-              : images.defultPlaceholder}
+              : images.defultPlaceholder :
+              (appointmentDetails?.schedule?.caregiver_photo != '' && appointmentDetails?.schedule?.caregiver_photo != null)
+                ? { uri: appointmentDetails?.schedule?.caregiver_photo }
+                : images.defultPlaceholder}
             style={styles.patientImage}
           />
           <BlurWrapper
             containerStyle={styles.blurWrapper}
             blurStyle={styles.blurContainer}>
             <CustomText
-              text={appointmentDetails.schedule?.client_name ?? ''}
+              text={isCaregiver(userDetails?.role) ? appointmentDetails.schedule?.client_name ?? '' : appointmentDetails.schedule?.caregiver_name ?? ''}
               fontSize={textSize.medium_3x}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_001}
@@ -337,7 +342,7 @@ const PatientDetails = () => {
               </View>
             )}
 
-            <BlankSpace height={hp(1)}/>
+            <BlankSpace height={hp(1)} />
 
             {(appointmentDetails?.schedule?.status === ScheduleStatus?.ACCEPT && appointmentDetails?.schedule?.is_schedule_today) && <Button
               titleSize={getSize(SizeType.small_4x)}
@@ -352,28 +357,28 @@ const PatientDetails = () => {
                   console.log('Sending request with location:', location);
 
                   const body = {
-                    lat:location.lat,
-                    lon:location.lon,
-                    schedule_id:appointmentDetails?.schedule?.id
-                 
+                    lat: location.lat,
+                    lon: location.lon,
+                    schedule_id: appointmentDetails?.schedule?.id
+
                   }
 
                   console.log('body', body);
-                  doCheckIn({ body }).then((res:any) => {
+                  doCheckIn({ body }).then((res: any) => {
                     console.log("Response", res);
                     dispatch(rejectUpcomingAppointment(appointmentDetails?.schedule?.id));
                     dispatch(updateUserDetails({
-                      attendance:{
-                        is_logged_in:true,
-                        checkin_id:res.data?.data?.id,
-                        checkin:res.data?.data?.checkin,
-                        schedule_id:appointmentDetails?.schedule?.id
+                      attendance: {
+                        is_logged_in: true,
+                        checkin_id: res.data?.data?.id,
+                        checkin: res.data?.data?.checkin,
+                        schedule_id: appointmentDetails?.schedule?.id
                       }
                     }))
                     navigation.goBack();
-                    
 
-                  }).catch((e)=>{
+
+                  }).catch((e) => {
 
                   });
                 }

@@ -1,20 +1,21 @@
 /* eslint-disable react-native/no-inline-styles */
 import {
   Image,
+  Pressable,
   TextInput,
   TouchableOpacity,
   View,
   ViewStyle,
 } from 'react-native';
-import React, {PropsWithChildren, useState} from 'react';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
-import {useColor} from '../../Model/Color/useColor';
-import {CustomText} from './CustomText';
-import {textSize} from '../../Utils/textSize';
-import {FontsVariant} from '../../Utils/fontsVariant';
-import {CustomImage} from './CustomImage';
-import {images} from '../../Utils/ImagePath';
-import {useNavigation} from '@react-navigation/native';
+import React, { PropsWithChildren, useState } from 'react';
+import { useResponsive } from '../../Controller/Styles/useResponsive';
+import { useColor } from '../../Model/Color/useColor';
+import { CustomText } from './CustomText';
+import { textSize } from '../../Utils/textSize';
+import { FontsVariant } from '../../Utils/fontsVariant';
+import { CustomImage } from './CustomImage';
+import { images } from '../../Utils/ImagePath';
+import { useNavigation } from '@react-navigation/native';
 import { BlankSpace } from './BlankSpace';
 
 type CommonHeaderPropType = {
@@ -31,7 +32,7 @@ type CommonHeaderPropType = {
   isSearch?: boolean;
   mainContainerStyle?: ViewStyle;
   onEditPress?: () => void;
-  onChangeText?:(txt:string) => void
+  onChangeText?: (txt: string) => void
   value?: string
 };
 
@@ -47,150 +48,150 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
   onChangeText,
   value = ""
 }) => {
-  const {hp, wp} = useResponsive();
+  const { hp, wp } = useResponsive();
   const Colors = useColor();
-  
+
   const navigation = useNavigation();
 
   return (
     <>
-    <BlankSpace height={hp(3)}/>
-    <View
-      style={[
-        {
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          paddingHorizontal: wp(5),
-          // top: hp(4),
-          width: wp(100),
-         
-        },
-        mainContainerStyle,
-      ]}>
-      {/* Left Section */}
-      <View style={{width: wp(20), alignItems: 'flex-start'}}>
-        {isBack ? (
-          <View
-            style={{
-              borderRadius: wp(50),
-              borderWidth: wp(0.4),
-              height: wp(11),
-              width: wp(11),
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderColor: Colors.secondary_015,
-              backgroundColor: Colors.secondary_007,
-            }}>
-            <CustomImage
-              source={images.backarrow}
-              height={wp(5)}
-              width={wp(5)}
-              resizeMode="contain"
-              onPress={() => navigation.goBack()}
-            />
-          </View>
-        ) : null}
-      </View>
-
-      {/* Center Title */}
-      <View style={{flex: 1, alignItems: 'center'}}>
-        <CustomText
-          text={title}
-          fontSize={textSize.small_4x}
-          fontFamily={FontsVariant.FigtreeSemiBold}
-          style={{
-            color: isProfilePage ? Colors.secondary_001 : Colors.secondary_006,
-          }}
-        />
-      </View>
-
-      {/* Right Section */}
+      <BlankSpace height={hp(3)} />
       <View
-        style={{
-          width: wp(20),
-          flexDirection: 'row',
-          justifyContent: 'flex-end',
-          alignItems: 'center',
-        }}>
-        {isEdit ? (
-          <TouchableOpacity
-            onPress={onEditPress}
-            style={{
-              borderColor: Colors.default_001,
-              borderRadius: wp(50),
-              borderWidth: wp(0.3),
-              width: wp(9.5),
-              height: wp(9.5),
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginRight: wp(2),
-            }}>
-            <CustomImage
-              source={images.editpen}
-              resizeMode="contain"
-              height={wp(5)}
-              width={wp(5)}
-            />
-          </TouchableOpacity>
-        ) : null}
+        style={[
+          {
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingHorizontal: wp(5),
+            // top: hp(4),
+            width: wp(100),
 
-        {isThreedot ? (
-          <TouchableOpacity
+          },
+          mainContainerStyle,
+        ]}>
+        {/* Left Section */}
+        <View style={{ width: wp(20), alignItems: 'flex-start' }}>
+          {isBack ? (
+            <Pressable
+              style={{
+                borderRadius: wp(50),
+                borderWidth: wp(0.4),
+                height: wp(11),
+                width: wp(11),
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderColor: Colors.secondary_015,
+                backgroundColor: Colors.secondary_007,
+              }}
+              onPress={() => navigation.goBack()}>
+              <CustomImage
+                source={images.backarrow}
+                height={wp(5)}
+                width={wp(5)}
+                resizeMode="contain"
+              />
+            </Pressable>
+          ) : null}
+        </View>
+
+        {/* Center Title */}
+        <View style={{ flex: 1, alignItems: 'center' }}>
+          <CustomText
+            text={title}
+            fontSize={textSize.small_4x}
+            fontFamily={FontsVariant.FigtreeSemiBold}
             style={{
-              height: wp(10),
-              width: wp(10),
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: wp(50),
-            }}>
-            <CustomImage
-              source={images.threedots}
-              resizeMode="contain"
-              height={wp(5)}
-              width={wp(5)}
-              tintColor={'#5C5F67'}
-            />
-          </TouchableOpacity>
-        ) : null}
-      </View>
-    </View>
-    {/* Search Bar below header */}
-    {isSearch ? (
-      <View
-        style={{
-          flexDirection: 'row',
-          width: wp(90),
-          alignItems: 'center',
-          backgroundColor: '#fff',
-          borderWidth: wp(0.3),
-          borderColor: Colors.secondary_025,
-          borderRadius: 30,
-          paddingHorizontal: 10,
-          paddingVertical: 5,
-          alignSelf: 'center', // Center horizontally
-          marginTop: hp(2),    // Space below header
-        }}>
-        <Image
-          source={images.search}
-          style={{ width: 20, height: 20, margin: 10 }}
-        />
-        <TextInput
+              color: isProfilePage ? Colors.secondary_001 : Colors.secondary_006,
+            }}
+          />
+        </View>
+
+        {/* Right Section */}
+        <View
           style={{
-            flex: 1,
-            fontSize: 16,
-            color: '#7C7C7C',
-            fontWeight: '500',
-            fontFamily: FontsVariant.FigtreeMedium,
-          }}
-          placeholder="Search"
-          placeholderTextColor="#7C7C7C"
-          value={value}
-          onChangeText={(txt) => onChangeText && onChangeText(txt)}
-        />
+            width: wp(20),
+            flexDirection: 'row',
+            justifyContent: 'flex-end',
+            alignItems: 'center',
+          }}>
+          {isEdit ? (
+            <TouchableOpacity
+              onPress={onEditPress}
+              style={{
+                borderColor: Colors.default_001,
+                borderRadius: wp(50),
+                borderWidth: wp(0.3),
+                width: wp(9.5),
+                height: wp(9.5),
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginRight: wp(2),
+              }}>
+              <CustomImage
+                source={images.editpen}
+                resizeMode="contain"
+                height={wp(5)}
+                width={wp(5)}
+              />
+            </TouchableOpacity>
+          ) : null}
+
+          {isThreedot ? (
+            <TouchableOpacity
+              style={{
+                height: wp(10),
+                width: wp(10),
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderRadius: wp(50),
+              }}>
+              <CustomImage
+                source={images.threedots}
+                resizeMode="contain"
+                height={wp(5)}
+                width={wp(5)}
+                tintColor={'#5C5F67'}
+              />
+            </TouchableOpacity>
+          ) : null}
+        </View>
       </View>
-    ) : null}
-    <BlankSpace height={hp(1)}/>
+      {/* Search Bar below header */}
+      {isSearch ? (
+        <View
+          style={{
+            flexDirection: 'row',
+            width: wp(90),
+            alignItems: 'center',
+            backgroundColor: '#fff',
+            borderWidth: wp(0.3),
+            borderColor: Colors.secondary_025,
+            borderRadius: 30,
+            paddingHorizontal: 10,
+            paddingVertical: 5,
+            alignSelf: 'center', // Center horizontally
+            marginTop: hp(2),    // Space below header
+          }}>
+          <Image
+            source={images.search}
+            style={{ width: 20, height: 20, margin: 10 }}
+          />
+          <TextInput
+            style={{
+              flex: 1,
+              fontSize: 16,
+              color: '#7C7C7C',
+              fontWeight: '500',
+              fontFamily: FontsVariant.FigtreeMedium,
+            }}
+            placeholder="Search"
+            placeholderTextColor="#7C7C7C"
+            value={value}
+            onChangeText={(txt) => onChangeText && onChangeText(txt)}
+          />
+        </View>
+      ) : null}
+      <BlankSpace height={hp(1)} />
     </>
   );
 };

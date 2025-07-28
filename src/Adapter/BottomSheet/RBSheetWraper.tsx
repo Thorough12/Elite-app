@@ -55,7 +55,7 @@ const RBSheetWrapper: React.FC<RBSheetWrapperProps> = ({
             borderTopLeftRadius: 20,
             borderTopRightRadius: 20,
             // paddingHorizontal: 16,
-            marginBottom: hp(2),
+            // marginBottom: hp(2),
           } as ViewStyle,
         }}
         onClose={onClose}>
