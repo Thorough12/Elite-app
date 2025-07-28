@@ -19,7 +19,7 @@ const Assesment = () => {
   const insets = useSafeAreaInsets();
   const [selectedTab, setselectedTab] = useState<
     'On going' | 'Upcomming' | 'Completed'
-  >('On going');
+  >('Upcomming');
   const Colors = useColor();
   const { getSize } = useSize();
   const styles = StyleSheet.create({
@@ -72,7 +72,7 @@ const Assesment = () => {
   const renderTopTab = () => {
     return (
       <View style={styles.tabContainer}>
-        <TouchableOpacity
+        {/* <TouchableOpacity
           onPress={() => handleTabPress('On going')}
           style={[
             styles.tabButton,
@@ -86,7 +86,7 @@ const Assesment = () => {
               selectedTab === 'On going' && styles.activeTabText,
             ]}
           />
-        </TouchableOpacity>
+        </TouchableOpacity> */}
 
         <TouchableOpacity
           onPress={() => handleTabPress('Upcomming')}
@@ -139,7 +139,7 @@ const Assesment = () => {
   const renderHeader = () => {
     return (
       <>
-        <CommonHeader title={'Assesment'} isBack={true} />
+        <CommonHeader title={'Assessment'} isBack={true} />
       </>
     );
   };

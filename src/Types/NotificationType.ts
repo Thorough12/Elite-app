@@ -2,18 +2,31 @@ import { pagination } from "./CommonTypes"
 import { FormSubmission, Pagination } from "./ComplainsFormType";
 
 export interface NotificationSliceType {
-    NOTIFICATION:NofificationDetails,
-    NEW_NOTIFICATION:boolean,
-    COMPLIANCE_FORM_LIST:{
+    NOTIFICATION: NofificationDetails,
+    NEW_NOTIFICATION: boolean,
+    COMPLIANCE_FORM_LIST: {
         form_submission: FormSubmission[];
         pagination: Pagination;
-      },
-      COMPLIANCE_FORM_DETAILS:FormSubmission
+    },
+    COMPLIANCE_FORM_DETAILS: FormSubmission,
+    UPCOMING_ASSESSMENT_LIST: AssessmentItem[]
+}
 
+export interface AssessmentResponse {
+    sucess: boolean;
+    message: string;
+    data: AssessmentItem[]
+}
+
+export interface AssessmentItem {
+    date: string;
+    form_id: string;
+    form_response_id: string;
+    title: string;
 }
 
 export interface NofificationDetails {
-    notifications:Notification[]
+    notifications: Notification[]
     pagination: pagination
 }
 
@@ -30,5 +43,4 @@ export interface Notification {
     description: string;
     is_read: boolean;
     created_at: string; // ISO date string
-  }
-  
+}

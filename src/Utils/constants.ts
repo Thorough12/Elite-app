@@ -69,6 +69,9 @@ export const END_POINTS = {
   GET_NOTIFICATION:'/core/notification',
   AGENT_USER:'/agency/user/',
 
+  //For Assessment
+  GET_UPCOMING_ASSESSMENT:'/agency/upcoming-assessment',
+
   //Emergency
   EMERGENCY_BOOKING:'/agency/add-emergency-schedule',
 

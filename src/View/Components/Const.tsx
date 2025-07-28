@@ -108,7 +108,7 @@ export const SettingsData = [
     id: 6,
     icon: images.settingschecklist,
     sidearrow: images.sidearrow,
-    title: 'Assesment',
+    title: 'Assessment',
   },
 ];
 
