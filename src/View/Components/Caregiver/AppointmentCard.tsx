@@ -95,34 +95,34 @@ export const AppointmentItemCard: React.FC<AppointmentItemCardProps> = ({ item, 
                     />
                 </Pressable>
             </View>
-
-
+            <BlankSpace height={hp(1)} />
             <View
                 style={{
                     width: wp(80),
                     alignSelf: 'center',
                     borderRadius: wp(4),
-                    marginTop: hp(2),
+                    marginTop: hp(0.5),
                     backgroundColor: 'rgba(255, 255, 255, 0.1)',
                     padding: wp(3),
-                }}>
+                }}
+            >
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                     <CustomText
-                        text={`Start: ${item.start_date}`}
+                        text={`Start: ${item?.start_date}`}
                         fontFamily={FontsVariant.FigtreeSemiBold}
                         fontSize={textSize.small_2x}
                         color={Colors.secondary_001}
                     />
                     <CustomText
-                        text={`End: ${item.end_date}`}
+                        text={`End: ${item?.end_date}`}
                         fontFamily={FontsVariant.FigtreeSemiBold}
                         fontSize={textSize.small_2x}
                         color={Colors.secondary_001}
                     />
                 </View>
             </View>
-
-            <View style={{ marginTop: hp(2), paddingHorizontal: wp(5) }}>
+            <BlankSpace height={hp(1)} />
+            <View style={{ paddingHorizontal: wp(5) }}>
                 {isLocation && (
                     <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: hp(1) }}>
                         <CustomImage
