@@ -71,7 +71,6 @@ const PatientDetails = () => {
 
   const [showRejectModal, setShowRejectModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
 
-  const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
 
 
   console.log('appointmentDetails', appointmentDetails, appointmentDetails.schedule?.status !== ScheduleStatus?.ACCEPT, appointmentDetails.schedule?.status);

@@ -302,7 +302,7 @@ const EvvDetailsScreen = () => {
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor={Colors.secondary_050} barStyle="dark-content" />
-      <BlankSpace height={hp(2)} />
+      {/* <BlankSpace height={hp(1)} /> */}
       <CommonHeader
         title="EVV Details"
         isBack
