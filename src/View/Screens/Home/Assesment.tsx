@@ -12,6 +12,7 @@ import AssesmentUpcomming from './AssesmentUpcomming';
 import AssesmentCompleted from './AssesmentCompleted';
 import { useSafeArea } from '../../../Adapter/SafeAreaView/useSafeArea';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ColorName } from '../../../Model/Color/ColorName';
 
 const Assesment = () => {
   const { wp, hp } = useResponsive();
@@ -145,7 +146,7 @@ const Assesment = () => {
   };
 
   return (
-    <View style={{flex:1 ,  paddingTop: hasNotch() ? insets.top / 2 : 0}}>
+    <View style={{ flex: 1, paddingTop: hasNotch() ? insets.top / 2 : 0, backgroundColor: Colors?.[ColorName.secondary_001] }}>
       {renderHeader()}
       {renderTopTab()}
       {renderContent()}

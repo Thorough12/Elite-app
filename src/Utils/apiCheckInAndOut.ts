@@ -9,6 +9,8 @@ import { errorTypes } from "../Types/types";
 import { addComplainsFormList, setComplainsFormList } from "../Model/Notification/notificationSlice";
 import { ToastMessage } from "../Adapter/Alert/ToastMessage";
 import { ErrorMethods } from "./ErrorHandler";
+import { EvvResponse } from "../Types/AppointmentSchedule";
+import { setEvv } from "../Model/Appointment/appointmentSlice";
 
 export const useToClockIn = (accessToken: string) => {
     const dispatch = useDispatch();
@@ -70,3 +72,45 @@ export const useToClockIn = (accessToken: string) => {
   
     return { doCheckOut, isDoCheckOut};
   };
+
+// for getting EVV
+export const useGetCaregiverEVV = (
+  accessToken: string,
+  start_date: string,
+  end_date: string
+) => {
+  const dispatch = useDispatch();
+
+  const {
+    mutateAsync: getCaregiverEvv,
+    isPending: isFetchingEvv,
+  } = useMutation<EvvResponse, errorTypes>({
+    mutationKey: [END_POINTS.CAREGIVER_EVV, start_date, end_date],
+    mutationFn: async () => {
+      const url = `${END_POINTS.CAREGIVER_EVV}?start_date=${start_date}&end_date=${end_date}`;
+      return await apiServices.getCall(url, {
+        Authorization: `Bearer ${accessToken}`,
+      });
+    },
+    onSuccess: (data: EvvResponse) => {
+      colorLog.green(data?.data);
+
+      if (data?.data) {
+        dispatch(setEvv({
+          evvListData: data?.data,
+          start_date,
+          end_date,
+        }));
+      }
+    },
+    onError: (error: errorTypes) => {
+      console.error('❌ EVV API call failed:', error);
+      ErrorMethods.errorHandler(error);
+    },
+  });
+
+  return {
+    getCaregiverEvv,
+    isFetchingEvv,
+  };
+};

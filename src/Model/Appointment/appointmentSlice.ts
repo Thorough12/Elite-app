@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { RootState } from '../../Adapter/Redux/Store/Store';
-import { AppointmentStateType, Schedule, ScheduleDetails, ScheduleDetailsStateType, VoiceNote } from '../../Types/AppointmentSchedule';
+import { AppointmentStateType, AttendanceEntry, CareplanEntry, EvvData, Schedule, ScheduleDetails, ScheduleDetailsStateType, VoiceNote } from '../../Types/AppointmentSchedule';
 import { pagination } from '../../Types/CommonTypes';
 
 
@@ -36,6 +36,11 @@ export const initialState: AppointmentStateType = {
         pagination: {} as pagination
     },
     APPOINTMENT_ID: '',
+    EVV_DATA: {
+        evvListData: [],
+        start_date:"" as string,
+        end_date: "" as string
+    },
 };
 
 export const AppointmentSlice = createSlice({
@@ -188,6 +193,19 @@ export const AppointmentSlice = createSlice({
         logoutAppointment: (state) => {
             Object.assign(state, initialState);
         },
+
+
+        setEvv: (state, action: PayloadAction<{ evvListData: EvvData[], start_date: string, end_date:string }>) => {
+            state.EVV_DATA.evvListData = action.payload.evvListData;
+            state.EVV_DATA.start_date = action.payload.start_date;
+            state.EVV_DATA.end_date = action.payload.end_date;
+        },
+
+        addEvv: (state, action: PayloadAction<{ evvListData: EvvData[], start_date: string, end_date:string }>) => {
+            state.EVV_DATA.evvListData = [...state.EVV_DATA.evvListData, ...action.payload.evvListData];
+            state.EVV_DATA.start_date = action.payload.start_date;
+            state.EVV_DATA.end_date = action.payload.end_date;
+        },
     },
 });
 
@@ -213,7 +231,9 @@ export const {
     addOpenShiftAppointment,
     filterOpenAppointment,
     updateCarePlanCompletion,
-    addNoteInAppointmentDetails
+    addNoteInAppointmentDetails,
+    setEvv,
+    addEvv
 } = AppointmentSlice.actions;
 
 export const newAppointment = (state: RootState) => state.AppointmentSlice.NEW_APPOINTMENT;

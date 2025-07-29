@@ -1,5 +1,5 @@
 import { pagination } from "./CommonTypes"
-import { FormSubmission, Pagination } from "./ComplainsFormType";
+import { FormSubmission, JobItem, Pagination } from "./ComplainsFormType";
 
 export interface NotificationSliceType {
     NOTIFICATION: NofificationDetails,
@@ -9,7 +9,11 @@ export interface NotificationSliceType {
         pagination: Pagination;
     },
     COMPLIANCE_FORM_DETAILS: FormSubmission,
-    UPCOMING_ASSESSMENT_LIST: AssessmentItem[]
+    UPCOMING_ASSESSMENT_LIST: AssessmentItem[].
+    POST_JOB_LIST: {
+        jobs: JobItem[];
+        pagination: Pagination;
+    },
 }
 
 export interface AssessmentResponse {

@@ -31,7 +31,7 @@ const RejectScheduleModal: React.FC<RejectScheduleModalProps> = ({
 
     return (
         <RBSheetWrapper
-            height={hp(40)}
+            // height={hp(40)}
             visible={visible}
             onClose={onClose}
         >

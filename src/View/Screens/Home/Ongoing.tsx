@@ -1,48 +1,130 @@
-import { StyleSheet, View } from 'react-native';
-import React, { PropsWithChildren, useState } from 'react';
+import {
+  View,
+} from 'react-native';
+import React, { PropsWithChildren, useCallback, useEffect, useState } from 'react';
+import { useNavigation } from '@react-navigation/native';
 import { useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { useSize } from '../../../Utils/useSize';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { useUpcomingAppointments } from '../../../Utils/apiAppointmentsMethods';
+import { NavigationProp } from '../../../Types/types';
+import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import { setAppointmentId } from '../../../Model/Appointment/appointmentSlice';
+import { Screens } from '../../../Adapter/Navigation/screenTypes';
 import { BlankSpace } from '../../Components/BlankSpace';
-import { useNavigation } from '@react-navigation/native';
-import OngoingComp from '../../Components/OngoingComp';
+import { CustomPaginatedFlatList } from '../../Components/CustomPaginatedFlatList';
+import { OngoingComp } from '../../Components/OngoingComp';
 
-type OngoingType = {
+type CareGiverServiceHistory = {
   islocation?: boolean;
   onCancel?: (item: any) => void;
   onReschedule?: (item: any) => void;
 };
 
-const Ongoing: React.FC<PropsWithChildren<OngoingType>> = ({ islocation, onCancel, onReschedule }) => {
-  const navigation = useNavigation();
+const PAGE_LIMIT = 5;
+
+const Ongoing: React.FC<PropsWithChildren<CareGiverServiceHistory>> = ({ islocation, onCancel, onReschedule }) => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const { getSize } = useSize();
-  const [showDetails, setShowDetails] = useState<boolean>(false);
 
-  //   useLayoutEffect(() => {
-  //     navigation.getParent()?.setOptions({
-  //       tabBarStyle: {display: showDetails ? 'none' : 'flex'},
-  //     });
-  //   }, [showDetails]);
-  const styles = StyleSheet.create({});
+  const access_token = useAppSelector((state) => state.AuthSlice.token);
+  const { fetchUpcomingAppointments } = useUpcomingAppointments(access_token);
 
-  const renderCard = () => {
-    return (
-      <>
-        <OngoingComp
-          islocation={islocation}
-          onCancel={(item: any) => onCancel && onCancel(item)}
-          onReschedule={(item: any) => onReschedule && onReschedule(item)}
-        />
-      </>
+  const upcomingAppointment = useAppSelector((state) => state.AppointmentSlice.UPCOMING_APPOINTMENT);
+  const appointments = upcomingAppointment?.schedules || [];
+
+  const [page, setPage] = useState(1);
+  const [refreshing, setRefreshing] = useState(false);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
+  const [isInitialLoading, setIsInitialLoading] = useState(true);
+
+  const navigation = useNavigation<NavigationProp>();
+  const dispatch = useAppDispatch();
+
+  // Initial fetch
+  useEffect(() => {
+    fetchUpcomingAppointments(
+      { page: 1, limit: PAGE_LIMIT },
+      {
+        onSuccess: () => {
+          setIsInitialLoading(false);
+        },
+        onError: () => {
+          setIsInitialLoading(false);
+        },
+      }
+    );
+  }, []);
+
+  // Pull to refresh
+  const handleRefresh = useCallback(() => {
+    setRefreshing(true);
+    setPage(1);
+    fetchUpcomingAppointments(
+      { page: 1, limit: PAGE_LIMIT },
+      {
+        onSuccess: () => {
+          setRefreshing(false);
+        },
+        onError: () => {
+          setRefreshing(false);
+        },
+      }
+    );
+  }, []);
+
+  // Fetch more when scrolled to bottom
+  const handleLoadMore = () => {
+    if (isLoadingMore || appointments.length % PAGE_LIMIT !== 0) return;
+
+    const nextPage = page + 1;
+    setIsLoadingMore(true);
+    fetchUpcomingAppointments(
+      { page: nextPage, limit: PAGE_LIMIT },
+      {
+        onSuccess: () => {
+          setPage(nextPage);
+          setIsLoadingMore(false);
+        },
+        onError: () => {
+          setIsLoadingMore(false);
+        },
+      }
     );
   };
+
+  // for on View details
+  const onViewDetails = (item: any) => {
+    dispatch(setAppointmentId(item.id));
+    navigation.navigate(Screens.PatientDetails);
+  }
+
+  // for render the card items
+  const renderCard = ({ item }: { item: any }) => (
+    <OngoingComp
+      item={item}
+      isLocation={islocation}
+      onViewDetails={() => onViewDetails(item)}
+      onCancel={() => onCancel && onCancel(item)}
+      onReschedule={() => onReschedule && onReschedule(item)}
+    />
+  );
 
   return (
     <View>
       <BlankSpace height={hp(2)} />
-      {renderCard()}
+      <CustomPaginatedFlatList
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{ paddingBottom: hp(45) }}
+        data={appointments || []}
+        renderItem={renderCard}
+        isLoading={isInitialLoading}
+        isRefreshing={refreshing}
+        onRefresh={handleRefresh}
+        onEndReached={handleLoadMore}
+      />
     </View>
   );
 };

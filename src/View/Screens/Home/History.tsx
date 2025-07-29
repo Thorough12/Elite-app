@@ -20,6 +20,8 @@ import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { colorLog } from '../../../Utils/colorLog';
 import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
 import { rejectNewAppointment, rejectOpenAppointment, rejectUpcomingAppointment } from '../../../Model/Appointment/appointmentSlice';
+import { convertToScheduleDaysMap } from '../../../Utils/utilsMethods';
+import { RescheduleCard } from '../../Components/Caregiver/RescheduleCard';
 
 const History = () => {
   const { wp, hp } = useResponsive();
@@ -31,10 +33,11 @@ const History = () => {
     'upComing',
   );
   const [showRejectModal, setShowRejectModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
-
+  const [showRescheduleModal, setShowRescheduleModal] = useState(false);
   const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
   const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
   const dispatch = useAppDispatch();
+  const [scheduleId, setScheduleId] = useState("");
 
 
   const styles = StyleSheet.create({
@@ -138,13 +141,21 @@ const History = () => {
   };
 
   // for calcel the item
-  const onCancelItem = (data: any) => {
-    setShowRejectModal({ status: true, body: {}, schedule_id: '' })
+  const onCancelItem = (item: any) => {
+    setShowRejectModal({
+      status: true, body: {
+        start_date: item?.start_date,
+        end_date: item?.end_date,
+        schedule_days: convertToScheduleDaysMap(item?.schedule_days),
+        schedule_status: 'Reject',
+      }, schedule_id: item?.id
+    })
   }
 
   // for reschedule the data
-  const onRescheduleItem = (data: any) => {
-
+  const onRescheduleItem = (item: any) => {
+    setScheduleId(item?.id);
+    setShowRescheduleModal(true);
   }
 
   // for rendering the cancel modal
@@ -159,20 +170,20 @@ const History = () => {
         }}
         onReject={(reason) => {
           if (showRejectModal && showRejectModal.schedule_id && showRejectModal.body) {
-            // scheduleAcceptOrReject({
-            //   scheduleId: showRejectModal.schedule_id,
-            //   body: { ...showRejectModal.body, reason: reason },
-            // }).then((res) => {
-              // colorLog.green(res);
+            scheduleAcceptOrReject({
+              scheduleId: showRejectModal.schedule_id,
+              body: { ...showRejectModal.body, reason: reason },
+            }).then((res) => {
+              colorLog.green(res);
 
               dispatch(rejectNewAppointment(showRejectModal.schedule_id));
               dispatch(rejectUpcomingAppointment(showRejectModal.schedule_id));
               dispatch(rejectOpenAppointment(showRejectModal.schedule_id));
 
               setShowRejectModal({ status: false, body: {}, schedule_id: '' });
-            // }).catch((err) => {
-            //   colorLog.red(err);
-            // });
+            }).catch((err) => {
+              colorLog.red(err);
+            });
           }
         }}
       />
@@ -193,6 +204,11 @@ const History = () => {
       {renderTopTab()}
       <View style={styles.contentContainer}>{renderContent()}</View>
       {renderCancelModal()}
+      <RescheduleCard
+        scheduleId={scheduleId}
+        visible={showRescheduleModal}
+        onClose={() => setShowRescheduleModal(false)}
+      />
     </View>
   );
 };
