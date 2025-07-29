@@ -40,6 +40,7 @@ import { UserType } from '../../../../Types/AuthTypes';
 import ClockOutModal from './ClockOutModal';
 import { useToClockOut } from '../../../../Utils/apiCheckInAndOut';
 import { updateUserDetails } from '../../../../Model/Auth/authSlice';
+import HomeScreenSkeleton from '../../../../Model/Skeleton/HomeScreenSkeleton';
 
 export const HomeScreen = () => {
   const { wp, hp } = useResponsive();
@@ -86,6 +87,14 @@ export const HomeScreen = () => {
   const [showRejectModal, setShowRejectModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
 
 
+  const isInitialLoading = (
+    isFetchingPendingAppointments && 
+    isFetchingUpcomingAppointments && 
+    isFetchingOngoingAppointments && 
+    isFetchingOpenAppointments &&
+    !isRefreshing // Don't show skeleton during refresh
+  );
+
   const renderHeader = () => (
     <DashboardHeader
       userName={userDetails?.full_name || ''}
@@ -131,6 +140,11 @@ export const HomeScreen = () => {
     }
   }, [isFetchingPendingAppointments, isFetchingUpcomingAppointments, isRefreshing, isFetchingOngoingAppointments, isFetchingOpenAppointments]);
 
+
+   // Show skeleton during initial loading
+   if (isInitialLoading) {
+    return <HomeScreenSkeleton />;
+  }
 
   return (
     <View style={{ flex: 1 }}>

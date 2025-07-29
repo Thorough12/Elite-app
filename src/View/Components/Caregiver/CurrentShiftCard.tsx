@@ -28,10 +28,12 @@ const CurrentShiftCard = ({item,onPress}:{item: Schedule,onPress:()=>void}) => {
       style={[styles.cardContainer]}>
       <View style={styles.profileRow}>
         <CustomImage
-          source={require('../../../Assets/Images/staticuser.png')}
+           source={ item?.client_photo != ''
+            ? { uri: item?.client_photo }
+            : images.emptyProfile}
           height={wp(13.3)}
           width={wp(13.3)}
-          resizeMode="contain"
+          resizeMode="cover"
           style={styles.profileImage}
         />
         <BlankSpace width={wp(4)} />

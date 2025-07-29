@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { RootState } from '../../Adapter/Redux/Store/Store';
-import { AppointmentStateType, Schedule, ScheduleDetails, ScheduleDetailsStateType } from '../../Types/AppointmentSchedule';
+import { AppointmentStateType, Schedule, ScheduleDetails, ScheduleDetailsStateType, VoiceNote } from '../../Types/AppointmentSchedule';
 import { pagination } from '../../Types/CommonTypes';
 
 
@@ -161,7 +161,25 @@ export const AppointmentSlice = createSlice({
                 care_plan: action.payload?.care_plan ?? [],
             };
         },
-
+        
+        updateCarePlanCompletion: (state, action: PayloadAction<{ carePlanId: string }>) => {
+            if (state.APPOINTMENT_DETAILS?.schedule?.schedule_careplan) {
+                state.APPOINTMENT_DETAILS.schedule.schedule_careplan = 
+                    state.APPOINTMENT_DETAILS.schedule.schedule_careplan.map(carePlan => 
+                        carePlan.id === action.payload.carePlanId 
+                            ? { ...carePlan, is_completed: true }
+                            : carePlan
+                    );
+            }
+        },
+        addNoteInAppointmentDetails: (state, action: PayloadAction<VoiceNote>) => {
+            if (state.APPOINTMENT_DETAILS?.schedule) {
+                if (!state.APPOINTMENT_DETAILS.schedule.notes) {
+                    state.APPOINTMENT_DETAILS.schedule.notes = [];
+                }
+                state.APPOINTMENT_DETAILS.schedule.notes.push(action.payload);
+            }
+        },
 
         setAppointmentId: (state, action: PayloadAction<string>) => {
             state.APPOINTMENT_ID = action.payload;
@@ -193,7 +211,9 @@ export const {
     addEmergencyAppointment,
     setOpenShiftAppointment,
     addOpenShiftAppointment,
-    filterOpenAppointment
+    filterOpenAppointment,
+    updateCarePlanCompletion,
+    addNoteInAppointmentDetails
 } = AppointmentSlice.actions;
 
 export const newAppointment = (state: RootState) => state.AppointmentSlice.NEW_APPOINTMENT;

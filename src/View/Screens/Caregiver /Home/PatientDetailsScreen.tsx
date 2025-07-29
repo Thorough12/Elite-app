@@ -363,13 +363,13 @@ const PatientDetails = () => {
 
                   // console.log('body', body);
                   doCheckIn({ body }).then((res: any) => {
-                    // console.log("Response", res);
+                    console.log("Response", res);
                     dispatch(rejectUpcomingAppointment(appointmentDetails?.schedule?.id));
                     dispatch(updateUserDetails({
                       attendance: {
                         is_logged_in: true,
-                        checkin_id: res.data?.data?.id,
-                        checkin: res.data?.data?.checkin,
+                        checkin_id: res.data?.id,
+                        checkin: res.data?.checkin,
                         schedule_id: appointmentDetails?.schedule?.id
                       }
                     }))
@@ -381,8 +381,8 @@ const PatientDetails = () => {
                   });
                 }
               }}
-              isButtonDisabled={isChangingRescheduleStatus}
-              isButtonLoading={isChangingRescheduleStatus}
+              isButtonDisabled={isDoCheckIn}
+              isButtonLoading={isDoCheckIn}
             />}
 
 

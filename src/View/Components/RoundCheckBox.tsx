@@ -14,11 +14,13 @@ type RoundCheckBoxProps = {
   selected: boolean;
   onPress: () => void;
   style?: StyleProp<ViewStyle>;
+  disabled?:boolean
 };
 const RoundCheckBox: React.FC<RoundCheckBoxProps> = ({
   selected,
   onPress,
   style = {},
+  disabled = false
 }) => {
   const scaleAnim = useRef(new Animated.Value(1)).current;
   const {wp, hp} = useResponsive();
@@ -52,7 +54,10 @@ const RoundCheckBox: React.FC<RoundCheckBoxProps> = ({
   };
 
   return (
-    <TouchableOpacity onPress={onPress} activeOpacity={0.7}>
+    <TouchableOpacity 
+    disabled={disabled}
+    onPress={onPress} 
+    activeOpacity={0.7}>
       <Animated.View
         style={[baseStyle, {transform: [{scale: scaleAnim}]}, style]}>
         {selected && (

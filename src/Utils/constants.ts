@@ -77,7 +77,10 @@ export const END_POINTS = {
 
   //CheckIn
   CHECK_IN:'/agency/schedule/check-in',
-  CHECK_OUT:'/agency/schedule/check-out/'
+  CHECK_OUT:'/agency/schedule/check-out/',
+
+  MAKE_COMPLETE_CAREPLAN:'/agency/mark-careplan-completed/',
+  SAVE_NOTE:'/agency/save-note'
 
 };
 

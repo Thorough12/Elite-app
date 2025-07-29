@@ -1,31 +1,31 @@
-import {FlatList, StyleSheet, TouchableOpacity, View} from 'react-native';
+import { FlatList, StyleSheet, TouchableOpacity, View } from 'react-native';
 import React from 'react';
-import {useResponsive} from '../../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../../Utils/useSize';
+import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../../Utils/useSize';
 import LinearGradient from 'react-native-linear-gradient';
-import {CustomText} from '../../../Components/CustomText';
-import {textSize} from '../../../../Utils/textSize';
-import {FontsVariant} from '../../../../Utils/fontsVariant';
-import {CustomImage} from '../../../Components/CustomImage';
-import {images} from '../../../../Utils/ImagePath';
-import {BlankSpace} from '../../../Components/BlankSpace';
-import {Button, ButtonVariant} from '../../../Components/Button';
-import {useNavigation} from '@react-navigation/native';
-import {Screens} from '../../../../Adapter/Navigation/screenTypes';
+import { CustomText } from '../../../Components/CustomText';
+import { textSize } from '../../../../Utils/textSize';
+import { FontsVariant } from '../../../../Utils/fontsVariant';
+import { CustomImage } from '../../../Components/CustomImage';
+import { images } from '../../../../Utils/ImagePath';
+import { BlankSpace } from '../../../Components/BlankSpace';
+import { Button, ButtonVariant } from '../../../Components/Button';
+import { useNavigation } from '@react-navigation/native';
+import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 
 const voiceNotes = [
-  {id: 1, text: 'Inserting any fantasy text', icon: images.play},
-  {id: 2, text: 'Inserting any fantasy text', icon: images.pause},
-  {id: 3, text: 'Inserting any fantasy text', icon: images.play},
-  {id: 4, text: 'Inserting any fantasy text', icon: images.play},
+  { id: 1, text: 'Inserting any fantasy text', icon: images.play },
+  { id: 2, text: 'Inserting any fantasy text', icon: images.pause },
+  { id: 3, text: 'Inserting any fantasy text', icon: images.play },
+  { id: 4, text: 'Inserting any fantasy text', icon: images.play },
 ];
 
 const VoiceNoteComp = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const navigation = useNavigation();
   const Colors = useColor();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
 
   const styles = StyleSheet.create({
     cardContainer: {
@@ -59,22 +59,7 @@ const VoiceNoteComp = () => {
       paddingTop: 20,
       borderRadius: 20,
     },
-    iconCircle: {
-      width: 70,
-      height: 70,
-      backgroundColor: Colors.default_001,
-      borderRadius: 35,
-      justifyContent: 'center',
-      alignItems: 'center',
-      elevation: 10,
-      shadowColor: Colors.secondary_042,
-      shadowOffset: {
-        width: 0,
-        height: 2,
-      },
-      shadowOpacity: 0.2,
-      shadowRadius: 4,
-    },
+
     profileSection: {
       //   marginTop: 40,
       alignItems: 'center',
@@ -98,7 +83,10 @@ const VoiceNoteComp = () => {
 
   const renderSoundBox = () => {
     return (
-      <>
+      <TouchableOpacity 
+      activeOpacity={0.8} 
+      onPress={() => navigation.navigate(Screens.VoiceNote)} 
+      >
         <LinearGradient
           colors={[Colors.secondary_037, Colors.secondary_038]}
           style={styles.cardContainer}>
@@ -111,41 +99,51 @@ const VoiceNoteComp = () => {
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_001}
             />
-
-            <TouchableOpacity
-              onPress={() => navigation.navigate(Screens.VoiceNote)}
-              style={{
-                width: 83,
-                height: 83,
-                backgroundColor: Colors.secondary_037,
-                borderRadius: 41,
-                position: 'absolute',
-                bottom: -50,
-                alignSelf: 'center',
-                justifyContent: 'center',
-                alignItems: 'center',
-              }}>
-              <View style={styles.iconCircle}>
-                <CustomImage
-                  source={images.microphone}
-                  height={wp(8)}
-                  width={wp(8)}
-                  resizeMode="contain"
-                />
-              </View>
-            </TouchableOpacity>
           </LinearGradient>
+
+          <View
+            style={{
+              width: wp(22),
+              height: wp(22),
+              backgroundColor: Colors.secondary_038,
+              borderRadius: wp(22) / 2,
+              position: 'absolute',
+              top: 65,
+              alignSelf: 'center',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}>
+
+            <View style={{
+              width: wp(15),
+              height: wp(15),
+              backgroundColor: Colors.default_001,
+              borderRadius: wp(15) / 2,
+              alignSelf: 'center',
+              justifyContent: 'center',
+              alignItems: 'center',
+
+            }}>
+              <CustomImage
+                source={images.microphone}
+                height={wp(6)}
+                width={wp(6)}
+                resizeMode="contain"
+              />
+            </View>
+          </View>
+
           {/* <BlankSpace height={hp(4)} /> */}
           <CustomText
             text={'Tap Here'}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_2xl}
             color={Colors.secondary_006}
-            style={{textAlign: 'center', marginTop: hp(6)}}
+            style={{ textAlign: 'center', marginTop: hp(6) }}
           />
           <BlankSpace height={hp(6)} />
         </LinearGradient>
-      </>
+      </TouchableOpacity>
     );
   };
 
@@ -167,7 +165,7 @@ const VoiceNoteComp = () => {
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_4x}
             color={Colors.secondary_001}
-            style={{marginLeft: wp(4)}}
+            style={{ marginLeft: wp(4) }}
           />
         </View>
         <BlankSpace height={hp(1.5)} />
@@ -178,7 +176,7 @@ const VoiceNoteComp = () => {
             paddingHorizontal: wp(5),
             paddingBottom: hp(2),
           }}
-          renderItem={({item}) => (
+          renderItem={({ item }) => (
             <View>
               <LinearGradient
                 colors={['#F1E9FF', '#F7F2FF']}
@@ -219,16 +217,6 @@ const VoiceNoteComp = () => {
           )}
         />
 
-        <View style={{alignSelf: 'center'}}>
-          <Button
-            titleSize={getSize(SizeType.small_5x)}
-            height={hp(6)}
-            width={wp(90)}
-            title={'Cancel'}
-            onPress={() => console.log('testw2e')}
-            variant={ButtonVariant.defaultBackground}
-          />
-        </View>
       </>
     );
   };

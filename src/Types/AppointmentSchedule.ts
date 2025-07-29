@@ -1,4 +1,4 @@
-import { pagination } from "./CommonTypes";
+import { CarePlan, pagination } from "./CommonTypes";
 
 export interface ScheduleDay {
   date: string;         // e.g. "2025-01-01"
@@ -98,6 +98,8 @@ export interface ScheduleDetails {
   client_phone: string;
   caregiver_rate_per_hour: string;
   special_notes: string;
+  schedule_careplan:CarePlan[]
+  notes:VoiceNote[]
 }
 
 export interface ScheduleDetailsResponse {
@@ -109,4 +111,11 @@ export interface ScheduleDetailsResponse {
 export interface ScheduleDetailsStateType {
   schedule: ScheduleDetails;
   care_plan: any[];
+}
+export interface VoiceNote {
+  id: string;
+  schedule_id: string;
+  title: string;
+  voice_note_text: string;
+  voice_note_url: string | null;
 }
