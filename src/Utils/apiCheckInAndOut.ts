@@ -9,34 +9,87 @@ import { errorTypes } from "../Types/types";
 import { addComplainsFormList, setComplainsFormList } from "../Model/Notification/notificationSlice";
 import { ToastMessage } from "../Adapter/Alert/ToastMessage";
 import { ErrorMethods } from "./ErrorHandler";
+import { RescheduleRequest } from "../Types/Schedule";
+import { EvvResponse, ScheduleResponse } from "../Types/AppointmentSchedule";
+import { addEvv, setEvv } from "../Model/Appointment/appointmentSlice";
 
 export const useToClockIn = (accessToken: string) => {
-    const dispatch = useDispatch();
-  
-    const {
-        mutateAsync: doCheckIn,
-        isPending: isDoCheckIn,
-      } = useMutation({
-        mutationKey: [END_POINTS.CHECK_IN],
-        mutationFn: async ({ body }: { body: any }): Promise<FormResponse> => {
-          return await apiServices.postCall(
-            END_POINTS.CHECK_IN,
-            body,
-            {},
-            {
-              Authorization: `Bearer ${accessToken}`,
-            }
-          );
-        },
-        onSuccess: (data: FormResponse) => {
-          colorLog.green(data?.data);
-          ToastMessage.TOAST_LONG_BOTTOM('Clock in start')
-        },
-        onError: (error: errorTypes) => {
-          console.error('Upcoming appointment fetch failed', error);
-          ErrorMethods.errorHandler(error);
-        },
+  const dispatch = useDispatch();
+
+  const {
+    mutateAsync: doCheckIn,
+    isPending: isDoCheckIn,
+  } = useMutation({
+    mutationKey: [END_POINTS.CHECK_IN],
+    mutationFn: async ({ body }: { body: any }): Promise<FormResponse> => {
+      return await apiServices.postCall(
+        END_POINTS.CHECK_IN,
+        body,
+        {},
+        {
+          Authorization: `Bearer ${accessToken}`,
+        }
+      );
+    },
+    onSuccess: (data: FormResponse) => {
+      colorLog.green(data?.data);
+      ToastMessage.TOAST_LONG_BOTTOM('Clock in start')
+    },
+    onError: (error: errorTypes) => {
+      console.error('Upcoming appointment fetch failed', error);
+      ErrorMethods.errorHandler(error);
+    },
+  });
+
+  return { doCheckIn, isDoCheckIn };
+};
+
+
+// interface GetCaregiverEvvParams {
+//   accessToken: string;
+//   start_date: string;
+//   end_date: string;
+//   body: {};
+// }
+
+// for getting EVV
+export const useGetCaregiverEVV = (
+  accessToken: string,
+  start_date: string,
+  end_date: string
+) => {
+  const dispatch = useDispatch();
+
+  const {
+    mutateAsync: getCaregiverEvv,
+    isPending: isFetchingEvv,
+  } = useMutation<EvvResponse, errorTypes>({
+    mutationKey: [END_POINTS.CAREGIVER_EVV, start_date, end_date],
+    mutationFn: async () => {
+      const url = `${END_POINTS.CAREGIVER_EVV}?start_date=${start_date}&end_date=${end_date}`;
+      return await apiServices.getCall(url, {
+        Authorization: `Bearer ${accessToken}`,
       });
-  
-    return { doCheckIn, isDoCheckIn};
+    },
+    onSuccess: (data: EvvResponse) => {
+      colorLog.green(data?.data);
+
+      if (data?.data) {
+        dispatch(setEvv({
+          evvListData: data?.data,
+          start_date,
+          end_date,
+        }));
+      }
+    },
+    onError: (error: errorTypes) => {
+      console.error('❌ EVV API call failed:', error);
+      ErrorMethods.errorHandler(error);
+    },
+  });
+
+  return {
+    getCaregiverEvv,
+    isFetchingEvv,
   };
+};

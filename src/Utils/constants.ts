@@ -79,7 +79,11 @@ export const END_POINTS = {
   CHECK_IN:'/agency/schedule/check-in',
 
   // for EVV
-  CAREGIVER_EVV: '/agency/caregiver-evv'
+  CAREGIVER_EVV: '/agency/caregiver-evv',
+
+  // for job list
+  JOB_LIST: '/agency/job-list',
+  JOB_APPLY: '/agency/job-apply'
 };
 
 

@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { RootState } from '../../Adapter/Redux/Store/Store';
-import { AppointmentStateType, Schedule, ScheduleDetails, ScheduleDetailsStateType } from '../../Types/AppointmentSchedule';
+import { AppointmentStateType, AttendanceEntry, CareplanEntry, EvvData, Schedule, ScheduleDetails, ScheduleDetailsStateType } from '../../Types/AppointmentSchedule';
 import { pagination } from '../../Types/CommonTypes';
 
 
@@ -36,8 +36,10 @@ export const initialState: AppointmentStateType = {
         pagination: {} as pagination
     },
     APPOINTMENT_ID: '',
-    EVV_LIST: {
-        listData: []
+    EVV_DATA: {
+        evvListData: [],
+        start_date:"" as string,
+        end_date: "" as string
     },
 };
 
@@ -175,12 +177,16 @@ export const AppointmentSlice = createSlice({
         },
 
 
-        setEvv: (state, action: PayloadAction<{ evvData: any[] }>) => {
-            state.EVV_LIST.listData = action.payload.evvData;
+        setEvv: (state, action: PayloadAction<{ evvListData: EvvData[], start_date: string, end_date:string }>) => {
+            state.EVV_DATA.evvListData = action.payload.evvListData;
+            state.EVV_DATA.start_date = action.payload.start_date;
+            state.EVV_DATA.end_date = action.payload.end_date;
         },
 
-        addEvv: (state, action: PayloadAction<{ evvData: any[] }>) => {
-            state.EVV_LIST.listData = [...state.EVV_LIST.listData, ...action.payload.evvData];
+        addEvv: (state, action: PayloadAction<{ evvListData: EvvData[], start_date: string, end_date:string }>) => {
+            state.EVV_DATA.evvListData = [...state.EVV_DATA.evvListData, ...action.payload.evvListData];
+            state.EVV_DATA.start_date = action.payload.start_date;
+            state.EVV_DATA.end_date = action.payload.end_date;
         },
     },
 });

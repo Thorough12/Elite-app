@@ -1,3 +1,4 @@
+import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -6,6 +7,8 @@ import {
   StyleSheet,
   TouchableOpacity,
   View,
+  Alert,
+  Text,
 } from 'react-native';
 import Defaultbackground from '../../../Components/Defaultbackground';
 import { BlankSpace } from '../../../Components/BlankSpace';
@@ -18,73 +21,328 @@ import { CustomText } from '../../../Components/CustomText';
 import { textSize } from '../../../../Utils/textSize';
 import { FontsVariant } from '../../../../Utils/fontsVariant';
 import { ColorObject } from '../../../../Model/Color/ColorName';
-import { Button, ButtonVariant } from '../../../Components/Button';
-import { SizeType, useSize } from '../../../../Utils/useSize';
 import RBSheetWrapper from '../../../../Adapter/BottomSheet/RBSheetWraper';
-import { useEffect, useState } from 'react';
-// import { useGetEVVAPI } from '../../../../Utils/apiAppointmentsMethods';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
+import { useGetCaregiverEVV } from '../../../../Utils/apiCheckInAndOut';
+import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
+import { AttendanceEntry } from '../../../../Types/AppointmentSchedule';
+import moment from 'moment';
+
+const handleDate = (date: Date) => {
+  const formattedDate = moment(date).format('YYYY-MM-DD');
+  return formattedDate ? formattedDate : moment(new Date()).format('YYYY-MM-DD');
+};
 
 const EvvDetailsScreen = () => {
   const { hp, wp } = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
+
+  // State management
   const [modalVisible, setModalVisible] = useState(false);
+  const [selectedItem, setSelectedItem] = useState<any>(null);
+  const [evvData, setEvvData] = useState<any>([]);
 
+  // Redux selectors
+  const { evvListData = [], start_date, end_date } = useAppSelector(
+    (state) => state.AppointmentSlice.EVV_DATA
+  );
   const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
-  // const { getCaregiverEvv, isCaregiverEvv } = useGetEVVAPI();
+  const [currentStartDate, setCurrentStartDate] = useState(start_date ? start_date : handleDate(new Date()));
+  const [currentEndDate, setCurrentEndDate] = useState(
+    end_date ? end_date : handleDate(new Date(new Date().setDate(new Date().getDate() + 6)))
+  );
 
-  const [evvData, setEvvData] = useState<any[]>([]); // Adjust type based on ScheduleResponse["data"]
+  // API hook
+  const { getCaregiverEvv, isFetchingEvv } = useGetCaregiverEVV(
+    access_token,
+    currentStartDate,
+    currentEndDate
+  );
 
-  const start_date = '2025-01-08';
-  const end_date = '2025-01-23';
 
-  // useEffect(() => {
-  //   const fetchEvvDetails = async () => {
-  //     try {
-  //       const startDate = '2025-08-01';
-  //       const endDate = '2025-09-01';
+  // Date utility functions
+  const formatDateRange = (startDate: string, endDate: string) => {
+    const start = new Date(startDate);
+    const end = new Date(endDate);
 
-  //       await getCaregiverEvv({
-  //         accessToken: access_token,
-  //         start_date: startDate,
-  //         end_date: endDate,
-  //         body: {},
-  //       });
-  //     } catch (error) {
-  //       console.error('EVV API Error:', error);
-  //     }
-  //   };
+    const formatDate = (date: any) => {
+      const day = date.getDate();
+      const month = date.toLocaleString('default', { month: 'short' });
+      const year = date.getFullYear();
+      const suffix = day === 1 || day === 21 || day === 31 ? 'st' :
+        day === 2 || day === 22 ? 'nd' :
+          day === 3 || day === 23 ? 'rd' : 'th';
+      return `${day}${suffix} ${month}, ${year}`;
+    };
 
-  //   fetchEvvDetails();
-  // }, [access_token]);
+    return `${formatDate(start)}   -   ${formatDate(end)}`;
+  };
+  
+  // Navigation handlers
+  const handlePreviousDateRange = () => {
+    const newStart = new Date(currentStartDate); // ✅ parse from string
+    const newEnd = new Date(currentEndDate);
 
-  const serviceItem = [
-    'Bathing & Grooming',
-    'Light Housekeeping',
-    'Dressing',
-    'Bathing',
-  ];
+    newStart.setDate(newStart.getDate() - 6);
+    newEnd.setDate(newEnd.getDate() - 6);
+
+    setCurrentStartDate(handleDate(newStart));
+    setCurrentEndDate(handleDate(newEnd));
+  };
+
+  const handleNextDateRange = () => {
+    const newStart = new Date(currentStartDate); // ✅ parse from string
+    const newEnd = new Date(currentEndDate);
+
+    newStart.setDate(newStart.getDate() + 6);
+    newEnd.setDate(newEnd.getDate() + 6);
+
+    setCurrentStartDate(handleDate(newStart));
+    setCurrentEndDate(handleDate(newEnd));
+  };
+
+  // Calculate total working hours (only for days with data, not "Off" days)
+  const calculateTotalHours = () => {
+    if (!evvData || evvData.length === 0) return '0:00';
+
+    let totalMinutes = 0;
+    evvData.forEach(item => {
+      // Only count days that are not marked as "Off" and have actual hours worked
+      if (!item.isOff && item.hoursWorked) {
+        const [hours, minutes] = item.hoursWorked.split(':').map(Number);
+        totalMinutes += hours * 60 + (minutes || 0);
+      }
+    });
+
+    const totalHours = Math.floor(totalMinutes / 60);
+    const remainingMinutes = totalMinutes % 60;
+    return `${totalHours}:${remainingMinutes.toString().padStart(2, '0')}`;
+  };
+
+  // Handle show tasks button press
+  const handleShowTasks = (item: AttendanceEntry) => {
+    setSelectedItem(item);
+    setModalVisible(true);
+  };
+
+
+  // Generate date range with default "Off" status
+  const generateDateRangeData = (
+    startDate: string,
+    endDate: string,
+    evvListData: {
+      attendance: {
+        id?: string;
+        date: string;
+        is_present: boolean;
+        checkin?: string;
+        checkout?: string;
+        total_hour?: number;
+      };
+      careplan: any[];
+    }[] = []
+  ) => {
+    if (!Array.isArray(evvListData)) {
+      console.warn('evvListData is not an array:', evvListData);
+      return [];
+    }
+
+    const dateRange = [];
+    const start = moment(startDate);
+    const end = moment(endDate);
+
+    for (
+      let d = moment(start);
+      d.isSameOrBefore(end, 'day');
+      d.add(1, 'day')
+    ) {
+      const isoDate = d.format('YYYY-MM-DD');
+      const dayName = d.format('ddd');
+      const displayDate = d.format('DD MMM');
+
+      const entry = evvListData.find((item) =>
+        moment(item.attendance?.date).isSame(d, 'day')
+      );
+
+      if (entry?.attendance?.is_present) {
+        const attendance = entry.attendance;
+
+        const formatTime = (time?: string) => {
+          if (!time) return '--:--';
+          const parsed = moment(time, 'HH:mm:ss.SSS');
+          return parsed.isValid() ? parsed.format('HH:mm') : '--:--';
+        };
+
+        const totalMinutes = Math.round((attendance.total_hour ?? 0) * 60);
+        const hoursWorked = `${Math.floor(totalMinutes / 60)}:${(totalMinutes % 60)
+          .toString()
+          .padStart(2, '0')}`;
+
+        dateRange.push({
+          day: dayName,
+          dateName: displayDate,
+          isOff: false,
+          startTime: formatTime(attendance.checkin),
+          endTime: formatTime(attendance.checkout),
+          hoursWorked,
+          careplan: entry.careplan,
+          rawDate: isoDate,
+          ...attendance,
+        });
+      } else {
+        dateRange.push({
+          day: dayName,
+          date: isoDate,
+          dateName: displayDate,
+          isOff: true,
+          startTime: null,
+          endTime: null,
+          hoursWorked: null,
+          careplan: entry?.careplan ?? [],
+          rawDate: isoDate,
+        });
+      }
+    }
+
+    return dateRange;
+  };
+
+  // Effects
+  useEffect(() => {
+    getCaregiverEvv();
+  }, [currentStartDate, currentEndDate]);
+
+  useEffect(() => {
+    const safeData = Array.isArray(evvListData) ? evvListData : [];
+    const newData = generateDateRangeData(currentStartDate, currentEndDate, safeData);
+    setEvvData(newData);
+  }, [evvListData, currentStartDate, currentEndDate]);
+
+  // Render item for FlatList
+  const renderEvvItem = ({ item }) => (
+    <View style={styles.dayRow}>
+      <View style={styles.dayInfo}>
+        <CustomText
+          text={item.day}
+          fontSize={textSize.small_4x}
+          fontFamily={FontsVariant.FigtreeMedium}
+          color={Colors.secondary_006}
+        />
+        <CustomText
+          text={item.dateName}
+          fontSize={textSize.small_4x}
+          fontFamily={FontsVariant.FigtreeMedium}
+          color={Colors.secondary_006}
+        />
+      </View>
+      {!(item.is_present) ? (
+        <View style={styles.offCard}>
+          <CustomText
+            text={'Off'}
+            fontSize={textSize.small_4x}
+            fontFamily={FontsVariant.FigtreeMedium}
+            color={Colors.secondary_006}
+          />
+        </View>
+      ) : (
+        <View style={styles.detailsContainer}>
+          <View style={styles.timeRangeCard}>
+            <View style={styles.timeBlock}>
+              <Text style={styles.timeText}>{item.startTime || '--:--'}</Text>
+              <BlankSpace height={hp(0.5)} />
+              <Text style={styles.timeTextInd}>{"Start"}</Text>
+            </View>
+            <View style={styles.dashWrapper}>
+              <View style={styles.dash} />
+            </View>
+            <View style={styles.timeBlock}>
+              <Text style={styles.timeText}>{item.endTime || '--:--'}</Text>
+              <BlankSpace height={hp(0.5)} />
+              <Text style={styles.timeTextInd}>{"End"}</Text>
+            </View>
+          </View>
+
+          <BlankSpace width={wp(2)} />
+          <View style={styles.hoursWorkedCard}>
+            <Text style={styles.timeText}>{item.hoursWorked || '--:--'}</Text>
+            <BlankSpace height={hp(0.5)} />
+            <Text style={styles.timeTextInd}>{"Hrs Worked"}</Text>
+          </View>
+          <BlankSpace width={wp(2)} />
+          <TouchableOpacity
+            onPress={() => handleShowTasks(item)}
+            style={[styles.showTasksButton, !item.startTime && styles.disabledButton]}
+            disabled={!item.startTime}
+          >
+            <CustomText
+              text={'Show tasks'}
+              fontSize={textSize.small_1x}
+              fontFamily={FontsVariant.FigtreeMedium}
+              color={!item.startTime ? Colors.secondary_004 : Colors.default_001}
+            />
+          </TouchableOpacity>
+        </View>
+      )}
+    </View>
+  );
+
+  // Render service item for modal
+  const renderServiceItem = ({ item }) => (
+    <View style={styles.serviceItemContainer}>
+      <CustomText
+        text={item?.careplan_name}
+        fontSize={textSize.small_1x}
+        fontFamily={FontsVariant.FigtreeMedium}
+        color={Colors.default_001}
+      />
+    </View>
+  );
 
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor={Colors.secondary_050} barStyle="dark-content" />
       <BlankSpace height={hp(2)} />
-      <CommonHeader title="EVV Details" isBack mainContainerStyle={{ top: 0 }} />
-      <BlankSpace height={hp(3)} />
+      <CommonHeader
+        title="EVV Details"
+        isBack
+        mainContainerStyle={{ top: 0 }}
+      />
+      <BlankSpace height={hp(1)} />
 
       <View style={styles.scrollContent}>
         <View style={styles.dateCard}>
           <View style={styles.dateCardIcons}>
-            <CustomImage source={require('../../../../Assets/Images/backarrow.png')} resizeMode="contain" height={wp(5)} width={wp(5)} />
+            <TouchableOpacity onPress={handlePreviousDateRange}>
+              <CustomImage
+                source={require('../../../../Assets/Images/backarrow.png')}
+                resizeMode="contain"
+                height={wp(5)}
+                width={wp(5)}
+              />
+            </TouchableOpacity>
             <BlankSpace width={wp(2)} />
-            <CustomImage source={require('../../../../Assets/Images/calender.png')} resizeMode="contain" height={wp(5)} width={wp(5)} />
+            <View>
+              <CustomImage
+                source={require('../../../../Assets/Images/calender.png')}
+                resizeMode="contain"
+                height={wp(5)}
+                width={wp(5)}
+              />
+            </View>
             <BlankSpace width={wp(2)} />
-            <CustomImage source={require('../../../../Assets/Images/rightarrow.png')} resizeMode="contain" height={wp(5)} width={wp(5)} />
+            <TouchableOpacity onPress={handleNextDateRange}>
+              <CustomImage
+                source={require('../../../../Assets/Images/rightarrow.png')}
+                resizeMode="contain"
+                height={wp(5)}
+                width={wp(5)}
+              />
+            </TouchableOpacity>
           </View>
           <View style={styles.dateRangeWrapper}>
             <CustomText
-              text={`8th Jan, 2025   -   23rd Jan, 2025`}
+              text={formatDateRange(currentStartDate, currentEndDate)}
               fontSize={textSize.small_4x}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_006}
@@ -94,111 +352,47 @@ const EvvDetailsScreen = () => {
 
         <BlankSpace height={hp(2)} />
 
-        {/* {isCaregiverEvv ? (
-          <ActivityIndicator size="large" color={Colors.secondary_065} />
-        ) : ( */}
-          <FlatList
+        {/* EVV Data List */}
+        {isFetchingEvv ? (
+          <View style={styles.loadingContainer}>
+            <ActivityIndicator size="large" color={Colors.secondary_065} />
+            <BlankSpace height={hp(1)} />
+            <CustomText
+              text="Loading EVV data..."
+              fontSize={textSize.small_3x}
+              fontFamily={FontsVariant.FigtreeRegular}
+              color={Colors.secondary_004}
+            />
+          </View>
+        ) : evvData.length === 0 ? (
+          <View style={styles.noDataContainer}>
+            <CustomText
+              text="No EVV data available for selected date range"
+              fontSize={textSize.small_3x}
+              fontFamily={FontsVariant.FigtreeRegular}
+              color={Colors.secondary_004}
+            />
+          </View>
+        ) : (
+          <CustomPaginatedFlatList
             data={evvData}
-            keyExtractor={(_, index) => index.toString()}
-            renderItem={({ item }) => (
-              <View style={styles.dayRow}>
-                <View style={styles.dayInfo}>
-                  <CustomText
-                    text={item.day}
-                    fontSize={textSize.small_4x}
-                    fontFamily={FontsVariant.FigtreeMedium}
-                    color={Colors.secondary_006}
-                  />
-                  <CustomText
-                    text={item.date}
-                    fontSize={textSize.small_4x}
-                    fontFamily={FontsVariant.FigtreeMedium}
-                    color={Colors.secondary_006}
-                  />
-                </View>
-
-                {item.isOff ? (
-                  <View style={styles.offCard}>
-                    <CustomText
-                      text={'Off'}
-                      fontSize={textSize.small_4x}
-                      fontFamily={FontsVariant.FigtreeMedium}
-                      color={Colors.secondary_006}
-                    />
-                  </View>
-                ) : (
-                  <View style={styles.detailsContainer}>
-                    <View style={styles.timeRangeCard}>
-                      <View style={styles.timeBlock}>
-                        <CustomText
-                          text={item.startTime}
-                          fontSize={textSize.small_2x}
-                          fontFamily={FontsVariant.FigtreeMedium}
-                          color={Colors.secondary_003}
-                        />
-                        <BlankSpace height={hp(0.5)} />
-                        <CustomText
-                          text={'Start'}
-                          fontSize={textSize.small_2x}
-                          fontFamily={FontsVariant.FigtreeRegular}
-                          color={Colors.secondary_004}
-                        />
-                      </View>
-                      <View style={styles.dashWrapper}>
-                        <View style={styles.dash} />
-                      </View>
-                      <View style={styles.timeBlock}>
-                        <CustomText
-                          text={item.endTime}
-                          fontSize={textSize.small_2x}
-                          fontFamily={FontsVariant.FigtreeMedium}
-                          color={Colors.secondary_003}
-                        />
-                        <BlankSpace height={hp(0.5)} />
-                        <CustomText
-                          text={'End'}
-                          fontSize={textSize.small_2x}
-                          fontFamily={FontsVariant.FigtreeRegular}
-                          color={Colors.secondary_004}
-                        />
-                      </View>
-                    </View>
-
-                    <BlankSpace width={wp(2)} />
-                    <View style={styles.hoursWorkedCard}>
-                      <CustomText
-                        text={item.hoursWorked}
-                        fontSize={textSize.small_2x}
-                        fontFamily={FontsVariant.FigtreeMedium}
-                        color={Colors.default_001}
-                      />
-                      <BlankSpace height={hp(0.5)} />
-                      <CustomText
-                        text={'Hrs Worked'}
-                        fontSize={textSize.small_2x}
-                        fontFamily={FontsVariant.FigtreeRegular}
-                        color={Colors.secondary_004}
-                      />
-                    </View>
-                    <BlankSpace width={wp(2)} />
-                    <TouchableOpacity onPress={() => setModalVisible(true)} style={styles.showTasksButton}>
-                      <CustomText
-                        text={'Show tasks'}
-                        fontSize={textSize.small_1x}
-                        fontFamily={FontsVariant.FigtreeMedium}
-                        color={Colors.default_001}
-                      />
-                    </TouchableOpacity>
-                  </View>
-                )}
-              </View>
-            )}
+            keyExtractor={(item, index) => `evv-${index}-${item.date || index}`}
+            isLoading={isFetchingEvv}
+            onRefresh={() => getCaregiverEvv()}
+            renderItem={renderEvvItem}
+            showsVerticalScrollIndicator={false}
+            contentContainerStyle={styles.listContainer}
           />
-        {/* )} */}
+        )}
 
-        <BlankSpace height={hp(1)} />
+        <BlankSpace height={hp(2)} />
+
+        {/* Total Working Hours Card */}
         <View style={styles.shadowWrapper}>
-          <LinearGradient colors={[Colors.secondary_031, Colors.secondary_032]} style={styles.card}>
+          <LinearGradient
+            colors={[Colors.secondary_031, Colors.secondary_032]}
+            style={styles.card}
+          >
             <CustomText
               text={'Total Working hrs'}
               fontSize={textSize.extraSmall_4x}
@@ -207,26 +401,36 @@ const EvvDetailsScreen = () => {
             />
             <BlankSpace height={hp(0.5)} />
             <CustomText
-              text={'22:00 Hrs'}
+              text={`${calculateTotalHours()} Hrs`}
               fontSize={textSize.small_2x}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_001}
             />
           </LinearGradient>
         </View>
+
+        <BlankSpace height={hp(3)} />
       </View>
 
-      <RBSheetWrapper height={hp(25)} visible={modalVisible} onClose={() => setModalVisible(false)}>
-        <View style={{ flex: 1, backgroundColor: Colors.secondary_001, width: '100%' }}>
+      {/* Services Modal */}
+      <RBSheetWrapper
+        height={hp(30)}
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}
+      >
+        <View style={styles.modalContainer}>
           <BlankSpace height={hp(0.5)} />
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 10 }}>
+          <View style={styles.modalHeaderContainer}>
             <CustomText
               text={'Services of care plans'}
               fontSize={textSize.medium_3x}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_014}
             />
-            <TouchableOpacity onPress={() => setModalVisible(false)} style={{ position: 'absolute', top: 10, right: 15 }}>
+            <TouchableOpacity
+              onPress={() => setModalVisible(false)}
+              style={styles.closeButton}
+            >
               <CustomImage
                 source={require('../../../../Assets/Images/cross_fill_background.png')}
                 resizeMode="contain"
@@ -235,29 +439,15 @@ const EvvDetailsScreen = () => {
               />
             </TouchableOpacity>
           </View>
-
-          <FlatList
-            data={serviceItem}
-            numColumns={3}
-            contentContainerStyle={{ paddingHorizontal: wp(4), paddingTop: 10, gap: 10 }}
-            columnWrapperStyle={{ justifyContent: 'flex-start', gap: wp(4) }}
-            renderItem={({ item }) => (
-              <View
-                style={{
-                  borderWidth: 1,
-                  padding: 10,
-                  backgroundColor: Colors.secondary_051,
-                  borderColor: Colors.default_001,
-                  borderRadius: 8,
-                }}>
-                <CustomText
-                  text={item}
-                  fontSize={textSize.small_1x}
-                  fontFamily={FontsVariant.FigtreeMedium}
-                  color={Colors.default_001}
-                />
-              </View>
-            )}
+          <CustomPaginatedFlatList
+            data={selectedItem?.careplan || []}
+            numColumns={2}
+            isLoading={false}
+            onRefresh={() => { }}
+            contentContainerStyle={styles.modalListContainer}
+            // columnWrapperStyle={styles.modalRow}
+            renderItem={renderServiceItem}
+            keyExtractor={(item, index) => `service-${index}`}
           />
         </View>
       </RBSheetWrapper>
@@ -273,27 +463,28 @@ const makeStyles = (
   wp: (i: number) => number,
 ) =>
   StyleSheet.create({
-    shadowWrapper: {
-      borderRadius: 10,
-      width: '30%',
-      backgroundColor: Colors.secondary_052,
-    },
-    card: {
-      width: '100%',
-      borderRadius: 10,
-      padding: 13,
-      bottom: 5,
-    },
     container: {
       backgroundColor: Colors.secondary_050,
       flex: 1,
     },
-    headerWrapper: {
-      marginTop: 0,
-    },
     scrollContent: {
-      width: '100%',
+      flex: 1,
       paddingHorizontal: wp(4.5),
+    },
+    listContainer: {
+      paddingBottom: hp(1),
+    },
+    loadingContainer: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingTop: hp(10),
+    },
+    noDataContainer: {
+      flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+      paddingTop: hp(10),
     },
     dateCard: {
       height: hp(8),
@@ -303,7 +494,7 @@ const makeStyles = (
       borderColor: Colors.secondary_040,
       shadowColor: Colors.default_001,
       shadowOffset: { width: 0, height: 6 },
-      shadowOpacity: 1,
+      shadowOpacity: 0.1,
       shadowRadius: 5,
       elevation: 5,
       backgroundColor: Colors.secondary_050,
@@ -314,27 +505,31 @@ const makeStyles = (
     dateCardIcons: {
       flexDirection: 'row',
       flex: 0.6,
+      alignItems: 'center',
     },
     dateRangeWrapper: {
       flexDirection: 'row',
       flex: 1.4,
+      justifyContent: 'center',
+      alignItems: 'center',
     },
     dayRow: {
       height: hp(6.3),
       width: '100%',
       flexDirection: 'row',
       alignItems: 'center',
-      marginBottom: 10,
+      marginBottom: hp(1.5),
     },
     dayInfo: {
       flex: 0.3,
-      paddingLeft: 5,
+      paddingLeft: wp(1),
     },
     offCard: {
       flex: 1.6,
       borderRadius: 10,
       borderWidth: 1,
       borderColor: Colors.secondary_040,
+      backgroundColor: Colors.secondary_050,
       height: hp(6.3),
       justifyContent: 'center',
       alignItems: 'center',
@@ -343,6 +538,7 @@ const makeStyles = (
       flex: 1.6,
       height: hp(6.3),
       flexDirection: 'row',
+      alignItems: 'center',
     },
     timeRangeCard: {
       flex: 0.8,
@@ -350,37 +546,113 @@ const makeStyles = (
       flexDirection: 'row',
       borderRadius: 10,
       borderColor: Colors.secondary_040,
-      padding: 8,
+      backgroundColor: Colors.secondary_050,
+      padding: wp(2),
+      height: '100%',
     },
     timeBlock: {
       flex: 1,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    timeText: {
+      fontFamily: FontsVariant.FigtreeMedium,
+      fontSize: textSize.small_1x,
+      color: Colors.secondary_003
+    },
+    timeTextInd: {
+      fontFamily: FontsVariant.FigtreeMedium,
+      fontSize: textSize.small_2x,
+      color: Colors.secondary_004
     },
     dashWrapper: {
-      flex: 1,
+      flex: 0.3,
       alignItems: 'center',
       justifyContent: 'center',
     },
     dash: {
-      width: wp(5),
+      width: wp(3),
       height: 1,
       backgroundColor: Colors.secondary_004,
-      // marginRight: wp(5),
     },
     hoursWorkedCard: {
       flex: 0.5,
       borderWidth: 1,
       borderRadius: 10,
       borderColor: Colors.secondary_040,
-      padding: 8,
+      backgroundColor: Colors.secondary_050,
+      padding: wp(2),
+      height: '100%',
+      justifyContent: 'center',
+      alignItems: 'center',
     },
     showTasksButton: {
       flex: 0.6,
       borderWidth: 1,
       borderRadius: 10,
       borderColor: Colors.default_001,
+      backgroundColor: Colors.secondary_050,
       alignItems: 'center',
       justifyContent: 'center',
-      height: 30,
+      height: hp(4),
       alignSelf: 'center',
+    },
+    disabledButton: {
+      borderColor: Colors.secondary_004,
+      backgroundColor: Colors.secondary_040,
+    },
+    shadowWrapper: {
+      borderRadius: 10,
+      width: '40%',
+      backgroundColor: Colors.secondary_052,
+      shadowColor: Colors.default_001,
+      shadowOffset: { width: 0, height: 3 },
+      shadowOpacity: 0.2,
+      shadowRadius: 4,
+      elevation: 3,
+    },
+    card: {
+      width: '100%',
+      borderRadius: 10,
+      padding: hp(1.5),
+      alignItems: 'center',
+    },
+    modalContainer: {
+      flex: 1,
+      backgroundColor: Colors.secondary_001,
+      width: '100%',
+    },
+    modalHeaderContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      paddingVertical: hp(1),
+      paddingHorizontal: wp(4),
+      position: 'relative',
+    },
+    closeButton: {
+      position: 'absolute',
+      top: hp(1),
+      right: wp(4),
+    },
+    modalListContainer: {
+      paddingHorizontal: wp(4),
+      paddingTop: hp(1),
+      gap: hp(1),
+    },
+    modalRow: {
+      justifyContent: 'space-around',
+      gap: wp(2),
+    },
+    serviceItemContainer: {
+      flex: 0.48,
+      borderWidth: 1,
+      padding: hp(1.5),
+      backgroundColor: Colors.secondary_051,
+      borderColor: Colors.default_001,
+      borderRadius: 8,
+      alignItems: 'center',
+      justifyContent: 'center',
+      minHeight: hp(5),
     },
   });

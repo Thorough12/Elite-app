@@ -5,7 +5,7 @@ import { END_POINTS } from './constants';
 import { apiServices } from '../Adapter/Axios/axiosService';
 import { ScheduleResponse } from '../Types/AppointmentSchedule';
 import { errorTypes } from '../Types/types';
-import { addCompleteAppointment, addEmergencyAppointment, addEvv, addNewAppointment, addOngoingAppointment, addOpenShiftAppointment, addUpcomingAppointment, setCompleteAppointment, setEmergencyAppointment, setNewAppointment, setOngoingAppointment, setOpenShiftAppointment, setUpcomingAppointment } from '../Model/Appointment/appointmentSlice';
+import { addCompleteAppointment, addEmergencyAppointment, addNewAppointment, addOngoingAppointment, addOpenShiftAppointment, addUpcomingAppointment, setCompleteAppointment, setEmergencyAppointment, setNewAppointment, setOngoingAppointment, setOpenShiftAppointment, setUpcomingAppointment } from '../Model/Appointment/appointmentSlice';
 import { useRef } from 'react';
 import { RescheduleRequest } from '../Types/Schedule';
 import { ErrorMethods } from './ErrorHandler';
@@ -332,48 +332,4 @@ export const useOpenAppointments = (accessToken: string) => {
   });
 
   return { fetchOpenAppointments, isFetchingOpenAppointments, currentPage: currentPage.current, };
-};
-
-interface GetCaregiverEvvParams {
-  accessToken: string;
-  start_date: string;
-  end_date: string;
-  body: RescheduleRequest;
-}
-
-// for getting EVV
-export const useGetCaregiverEVV = () => {
-  const dispatch = useDispatch();
-  const currentPage = useRef(1);
-
-  const {
-    mutateAsync: getCaregiverEvv,
-    isPending: isFetchingCaregiver,
-  } = useMutation<ScheduleResponse, errorTypes, GetCaregiverEvvParams>({
-    mutationKey: [END_POINTS.CAREGIVER_EVV],
-    mutationFn: async ({ accessToken, start_date, end_date, body }) => {
-      const url = `${END_POINTS.CAREGIVER_EVV}?start_date=${start_date}&end_date=${end_date}`;
-
-      return await apiServices.patchCall(url, body, {
-        Authorization: `Bearer ${accessToken}`,
-      });
-    },
-    onSuccess: (data: any) => {
-      colorLog.green(data?.data);
-
-      if (data?.data) {
-        dispatch(addEvv(data?.data));
-      }
-    },
-    onError: (error) => {
-      ErrorMethods.errorHandler(error);
-      console.error('❌ EVV API call failed:', error);
-    },
-  });
-
-  return {
-    getCaregiverEvv,
-    isFetchingCaregiver,
-    currentPageNumber: currentPage.current,
-  };
 };

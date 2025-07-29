@@ -42,6 +42,46 @@ export interface ScheduleResponse {
   data: ScheduleData;
 }
 
+export interface AttendanceEntryBasic {
+  date: string;
+  is_present: boolean;
+}
+
+export interface AttendanceEntryDetailed extends AttendanceEntryBasic {
+  id: string;
+  checkin: string;
+  checkout: string;
+  schedule_in_time: string | null;
+  schedule_out_time: string | null;
+  total_assigned_hour: number;
+  total_hour: number;
+  caregiver_name: string;
+  member_name: string;
+  is_late: boolean;
+  late_count: number;
+  missing_count: number;
+}
+
+export type AttendanceEntry = AttendanceEntryBasic | AttendanceEntryDetailed;
+
+export interface CareplanEntry {
+  id: string;
+  careplan_id: string;
+  careplan_name: string;
+  schedule_id: string;
+  is_completed: boolean;
+  completed_at: string | null;
+}
+export interface EvvData {
+  attendance: AttendanceEntry[];
+  careplan: CareplanEntry[];
+}
+
+export interface EvvResponse {
+  sucess: boolean;
+  message: string;
+  data: EvvData[];
+}
 
 export interface AppointmentStateType {
   NEW_APPOINTMENT: {
@@ -70,8 +110,10 @@ export interface AppointmentStateType {
     pagination: pagination
   },
   APPOINTMENT_ID: string;
-  EVV_LIST: {
-    listData: any[]
+  EVV_DATA: {
+    evvListData: EvvData[],
+    start_date: string,
+    end_date: string
   }
 }
 

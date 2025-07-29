@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { AssessmentItem, NofificationDetails, NotificationSliceType } from '../../Types/NotificationType';
-import { FormSubmission, Pagination } from '../../Types/ComplainsFormType';
+import { FormSubmission, JobItem, Pagination } from '../../Types/ComplainsFormType';
 
 export const initialState: NotificationSliceType = {
     NOTIFICATION: {} as NofificationDetails,
@@ -15,7 +15,16 @@ export const initialState: NotificationSliceType = {
         }
     },
     COMPLIANCE_FORM_DETAILS: {} as FormSubmission,
-    UPCOMING_ASSESSMENT_LIST: [] as AssessmentItem[]
+    UPCOMING_ASSESSMENT_LIST: [] as AssessmentItem[],
+    POST_JOB_LIST: {
+        jobs: [],
+        pagination: {
+            page: 0,
+            page_size: 0,
+            total_pages: 0,
+            total_items: 0
+        }
+    },
 };
 
 export const NotificationSlice = createSlice({
@@ -92,6 +101,35 @@ export const NotificationSlice = createSlice({
                 ...action.payload,
             ]
         },
+
+        setPostJobList: (state, action: PayloadAction<{
+            jobs: JobItem[];
+            pagination: Pagination;
+        }>) => {
+            state.POST_JOB_LIST = action.payload;
+        },
+        addPostJobList: (state, action: PayloadAction<{
+            jobs: JobItem[];
+            pagination: Pagination;
+        }>) => {
+            state.POST_JOB_LIST = {
+                ...state.POST_JOB_LIST,
+                jobs: [
+                    ...state.POST_JOB_LIST.jobs,
+                    ...action.payload.jobs
+                ],
+                pagination: action.payload.pagination || state.POST_JOB_LIST.pagination,
+            };
+        },
+
+        deletePostJob: (state, action: PayloadAction<string>) => {
+            state.POST_JOB_LIST.jobs = state.POST_JOB_LIST.jobs.filter((item) => item.id !== action.payload);
+        },
+        applyPostJobFromList: (state, action: PayloadAction<string>) => {
+            state.POST_JOB_LIST.jobs = state.POST_JOB_LIST.jobs.map((item) =>
+                item.id === action.payload ? { ...item, is_interest: true } : item
+            );
+        },
     },
 });
 
@@ -105,7 +143,11 @@ export const {
     setTheFormDetails,
     updateComplianceFormInList,
     setUpcommingAssessment,
-    addUpcommingAssessment
+    addUpcommingAssessment,
+    setPostJobList,
+    addPostJobList,
+    deletePostJob,
+    applyPostJobFromList
 } = NotificationSlice.actions;
 
 

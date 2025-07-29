@@ -1,24 +1,75 @@
-import {StyleSheet, Text, View} from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
-import {useColor} from '../../Model/Color/useColor';
-import {useSize} from '../../Utils/useSize';
-import {useNavigation} from '@react-navigation/native';
-import {CustomText} from './CustomText';
-import {FontsVariant} from '../../Utils/fontsVariant';
-import {textSize} from '../../Utils/textSize';
-import {BlankSpace} from './BlankSpace';
-import {CustomImage} from './CustomImage';
-import {images} from '../../Utils/ImagePath';
+import { useResponsive } from '../../Controller/Styles/useResponsive';
+import { useColor } from '../../Model/Color/useColor';
+import { SizeType, useSize } from '../../Utils/useSize';
+import { useNavigation } from '@react-navigation/native';
+import { CustomText } from './CustomText';
+import { FontsVariant } from '../../Utils/fontsVariant';
+import { textSize } from '../../Utils/textSize';
+import { BlankSpace } from './BlankSpace';
+import { CustomImage } from './CustomImage';
+import { images } from '../../Utils/ImagePath';
 import { Button, ButtonVariant } from './Button';
 import { NavigationProp } from '../../Types/types';
+import { JobItem } from '../../Types/ComplainsFormType';
+import moment from 'moment';
+import { useAppDispatch } from '../../Adapter/Redux/Store/useAppDispatch';
+import { applyPostJobFromList, deletePostJob } from '../../Model/Notification/notificationSlice';
+import { acceptPostJob } from '../../Utils/apiComplainsForm';
+import { useAppSelector } from '../../Adapter/Redux/Store/useAppSelector';
+import { colorLog } from '../../Utils/colorLog';
 
-const CareGiverJobPostComp = ({cardWidth}: {cardWidth: number}) => {
-  const {wp, hp} = useResponsive();
+const CareGiverJobPostComp = ({ data, cardWidth }: { data: JobItem, cardWidth: number }) => {
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   const navigation = useNavigation<NavigationProp>();
   const styles = StyleSheet.create({});
+  const dispatch = useAppDispatch();
+  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
+  const { applyPostJob, isFetching } = acceptPostJob(access_token);
+
+  const getRelativeTime = (date: string) => {
+    return `Posted ${moment(date).fromNow()}`;
+  };
+
+  const formatDateWithSuffix = (dateString: string): string => {
+    const date = moment(dateString);
+
+    const day = date.date();
+    const month = date.format('MMM');
+    const year = date.year();
+
+    // Determine suffix
+    const getSuffix = (d: number) => {
+      if (d > 3 && d < 21) return 'th';
+      switch (d % 10) {
+        case 1: return 'st';
+        case 2: return 'nd';
+        case 3: return 'rd';
+        default: return 'th';
+      }
+    };
+
+    return `${day}${getSuffix(day)} ${month}, ${year}`;
+  };
+
+
+  const onAccept = () => {
+    applyPostJob(
+      { job_id: data.id },
+      {
+        onSuccess: (res) => {
+          colorLog.green(res);
+          dispatch(applyPostJobFromList(data.id));
+        },
+        onError: (err) => {
+          colorLog.red(err);
+        },
+      }
+    );
+  }
 
   return (
     <>
@@ -39,7 +90,7 @@ const CareGiverJobPostComp = ({cardWidth}: {cardWidth: number}) => {
             height: wp(28),
             borderRadius: wp(5),
           }}>
-          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <View
               style={{
                 backgroundColor: Colors.secondary_001,
@@ -52,7 +103,7 @@ const CareGiverJobPostComp = ({cardWidth}: {cardWidth: number}) => {
                 borderRadius: wp(4),
               }}>
               <CustomText
-                text={'23rd Mar, 2025'}
+                text={formatDateWithSuffix(data?.posted_at)}
                 fontFamily={FontsVariant.FigtreeMedium}
                 fontSize={textSize.small_1xl}
                 color={Colors.secondary_003}
@@ -73,7 +124,7 @@ const CareGiverJobPostComp = ({cardWidth}: {cardWidth: number}) => {
                 marginRight: wp(2),
               }}>
               <CustomText
-                text={'Full Time'}
+                text={data?.employment_type}
                 fontFamily={FontsVariant.FigtreeMedium}
                 fontSize={textSize.small_2x}
                 color={'#78718E'}
@@ -82,14 +133,14 @@ const CareGiverJobPostComp = ({cardWidth}: {cardWidth: number}) => {
           </View>
           <BlankSpace height={hp(1)} />
           <CustomText
-            text={'Certified Nursing Assistant'}
+            text={data?.title}
             fontFamily={FontsVariant.FigtreeSemiBold}
             fontSize={textSize.small_4x}
             color={Colors.secondary_003}
-            style={{paddingHorizontal: wp(3)}}
+            style={{ paddingHorizontal: wp(3) }}
           />
           <BlankSpace height={hp(1)} />
-          <View style={{flexDirection: 'row', paddingHorizontal: wp(2)}}>
+          <View style={{ flexDirection: 'row', paddingHorizontal: wp(2) }}>
             <CustomImage
               source={images.marker}
               resizeMode="contain"
@@ -98,7 +149,7 @@ const CareGiverJobPostComp = ({cardWidth}: {cardWidth: number}) => {
             />
             <BlankSpace width={wp(1)} />
             <CustomText
-              text={'Indore, Madhya pradesh'}
+              text={data?.street_address + ", " + data?.city + ", " + data?.state}
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_2x}
               color={Colors.secondary_004}
@@ -106,23 +157,31 @@ const CareGiverJobPostComp = ({cardWidth}: {cardWidth: number}) => {
           </View>
         </View>
 
-        <View style={{flexDirection: 'row', justifyContent: 'space-between',marginTop:hp(1)}}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: hp(1) }}>
           <CustomText
-            text={'Posted 1 week ago'}
+            text={getRelativeTime(data?.posted_at)}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_1x}
             color={Colors.secondary_004}
-            style={{paddingHorizontal:wp(5),marginTop:hp(1)}}
+            style={{ paddingHorizontal: wp(5), marginTop: hp(1) }}
           />
-          <Button
+          {data.is_interest ? <CustomText
+            text={"Applied"}
+            fontFamily={FontsVariant.FigtreeBold}
+            fontSize={textSize.small_3xl}
+            color={Colors.default_001}
+            style={{ paddingHorizontal: wp(5), marginTop: hp(1) }}
+          /> : <Button
             titleSize={getSize(SizeType.small_4x)}
             height={hp(3.8)}
             width={'30%'}
-            title="Apply"
+            title={"Apply"}
             variant={ButtonVariant.grayBackground1}
-            onPress={() => console.log('test1')}
-            style={{marginRight:wp(4)}}
-          />
+            onPress={() => onAccept()}
+            style={{ marginRight: wp(4) }}
+            isButtonLoading={isFetching}
+          />}
+
         </View>
       </View>
     </>

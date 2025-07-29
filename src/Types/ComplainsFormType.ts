@@ -10,12 +10,44 @@ export interface FormResponse {
       pagination: Pagination;
     
   }
+
+  export interface PostJobListResponse {
+    sucess: boolean;
+    message: string;
+    data: PostJobListResp
+  }
+
+
+  export interface PostJobListResp {
+      jobs: JobItem[];
+      pagination: Pagination;
+  }
+  export interface JobLocation {
+    lat: number;
+    lon: number;
+  }
+
+  export interface JobItem {
+    id: string;
+    title: string;
+    job_description: string;
+    employment_type: string;
+    posted_at: string; // ISO Date string
+    street_address: string;
+    city: string;
+    state: string;
+    zipcode: string;
+    country: string;
+    location: JobLocation;
+    is_interest: boolean;
+  }
   export interface Pagination {
     page: number;
     page_size: number;
     total_pages: number;
     total_items: number;
   }
+
   export interface FormSubmission {
     form_filled_data_id: string;
     form_field_id: string;
