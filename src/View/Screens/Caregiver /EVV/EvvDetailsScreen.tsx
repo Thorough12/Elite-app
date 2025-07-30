@@ -374,6 +374,7 @@ const EvvDetailsScreen = () => {
             />
           </View>
         ) : (
+          <View style={{flex: 1}}>
           <CustomPaginatedFlatList
             data={evvData}
             keyExtractor={(item, index) => `evv-${index}-${item.date || index}`}
@@ -382,13 +383,10 @@ const EvvDetailsScreen = () => {
             renderItem={renderEvvItem}
             showsVerticalScrollIndicator={false}
             contentContainerStyle={styles.listContainer}
+            
           />
-        )}
-
-        <BlankSpace height={hp(2)} />
-
-        {/* Total Working Hours Card */}
-        <View style={styles.shadowWrapper}>
+           <BlankSpace height={hp(2)} />
+          <View style={styles.shadowWrapper}>
           <LinearGradient
             colors={[Colors.secondary_031, Colors.secondary_032]}
             style={styles.card}
@@ -408,7 +406,8 @@ const EvvDetailsScreen = () => {
             />
           </LinearGradient>
         </View>
-
+        </View>
+        )}
         <BlankSpace height={hp(3)} />
       </View>
 
@@ -473,6 +472,7 @@ const makeStyles = (
     },
     listContainer: {
       paddingBottom: hp(1),
+      
     },
     loadingContainer: {
       flex: 1,
