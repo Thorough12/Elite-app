@@ -27,7 +27,7 @@ import { useNavigation } from '@react-navigation/native';
 import { NavigationProp } from '../../../Types/types';
 import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
-import { END_POINTS } from '../../../Utils/constants';
+import { END_POINTS, RESCHEDULE_STATUS } from '../../../Utils/constants';
 import { useMutation } from '@tanstack/react-query';
 import { ScheduleDay, ScheduleDetailsResponse } from '../../../Types/AppointmentSchedule';
 import { apiServices } from '../../../Adapter/Axios/axiosService';
@@ -437,7 +437,10 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
         <BlankSpace height={hp(2)} />
         {renderContent()}
         <BlankSpace height={hp(2)} />
-        {(appointmentDetails?.schedule?.is_schedule_today && !userDetails?.attendance?.is_logged_in) && <Button
+        {(appointmentDetails?.schedule?.is_schedule_today && 
+        !userDetails?.attendance?.is_logged_in && 
+        RESCHEDULE_STATUS[1].value === schedule?.residence_status) 
+        && <Button
           titleSize={getSize(SizeType.small_4x)}
           height={hp(6.3)}
           width={'90%'}

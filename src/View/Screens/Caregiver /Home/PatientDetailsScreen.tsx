@@ -345,7 +345,12 @@ const PatientDetails = () => {
 
             <BlankSpace height={hp(1)} />
 
-            {(appointmentDetails?.schedule?.status === ScheduleStatus?.ACCEPT && appointmentDetails?.schedule?.is_schedule_today && !userDetails?.attendance?.is_logged_in) && <Button
+            {(appointmentDetails?.schedule?.status === ScheduleStatus?.ACCEPT && 
+            appointmentDetails?.schedule?.is_schedule_today && 
+            !userDetails?.attendance?.is_logged_in && 
+            RESCHEDULE_STATUS[1].value === appointmentDetails?.schedule?.residence_status) 
+            && 
+            <Button
               titleSize={getSize(SizeType.small_4x)}
               height={hp(6.3)}
               width={'100%'}
@@ -422,7 +427,7 @@ const PatientDetails = () => {
             </View>
 
             <BlankSpace height={hp(2)} />
-            {appointmentDetails?.care_plan?.length > 0 && <CarePlans disable={true} plans={appointmentDetails?.care_plan} />}
+            {appointmentDetails?.schedule?.schedule_careplan?.length > 0 && <CarePlans disable={true} plans={appointmentDetails?.schedule?.schedule_careplan} />}
             <BlankSpace height={hp(2)} />
 
             {appointmentDetails?.schedule?.special_notes != '' && appointmentDetails?.schedule?.special_notes != null && <View style={styles.notesContainer}>
