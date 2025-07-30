@@ -1,5 +1,5 @@
-import { FlatList, StyleSheet, TouchableOpacity, View } from 'react-native';
-import React from 'react';
+import { FlatList, Image, StyleSheet, TouchableOpacity, View } from 'react-native';
+import React, { useState } from 'react';
 import { useResponsive } from '../../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../../Utils/useSize';
@@ -13,19 +13,27 @@ import { BlankSpace } from '../../../Components/BlankSpace';
 import { Button, ButtonVariant } from '../../../Components/Button';
 import { useNavigation } from '@react-navigation/native';
 import { Screens } from '../../../../Adapter/Navigation/screenTypes';
+import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
+import { VoiceNote } from '../../../../Types/AppointmentSchedule';
+import AudioRecorderPlayer from 'react-native-audio-recorder-player';
 
-const voiceNotes = [
-  { id: 1, text: 'Inserting any fantasy text', icon: images.play },
-  { id: 2, text: 'Inserting any fantasy text', icon: images.pause },
-  { id: 3, text: 'Inserting any fantasy text', icon: images.play },
-  { id: 4, text: 'Inserting any fantasy text', icon: images.play },
-];
+
+const audioRecorderPlayer = AudioRecorderPlayer;
+
 
 const VoiceNoteComp = () => {
   const { wp, hp } = useResponsive();
   const navigation = useNavigation();
   const Colors = useColor();
-  const { getSize } = useSize();
+
+
+  const appointmentDetails = useAppSelector((state) => state.AppointmentSlice.APPOINTMENT_DETAILS);
+
+  const { care_plan, schedule } = appointmentDetails
+
+  const [playingNoteId, setPlayingNoteId] = React.useState<string | null>(null);
+  const [playbackState, setPlaybackState] = React.useState<'playing' | 'paused' | 'stopped'>('stopped');
+
 
   const styles = StyleSheet.create({
     cardContainer: {
@@ -81,11 +89,53 @@ const VoiceNoteComp = () => {
     },
   });
 
+
+  const onStartPlayFromUrl = async (url: string, id: string) => {
+    try {
+      // If same note and currently playing => pause
+      if (playingNoteId === id && playbackState === 'playing') {
+        await audioRecorderPlayer.pausePlayer();
+        setPlaybackState('paused');
+        return;
+      }
+
+      // If same note and currently paused => resume
+      if (playingNoteId === id && playbackState === 'paused') {
+        await audioRecorderPlayer.resumePlayer();
+        setPlaybackState('playing');
+        return;
+      }
+
+      // New or different note => stop previous and start new
+      await audioRecorderPlayer.stopPlayer();
+      audioRecorderPlayer.removePlayBackListener();
+
+      await audioRecorderPlayer.startPlayer(url);
+      audioRecorderPlayer.setVolume(1.0);
+      setPlayingNoteId(id);
+      setPlaybackState('playing');
+
+      audioRecorderPlayer.addPlayBackListener((e) => {
+        if (e.currentPosition >= e.duration) {
+          audioRecorderPlayer.stopPlayer();
+          audioRecorderPlayer.removePlayBackListener();
+          setPlayingNoteId(null);
+          setPlaybackState('stopped');
+        }
+        return;
+      });
+    } catch (e) {
+      console.log('Error playing from URL:', e);
+      setPlayingNoteId(null);
+      setPlaybackState('stopped');
+    }
+  };
+
   const renderSoundBox = () => {
     return (
-      <TouchableOpacity 
-      activeOpacity={0.8} 
-      onPress={() => navigation.navigate(Screens.VoiceNote)} 
+      <TouchableOpacity
+        activeOpacity={0.8}
+        onPress={() => navigation.navigate(Screens.VoiceNote)}
       >
         <LinearGradient
           colors={[Colors.secondary_037, Colors.secondary_038]}
@@ -147,6 +197,14 @@ const VoiceNoteComp = () => {
     );
   };
 
+
+  const getPlaybackIcon = (id: string) => {
+    if (playingNoteId === id && playbackState === 'playing') return images.playpause;
+    if (playingNoteId === id && playbackState === 'paused') return images.play;
+    return images.play; // default icon
+  };
+
+
   const renderSoundListing = () => {
     return (
       <>
@@ -170,13 +228,15 @@ const VoiceNoteComp = () => {
         </View>
         <BlankSpace height={hp(1.5)} />
         <FlatList
-          data={voiceNotes}
+          data={schedule?.notes?.filter((item: VoiceNote) =>
+            item?.voice_note_url !== null && item?.voice_note_text == null
+          )}
           keyExtractor={item => item.id.toString()}
           contentContainerStyle={{
             paddingHorizontal: wp(5),
             paddingBottom: hp(2),
           }}
-          renderItem={({ item }) => (
+          renderItem={({ item }: { item: VoiceNote }) => (
             <View>
               <LinearGradient
                 colors={['#F1E9FF', '#F7F2FF']}
@@ -190,24 +250,24 @@ const VoiceNoteComp = () => {
                   marginBottom: hp(1.5),
                 }}>
                 <TouchableOpacity
+                  onPress={() => onStartPlayFromUrl(item?.voice_note_url, item?.id)}
                   style={{
                     width: wp(8),
                     height: wp(8),
                     borderRadius: wp(4),
-                    backgroundColor: '#9667E033',
+                    backgroundColor: Colors.default_001,
                     justifyContent: 'center',
                     alignItems: 'center',
                     marginRight: wp(3),
                   }}>
-                  <CustomImage
-                    source={item.icon}
-                    height={wp(4.5)}
-                    width={wp(4.5)}
-                    resizeMode="contain"
+                  <Image
+                    source={getPlaybackIcon(item.id)}
+                    tintColor={'white'}
+                    style={{ height: wp(4.5), width: wp(4.5), resizeMode: 'contain' }}
                   />
                 </TouchableOpacity>
                 <CustomText
-                  text={item.text}
+                  text={item.title}
                   fontSize={textSize.small_2xl}
                   fontFamily={FontsVariant.FigtreeSemiBold}
                   color={Colors.secondary_006}
@@ -225,7 +285,9 @@ const VoiceNoteComp = () => {
     <>
       {renderSoundBox()}
       <BlankSpace height={hp(2)} />
-      {renderSoundListing()}
+      {schedule?.notes?.filter((item: VoiceNote) =>
+        item?.voice_note_url !== null && item?.voice_note_text == null
+      ).length > 0 && renderSoundListing()}
     </>
   );
 };

@@ -43,7 +43,7 @@ const CarePlans = ({ disable = false, plans }: { disable?: boolean, plans?: Care
   const styles = makeStyleSheet(Colors, wp, hp);
   const dispatch = useAppDispatch();
 
-  const accessToken = useAppSelector((state) => state.AuthSlice.accessToken);
+  const accessToken = useAppSelector((state) => state.AuthSlice.TOKEN);
 
   const [loading, setLoading] = useState(false);
   

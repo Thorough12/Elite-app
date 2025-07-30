@@ -28,12 +28,16 @@ const WrittenNoteComp = () => {
   const navigation = useNavigation();
   const { getSize } = useSize();
 
-  // State to track expanded items
-  const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
+
 
   const appointmentDetails = useAppSelector((state) => state.AppointmentSlice.APPOINTMENT_DETAILS);
 
   const { care_plan, schedule } = appointmentDetails
+
+
+  // State to track expanded items
+  const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
+
 
   // Custom LayoutAnimation configuration
   const customLayoutAnimation = {
@@ -220,7 +224,7 @@ const WrittenNoteComp = () => {
 
   const renderWriteBox = () => {
     return (
-      <TouchableOpacity 
+      <TouchableOpacity
         activeOpacity={0.8}
         onPress={() => navigation.navigate(Screens.WrittenNote)}
         style={{
@@ -314,9 +318,9 @@ const WrittenNoteComp = () => {
           />
         </View>
         <BlankSpace height={hp(2)} />
-        
+
         <FlatList
-          data={schedule?.notes?.filter((item:VoiceNote) => 
+          data={schedule?.notes?.filter((item: VoiceNote) =>
             item?.voice_note_text !== null && item?.voice_note_url == null
           )}
           keyExtractor={item => item.id.toString()}
@@ -325,9 +329,9 @@ const WrittenNoteComp = () => {
             paddingBottom: hp(2),
           }}
           showsVerticalScrollIndicator={false}
-          renderItem={({ item, index }:{item:VoiceNote, index: number}) => {
+          renderItem={({ item, index }: { item: VoiceNote, index: number }) => {
             const isExpanded = expandedItems.has(item.id);
-            
+
             return (
               <Animated.View style={[styles.noteItem]}>
                 <LinearGradient
@@ -336,23 +340,23 @@ const WrittenNoteComp = () => {
                     borderRadius: 20,
                     overflow: 'hidden',
                   }}>
-                  
+
                   {/* Header Section - Always visible */}
                   <TouchableOpacity
                     activeOpacity={0.6}
                     onPress={() => toggleItemExpansion(item.id)}
                     style={styles.noteHeader}>
-                    
+
                     <View style={styles.iconContainer}>
                       <CustomImage
                         source={images.text}
                         height={wp(6)}
                         width={wp(6)}
                         resizeMode="contain"
-                        // style={{ tintColor: '#9667E0' }}
+                      // style={{ tintColor: '#9667E0' }}
                       />
                     </View>
-                    
+
                     <View style={{ flex: 1 }}>
                       <CustomText
                         text={item.title}
@@ -368,24 +372,24 @@ const WrittenNoteComp = () => {
                         color="#9667E080"
                       />
                     </View>
-                    
+
                     {/* Animated Chevron */}
                     <AnimatedChevron isExpanded={isExpanded} />
                   </TouchableOpacity>
-                  
+
                   {/* Expanded Content - Only visible when expanded */}
                   {isExpanded && (
                     <>
                       <View style={styles.separator} />
                       <View style={styles.expandedContent}>
                         {/* <View style={styles.contentText}> */}
-                          <CustomText
-                            text={item.voice_note_text || 'No content available'}
-                            fontSize={textSize.small_2xl}
-                            fontFamily={FontsVariant.FigtreeRegular}
-                            color={Colors.secondary_006}
-                            style={styles.contentText}
-                          />
+                        <CustomText
+                          text={item.voice_note_text || 'No content available'}
+                          fontSize={textSize.small_2xl}
+                          fontFamily={FontsVariant.FigtreeRegular}
+                          color={Colors.secondary_006}
+                          style={styles.contentText}
+                        />
                         {/* </View> */}
                       </View>
                     </>
@@ -396,7 +400,7 @@ const WrittenNoteComp = () => {
           }}
         />
 
-       
+
       </>
     );
   };
@@ -405,7 +409,9 @@ const WrittenNoteComp = () => {
     <>
       {renderWriteBox()}
       <BlankSpace height={hp(2)} />
-      {schedule?.notes?.length > 0 && renderWriteNotes()}
+      {schedule?.notes?.filter((item: VoiceNote) =>
+            item?.voice_note_text !== null && item?.voice_note_url == null
+          )?.length > 0 && renderWriteNotes()}
     </>
   );
 };

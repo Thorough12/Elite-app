@@ -80,7 +80,8 @@ export const END_POINTS = {
   CHECK_OUT:'/agency/schedule/check-out/',
 
   MAKE_COMPLETE_CAREPLAN:'/agency/mark-careplan-completed/',
-  SAVE_NOTE:'/agency/save-note'
+  SAVE_NOTE:'/agency/save-note',
+  UPLOAD_VOICE_URL:'/core/upload-audio-recording'
 
 };
 

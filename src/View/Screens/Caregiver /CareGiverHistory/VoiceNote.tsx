@@ -1,242 +1,670 @@
-import {Animated, Platform, StyleSheet, TouchableOpacity, View} from 'react-native';
-import React, { useRef, useState } from 'react';
-import {useResponsive} from '../../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../../Model/Color/useColor';
-import {useSize} from '../../../../Utils/useSize';
+import React, { useState, useRef, useEffect } from 'react';
+import {
+  View,
+  TouchableOpacity,
+  Platform,
+  Alert,
+  PermissionsAndroid,
+  Animated,
+  StyleSheet,
+  Image,
+  ActivityIndicator,
+} from 'react-native';
+import AudioRecorderPlayer from 'react-native-audio-recorder-player';
+import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../../Model/Color/useColor';
+import { useSize } from '../../../../Utils/useSize';
 import CommonHeader from '../../../Components/CommonHeader';
-import {CustomImage} from '../../../Components/CustomImage';
-import {images} from '../../../../Utils/ImagePath';
-import {BlankSpace} from '../../../Components/BlankSpace';
-import {CustomText} from '../../../Components/CustomText';
-import {FontsVariant} from '../../../../Utils/fontsVariant';
-import {textSize} from '../../../../Utils/textSize';
+import { CustomImage } from '../../../Components/CustomImage';
+import { images } from '../../../../Utils/ImagePath';
+import { BlankSpace } from '../../../Components/BlankSpace';
+import { CustomText } from '../../../Components/CustomText';
+import { FontsVariant } from '../../../../Utils/fontsVariant';
+import { textSize } from '../../../../Utils/textSize';
+import Svg, { Circle } from 'react-native-svg';
+import { END_POINTS } from '../../../../Utils/constants';
+import { apiServices } from '../../../../Adapter/Axios/axiosService';
+import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
+import { useNavigation } from '@react-navigation/native';
+import { errorTypes, NavigationProp } from '../../../../Types/types';
+import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
+import { ToastMessage } from '../../../../Adapter/Alert/ToastMessage';
+import { addNoteInAppointmentDetails } from '../../../../Model/Appointment/appointmentSlice';
+import { ErrorMethods } from '../../../../Utils/ErrorHandler';
+import { useMutation } from '@tanstack/react-query';
+const audioRecorderPlayer = AudioRecorderPlayer;
 
 const VoiceNote = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
+  const dispatch = useAppDispatch();
+  const navigation = useNavigation<NavigationProp>();
 
-  const styles = StyleSheet.create({});
+  const accessToken = useAppSelector((state) => state.AuthSlice.TOKEN);
+  const appointmentDetails = useAppSelector((state) => state.AppointmentSlice.APPOINTMENT_DETAILS);
+
+  const { care_plan, schedule } = appointmentDetails
+  // States
+  const [recordingUri, setRecordingUri] = useState('');
+  const [isRecording, setIsRecording] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [recordingTime, setRecordingTime] = useState(0);
+  const [totalRecordingTime, setTotalRecordingTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [svgProgress, setSvgProgress] = useState(0); // Separate state for SVG progress
+  const [isUploading, setIsUploading] = useState(false); // Upload/save state
+
+
+
+  console.log('state.......', recordingUri, isRecording, isPaused, isPlaying, totalRecordingTime, duration, svgProgress, isUploading)
+
+  // Animation refs
   const progressAnim = useRef(new Animated.Value(0)).current;
   const rippleAnim = useRef(new Animated.Value(0)).current;
-  const [isRecording, setIsRecording] = useState(false);
+  const svgProgressAnim = useRef(new Animated.Value(0)).current; // Separate animation for SVG
 
-  
+  const styles = StyleSheet.create({});
+
+  // Auto-stop recording after 2 minutes
+  useEffect(() => {
+    let timer;
+    if (isRecording && !isPaused) {
+      timer = setTimeout(() => {
+        onStopRecord();
+        handleSave(); // Auto-save after 2 minutes
+      }, (1 * 60 * 1000) - totalRecordingTime);
+    }
+    return () => {
+      if (timer) clearTimeout(timer);
+    };
+  }, [isRecording, isPaused, totalRecordingTime]);
+
   const renderHeader = () => {
     return <CommonHeader title={'Voice Note'} isBack={true} />;
   };
 
   const stopRecordingAnimations = () => {
     setIsRecording(false);
+    setIsPaused(false);
     progressAnim.setValue(0);
+    svgProgressAnim.stopAnimation();
     rippleAnim.stopAnimation();
     rippleAnim.setValue(0);
   };
+
   const startRecordingAnimations = () => {
     setIsRecording(true);
-  
-    // Start 2-minute progress animation
+    setIsPaused(false);
+
+    // Calculate remaining duration and current progress
+    const maxTime = 1 * 60 * 1000; // 2 minutes
+    const currentTotalTime = totalRecordingTime;
+    const remainingDuration = maxTime - currentTotalTime;
+    const startValue = currentTotalTime / maxTime;
+
+    // Set initial values
+    progressAnim.setValue(startValue);
+    svgProgressAnim.setValue(startValue);
+
+    // Start progress animation from current position
     Animated.timing(progressAnim, {
       toValue: 1,
-      duration: 2 * 60 * 1000,
+      duration: remainingDuration,
       useNativeDriver: false,
     }).start();
-  
+
+    // Start SVG progress animation
+    Animated.timing(svgProgressAnim, {
+      toValue: 1,
+      duration: remainingDuration,
+      useNativeDriver: false,
+    }).start();
+
     // Start ripple loop
     Animated.loop(
       Animated.sequence([
         Animated.timing(rippleAnim, {
           toValue: 1,
-          duration: 1000,
+          duration: 800,
           useNativeDriver: true,
         }),
         Animated.timing(rippleAnim, {
           toValue: 0,
-          duration: 1000,
+          duration: 800,
           useNativeDriver: true,
         }),
       ])
     ).start();
   };
-  
-  const renderCircularProgress = () => {
-    const rotate = progressAnim.interpolate({
-      inputRange: [0, 1],
-      outputRange: ['0deg', '360deg'],
-    });
-  
-    const opacity = progressAnim.interpolate({
-      inputRange: [0, 0.01],
-      outputRange: [0, 1],
-      extrapolate: 'clamp',
-    });
-  
+
+  const pauseRecordingAnimations = () => {
+    setIsPaused(true);
+    progressAnim.stopAnimation();
+    svgProgressAnim.stopAnimation();
+    rippleAnim.stopAnimation();
+    rippleAnim.setValue(0);
+  };
+
+  // Recording functions
+  const onStartRecord = async () => {
+    try {
+      if (Platform.OS === 'android') {
+        const granted = await PermissionsAndroid.request(
+          PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
+          {
+            title: 'Microphone Permission',
+            message: 'App needs access to your microphone',
+            buttonNeutral: 'Ask Me Later',
+            buttonNegative: 'Cancel',
+            buttonPositive: 'OK',
+          }
+        );
+        if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
+          Alert.alert('Permission Denied', 'Microphone permission is required');
+          return;
+        }
+      }
+
+      const result = await audioRecorderPlayer.startRecorder();
+
+      audioRecorderPlayer.addRecordBackListener((e) => {
+        const currentTime = (e.currentPosition || 0) + totalRecordingTime;
+        console.log('currentTime from start......', currentTime)
+        setRecordingTime(currentTime);
+        return;
+      });
+
+      console.log('result from start......', result)
+
+      setRecordingUri(result);
+      startRecordingAnimations();
+    } catch (e) {
+      console.log('Error starting recording:', e);
+      Alert.alert('Error', 'Failed to start recording');
+    }
+  };
+
+  const onPauseRecord = async () => {
+    try {
+      await audioRecorderPlayer.pauseRecorder();
+      audioRecorderPlayer.removeRecordBackListener();
+      setTotalRecordingTime(recordingTime);
+      pauseRecordingAnimations();
+    } catch (e) {
+      console.log('Error pausing recording:', e);
+      Alert.alert('Error', 'Failed to pause recording');
+    }
+  };
+
+  const onResumeRecord = async () => {
+    try {
+      await audioRecorderPlayer.resumeRecorder();
+
+      audioRecorderPlayer.addRecordBackListener((e) => {
+        const currentTime = (e.currentPosition || 0) + totalRecordingTime;
+        setRecordingTime(currentTime);
+        return;
+      });
+
+      startRecordingAnimations();
+    } catch (e) {
+      console.log('Error resuming recording:', e);
+      Alert.alert('Error', 'Failed to resume recording');
+    }
+  };
+
+  const onStopRecord = async () => {
+    try {
+      const result = await audioRecorderPlayer.stopRecorder();
+      audioRecorderPlayer.removeRecordBackListener();
+      setRecordingUri(result);
+      setTotalRecordingTime(recordingTime);
+      stopRecordingAnimations();
+    } catch (e) {
+      console.log('Error stopping recording:', e);
+      Alert.alert('Error', 'Failed to stop recording');
+    }
+  };
+
+  const onStartPlay = async () => {
+    try {
+      await audioRecorderPlayer.startPlayer(recordingUri);
+      audioRecorderPlayer.setVolume(1.0);
+
+      audioRecorderPlayer.addPlayBackListener((e) => {
+        setDuration(e.duration || duration);
+
+        if (e.currentPosition >= e.duration) {
+          onStopPlay();
+        }
+        return;
+      });
+
+      setIsPlaying(true);
+    } catch (e) {
+      console.log('Error playing recording:', e);
+      Alert.alert('Error', 'Failed to play recording');
+    }
+  };
+
+  const onPausePlay = async () => {
+    try {
+      await audioRecorderPlayer.pausePlayer();
+      setIsPlaying(false);
+    } catch (e) {
+      console.log('Error pausing playback:', e);
+    }
+  };
+
+  const onStopPlay = async () => {
+    try {
+      await audioRecorderPlayer.stopPlayer();
+      audioRecorderPlayer.removePlayBackListener();
+      setIsPlaying(false);
+    } catch (e) {
+      console.log('Error stopping playback:', e);
+    }
+  };
+
+  // API call function
+  const uploadRecording = async (audioUri: string) => {
+    console.log('audioUri', audioUri)
+    try {
+      const formData = new FormData();
+
+      const audioType = Platform.OS === 'ios' ? 'audio/m4a' : 'audio/mp4';
+      const fileName = Platform.OS === 'ios' ? 'recording.m4a' : 'recording.mp4';
+
+      formData.append(`file`, {
+        uri: Platform.OS === 'android' ? `file://${audioUri}` : audioUri,
+        name: fileName,
+        type: audioType,
+      });
+
+      const response: any = await apiServices.postCall(
+        END_POINTS.UPLOAD_VOICE_URL,
+        formData,
+        {},
+        {
+          'Content-Type': 'multipart/form-data',
+          Authorization: `Bearer ${accessToken}`,
+        }
+      );
+
+
+      console.log('response.....', response)
+
+      const { sucess, data, message } = response
+      if (response?.sucess) {
+        mutate({
+          body: {
+            title: generateVoiceNoteFunctionName(),
+            voice_note_url: data?.audio_url,
+            schedule_id: schedule?.id
+          }
+        })
+      }
+      // if (response.ok) {
+      //   const result = await response.json();
+      //   Alert.alert('Success', 'Recording uploaded successfully!');
+      //   return result;
+      // } else {
+      //   throw new Error('Upload failed');
+      // }
+    } catch (error) {
+      console.log('Upload error:', error);
+      handleReset();
+      Alert.alert('Error', 'Failed to upload recording');
+      throw error;
+    }
+  };
+
+  function generateVoiceNoteFunctionName(): string {
+    const timestamp = Date.now(); // or use a random number if preferred
+    return `Voice_note${timestamp}`;
+  }
+
+  const { mutate, isPending } = useMutation({
+    mutationKey: [END_POINTS.SAVE_NOTE],
+    mutationFn: async ({
+      body
+    }: {
+      body: {
+        title: string;
+        voice_note_url?: string;
+        voice_note_text?: string;
+        schedule_id: string;
+      }
+    }): Promise<any> => {
+      return await apiServices.postCall(END_POINTS.SAVE_NOTE, body, {}, {
+        Authorization: `Bearer ${accessToken}`,
+      });
+    },
+    onSuccess: (data: any) => {
+      ToastMessage.TOAST_LONG_BOTTOM(data?.message);
+      dispatch(addNoteInAppointmentDetails(data?.data))
+      navigation.goBack();
+    },
+    onError: (error: errorTypes) => {
+      ErrorMethods.errorHandler(error);
+    },
+  });
+
+  const handleSave = async () => {
+    if (isUploading) return; // Prevent multiple save attempts
+
+    let uriToUpload = recordingUri;
+
+    // If currently recording, stop it first to get the URI
+    if (isRecording || isPaused) {
+      try {
+        const result = await audioRecorderPlayer.stopRecorder();
+        audioRecorderPlayer.removeRecordBackListener();
+        // uriToUpload = result;
+        setRecordingUri(result);
+        setTotalRecordingTime(recordingTime);
+        stopRecordingAnimations();
+      } catch (e) {
+        console.log('Error stopping recording for save:', e);
+        Alert.alert('Error', 'Failed to save recording');
+        return;
+      }
+    }
+
+    if (uriToUpload) {
+      setIsUploading(true);
+      try {
+        await uploadRecording(uriToUpload);
+        // Reset everything after successful upload
+        handleReset();
+      } catch (error) {
+        // Error already handled in uploadRecording
+      } finally {
+        setIsUploading(false);
+      }
+    } else {
+      Alert.alert('No Recording', 'Please record a voice note first.');
+    }
+  };
+
+  const handleReset = () => {
+    // Stop any ongoing recording or playback
+    if (isRecording || isPaused) {
+      audioRecorderPlayer.stopRecorder();
+      audioRecorderPlayer.removeRecordBackListener();
+    } else if (isPlaying) {
+      onStopPlay();
+    }
+
+    // Reset all states
+    setRecordingUri('');
+    setDuration(0);
+    setRecordingTime(0);
+    setTotalRecordingTime(0);
+    setSvgProgress(0);
+    setIsUploading(false);
+    stopRecordingAnimations();
+
+    // Reset all animations
+    progressAnim.setValue(0);
+    svgProgressAnim.setValue(0);
+  };
+
+  const handlePlayPause = () => {
+    if (recordingUri) {
+      if (isPlaying) {
+        onPausePlay();
+      } else {
+        onStartPlay();
+      }
+    }
+  };
+
+  // Fixed handleMicPress function - removed platform restriction
+  const handleMicPress = async () => {
+    // Don't allow mic actions while uploading
+    if (isUploading) return;
+
+    // Request permission for Android
+    if (Platform.OS === 'android') {
+      const granted = await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
+        {
+          title: 'Microphone Permission',
+          message: 'App needs access to your microphone',
+          buttonNeutral: 'Ask Me Later',
+          buttonNegative: 'Cancel',
+          buttonPositive: 'OK',
+        }
+      );
+      if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
+        Alert.alert('Permission Denied', 'Microphone permission is required');
+        return;
+      }
+    }
+
+    // Handle different states
+    if (isRecording && !isPaused) {
+      // Currently recording -> Pause
+      onPauseRecord();
+    } else if (isPaused) {
+      // Currently paused -> Resume
+      onResumeRecord();
+    } else if (recordingUri && !isRecording) {
+      // Has recording but not recording -> Play/Pause playback
+      handlePlayPause();
+    } else {
+      // No recording -> Start new recording
+      onStartRecord();
+    }
+  };
+
+  // Generic Animated SVG Progress Circle Component
+  const AnimatedProgressCircle = ({
+    progress,
+    size = wp(40),
+    strokeWidth = 5,
+    backgroundColor = "#E0E0E0",
+    progressColor,
+    children
+  }) => {
+    const radius = (size - strokeWidth) / 2;
+    const circumference = 2 * Math.PI * radius;
+    const strokeDashoffset = circumference - (circumference * progress);
+    const center = size / 2;
+
     return (
-      <View style={{ width: wp(40), height: wp(40), justifyContent: 'center', alignItems: 'center' }}>
-        {/* Background circle (gray) */}
-        <View
-          style={{
-            position: 'absolute',
-            width: wp(40),
-            height: wp(40),
-            borderRadius: wp(20),
-            borderWidth: 5,
-            borderColor: '#E0E0E0',
-          }}
-        />
-  
-        {/* Rotating progress ring */}
-        <Animated.View
-          style={{
-            position: 'absolute',
-            width: wp(40),
-            height: wp(40),
-            borderRadius: wp(20),
-            borderWidth: 5,
-            borderTopColor: Colors.default_001,
-            borderRightColor: 'transparent',
-            borderBottomColor: 'transparent',
-            borderLeftColor: 'transparent',
-            transform: [{ rotate }],
-            opacity, // 👈 fade in after animation starts
-          }}
-        />
+      <View style={{ width: size, height: size, justifyContent: 'center', alignItems: 'center' }}>
+        <Svg width={size} height={size} style={{ position: 'absolute' }}>
+          {/* Background circle */}
+          <Circle
+            cx={center}
+            cy={center}
+            r={radius}
+            stroke={backgroundColor}
+            strokeWidth={strokeWidth}
+            fill="transparent"
+          />
+          {/* Progress circle */}
+          <Circle
+            cx={center}
+            cy={center}
+            r={radius}
+            stroke={progressColor}
+            strokeWidth={strokeWidth}
+            fill="transparent"
+            strokeDasharray={circumference}
+            strokeDashoffset={strokeDashoffset}
+            strokeLinecap="round"
+            transform={`rotate(-90 ${center} ${center})`}
+          />
+        </Svg>
+        {/* Children (like mic button) */}
+        {children}
       </View>
     );
   };
-  
-  
 
   const renderVoiceSection = () => {
-    const rightRotation = progressAnim.interpolate({
-      inputRange: [0, 0.5],
-      outputRange: ['0deg', '180deg'],
-      extrapolate: 'clamp',
-    });
-  
-    const leftRotation = progressAnim.interpolate({
-      inputRange: [0.5, 1],
-      outputRange: ['0deg', '180deg'],
-      extrapolate: 'clamp',
-    });
-  
+    // Update SVG progress when animation value changes
+    useEffect(() => {
+      const listener = svgProgressAnim.addListener(({ value }) => {
+        setSvgProgress(value);
+      });
+
+      return () => {
+        svgProgressAnim.removeListener(listener);
+      };
+    }, []);
+
     return (
       <View style={{ alignSelf: 'center', justifyContent: 'center', flex: 0.6 }}>
         <View style={{ alignItems: 'center', justifyContent: 'center' }}>
-          {/* Background circle */}
-          <View
-            style={{
-              width: wp(40),
-              height: wp(40),
-              borderRadius: wp(20),
-              borderWidth: 5,
-              borderColor: '#E0E0E0',
-              position: 'absolute',
-            }}
-          />
-  
-          {/* Right Half Progress */}
-          <View
-            style={{
-              width: wp(40),
-              height: wp(40),
-              borderRadius: wp(20),
-              position: 'absolute',
-              overflow: 'hidden',
-            }}
+          {/* Generic Animated Progress Circle */}
+          <AnimatedProgressCircle
+            progress={svgProgress}
+            size={wp(40)}
+            strokeWidth={5}
+            backgroundColor="#E0E0E0"
+            progressColor={Colors.default_001}
           >
-            <Animated.View
+            {/* Mic Button */}
+            <View
               style={{
-                width: wp(40),
-                height: wp(40),
-                borderRadius: wp(20),
-                borderRightWidth: 5,
-                borderTopWidth: 5,
-                borderColor: Colors.default_001,
-                position: 'absolute',
-                transform: [{ rotate: rightRotation }],
+                width: wp(30),
+                height: wp(30),
+                borderRadius: wp(15),
+                backgroundColor: Colors.default_001,
+                justifyContent: 'center',
+                alignItems: 'center',
               }}
-            />
-          </View>
-  
-          {/* Left Half Progress */}
-          <View
-            style={{
-              width: wp(40),
-              height: wp(40),
-              borderRadius: wp(20),
-              position: 'absolute',
-              overflow: 'hidden',
-              transform: [{ rotate: '180deg' }],
-            }}
-          >
-            <Animated.View
-              style={{
-                width: wp(40),
-                height: wp(40),
-                borderRadius: wp(20),
-                borderRightWidth: 5,
-                borderTopWidth: 5,
-                borderColor: Colors.default_001,
-                position: 'absolute',
-                transform: [{ rotate: leftRotation }],
-              }}
-            />
-          </View>
-  
-          {/* Ripple */}
-          {isRecording && (
-            <Animated.View
-              style={{
-                position: 'absolute',
-                width: wp(34),
-                height: wp(34),
-                borderRadius: wp(17),
-                backgroundColor: '#6C63FF33',
-                transform: [
-                  {
-                    scale: rippleAnim.interpolate({
-                      inputRange: [0, 1],
-                      outputRange: [1, 1.6],
-                    }),
-                  },
-                ],
-                opacity: rippleAnim.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [0.6, 0],
-                }),
-              }}
-            />
+            >
+              <CustomImage
+                source={images.microphone}
+                height={wp(10)}
+                width={wp(10)}
+                resizeMode="contain"
+              />
+            </View>
+          </AnimatedProgressCircle>
+
+          {/* Multiple ripple effects during recording */}
+          {isRecording && !isPaused && (
+            <>
+              <Animated.View
+                style={{
+                  position: 'absolute',
+                  width: wp(45),
+                  height: wp(45),
+                  borderRadius: wp(22.5),
+                  backgroundColor: Colors.default_001 + '20',
+                  transform: [
+                    {
+                      scale: rippleAnim.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [1, 1.8],
+                      }),
+                    },
+                  ],
+                  opacity: rippleAnim.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [0.8, 0],
+                  }),
+                }}
+              />
+              <Animated.View
+                style={{
+                  position: 'absolute',
+                  width: wp(50),
+                  height: wp(50),
+                  borderRadius: wp(25),
+                  backgroundColor: Colors.default_001 + '15',
+                  transform: [
+                    {
+                      scale: rippleAnim.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [1, 2.2],
+                      }),
+                    },
+                  ],
+                  opacity: rippleAnim.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [0.6, 0],
+                  }),
+                }}
+              />
+              <Animated.View
+                style={{
+                  position: 'absolute',
+                  width: wp(55),
+                  height: wp(55),
+                  borderRadius: wp(27.5),
+                  backgroundColor: Colors.default_001 + '10',
+                  transform: [
+                    {
+                      scale: rippleAnim.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [1, 2.5],
+                      }),
+                    },
+                  ],
+                  opacity: rippleAnim.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [0.4, 0],
+                  }),
+                }}
+              />
+            </>
           )}
-  
-          {/* Mic Button */}
-          <TouchableOpacity
-            onPress={startRecordingAnimations}
-            style={{
-              width: wp(30),
-              height: wp(30),
-              borderRadius: wp(15),
-              backgroundColor: Colors.default_001,
-              justifyContent: 'center',
-              alignItems: 'center',
-              position: 'absolute',
-            }}
-          >
-            <CustomImage
-              source={images.microphone}
-              height={wp(10)}
-              width={wp(10)}
-              resizeMode="contain"
-            />
-          </TouchableOpacity>
         </View>
       </View>
     );
   };
-  
-  
 
   const renderBottomControls = () => {
+    // Show loader instead of controls when uploading
+    if (isUploading) {
+      return (
+        <View
+          style={{
+            position: 'absolute',
+            bottom: hp(4),
+            width: '100%',
+            alignItems: 'center',
+            justifyContent: 'center',
+            paddingHorizontal: wp(10),
+          }}
+        >
+          <View style={{ alignItems: 'center' }}>
+            <ActivityIndicator size="large" color={Colors.default_001} />
+            <BlankSpace height={hp(1)} />
+            <CustomText
+              text="Uploading..."
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_006}
+            />
+          </View>
+        </View>
+      );
+    }
+
+    const getRecordButtonIcon = () => {
+      if (isRecording && !isPaused) return images.playpause; // Show pause icon when recording
+      if (isPaused) return images.play; // Show play/resume icon when paused
+      return images.microphone; // Show mic icon for start
+    };
+
+    const getButtonText = () => {
+      if (isRecording && !isPaused) return 'Pause';
+      if (isPaused) return 'Resume';
+      return 'Start';
+    };
+
+    const canSave = recordingUri || isRecording || isPaused;
+
     return (
       <View
         style={{
@@ -247,9 +675,12 @@ const VoiceNote = () => {
           justifyContent: 'space-between',
           alignItems: 'center',
           paddingHorizontal: wp(10),
-        }}>
-        <View style={{alignItems: 'center'}}>
+        }}
+      >
+        {/* Reset Button */}
+        <View style={{ alignItems: 'center' }}>
           <TouchableOpacity
+            onPress={handleReset}
             style={{
               width: wp(15),
               height: wp(15),
@@ -257,7 +688,8 @@ const VoiceNote = () => {
               backgroundColor: '#F1E9FF',
               justifyContent: 'center',
               alignItems: 'center',
-            }}>
+            }}
+          >
             <CustomImage
               source={images.cross}
               height={wp(5)}
@@ -267,49 +699,57 @@ const VoiceNote = () => {
           </TouchableOpacity>
           <BlankSpace height={hp(1)} />
           <CustomText
-            text="Stop"
+            text="Reset"
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_1xl}
             color={Colors.secondary_006}
           />
         </View>
 
-        <View style={{alignItems: 'center'}}>
+        {/* Single Central Button: Start / Pause / Resume */}
+        <View style={{ alignItems: 'center' }}>
           <TouchableOpacity
+            onPress={handleMicPress}
             style={{
-              width: wp(14),
-              height: wp(14),
-              borderRadius: wp(7),
+              width: wp(16),
+              height: wp(16),
+              borderRadius: wp(8),
               backgroundColor: Colors.default_001,
               justifyContent: 'center',
               alignItems: 'center',
-            }}>
-            <CustomImage
-              source={images.playpause}
-              height={wp(5)}
-              width={wp(5)}
-              resizeMode="contain"
+            }}
+          >
+            <Image
+              source={getRecordButtonIcon()}
+
+              tintColor={'white'}
+              style={{ height: wp(6), width: wp(6), resizeMode: 'contain' }}
+
             />
           </TouchableOpacity>
           <BlankSpace height={hp(1)} />
           <CustomText
-            text="Pause"
+            text={getButtonText()}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_1xl}
             color={Colors.secondary_006}
           />
         </View>
 
-        <View style={{alignItems: 'center'}}>
+        {/* Save Button */}
+        <View style={{ alignItems: 'center' }}>
           <TouchableOpacity
+            onPress={handleSave}
+            disabled={!canSave}
             style={{
               width: wp(15),
               height: wp(15),
               borderRadius: wp(50),
-              backgroundColor: '#F1E9FF',
+              backgroundColor: canSave ? '#F1E9FF' : '#F0F0F0',
               justifyContent: 'center',
               alignItems: 'center',
-            }}>
+            }}
+          >
             <CustomImage
               source={images.tick}
               height={wp(8)}
@@ -319,10 +759,10 @@ const VoiceNote = () => {
           </TouchableOpacity>
           <BlankSpace height={hp(1)} />
           <CustomText
-            text="Done"
+            text="Save"
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_1xl}
-            color={Colors.secondary_006}
+            color={canSave ? Colors.secondary_006 : '#B0B0B0'}
           />
         </View>
       </View>
@@ -330,7 +770,7 @@ const VoiceNote = () => {
   };
 
   return (
-    <View style={{flex: 1}}>
+    <View style={{ flex: 1, backgroundColor: 'white' }}>
       {Platform.OS == 'ios' && <BlankSpace height={hp(3)} />}
       {renderHeader()}
       <BlankSpace height={hp(3)} />
@@ -341,505 +781,3 @@ const VoiceNote = () => {
 };
 
 export default VoiceNote;
-
-
-// import React, { useState, useRef, useEffect } from 'react';
-// import {
-//   View,
-//   Text,
-//   TouchableOpacity,
-//   StyleSheet,
-//   StatusBar,
-//   Dimensions,
-//   Alert,
-//   Platform,
-//   PermissionsAndroid,
-//   Animated,
-// } from 'react-native';
-// import AudioRecorderPlayer from 'react-native-audio-recorder-player';
-
-// const { width } = Dimensions.get('window');
-// const audioRecorderPlayer = AudioRecorderPlayer;
-
-// const VoiceNoteScreen = () => {
-//   const [recordingUri, setRecordingUri] = useState('');
-//   const [isRecording, setIsRecording] = useState(false);
-//   const [isPlaying, setIsPlaying] = useState(false);
-//   const [duration, setDuration] = useState(0);
-//   const [position, setPosition] = useState(0);
-//   const [recordingTime, setRecordingTime] = useState(0);
-
-//   // Animation values for ripple effect
-//   const rippleAnim1 = useRef(new Animated.Value(0)).current;
-//   const rippleAnim2 = useRef(new Animated.Value(0)).current;
-//   const rippleAnim3 = useRef(new Animated.Value(0)).current;
-//   const scaleAnim = useRef(new Animated.Value(1)).current;
-
-//   // Start ripple animation
-//   const startRippleAnimation = () => {
-//     const createRipple = (animValue, delay = 0) => {
-//       return Animated.loop(
-//         Animated.sequence([
-//           Animated.delay(delay),
-//           Animated.timing(animValue, {
-//             toValue: 1,
-//             duration: 1500,
-//             useNativeDriver: true,
-//           }),
-//           Animated.timing(animValue, {
-//             toValue: 0,
-//             duration: 0,
-//             useNativeDriver: true,
-//           }),
-//         ])
-//       );
-//     };
-
-//     // Start multiple ripples with different delays
-//     Animated.parallel([
-//       createRipple(rippleAnim1, 0),
-//       createRipple(rippleAnim2, 500),
-//       createRipple(rippleAnim3, 1000),
-//     ]).start();
-
-//     // Pulsing effect for the main button
-//     Animated.loop(
-//       Animated.sequence([
-//         Animated.timing(scaleAnim, {
-//           toValue: 1.1,
-//           duration: 800,
-//           useNativeDriver: true,
-//         }),
-//         Animated.timing(scaleAnim, {
-//           toValue: 1,
-//           duration: 800,
-//           useNativeDriver: true,
-//         }),
-//       ])
-//     ).start();
-//   };
-
-//   // Stop ripple animation
-//   const stopRippleAnimation = () => {
-//     rippleAnim1.stopAnimation(() => rippleAnim1.setValue(0));
-//     rippleAnim2.stopAnimation(() => rippleAnim2.setValue(0));
-//     rippleAnim3.stopAnimation(() => rippleAnim3.setValue(0));
-//     scaleAnim.stopAnimation(() => scaleAnim.setValue(1));
-//   };
-
-//   const onStartRecord = async () => {
-//     try {
-//       if (Platform.OS === 'android') {
-//         const granted = await PermissionsAndroid.request(
-//           PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
-//           {
-//             title: 'Microphone Permission',
-//             message: 'App needs access to your microphone',
-//             buttonNeutral: 'Ask Me Later',
-//             buttonNegative: 'Cancel',
-//             buttonPositive: 'OK',
-//           }
-//         );
-//         if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
-//           Alert.alert('Permission Denied', 'Microphone permission is required');
-//           return;
-//         }
-//       }
-
-//       // Reset timer
-//       setRecordingTime(0);
-//       setPosition(0);
-//       setDuration(0);
-
-//       const result = await audioRecorderPlayer.startRecorder();
-      
-//       audioRecorderPlayer.addRecordBackListener((e) => {
-//         setRecordingTime(e.currentPosition || 0);
-//         return;
-//       });
-
-//       setRecordingUri(result);
-//       setIsRecording(true);
-//       startRippleAnimation();
-//     } catch (e) {
-//       console.log('Error starting recording:', e);
-//       Alert.alert('Error', 'Failed to start recording');
-//     }
-//   };
-
-//   const onStopRecord = async () => {
-//     try {
-//       const result = await audioRecorderPlayer.stopRecorder();
-//       audioRecorderPlayer.removeRecordBackListener();
-//       setIsRecording(false);
-//       setRecordingUri(result);
-//       stopRippleAnimation();
-      
-//       // Set duration to the final recording time
-//       setDuration(recordingTime);
-//     } catch (e) {
-//       console.log('Error stopping recording:', e);
-//       Alert.alert('Error', 'Failed to stop recording');
-//     }
-//   };
-
-//   const onStartPlay = async () => {
-//     try {
-//       await audioRecorderPlayer.startPlayer(recordingUri);
-//       audioRecorderPlayer.setVolume(1.0);
-      
-//       audioRecorderPlayer.addPlayBackListener((e) => {
-//         setPosition(e.currentPosition || 0);
-//         setDuration(e.duration || duration);
-        
-//         if (e.currentPosition >= e.duration) {
-//           onStopPlay();
-//         }
-//         return;
-//       });
-      
-//       setIsPlaying(true);
-//     } catch (e) {
-//       console.log('Error playing recording:', e);
-//       Alert.alert('Error', 'Failed to play recording');
-//     }
-//   };
-
-//   const onPausePlay = async () => {
-//     try {
-//       await audioRecorderPlayer.pausePlayer();
-//       setIsPlaying(false);
-//     } catch (e) {
-//       console.log('Error pausing playback:', e);
-//     }
-//   };
-
-//   const onStopPlay = async () => {
-//     try {
-//       await audioRecorderPlayer.stopPlayer();
-//       audioRecorderPlayer.removePlayBackListener();
-//       setIsPlaying(false);
-//       setPosition(0);
-//     } catch (e) {
-//       console.log('Error stopping playback:', e);
-//     }
-//   };
-
-//   const handleStartStop = () => {
-//     if (isRecording) {
-//       onStopRecord();
-//     } else {
-//       onStartRecord();
-//     }
-//   };
-
-//   const handlePlayPause = () => {
-//     if (recordingUri) {
-//       if (isPlaying) {
-//         onPausePlay();
-//       } else {
-//         onStartPlay();
-//       }
-//     }
-//   };
-
-//   const handleReset = () => {
-//     if (isRecording) {
-//       onStopRecord();
-//     } else if (isPlaying) {
-//       onStopPlay();
-//     }
-    
-//     setRecordingUri('');
-//     setDuration(0);
-//     setPosition(0);
-//     setRecordingTime(0);
-//     stopRippleAnimation();
-//   };
-
-//   // API call function
-//   const uploadRecording = async (audioUri) => {
-//     try {
-//       const formData = new FormData();
-      
-//       // Determine the correct MIME type based on platform
-//       const audioType = Platform.OS === 'ios' ? 'audio/m4a' : 'audio/mp4';
-//       const fileName = Platform.OS === 'ios' ? 'recording.m4a' : 'recording.mp4';
-      
-//       formData.append('audio', {
-//         uri: audioUri,
-//         type: audioType,
-//         name: fileName,
-//       });
-
-//       const response = await fetch('YOUR_API_ENDPOINT_HERE', {
-//         method: 'POST',
-//         headers: {
-//           'Content-Type': 'multipart/form-data',
-//           // Add any additional headers like authorization
-//           // 'Authorization': 'Bearer your-token',
-//         },
-//         body: formData,
-//       });
-
-//       if (response.ok) {
-//         const result = await response.json();
-//         Alert.alert('Success', 'Recording uploaded successfully!');
-//         return result;
-//       } else {
-//         throw new Error('Upload failed');
-//       }
-//     } catch (error) {
-//       console.log('Upload error:', error);
-//       Alert.alert('Error', 'Failed to upload recording');
-//       throw error;
-//     }
-//   };
-
-//   const handleSave = async () => {
-//     if (recordingUri) {
-//       try {
-//         await uploadRecording(recordingUri);
-//         // Optionally reset the recorder after successful upload
-//         // handleReset();
-//       } catch (error) {
-//         // Error already handled in uploadRecording
-//       }
-//     } else {
-//       Alert.alert('No Recording', 'Please record a voice note first.');
-//     }
-//   };
-
-//   const formatTime = (millis) => {
-//     if (!millis || isNaN(millis)) return '00:00';
-    
-//     const totalSeconds = Math.floor(millis / 1000);
-//     const minutes = Math.floor(totalSeconds / 60)
-//       .toString()
-//       .padStart(2, '0');
-//     const seconds = (totalSeconds % 60).toString().padStart(2, '0');
-//     return `${minutes}:${seconds}`;
-//   };
-
-//   const getMainButtonIcon = () => {
-//     if (isRecording) return 'stop';
-//     if (isPlaying) return 'pause';
-//     return recordingUri ? 'play' : 'mic';
-//   };
-
-//   const getDisplayTime = () => {
-//     if (isRecording) return formatTime(recordingTime);
-//     if (recordingUri && isPlaying) return formatTime(position);
-//     if (recordingUri) return formatTime(duration);
-//     return '00:00';
-//   };
-
-//   const getStartStopButtonText = () => {
-//     return isRecording ? 'Stop' : 'Start';
-//   };
-
-//   // Render ripple circles
-//   const renderRipples = () => {
-//     if (!isRecording) return null;
-
-//     const ripples = [rippleAnim1, rippleAnim2, rippleAnim3];
-    
-//     return ripples.map((ripple, index) => (
-//       <Animated.View
-//         key={index}
-//         style={[
-//           styles.ripple,
-//           {
-//             transform: [
-//               {
-//                 scale: ripple.interpolate({
-//                   inputRange: [0, 1],
-//                   outputRange: [0.8, 2.5],
-//                 }),
-//               },
-//             ],
-//             opacity: ripple.interpolate({
-//               inputRange: [0, 0.7, 1],
-//               outputRange: [0.7, 0.3, 0],
-//             }),
-//           },
-//         ]}
-//       />
-//     ));
-//   };
-
-//   return (
-//     <View style={styles.container}>
-//       <StatusBar barStyle="dark-content" backgroundColor="#f8f7ff" />
-//       <View style={styles.header}>
-//         <TouchableOpacity style={styles.backButton}>
-//           {/* <Ionicons name="chevron-back" size={24} color="#333" /> */}
-//         </TouchableOpacity>
-//         <Text style={styles.headerTitle}>Voice Note</Text>
-//         <View style={styles.placeholder} />
-//       </View>
-
-//       <View style={styles.content}>
-//         <View style={styles.micContainer}>
-//           {renderRipples()}
-//           <Animated.View
-//             style={[
-//               styles.micButton,
-//               isRecording && styles.micButtonRecording,
-//               recordingUri && !isRecording && styles.micButtonPlaying,
-//               {
-//                 transform: [{ scale: isRecording ? scaleAnim : 1 }],
-//               },
-//             ]}
-//           >
-//             <TouchableOpacity
-//               style={styles.micButtonTouchable}
-//               onPress={handlePlayPause}
-//             >
-//               {/* <Ionicons name={getMainButtonIcon()} size={32} color="#fff" /> */}
-//             </TouchableOpacity>
-//           </Animated.View>
-//         </View>
-//         <Text style={styles.timer}>{getDisplayTime()}</Text>
-//       </View>
-
-//       <View style={styles.bottomControls}>
-//         <TouchableOpacity style={styles.controlButton} onPress={handleReset}>
-//           {/* <Ionicons name="close" size={24} color="#666" /> */}
-//           <Text style={styles.controlText}>Reset</Text>
-//         </TouchableOpacity>
-        
-//         <TouchableOpacity
-//           style={[styles.controlButton, styles.startStopButton]}
-//           onPress={handleStartStop}
-//         >
-//           {/* <Ionicons name={isRecording ? 'stop' : 'mic'} size={24} color="#fff" /> */}
-//           <Text style={styles.startStopText}>
-//             {getStartStopButtonText()}
-//           </Text>
-//         </TouchableOpacity>
-        
-//         <TouchableOpacity style={styles.controlButton} onPress={handleSave}>
-//           {/* <Ionicons name="checkmark" size={24} color="#666" /> */}
-//           <Text style={styles.controlText}>Save</Text>
-//         </TouchableOpacity>
-//       </View>
-
-//       <View style={styles.homeIndicator} />
-//     </View>
-//   );
-// };
-
-// const styles = StyleSheet.create({
-//   container: {
-//     flex: 1,
-//     backgroundColor: '#f8f7ff',
-//   },
-//   header: {
-//     flexDirection: 'row',
-//     justifyContent: 'space-between',
-//     paddingHorizontal: 20,
-//     paddingTop: 60,
-//     paddingBottom: 20,
-//     alignItems: 'center',
-//   },
-//   backButton: {
-//     padding: 8,
-//   },
-//   headerTitle: {
-//     fontSize: 18,
-//     fontWeight: '600',
-//     color: '#333',
-//   },
-//   placeholder: {
-//     width: 40,
-//   },
-//   content: {
-//     flex: 1,
-//     justifyContent: 'center',
-//     alignItems: 'center',
-//   },
-//   micContainer: {
-//     width: 200,
-//     height: 200,
-//     justifyContent: 'center',
-//     alignItems: 'center',
-//     marginBottom: 40,
-//   },
-//   micButton: {
-//     width: 120,
-//     height: 120,
-//     borderRadius: 60,
-//     backgroundColor: '#8B5CF6',
-//     justifyContent: 'center',
-//     alignItems: 'center',
-//     elevation: 4,
-//     position: 'absolute',
-//   },
-//   micButtonTouchable: {
-//     width: '100%',
-//     height: '100%',
-//     justifyContent: 'center',
-//     alignItems: 'center',
-//     borderRadius: 60,
-//   },
-//   micButtonRecording: {
-//     backgroundColor: '#EF4444',
-//   },
-//   micButtonPlaying: {
-//     backgroundColor: '#10B981',
-//   },
-//   ripple: {
-//     position: 'absolute',
-//     width: 120,
-//     height: 120,
-//     borderRadius: 60,
-//     backgroundColor: '#9667E0',
-//     borderWidth: 2,
-//     borderColor: '#9667E0',
-//   },
-//   timer: {
-//     fontSize: 28,
-//     color: '#333',
-//     fontWeight: '300',
-//   },
-//   bottomControls: {
-//     flexDirection: 'row',
-//     justifyContent: 'space-around',
-//     paddingBottom: 40,
-//     paddingHorizontal: 40,
-//   },
-//   controlButton: {
-//     alignItems: 'center',
-//     paddingVertical: 12,
-//     paddingHorizontal: 16,
-//   },
-//   controlText: {
-//     fontSize: 12,
-//     color: '#666',
-//     marginTop: 4,
-//   },
-//   startStopButton: {
-//     backgroundColor: '#9667E0',
-//     paddingVertical: 16,
-//     paddingHorizontal: 20,
-//     borderRadius: 25,
-//   },
-//   startStopText: {
-//     fontSize: 12,
-//     color: 'white',
-//     marginTop: 4,
-//     fontWeight: '600',
-//   },
-//   homeIndicator: {
-//     width: 134,
-//     height: 5,
-//     backgroundColor: '#000',
-//     borderRadius: 2.5,
-//     alignSelf: 'center',
-//     marginBottom: 8,
-//     opacity: 0.3,
-//   },
-// });
-
-// export default VoiceNoteScreen;
