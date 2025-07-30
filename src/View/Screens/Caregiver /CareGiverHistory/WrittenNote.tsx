@@ -28,7 +28,7 @@ const WrittenNote = () => {
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
   
-  const accessToken = useAppSelector((state) => state.AuthSlice.accessToken);
+  const accessToken = useAppSelector((state) => state.AuthSlice.TOKEN);
   const appointmentDetails = useAppSelector((state) => state.AppointmentSlice.APPOINTMENT_DETAILS);
 
   const { care_plan, schedule } = appointmentDetails

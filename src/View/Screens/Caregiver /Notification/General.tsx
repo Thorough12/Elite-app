@@ -384,14 +384,14 @@ console.log(isFetchingNotification && (!notifications || notifications.length ==
             }
             fetchNotification({ page: currentPage + 1, limit: 5 })
           }}
-          ListHeaderComponent={
-            <View>
-              {  !isCaregiver(userDetails?.role) &&  renderCard()}
-              <BlankSpace height={hp(2)} />
-              { isCaregiver(userDetails?.role) &&  <EmergencyCardNotification onYessPress={() => setShowOpenShift(true)} />}
-              <BlankSpace height={hp(2)} />
-            </View>
-          }
+          // ListHeaderComponent={
+          //   <View>
+          //     {  !isCaregiver(userDetails?.role) &&  renderCard()}
+          //     <BlankSpace height={hp(2)} />
+          //     { isCaregiver(userDetails?.role) &&  <EmergencyCardNotification onYessPress={() => setShowOpenShift(true)} />}
+          //     <BlankSpace height={hp(2)} />
+          //   </View>
+          // }
         />
       )}
     </View>

@@ -81,6 +81,7 @@ export const END_POINTS = {
 
   MAKE_COMPLETE_CAREPLAN:'/agency/mark-careplan-completed/',
   SAVE_NOTE:'/agency/save-note',
+  UPLOAD_VOICE_URL:'/core/upload-audio-recording',
 
   // for EVV
   CAREGIVER_EVV: '/agency/caregiver-evv',

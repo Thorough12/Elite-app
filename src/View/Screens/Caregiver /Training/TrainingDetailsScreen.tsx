@@ -30,7 +30,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
   const [hasStartedVideo, setHasStartedVideo] = useState(false);
   const [resetVideo, setResetVideo] = useState(false);
   // const navigation = useNavigation<NavigationProp>();
-  const accessToken = useAppSelector((state) => state.AuthSlice.accessToken);
+  const accessToken = useAppSelector((state) => state.AuthSlice.TOKEN);
   const courseId = route.params.courseId;
   const courseDetails = useAppSelector((state) => state.TrainingSlice.courseDetails);
   const currentVideo = useAppSelector((state) => state.TrainingSlice.currentVideo);
