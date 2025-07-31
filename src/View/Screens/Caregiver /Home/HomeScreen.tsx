@@ -247,7 +247,9 @@ export const HomeScreen = () => {
                     loading={!isRefreshing && isFetchingOngoingAppointments}
                     data={ongoingAppointmentSchedule?.slice(0, 4)}
                     renderItem={({ item }: { item: any }) => (
-                      <CurrentShiftCard item={item} onPress={()=>{
+                      <CurrentShiftCard 
+                      mainContainerStyle={{marginRight:15}}
+                      item={item} onPress={()=>{
                         dispatch(setAppointmentId(item.id));
                         navigation.navigate(Screens.AppointmentDetails)
                       }}/>

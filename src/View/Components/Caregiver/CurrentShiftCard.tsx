@@ -1,4 +1,4 @@
-import {View, StyleSheet} from 'react-native';
+import {View, StyleSheet, ViewStyle} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import React from 'react';
 
@@ -16,7 +16,7 @@ import { Schedule } from '../../../Types/AppointmentSchedule';
 import { images } from '../../../Utils/ImagePath';
 import { formatDate, formatToAmPm } from '../../../Utils/utilsMethods';
 
-const CurrentShiftCard = ({item,onPress}:{item: Schedule,onPress:()=>void}) => {
+const CurrentShiftCard = ({item,onPress,mainContainerStyle}:{item: Schedule,onPress:()=>void,mainContainerStyle?:ViewStyle}) => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
@@ -25,7 +25,7 @@ const CurrentShiftCard = ({item,onPress}:{item: Schedule,onPress:()=>void}) => {
   return (
     <LinearGradient
       colors={[Colors.secondary_031, Colors.secondary_032]}
-      style={[styles.cardContainer]}>
+      style={[styles.cardContainer,mainContainerStyle]}>
       <View style={styles.profileRow}>
         <CustomImage
            source={ item?.client_photo != ''
@@ -89,11 +89,12 @@ const CurrentShiftCard = ({item,onPress}:{item: Schedule,onPress:()=>void}) => {
         </View>
         <View
           style={{
-            flex: 0.6,
+            flex: 0.3,
             justifyContent: 'center',
             alignItems: 'center',
-            paddingHorizontal:5,
-            marginTop: hp(2.5),
+            // backgroundColor:'white'
+            // paddingHorizontal:5,
+            // marginTop: hp(2.5),
             // backgroundColor:'red'
           }}>
           <View style={{backgroundColor: 'white', height: 1, width: 15,}} />
@@ -148,7 +149,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       // width: '100%',
       borderRadius: 25,
       padding: 18,
-      minWidth:wp(80)
+      width:wp(85),
     },
 
     profileRow: {
@@ -169,7 +170,8 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       // marginHorizontal: 15,
       borderRadius: 12,
       flexDirection: 'row',
-      padding: 15,
+      padding: 10,
+      flex:1
     },
     dateRow: {
       // flex: 1,

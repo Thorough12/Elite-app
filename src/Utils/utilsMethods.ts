@@ -5,7 +5,7 @@ import {
 import {store} from '../Adapter/Redux/Store/Store';
 import {AuthSlice} from '../Model/Auth/authSlice';
 import {SetTokenType} from '../Types/AuthTypes';
-import {LanguageType} from '../Types/types';
+import {AddressComponent, ExtractedAddress, GeocodeResponse, GeocodeResult, GeolocationErrorCode, LanguageType, LocationData, LocationErrorCode, LocationResponse, PermissionResult} from '../Types/types';
 import {LanguageSelectionData} from '../View/Components/Const';
 import moment from 'moment';
 import { ScheduleDaysMap } from '../Types/Schedule';
@@ -444,67 +444,6 @@ const extractAddressFromComponents = (components: any[]) => {
   return { street_address, city, state, zipcode, country };
 };
 
-/**
- * This method helps to get current location address.
- */
-export const getLocationAddress = async () => {
-  return new Promise(resolve => {
-    Geolocation.getCurrentPosition(
-      position => {
-        const { latitude, longitude } = position.coords;
-        const url = `https://maps.googleapis.com/maps/api/geocode/json?address=${latitude},${longitude}&key=${google_key}`;
-
-        fetch(url)
-          .then(res => res.json())
-          .then(resJson => {
-            if (resJson?.status === 'OK' && resJson.results[0]) {
-              const result = resJson.results[0];
-              const { street_address, city, state, zipcode, country } = extractAddressFromComponents(result.address_components);
-
-              resolve({
-                success: true,
-                location: {
-                  street_address: result?.formatted_address || street_address,
-                  city: city,
-                  state: state,
-                  zipcode: zipcode,
-                  country: country,
-                  lat: result.geometry.location.lat,
-                  lon: result.geometry.location.lng,
-                  // lat: 22.600918,
-                  // lon: 88.405651,
-                },
-              });
-            } else {
-              resolve({
-                success: false,
-                error_code: 'API_ERROR',
-                message: resJson.error_message || 'Failed to retrieve location data',
-              });
-            }
-          })
-          .catch(error => {
-            resolve({
-              success: false,
-              error_code: 'NETWORK_ERROR',
-              message: 'Network is unavailable. Please check your internet connection.',
-            });
-          });
-      },
-      error => {
-        resolve({
-          success: false,
-          error_code: error.code,
-          message: error.message,
-        });
-      },
-      { enableHighAccuracy: false, timeout: 5000, maximumAge: 10000 },
-    );
-  });
-};
-
-
-
 export function convertToFancyDate(input:string) {
   const parsedDate = moment(input, "YYYY-MM-DD");
   if (!parsedDate.isValid()) {
@@ -523,21 +462,123 @@ export function getAgeFromDOB(dob:string) {
 }
 
 
-export const handleGetLocation = async () => {
-  const permission = await grantLocationPermission();
+// Main location handler function
+export const handleGetLocation = async (): Promise<LocationData | null> => {
+  const permission: PermissionResult = await grantLocationPermission();
+  
   if (permission === true) {
-    console.log('permission',permission)
-    const result: any = await getLocationAddress();
-    console.log('result',result)
+    console.log('permission', permission);
+    const result: LocationResponse = await getLocationAddress();
+    console.log('result', result);
+    
     if (result.success) {
-      console.log('Location fetched:',result, result.location);
-      return result.location; // Return location on success
+      console.log('Location fetched:', result, result.location);
+      return result.location;
     } else {
-      console.error('Error getting location:', result.message);
-
+      // Handle different error scenarios with user-friendly messages
+      handleLocationError(result.error_code, result.message);
     }
   } else if (permission === 'blocked') {
     ToastMessage.TOAST_LONG_BOTTOM('Please enable location services from app settings.');
   }
-  return null; // Return null if it fails
+  
+  return null;
 };
+
+// Helper function to handle location errors with user-friendly messages
+const handleLocationError = (errorCode: LocationErrorCode, message: string): void => {
+  const userMessage: string = getLocationErrorMessage(errorCode);
+  
+  console.error('Location Error:', message);
+  ToastMessage.TOAST_LONG_BOTTOM(userMessage);
+};
+
+// Get user-friendly error message based on error code
+export const getLocationErrorMessage = (errorCode: LocationErrorCode): string => {
+  const errorMessages: Record<LocationErrorCode, string> = {
+    PERMISSION_DENIED: 'Location access is disabled. Please enable location services in your device settings and allow this app to access your location.',
+    POSITION_UNAVAILABLE: 'Unable to determine your location. Please check if location services are enabled on your device and try again.',
+    TIMEOUT: 'Location request timed out. Please ensure you have a stable connection and location services are enabled.',
+    NETWORK_ERROR: 'Network is unavailable. Please check your internet connection and try again.',
+    API_ERROR: 'Unable to retrieve location details. Please try again later.',
+    UNKNOWN_ERROR: 'Unable to access your location. Please ensure location services are enabled and try again.'
+  };
+  
+  return errorMessages[errorCode] || errorMessages.UNKNOWN_ERROR;
+};
+
+// Main geolocation function
+export const getLocationAddress = async (): Promise<LocationResponse> => {
+  return new Promise<LocationResponse>((resolve) => {
+    Geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        const url: string = `https://maps.googleapis.com/maps/api/geocode/json?address=${latitude},${longitude}&key=${google_key}`;
+
+        fetch(url)
+          .then((res: Response) => res.json())
+          .then((resJson: GeocodeResponse) => {
+            if (resJson?.status === 'OK' && resJson.results[0]) {
+              const result: GeocodeResult = resJson.results[0];
+              const { street_address, city, state, zipcode, country }: ExtractedAddress = 
+                extractAddressFromComponents(result.address_components);
+
+              resolve({
+                success: true,
+                location: {
+                  street_address: result?.formatted_address || street_address,
+                  city: city,
+                  state: state,
+                  zipcode: zipcode,
+                  country: country,
+                  lat: result.geometry.location.lat,
+                  lon: result.geometry.location.lng,
+                },
+              });
+            } else {
+              resolve({
+                success: false,
+                error_code: 'API_ERROR',
+                message: resJson.error_message || 'Failed to retrieve location data',
+              });
+            }
+          })
+          .catch((error: Error) => {
+            console.error('Geocoding API Error:', error);
+            resolve({
+              success: false,
+              error_code: 'NETWORK_ERROR',
+              message: 'Network is unavailable. Please check your internet connection.',
+            });
+          });
+      },
+      (error: any) => {
+        // Map geolocation error codes to our custom error codes
+        let errorCode: LocationErrorCode = 'UNKNOWN_ERROR';
+        
+        switch (error.code) {
+          case GeolocationErrorCode.PERMISSION_DENIED:
+            errorCode = 'PERMISSION_DENIED';
+            break;
+          case GeolocationErrorCode.POSITION_UNAVAILABLE:
+            errorCode = 'POSITION_UNAVAILABLE';
+            break;
+          case GeolocationErrorCode.TIMEOUT:
+            errorCode = 'TIMEOUT';
+            break;
+          default:
+            errorCode = 'UNKNOWN_ERROR';
+        }
+        
+        resolve({
+          success: false,
+          error_code: errorCode,
+          message: error.message,
+        });
+      },
+      { enableHighAccuracy: false, timeout: 5000, maximumAge: 10000 }
+    );
+  });
+};
+
+
