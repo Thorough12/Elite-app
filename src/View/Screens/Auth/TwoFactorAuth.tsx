@@ -23,11 +23,14 @@ import {produce} from 'immer';
 import {Button, ButtonVariant} from '../../Components/Button';
 import {CustomImage} from '../../Components/CustomImage';
 import {images} from '../../../Utils/ImagePath';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.TwoFactorAuth>;
 const TwoFactorAuth = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
+  const {translate} = useTranslate();
   const {getSize} = useSize();
   const styles = StyleSheet.create({});
 
@@ -183,8 +186,8 @@ const TwoFactorAuth = ({navigation}: Props): JSX.Element => {
         />
         <BlankSpace width={wp(2)} />
         <CustomText
-         onPress={() => navigation.replace(Screens.SignIn)}
-          text={'Back to sign in'}
+          onPress={() => navigation.replace(Screens.SignIn)}
+          text={translate(lngKey.Backtosignin)}
           fontFamily={FontsVariant.FigtreeRegular}
           color={Colors.secondary_003}
           fontSize={textSize.small_4x}

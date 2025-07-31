@@ -10,63 +10,63 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { useEffect, useRef } from 'react';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../Model/Color/useColor';
-import { SizeType, useSize } from '../../../Utils/useSize';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import React, {useEffect, useRef} from 'react';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../Model/Color/useColor';
+import {SizeType, useSize} from '../../../Utils/useSize';
+import {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
 import Background from '../../Components/Background';
-import { BlankSpace } from '../../Components/BlankSpace';
-import { CustomText } from '../../Components/CustomText';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { textSize } from '../../../Utils/textSize';
-import { InputField, InputVariant } from '../../Components/InputField';
-import { images } from '../../../Utils/ImagePath';
-import { Button, ButtonVariant } from '../../Components/Button';
-import { CustomDropdown } from '../../Components/CustomDropdown';
-import { Dropdowndata } from '../../Components/Const';
-import { CustomImage } from '../../Components/CustomImage';
+import {BlankSpace} from '../../Components/BlankSpace';
+import {CustomText} from '../../Components/CustomText';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {textSize} from '../../../Utils/textSize';
+import {InputField, InputVariant} from '../../Components/InputField';
+import {images} from '../../../Utils/ImagePath';
+import {Button, ButtonVariant} from '../../Components/Button';
+import {CustomDropdown} from '../../Components/CustomDropdown';
+import {Dropdowndata} from '../../Components/Const';
+import {CustomImage} from '../../Components/CustomImage';
 import CustomSwitch from '../../Components/CustomSwitch';
-import { TextInput } from 'react-native-gesture-handler';
-import { useFormik } from 'formik';
-import { initialFormValues, Schemas } from '../../../Adapter/Yup/Schemas';
-import { createAccountInformationTypes } from '../../../Types/AuthTypes';
-import { useTranslate } from '../../../i18n/useTranslate';
-import { lngKey } from '../../../i18n/lngKey';
-import { CustomGoogleAutoComplete } from '../../Components/CustomGoogleAutoComplete';
+import {TextInput} from 'react-native-gesture-handler';
+import {useFormik} from 'formik';
+import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
+import {createAccountInformationTypes} from '../../../Types/AuthTypes';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
+import {CustomGoogleAutoComplete} from '../../Components/CustomGoogleAutoComplete';
 // import RegisterPinForCaregiver from '../../Components/Caregiver/RegisterPinModal';
-import { END_POINTS, USER_TYPE } from '../../../Utils/constants';
-import { apiServices } from '../../../Adapter/Axios/axiosService';
-import { useMutation } from '@tanstack/react-query';
-import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
-import { colorLog } from '../../../Utils/colorLog';
-import { ErrorMethods } from '../../../Utils/ErrorHandler';
+import {END_POINTS, USER_TYPE} from '../../../Utils/constants';
+import {apiServices} from '../../../Adapter/Axios/axiosService';
+import {useMutation} from '@tanstack/react-query';
+import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
+import {colorLog} from '../../../Utils/colorLog';
+import {ErrorMethods} from '../../../Utils/ErrorHandler';
 // @ts-ignore
-import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
 import {
   formatDateOfBirth,
   getLanguage,
   validateDateOfBirth,
 } from '../../../Utils/utilsMethods';
-import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
-import { setSessionId } from '../../../Model/Auth/authSlice';
-import { errorTypes } from '../../../Types/types';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import {setSessionId} from '../../../Model/Auth/authSlice';
+import {errorTypes} from '../../../Types/types';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignUp>;
-const SignUp = ({ navigation }: Props): JSX.Element => {
-  const { wp, hp } = useResponsive();
+const SignUp = ({navigation}: Props): JSX.Element => {
+  const {wp, hp} = useResponsive();
 
   const Colors = useColor();
-  const { getSize } = useSize();
-  const { translate } = useTranslate();
+  const {getSize} = useSize();
+  const {translate} = useTranslate();
 
   const dispatch = useAppDispatch();
 
-  const service = useAppSelector((state) => state.MasterDataSlice.SERVICE)
+  const service = useAppSelector(state => state.MasterDataSlice.SERVICE);
 
   const dayRef = useRef<TextInput>(null);
   const monthRef = useRef<TextInput>(null);
@@ -88,31 +88,29 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
       console.log('values', values);
       Keyboard.dismiss();
       if (validateDateOfBirth(values.dob)) {
-        mutate({ ...values, dob: formatDateOfBirth(values.dob) });
+        mutate({...values, dob: formatDateOfBirth(values.dob)});
       } else {
-        ToastMessage.TOAST_LONG_BOTTOM('Invalid date range');
+        ToastMessage.TOAST_LONG_BOTTOM(translate(lngKey.Invaliddaterange));
       }
       mutate(values);
     },
   });
 
-
   console.log('errors', errors);
-
 
   const renderTitle = () => {
     return (
       <>
-        <View style={{ paddingHorizontal: wp(5) }}>
+        <View style={{paddingHorizontal: wp(5)}}>
           <CustomText
-            text={'Sign Up'}
+            text={translate(lngKey.signUp)}
             fontFamily={FontsVariant.FigtreeBold}
             fontSize={textSize.extraLarge_1x}
             color={Colors.secondary_006}
           />
           <BlankSpace height={hp(1)} />
           <CustomText
-            text={'Please sign up your account to sign in.'}
+            text={translate(lngKey.Pleasesign)}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_3x}
             color={Colors.secondary_003}
@@ -124,22 +122,22 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
 
   const renderUserSelection = () => {
     return (
-      <View style={{ height: hp(6) }}>
+      <View style={{height: hp(6)}}>
         <FlatList
           data={USER_TYPE}
           horizontal
-          contentContainerStyle={{ paddingHorizontal: wp(5) }}
+          contentContainerStyle={{paddingHorizontal: wp(5)}}
           keyExtractor={item => item.value}
           ItemSeparatorComponent={() => <BlankSpace width={wp(3)} />}
-          renderItem={({ item }) => {
+          renderItem={({item}) => {
             const isSelected = values.role === item.value;
 
             return (
               <TouchableOpacity
                 onPress={() => {
-                  setFieldValue('social_security_no', "")
-                  setFieldValue('services', [])
-                  setFieldValue('role', item.value)
+                  setFieldValue('social_security_no', '');
+                  setFieldValue('services', []);
+                  setFieldValue('role', item.value);
                 }}
                 style={{
                   height: hp(4.5),
@@ -208,7 +206,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
 
   const renderInputFields = () => {
     return (
-      <View style={{ paddingHorizontal: wp(5) }}>
+      <View style={{paddingHorizontal: wp(5)}}>
         <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
@@ -261,9 +259,9 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter password'}
+          placeHolder={translate(lngKey.Enterpassword)}
           keyboardType="default"
-          label={'Password'}
+          label={translate(lngKey.Password)}
           leftIcon={true}
           showPasswordEye={true}
           leftImage={images.lock}
@@ -279,9 +277,9 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter phone number'}
+          placeHolder={translate(lngKey.Enterphone)}
           keyboardType="number-pad"
-          label={'Phone Number'}
+          label={translate(lngKey.PhoneNumber)}
           leftIcon={true}
           leftImage={images.phone}
           onBlur={handleBlur('phone')}
@@ -295,14 +293,21 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter Address'}
+          placeHolder={translate(lngKey.EnterAddress)}
           keyboardType="default"
-          label={'Address'}
+          label={translate(lngKey.Address)}
           leftIcon={true}
           leftImage={images.locationmarker}
           onBlur={handleBlur('street_address')}
           value={values.street_address}
-          error={errors.street_address || errors.zipcode || errors.city || errors.state || errors.lat || errors.lon}
+          error={
+            errors.street_address ||
+            errors.zipcode ||
+            errors.city ||
+            errors.state ||
+            errors.lat ||
+            errors.lon
+          }
           isEnableError={
             !!(errors.street_address && touched.street_address) ||
             !!(errors.zipcode && touched.zipcode) ||
@@ -315,25 +320,25 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
         />
         <CustomGoogleAutoComplete
           text={values.street_address}
-          label="Location"
+          label={translate(lngKey.Location)}
           placeData={handelPlaces}
         />
         <BlankSpace height={hp(2)} />
         <CustomText
-          text={'Date of Birth'}
+          text={translate(lngKey.DOB)}
           fontFamily={FontsVariant.FigtreeSemiBold}
           fontSize={textSize.small_4x}
           color={Colors.secondary_003}
         />
         <BlankSpace height={hp(1)} />
-        <View style={{ flexDirection: 'row' }}>
+        <View style={{flexDirection: 'row'}}>
           <InputField
             ref={dayRef}
             maxLength={2}
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
-            placeHolder={'DD'}
+            placeHolder={translate(lngKey.DD)}
             keyboardType="numeric"
             width={wp(20)}
             onChangeText={text => {
@@ -351,7 +356,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
-            placeHolder={'MM'}
+            placeHolder={translate(lngKey.MM)}
             keyboardType="numeric"
             width={wp(20)}
             onChangeText={text => {
@@ -369,10 +374,10 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
-            placeHolder={'YYYY'}
+            placeHolder={translate(lngKey.YYYY)}
             keyboardType="numeric"
             onChangeText={text => {
-              setFieldValue('dob.year', text)
+              setFieldValue('dob.year', text);
               //  if (text.length === 4) Keyboard.dismiss();
             }}
             onBlur={handleBlur('dob.year')}
@@ -386,21 +391,21 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter bio'}
+          placeHolder={translate(lngKey.Enterbio)}
           keyboardType="default"
-          label={'Description'}
+          label={translate(lngKey.Description)}
           leftIcon={true}
           leftImage={images.inactiveassesment}
           onBlur={handleBlur('user_description')}
           value={values.user_description}
           error={errors.user_description}
-          isEnableError={!!(errors.user_description && touched.user_description)}
+          isEnableError={
+            !!(errors.user_description && touched.user_description)
+          }
           onChangeText={handleChange('user_description')}
           multiline
         />
         <BlankSpace height={hp(2)} />
-
-
       </View>
     );
   };
@@ -408,19 +413,19 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
   const renderCareGiverInputFields = () => {
     return (
       <>
-        <View style={{ paddingHorizontal: wp(5) }}>
+        <View style={{paddingHorizontal: wp(5)}}>
           <BlankSpace height={hp(1.5)} />
           <View>
             <CustomDropdown
-              label={'Role'}
+              label={translate(lngKey.Role)}
               data={[
-                { label: 'Client', value: 'client' },
-                { label: 'Caregiver', value: 'caregiver' },
-                { label: 'Agency', value: 'agency' },
+                {label: lngKey.Client, value: 'client'},
+                {label: lngKey.Caregiver, value: 'caregiver'},
+                {label: lngKey.Agency, value: 'agency'},
               ]}
               values={values.role} // Formik current value
               onSelect={value => setFieldValue('role', value)}
-              placeholder={'Select role'}
+              placeholder={translate(lngKey.Selectrole)}
               leftIcon={images.person}
             />
             <BlankSpace height={hp(1.5)} />
@@ -428,9 +433,9 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
               inputTextFont={FontsVariant.FigtreeRegular}
               inputTextSize={textSize.small_2xl}
               variant={InputVariant.SECONDARY}
-              placeHolder={'Enter number'}
+              placeHolder={translate(lngKey.Enternumber)}
               keyboardType="numeric"
-              label={'Social Security number'}
+              label={translate(lngKey.SocialSecuritynumber)}
               leftIcon={true}
               leftImage={images.shieldcheck}
             />
@@ -465,16 +470,16 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
                 />
               </View>
 
-              <View style={{ flex: 1 }}>
+              <View style={{flex: 1}}>
                 <CustomText
-                  text="Location"
+                  text={translate(lngKey.Location)}
                   fontFamily={FontsVariant.FigtreeSemiBold}
                   fontSize={textSize.small_4x}
                   color={Colors.secondary_003}
                 />
                 <BlankSpace height={hp(0.5)} />
                 <CustomText
-                  text="Choose nearby location"
+                  text={translate(lngKey.Choosenearbylocation)}
                   fontFamily={FontsVariant.FigtreeRegular}
                   fontSize={textSize.small_3x}
                   color={Colors.secondary_004}
@@ -485,9 +490,9 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
             </View>
             <BlankSpace height={hp(2)} />
             <CustomDropdown
-              label={'Location'}
+              label={translate(lngKey.Location)}
               data={Dropdowndata}
-              placeholder={'Choose location'}
+              placeholder={translate(lngKey.Chooselocation)}
               leftIcon={images.locationmarker}
             />
           </View>
@@ -498,14 +503,14 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
 
   const renderButton = () => {
     return (
-      <View style={{ paddingHorizontal: wp(5) }}>
+      <View style={{paddingHorizontal: wp(5)}}>
         <Button
           isButtonDisabled={isPending}
           isButtonLoading={isPending}
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6.9)}
           width={wp(90)}
-          title={'Sign Up'}
+          title={translate(lngKey.signUp)}
           onPress={() => {
             handleSubmit();
 
@@ -517,7 +522,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
     );
   };
 
-  const { mutate, isPending } = useMutation({
+  const {mutate, isPending} = useMutation({
     mutationKey: [END_POINTS.REGISTER],
     mutationFn: async (body: createAccountInformationTypes): Promise<any> => {
       return await apiServices.postCall(
@@ -552,25 +557,25 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
         <BlankSpace height={hp(3)} />
         {renderUserSelection()}
         <KeyboardAvoidingView
-          style={{ flex: 1 }}
+          style={{flex: 1}}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}>
           <ScrollView
-            style={{ flex: 1 }}
+            style={{flex: 1}}
             keyboardShouldPersistTaps="handled"
-            contentContainerStyle={{ paddingBottom: hp(3) }} // Adjusted padding here
+            contentContainerStyle={{paddingBottom: hp(3)}} // Adjusted padding here
             showsVerticalScrollIndicator={false}>
             {renderInputFields()}
             {values.role === 'caregiver' && (
-              <View style={{ paddingHorizontal: wp(5) }}>
+              <View style={{paddingHorizontal: wp(5)}}>
                 <BlankSpace height={hp(1.5)} />
                 <InputField
                   inputTextFont={FontsVariant.FigtreeRegular}
                   inputTextSize={textSize.small_2xl}
                   variant={InputVariant.SECONDARY}
-                  placeHolder={'Enter number'}
+                  placeHolder={translate(lngKey.Enternumber)}
                   keyboardType="numeric"
-                  label={'Social Security number'}
+                  label={translate(lngKey.SocialSecuritynumber)}
                   leftIcon={true}
                   leftImage={images.shieldcheck}
                   onBlur={handleBlur('social_security_no')}
@@ -584,18 +589,17 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
                 <BlankSpace height={hp(2)} />
                 <CustomDropdown
                   dropdownPosition={'top'}
-                  label={'Services'}
+                  label={translate(lngKey.Services)}
                   data={service}
                   values={values?.services || []} // Formik current value
                   onSelect={value => setFieldValue('services', value)}
-                  placeholder={'Select your service'}
+                  placeholder={translate(lngKey.Selectyourservice)}
                   leftIcon={images.person}
                   multiSelector
                 />
               </View>
             )}
             <BlankSpace height={hp(3)} />
-
 
             {renderButton()}
             <BlankSpace height={hp(3)} />

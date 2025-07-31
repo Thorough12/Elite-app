@@ -1,4 +1,4 @@
-import {StyleSheet, Text, View} from 'react-native';
+import {StyleSheet, View} from 'react-native';
 import React from 'react';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
@@ -16,16 +16,24 @@ import {textSize} from '../../../Utils/textSize';
 import {images} from '../../../Utils/ImagePath';
 import {BlankSpace} from '../../Components/BlankSpace';
 import {Button, ButtonVariant} from '../../Components/Button';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.AddAddress>;
 const AddAddress = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
+  const {translate} = useTranslate();
   const {getSize} = useSize();
   const styles = StyleSheet.create({});
 
   const renderHeader = () => {
-    return <CommonHeader title={'Enter Complete Address'} isBack={true} />;
+    return (
+      <CommonHeader
+        title={translate(lngKey.EnterCompleteAddress)}
+        isBack={true}
+      />
+    );
   };
 
   const renderInputFields = () => {
@@ -35,9 +43,9 @@ const AddAddress = ({navigation}: Props): JSX.Element => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter house no.'}
+          placeHolder={translate(lngKey.Enterhouseno)}
           keyboardType="default"
-          label={'House/ Flat/ Building No.'}
+          label={translate(lngKey.HouseFlatBuildingNo)}
           leftIcon={true}
           leftImage={images.locationmarker}
         />
@@ -46,9 +54,9 @@ const AddAddress = ({navigation}: Props): JSX.Element => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter road name'}
+          placeHolder={translate(lngKey.Enterroadname)}
           keyboardType="default"
-          label={'Road Name/ Area'}
+          label={translate(lngKey.RoadNameArea)}
           leftIcon={true}
           leftImage={images.locationmarker}
         />
@@ -57,9 +65,9 @@ const AddAddress = ({navigation}: Props): JSX.Element => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter pincode'}
+          placeHolder={translate(lngKey.Enterpincode)}
           keyboardType="default"
-          label={'Pincode'}
+          label={translate(lngKey.Pincode)}
           leftIcon={true}
           leftImage={images.locationmarker}
         />
@@ -68,9 +76,9 @@ const AddAddress = ({navigation}: Props): JSX.Element => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter full name'}
+          placeHolder={translate(lngKey.Enterfullname)}
           keyboardType="default"
-          label={'Full Name'}
+          label={translate(lngKey.FullName)}
           leftIcon={true}
           leftImage={images.user}
         />
@@ -79,9 +87,9 @@ const AddAddress = ({navigation}: Props): JSX.Element => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter phone number'}
+          placeHolder={translate(lngKey.Enterphone)}
           keyboardType="default"
-          label={'Phone Number'}
+          label={translate(lngKey.PhoneNumber)}
           leftIcon={true}
           leftImage={images.phone}
         />
@@ -102,7 +110,7 @@ const AddAddress = ({navigation}: Props): JSX.Element => {
             titleSize={getSize(SizeType.small_4x)}
             height={hp(6.9)}
             width={wp(90)}
-            title={'Book'}
+            title={translate(lngKey.Book)}
             onPress={() => console.log('test1')}
             variant={ButtonVariant.defaultBackground}
           />

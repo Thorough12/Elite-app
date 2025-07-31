@@ -11,9 +11,12 @@ import {BlankSpace} from '../../../Components/BlankSpace';
 import Completed from './Completed';
 import Upcomming from './Upcomming';
 import Recent from './Recent';
+import {useTranslate} from '../../../../i18n/useTranslate';
+import {lngKey} from '../../../../i18n/lngKey';
 
 const CareGiverAssesment = () => {
   const {wp, hp} = useResponsive();
+  const {translate} = useTranslate();
   const Colors = useColor();
   const {getSize} = useSize();
   const [selectedTab, setSelectedTab] = useState<
@@ -77,7 +80,7 @@ const CareGiverAssesment = () => {
             selectedTab === 'Recent' && styles.activeTabButton,
           ]}>
           <CustomText
-            text={'Recent'}
+            text={translate(lngKey.Recent)}
             fontSize={textSize.small_3x}
             style={[
               styles.tabText,
@@ -108,7 +111,7 @@ const CareGiverAssesment = () => {
             selectedTab === 'Completed' && styles.activeTabButton,
           ]}>
           <CustomText
-            text={'Completed'}
+            text={translate(lngKey.Completed)}
             fontSize={textSize.small_3x}
             style={[
               styles.tabText,
@@ -126,8 +129,8 @@ const CareGiverAssesment = () => {
         return <Recent />;
       case 'Upcomming':
         return <Upcomming />;
-        case 'Completed':
-        return <Completed/>;
+      case 'Completed':
+        return <Completed />;
       default:
         return null;
     }
@@ -136,7 +139,7 @@ const CareGiverAssesment = () => {
   const renderHeader = () => {
     return (
       <>
-        <CommonHeader title={'Assesments'} isBack={true} />
+        <CommonHeader title={translate(lngKey.Assesments)} isBack={true} />
       </>
     );
   };

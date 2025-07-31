@@ -45,6 +45,8 @@ import {setSessionId} from '../../../Model/Auth/authSlice';
 import {errorTypes} from '../../../Model/Types/types';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
 import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.ResetPassword>;
 const ResetPassword = ({navigation}: Props): JSX.Element => {
@@ -53,6 +55,7 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
   const Colors = useColor();
   const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
   const dispatch = useAppDispatch();
+  const {translate} = useTranslate();
   const {getSize} = useSize();
   const styles = StyleSheet.create({});
   const {values, handleSubmit, handleBlur, errors, touched, handleChange} =
@@ -60,7 +63,7 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
       initialValues: initialFormValues.resetPasswordInitialValues,
       validationSchema: Schemas.resetPasswordSchema,
       onSubmit: (values: ResetPasswordTypes) => {
-         Keyboard.dismiss();
+        Keyboard.dismiss();
         console.log('asycn problem', values);
         console.log('values', values);
         mutate({
@@ -120,9 +123,9 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter confirm password'}
+          placeHolder={translate(lngKey.Enterconfirmpassword)}
           keyboardType="default"
-          label={'Confirm password'}
+          label={translate(lngKey.Confirmpassword)}
           leftIcon={true}
           value={values.confirm_password}
           onChangeText={handleChange('confirm_password')}
@@ -147,7 +150,7 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6.9)}
           width={wp(90)}
-          title={'Reset Password'}
+          title={translate(lngKey.ResetPassword)}
           onPress={handleSubmit}
           variant={ButtonVariant.defaultBackground}
         />
@@ -165,7 +168,7 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
       ToastMessage.TOAST_LONG_BOTTOM(data?.message);
       // dispatch(setSessionId(data.data));
       // setShowresetModal(true);
-       navigation.goBack();
+      navigation.goBack();
     },
     onError: (error: errorTypes) => {
       ErrorMethods.errorHandler(error);
@@ -178,36 +181,31 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
         {renderTitle()}
         <BlankSpace height={hp(2)} />
 
-    
-          <ScrollView
-            style={{flex: 1, padding: wp(5)}}
-            keyboardShouldPersistTaps="handled"
-            showsVerticalScrollIndicator={false}> 
-          
-              {renderInputFields()}
-              <BlankSpace height={hp(3)} />
-              {renderButton()}
-              <BlankSpace height={hp(5)} />
-              <TouchableOpacity
-                style={{flexDirection: 'row', alignSelf: 'center'}}>
-                <CustomImage
-                  source={images.backicon}
-                  resizeMode="contain"
-                  height={wp(5)}
-                  width={wp(5)}
-                />
-                <BlankSpace width={wp(2)} />
-                <CustomText
-                  onPress={() => navigation.goBack()}
-                  text={'Back to sign in'}
-                  fontFamily={FontsVariant.FigtreeRegular}
-                  color={Colors.secondary_003}
-                  fontSize={textSize.small_4x}
-                />
-              </TouchableOpacity>
-        
-          </ScrollView>
-
+        <ScrollView
+          style={{flex: 1, padding: wp(5)}}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}>
+          {renderInputFields()}
+          <BlankSpace height={hp(3)} />
+          {renderButton()}
+          <BlankSpace height={hp(5)} />
+          <TouchableOpacity style={{flexDirection: 'row', alignSelf: 'center'}}>
+            <CustomImage
+              source={images.backicon}
+              resizeMode="contain"
+              height={wp(5)}
+              width={wp(5)}
+            />
+            <BlankSpace width={wp(2)} />
+            <CustomText
+              onPress={() => navigation.goBack()}
+              text={translate(lngKey.Backtosignin)}
+              fontFamily={FontsVariant.FigtreeRegular}
+              color={Colors.secondary_003}
+              fontSize={textSize.small_4x}
+            />
+          </TouchableOpacity>
+        </ScrollView>
       </Background>
       {/* <RBSheetWrapper
         height={hp(30)}

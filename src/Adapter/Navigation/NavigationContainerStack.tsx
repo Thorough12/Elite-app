@@ -1,10 +1,10 @@
-import { useNavigation } from "@react-navigation/native";
-import { NavigationProp } from "../../Types/types";
-import { Interceptor } from "../Axios/Interceptor";
-import { StackNavigation } from "./StackNavigation";
-import { useAppDispatch } from "../Redux/Store/useAppDispatch";
-import { useEffect } from "react";
-import { PermissionsAndroid, Platform } from "react-native";
+import {useNavigation} from '@react-navigation/native';
+import {NavigationProp} from '../../Types/types';
+import {Interceptor} from '../Axios/Interceptor';
+import {StackNavigation} from './StackNavigation';
+import {useAppDispatch} from '../Redux/Store/useAppDispatch';
+import {useEffect} from 'react';
+import {PermissionsAndroid, Platform} from 'react-native';
 import {
   PERMISSIONS,
   RESULTS,
@@ -16,10 +16,10 @@ import messaging, {
   AuthorizationStatus,
   getMessaging,
 } from '@react-native-firebase/messaging';
-import { changeNewNotificationStatus } from "../../Model/Notification/notificationSlice";
+import {changeNewNotificationStatus} from '../../Model/Notification/notificationSlice';
+import {successMsg} from '../../Utils/messageUtils';
 
 export const NavigationContainerStack = (): JSX.Element => {
-
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
 
@@ -39,10 +39,15 @@ export const NavigationContainerStack = (): JSX.Element => {
   }, []);
 
   const requestNotificationPermission = async () => {
-    if (Platform.OS === 'android' && PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS) {
+    if (
+      Platform.OS === 'android' &&
+      PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS
+    ) {
       // Safe to use
-      const result = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS);
-      return result
+      const result = await PermissionsAndroid.request(
+        PermissionsAndroid.PERMISSIONS.POST_NOTIFICATIONS,
+      );
+      return result;
     }
   };
 
@@ -78,24 +83,40 @@ export const NavigationContainerStack = (): JSX.Element => {
   const setupNotificationListeners = () => {
     // Foreground
     const unsubscribeForeground = messaging().onMessage(async remoteMessage => {
-      console.log("Foreground FCM message:", remoteMessage);
-      dispatch(changeNewNotificationStatus(true))
+      console.log('Foreground FCM message:', remoteMessage);
+      dispatch(changeNewNotificationStatus(true));
 
+      //added forground notification
+      const title = remoteMessage?.notification?.title ?? 'Notification';
+      const body = remoteMessage?.notification?.body ?? '';
+
+      successMsg({
+        message: title,
+        description: body,
+      });
     });
 
     // When app opened from background
-    const unsubscribeBackground = messaging().onNotificationOpenedApp(remoteMessage => {
-      console.log("Notification caused app to open from background:", remoteMessage);
-      dispatch(changeNewNotificationStatus(true))
-    });
+    const unsubscribeBackground = messaging().onNotificationOpenedApp(
+      remoteMessage => {
+        console.log(
+          'Notification caused app to open from background:',
+          remoteMessage,
+        );
+        dispatch(changeNewNotificationStatus(true));
+      },
+    );
 
     // When app opened from quit state
     messaging()
       .getInitialNotification()
       .then(remoteMessage => {
         if (remoteMessage) {
-          console.log("Notification caused app to open from quit state:", remoteMessage);
-          dispatch(changeNewNotificationStatus(true))
+          console.log(
+            'Notification caused app to open from quit state:',
+            remoteMessage,
+          );
+          dispatch(changeNewNotificationStatus(true));
         }
       });
 

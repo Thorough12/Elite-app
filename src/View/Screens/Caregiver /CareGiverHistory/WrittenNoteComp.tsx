@@ -1,43 +1,55 @@
-import { FlatList, StyleSheet, TouchableOpacity, View, Animated, LayoutAnimation, Platform, UIManager } from 'react-native';
-import React, { useState, useRef, useEffect } from 'react';
-import { useResponsive } from '../../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../../Model/Color/useColor';
-import { SizeType, useSize } from '../../../../Utils/useSize';
+import {
+  FlatList,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+  Animated,
+  LayoutAnimation,
+  Platform,
+  UIManager,
+} from 'react-native';
+import React, {useState, useRef, useEffect} from 'react';
+import {useResponsive} from '../../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../../Model/Color/useColor';
+import {SizeType, useSize} from '../../../../Utils/useSize';
 import LinearGradient from 'react-native-linear-gradient';
-import { CustomText } from '../../../Components/CustomText';
-import { textSize } from '../../../../Utils/textSize';
-import { FontsVariant } from '../../../../Utils/fontsVariant';
-import { CustomImage } from '../../../Components/CustomImage';
-import { images } from '../../../../Utils/ImagePath';
-import { BlankSpace } from '../../../Components/BlankSpace';
-import { Button, ButtonVariant } from '../../../Components/Button';
-import { useNavigation } from '@react-navigation/native';
-import { Screens } from '../../../../Adapter/Navigation/screenTypes';
-import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
-import { VoiceNote } from '../../../../Types/AppointmentSchedule';
+import {CustomText} from '../../../Components/CustomText';
+import {textSize} from '../../../../Utils/textSize';
+import {FontsVariant} from '../../../../Utils/fontsVariant';
+import {CustomImage} from '../../../Components/CustomImage';
+import {images} from '../../../../Utils/ImagePath';
+import {BlankSpace} from '../../../Components/BlankSpace';
+import {Button, ButtonVariant} from '../../../Components/Button';
+import {useNavigation} from '@react-navigation/native';
+import {Screens} from '../../../../Adapter/Navigation/screenTypes';
+import {useAppSelector} from '../../../../Adapter/Redux/Store/useAppSelector';
+import {VoiceNote} from '../../../../Types/AppointmentSchedule';
+import {useTranslate} from '../../../../i18n/useTranslate';
+import {lngKey} from '../../../../i18n/lngKey';
 
 // Enable LayoutAnimation for Android
-if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
+if (
+  Platform.OS === 'android' &&
+  UIManager.setLayoutAnimationEnabledExperimental
+) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
 }
 
-
 const WrittenNoteComp = () => {
-  const { wp, hp } = useResponsive();
+  const {wp, hp} = useResponsive();
   const Colors = useColor();
+  const {translate} = useTranslate();
   const navigation = useNavigation();
-  const { getSize } = useSize();
+  const {getSize} = useSize();
 
+  const appointmentDetails = useAppSelector(
+    state => state.AppointmentSlice.APPOINTMENT_DETAILS,
+  );
 
-
-  const appointmentDetails = useAppSelector((state) => state.AppointmentSlice.APPOINTMENT_DETAILS);
-
-  const { care_plan, schedule } = appointmentDetails
-
+  const {care_plan, schedule} = appointmentDetails;
 
   // State to track expanded items
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set());
-
 
   // Custom LayoutAnimation configuration
   const customLayoutAnimation = {
@@ -190,11 +202,11 @@ const WrittenNoteComp = () => {
       padding: wp(2),
       borderRadius: wp(4),
       backgroundColor: '#9667E010',
-    }
+    },
   });
 
   // Animated Chevron Component
-  const AnimatedChevron = ({ isExpanded }: { isExpanded: boolean }) => {
+  const AnimatedChevron = ({isExpanded}: {isExpanded: boolean}) => {
     const rotateAnim = useRef(new Animated.Value(0)).current;
 
     useEffect(() => {
@@ -211,7 +223,8 @@ const WrittenNoteComp = () => {
     });
 
     return (
-      <Animated.View style={[styles.chevronContainer, { transform: [{ rotate: rotation }] }]}>
+      <Animated.View
+        style={[styles.chevronContainer, {transform: [{rotate: rotation}]}]}>
         <CustomText
           text="▼"
           fontSize={textSize.small_1xl}
@@ -228,9 +241,8 @@ const WrittenNoteComp = () => {
         activeOpacity={0.8}
         onPress={() => navigation.navigate(Screens.WrittenNote)}
         style={{
-          transform: [{ scale: 1 }],
-        }}
-      >
+          transform: [{scale: 1}],
+        }}>
         <LinearGradient
           colors={[Colors.secondary_037, Colors.secondary_038]}
           style={styles.cardContainer}>
@@ -238,7 +250,7 @@ const WrittenNoteComp = () => {
             colors={[Colors.secondary_039, Colors.default_001]}
             style={styles.gradientHeader}>
             <CustomText
-              text="Add Written Note"
+              text={translate(lngKey.AddWrittenNote)}
               fontSize={textSize.small_5x}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_001}
@@ -257,18 +269,18 @@ const WrittenNoteComp = () => {
               justifyContent: 'center',
               alignItems: 'center',
             }}>
-
-            <View style={{
-              width: wp(15),
-              height: wp(15),
-              backgroundColor: 'rgba(235, 222, 253, 1)',
-              borderRadius: wp(15) / 2,
-              alignSelf: 'center',
-              justifyContent: 'center',
-              alignItems: 'center',
-              borderWidth: 1,
-              borderColor: 'rgba(189, 157, 240, 0.5)',
-            }}>
+            <View
+              style={{
+                width: wp(15),
+                height: wp(15),
+                backgroundColor: 'rgba(235, 222, 253, 1)',
+                borderRadius: wp(15) / 2,
+                alignSelf: 'center',
+                justifyContent: 'center',
+                alignItems: 'center',
+                borderWidth: 1,
+                borderColor: 'rgba(189, 157, 240, 0.5)',
+              }}>
               <CustomImage
                 source={images.noteadd}
                 height={wp(6)}
@@ -279,11 +291,11 @@ const WrittenNoteComp = () => {
           </View>
 
           <CustomText
-            text={'Add Note'}
+            text={translate(lngKey.AddNote)}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_2xl}
             color={Colors.secondary_006}
-            style={{ textAlign: 'center', marginTop: hp(6) }}
+            style={{textAlign: 'center', marginTop: hp(6)}}
           />
           <BlankSpace height={hp(6)} />
         </LinearGradient>
@@ -305,23 +317,24 @@ const WrittenNoteComp = () => {
             alignSelf: 'center',
             elevation: 2,
             shadowColor: '#9667E0',
-            shadowOffset: { width: 0, height: 2 },
+            shadowOffset: {width: 0, height: 2},
             shadowOpacity: 0.1,
             shadowRadius: 4,
           }}>
           <CustomText
-            text={'Written Note Listing'}
+            text={translate(lngKey.WrittenNoteListing)}
             fontFamily={FontsVariant.FigtreeSemiBold}
             fontSize={textSize.small_4x}
             color={Colors.secondary_001}
-            style={{ marginLeft: wp(5) }}
+            style={{marginLeft: wp(5)}}
           />
         </View>
         <BlankSpace height={hp(2)} />
 
         <FlatList
-          data={schedule?.notes?.filter((item: VoiceNote) =>
-            item?.voice_note_text !== null && item?.voice_note_url == null
+          data={schedule?.notes?.filter(
+            (item: VoiceNote) =>
+              item?.voice_note_text !== null && item?.voice_note_url == null,
           )}
           keyExtractor={item => item.id.toString()}
           contentContainerStyle={{
@@ -329,44 +342,50 @@ const WrittenNoteComp = () => {
             paddingBottom: hp(2),
           }}
           showsVerticalScrollIndicator={false}
-          renderItem={({ item, index }: { item: VoiceNote, index: number }) => {
+          renderItem={({item, index}: {item: VoiceNote; index: number}) => {
             const isExpanded = expandedItems.has(item.id);
 
             return (
               <Animated.View style={[styles.noteItem]}>
                 <LinearGradient
-                  colors={isExpanded ? ['#F8F4FF', '#F1E9FF', '#EDE0FF'] : ['#F1E9FF', '#F7F2FF']}
+                  colors={
+                    isExpanded
+                      ? ['#F8F4FF', '#F1E9FF', '#EDE0FF']
+                      : ['#F1E9FF', '#F7F2FF']
+                  }
                   style={{
                     borderRadius: 20,
                     overflow: 'hidden',
                   }}>
-
                   {/* Header Section - Always visible */}
                   <TouchableOpacity
                     activeOpacity={0.6}
                     onPress={() => toggleItemExpansion(item.id)}
                     style={styles.noteHeader}>
-
                     <View style={styles.iconContainer}>
                       <CustomImage
                         source={images.text}
                         height={wp(6)}
                         width={wp(6)}
                         resizeMode="contain"
-                      // style={{ tintColor: '#9667E0' }}
+                        // style={{ tintColor: '#9667E0' }}
                       />
                     </View>
 
-                    <View style={{ flex: 1 }}>
+                    <View style={{flex: 1}}>
                       <CustomText
                         text={item.title}
                         fontSize={textSize.small_3xl}
                         fontFamily={FontsVariant.FigtreeSemiBold}
                         color={Colors.secondary_006}
-                        style={{ marginBottom: 2 }}
+                        style={{marginBottom: 2}}
                       />
                       <CustomText
-                        text={isExpanded ? "Tap to collapse" : "Tap to expand"}
+                        text={
+                          isExpanded
+                            ? translate(lngKey.Taptocollapse)
+                            : translate(lngKey.Taptoexpand)
+                        }
                         fontSize={textSize.small_1xl}
                         fontFamily={FontsVariant.FigtreeRegular}
                         color="#9667E080"
@@ -384,7 +403,10 @@ const WrittenNoteComp = () => {
                       <View style={styles.expandedContent}>
                         {/* <View style={styles.contentText}> */}
                         <CustomText
-                          text={item.voice_note_text || 'No content available'}
+                          text={
+                            item.voice_note_text ||
+                            translate(lngKey.Nocontentavailable)
+                          }
                           fontSize={textSize.small_2xl}
                           fontFamily={FontsVariant.FigtreeRegular}
                           color={Colors.secondary_006}
@@ -399,8 +421,6 @@ const WrittenNoteComp = () => {
             );
           }}
         />
-
-
       </>
     );
   };
@@ -409,9 +429,10 @@ const WrittenNoteComp = () => {
     <>
       {renderWriteBox()}
       <BlankSpace height={hp(2)} />
-      {schedule?.notes?.filter((item: VoiceNote) =>
-            item?.voice_note_text !== null && item?.voice_note_url == null
-          )?.length > 0 && renderWriteNotes()}
+      {schedule?.notes?.filter(
+        (item: VoiceNote) =>
+          item?.voice_note_text !== null && item?.voice_note_url == null,
+      )?.length > 0 && renderWriteNotes()}
     </>
   );
 };

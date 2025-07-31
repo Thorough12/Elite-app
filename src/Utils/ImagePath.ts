@@ -1,5 +1,5 @@
-import { ImageRequireSource } from 'react-native';
-import { Image } from 'react-native-reanimated/lib/typescript/Animated';
+import {ImageRequireSource} from 'react-native';
+import {Image} from 'react-native-reanimated/lib/typescript/Animated';
 export const images = {
   logo: require('../Assets/Images/logo.png') as ImageRequireSource,
   clap: require('../Assets/Images/clap.png') as ImageRequireSource,
@@ -7,6 +7,7 @@ export const images = {
   gender: require('../Assets/Images/gender.png') as ImageRequireSource,
   languageselect:
     require('../Assets/Images/languageselect.png') as ImageRequireSource,
+  bell: require('../Assets/Images/bell.png') as ImageRequireSource,
   stheto: require('../Assets/Images/stheto.png') as ImageRequireSource,
   writenote: require('../Assets/Images/writenote.png') as ImageRequireSource,
   whitelocation:
@@ -143,12 +144,18 @@ export const images = {
     require('../Assets/Images/privacyshield.png') as ImageRequireSource,
   e: require('../Assets/Images/e.png') as ImageRequireSource,
   editpen: require('../Assets/Images/editpen.png') as ImageRequireSource,
-  shadowAlert: require('../Assets/Images/shadowAlert.png') as ImageRequireSource,
-  emptyProfile: require('../Assets/Images/emptyProfile.png') as ImageRequireSource,
-  defultPlaceholder: require('../Assets/Images/profile_placeholder.png') as ImageRequireSource,
-  emergencyShadowIcon: require('../Assets/Images/emergencyShadowIcon.png') as ImageRequireSource,
+  shadowAlert:
+    require('../Assets/Images/shadowAlert.png') as ImageRequireSource,
+  emptyProfile:
+    require('../Assets/Images/emptyProfile.png') as ImageRequireSource,
+  defultPlaceholder:
+    require('../Assets/Images/profile_placeholder.png') as ImageRequireSource,
+  emergencyShadowIcon:
+    require('../Assets/Images/emergencyShadowIcon.png') as ImageRequireSource,
   clock_gray: require('../Assets/Images/clock_gray.png') as ImageRequireSource,
   pause_icon: require('../Assets/Images/pause_icon.png') as ImageRequireSource,
-  welcome_note:require('../Assets/Images/welcome_note.png') as ImageRequireSource,
-  doubleCheck:require('../Assets/Images/double_check.png') as ImageRequireSource
+  welcome_note:
+    require('../Assets/Images/welcome_note.png') as ImageRequireSource,
+  doubleCheck:
+    require('../Assets/Images/double_check.png') as ImageRequireSource,
 };

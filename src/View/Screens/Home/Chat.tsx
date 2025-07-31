@@ -7,73 +7,72 @@ import {
   View,
   Linking,
 } from 'react-native';
-import React, { useEffect, useState, useRef, useCallback } from 'react';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { textSize } from '../../../Utils/textSize';
-import { useSize } from '../../../Utils/useSize';
-import { useColor } from '../../../Model/Color/useColor';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import React, {useEffect, useState, useRef, useCallback} from 'react';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {textSize} from '../../../Utils/textSize';
+import {useSize} from '../../../Utils/useSize';
+import {useColor} from '../../../Model/Color/useColor';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
 import Background from '../../Components/Background';
 import CommonHeader from '../../Components/CommonHeader';
-import { BlankSpace } from '../../Components/BlankSpace';
-import { CustomText } from '../../Components/CustomText';
-import { CustomImage } from '../../Components/CustomImage';
-import { images } from '../../../Utils/ImagePath';
+import {BlankSpace} from '../../Components/BlankSpace';
+import {CustomText} from '../../Components/CustomText';
+import {CustomImage} from '../../Components/CustomImage';
+import {images} from '../../../Utils/ImagePath';
 import ChatBackground from '../../Components/ChatBackground';
 import firestore from '@react-native-firebase/firestore';
-import { permission } from '../../../Utils/Permissions';
-import { launchImageLibrary } from 'react-native-image-picker';
-import { pick, saveDocuments } from '@react-native-documents/picker';
-import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
-import { UserType } from '../../../Types/AuthTypes';
-import { useMutation } from '@tanstack/react-query';
-import { END_POINTS } from '../../../Utils/constants';
-import { apiServices } from '../../../Adapter/Axios/axiosService';
-import { colorLog } from '../../../Utils/colorLog';
-import { errorTypes } from '../../../Types/types';
-import { ErrorMethods } from '../../../Utils/ErrorHandler';
+import {permission} from '../../../Utils/Permissions';
+import {launchImageLibrary} from 'react-native-image-picker';
+import {pick, saveDocuments} from '@react-native-documents/picker';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {UserType} from '../../../Types/AuthTypes';
+import {useMutation} from '@tanstack/react-query';
+import {END_POINTS} from '../../../Utils/constants';
+import {apiServices} from '../../../Adapter/Axios/axiosService';
+import {colorLog} from '../../../Utils/colorLog';
+import {errorTypes} from '../../../Types/types';
+import {ErrorMethods} from '../../../Utils/ErrorHandler';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Chat>;
 
-const Chat = ({ navigation }: Props): JSX.Element => {
-  const { wp, hp } = useResponsive();
+const Chat = ({navigation}: Props): JSX.Element => {
+  const {wp, hp} = useResponsive();
   const Colors = useColor();
+  const {translate} = useTranslate();
 
   const [messages, setMessages] = useState<any[]>([]);
   const [input, setInput] = useState('');
   const flatListRef = useRef<FlatList>(null);
   const [showAttachmentOptions, setShowAttachmentOptions] = useState(false);
   const [selectedFile, setSelectedFile] = useState<any>(null);
-  const [url, setUrl] = useState(null)
+  const [url, setUrl] = useState(null);
   const [isUploading, setIsUploading] = useState(false);
 
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const token = useAppSelector(state => state.AuthSlice.TOKEN);
 
-
-
-  console.log('selectedFile', selectedFile)
-
+  console.log('selectedFile', selectedFile);
 
   const userId = userDetails?.id;
-  
-  const chatDocRef = (id: string) => firestore()
-    .collection('chatRooms')
-    .doc(id)
 
+  const chatDocRef = (id: string) =>
+    firestore().collection('chatRooms').doc(id);
 
-  const msgCollectionRef = (id: string) => chatDocRef(id).collection('messages')
+  const msgCollectionRef = (id: string) =>
+    chatDocRef(id).collection('messages');
 
   useEffect(() => {
     const unsubscribe = msgCollectionRef(userId)
       .orderBy('createdAt', 'desc')
       .onSnapshot(snapshot => {
-        console.log('snapshot', snapshot)
+        console.log('snapshot', snapshot);
         const fetchedMessages = snapshot.docs.map(doc => ({
           id: doc.id,
           ...doc.data(),
@@ -110,10 +109,10 @@ const Chat = ({ navigation }: Props): JSX.Element => {
           {
             Authorization: `Bearer ${token}`,
             'Content-Type': 'multipart/form-data',
-          }
+          },
         );
 
-        console.log('response', response)
+        console.log('response', response);
         // Adjust this according to your API response structure
         fileUrl = response.data?.image_url || response.data?.file_url;
         fileType = selectedFile.type;
@@ -144,11 +143,11 @@ const Chat = ({ navigation }: Props): JSX.Element => {
     // Update lastMessage field in chatRoom document
     await chatDocRef(userId).set(
       {
-        lastMessage: { ...messageData },
+        lastMessage: {...messageData},
         updatedAt: firestore.FieldValue.serverTimestamp(),
-        user: { ...userDetails },
+        user: {...userDetails},
       },
-      { merge: true }
+      {merge: true},
     );
 
     setInput('');
@@ -160,17 +159,16 @@ const Chat = ({ navigation }: Props): JSX.Element => {
   const handleSelectImage = () => {
     setShowAttachmentOptions(false);
     // TODO: Implement image picker logic
-    onImageGalleryClick()
+    onImageGalleryClick();
     console.log('Select Image');
   };
 
   const handleSelectFile = () => {
     setShowAttachmentOptions(false);
     // TODO: Implement file picker logic
-    handleFilePick()
+    handleFilePick();
     console.log('Select File');
   };
-
 
   const onImageGalleryClick = useCallback(async () => {
     const isGalleryPermitted = await permission.getGalleryPermission();
@@ -208,7 +206,6 @@ const Chat = ({ navigation }: Props): JSX.Element => {
     }, 200);
   }, []);
 
-
   const handleFilePick = async () => {
     console.log('handleFilePick');
     try {
@@ -220,24 +217,26 @@ const Chat = ({ navigation }: Props): JSX.Element => {
           'org.openxmlformats.wordprocessingml.document',
           'application/msword',
           'application/pdf',
-          'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
         ], // pdf, doc, docx
       });
 
-      console.log('File', file)
+      console.log('File', file);
       setSelectedFile(file);
-
     } catch (error: any) {
       setSelectedFile(null);
       console.warn('Document selection error:', error);
     }
   };
 
-
   const renderHeader = () => {
     return (
       <View>
-        <CommonHeader title={'Elite'} isBack={true} isThreedot={false} />
+        <CommonHeader
+          title={translate(lngKey.Elite)}
+          isBack={true}
+          isThreedot={false}
+        />
       </View>
     );
   };
@@ -248,8 +247,8 @@ const Chat = ({ navigation }: Props): JSX.Element => {
         ref={flatListRef}
         data={messages}
         inverted
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => {
+        keyExtractor={item => item.id}
+        renderItem={({item}) => {
           const isMe = item.senderId === userId;
           const showImage = !!item.image;
           const showDoc = !!item.doc;
@@ -258,10 +257,13 @@ const Chat = ({ navigation }: Props): JSX.Element => {
           let timeString = '';
           if (item.createdAt?.seconds) {
             const date = new Date(item.createdAt.seconds * 1000);
-            timeString = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            timeString = date.toLocaleTimeString([], {
+              hour: '2-digit',
+              minute: '2-digit',
+            });
           }
 
-          console.log(timeString)
+          console.log(timeString);
 
           return (
             <View>
@@ -275,15 +277,20 @@ const Chat = ({ navigation }: Props): JSX.Element => {
                 }}>
                 {isMe ? (
                   <React.Fragment>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', marginRight: 6 }}>
+                    <View
+                      style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        marginRight: 6,
+                      }}>
                       <CustomText
                         text={`${timeString} ·`}
                         fontFamily={FontsVariant.FigtreeRegular}
                         fontSize={textSize.small_2x}
                         color={'#333'}
-                        style={{ marginRight: 6, minWidth: 48 }}
+                        style={{marginRight: 6, minWidth: 48}}
                       />
-                      
+
                       {item.read ? (
                         <CustomText
                           text={`✔✔`}
@@ -299,18 +306,21 @@ const Chat = ({ navigation }: Props): JSX.Element => {
                           color={Colors.secondary_053}
                         />
                       )}
-
                     </View>
                     <CustomImage
                       source={
-                        userDetails.profile_picture_url && userDetails.profile_picture_url !== ''
-                          ? { uri: userDetails?.profile_picture_url }
+                        userDetails.profile_picture_url &&
+                        userDetails.profile_picture_url !== ''
+                          ? {uri: userDetails?.profile_picture_url}
                           : images.defultPlaceholder
                       }
                       resizeMode="cover"
                       height={wp(11)}
                       width={wp(11)}
-                      style={{ borderRadius: wp(11) / 2, backgroundColor: Colors.secondary_031 }}
+                      style={{
+                        borderRadius: wp(11) / 2,
+                        backgroundColor: Colors.secondary_031,
+                      }}
                     />
                   </React.Fragment>
                 ) : (
@@ -319,7 +329,10 @@ const Chat = ({ navigation }: Props): JSX.Element => {
                     resizeMode="contain"
                     height={wp(11)}
                     width={wp(11)}
-                    style={{ borderRadius: wp(11) / 2, backgroundColor: Colors.secondary_031 }}
+                    style={{
+                      borderRadius: wp(11) / 2,
+                      backgroundColor: Colors.secondary_031,
+                    }}
                   />
                 )}
               </View>
@@ -339,7 +352,9 @@ const Chat = ({ navigation }: Props): JSX.Element => {
                     borderBottomLeftRadius: wp(3),
                     borderTopRightRadius: wp(3),
                     borderTopLeftRadius: wp(3),
-                    backgroundColor: isMe ? Colors.default_001 : Colors.secondary_001,
+                    backgroundColor: isMe
+                      ? Colors.default_001
+                      : Colors.secondary_001,
                     marginBottom: wp(6),
                     alignSelf: isMe ? 'flex-end' : 'flex-start',
                   }}>
@@ -353,20 +368,24 @@ const Chat = ({ navigation }: Props): JSX.Element => {
                   {/* Image */}
                   {showImage && (
                     <CustomImage
-                      source={{ uri: item.image }}
+                      source={{uri: item.image}}
                       width={120}
                       height={120}
-                      style={{ borderRadius: 8, marginTop: 8 }}
-                      resizeMode='cover'
+                      style={{borderRadius: 8, marginTop: 8}}
+                      resizeMode="cover"
                     />
                   )}
                   {/* Document */}
                   {showDoc && (
                     <TouchableOpacity
                       onPress={() => Linking.openURL(item.doc)}
-                      style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8 }}>
-                      <Text style={{ fontSize: 24 }}>📄</Text>
-                      <Text style={{ color: '#007AFF', marginLeft: 8 }}>
+                      style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        marginTop: 8,
+                      }}>
+                      <Text style={{fontSize: 24}}>📄</Text>
+                      <Text style={{color: '#007AFF', marginLeft: 8}}>
                         {item.doc.split('/').pop()}
                       </Text>
                     </TouchableOpacity>
@@ -380,7 +399,6 @@ const Chat = ({ navigation }: Props): JSX.Element => {
     );
   };
 
-
   const renderChatTypingSection = () => {
     return (
       <View
@@ -389,7 +407,7 @@ const Chat = ({ navigation }: Props): JSX.Element => {
           width: wp(100),
           height: hp(9),
           shadowColor: '#000',
-          shadowOffset: { width: 0, height: -3 },
+          shadowOffset: {width: 0, height: -3},
           shadowOpacity: 0.5,
           shadowRadius: 4,
           elevation: 8,
@@ -409,7 +427,7 @@ const Chat = ({ navigation }: Props): JSX.Element => {
             borderColor: Colors.secondary_002,
           }}>
           {/* Plus Button */}
-          <View style={{ position: 'relative' }}>
+          <View style={{position: 'relative'}}>
             <TouchableOpacity
               style={{
                 height: wp(10),
@@ -421,8 +439,7 @@ const Chat = ({ navigation }: Props): JSX.Element => {
                 borderWidth: 1,
                 borderColor: Colors.secondary_002,
               }}
-              onPress={() => setShowAttachmentOptions(!showAttachmentOptions)}
-            >
+              onPress={() => setShowAttachmentOptions(!showAttachmentOptions)}>
               <CustomImage
                 source={images.add}
                 resizeMode="contain"
@@ -442,8 +459,7 @@ const Chat = ({ navigation }: Props): JSX.Element => {
                   zIndex: 100,
                   justifyContent: 'flex-end',
                   alignItems: 'flex-start',
-                }}
-              >
+                }}>
                 <TouchableOpacity
                   style={{
                     position: 'absolute',
@@ -460,8 +476,7 @@ const Chat = ({ navigation }: Props): JSX.Element => {
                     width: 160,
                     alignSelf: 'flex-start',
                     // No background, no elevation here!
-                  }}
-                >
+                  }}>
                   <TouchableOpacity
                     onPress={handleSelectImage}
                     style={{
@@ -470,14 +485,15 @@ const Chat = ({ navigation }: Props): JSX.Element => {
                       backgroundColor: '#fff',
                       elevation: 8,
                       shadowColor: '#000',
-                      shadowOffset: { width: 0, height: 2 },
+                      shadowOffset: {width: 0, height: 2},
                       shadowOpacity: 0.2,
                       shadowRadius: 8,
                       paddingVertical: 12,
                       paddingHorizontal: 16,
-                    }}
-                  >
-                    <Text style={{ color: '#333', fontWeight: '500' }}>Select Image</Text>
+                    }}>
+                    <Text style={{color: '#333', fontWeight: '500'}}>
+                      {translate(lngKey.SelectImage)}
+                    </Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     onPress={handleSelectFile}
@@ -486,14 +502,15 @@ const Chat = ({ navigation }: Props): JSX.Element => {
                       backgroundColor: '#fff',
                       elevation: 8,
                       shadowColor: '#000',
-                      shadowOffset: { width: 0, height: 2 },
+                      shadowOffset: {width: 0, height: 2},
                       shadowOpacity: 0.2,
                       shadowRadius: 8,
                       paddingVertical: 12,
                       paddingHorizontal: 16,
-                    }}
-                  >
-                    <Text style={{ color: '#333', fontWeight: '500' }}>Select File</Text>
+                    }}>
+                    <Text style={{color: '#333', fontWeight: '500'}}>
+                      {translate(lngKey.SelectFile)}
+                    </Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -509,7 +526,7 @@ const Chat = ({ navigation }: Props): JSX.Element => {
               justifyContent: 'center',
             }}>
             <TextInput
-              placeholder="Type Your Message..."
+              placeholder={translate(lngKey.TypeYourMessage)}
               placeholderTextColor={'#ACACAC'}
               style={{
                 fontFamily: FontsVariant.FigtreeRegular,
@@ -535,8 +552,7 @@ const Chat = ({ navigation }: Props): JSX.Element => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={sendMessage}
-          >
+            onPress={sendMessage}>
             <CustomImage
               source={images.share}
               resizeMode="contain"
@@ -548,7 +564,6 @@ const Chat = ({ navigation }: Props): JSX.Element => {
       </View>
     );
   };
-
 
   const renderSelectFile = () => {
     return (
@@ -564,42 +579,44 @@ const Chat = ({ navigation }: Props): JSX.Element => {
           borderRadius: 12,
           elevation: 4,
           shadowColor: '#000',
-          shadowOffset: { width: 0, height: 2 },
+          shadowOffset: {width: 0, height: 2},
           shadowOpacity: 0.1,
           shadowRadius: 4,
-
-        }}
-      >
+        }}>
         {/* Preview */}
-        {selectedFile.uri && selectedFile.type && selectedFile.type.startsWith('image') ? (
+        {selectedFile.uri &&
+        selectedFile.type &&
+        selectedFile.type.startsWith('image') ? (
           <CustomImage
-            source={{ uri: selectedFile.uri }}
+            source={{uri: selectedFile.uri}}
             width={60}
             height={60}
-            style={{ borderRadius: 8, marginRight: 16 }}
+            style={{borderRadius: 8, marginRight: 16}}
             resizeMode="cover"
           />
         ) : (
-          <View style={{ marginRight: 16 }}>
-            <Text style={{ fontSize: 32 }}>📄</Text>
+          <View style={{marginRight: 16}}>
+            <Text style={{fontSize: 32}}>📄</Text>
           </View>
         )}
         {/* File name or info */}
-        <View style={{ flex: 1 }}>
-          <Text numberOfLines={1} style={{ fontWeight: '500', color: '#333' }}>
+        <View style={{flex: 1}}>
+          <Text numberOfLines={1} style={{fontWeight: '500', color: '#333'}}>
             {selectedFile.fileName || selectedFile.name || 'Selected File'}
           </Text>
           {selectedFile.type && !selectedFile.type.startsWith('image') && (
-            <Text style={{ color: '#888', fontSize: 12 }}>{selectedFile.type}</Text>
+            <Text style={{color: '#888', fontSize: 12}}>
+              {selectedFile.type}
+            </Text>
           )}
         </View>
         {/* Cross button */}
         <TouchableOpacity onPress={() => setSelectedFile(null)}>
-          <Text style={{ fontSize: 24, color: '#888', marginLeft: 12 }}>✕</Text>
+          <Text style={{fontSize: 24, color: '#888', marginLeft: 12}}>✕</Text>
         </TouchableOpacity>
       </View>
-    )
-  }
+    );
+  };
 
   return (
     <ChatBackground isFullWidthEnabled={true}>

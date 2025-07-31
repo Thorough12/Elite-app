@@ -49,14 +49,21 @@ import {
   AsyncStorageController,
   PersistanceStorageKey,
 } from '../../../Adapter/AsyncStorage/AsyncStorageController';
-import {getAndSetFcmToken, isCaregiver, setTokenLocalStorage} from '../../../Utils/utilsMethods';
+import {
+  getAndSetFcmToken,
+  isCaregiver,
+  setTokenLocalStorage,
+} from '../../../Utils/utilsMethods';
 import {useFetchUserProfile} from '../../../Utils/apiCommonMethods';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Verification>;
 const Verification = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const {getSize} = useSize();
+  const {translate} = useTranslate();
 
   const dispatch = useAppDispatch();
 
@@ -68,14 +75,14 @@ const Verification = ({navigation}: Props): JSX.Element => {
       <>
         <View>
           <CustomText
-            text={'Enter \nverification code'}
+            text={translate(lngKey.Enternverificationcode)}
             fontFamily={FontsVariant.FigtreeBold}
             fontSize={textSize.extraLarge_1x}
             color={Colors.secondary_006}
           />
           <BlankSpace height={hp(1)} />
           <CustomText
-            text={'No worries, we’ll send you reset instructions.'}
+            text={translate(lngKey.Noworrieswellsend)}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_3x}
             color={Colors.secondary_003}
@@ -116,9 +123,11 @@ const Verification = ({navigation}: Props): JSX.Element => {
       colorLog.green(data.data);
       const {refresh_token, access_token} = data.data;
 
-      AsyncStorageController.SET_DATA(PersistanceStorageKey.REMEMBER_ME, 'true');
+      AsyncStorageController.SET_DATA(
+        PersistanceStorageKey.REMEMBER_ME,
+        'true',
+      );
 
-      
       setTokenLocalStorage({
         refresh_token: refresh_token,
         access_token: access_token,
@@ -140,7 +149,7 @@ const Verification = ({navigation}: Props): JSX.Element => {
 
   const {mutate: fetchUserProfile, isPending: isFetchingUser} =
     useFetchUserProfile(async (userDetails: UserType) => {
-       isCaregiver(userDetails?.role)
+      isCaregiver(userDetails?.role)
         ? navigation.reset({
             index: 0,
             routes: [{name: Screens.CaregiverBottomTab}],
@@ -157,7 +166,7 @@ const Verification = ({navigation}: Props): JSX.Element => {
       {renderTitle()}
       <BlankSpace height={hp(5)} />
       <CustomText
-        text={'Verification code'}
+        text={translate(lngKey.Verificationcode)}
         fontSize={textSize.small_4x}
         fontFamily={FontsVariant.FigtreeSemiBold}
         color={Colors.secondary_003}
@@ -185,7 +194,7 @@ const Verification = ({navigation}: Props): JSX.Element => {
         <BlankSpace width={wp(2)} />
         <CustomText
           onPress={() => navigation.replace(Screens.SignIn)}
-          text={'Back to sign in'}
+          text={translate(lngKey.Backtosignin)}
           fontFamily={FontsVariant.FigtreeRegular}
           color={Colors.secondary_003}
           fontSize={textSize.small_4x}
