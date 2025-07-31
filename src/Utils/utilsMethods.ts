@@ -526,9 +526,11 @@ export function getAgeFromDOB(dob:string) {
 export const handleGetLocation = async () => {
   const permission = await grantLocationPermission();
   if (permission === true) {
+    console.log('permission',permission)
     const result: any = await getLocationAddress();
+    console.log('result',result)
     if (result.success) {
-      console.log('Location fetched:', result.location);
+      console.log('Location fetched:',result, result.location);
       return result.location; // Return location on success
     } else {
       console.error('Error getting location:', result.message);

@@ -1,4 +1,4 @@
-package com.elite
+package com.eliteservice.app
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

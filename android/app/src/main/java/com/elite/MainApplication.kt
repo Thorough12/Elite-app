@@ -1,4 +1,4 @@
-package com.elite
+package com.eliteservice.app
 
 import android.app.Application
 import com.facebook.react.PackageList
