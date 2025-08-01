@@ -381,7 +381,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
               width={wp(8)}
             />
           </TouchableOpacity>
-          <BlankSpace width={wp(5)} /> 
+          {/* <BlankSpace width={wp(5)} /> 
           <TouchableOpacity
             style={{
               borderRadius: wp(50),
@@ -399,7 +399,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
               height={wp(8)}
               width={wp(8)}
             />
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
       </>
     );

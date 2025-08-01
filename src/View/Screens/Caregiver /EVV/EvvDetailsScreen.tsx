@@ -27,6 +27,7 @@ import { useGetCaregiverEVV } from '../../../../Utils/apiCheckInAndOut';
 import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
 import { AttendanceEntry } from '../../../../Types/AppointmentSchedule';
 import moment from 'moment';
+import EvvDetailsSkeleton from '../../../../Model/Skeleton/EvvDetailsSkeleton';
 
 const handleDate = (date: Date) => {
   const formattedDate = moment(date).format('YYYY-MM-DD');
@@ -302,7 +303,6 @@ const EvvDetailsScreen = () => {
   return (
     <View style={styles.container}>
       <StatusBar backgroundColor={Colors.secondary_050} barStyle="dark-content" />
-      {/* <BlankSpace height={hp(1)} /> */}
       <CommonHeader
         title="EVV Details"
         isBack
@@ -354,16 +354,7 @@ const EvvDetailsScreen = () => {
 
         {/* EVV Data List */}
         {isFetchingEvv ? (
-          <View style={styles.loadingContainer}>
-            <ActivityIndicator size="large" color={Colors.secondary_065} />
-            <BlankSpace height={hp(1)} />
-            <CustomText
-              text="Loading EVV data..."
-              fontSize={textSize.small_3x}
-              fontFamily={FontsVariant.FigtreeRegular}
-              color={Colors.secondary_004}
-            />
-          </View>
+         <EvvDetailsSkeleton />
         ) : evvData.length === 0 ? (
           <View style={styles.noDataContainer}>
             <CustomText

@@ -154,7 +154,7 @@ const TrainingScreen = () => {
 
   const topicHeight = scrollY.interpolate({
     inputRange: [0, 50],
-    outputRange: [hp(10), 0], // adjust height to match content
+    outputRange: [hp(11), 0], // adjust height to match content
     extrapolate: 'clamp',
   });
 

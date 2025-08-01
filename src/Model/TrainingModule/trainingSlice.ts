@@ -31,7 +31,9 @@ export const TrainingSlice = createSlice({
         setAllCourses: (state, action: PayloadAction<any>) => {
             state.courses = action.payload;
         },
-
+        appendAllCourses: (state, action: PayloadAction<any>) => {
+            state.courses = [...state.courses, ...action.payload];
+        },
         setSearchResults: (state, action: PayloadAction<Course[]>) => {
             state.searchResults = action.payload;
         },
@@ -87,5 +89,5 @@ export const TrainingSlice = createSlice({
     },
 });
 
-export const { setAllCourses, setCourseDetails, setCurrentVideo, updateVideoStatus, setOngoingCourses, setPopularCourses, setCourseCategories, clearCourses, setSearchResults, clearSearchResults, appendSearchResults, appendPopularCourses } = TrainingSlice.actions;
+export const { setAllCourses, appendAllCourses,setCourseDetails, setCurrentVideo, updateVideoStatus, setOngoingCourses, setPopularCourses, setCourseCategories, clearCourses, setSearchResults, clearSearchResults, appendSearchResults, appendPopularCourses } = TrainingSlice.actions;
 export default TrainingSlice.reducer; 

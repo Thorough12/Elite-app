@@ -14,7 +14,7 @@ import { errorTypes } from '../Types/types';
 import { addNewAppointment, addUpcomingAppointment, setNewAppointment, setUpcomingAppointment } from '../Model/Appointment/appointmentSlice';
 import { useRef } from 'react';
 import { RescheduleRequest } from '../Types/Schedule';
-import { setAllCourses, setCourseDetails, setOngoingCourses, setPopularCourses, setCourseCategories, setSearchResults, clearSearchResults, appendSearchResults, appendPopularCourses } from '../Model/TrainingModule/trainingSlice';
+import { setAllCourses, setCourseDetails, setOngoingCourses, setPopularCourses, setCourseCategories, setSearchResults, clearSearchResults, appendSearchResults, appendPopularCourses, appendAllCourses } from '../Model/TrainingModule/trainingSlice';
 import { AllCourseData, AllCoursesResponse, CourseDetailsResponse, OngoingCoursesResponse, Course, Pagination } from '../Types/TrainingType';
 
 // Add type for popular courses response
@@ -75,7 +75,7 @@ export const useGetAllCourses = (accessToken: string) => {
             }
 
             if (data?.data?.pagination?.page > 1) {
-                dispatch(setAllCourses(data?.data?.courses));
+                dispatch(appendAllCourses(data?.data?.courses));
             } else {
                 dispatch(setAllCourses(data?.data?.courses));
             }
@@ -427,8 +427,5 @@ export const useGetCourseCategories = (accessToken: string) => {
         courseCategoriesPending,
     };
 };
-
-
-
 
 
