@@ -9,8 +9,8 @@ const NotificationScreenSkeleton = () => {
     const Colors = useColor();
     return (
         <SkeletonPlaceholder
-            backgroundColor={Colors.secondary_007}
-            highlightColor={Colors.secondary_001}
+            backgroundColor="#ffffff"
+            highlightColor="#F0E7FF"
             borderRadius={8}>
             <View style={{ padding: 16 }}>
                 {/* Render 5 skeleton notification items */}

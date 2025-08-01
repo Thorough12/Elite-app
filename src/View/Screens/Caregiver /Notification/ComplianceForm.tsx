@@ -29,6 +29,7 @@ import { NavigationProp } from '../../../../Types/types';
 import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 import { setTheFormDetails } from '../../../../Model/Notification/notificationSlice';
+import ComplianceFormSkeleton from '../../../../Model/Skeleton/ComplianceFormSkeleton';
 
 const ComplianceForm = () => {
   const { wp, hp } = useResponsive();
@@ -187,22 +188,24 @@ const ComplianceForm = () => {
 
   return (
     <View style={{ flexGrow: 1, alignItems: 'center' }}>
-      <CustomPaginatedFlatList
-        data={
-          (form_submission || []).filter(
-            (item: any) =>
-              item?.is_agreed !== true
-          )
-        }
-        renderItem={renderHomeHealthService}
-        keyExtractor={(item, index) => item?.form_filled_data_id?.toString?.() || index.toString()}
-        onRefresh={handleRefresh}
-        isRefreshing={isRefreshing}
-        onEndReached={handleLoadMore}
-        isPaginating={isFetchingComplainsList && (pagination?.page ?? 1) > 1}
-        isLoading={isFetchingComplainsList && form_submission.length === 0}
-        contentContainerStyle={{ paddingVertical: 20, alignItems: 'center' }}
-      />
+      {isFetchingComplainsList && (!form_submission || form_submission?.length === 0) ? <ComplianceFormSkeleton /> :
+        <CustomPaginatedFlatList
+          data={
+            (form_submission || []).filter(
+              (item: any) =>
+                item?.is_agreed !== true
+            )
+          }
+          renderItem={renderHomeHealthService}
+          keyExtractor={(item, index) => item?.form_filled_data_id?.toString?.() || index.toString()}
+          onRefresh={handleRefresh}
+          isRefreshing={isRefreshing}
+          onEndReached={handleLoadMore}
+          isPaginating={isFetchingComplainsList && (pagination?.page ?? 1) > 1}
+          isLoading={isFetchingComplainsList && form_submission.length === 0}
+          contentContainerStyle={{ paddingVertical: 20, alignItems: 'center' }}
+        />
+      }
     </View>
   );
 };
