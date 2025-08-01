@@ -1,47 +1,62 @@
-import { ScrollView, SectionList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import React, { useEffect, useState } from 'react';
-import { useResponsive } from '../../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../../Model/Color/useColor';
-import { SizeType, useSize } from '../../../../Utils/useSize';
+import {
+  ScrollView,
+  SectionList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {useResponsive} from '../../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../../Model/Color/useColor';
+import {SizeType, useSize} from '../../../../Utils/useSize';
 import EmergencyCard from '../../../Components/Caregiver/EmergencyCard';
-import { BlankSpace } from '../../../Components/BlankSpace';
+import {BlankSpace} from '../../../Components/BlankSpace';
 import EmergencyCardNotification from '../../../Components/EmergencyCardNotification';
-import { textSize } from '../../../../Utils/textSize';
-import { FontsVariant } from '../../../../Utils/fontsVariant';
-import { CustomImage } from '../../../Components/CustomImage';
-import { images } from '../../../../Utils/ImagePath';
+import {textSize} from '../../../../Utils/textSize';
+import {FontsVariant} from '../../../../Utils/fontsVariant';
+import {CustomImage} from '../../../Components/CustomImage';
+import {images} from '../../../../Utils/ImagePath';
 import OpenShiftComp from '../../../Components/OpenShiftComp';
-import { CustomText } from '../../../Components/CustomText';
+import {CustomText} from '../../../Components/CustomText';
 import CareGiverAcceptComp from '../../../Components/CareGiverAcceptComp';
-import { useMutation } from '@tanstack/react-query';
-import { END_POINTS } from '../../../../Utils/constants';
-import { apiServices } from '../../../../Adapter/Axios/axiosService';
-import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
-import { colorLog } from '../../../../Utils/colorLog';
-import { errorTypes } from '../../../../Types/types';
-import { Button, ButtonVariant } from '../../../Components/Button';
-import { UserType } from '../../../../Types/AuthTypes';
-import { useNotification } from '../../../../Utils/apiCommonMethods';
-import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
-import { NofificationDetails, Notification } from '../../../../Types/NotificationType';
-import { isCaregiver } from '../../../../Utils/utilsMethods';
+import {useMutation} from '@tanstack/react-query';
+import {END_POINTS} from '../../../../Utils/constants';
+import {apiServices} from '../../../../Adapter/Axios/axiosService';
+import {useAppSelector} from '../../../../Adapter/Redux/Store/useAppSelector';
+import {colorLog} from '../../../../Utils/colorLog';
+import {errorTypes} from '../../../../Types/types';
+import {Button, ButtonVariant} from '../../../Components/Button';
+import {UserType} from '../../../../Types/AuthTypes';
+import {useNotification} from '../../../../Utils/apiCommonMethods';
+import {CustomPaginatedFlatList} from '../../../Components/CustomPaginatedFlatList';
+import {
+  NofificationDetails,
+  Notification,
+} from '../../../../Types/NotificationType';
+import {isCaregiver} from '../../../../Utils/utilsMethods';
 import NotificationScreenSkeleton from '../../../../Model/Skeleton/NotificationScreenSkeleton';
+import {useTranslate} from '../../../../i18n/useTranslate';
+import {lngKey} from '../../../../i18n/lngKey';
 
 const General = () => {
-  const { wp, hp } = useResponsive();
+  const {wp, hp} = useResponsive();
+  const {translate} = useTranslate();
   const Colors = useColor();
   const [showOpenShift, setShowOpenShift] = useState<boolean>(false);
-  const { getSize } = useSize();
+  const {getSize} = useSize();
 
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const token = useAppSelector(state => state.AuthSlice.TOKEN);
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
-  const notification: NofificationDetails = useAppSelector(state => state.NotificationSlice.NOTIFICATION);
+  const notification: NofificationDetails = useAppSelector(
+    state => state.NotificationSlice.NOTIFICATION,
+  );
 
-
-  const { fetchNotification, isFetchingNotification, currentPage } = useNotification(token)
-  const { notifications, pagination } = notification
+  const {fetchNotification, isFetchingNotification, currentPage} =
+    useNotification(token);
+  const {notifications, pagination} = notification;
   const styles = StyleSheet.create({
     itemContainer: {
       backgroundColor: Colors.secondary_001,
@@ -55,9 +70,8 @@ const General = () => {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      
     },
-    leftContent: { flexDirection: 'row', alignItems: 'center', flex: 1 },
+    leftContent: {flexDirection: 'row', alignItems: 'center', flex: 1},
     iconContainer: {
       width: wp(12),
       height: wp(12),
@@ -67,7 +81,7 @@ const General = () => {
       alignItems: 'center',
       marginRight: wp(3),
     },
-    textContainer: { flex: 1 },
+    textContainer: {flex: 1},
     title: {
       fontSize: textSize.small_3x,
       fontFamily: FontsVariant.FigtreeSemiBold,
@@ -90,29 +104,30 @@ const General = () => {
       fontSize: textSize.small_4x,
       color: '#A879EE',
     },
-    optionsIcon: { fontSize: textSize.small_5x, color: Colors.default_001 },
+    optionsIcon: {fontSize: textSize.small_5x, color: Colors.default_001},
   });
 
+  console.log(
+    isFetchingNotification && (!notifications || notifications.length === 0),
+  );
 
-console.log(isFetchingNotification && (!notifications || notifications.length === 0))
-
-  useEffect(()=>{
+  useEffect(() => {
     if (isRefreshing && !isFetchingNotification) {
       setIsRefreshing(false);
     }
-  },[isFetchingNotification, isRefreshing])
+  }, [isFetchingNotification, isRefreshing]);
 
   //GET NOTIFICATION
   useEffect(() => {
-    fetchNotification({ page: 1, limit: 5 })
-  }, [])
+    fetchNotification({page: 1, limit: 5});
+  }, []);
 
-  const handelRefresh = ()=>{
+  const handelRefresh = () => {
     setIsRefreshing(true);
-    fetchNotification({ page: 1, limit: 5 });
-  }
+    fetchNotification({page: 1, limit: 5});
+  };
 
-  const renderItem = ({ item }: {item:Notification}) => (
+  const renderItem = ({item}: {item: Notification}) => (
     <View style={styles.itemContainer}>
       <View style={styles.leftContent}>
         <View style={styles.iconContainer}>
@@ -121,7 +136,7 @@ console.log(isFetchingNotification && (!notifications || notifications.length ==
             resizeMode="contain"
             height={wp(6)}
             width={wp(6)}
-          // style={styles.icon}
+            // style={styles.icon}
           />
         </View>
         <View style={styles.textContainer}>
@@ -139,13 +154,11 @@ console.log(isFetchingNotification && (!notifications || notifications.length ==
     </View>
   );
 
-
-
   const renderCard = () => {
     return (
       <>
         <CustomText
-          text={'Schedule Request'}
+          text={translate(lngKey.ScheduleRequest)}
           fontFamily={FontsVariant.FigtreeSemiBold}
           fontSize={textSize.small_5x}
           color={Colors.secondary_006}
@@ -162,8 +175,8 @@ console.log(isFetchingNotification && (!notifications || notifications.length ==
             borderLeftWidth: wp(1.5),
             borderLeftColor: Colors.default_001,
           }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-            <View style={{ flexDirection: 'row' }}>
+          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+            <View style={{flexDirection: 'row'}}>
               <View
                 style={{
                   borderRadius: wp(50),
@@ -181,7 +194,7 @@ console.log(isFetchingNotification && (!notifications || notifications.length ==
                   resizeMode="contain"
                   height={wp(8)}
                   width={wp(8)}
-                  style={{ borderRadius: wp(50) }}
+                  style={{borderRadius: wp(50)}}
                 />
               </View>
               <BlankSpace width={wp(2)} />
@@ -190,7 +203,7 @@ console.log(isFetchingNotification && (!notifications || notifications.length ==
                 fontFamily={FontsVariant.FigtreeSemiBold}
                 fontSize={textSize.small_4x}
                 color={Colors.secondary_003}
-                style={{ marginTop: hp(2) }}
+                style={{marginTop: hp(2)}}
               />
             </View>
             <TouchableOpacity
@@ -219,9 +232,9 @@ console.log(isFetchingNotification && (!notifications || notifications.length ==
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_2xl}
             color={Colors.default_001}
-            style={{ bottom: hp(2.1), marginLeft: wp(17) }}
+            style={{bottom: hp(2.1), marginLeft: wp(17)}}
           />
-          <View style={{ flexDirection: 'row', paddingHorizontal: wp(5) }}>
+          <View style={{flexDirection: 'row', paddingHorizontal: wp(5)}}>
             <CustomImage
               source={images.calender}
               resizeMode="contain"
@@ -234,7 +247,7 @@ console.log(isFetchingNotification && (!notifications || notifications.length ==
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_3x}
               color={Colors.secondary_004}
-              style={{ marginTop: hp(0.5) }}
+              style={{marginTop: hp(0.5)}}
             />
             <BlankSpace width={wp(4)} />
             <View
@@ -258,12 +271,12 @@ console.log(isFetchingNotification && (!notifications || notifications.length ==
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_3x}
               color={Colors.secondary_004}
-              style={{ marginTop: hp(0.5) }}
+              style={{marginTop: hp(0.5)}}
             />
           </View>
           <BlankSpace height={hp(2)} />
 
-          <View style={{ flexDirection: 'row', paddingHorizontal: wp(5) }}>
+          <View style={{flexDirection: 'row', paddingHorizontal: wp(5)}}>
             <CustomImage
               source={images.clock}
               resizeMode="contain"
@@ -276,7 +289,7 @@ console.log(isFetchingNotification && (!notifications || notifications.length ==
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_3x}
               color={Colors.secondary_004}
-              style={{ marginTop: hp(0.5) }}
+              style={{marginTop: hp(0.5)}}
             />
             <BlankSpace width={wp(4)} />
             <View
@@ -300,25 +313,24 @@ console.log(isFetchingNotification && (!notifications || notifications.length ==
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_3x}
               color={Colors.secondary_004}
-              style={{ marginTop: hp(0.5) }}
+              style={{marginTop: hp(0.5)}}
             />
           </View>
-          <BlankSpace
-            height={hp(2)}
-
-          />
+          <BlankSpace height={hp(2)} />
           <BlankSpace
             width={wp(80)}
             backgroundColor={Colors.secondary_002}
             height={hp(0.1)}
-            style={{ marginLeft: wp(5) }}
+            style={{marginLeft: wp(5)}}
           />
-          <BlankSpace
-            height={hp(2)}
+          <BlankSpace height={hp(2)} />
 
-          />
-
-          <View style={{ flexDirection: 'row', justifyContent: 'center', width: '100%' }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'center',
+              width: '100%',
+            }}>
             <Button
               titleSize={getSize(SizeType.small_4x)}
               height={hp(6)}
@@ -339,23 +351,15 @@ console.log(isFetchingNotification && (!notifications || notifications.length ==
               isButtonDisabled={false}
             />
           </View>
-          <BlankSpace
-            height={hp(2)}
-
-          />
+          <BlankSpace height={hp(2)} />
         </View>
-
-
-
       </>
     );
   };
 
-
   return (
-    <View style={{ flex: 1 }}>
-     
-          {/* <View>
+    <View style={{flex: 1}}>
+      {/* <View>
             <CustomText
               text={'Today Mar 14, 2025'}
               fontFamily={FontsVariant.FigtreeRegular}
@@ -368,13 +372,16 @@ console.log(isFetchingNotification && (!notifications || notifications.length ==
 
           </View> */}
 
-      {isFetchingNotification && (!notifications || notifications?.length === 0) ? (
+      {isFetchingNotification &&
+      (!notifications || notifications?.length === 0) ? (
         <NotificationScreenSkeleton />
       ) : (
         <CustomPaginatedFlatList
           data={notifications}
           renderItem={renderItem}
-          isLoading={isFetchingNotification && notifications && notifications?.length > 0}
+          isLoading={
+            isFetchingNotification && notifications && notifications?.length > 0
+          }
           isRefreshing={isRefreshing}
           onRefresh={handelRefresh}
           onEndReached={() => {
@@ -382,7 +389,7 @@ console.log(isFetchingNotification && (!notifications || notifications.length ==
             if (currentPage > pagination.total_pages) {
               return;
             }
-            fetchNotification({ page: currentPage + 1, limit: 5 })
+            fetchNotification({page: currentPage + 1, limit: 5});
           }}
           // ListHeaderComponent={
           //   <View>

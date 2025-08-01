@@ -12,73 +12,97 @@ import React, {
   View,
   ActivityIndicator,
 } from 'react-native';
-import { BlankSpace } from '../../../Components/BlankSpace';
-import { useResponsive } from '../../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../../Model/Color/useColor';
-import { ColorObject } from '../../../../Model/Color/ColorName';
-import { CustomText } from '../../../Components/CustomText';
-import { textSize } from '../../../../Utils/textSize';
-import { FontsVariant } from '../../../../Utils/fontsVariant';
-import { useEffect, useRef, useState, useCallback } from 'react';
+import {BlankSpace} from '../../../Components/BlankSpace';
+import {useResponsive} from '../../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../../Model/Color/useColor';
+import {ColorObject} from '../../../../Model/Color/ColorName';
+import {CustomText} from '../../../Components/CustomText';
+import {textSize} from '../../../../Utils/textSize';
+import {FontsVariant} from '../../../../Utils/fontsVariant';
+import {useEffect, useRef, useState, useCallback} from 'react';
 import TrainingCard from '../../../Components/Caregiver/TrainingCard';
 import CategoryHeader from '../../../Components/CategoryHeader';
 import Carousel from '../../../Components/Carousel';
-import { Button, ButtonVariant } from '../../../Components/Button';
-import { SizeType, useSize } from '../../../../Utils/useSize';
+import {Button, ButtonVariant} from '../../../Components/Button';
+import {SizeType, useSize} from '../../../../Utils/useSize';
 import AllCourseCard from '../../../Components/Caregiver/AllCourseCard';
-import { useNavigation } from '@react-navigation/native';
-import { NavigationProp } from '../../../../Types/CommonTypes';
-import { Screens } from '../../../../Adapter/Navigation/screenTypes';
-import { useQuery } from '@tanstack/react-query';
-import { END_POINTS } from '../../../../Utils/constants';
-import { colorLog } from '../../../../Utils/colorLog';
-import { useGetAllCourses, useGetOngoingCourses, useGetPopularCourses, useGetCourseCategories, useSearchCourses } from '../../../../Utils/apiTrainingMethods';
-import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
-import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
-import { CourseDetails, OngoingCourseDetails, Course } from '../../../../Types/TrainingType';
-import { CourseCategory } from '../../../../Utils/apiTrainingMethods';
-import { debounce } from 'lodash';
-import { clearSearchResults } from '../../../../Model/TrainingModule/trainingSlice';
+import {useNavigation} from '@react-navigation/native';
+import {NavigationProp} from '../../../../Types/CommonTypes';
+import {Screens} from '../../../../Adapter/Navigation/screenTypes';
+import {useQuery} from '@tanstack/react-query';
+import {END_POINTS} from '../../../../Utils/constants';
+import {colorLog} from '../../../../Utils/colorLog';
+import {
+  useGetAllCourses,
+  useGetOngoingCourses,
+  useGetPopularCourses,
+  useGetCourseCategories,
+  useSearchCourses,
+} from '../../../../Utils/apiTrainingMethods';
+import {useAppSelector} from '../../../../Adapter/Redux/Store/useAppSelector';
+import {useAppDispatch} from '../../../../Adapter/Redux/Store/useAppDispatch';
+import {
+  CourseDetails,
+  OngoingCourseDetails,
+  Course,
+} from '../../../../Types/TrainingType';
+import {CourseCategory} from '../../../../Utils/apiTrainingMethods';
+import {debounce} from 'lodash';
+import {clearSearchResults} from '../../../../Model/TrainingModule/trainingSlice';
 import SkeletonPlaceholder from 'react-native-skeleton-placeholder';
 import TrainingScreenSkeleton from '../../../../Model/Skeleton/TrainingScreenSkeleton';
+import {useTranslate} from '../../../../i18n/useTranslate';
+import {lngKey} from '../../../../i18n/lngKey';
 
 const TrainingScreen = () => {
-  const { hp, wp } = useResponsive();
+  const {hp, wp} = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
+  const {translate} = useTranslate();
 
-  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
+  const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
   const [searchText, setSearchText] = useState('');
   const [selectTopic, setSelectTopic] = useState('All');
   const [refreshing, setRefreshing] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
 
   const scrollY = useRef(new Animated.Value(0)).current;
-  const { fetchAllCourses, allCoursesPending } = useGetAllCourses(access_token);
-  const { getOngoingCourses, ongoingCoursesPending } = useGetOngoingCourses(access_token);
-  const { getPopularCourses, popularCoursesPending } = useGetPopularCourses(access_token);
-  const { getCourseCategories, courseCategoriesPending } = useGetCourseCategories(access_token);
-  const { searchCourses, searchCoursesPending } = useSearchCourses(access_token);
+  const {fetchAllCourses, allCoursesPending} = useGetAllCourses(access_token);
+  const {getOngoingCourses, ongoingCoursesPending} =
+    useGetOngoingCourses(access_token);
+  const {getPopularCourses, popularCoursesPending} =
+    useGetPopularCourses(access_token);
+  const {getCourseCategories, courseCategoriesPending} =
+    useGetCourseCategories(access_token);
+  const {searchCourses, searchCoursesPending} = useSearchCourses(access_token);
   // const currentPage = useRef(1);
 
-  const allCourses = useAppSelector((state) => state.TrainingSlice.courses);
-  const ongoingCourses = useAppSelector((state) => state.TrainingSlice.ongoingCourses);
-  const popularCourses = useAppSelector((state) => state.TrainingSlice.popularCourses);
-  const courseCategories = useAppSelector((state) => state.TrainingSlice.courseCategories || []);
-  const searchResults = useAppSelector((state) => state.TrainingSlice.searchResults);
+  const allCourses = useAppSelector(state => state.TrainingSlice.courses);
+  const ongoingCourses = useAppSelector(
+    state => state.TrainingSlice.ongoingCourses,
+  );
+  const popularCourses = useAppSelector(
+    state => state.TrainingSlice.popularCourses,
+  );
+  const courseCategories = useAppSelector(
+    state => state.TrainingSlice.courseCategories || [],
+  );
+  const searchResults = useAppSelector(
+    state => state.TrainingSlice.searchResults,
+  );
 
   // Check if we're currently searching
-  const isCurrentlySearching = searchText.trim().length > 0  ;
-  const isSelctAnyTopic = selectTopic.trim() !== 'All'
+  const isCurrentlySearching = searchText.trim().length > 0;
+  const isSelctAnyTopic = selectTopic.trim() !== 'All';
 
-  console.log('isSelctAnyTopic',isSelctAnyTopic)
+  console.log('isSelctAnyTopic', isSelctAnyTopic);
 
   // Helper function to fetch courses by topic
   const fetchCoursesByTopic = (topic: string) => {
     if (topic === 'All') {
-      fetchAllCourses({ page: 1, limit: 8 });
+      fetchAllCourses({page: 1, limit: 8});
     } else {
       searchCourses({
         page: 1,
@@ -97,7 +121,7 @@ const TrainingScreen = () => {
           page: 1,
           limit: 20,
           course_category: category === 'All' ? undefined : category,
-          name: searchQuery.trim()
+          name: searchQuery.trim(),
         });
       } catch (error) {
         console.error('Search failed:', error);
@@ -105,7 +129,7 @@ const TrainingScreen = () => {
         setIsSearching(false);
       }
     }, 3000), // 3 seconds delay
-    [searchCourses]
+    [searchCourses],
   );
 
   const handleSearchTextChange = (text: string) => {
@@ -115,8 +139,8 @@ const TrainingScreen = () => {
     } else {
       // Clear search results when text is empty
       dispatch(clearSearchResults());
-       // If search is cleared, fetch courses for the selected topic
-       fetchCoursesByTopic(selectTopic);
+      // If search is cleared, fetch courses for the selected topic
+      fetchCoursesByTopic(selectTopic);
     }
   };
 
@@ -133,11 +157,10 @@ const TrainingScreen = () => {
   const onRefresh = async () => {
     setRefreshing(true);
     try {
-      await fetchAllCourses({ page: 1, limit: 8 });
-      await getOngoingCourses({ page: 1, limit: 8 });
-      await getPopularCourses({ page: 1, limit: 8 });
+      await fetchAllCourses({page: 1, limit: 8});
+      await getOngoingCourses({page: 1, limit: 8});
+      await getPopularCourses({page: 1, limit: 8});
       await getCourseCategories();
-
     } catch (error) {
       console.error('Refresh failed:', error);
     } finally {
@@ -146,11 +169,11 @@ const TrainingScreen = () => {
   };
 
   useEffect(() => {
-    fetchAllCourses({ page: 1, limit: 8 })
-    getOngoingCourses({ page: 1, limit: 8 })
-    getPopularCourses({ page: 1, limit: 8 })
-    getCourseCategories()
-  }, [])
+    fetchAllCourses({page: 1, limit: 8});
+    getOngoingCourses({page: 1, limit: 8});
+    getPopularCourses({page: 1, limit: 8});
+    getCourseCategories();
+  }, []);
 
   const topicHeight = scrollY.interpolate({
     inputRange: [0, 50],
@@ -172,11 +195,10 @@ const TrainingScreen = () => {
       />
       <BlankSpace height={Platform.OS === 'ios' ? hp(10) : hp(2)} />
       {/* Main Content Wrapper */}
-      <View style={{ flex: 1 }}>
-
-        <View style={{ paddingHorizontal: wp(4) }}>
+      <View style={{flex: 1}}>
+        <View style={{paddingHorizontal: wp(4)}}>
           <CustomText
-            text={'Medical Training Modules'}
+            text={translate(lngKey.MedicalTrainingModules)}
             fontSize={textSize.medium_3x}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_014}
@@ -195,7 +217,7 @@ const TrainingScreen = () => {
             }}>
             <Image
               source={require('../../../../Assets/Images/search.png')}
-              style={{ width: 20, height: 20, margin: 10 }}
+              style={{width: 20, height: 20, margin: 10}}
             />
             <TextInput
               style={{
@@ -216,13 +238,16 @@ const TrainingScreen = () => {
               <ActivityIndicator
                 size="small"
                 color={Colors.default_001}
-                style={{ marginRight: 10 }}
+                style={{marginRight: 10}}
               />
             )}
           </View>
         </View>
         {/* Skeleton Placeholder */}
-        {(allCoursesPending || ongoingCoursesPending || popularCoursesPending || courseCategoriesPending) ? (
+        {allCoursesPending ||
+        ongoingCoursesPending ||
+        popularCoursesPending ||
+        courseCategoriesPending ? (
           <TrainingScreenSkeleton />
         ) : (
           <>
@@ -235,9 +260,8 @@ const TrainingScreen = () => {
               }}>
               <BlankSpace height={hp(2)} />
               <View>
-
                 <CustomText
-                  text={'Topics'}
+                  text={translate(lngKey.Topics)}
                   fontSize={textSize.small_5x}
                   fontFamily={FontsVariant.FigtreeMedium}
                   color={Colors.secondary_014}
@@ -251,13 +275,24 @@ const TrainingScreen = () => {
                     gap: 5,
                     paddingRight: wp(4),
                   }}
-                  keyExtractor={(item) => typeof item === 'string' ? item : item.id}
-                  renderItem={({ item }) => {
-                    const isSelected = selectTopic === (typeof item === 'string' ? item : item.course_category);
-                    const isSearchingThisTopic = isSearching && isSelected && searchText.trim();
+                  keyExtractor={item =>
+                    typeof item === 'string' ? item : item.id
+                  }
+                  renderItem={({item}) => {
+                    const isSelected =
+                      selectTopic ===
+                      (typeof item === 'string' ? item : item.course_category);
+                    const isSearchingThisTopic =
+                      isSearching && isSelected && searchText.trim();
                     return (
                       <TouchableOpacity
-                        onPress={() => handleTopicChange(typeof item === 'string' ? item : item.course_category)}
+                        onPress={() =>
+                          handleTopicChange(
+                            typeof item === 'string'
+                              ? item
+                              : item.course_category,
+                          )
+                        }
                         style={{
                           borderWidth: isSelected ? 0 : 1,
                           borderRadius: 15,
@@ -271,18 +306,24 @@ const TrainingScreen = () => {
                           alignItems: 'center',
                         }}>
                         <CustomText
-                          text={typeof item === 'string' ? item : item.course_category}
+                          text={
+                            typeof item === 'string'
+                              ? item
+                              : item.course_category
+                          }
                           fontSize={textSize.small_2xl}
                           fontFamily={FontsVariant.FigtreeMedium}
                           color={
-                            isSelected ? Colors.secondary_001 : Colors.secondary_003
+                            isSelected
+                              ? Colors.secondary_001
+                              : Colors.secondary_003
                           }
                         />
                         {isSearchingThisTopic && (
                           <ActivityIndicator
                             size="small"
                             color={Colors.secondary_001}
-                            style={{ marginLeft: wp(2) }}
+                            style={{marginLeft: wp(2)}}
                           />
                         )}
                       </TouchableOpacity>
@@ -303,28 +344,33 @@ const TrainingScreen = () => {
                 />
               }
               onScroll={Animated.event(
-                [{ nativeEvent: { contentOffset: { y: scrollY } } }],
-                { useNativeDriver: false }
+                [{nativeEvent: {contentOffset: {y: scrollY}}}],
+                {useNativeDriver: false},
               )}
               scrollEventThrottle={16}>
-
-              {(isCurrentlySearching || isSelctAnyTopic) ? (
+              {isCurrentlySearching || isSelctAnyTopic ? (
                 // Show search results
-                <View style={{ paddingHorizontal: wp(4) }}>
+                <View style={{paddingHorizontal: wp(4)}}>
                   <BlankSpace height={hp(2)} />
                   <CustomText
-                    text={`Search Results for "${searchText || selectTopic}"`}
+                    text={`${translate(lngKey.SearchResultsfor)} "${
+                      searchText || selectTopic
+                    }"`}
                     fontSize={textSize.medium_2x}
                     fontFamily={FontsVariant.FigtreeMedium}
                     color={Colors.secondary_014}
                   />
                   <BlankSpace height={hp(2)} />
                   {isSearching ? (
-                    <View style={{ alignItems: 'center', paddingVertical: hp(10) }}>
-                      <ActivityIndicator size="large" color={Colors.default_001} />
+                    <View
+                      style={{alignItems: 'center', paddingVertical: hp(10)}}>
+                      <ActivityIndicator
+                        size="large"
+                        color={Colors.default_001}
+                      />
                       <BlankSpace height={hp(2)} />
                       <CustomText
-                        text="Searching..."
+                        text={translate(lngKey.Searching)}
                         fontSize={textSize.small_4x}
                         fontFamily={FontsVariant.FigtreeMedium}
                         color={Colors.secondary_004}
@@ -333,20 +379,27 @@ const TrainingScreen = () => {
                   ) : searchResults.length > 0 ? (
                     <FlatList
                       data={searchResults}
-                      renderItem={({ item }) => (
+                      renderItem={({item}) => (
                         <AllCourseCard
                           item={item}
-                          onPress={() => navigation.navigate(Screens.TrainingDetailsScreen, { courseId: item.course_id })}
-                          containerStyle={{ marginBottom: wp(4) }}
+                          onPress={() =>
+                            navigation.navigate(Screens.TrainingDetailsScreen, {
+                              courseId: item.course_id,
+                            })
+                          }
+                          containerStyle={{marginBottom: wp(4)}}
                         />
                       )}
-                      keyExtractor={(item) => item.course_id}
+                      keyExtractor={item => item.course_id}
                       scrollEnabled={false}
                     />
                   ) : (
-                    <View style={{ alignItems: 'center', paddingVertical: hp(10) }}>
+                    <View
+                      style={{alignItems: 'center', paddingVertical: hp(10)}}>
                       <CustomText
-                        text={`No courses found for "${searchText || selectTopic}"`}
+                        text={`${translate(lngKey.Nocoursesfoundfor)} "${
+                          searchText || selectTopic
+                        }"`}
                         fontSize={textSize.small_4x}
                         fontFamily={FontsVariant.FigtreeMedium}
                         color={Colors.secondary_004}
@@ -358,14 +411,16 @@ const TrainingScreen = () => {
                 // Show regular content
                 <>
                   <CategoryHeader
-                    topContainerStyle={{ paddingHorizontal: wp(4) }}
-                    headText={'Ongoing courses'}
-                    onPressViewAll={() => navigation.navigate(Screens.OngoingCourses)}
+                    topContainerStyle={{paddingHorizontal: wp(4)}}
+                    headText={translate(lngKey.OngoingCourses)}
+                    onPressViewAll={() =>
+                      navigation.navigate(Screens.OngoingCourses)
+                    }
                     renderComponent={
                       <Carousel
-                        containerStyle={{ paddingLeft: wp(4) }}
+                        containerStyle={{paddingLeft: wp(4)}}
                         data={ongoingCourses?.courses}
-                        renderItem={({ item }: { item: OngoingCourseDetails }) => (
+                        renderItem={({item}: {item: OngoingCourseDetails}) => (
                           <TrainingCard itemWidth={wp(78)} item={item} />
                         )}
                         itemWidth={wp(78)}
@@ -373,15 +428,21 @@ const TrainingScreen = () => {
                     }
                   />
                   <CategoryHeader
-                    topContainerStyle={{ paddingHorizontal: wp(4) }}
-                    headText={'Popular courses'}
-                    onPressViewAll={() => navigation.navigate(Screens.PopularCourses)}
+                    topContainerStyle={{paddingHorizontal: wp(4)}}
+                    headText={translate(lngKey.PopularCourses)}
+                    onPressViewAll={() =>
+                      navigation.navigate(Screens.PopularCourses)
+                    }
                     renderComponent={
                       <Carousel
-                        containerStyle={{ paddingLeft: wp(4) }}
+                        containerStyle={{paddingLeft: wp(4)}}
                         data={popularCourses?.courses}
-                        renderItem={({ item }: { item: Course }) => (
-                          <TrainingCard hideProgressBar itemWidth={wp(78)} item={item} />
+                        renderItem={({item}: {item: Course}) => (
+                          <TrainingCard
+                            hideProgressBar
+                            itemWidth={wp(78)}
+                            item={item}
+                          />
                         )}
                         itemWidth={wp(78)}
                       />
@@ -389,25 +450,36 @@ const TrainingScreen = () => {
                   />
 
                   <CategoryHeader
-                    topContainerStyle={{ paddingHorizontal: wp(4) }}
-                    headText={'All courses'}
-                    onPressViewAll={() => navigation.navigate(Screens.AllCourse)}
+                    topContainerStyle={{paddingHorizontal: wp(4)}}
+                    headText={translate(lngKey.AllCourses)}
+                    onPressViewAll={() =>
+                      navigation.navigate(Screens.AllCourse)
+                    }
                     renderComponent={
                       <FlatList
-                        contentContainerStyle={{ paddingHorizontal: wp(4) }}
-                        data={allCourses.length > 3 ? allCourses.slice(0, 3) : allCourses}
-                        renderItem={({ item }) => (
+                        contentContainerStyle={{paddingHorizontal: wp(4)}}
+                        data={
+                          allCourses.length > 3
+                            ? allCourses.slice(0, 3)
+                            : allCourses
+                        }
+                        renderItem={({item}) => (
                           <AllCourseCard
                             item={item}
-                            onPress={() => navigation.navigate(Screens.TrainingDetailsScreen, { courseId: item.course_id })}
-                            containerStyle={{ marginBottom: wp(4) }} />
+                            onPress={() =>
+                              navigation.navigate(
+                                Screens.TrainingDetailsScreen,
+                                {courseId: item.course_id},
+                              )
+                            }
+                            containerStyle={{marginBottom: wp(4)}}
+                          />
                         )}
                       />
                     }
                   />
                 </>
               )}
-
             </Animated.ScrollView>
           </>
         )}
@@ -428,5 +500,4 @@ const makeStyles = (
       backgroundColor: Colors.secondary_050,
       flex: 1,
     },
-
   });
