@@ -79,16 +79,14 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
       <>
         <View style={{padding: wp(5)}}>
           <CustomText
-            text={'Reset your \npassword'}
+            text={translate(lngKey.Resetyournpassword)}
             fontFamily={FontsVariant.FigtreeBold}
             fontSize={textSize.extraLarge_1x}
             color={Colors.secondary_006}
           />
           <BlankSpace height={hp(1)} />
           <CustomText
-            text={
-              'Your new password must be different to \npreviously used password.'
-            }
+            text={translate(lngKey.Yournewpasswordmust)}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_3x}
             color={Colors.secondary_003}
@@ -105,9 +103,9 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter password'}
+          placeHolder={translate(lngKey.Enterpassword)}
           keyboardType="default"
-          label={'Password'}
+          label={translate(lngKey.Password)}
           leftIcon={true}
           value={values.new_password}
           onChangeText={handleChange('new_password')}

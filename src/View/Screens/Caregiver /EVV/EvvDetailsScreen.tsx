@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -11,31 +11,36 @@ import {
   Text,
 } from 'react-native';
 import Defaultbackground from '../../../Components/Defaultbackground';
-import { BlankSpace } from '../../../Components/BlankSpace';
-import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import {BlankSpace} from '../../../Components/BlankSpace';
+import {useResponsive} from '../../../../Controller/Styles/useResponsive';
 import CommonHeader from '../../../Components/CommonHeader';
-import { CustomImage } from '../../../Components/CustomImage';
-import { useColor } from '../../../../Model/Color/useColor';
+import {CustomImage} from '../../../Components/CustomImage';
+import {useColor} from '../../../../Model/Color/useColor';
 import LinearGradient from 'react-native-linear-gradient';
-import { CustomText } from '../../../Components/CustomText';
-import { textSize } from '../../../../Utils/textSize';
-import { FontsVariant } from '../../../../Utils/fontsVariant';
-import { ColorObject } from '../../../../Model/Color/ColorName';
+import {CustomText} from '../../../Components/CustomText';
+import {textSize} from '../../../../Utils/textSize';
+import {FontsVariant} from '../../../../Utils/fontsVariant';
+import {ColorObject} from '../../../../Model/Color/ColorName';
 import RBSheetWrapper from '../../../../Adapter/BottomSheet/RBSheetWraper';
-import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
-import { useGetCaregiverEVV } from '../../../../Utils/apiCheckInAndOut';
-import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
-import { AttendanceEntry } from '../../../../Types/AppointmentSchedule';
+import {useAppSelector} from '../../../../Adapter/Redux/Store/useAppSelector';
+import {useGetCaregiverEVV} from '../../../../Utils/apiCheckInAndOut';
+import {CustomPaginatedFlatList} from '../../../Components/CustomPaginatedFlatList';
+import {AttendanceEntry} from '../../../../Types/AppointmentSchedule';
 import moment from 'moment';
+import {useTranslate} from '../../../../i18n/useTranslate';
+import {lngKey} from '../../../../i18n/lngKey';
 
 const handleDate = (date: Date) => {
   const formattedDate = moment(date).format('YYYY-MM-DD');
-  return formattedDate ? formattedDate : moment(new Date()).format('YYYY-MM-DD');
+  return formattedDate
+    ? formattedDate
+    : moment(new Date()).format('YYYY-MM-DD');
 };
 
 const EvvDetailsScreen = () => {
-  const { hp, wp } = useResponsive();
+  const {hp, wp} = useResponsive();
   const Colors = useColor();
+  const {translate} = useTranslate();
   const styles = makeStyles(Colors, hp, wp);
 
   // State management
@@ -44,22 +49,27 @@ const EvvDetailsScreen = () => {
   const [evvData, setEvvData] = useState<any>([]);
 
   // Redux selectors
-  const { evvListData = [], start_date, end_date } = useAppSelector(
-    (state) => state.AppointmentSlice.EVV_DATA
+  const {
+    evvListData = [],
+    start_date,
+    end_date,
+  } = useAppSelector(state => state.AppointmentSlice.EVV_DATA);
+  const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
+  const [currentStartDate, setCurrentStartDate] = useState(
+    start_date ? start_date : handleDate(new Date()),
   );
-  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
-  const [currentStartDate, setCurrentStartDate] = useState(start_date ? start_date : handleDate(new Date()));
   const [currentEndDate, setCurrentEndDate] = useState(
-    end_date ? end_date : handleDate(new Date(new Date().setDate(new Date().getDate() + 6)))
+    end_date
+      ? end_date
+      : handleDate(new Date(new Date().setDate(new Date().getDate() + 6))),
   );
 
   // API hook
-  const { getCaregiverEvv, isFetchingEvv } = useGetCaregiverEVV(
+  const {getCaregiverEvv, isFetchingEvv} = useGetCaregiverEVV(
     access_token,
     currentStartDate,
-    currentEndDate
+    currentEndDate,
   );
-
 
   // Date utility functions
   const formatDateRange = (startDate: string, endDate: string) => {
@@ -68,17 +78,22 @@ const EvvDetailsScreen = () => {
 
     const formatDate = (date: any) => {
       const day = date.getDate();
-      const month = date.toLocaleString('default', { month: 'short' });
+      const month = date.toLocaleString('default', {month: 'short'});
       const year = date.getFullYear();
-      const suffix = day === 1 || day === 21 || day === 31 ? 'st' :
-        day === 2 || day === 22 ? 'nd' :
-          day === 3 || day === 23 ? 'rd' : 'th';
+      const suffix =
+        day === 1 || day === 21 || day === 31
+          ? 'st'
+          : day === 2 || day === 22
+          ? 'nd'
+          : day === 3 || day === 23
+          ? 'rd'
+          : 'th';
       return `${day}${suffix} ${month}, ${year}`;
     };
 
     return `${formatDate(start)}   -   ${formatDate(end)}`;
   };
-  
+
   // Navigation handlers
   const handlePreviousDateRange = () => {
     const newStart = new Date(currentStartDate); // ✅ parse from string
@@ -126,7 +141,6 @@ const EvvDetailsScreen = () => {
     setModalVisible(true);
   };
 
-
   // Generate date range with default "Off" status
   const generateDateRangeData = (
     startDate: string,
@@ -141,7 +155,7 @@ const EvvDetailsScreen = () => {
         total_hour?: number;
       };
       careplan: any[];
-    }[] = []
+    }[] = [],
   ) => {
     if (!Array.isArray(evvListData)) {
       console.warn('evvListData is not an array:', evvListData);
@@ -152,17 +166,13 @@ const EvvDetailsScreen = () => {
     const start = moment(startDate);
     const end = moment(endDate);
 
-    for (
-      let d = moment(start);
-      d.isSameOrBefore(end, 'day');
-      d.add(1, 'day')
-    ) {
+    for (let d = moment(start); d.isSameOrBefore(end, 'day'); d.add(1, 'day')) {
       const isoDate = d.format('YYYY-MM-DD');
       const dayName = d.format('ddd');
       const displayDate = d.format('DD MMM');
 
-      const entry = evvListData.find((item) =>
-        moment(item.attendance?.date).isSame(d, 'day')
+      const entry = evvListData.find(item =>
+        moment(item.attendance?.date).isSame(d, 'day'),
       );
 
       if (entry?.attendance?.is_present) {
@@ -175,7 +185,9 @@ const EvvDetailsScreen = () => {
         };
 
         const totalMinutes = Math.round((attendance.total_hour ?? 0) * 60);
-        const hoursWorked = `${Math.floor(totalMinutes / 60)}:${(totalMinutes % 60)
+        const hoursWorked = `${Math.floor(totalMinutes / 60)}:${(
+          totalMinutes % 60
+        )
           .toString()
           .padStart(2, '0')}`;
 
@@ -215,12 +227,16 @@ const EvvDetailsScreen = () => {
 
   useEffect(() => {
     const safeData = Array.isArray(evvListData) ? evvListData : [];
-    const newData = generateDateRangeData(currentStartDate, currentEndDate, safeData);
+    const newData = generateDateRangeData(
+      currentStartDate,
+      currentEndDate,
+      safeData,
+    );
     setEvvData(newData);
   }, [evvListData, currentStartDate, currentEndDate]);
 
   // Render item for FlatList
-  const renderEvvItem = ({ item }) => (
+  const renderEvvItem = ({item}) => (
     <View style={styles.dayRow}>
       <View style={styles.dayInfo}>
         <CustomText
@@ -236,10 +252,10 @@ const EvvDetailsScreen = () => {
           color={Colors.secondary_006}
         />
       </View>
-      {!(item.is_present) ? (
+      {!item.is_present ? (
         <View style={styles.offCard}>
           <CustomText
-            text={'Off'}
+            text={translate(lngKey.Off)}
             fontSize={textSize.small_4x}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_006}
@@ -251,7 +267,7 @@ const EvvDetailsScreen = () => {
             <View style={styles.timeBlock}>
               <Text style={styles.timeText}>{item.startTime || '--:--'}</Text>
               <BlankSpace height={hp(0.5)} />
-              <Text style={styles.timeTextInd}>{"Start"}</Text>
+              <Text style={styles.timeTextInd}>{translate(lngKey.Start)}</Text>
             </View>
             <View style={styles.dashWrapper}>
               <View style={styles.dash} />
@@ -259,7 +275,7 @@ const EvvDetailsScreen = () => {
             <View style={styles.timeBlock}>
               <Text style={styles.timeText}>{item.endTime || '--:--'}</Text>
               <BlankSpace height={hp(0.5)} />
-              <Text style={styles.timeTextInd}>{"End"}</Text>
+              <Text style={styles.timeTextInd}>{translate(lngKey.End)}</Text>
             </View>
           </View>
 
@@ -267,19 +283,25 @@ const EvvDetailsScreen = () => {
           <View style={styles.hoursWorkedCard}>
             <Text style={styles.timeText}>{item.hoursWorked || '--:--'}</Text>
             <BlankSpace height={hp(0.5)} />
-            <Text style={styles.timeTextInd}>{"Hrs Worked"}</Text>
+            <Text style={styles.timeTextInd}>
+              {translate(lngKey.HrsWorked)}
+            </Text>
           </View>
           <BlankSpace width={wp(2)} />
           <TouchableOpacity
             onPress={() => handleShowTasks(item)}
-            style={[styles.showTasksButton, !item.startTime && styles.disabledButton]}
-            disabled={!item.startTime}
-          >
+            style={[
+              styles.showTasksButton,
+              !item.startTime && styles.disabledButton,
+            ]}
+            disabled={!item.startTime}>
             <CustomText
-              text={'Show tasks'}
+              text={translate(lngKey.Showtask)}
               fontSize={textSize.small_1x}
               fontFamily={FontsVariant.FigtreeMedium}
-              color={!item.startTime ? Colors.secondary_004 : Colors.default_001}
+              color={
+                !item.startTime ? Colors.secondary_004 : Colors.default_001
+              }
             />
           </TouchableOpacity>
         </View>
@@ -288,7 +310,7 @@ const EvvDetailsScreen = () => {
   );
 
   // Render service item for modal
-  const renderServiceItem = ({ item }) => (
+  const renderServiceItem = ({item}) => (
     <View style={styles.serviceItemContainer}>
       <CustomText
         text={item?.careplan_name}
@@ -301,12 +323,15 @@ const EvvDetailsScreen = () => {
 
   return (
     <View style={styles.container}>
-      <StatusBar backgroundColor={Colors.secondary_050} barStyle="dark-content" />
+      <StatusBar
+        backgroundColor={Colors.secondary_050}
+        barStyle="dark-content"
+      />
       {/* <BlankSpace height={hp(1)} /> */}
       <CommonHeader
-        title="EVV Details"
+        title={translate(lngKey.EVVDetails)}
         isBack
-        mainContainerStyle={{ top: 0 }}
+        mainContainerStyle={{top: 0}}
       />
       <BlankSpace height={hp(1)} />
 
@@ -358,7 +383,7 @@ const EvvDetailsScreen = () => {
             <ActivityIndicator size="large" color={Colors.secondary_065} />
             <BlankSpace height={hp(1)} />
             <CustomText
-              text="Loading EVV data..."
+              text={translate(lngKey.LoadingEVVdata)}
               fontSize={textSize.small_3x}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_004}
@@ -367,7 +392,7 @@ const EvvDetailsScreen = () => {
         ) : evvData.length === 0 ? (
           <View style={styles.noDataContainer}>
             <CustomText
-              text="No EVV data available for selected date range"
+              text={translate(lngKey.NoEVVdataavailablefor)}
               fontSize={textSize.small_3x}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_004}
@@ -375,38 +400,38 @@ const EvvDetailsScreen = () => {
           </View>
         ) : (
           <View style={{flex: 1}}>
-          <CustomPaginatedFlatList
-            data={evvData}
-            keyExtractor={(item, index) => `evv-${index}-${item.date || index}`}
-            isLoading={isFetchingEvv}
-            onRefresh={() => getCaregiverEvv()}
-            renderItem={renderEvvItem}
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={styles.listContainer}
-            
-          />
-           <BlankSpace height={hp(2)} />
-          <View style={styles.shadowWrapper}>
-          <LinearGradient
-            colors={[Colors.secondary_031, Colors.secondary_032]}
-            style={styles.card}
-          >
-            <CustomText
-              text={'Total Working hrs'}
-              fontSize={textSize.extraSmall_4x}
-              fontFamily={FontsVariant.FigtreeMedium}
-              color={Colors.secondary_001}
+            <CustomPaginatedFlatList
+              data={evvData}
+              keyExtractor={(item, index) =>
+                `evv-${index}-${item.date || index}`
+              }
+              isLoading={isFetchingEvv}
+              onRefresh={() => getCaregiverEvv()}
+              renderItem={renderEvvItem}
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={styles.listContainer}
             />
-            <BlankSpace height={hp(0.5)} />
-            <CustomText
-              text={`${calculateTotalHours()} Hrs`}
-              fontSize={textSize.small_2x}
-              fontFamily={FontsVariant.FigtreeMedium}
-              color={Colors.secondary_001}
-            />
-          </LinearGradient>
-        </View>
-        </View>
+            <BlankSpace height={hp(2)} />
+            <View style={styles.shadowWrapper}>
+              <LinearGradient
+                colors={[Colors.secondary_031, Colors.secondary_032]}
+                style={styles.card}>
+                <CustomText
+                  text={translate(lngKey.TotalWorkinghrs)}
+                  fontSize={textSize.extraSmall_4x}
+                  fontFamily={FontsVariant.FigtreeMedium}
+                  color={Colors.secondary_001}
+                />
+                <BlankSpace height={hp(0.5)} />
+                <CustomText
+                  text={`${calculateTotalHours()} Hrs`}
+                  fontSize={textSize.small_2x}
+                  fontFamily={FontsVariant.FigtreeMedium}
+                  color={Colors.secondary_001}
+                />
+              </LinearGradient>
+            </View>
+          </View>
         )}
         <BlankSpace height={hp(3)} />
       </View>
@@ -415,21 +440,19 @@ const EvvDetailsScreen = () => {
       <RBSheetWrapper
         height={hp(30)}
         visible={modalVisible}
-        onClose={() => setModalVisible(false)}
-      >
+        onClose={() => setModalVisible(false)}>
         <View style={styles.modalContainer}>
           <BlankSpace height={hp(0.5)} />
           <View style={styles.modalHeaderContainer}>
             <CustomText
-              text={'Services of care plans'}
+              text={translate(lngKey.Servicesofcareplans)}
               fontSize={textSize.medium_3x}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_014}
             />
             <TouchableOpacity
               onPress={() => setModalVisible(false)}
-              style={styles.closeButton}
-            >
+              style={styles.closeButton}>
               <CustomImage
                 source={require('../../../../Assets/Images/cross_fill_background.png')}
                 resizeMode="contain"
@@ -442,7 +465,7 @@ const EvvDetailsScreen = () => {
             data={selectedItem?.careplan || []}
             numColumns={2}
             isLoading={false}
-            onRefresh={() => { }}
+            onRefresh={() => {}}
             contentContainerStyle={styles.modalListContainer}
             // columnWrapperStyle={styles.modalRow}
             renderItem={renderServiceItem}
@@ -472,7 +495,6 @@ const makeStyles = (
     },
     listContainer: {
       paddingBottom: hp(1),
-      
     },
     loadingContainer: {
       flex: 1,
@@ -493,7 +515,7 @@ const makeStyles = (
       borderWidth: 1,
       borderColor: Colors.secondary_040,
       shadowColor: Colors.default_001,
-      shadowOffset: { width: 0, height: 6 },
+      shadowOffset: {width: 0, height: 6},
       shadowOpacity: 0.1,
       shadowRadius: 5,
       elevation: 5,
@@ -558,12 +580,12 @@ const makeStyles = (
     timeText: {
       fontFamily: FontsVariant.FigtreeMedium,
       fontSize: textSize.small_1x,
-      color: Colors.secondary_003
+      color: Colors.secondary_003,
     },
     timeTextInd: {
       fontFamily: FontsVariant.FigtreeMedium,
       fontSize: textSize.small_2x,
-      color: Colors.secondary_004
+      color: Colors.secondary_004,
     },
     dashWrapper: {
       flex: 0.3,
@@ -606,7 +628,7 @@ const makeStyles = (
       width: '40%',
       backgroundColor: Colors.secondary_052,
       shadowColor: Colors.default_001,
-      shadowOffset: { width: 0, height: 3 },
+      shadowOffset: {width: 0, height: 3},
       shadowOpacity: 0.2,
       shadowRadius: 4,
       elevation: 3,

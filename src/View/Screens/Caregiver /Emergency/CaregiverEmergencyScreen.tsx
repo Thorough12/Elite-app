@@ -1,60 +1,73 @@
-import { ScrollView, StatusBar, StyleSheet, View, Image } from 'react-native';
+/* eslint-disable react/react-in-jsx-scope */
+import {ScrollView, StatusBar, StyleSheet, View, Image} from 'react-native';
 import Defaultbackground from '../../../Components/Defaultbackground';
-import { BlankSpace } from '../../../Components/BlankSpace';
-import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import {BlankSpace} from '../../../Components/BlankSpace';
+import {useResponsive} from '../../../../Controller/Styles/useResponsive';
 import CommonHeader from '../../../Components/CommonHeader';
-import { CustomImage } from '../../../Components/CustomImage';
-import { useColor } from '../../../../Model/Color/useColor';
+import {CustomImage} from '../../../Components/CustomImage';
+import {useColor} from '../../../../Model/Color/useColor';
 import LinearGradient from 'react-native-linear-gradient';
-import { CustomText } from '../../../Components/CustomText';
-import { textSize } from '../../../../Utils/textSize';
-import { FontsVariant } from '../../../../Utils/fontsVariant';
-import { ColorObject } from '../../../../Model/Color/ColorName';
-import { Button, ButtonVariant } from '../../../Components/Button';
-import { SizeType, useSize } from '../../../../Utils/useSize';
-import { images } from '../../../../Utils/ImagePath';
+import {CustomText} from '../../../Components/CustomText';
+import {textSize} from '../../../../Utils/textSize';
+import {FontsVariant} from '../../../../Utils/fontsVariant';
+import {ColorObject} from '../../../../Model/Color/ColorName';
+import {Button, ButtonVariant} from '../../../Components/Button';
+import {SizeType, useSize} from '../../../../Utils/useSize';
+import {images} from '../../../../Utils/ImagePath';
 import LinearGradientWrapper from '../../../../Utils/LinearGradientWrapper';
 import EmergencyCard from '../../../Components/Caregiver/EmergencyCard';
-import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
-import { useEmergencyAppointments, useScheduleAcceptOrRejectAPI } from '../../../../Utils/apiAppointmentsMethods';
-import { useEffect, useState } from 'react';
-import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
-import { Schedule, ScheduleDetails } from '../../../../Types/AppointmentSchedule';
-import { convertToScheduleDaysMap } from '../../../../Utils/utilsMethods';
-import { colorLog } from '../../../../Utils/colorLog';
+import {useAppSelector} from '../../../../Adapter/Redux/Store/useAppSelector';
+import {
+  useEmergencyAppointments,
+  useScheduleAcceptOrRejectAPI,
+} from '../../../../Utils/apiAppointmentsMethods';
+import {useEffect, useState} from 'react';
+import {CustomPaginatedFlatList} from '../../../Components/CustomPaginatedFlatList';
+import {Schedule, ScheduleDetails} from '../../../../Types/AppointmentSchedule';
+import {convertToScheduleDaysMap} from '../../../../Utils/utilsMethods';
+import {colorLog} from '../../../../Utils/colorLog';
+import {useTranslate} from '../../../../i18n/useTranslate';
+import { lngKey } from '../../../../i18n/lngKey';
 // import { Image } from 'react-native-reanimated/lib/typescript/Animated';
 
 const CaregiverEmergencyScreen = () => {
-  const { hp, wp } = useResponsive();
+  const {hp, wp} = useResponsive();
   const Colors = useColor();
+  const {translate} = useTranslate();
   const styles = makeStyles(Colors, hp, wp);
-  const { getSize } = useSize();
+  const {getSize} = useSize();
 
   //Redux
-  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
-  const emergencyAppointment = useAppSelector((state) => state.AppointmentSlice.EMERGENCY_APPOINTMENT);
+  const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
+  const emergencyAppointment = useAppSelector(
+    state => state.AppointmentSlice.EMERGENCY_APPOINTMENT,
+  );
 
-
-  const { schedules: emergencyAppointmentSchedule, pagination: paginationForEmergencyAppointment } = emergencyAppointment;
+  const {
+    schedules: emergencyAppointmentSchedule,
+    pagination: paginationForEmergencyAppointment,
+  } = emergencyAppointment;
 
   //Fetching
-  const { fetchEmergencyAppointments, isFetchingEmergencyAppointments, currentPage } = useEmergencyAppointments(access_token);
-  const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
+  const {
+    fetchEmergencyAppointments,
+    isFetchingEmergencyAppointments,
+    currentPage,
+  } = useEmergencyAppointments(access_token);
+  const {scheduleAcceptOrReject, isAcceptingOrRejecting} =
+    useScheduleAcceptOrRejectAPI(access_token);
   //State
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   useEffect(() => {
-    fetchEmergencyAppointments({ page: 1, limit: 5 })
-  }, [])
-
-
-
+    fetchEmergencyAppointments({page: 1, limit: 5});
+  }, []);
 
   //Handel the refresh
   const handelRefresh = () => {
-    setIsRefreshing(true)
-    fetchEmergencyAppointments({ page: 1, limit: 5 })
-  }
+    setIsRefreshing(true);
+    fetchEmergencyAppointments({page: 1, limit: 5});
+  };
 
   //Handel the refresh state change
   useEffect(() => {
@@ -67,14 +80,18 @@ const CaregiverEmergencyScreen = () => {
     <Defaultbackground isFullWidthEnabled>
       <StatusBar backgroundColor="white" barStyle="dark-content" />
       <View style={styles.headerWrapper}>
-        <CommonHeader title={'Emergency'} isBack mainContainerStyle={{ top: 0 }} />
+        <CommonHeader
+          title={translate(lngKey.Emergency)}
+          isBack
+          mainContainerStyle={{top: 0}}
+        />
       </View>
       <BlankSpace height={hp(2)} />
 
-      <View style={{ flex: 1, width: '100%', alignItems: 'center', }}>
+      <View style={{flex: 1, width: '100%', alignItems: 'center'}}>
         <CustomPaginatedFlatList
           data={emergencyAppointmentSchedule}
-          renderItem={({ item }: { item: ScheduleDetails }) => (
+          renderItem={({item}: {item: ScheduleDetails}) => (
             <View>
               <EmergencyCard
                 isLoading={isAcceptingOrRejecting}
@@ -85,26 +102,28 @@ const CaregiverEmergencyScreen = () => {
                     body: {
                       start_date: item?.start_date,
                       end_date: item?.end_date,
-                      schedule_days: convertToScheduleDaysMap(item?.schedule_days),
+                      schedule_days: convertToScheduleDaysMap(
+                        item?.schedule_days,
+                      ),
                       schedule_status: 'Accept',
-                      reason: ''
+                      reason: '',
                     },
-                  }).then((res) => {
-                    colorLog.green(res);
-                    // navigation.goBack();
-
-                  }).catch((err) => {
-                    colorLog.red(err);
-
-                  });
-
-                }} />
+                  })
+                    .then(res => {
+                      colorLog.green(res);
+                      // navigation.goBack();
+                    })
+                    .catch(err => {
+                      colorLog.red(err);
+                    });
+                }}
+              />
               <BlankSpace height={hp(1.5)} />
             </View>
           )}
           contentContainerStyle={{
             flexGrow: 1,
-            minWidth: '90%'
+            minWidth: '90%',
           }}
           isLoading={isFetchingEmergencyAppointments && !isRefreshing}
           isRefreshing={isRefreshing}
@@ -114,7 +133,7 @@ const CaregiverEmergencyScreen = () => {
             if (currentPage > paginationForEmergencyAppointment.total_pages) {
               return;
             }
-            fetchEmergencyAppointments({ page: currentPage + 1, limit: 5 })
+            fetchEmergencyAppointments({page: currentPage + 1, limit: 5});
           }}
         />
       </View>
@@ -142,7 +161,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       width: wp(25),
       padding: wp(2),
       shadowColor: 'rgba(180, 146, 234, 0.9)',
-      shadowOffset: { width: 0, height: 4 },
+      shadowOffset: {width: 0, height: 4},
       shadowOpacity: 1,
       shadowRadius: 10,
       elevation: 20,

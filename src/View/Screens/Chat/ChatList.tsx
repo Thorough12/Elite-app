@@ -9,7 +9,6 @@ import { CustomText } from '../../Components/CustomText';
 import { textSize } from '../../../Utils/textSize';
 import { FontsVariant } from '../../../Utils/fontsVariant';
 import { BlankSpace } from '../../Components/BlankSpace';
-import ComplianceForm from '../Caregiver /Notification/ComplianceForm';
 import { useSafeArea } from '../../../Adapter/SafeAreaView/useSafeArea';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import General from '../Caregiver /Notification/General';

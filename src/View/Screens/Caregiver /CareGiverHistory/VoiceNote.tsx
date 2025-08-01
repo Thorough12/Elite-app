@@ -32,11 +32,14 @@ import { ToastMessage } from '../../../../Adapter/Alert/ToastMessage';
 import { addNoteInAppointmentDetails } from '../../../../Model/Appointment/appointmentSlice';
 import { ErrorMethods } from '../../../../Utils/ErrorHandler';
 import { useMutation } from '@tanstack/react-query';
+import { useTranslate } from '../../../../i18n/useTranslate';
+import { lngKey } from '../../../../i18n/lngKey';
 const audioRecorderPlayer = AudioRecorderPlayer;
 
 const VoiceNote = () => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
+  const {translate}=useTranslate();
   const { getSize } = useSize();
   const dispatch = useAppDispatch();
   const navigation = useNavigation<NavigationProp>();
@@ -759,7 +762,7 @@ const VoiceNote = () => {
           </TouchableOpacity>
           <BlankSpace height={hp(1)} />
           <CustomText
-            text="Save"
+            text={translate(lngKey.Save)}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_1xl}
             color={canSave ? Colors.secondary_006 : '#B0B0B0'}

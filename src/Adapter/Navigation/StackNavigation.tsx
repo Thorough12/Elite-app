@@ -33,7 +33,6 @@ import CaregiverEmergencyScreen from '../../View/Screens/Caregiver /Emergency/Ca
 import CaregiverAboutDetails from '../../View/Screens/Home/CaregiverAboutDetails';
 import Help from '../../View/Screens/Home/Help';
 import EvvDetailsScreen from '../../View/Screens/Caregiver /EVV/EvvDetailsScreen';
-import CareGiverAssesment from '../../View/Screens/Caregiver /Assesment/CareGiverAssesment';
 import VoiceNote from '../../View/Screens/Caregiver /CareGiverHistory/VoiceNote';
 import CareGiverOpenShiftListing from '../../View/Screens/Caregiver /Notification/CareGiverOpenShiftListing';
 import WrittenNote from '../../View/Screens/Caregiver /CareGiverHistory/WrittenNote';
@@ -133,11 +132,7 @@ export const StackNavigation = (): JSX.Element => {
         name={Screens.EvvDetailsScreen}
         component={EvvDetailsScreen}
       />
-      {/* ---------------------_Assesment--------------- */}
-      <Stack.Screen
-        name={Screens.CareGiverAssesment}
-        component={CareGiverAssesment}
-      />
+    
       {/* --------------------------------CaregiverNotification--------------------- */}
       <Stack.Screen
         name={Screens.CareGiverOpenShiftListing}

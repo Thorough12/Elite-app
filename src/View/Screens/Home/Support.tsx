@@ -1,38 +1,42 @@
-import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import React, { useState } from 'react';
+/* eslint-disable react-native/no-inline-styles */
+import {FlatList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import React, {useState} from 'react';
 import Background from '../../Components/Background';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../Model/Color/useColor';
-import { useSize } from '../../../Utils/useSize';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../Model/Color/useColor';
+import {useSize} from '../../../Utils/useSize';
+import {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
 import CommonHeader from '../../Components/CommonHeader';
-import { CustomText } from '../../Components/CustomText';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { textSize } from '../../../Utils/textSize';
-import { BlankSpace } from '../../Components/BlankSpace';
-import { SupportData } from '../../Components/Const';
-import { CustomImage } from '../../Components/CustomImage';
-import { images } from '../../../Utils/ImagePath';
+import {CustomText} from '../../Components/CustomText';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {textSize} from '../../../Utils/textSize';
+import {BlankSpace} from '../../Components/BlankSpace';
+import {SupportData} from '../../Components/Const';
+import {CustomImage} from '../../Components/CustomImage';
+import {images} from '../../../Utils/ImagePath';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Support>;
-const Support = ({ navigation }: Props): JSX.Element => {
-  const { wp, hp } = useResponsive();
+const Support = ({navigation}: Props): JSX.Element => {
+  const {wp, hp} = useResponsive();
   const Colors = useColor();
-  const { getSize } = useSize();
-  const styles = StyleSheet.create({})
+  const {translate} = useTranslate();
+  const {getSize} = useSize();
+  const styles = StyleSheet.create({});
 
   const renderHeader = () => {
-    return <CommonHeader title={'Support'} isBack={true} />;
+    return <CommonHeader title={translate(lngKey.Support)} isBack={true} />;
   };
   const renderTitle = () => {
     return (
-      <View style={{ paddingHorizontal: wp(5) }}>
+      <View style={{paddingHorizontal: wp(5)}}>
         <CustomText
-          text={'Help with queries'}
+          text={translate(lngKey.Helpwithqueries)}
           fontFamily={FontsVariant.FigtreeSemiBold}
           fontSize={textSize.small_4x}
           color={Colors.secondary_003}
@@ -43,7 +47,6 @@ const Support = ({ navigation }: Props): JSX.Element => {
 
   const renderListItem = () => {
     return (
-
       <View
         style={{
           backgroundColor: Colors.secondary_001,
@@ -53,7 +56,7 @@ const Support = ({ navigation }: Props): JSX.Element => {
           borderWidth: wp(0.3),
           borderColor: Colors.secondary_017,
           alignSelf: 'center',
-          elevation:2,
+          elevation: 2,
           shadowColor: Colors.secondary_009,
           shadowOffset: {width: 0, height: 1},
           shadowOpacity: 0.25,
@@ -74,7 +77,7 @@ const Support = ({ navigation }: Props): JSX.Element => {
           />
           <BlankSpace width={wp(3)} />
           <CustomText
-            text={'Terms & Conditions'}
+            text={translate(lngKey.TermsConditions)}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_4x}
             color={Colors.secondary_003}
@@ -122,7 +125,7 @@ const Support = ({ navigation }: Props): JSX.Element => {
           />
           <BlankSpace width={wp(3)} />
           <CustomText
-            text={'Contact with us'}
+            text={translate(lngKey.Contactwithus)}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_4x}
             color={Colors.secondary_003}
@@ -171,7 +174,7 @@ const Support = ({ navigation }: Props): JSX.Element => {
           />
           <BlankSpace width={wp(3)} />
           <CustomText
-            text={'Privacy Policy'}
+            text={translate(lngKey.PrivacyPolicy)}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_4x}
             color={Colors.secondary_003}
@@ -221,7 +224,7 @@ const Support = ({ navigation }: Props): JSX.Element => {
           />
           <BlankSpace width={wp(3)} />
           <CustomText
-            text={'Help'}
+            text={translate(lngKey.Help)}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_4x}
             color={Colors.secondary_003}
@@ -249,7 +252,6 @@ const Support = ({ navigation }: Props): JSX.Element => {
           </TouchableOpacity>
         </View>
       </View>
-
     );
   };
   return (

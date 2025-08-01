@@ -1,34 +1,37 @@
 import React from 'react';
-import { View, TouchableOpacity } from 'react-native';
+import {View, TouchableOpacity} from 'react-native';
 import RBSheetWrapper from '../../../../Adapter/BottomSheet/RBSheetWraper';
-import { CustomImage } from '../../../Components/CustomImage';
-import { images } from '../../../../Utils/ImagePath';
-import { BlankSpace } from '../../../Components/BlankSpace';
-import { CustomText } from '../../../Components/CustomText';
-import { FontsVariant } from '../../../../Utils/fontsVariant';
-import { textSize } from '../../../../Utils/textSize';
-import { Colors } from 'react-native/Libraries/NewAppScreen';
-import { Button, ButtonVariant } from '../../../Components/Button';
-import { SizeType, useSize } from '../../../../Utils/useSize';
-import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import {CustomImage} from '../../../Components/CustomImage';
+import {images} from '../../../../Utils/ImagePath';
+import {BlankSpace} from '../../../Components/BlankSpace';
+import {CustomText} from '../../../Components/CustomText';
+import {FontsVariant} from '../../../../Utils/fontsVariant';
+import {textSize} from '../../../../Utils/textSize';
+import {Colors} from 'react-native/Libraries/NewAppScreen';
+import {Button, ButtonVariant} from '../../../Components/Button';
+import {SizeType, useSize} from '../../../../Utils/useSize';
+import {useResponsive} from '../../../../Controller/Styles/useResponsive';
+import {useTranslate} from '../../../../i18n/useTranslate';
+import {lngKey} from '../../../../i18n/lngKey';
 
 interface ConfirmScheduleModalProps {
   visible: boolean;
   onClose: () => void;
   onConfirm?: () => void;
-  isLoading?:boolean
+  isLoading?: boolean;
 }
 
-const ConfirmScheduleModal: React.FC<ConfirmScheduleModalProps> = ({ visible, onClose, onConfirm,isLoading = false }) => {
-  const { wp, hp } = useResponsive();
-  const { getSize } = useSize();
-
+const ConfirmScheduleModal: React.FC<ConfirmScheduleModalProps> = ({
+  visible,
+  onClose,
+  onConfirm,
+  isLoading = false,
+}) => {
+  const {wp, hp} = useResponsive();
+  const {getSize} = useSize();
+  const {translate} = useTranslate();
   return (
-    <RBSheetWrapper
-      height={hp(35)}
-      visible={visible}
-      onClose={onClose}
-    >
+    <RBSheetWrapper height={hp(35)} visible={visible} onClose={onClose}>
       <View>
         <TouchableOpacity
           onPress={onClose}
@@ -43,8 +46,7 @@ const ConfirmScheduleModal: React.FC<ConfirmScheduleModalProps> = ({ visible, on
             alignItems: 'center',
             justifyContent: 'center',
             borderRadius: wp(50),
-          }}
-        >
+          }}>
           <CustomImage
             source={images.cross}
             resizeMode="contain"
@@ -62,8 +64,7 @@ const ConfirmScheduleModal: React.FC<ConfirmScheduleModalProps> = ({ visible, on
             justifyContent: 'center',
             alignSelf: 'center',
             marginTop: hp(3),
-          }}
-        >
+          }}>
           <View
             style={{
               backgroundColor: 'rgba(236,226,248,255)',
@@ -72,8 +73,7 @@ const ConfirmScheduleModal: React.FC<ConfirmScheduleModalProps> = ({ visible, on
               width: wp(18),
               alignItems: 'center',
               justifyContent: 'center',
-            }}
-          >
+            }}>
             <CustomImage
               source={images.clap}
               resizeMode="contain"
@@ -84,46 +84,44 @@ const ConfirmScheduleModal: React.FC<ConfirmScheduleModalProps> = ({ visible, on
         </View>
         <BlankSpace height={hp(2)} />
         <CustomText
-          text={'Confirm Shift Acceptance'}
+          text={translate(lngKey.ConfirmShiftAcceptance)}
           fontFamily={FontsVariant.FigtreeSemiBold}
           fontSize={textSize.medium_3x}
           color={'black'}
-          style={{ textAlign: 'center' }}
+          style={{textAlign: 'center'}}
         />
         <BlankSpace height={hp(0.5)} />
         <CustomText
-          text={'Are you sure you want to accept this shift?'}
+          text={translate(lngKey.Areyousureyouwanttoacceptthisshift)}
           fontFamily={FontsVariant.FigtreeRegular}
           fontSize={textSize.small_3x}
           color={Colors.secondary_004}
-          style={{ textAlign: 'center' }}
+          style={{textAlign: 'center'}}
         />
         <BlankSpace height={hp(1)} />
         <CustomText
-          text={'Please find the certificate '}
+          text={translate(lngKey.Pleasefindthecertificate)}
           fontFamily={FontsVariant.FigtreeSemiBold}
           fontSize={textSize.small_3x}
           color={'black'}
-          style={{ textAlign: 'center' }}
+          style={{textAlign: 'center'}}
         />
         <BlankSpace height={hp(2)} />
         <Button
-          title={'Yes, Accept Shift'}
+          title={translate(lngKey.YesAcceptShift)}
           width={wp(90)}
           height={hp(6.9)}
           variant={ButtonVariant.defaultBackground}
           onPress={onConfirm || onClose}
           titleSize={getSize(SizeType.small_4x)}
-          style={{ alignSelf: 'center' }}
+          style={{alignSelf: 'center'}}
           isButtonDisabled={isLoading}
           isButtonLoading={isLoading}
         />
-
-       
       </View>
       <BlankSpace height={hp(2)} />
     </RBSheetWrapper>
   );
 };
 
-export default ConfirmScheduleModal; 
+export default ConfirmScheduleModal;

@@ -32,7 +32,7 @@ const SnackbarComponent: React.FC = () => {
         return (
           <View style={iconContainerStyle}>
             <Image
-              source={require('../../Assets/Images/Notification.png')}
+              source={images.bell}
               style={{height: wp(9), width: wp(9)}}
               resizeMode="contain"
             />

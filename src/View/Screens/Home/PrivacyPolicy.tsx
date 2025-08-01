@@ -14,17 +14,22 @@ import {CustomText} from '../../Components/CustomText';
 import {FontsVariant} from '../../../Utils/fontsVariant';
 import {textSize} from '../../../Utils/textSize';
 import {BlankSpace} from '../../Components/BlankSpace';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.PrivacyPolicy>;
 const PrivacyPolicy = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
+  const {translate} = useTranslate();
   const {getSize} = useSize();
 
   const styles = StyleSheet.create({});
 
   const renderHeader = () => {
-    return <CommonHeader title={'Privacy Policy'} isBack={true}/>;
+    return (
+      <CommonHeader title={translate(lngKey.PrivacyPolicy)} isBack={true} />
+    );
   };
 
   const renderBody = () => {
@@ -32,9 +37,7 @@ const PrivacyPolicy = ({navigation}: Props): JSX.Element => {
       <>
         <CustomText
           style={{maxWidth: wp(90), textAlign: 'center', alignSelf: 'center'}}
-          text={
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
-          }
+          text={translate(lngKey.Lorem)}
           fontFamily={FontsVariant.FigtreeRegular}
           fontSize={textSize.small_3x}
           color={Colors.secondary_004}
@@ -42,9 +45,7 @@ const PrivacyPolicy = ({navigation}: Props): JSX.Element => {
         <BlankSpace height={hp(2)} />
         <CustomText
           style={{maxWidth: wp(90), textAlign: 'center', alignSelf: 'center'}}
-          text={
-            'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
-          }
+          text={translate(lngKey.Lorem)}
           fontFamily={FontsVariant.FigtreeRegular}
           fontSize={textSize.small_3x}
           color={Colors.secondary_004}
