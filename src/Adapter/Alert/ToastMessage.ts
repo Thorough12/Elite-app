@@ -15,7 +15,7 @@ class ToastMessages {
   TOAST_LONG_TOP(text: string): void {
     Toast.showWithGravity(text, this.time.long, this.position.top, this.style);
   }
-  TOAST_LONG_BOTTOM(text: string, $?: any, ?: any): void {
+   TOAST_LONG_BOTTOM(text: string): void {
     Toast.showWithGravity(
       text,
       this.time.long,

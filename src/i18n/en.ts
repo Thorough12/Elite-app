@@ -219,5 +219,10 @@ export const en = {
     Certificate: 'Certificates',
     NewAssignedShiftListing: 'New Assigned Shift Listing',
     OpenShiftListing: 'Open Shift Listing',
+    TreatmentSchedule: 'Treatment Schedule',
+    ClockIn: 'Clock In',
+    PatientInformation: 'Patient Information:',
+    PayRate: 'Pay Rate',
+    Cancel: 'Cancel',
   },
 };
