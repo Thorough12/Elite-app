@@ -33,6 +33,8 @@ import { verifyUserBody } from '../../../Types/AuthTypes';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { TPinInput } from '../../Components/TPinInput';
 import { useNavigation } from '@react-navigation/native';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
 
 
 
@@ -40,6 +42,7 @@ const ForgetPassVerification = () => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const { getSize } = useSize();
+  const {translate}=useTranslate();
   const navigation = useNavigation<NavigationProp>();
 
   // ✅ Extract only the session string correctly
@@ -149,7 +152,7 @@ const ForgetPassVerification = () => {
 
           <CustomText
             onPress={() => navigation.goBack()}
-            text={'Back to sign in'}
+            text={translate(lngKey.Backtosignin)}
             fontFamily={FontsVariant.FigtreeRegular}
             color={Colors.secondary_003}
             fontSize={textSize.small_4x}

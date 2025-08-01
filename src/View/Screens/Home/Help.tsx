@@ -19,10 +19,13 @@ import {BlankSpace} from '../../Components/BlankSpace';
 import {InputField, InputVariant} from '../../Components/InputField';
 import {produce} from 'immer';
 import {Button, ButtonVariant} from '../../Components/Button';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 const Help = () => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
+  const {translate} = useTranslate();
   const {getSize} = useSize();
 
   const [showHelp, setShowHelp] = useState<{
@@ -45,14 +48,12 @@ const Help = () => {
               flex: 1,
               justifyContent: 'space-between',
               paddingHorizontal: wp(5),
-              alignSelf:'center'
+              alignSelf: 'center',
             }}>
             <View>
               <BlankSpace height={hp(7)} />
               <CustomText
-                text={
-                  'If you are experiencing any issues,please let us know. We will try to solve them as soon as possible.'
-                }
+                text={translate(lngKey.Ifyouareexperiencinganyissues)}
                 fontFamily={FontsVariant.FigtreeRegular}
                 fontSize={textSize.small_3x}
                 color={Colors.secondary_004}
@@ -63,9 +64,9 @@ const Help = () => {
                 inputTextFont={FontsVariant.FigtreeRegular}
                 inputTextSize={textSize.small_2xl}
                 variant={InputVariant.SECONDARY}
-                placeHolder={'Enter your title here'}
+                placeHolder={translate(lngKey.Enteryourtitlehere)}
                 keyboardType="default"
-                label={'Title'}
+                label={translate(lngKey.Title)}
                 multiline={true}
                 leftIcon={true}
                 onChangeText={txt =>
@@ -81,8 +82,8 @@ const Help = () => {
                 height={hp(16)}
                 inputTextSize={textSize.small_3x}
                 variant={InputVariant.SECONDARY}
-                label={'Explain the problem'}
-                placeHolder={'Type your query here'}
+                label={translate(lngKey.Explaintheproblem)}
+                placeHolder={translate(lngKey.Typeyourqueryhere)}
                 keyboardType="default"
                 multiline={true}
                 textAlignVertical="top"
@@ -104,13 +105,13 @@ const Help = () => {
                 titleSize={getSize(SizeType.small_4x)}
                 height={hp(6.9)}
                 width={wp(90)}
-                title={'Submit'}
+                title={translate(lngKey.Submit)}
                 onPress={() => console.log('testing')}
                 variant={ButtonVariant.defaultBackground}
               />
               <BlankSpace height={hp(2)} />
               <CustomText
-                text={'You can contact us on this number'}
+                text={translate(lngKey.Youcancontactusonhisnumber)}
                 fontFamily={FontsVariant.FigtreeRegular}
                 fontSize={textSize.small_2xl}
                 color={Colors.secondary_003}

@@ -1,49 +1,58 @@
-import { Image, StyleSheet, TouchableOpacity, View } from 'react-native';
-import React, { useEffect, useState, useRef } from 'react';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
+import React, {useEffect, useState, useRef} from 'react';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
 // import {useColor} from '../../../Model/Color/useColor';
-import { SizeType, useSize } from '../../../Utils/useSize';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import {SizeType, useSize} from '../../../Utils/useSize';
+import {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
 import CommonHeader from '../../Components/CommonHeader';
-import { BlankSpace } from '../../Components/BlankSpace';
-import { Button, ButtonVariant } from '../../Components/Button';
+import {BlankSpace} from '../../Components/BlankSpace';
+import {Button, ButtonVariant} from '../../Components/Button';
 import Defaultbackground from '../../Components/Defaultbackground';
-import { useGetServices } from '../../../Utils/ClientApi/Services';
-import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
-import { useDebounce } from '../../../Utils/useDebouunc';
-import { CustomPaginatedFlatList } from '../../Components/CustomPaginatedFlatList';
-import { CustomImage } from '../../Components/CustomImage';
-import { useColor } from '../../../Model/Color/useColor';
-import { images } from '../../../Utils/ImagePath';
-import { CustomText } from '../../Components/CustomText';
-import { textSize } from '../../../Utils/textSize';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
-import { setCarePlanDetails } from '../../../Model/Client/dashboardSlice';
+import {useGetServices} from '../../../Utils/ClientApi/Services';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {useDebounce} from '../../../Utils/useDebouunc';
+import {CustomPaginatedFlatList} from '../../Components/CustomPaginatedFlatList';
+import {CustomImage} from '../../Components/CustomImage';
+import {useColor} from '../../../Model/Color/useColor';
+import {images} from '../../../Utils/ImagePath';
+import {CustomText} from '../../Components/CustomText';
+import {textSize} from '../../../Utils/textSize';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import {setCarePlanDetails} from '../../../Model/Client/dashboardSlice';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.CategoryListing>;
-const CategoryListing = ({ navigation }: Props): JSX.Element => {
-  const { wp, hp } = useResponsive();
-  const { getSize } = useSize();
+const CategoryListing = ({navigation}: Props): JSX.Element => {
+  const {wp, hp} = useResponsive();
+  const {getSize} = useSize();
   const Colors = useColor();
+  const {translate} = useTranslate();
   const dispatch = useAppDispatch();
   //Redux
-  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
-  const carePlans = useAppSelector((state) => state.DashboardSlice.CARE_PLAN);
-  const carePlansDetails = useAppSelector((state) => state.DashboardSlice.CAREPLAN_DETAILS);
+  const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
+  const carePlans = useAppSelector(state => state.DashboardSlice.CARE_PLAN);
+  const carePlansDetails = useAppSelector(
+    state => state.DashboardSlice.CAREPLAN_DETAILS,
+  );
   //Api hooks
-  const { fetchServices, isFetchingService, currentPageNumber: currentPageOfTheServices } = useGetServices(access_token);
+  const {
+    fetchServices,
+    isFetchingService,
+    currentPageNumber: currentPageOfTheServices,
+  } = useGetServices(access_token);
 
   //States
   const [searchText, setSearchText] = useState('');
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isFetchingMore, setIsFetchingMore] = useState(false);
 
-  const { careplans: careServiceList, pagination } = carePlans
+  const {careplans: careServiceList, pagination} = carePlans;
 
   // Debounced search
   const debouncedSearchText = useDebounce(searchText, 500);
@@ -55,7 +64,7 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
       isFirstRender.current = false;
       return;
     }
-    fetchServices({ page: 1, limit: 10, service: debouncedSearchText || '' });
+    fetchServices({page: 1, limit: 10, service: debouncedSearchText || ''});
   }, [debouncedSearchText]);
 
   // Pagination helpers
@@ -65,7 +74,7 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
   // Handlers
   const handleRefresh = () => {
     setIsRefreshing(true);
-    fetchServices({ page: 1, limit: 10, service: '' });
+    fetchServices({page: 1, limit: 10, service: ''});
   };
 
   useEffect(() => {
@@ -77,7 +86,7 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
   const handleEndReached = () => {
     if (!isFetchingMore && hasMoreData && !isRefreshing && !isFetchingService) {
       setIsFetchingMore(true);
-      fetchServices({ page: nextPage, limit: 10, service: searchText || '' });
+      fetchServices({page: nextPage, limit: 10, service: searchText || ''});
       setIsFetchingMore(false);
     }
   };
@@ -85,7 +94,7 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
   const renderHeader = () => {
     return (
       <CommonHeader
-        title={'All Services'}
+        title={translate(lngKey.AllServices)}
         isBack={true}
         isSearch={true}
         onChangeText={setSearchText}
@@ -93,7 +102,6 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
       />
     );
   };
-
 
   const renderButton = () => {
     return (
@@ -108,7 +116,7 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
             titleSize={getSize(SizeType.small_4x)}
             height={hp(6.9)}
             width={wp(90)}
-            title={'Continue'}
+            title={translate(lngKey.Continue)}
             onPress={() => navigation.navigate(Screens.CaregiverListing)}
             variant={ButtonVariant.defaultBackground}
             isButtonDisabled={false}
@@ -117,7 +125,6 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
       </>
     );
   };
-
 
   const styles = StyleSheet.create({
     itemContainer: {
@@ -135,7 +142,7 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
       alignItems: 'center',
       shadowColor: Colors.default_001,
       elevation: 6,
-      overflow:'hidden'
+      overflow: 'hidden',
     },
     selectedItem: {
       backgroundColor: Colors.default_001,
@@ -143,11 +150,11 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
       borderColor: Colors.default_001,
       borderRadius: wp(6),
       shadowColor: Colors.default_001,
-      shadowOffset: { width: 0, height: 2 },
+      shadowOffset: {width: 0, height: 2},
       shadowOpacity: 0.2,
       shadowRadius: 4,
       // elevation: 8,
-      transform: [{ scale: 1.05 }],
+      transform: [{scale: 1.05}],
     },
     selectedText: {
       color: Colors.secondary_001,
@@ -157,21 +164,19 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
   return (
     <Defaultbackground isFullWidthEnabled={true}>
       {renderHeader()}
-      <View style={{ flex: 1, width: '100%' }}>
+      <View style={{flex: 1, width: '100%'}}>
         <CustomPaginatedFlatList
           showsVerticalScrollIndicator={false}
           numColumns={3}
           data={careServiceList || []}
-          renderItem={({ item }: { item: any }) => {
-
+          renderItem={({item}: {item: any}) => {
             const isSelected = item?.service_id == carePlansDetails?.service_id;
             return (
-
               <TouchableOpacity
                 onPress={() => {
-                  dispatch(setCarePlanDetails(item))
+                  dispatch(setCarePlanDetails(item));
                 }}
-                style={{ paddingHorizontal: wp(0.2) }}>
+                style={{paddingHorizontal: wp(0.2)}}>
                 <View style={[styles.itemContainer]}>
                   <View style={[styles.imageContainer]}>
                     <View
@@ -179,38 +184,47 @@ const CategoryListing = ({ navigation }: Props): JSX.Element => {
                         {
                           width: wp(27),
                           height: wp(30),
-                          backgroundColor: isSelected ? Colors.default_001 : Colors.secondary_001,
+                          backgroundColor: isSelected
+                            ? Colors.default_001
+                            : Colors.secondary_001,
                           justifyContent: 'center',
                           alignItems: 'center',
                         },
                         isSelected && styles.selectedItem,
-                      ]}
-                    >
+                      ]}>
                       <Image
                         source={
                           item?.service_logo && item?.service_logo !== ''
-                            ? { uri: item?.service_logo }
+                            ? {uri: item?.service_logo}
                             : images.defultPlaceholder
                         }
                         height={wp(8)}
                         width={wp(8)}
                         resizeMode="contain"
-                        tintColor={isSelected ? Colors.secondary_001: ''}
+                        tintColor={isSelected ? Colors.secondary_001 : ''}
                       />
                       <BlankSpace height={hp(1)} />
                       <CustomText
                         text={item.service_name}
                         fontSize={textSize.small_2xl}
                         fontFamily={FontsVariant.FigtreeMedium}
-                        color={isSelected ? Colors.secondary_001 : Colors.secondary_014}
-                        style={[{paddingHorizontal:5},
-                          isSelected ? [ { textAlign: 'center' }, styles.selectedText ] : { textAlign: 'center' }]}
+                        color={
+                          isSelected
+                            ? Colors.secondary_001
+                            : Colors.secondary_014
+                        }
+                        style={[
+                          {paddingHorizontal: 5},
+                          isSelected
+                            ? [{textAlign: 'center'}, styles.selectedText]
+                            : {textAlign: 'center'},
+                        ]}
                       />
                     </View>
                   </View>
                 </View>
               </TouchableOpacity>
-            )
+            );
           }}
           isLoading={isFetchingService && !isRefreshing}
           isRefreshing={isRefreshing}

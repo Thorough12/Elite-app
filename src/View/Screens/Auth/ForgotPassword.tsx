@@ -29,23 +29,24 @@ import {errorTypes} from '../../../Model/Types/types';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
 import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
 import {setSessionId} from '../../../Model/Auth/authSlice';
-import { NavigationProp } from '../../../Model/Types/CommonTypes';
-import { useNavigation } from '@react-navigation/native';
+import {NavigationProp} from '../../../Model/Types/CommonTypes';
+import {useNavigation} from '@react-navigation/native';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
-
-
-const ForgotPassword = ()=> {
+const ForgotPassword = () => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const {getSize} = useSize();
   const dispatch = useAppDispatch();
+  const {translate} = useTranslate();
   const navigation = useNavigation<NavigationProp>();
- 
+
   const formik = useFormik<ForgotPasswordtypes>({
     initialValues: initialFormValues.forgotPasswordInitialValues,
     validationSchema: Schemas.forgotPasswordSchema,
     onSubmit: values => {
-      Keyboard.dismiss()
+      Keyboard.dismiss();
       colorLog.cyan('Submitting forgot password with:', values);
       mutateResendOTP({email: values.email.trim()});
     },
@@ -61,7 +62,6 @@ const ForgotPassword = ()=> {
     onSuccess: (data: any) => {
       colorLog.green('Forgot password API response:', data);
 
-    
       const session = data?.data?.session ?? data?.session;
 
       if (data?.data?.session) {
@@ -81,14 +81,14 @@ const ForgotPassword = ()=> {
   const renderTitle = () => (
     <View>
       <CustomText
-        text="Forgot password?"
+        text={translate(lngKey.ForgotPassword)}
         fontFamily={FontsVariant.FigtreeBold}
         fontSize={textSize.extraLarge_1x}
         color={Colors.secondary_006}
       />
       <BlankSpace height={hp(1)} />
       <CustomText
-        text="No worries, we’ll send you reset instructions."
+        text={translate(lngKey.Noworrieswellsend)}
         fontFamily={FontsVariant.FigtreeRegular}
         fontSize={textSize.small_3x}
         color={Colors.secondary_003}
@@ -98,9 +98,9 @@ const ForgotPassword = ()=> {
         inputTextFont={FontsVariant.FigtreeRegular}
         inputTextSize={textSize.small_2xl}
         variant={InputVariant.SECONDARY}
-        placeHolder="Enter Email address"
+        placeHolder={translate(lngKey.enterEmailAddress)}
         keyboardType="email-address"
-        label="Email Address"
+        label={translate(lngKey.emailAddress)}
         leftIcon
         onChangeText={formik.handleChange('email')}
         onBlur={formik.handleBlur('email')}
@@ -121,7 +121,7 @@ const ForgotPassword = ()=> {
       width={wp(90)}
       isButtonLoading={isPending}
       isButtonDisabled={isPending}
-      title="Reset Password"
+      title={translate(lngKey.ResetPassword)}
       onPress={() => formik.handleSubmit()}
       variant={ButtonVariant.defaultBackground}
     />
@@ -134,9 +134,9 @@ const ForgotPassword = ()=> {
       <BlankSpace height={hp(3)} />
       {renderButton()}
       <BlankSpace height={hp(5)} />
-      <TouchableOpacity 
-      onPress={() => navigation.goBack()}
-      style={{flexDirection: 'row', alignSelf: 'center'}}>
+      <TouchableOpacity
+        onPress={() => navigation.goBack()}
+        style={{flexDirection: 'row', alignSelf: 'center'}}>
         <CustomImage
           source={images.backicon}
           resizeMode="contain"
@@ -146,7 +146,7 @@ const ForgotPassword = ()=> {
         <BlankSpace width={wp(2)} />
         <CustomText
           onPress={() => navigation.goBack()}
-          text="Back to sign in"
+          text={translate(lngKey.Backtosignin)}
           fontFamily={FontsVariant.FigtreeRegular}
           color={Colors.secondary_003}
           fontSize={textSize.small_4x}

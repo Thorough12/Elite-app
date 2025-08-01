@@ -1,28 +1,31 @@
-import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import React, { useState } from 'react';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../Model/Color/useColor';
-import { useSize } from '../../../Utils/useSize';
+import {Platform, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import React, {useState} from 'react';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../Model/Color/useColor';
+import {useSize} from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
-import { textSize } from '../../../Utils/textSize';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { CustomText } from '../../Components/CustomText';
+import {textSize} from '../../../Utils/textSize';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {CustomText} from '../../Components/CustomText';
 import AssesmentOngoing from './AssesmentOngoing';
 import AssesmentUpcomming from './AssesmentUpcomming';
 import AssesmentCompleted from './AssesmentCompleted';
-import { useSafeArea } from '../../../Adapter/SafeAreaView/useSafeArea';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ColorName } from '../../../Model/Color/ColorName';
+import {useSafeArea} from '../../../Adapter/SafeAreaView/useSafeArea';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {ColorName} from '../../../Model/Color/ColorName';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 const Assesment = () => {
-  const { wp, hp } = useResponsive();
-  const { hasNotch } = useSafeArea();
+  const {wp, hp} = useResponsive();
+  const {hasNotch} = useSafeArea();
   const insets = useSafeAreaInsets();
+  const {translate} = useTranslate();
   const [selectedTab, setselectedTab] = useState<
     'On going' | 'Upcomming' | 'Completed'
   >('Upcomming');
   const Colors = useColor();
-  const { getSize } = useSize();
+  const {getSize} = useSize();
   const styles = StyleSheet.create({
     tabContainer: {
       marginTop: hp(1),
@@ -96,7 +99,7 @@ const Assesment = () => {
             selectedTab === 'Upcomming' && styles.activeTabButton,
           ]}>
           <CustomText
-            text={'Upcomming'}
+            text={translate(lngKey.Upcomming)}
             fontSize={textSize.small_3x}
             style={[
               styles.tabText,
@@ -112,7 +115,7 @@ const Assesment = () => {
             selectedTab === 'Completed' && styles.activeTabButton,
           ]}>
           <CustomText
-            text={'Completed'}
+            text={translate(lngKey.Completed)}
             fontSize={textSize.small_3x}
             style={[
               styles.tabText,
@@ -140,13 +143,18 @@ const Assesment = () => {
   const renderHeader = () => {
     return (
       <>
-        <CommonHeader title={'Assessment'} isBack={true} />
+        <CommonHeader title={translate(lngKey.Assesments)} isBack={true} />
       </>
     );
   };
 
   return (
-    <View style={{ flex: 1, paddingTop: hasNotch() ? insets.top / 2 : 0, backgroundColor: Colors?.[ColorName.secondary_001] }}>
+    <View
+      style={{
+        flex: 1,
+        paddingTop: hasNotch() ? insets.top / 2 : 0,
+        backgroundColor: Colors?.[ColorName.secondary_001],
+      }}>
       {renderHeader()}
       {renderTopTab()}
       {renderContent()}

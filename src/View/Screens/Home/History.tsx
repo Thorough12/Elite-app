@@ -1,44 +1,55 @@
-import { Keyboard, StyleSheet, TouchableOpacity, View } from 'react-native';
-import React, { useState } from 'react';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../Model/Color/useColor';
-import { useSize } from '../../../Utils/useSize';
+import {Keyboard, StyleSheet, TouchableOpacity, View} from 'react-native';
+import React, {useState} from 'react';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../Model/Color/useColor';
+import {useSize} from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
-import { textSize } from '../../../Utils/textSize';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { CustomText } from '../../Components/CustomText';
+import {textSize} from '../../../Utils/textSize';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {CustomText} from '../../Components/CustomText';
 import Ongoing from './Ongoing';
 import Past from './Past';
-import { BlankSpace } from '../../Components/BlankSpace';
-import { useSafeArea } from '../../../Adapter/SafeAreaView/useSafeArea';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { ColorName } from '../../../Model/Color/ColorName';
+import {BlankSpace} from '../../Components/BlankSpace';
+import {useSafeArea} from '../../../Adapter/SafeAreaView/useSafeArea';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {ColorName} from '../../../Model/Color/ColorName';
 import RejectScheduleModal from '../Caregiver /Home/RejectScheduleModal';
-import { RescheduleRequest } from '../../../Types/Schedule';
-import { useScheduleAcceptOrRejectAPI } from '../../../Utils/apiAppointmentsMethods';
-import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
-import { colorLog } from '../../../Utils/colorLog';
-import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
-import { rejectNewAppointment, rejectOpenAppointment, rejectUpcomingAppointment } from '../../../Model/Appointment/appointmentSlice';
-import { convertToScheduleDaysMap } from '../../../Utils/utilsMethods';
-import { RescheduleCard } from '../../Components/Caregiver/RescheduleCard';
+import {RescheduleRequest} from '../../../Types/Schedule';
+import {useScheduleAcceptOrRejectAPI} from '../../../Utils/apiAppointmentsMethods';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {colorLog} from '../../../Utils/colorLog';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import {
+  rejectNewAppointment,
+  rejectOpenAppointment,
+  rejectUpcomingAppointment,
+} from '../../../Model/Appointment/appointmentSlice';
+import {convertToScheduleDaysMap} from '../../../Utils/utilsMethods';
+import {RescheduleCard} from '../../Components/Caregiver/RescheduleCard';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 const History = () => {
-  const { wp, hp } = useResponsive();
+  const {wp, hp} = useResponsive();
   const Colors = useColor();
-  const { getSize } = useSize();
-  const { hasNotch } = useSafeArea();
+  const {getSize} = useSize();
+  const {translate} = useTranslate();
+  const {hasNotch} = useSafeArea();
   const insets = useSafeAreaInsets();
   const [selectedTab, setselectedTab] = useState<'upComing' | 'Past'>(
     'upComing',
   );
-  const [showRejectModal, setShowRejectModal] = useState<{ status: boolean, body: RescheduleRequest, schedule_id: string } | null>({ status: false, body: {}, schedule_id: '' });
+  const [showRejectModal, setShowRejectModal] = useState<{
+    status: boolean;
+    body: RescheduleRequest;
+    schedule_id: string;
+  } | null>({status: false, body: {}, schedule_id: ''});
   const [showRescheduleModal, setShowRescheduleModal] = useState(false);
-  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
-  const { scheduleAcceptOrReject, isAcceptingOrRejecting } = useScheduleAcceptOrRejectAPI(access_token);
+  const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
+  const {scheduleAcceptOrReject, isAcceptingOrRejecting} =
+    useScheduleAcceptOrRejectAPI(access_token);
   const dispatch = useAppDispatch();
-  const [scheduleId, setScheduleId] = useState("");
-
+  const [scheduleId, setScheduleId] = useState('');
 
   const styles = StyleSheet.create({
     tabContainer: {
@@ -79,7 +90,7 @@ const History = () => {
     },
     contentContainer: {
       paddingHorizontal: wp(5),
-      flex: 1
+      flex: 1,
       //   marginTop: hp(5),
     },
   });
@@ -98,7 +109,7 @@ const History = () => {
             selectedTab === 'upComing' && styles.activeTabButton,
           ]}>
           <CustomText
-            text={'Upcoming'}
+            text={translate(lngKey.Upcomming)}
             fontSize={textSize.small_3x}
             style={[
               styles.tabText,
@@ -114,7 +125,7 @@ const History = () => {
             selectedTab === 'Past' && styles.activeTabButton,
           ]}>
           <CustomText
-            text={'Past'}
+            text={translate(lngKey.Past)}
             fontSize={textSize.small_3x}
             style={[
               styles.tabText,
@@ -129,10 +140,12 @@ const History = () => {
   const renderContent = () => {
     switch (selectedTab) {
       case 'upComing':
-        return <Ongoing
-          onCancel={(item: any) => onCancelItem(item)}
-          onReschedule={(item: any) => onRescheduleItem(item)}
-        />;
+        return (
+          <Ongoing
+            onCancel={(item: any) => onCancelItem(item)}
+            onReschedule={(item: any) => onRescheduleItem(item)}
+          />
+        );
       case 'Past':
         return <Past />;
       default:
@@ -143,20 +156,22 @@ const History = () => {
   // for calcel the item
   const onCancelItem = (item: any) => {
     setShowRejectModal({
-      status: true, body: {
+      status: true,
+      body: {
         start_date: item?.start_date,
         end_date: item?.end_date,
         schedule_days: convertToScheduleDaysMap(item?.schedule_days),
         schedule_status: 'Reject',
-      }, schedule_id: item?.id
-    })
-  }
+      },
+      schedule_id: item?.id,
+    });
+  };
 
   // for reschedule the data
   const onRescheduleItem = (item: any) => {
     setScheduleId(item?.id);
     setShowRescheduleModal(true);
-  }
+  };
 
   // for rendering the cancel modal
   const renderCancelModal = () => {
@@ -166,39 +181,55 @@ const History = () => {
         visible={showRejectModal?.status ?? false}
         onClose={() => {
           Keyboard.dismiss();
-          setShowRejectModal({ status: false, body: {}, schedule_id: '' })
+          setShowRejectModal({status: false, body: {}, schedule_id: ''});
         }}
-        onReject={(reason) => {
-          if (showRejectModal && showRejectModal.schedule_id && showRejectModal.body) {
+        onReject={reason => {
+          if (
+            showRejectModal &&
+            showRejectModal.schedule_id &&
+            showRejectModal.body
+          ) {
             scheduleAcceptOrReject({
               scheduleId: showRejectModal.schedule_id,
-              body: { ...showRejectModal.body, reason: reason },
-            }).then((res) => {
-              colorLog.green(res);
+              body: {...showRejectModal.body, reason: reason},
+            })
+              .then(res => {
+                colorLog.green(res);
 
-              dispatch(rejectNewAppointment(showRejectModal.schedule_id));
-              dispatch(rejectUpcomingAppointment(showRejectModal.schedule_id));
-              dispatch(rejectOpenAppointment(showRejectModal.schedule_id));
+                dispatch(rejectNewAppointment(showRejectModal.schedule_id));
+                dispatch(
+                  rejectUpcomingAppointment(showRejectModal.schedule_id),
+                );
+                dispatch(rejectOpenAppointment(showRejectModal.schedule_id));
 
-              setShowRejectModal({ status: false, body: {}, schedule_id: '' });
-            }).catch((err) => {
-              colorLog.red(err);
-            });
+                setShowRejectModal({status: false, body: {}, schedule_id: ''});
+              })
+              .catch(err => {
+                colorLog.red(err);
+              });
           }
         }}
       />
-    )
-  }
+    );
+  };
   const renderHeader = () => {
     return (
       <>
-        <CommonHeader title={'Appointment History'} isBack={true} />
+        <CommonHeader
+          title={translate(lngKey.AppointmentHistory)}
+          isBack={true}
+        />
       </>
     );
   };
 
   return (
-    <View style={{ flex: 1, paddingTop: hasNotch() ? insets.top / 2 : 0, backgroundColor: Colors?.[ColorName.secondary_001] }}>
+    <View
+      style={{
+        flex: 1,
+        paddingTop: hasNotch() ? insets.top / 2 : 0,
+        backgroundColor: Colors?.[ColorName.secondary_001],
+      }}>
       {renderHeader()}
       <BlankSpace height={hp(1)} />
       {renderTopTab()}

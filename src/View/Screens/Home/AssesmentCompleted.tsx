@@ -13,10 +13,12 @@ import { useNavigation } from '@react-navigation/native';
 import { NavigationProp } from '../../../Types/types';
 import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
 import { setTheFormDetails } from '../../../Model/Notification/notificationSlice';
+import { useTranslate } from '../../../i18n/useTranslate';
 
 const AssesmentCompleted = () => {
   const { hp } = useResponsive();
   const Colors = useColor();
+  const {translate}=useTranslate();
   const { getSize } = useSize();
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();

@@ -7,25 +7,25 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { useRef } from 'react';
+import React, {useRef} from 'react';
 import Background from '../../Components/Background';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../Model/Color/useColor';
-import { SizeType, useSize } from '../../../Utils/useSize';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../Model/Color/useColor';
+import {SizeType, useSize} from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
-import { BlankSpace } from '../../Components/BlankSpace';
-import { InputField, InputVariant } from '../../Components/InputField';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { textSize } from '../../../Utils/textSize';
-import { images } from '../../../Utils/ImagePath';
-import { CustomDropdown } from '../../Components/CustomDropdown';
-import { Dropdowndata, GenderList } from '../../Components/Const';
-import { CustomText } from '../../Components/CustomText';
-import { Button, ButtonVariant } from '../../Components/Button';
-import { CustomImage } from '../../Components/CustomImage';
+import {BlankSpace} from '../../Components/BlankSpace';
+import {InputField, InputVariant} from '../../Components/InputField';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {textSize} from '../../../Utils/textSize';
+import {images} from '../../../Utils/ImagePath';
+import {CustomDropdown} from '../../Components/CustomDropdown';
+import {Dropdowndata, GenderList} from '../../Components/Const';
+import {CustomText} from '../../Components/CustomText';
+import {Button, ButtonVariant} from '../../Components/Button';
+import {CustomImage} from '../../Components/CustomImage';
 import ProfilePhotoUploader from '../../Components/ProfilePhotoUploader';
-import { isEmptyArray, useFormik } from 'formik';
-import { initialFormValues, Schemas } from '../../../Adapter/Yup/Schemas';
+import {isEmptyArray, useFormik} from 'formik';
+import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
 import {
   createAccountInformationTypes,
   EditProfileType,
@@ -38,22 +38,25 @@ import {
   parseDateString,
   validateDateOfBirth,
 } from '../../../Utils/utilsMethods';
-import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
-import { useMutation } from '@tanstack/react-query';
-import { END_POINTS } from '../../../Utils/constants';
-import { apiServices } from '../../../Adapter/Axios/axiosService';
-import { colorLog } from '../../../Utils/colorLog';
-import { ErrorMethods } from '../../../Utils/ErrorHandler';
-import { errorTypes, NavigationProp } from '../../../Model/Types/types';
-import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
-import { CustomGoogleAutoComplete } from '../../Components/CustomGoogleAutoComplete';
-import { useFetchUserProfile } from '../../../Utils/apiCommonMethods';
-import { useNavigation } from '@react-navigation/native';
+import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
+import {useMutation} from '@tanstack/react-query';
+import {END_POINTS} from '../../../Utils/constants';
+import {apiServices} from '../../../Adapter/Axios/axiosService';
+import {colorLog} from '../../../Utils/colorLog';
+import {ErrorMethods} from '../../../Utils/ErrorHandler';
+import {errorTypes, NavigationProp} from '../../../Model/Types/types';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {CustomGoogleAutoComplete} from '../../Components/CustomGoogleAutoComplete';
+import {useFetchUserProfile} from '../../../Utils/apiCommonMethods';
+import {useNavigation} from '@react-navigation/native';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 const EditProfile = () => {
-  const { wp, hp } = useResponsive();
+  const {wp, hp} = useResponsive();
   const Colors = useColor();
-  const { getSize } = useSize();
+  const {translate} = useTranslate();
+  const {getSize} = useSize();
   const styles = StyleSheet.create({});
   const navigation = useNavigation<NavigationProp>();
 
@@ -64,9 +67,7 @@ const EditProfile = () => {
   //Redux
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const token = useAppSelector(state => state.AuthSlice.TOKEN);
-  const service = useAppSelector((state) => state.MasterDataSlice.SERVICE)
-
-
+  const service = useAppSelector(state => state.MasterDataSlice.SERVICE);
 
   //initial state update.
   const buildInitialUserInfoValues = (
@@ -91,14 +92,13 @@ const EditProfile = () => {
     profile_picture_url: overrides.profile_picture_url || '',
     country: overrides?.country || '',
     user_description: overrides?.about || '',
-    services: extracId(overrides.services) || []
-
+    services: extracId(overrides.services) || [],
   });
 
   const extracId = (item: any) => {
     if (!Array.isArray(item) || item.length === 0) return [];
     return item.map(x => x.id);
-  }
+  };
 
   //Formik
   const {
@@ -118,17 +118,17 @@ const EditProfile = () => {
       Keyboard.dismiss();
       if (validateDateOfBirth(values.dob)) {
         mutateUserEdit({
-          body: { ...values, dob: formatDateOfBirth(values.dob) },
+          body: {...values, dob: formatDateOfBirth(values.dob)},
           token: token,
         });
       } else {
-        ToastMessage.TOAST_LONG_BOTTOM('Invalid date range');
+        ToastMessage.TOAST_LONG_BOTTOM(translate(lngKey.Invaliddaterange));
       }
     },
   });
 
   //Edit user API.
-  const { mutate: mutateUserEdit, isPending: isPendingUserEdit } = useMutation({
+  const {mutate: mutateUserEdit, isPending: isPendingUserEdit} = useMutation({
     mutationKey: [END_POINTS.PROFILE_EDIT],
     mutationFn: async ({
       body,
@@ -150,7 +150,7 @@ const EditProfile = () => {
   });
 
   //Get user.
-  const { mutate: fetchUserProfile, isPending: isFetchingUser } =
+  const {mutate: fetchUserProfile, isPending: isFetchingUser} =
     useFetchUserProfile(async (userDetails: UserType) => {
       navigation.goBack();
     });
@@ -188,14 +188,12 @@ const EditProfile = () => {
   };
 
   const renderHeader = () => {
-    return <CommonHeader title={'Edit Details'} isBack={true} />;
+    return <CommonHeader title={translate(lngKey.EditDetails)} isBack={true} />;
   };
-
-
 
   const renderInputFields = () => {
     return (
-      <View style={{ width: '90%', marginLeft: wp(5), marginRight: wp(2.5) }}>
+      <View style={{width: '90%', marginLeft: wp(5), marginRight: wp(2.5)}}>
         <ProfilePhotoUploader
           returnUploadedURL={(item: string) => {
             setFieldValue('profile_picture_url', item);
@@ -205,9 +203,9 @@ const EditProfile = () => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter first name'}
+          placeHolder={translate(lngKey.enterFirstName)}
           keyboardType="default"
-          label={'First Name'}
+          label={translate(lngKey.firstName)}
           leftIcon={true}
           leftImage={images.user}
           onBlur={handleBlur('first_name')}
@@ -221,9 +219,9 @@ const EditProfile = () => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter last name'}
+          placeHolder={translate(lngKey.enterLastName)}
           keyboardType="default"
-          label={'Last Name'}
+          label={translate(lngKey.lastName)}
           leftIcon={true}
           leftImage={images.user}
           onBlur={handleBlur('last_name')}
@@ -237,9 +235,9 @@ const EditProfile = () => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter email address'}
+          placeHolder={translate(lngKey.enterEmailAddress)}
           keyboardType="default"
-          label={'Email Address'}
+          label={translate(lngKey.emailAddress)}
           leftIcon={true}
           leftImage={images.email1}
           onBlur={handleBlur('email')}
@@ -251,9 +249,9 @@ const EditProfile = () => {
         />
         <BlankSpace height={hp(2)} />
         <CustomDropdown
-          label={'Gender'}
+          label={translate(lngKey.Gender)}
           data={GenderList}
-          placeholder={'Select gender'}
+          placeholder={translate(lngKey.Selectgender)}
           leftIcon={images.gender}
           values={values.gender}
           onSelect={(item: string) => {
@@ -265,20 +263,20 @@ const EditProfile = () => {
         />
         <BlankSpace height={hp(2)} />
         <CustomText
-          text={'Date of Birth'}
+          text={translate(lngKey.DOB)}
           fontFamily={FontsVariant.FigtreeSemiBold}
           fontSize={textSize.small_4x}
           color={Colors.secondary_003}
         />
         <BlankSpace height={hp(1)} />
-        <View style={{ flexDirection: 'row' }}>
+        <View style={{flexDirection: 'row'}}>
           <InputField
             ref={dayRef}
             maxLength={2}
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
-            placeHolder={'DD'}
+            placeHolder={translate(lngKey.DD)}
             keyboardType="numeric"
             value={values.dob.day?.toString()}
             width={wp(20)}
@@ -297,7 +295,7 @@ const EditProfile = () => {
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
-            placeHolder={'MM'}
+            placeHolder={translate(lngKey.MM)}
             keyboardType="numeric"
             width={wp(20)}
             value={values.dob.month?.toString()}
@@ -316,7 +314,7 @@ const EditProfile = () => {
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
-            placeHolder={'YYYY'}
+            placeHolder={translate(lngKey.YYYY)}
             keyboardType="numeric"
             value={values.dob.year?.toString()}
             onChangeText={text => {
@@ -334,9 +332,9 @@ const EditProfile = () => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter Address'}
+          placeHolder={translate(lngKey.EnterAddress)}
           keyboardType="default"
-          label={'Address'}
+          label={translate(lngKey.Address)}
           leftIcon={true}
           leftImage={images.locationmarker}
           onBlur={handleBlur('street_address')}
@@ -347,7 +345,7 @@ const EditProfile = () => {
         />
         <CustomGoogleAutoComplete
           text={values.street_address}
-          label="Location"
+          label={translate(lngKey.Location)}
           placeData={handelPlaces}
         />
         <BlankSpace height={hp(2)} />
@@ -356,29 +354,33 @@ const EditProfile = () => {
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter bio'}
+          placeHolder={translate(lngKey.Enterbio)}
           keyboardType="default"
-          label={'Description'}
+          label={translate(lngKey.Description)}
           leftIcon={true}
           leftImage={images.inactiveassesment}
           onBlur={handleBlur('user_description')}
           value={values.user_description}
           error={errors.user_description}
-          isEnableError={!!(errors.user_description && touched.user_description)}
+          isEnableError={
+            !!(errors.user_description && touched.user_description)
+          }
           onChangeText={handleChange('user_description')}
-          multiline ={true}
+          multiline={true}
         />
 
-        {isCaregiver(userDetails?.role) && <CustomDropdown
-          dropdownPosition={'top'}
-          label={'Services'}
-          data={service}
-          values={values?.services || []} // Formik current value
-          onSelect={value => setFieldValue('services', value)}
-          placeholder={'Select your service'}
-          leftIcon={images.person}
-          multiSelector
-        />}
+        {isCaregiver(userDetails?.role) && (
+          <CustomDropdown
+            dropdownPosition={'top'}
+            label={translate(lngKey.Services)}
+            data={service}
+            values={values?.services || []} // Formik current value
+            onSelect={value => setFieldValue('services', value)}
+            placeholder={translate(lngKey.Selectyourservice)}
+            leftIcon={images.person}
+            multiSelector
+          />
+        )}
         {/* <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
@@ -417,12 +419,12 @@ const EditProfile = () => {
 
   const renderButton = () => {
     return (
-      <View style={{ paddingHorizontal: wp(5) }}>
+      <View style={{paddingHorizontal: wp(5)}}>
         <Button
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6.9)}
           width={wp(90)}
-          title="Save"
+          title={translate(lngKey.Save)}
           onPress={() => handleSubmit()}
           variant={ButtonVariant.defaultBackground}
           isButtonDisabled={isPendingUserEdit || isFetchingUser}
@@ -436,7 +438,7 @@ const EditProfile = () => {
       {renderHeader()}
       <BlankSpace height={hp(1)} />
       <ScrollView
-        contentContainerStyle={{ paddingBottom: hp(2) }}
+        contentContainerStyle={{paddingBottom: hp(2)}}
         showsVerticalScrollIndicator={false}>
         {renderInputFields()}
         <BlankSpace height={hp(4)} />

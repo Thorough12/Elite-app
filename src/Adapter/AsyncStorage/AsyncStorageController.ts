@@ -4,6 +4,9 @@ export enum PersistanceStorageKey {
   USER_DETAILS = 'Elite@USER_DETAILS_2025',
   TOKEN = 'Elite@TOKEN_2025',
   REMEMBER_ME = 'Elite@REMEMBER_ME_2025',
+  //added this for foregraound notification
+  NOTIFICATION_CACHE_KEY = 'Elite@notification_cache_key',
+  NOTIFICATION_DATA = 'Elite@notification_data',
 }
 
 class PersistanceStorage {

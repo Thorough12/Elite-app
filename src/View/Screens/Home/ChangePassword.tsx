@@ -40,11 +40,14 @@ import {errorTypes} from '../../../Model/Types/types';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
 import {setSessionId} from '../../../Model/Auth/authSlice';
 import {CustomText} from '../../Components/CustomText';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.ChangePassword>;
 const ChangePassword = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
+  const {translate} = useTranslate();
   const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
   const dispatch = useAppDispatch();
   const {getSize} = useSize();
@@ -89,7 +92,9 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
   });
 
   const renderHeader = () => {
-    return <CommonHeader title={'Change Password'} isBack={true} />;
+    return (
+      <CommonHeader title={translate(lngKey.ChangePassword)} isBack={true} />
+    );
   };
 
   const renderInputFields = () => {
@@ -100,9 +105,9 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
-            placeHolder={'Enter old password'}
+            placeHolder={translate(lngKey.Enteroldpassword)}
             keyboardType="default"
-            label={'Old Password'}
+            label={translate(lngKey.OldPassword)}
             leftIcon={true}
             value={values.old_password}
             onChangeText={handleChange('old_password')}
@@ -113,15 +118,15 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
             secureTextEntry={true}
             error={errors.old_password}
           />
-       
+
           <BlankSpace height={hp(2.5)} />
           <InputField
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
-            placeHolder={'Enter new password'}
+            placeHolder={translate(lngKey.Enternewpassword)}
             keyboardType="default"
-            label={'New Password'}
+            label={translate(lngKey.NewPassword)}
             leftIcon={true}
             value={values.new_password}
             onChangeText={handleChange('new_password')}
@@ -132,13 +137,13 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
             secureTextEntry={true}
             error={errors.new_password}
           />
-         
+
           <BlankSpace height={hp(2.5)} />
           <InputField
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
             variant={InputVariant.SECONDARY}
-            placeHolder={'Re-enter password'}
+            placeHolder={translate(lngKey.Reenterpassword)}
             keyboardType="default"
             label={'Confirm Password'}
             leftIcon={true}
@@ -153,7 +158,6 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
             secureTextEntry={true}
             error={errors.confirm_password}
           />
-        
         </View>
       </>
     );
@@ -169,7 +173,7 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
             titleSize={getSize(SizeType.small_4x)}
             height={hp(6.9)}
             width={wp(90)}
-            title={'Save'}
+            title={translate(lngKey.Save)}
             onPress={() => handleSubmit()}
             variant={ButtonVariant.defaultBackground}
           />

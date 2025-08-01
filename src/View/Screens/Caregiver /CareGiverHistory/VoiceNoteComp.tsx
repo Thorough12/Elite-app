@@ -16,6 +16,8 @@ import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
 import { VoiceNote } from '../../../../Types/AppointmentSchedule';
 import AudioRecorderPlayer from 'react-native-audio-recorder-player';
+import { useTranslate } from '../../../../i18n/useTranslate';
+import { lngKey } from '../../../../i18n/lngKey';
 
 
 const audioRecorderPlayer = AudioRecorderPlayer;
@@ -25,6 +27,7 @@ const VoiceNoteComp = () => {
   const { wp, hp } = useResponsive();
   const navigation = useNavigation();
   const Colors = useColor();
+  const {translate}=useTranslate();
 
 
   const appointmentDetails = useAppSelector((state) => state.AppointmentSlice.APPOINTMENT_DETAILS);
@@ -144,7 +147,7 @@ const VoiceNoteComp = () => {
             colors={[Colors.secondary_039, Colors.default_001]}
             style={styles.gradientHeader}>
             <CustomText
-              text="Add Voice Note"
+              text={translate(lngKey.AddVoiceNote)}
               fontSize={textSize.small_5x}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_001}
@@ -185,7 +188,7 @@ const VoiceNoteComp = () => {
 
           {/* <BlankSpace height={hp(4)} /> */}
           <CustomText
-            text={'Tap Here'}
+            text={translate(lngKey.TapHere)}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_2xl}
             color={Colors.secondary_006}
@@ -219,7 +222,7 @@ const VoiceNoteComp = () => {
             alignSelf: 'center',
           }}>
           <CustomText
-            text={'Voice Note listing'}
+            text={translate(lngKey.VoiceNotelisting)}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_4x}
             color={Colors.secondary_001}

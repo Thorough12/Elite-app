@@ -1,4 +1,11 @@
-import {Dimensions, ImageBackground, StatusBar, StyleSheet, Text, View} from 'react-native';
+import {
+  Dimensions,
+  ImageBackground,
+  StatusBar,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import React from 'react';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
@@ -15,15 +22,18 @@ import {CustomText} from '../../Components/CustomText';
 import {textSize} from '../../../Utils/textSize';
 import {FontsVariant} from '../../../Utils/fontsVariant';
 import {Button, ButtonVariant} from '../../Components/Button';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Welcome>;
 const Welcome = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const {getSize} = useSize();
+  const {translate} = useTranslate();
 
-  const splashText = 'Welcome to\nElite';
-  const splashSubText = 'Your Trusted Home Care Companion!';
+  const splashText = lngKey.WelcometoElite;
+  const splashSubText = lngKey.YourTrustedHomeCare;
 
   const styles = StyleSheet.create({});
   return (
@@ -35,7 +45,7 @@ const Welcome = ({navigation}: Props): JSX.Element => {
       />
       <ImageBackground
         source={images.signupbg}
-        imageStyle={{height:Dimensions.get('screen').height, width: '100%'}}>
+        imageStyle={{height: Dimensions.get('screen').height, width: '100%'}}>
         <BlankSpace height={hp(5)} />
         <CustomImage
           source={images.splashLogo}
@@ -89,7 +99,7 @@ const Welcome = ({navigation}: Props): JSX.Element => {
             titleSize={getSize(SizeType.small_4x)}
             height={hp(6.9)}
             width={wp(45)}
-            title={'Sign In'}
+            title={translate(lngKey.SignIn)}
             onPress={() => navigation.navigate(Screens.SignIn)}
             variant={ButtonVariant.grayBackground}
           />
@@ -98,7 +108,7 @@ const Welcome = ({navigation}: Props): JSX.Element => {
             titleSize={getSize(SizeType.small_4x)}
             height={hp(6.9)}
             width={wp(45)}
-            title={'Sign Up'}
+            title={translate(lngKey.signUp)}
             onPress={() => navigation.navigate(Screens.LanguageSelection)}
             variant={ButtonVariant.Transparent}
           />

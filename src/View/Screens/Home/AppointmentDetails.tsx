@@ -7,70 +7,84 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, {useEffect, useState} from 'react';
 import CommonHeader from '../../Components/CommonHeader';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../Model/Color/useColor';
-import { SizeType, useSize } from '../../../Utils/useSize';
-import { BlankSpace } from '../../Components/BlankSpace';
-import { CustomImage } from '../../Components/CustomImage';
-import { images } from '../../../Utils/ImagePath';
-import { CustomText } from '../../Components/CustomText';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { textSize } from '../../../Utils/textSize';
-import { CarePlansdata } from '../../Components/Const';
-import { Button, ButtonVariant } from '../../Components/Button';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../Model/Color/useColor';
+import {SizeType, useSize} from '../../../Utils/useSize';
+import {BlankSpace} from '../../Components/BlankSpace';
+import {CustomImage} from '../../Components/CustomImage';
+import {images} from '../../../Utils/ImagePath';
+import {CustomText} from '../../Components/CustomText';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {textSize} from '../../../Utils/textSize';
+import {CarePlansdata} from '../../Components/Const';
+import {Button, ButtonVariant} from '../../Components/Button';
 import VoiceNoteComp from '../Caregiver /CareGiverHistory/VoiceNoteComp';
 import WrittenNoteComp from '../Caregiver /CareGiverHistory/WrittenNoteComp';
 import CarePlans from '../../Components/Caregiver/CarePlanes';
-import { useNavigation } from '@react-navigation/native';
-import { NavigationProp } from '../../../Types/types';
-import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
-import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
-import { END_POINTS, RESCHEDULE_STATUS } from '../../../Utils/constants';
-import { useMutation } from '@tanstack/react-query';
-import { ScheduleDay, ScheduleDetailsResponse } from '../../../Types/AppointmentSchedule';
-import { apiServices } from '../../../Adapter/Axios/axiosService';
-import { colorLog } from '../../../Utils/colorLog';
-import { setAppointmentDetails } from '../../../Model/Appointment/appointmentSlice';
-import { ErrorMethods } from '../../../Utils/ErrorHandler';
-import { formatDate, formatToAmPm, handleGetLocation } from '../../../Utils/utilsMethods';
+import {useNavigation} from '@react-navigation/native';
+import {NavigationProp} from '../../../Types/types';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {END_POINTS, RESCHEDULE_STATUS} from '../../../Utils/constants';
+import {useMutation} from '@tanstack/react-query';
+import {
+  ScheduleDay,
+  ScheduleDetailsResponse,
+} from '../../../Types/AppointmentSchedule';
+import {apiServices} from '../../../Adapter/Axios/axiosService';
+import {colorLog} from '../../../Utils/colorLog';
+import {setAppointmentDetails} from '../../../Model/Appointment/appointmentSlice';
+import {ErrorMethods} from '../../../Utils/ErrorHandler';
+import {
+  formatDate,
+  formatToAmPm,
+  handleGetLocation,
+} from '../../../Utils/utilsMethods';
 import AppointmentDetailsSkeleton from '../../../Model/Skeleton/AppointmentDetailsSkeleton';
-import { useToClockIn } from '../../../Utils/apiCheckInAndOut';
-import { updateUserDetails } from '../../../Model/Auth/authSlice';
+import {useToClockIn} from '../../../Utils/apiCheckInAndOut';
+import {updateUserDetails} from '../../../Model/Auth/authSlice';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 type VoiceAndNotePropTypes = {
   isShowTab?: boolean;
 };
 
-const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
-  const { wp, hp } = useResponsive();
+const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
+  const {wp, hp} = useResponsive();
   const [selectedTab, setselectedTab] = useState<'Voice Note' | 'Written Note'>(
     'Voice Note',
   );
   const Colors = useColor();
-  const { getSize } = useSize();
+  const {getSize} = useSize();
+  const {translate} = useTranslate();
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
 
-  const appointmentDetails = useAppSelector((state) => state.AppointmentSlice.APPOINTMENT_DETAILS);
-  const appointmentId = useAppSelector((state) => state.AppointmentSlice.APPOINTMENT_ID);
-  const access_token = useAppSelector((state) => state.AuthSlice.access_token);
-  const userDetails = useAppSelector((state) => state.AuthSlice.USER);
+  const appointmentDetails = useAppSelector(
+    state => state.AppointmentSlice.APPOINTMENT_DETAILS,
+  );
+  const appointmentId = useAppSelector(
+    state => state.AppointmentSlice.APPOINTMENT_ID,
+  );
+  const access_token = useAppSelector(state => state.AuthSlice.access_token);
+  const userDetails = useAppSelector(state => state.AuthSlice.USER);
 
-  const { care_plan, schedule } = appointmentDetails
+  const {care_plan, schedule} = appointmentDetails;
 
-  const { doCheckIn, isDoCheckIn } = useToClockIn(access_token);
+  const {doCheckIn, isDoCheckIn} = useToClockIn(access_token);
 
-  const { mutate: fetchUser, isPending } = useMutation({
+  const {mutate: fetchUser, isPending} = useMutation({
     mutationKey: [END_POINTS.APPOINTMENT_DETAILS],
-    mutationFn: async (
-      { appointmentId,
-        token, }: {
-          appointmentId: string,
-          token: string,
-        }
-    ): Promise<ScheduleDetailsResponse> => {
+    mutationFn: async ({
+      appointmentId,
+      token,
+    }: {
+      appointmentId: string;
+      token: string;
+    }): Promise<ScheduleDetailsResponse> => {
       return await apiServices.getCall(
         END_POINTS.APPOINTMENT_DETAILS + appointmentId,
         {},
@@ -81,8 +95,7 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
     },
     onSuccess: (data: ScheduleDetailsResponse) => {
       colorLog.green(data);
-      dispatch(setAppointmentDetails(data.data))
-
+      dispatch(setAppointmentDetails(data.data));
     },
     onError: (error: any) => {
       ErrorMethods.errorHandler(error);
@@ -91,9 +104,9 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
 
   useEffect(() => {
     if (appointmentId) {
-      fetchUser({ appointmentId, token: access_token })
+      fetchUser({appointmentId, token: access_token});
     }
-  }, [appointmentId])
+  }, [appointmentId]);
 
   const styles = StyleSheet.create({
     tabContainer: {
@@ -142,7 +155,7 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
       flexDirection: 'row',
       padding: 15,
       marginHorizontal: 15,
-      marginBottom: 10
+      marginBottom: 10,
     },
     dateRow: {
       flexDirection: 'row',
@@ -151,9 +164,7 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
   });
 
   const renderHeader = () => {
-    return (
-      <CommonHeader title={'Ongoing Details'} isBack />
-    );
+    return <CommonHeader title={translate(lngKey.OngoingDetails)} isBack />;
   };
 
   const renderProfileSection = () => {
@@ -165,7 +176,7 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
           // height: wp(80),
           borderRadius: wp(8),
           alignSelf: 'center',
-          paddingBottom: wp(5)
+          paddingBottom: wp(5),
         }}>
         <View
           style={{
@@ -179,22 +190,24 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
             backgroundColor: Colors.secondary_001,
           }}>
           <CustomImage
-            source={schedule?.client_photo != ''
-              ? { uri: schedule?.client_photo }
-              : images.emptyProfile}
+            source={
+              schedule?.client_photo != ''
+                ? {uri: schedule?.client_photo}
+                : images.emptyProfile
+            }
             resizeMode="cover"
             height={wp(20)}
             width={wp(20)}
-            style={{ borderRadius: wp(20) / 2, }}
+            style={{borderRadius: wp(20) / 2}}
           />
         </View>
-        <View style={{ bottom: hp(2) }}>
+        <View style={{bottom: hp(2)}}>
           <CustomText
             text={schedule?.client_name || ''}
             fontFamily={FontsVariant.FigtreeSemiBold}
             fontSize={textSize.small_4x}
             color={Colors.secondary_006}
-            style={{ textAlign: 'center' }}
+            style={{textAlign: 'center'}}
           />
           <BlankSpace height={hp(0.5)} />
           <CustomText
@@ -202,19 +215,17 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_2x}
             color={Colors.secondary_006}
-            style={{ textAlign: 'center' }}
+            style={{textAlign: 'center'}}
           />
         </View>
-
-
 
         {appointmentDetails?.schedule?.schedule_days?.length > 0 ? (
           <View>
             {schedule.schedule_days.map((day: ScheduleDay, idx: number) => (
               <View key={idx} style={styles.dateTimeContainer}>
-                <View style={{ flex: 1 }}>
+                <View style={{flex: 1}}>
                   <CustomText
-                    text="Start Treatment"
+                    text={translate(lngKey.StartTreatment)}
                     fontSize={textSize.small_2x}
                     fontFamily={FontsVariant.FigtreeMedium}
                     color={Colors.secondary_003}
@@ -266,9 +277,9 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
                     }}
                   />
                 </View>
-                <View style={{ flex: 1 }}>
+                <View style={{flex: 1}}>
                   <CustomText
-                    text="End Treatment"
+                    text={translate(lngKey.EndTreatment)}
                     fontSize={textSize.small_2x}
                     fontFamily={FontsVariant.FigtreeMedium}
                     color={Colors.secondary_003}
@@ -310,9 +321,13 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
             ))}
           </View>
         ) : (
-          <View style={[styles.dateTimeContainer, { justifyContent: 'center', alignItems: 'center' }]}>
+          <View
+            style={[
+              styles.dateTimeContainer,
+              {justifyContent: 'center', alignItems: 'center'},
+            ]}>
             <CustomText
-              text="No schedule available"
+              text={translate(lngKey.Noscheduleavailable)}
               fontSize={textSize.small_4x}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_004}
@@ -326,7 +341,7 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
             marginTop: hp(2),
           }}>
           <CustomText
-            text={'Service Type: '}
+            text={translate(lngKey.ServiceType)}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_4x}
             color={Colors.secondary_006}
@@ -341,18 +356,15 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
         </View>
         <BlankSpace height={hp(1)} />
         <CustomText
-          text={schedule?.client_description
-            || ''
-          }
+          text={schedule?.client_description || ''}
           fontFamily={FontsVariant.FigtreeRegular}
           fontSize={textSize.small_3x}
           color={Colors.secondary_004}
-          style={{ width: wp(85), paddingHorizontal: wp(5) }}
+          style={{width: wp(85), paddingHorizontal: wp(5)}}
         />
       </View>
     );
   };
-
 
   const handleTabPress = (tabName: 'Voice Note' | 'Written Note') => {
     setselectedTab(tabName);
@@ -368,7 +380,7 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
             selectedTab === 'Voice Note' && styles.activeTabButton,
           ]}>
           <CustomText
-            text={'Voice Note'}
+            text={translate(lngKey.VoiceNote)}
             fontSize={textSize.small_3x}
             style={[
               styles.tabText,
@@ -384,7 +396,7 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
             selectedTab === 'Written Note' && styles.activeTabButton,
           ]}>
           <CustomText
-            text={'Written Note'}
+            text={translate(lngKey.WrittenNote)}
             fontSize={textSize.small_3x}
             style={[
               styles.tabText,
@@ -407,83 +419,78 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
     }
   };
 
-
   // Show skeleton while loading
   if (isPending) {
     return <AppointmentDetailsSkeleton />;
   }
 
-
   return (
-    <View style={{ flex: 1, backgroundColor: 'white' }}>
+    <View style={{flex: 1, backgroundColor: 'white'}}>
       {Platform.OS == 'ios' && <BlankSpace height={hp(3)} />}
       {renderHeader()}
 
       <ScrollView
         showsVerticalScrollIndicator={false}
-        style={{ flexGrow: 1 }}
-        contentContainerStyle={{ paddingBottom: hp(5), paddingTop: hp(1) }}
-      >
+        style={{flexGrow: 1}}
+        contentContainerStyle={{paddingBottom: hp(5), paddingTop: hp(1)}}>
         <BlankSpace height={hp(2)} />
         {renderProfileSection()}
         <BlankSpace height={hp(2)} />
-        {schedule?.schedule_careplan?.length > 0 &&
-          <View style={{ width: wp(90), alignSelf: 'center' }}>
+        {schedule?.schedule_careplan?.length > 0 && (
+          <View style={{width: wp(90), alignSelf: 'center'}}>
             <CarePlans disable={false} plans={schedule?.schedule_careplan} />
           </View>
-
-        }
+        )}
         {renderTopTab()}
         <BlankSpace height={hp(2)} />
         {renderContent()}
         <BlankSpace height={hp(2)} />
-        {(appointmentDetails?.schedule?.is_schedule_today && 
-        !userDetails?.attendance?.is_logged_in && 
-        RESCHEDULE_STATUS[1].value === schedule?.residence_status) 
-        && <Button
-          titleSize={getSize(SizeType.small_4x)}
-          height={hp(6.3)}
-          width={'90%'}
-          title={'Clock In'}
-          style={{ alignSelf: 'center' }}
-          variant={ButtonVariant.defaultBackground}
-          onPress={async () => {
+        {appointmentDetails?.schedule?.is_schedule_today &&
+          !userDetails?.attendance?.is_logged_in &&
+          RESCHEDULE_STATUS[1].value === schedule?.residence_status && (
+            <Button
+              titleSize={getSize(SizeType.small_4x)}
+              height={hp(6.3)}
+              width={'90%'}
+              title={'Clock In'}
+              style={{alignSelf: 'center'}}
+              variant={ButtonVariant.defaultBackground}
+              onPress={async () => {
+                const location = await handleGetLocation();
+                if (location) {
+                  console.log('Sending request with location:', location);
 
-            const location = await handleGetLocation();
-            if (location) {
-              console.log('Sending request with location:', location);
+                  const body = {
+                    lat: location.lat,
+                    lon: location.lon,
+                    schedule_id: appointmentDetails?.schedule?.id,
+                  };
 
-              const body = {
-                lat: location.lat,
-                lon: location.lon,
-                schedule_id: appointmentDetails?.schedule?.id
+                  // console.log('body', body);
+                  doCheckIn({body})
+                    .then((res: any) => {
+                      console.log('Response', res);
+                      // dispatch(rejectUpcomingAppointment(appointmentDetails?.schedule?.id));
+                      dispatch(
+                        updateUserDetails({
+                          attendance: {
+                            is_logged_in: true,
+                            checkin_id: res.data?.id,
+                            checkin: res.data?.checkin,
+                            schedule_id: appointmentDetails?.schedule?.id,
+                          },
+                        }),
+                      );
 
-              }
-
-              // console.log('body', body);
-              doCheckIn({ body }).then((res: any) => {
-                console.log("Response", res);
-                // dispatch(rejectUpcomingAppointment(appointmentDetails?.schedule?.id));
-                dispatch(updateUserDetails({
-                  attendance: {
-                    is_logged_in: true,
-                    checkin_id: res.data?.id,
-                    checkin: res.data?.checkin,
-                    schedule_id: appointmentDetails?.schedule?.id
-                  }
-                }))
-
-                navigation.goBack();
-
-
-              }).catch((e) => {
-
-              });
-            }
-          }}
-          isButtonDisabled={isDoCheckIn}
-          isButtonLoading={isDoCheckIn}
-        />}
+                      navigation.goBack();
+                    })
+                    .catch(e => {});
+                }
+              }}
+              isButtonDisabled={isDoCheckIn}
+              isButtonLoading={isDoCheckIn}
+            />
+          )}
       </ScrollView>
     </View>
   );

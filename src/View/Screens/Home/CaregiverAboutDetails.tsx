@@ -1,5 +1,5 @@
-import { BlurView } from '@react-native-community/blur';
-import React, { useEffect } from 'react';
+import {BlurView} from '@react-native-community/blur';
+import React, {useEffect} from 'react';
 import {
   View,
   Text,
@@ -10,63 +10,76 @@ import {
   FlatList,
   TouchableOpacity,
 } from 'react-native';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../Model/Color/useColor';
-import { CustomText } from '../../Components/CustomText';
-import { textSize } from '../../../Utils/textSize';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { CustomImage } from '../../Components/CustomImage';
-import { BlankSpace } from '../../Components/BlankSpace';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../Model/Color/useColor';
+import {CustomText} from '../../Components/CustomText';
+import {textSize} from '../../../Utils/textSize';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {CustomImage} from '../../Components/CustomImage';
+import {BlankSpace} from '../../Components/BlankSpace';
 import CarePlans from '../../Components/Caregiver/CarePlanes';
-import { ColorObject } from '../../../Model/Color/ColorName';
-import { images } from '../../../Utils/ImagePath';
+import {ColorObject} from '../../../Model/Color/ColorName';
+import {images} from '../../../Utils/ImagePath';
 import CategoryHeader from '../../Components/CategoryHeader';
 import Carousel from '../../Components/Carousel';
 import CertificateCard from '../../Components/Caregiver/CertificateCard';
-import { useNavigation } from '@react-navigation/native';
-import { END_POINTS } from '../../../Utils/constants';
-import { useMutation } from '@tanstack/react-query';
-import { apiServices } from '../../../Adapter/Axios/axiosService';
-import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
-import { useDispatch } from 'react-redux';
-import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
-import { ErrorMethods } from '../../../Utils/ErrorHandler';
-import { CaregiverDetailsResponse, Certificate } from '../../../Types/ClientTypes';
-import { colorLog } from '../../../Utils/colorLog';
-import { setTheCaregiverDetails } from '../../../Model/Client/dashboardSlice';
+import {useNavigation} from '@react-navigation/native';
+import {END_POINTS} from '../../../Utils/constants';
+import {useMutation} from '@tanstack/react-query';
+import {apiServices} from '../../../Adapter/Axios/axiosService';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {useDispatch} from 'react-redux';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import {ErrorMethods} from '../../../Utils/ErrorHandler';
+import {
+  CaregiverDetailsResponse,
+  Certificate,
+} from '../../../Types/ClientTypes';
+import {colorLog} from '../../../Utils/colorLog';
+import {setTheCaregiverDetails} from '../../../Model/Client/dashboardSlice';
 import PatientDetailsSkeleton from '../../../Model/Skeleton/PatientDetailsSkeleton';
 import BlurWrapper from '../../../Adapter/Blur/BlurWrapper';
-import { ProfileDetailsListCard } from '../../Components/ProfileDetailsListCard';
-import { capitalizeFirstLetter, getLanguageName } from '../../../Utils/utilsMethods';
-import { Button, ButtonVariant } from '../../Components/Button';
-import { SizeType, useSize } from '../../../Utils/useSize';
-import { NavigationProp } from '../../../Types/CommonTypes';
-import { Screen } from 'react-native-screens';
-import { Screens } from '../../../Adapter/Navigation/screenTypes';
+import {ProfileDetailsListCard} from '../../Components/ProfileDetailsListCard';
+import {
+  capitalizeFirstLetter,
+  getLanguageName,
+} from '../../../Utils/utilsMethods';
+import {Button, ButtonVariant} from '../../Components/Button';
+import {SizeType, useSize} from '../../../Utils/useSize';
+import {NavigationProp} from '../../../Types/CommonTypes';
+import {Screen} from 'react-native-screens';
+import {Screens} from '../../../Adapter/Navigation/screenTypes';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 const CaregiverAboutDetails = () => {
-  const { hp, wp } = useResponsive();
+  const {hp, wp} = useResponsive();
   const navigation = useNavigation<NavigationProp>();
   const Colors = useColor();
+  const {translate} = useTranslate();
   const styles = makeStyles(Colors, hp, wp);
-  const dispatch = useAppDispatch()
-  const { getSize } = useSize();
+  const dispatch = useAppDispatch();
+  const {getSize} = useSize();
 
-  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
-  const caregiverDetails = useAppSelector((state) => state.DashboardSlice.CAREGIVER_DETAILS);
-  const caregiverId = useAppSelector((state) => state.DashboardSlice.CAREGIVER_ID);
+  const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
+  const caregiverDetails = useAppSelector(
+    state => state.DashboardSlice.CAREGIVER_DETAILS,
+  );
+  const caregiverId = useAppSelector(
+    state => state.DashboardSlice.CAREGIVER_ID,
+  );
 
-  const { certificates, profile, user } = caregiverDetails
+  const {certificates, profile, user} = caregiverDetails;
 
-  const { mutate: fetchUser, isPending } = useMutation({
+  const {mutate: fetchUser, isPending} = useMutation({
     mutationKey: [END_POINTS.VIEW_CAREGIVER],
-    mutationFn: async (
-      { caregiverId,
-        token, }: {
-          caregiverId: string,
-          token: string,
-        }
-    ): Promise<CaregiverDetailsResponse> => {
+    mutationFn: async ({
+      caregiverId,
+      token,
+    }: {
+      caregiverId: string;
+      token: string;
+    }): Promise<CaregiverDetailsResponse> => {
       return await apiServices.getCall(
         END_POINTS.VIEW_CAREGIVER + caregiverId,
         {},
@@ -77,48 +90,39 @@ const CaregiverAboutDetails = () => {
     },
     onSuccess: (data: CaregiverDetailsResponse) => {
       colorLog.green(data);
-      dispatch(setTheCaregiverDetails(data.data))
-
+      dispatch(setTheCaregiverDetails(data.data));
     },
     onError: (error: any) => {
       ErrorMethods.errorHandler(error);
     },
   });
 
-
   useEffect(() => {
     if (caregiverId) {
-      fetchUser({ caregiverId, token: access_token });
+      fetchUser({caregiverId, token: access_token});
     }
   }, [caregiverId]);
 
-
-
-
   //Skeleton Loader
   if (isPending) {
-    return (
-      <PatientDetailsSkeleton />
-    );
+    return <PatientDetailsSkeleton />;
   }
-
-
 
   return (
     <ScrollView
       showsHorizontalScrollIndicator={false}
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{ flexGrow: 1 }}>
+      contentContainerStyle={{flexGrow: 1}}>
       <StatusBar
         translucent
         backgroundColor="transparent"
         barStyle="dark-content"
       />
-      <View style={{ height: hp(60), position: 'relative' }}>
+      <View style={{height: hp(60), position: 'relative'}}>
         <Image
           source={
             user?.profile_picture && user?.profile_picture !== ''
-              ? { uri: user?.profile_picture }
+              ? {uri: user?.profile_picture}
               : images.defultPlaceholder
           }
           style={{
@@ -131,7 +135,6 @@ const CaregiverAboutDetails = () => {
         <BlurWrapper
           containerStyle={styles.blurWrapper}
           blurStyle={styles.blurContainer}>
-
           <View
             style={{
               width: '100%',
@@ -181,7 +184,7 @@ const CaregiverAboutDetails = () => {
                       color={Colors.secondary_006}
                     />
                     <CustomText
-                      text={'Experience'}
+                      text={translate(lngKey.Experience)}
                       fontFamily={FontsVariant.FigtreeRegular}
                       fontSize={textSize.small_2x}
                       color={Colors.secondary_004}
@@ -209,7 +212,7 @@ const CaregiverAboutDetails = () => {
                       color={Colors.secondary_006}
                     />
                     <CustomText
-                      text={'Patients'}
+                      text={translate(lngKey.Patients)}
                       fontFamily={FontsVariant.FigtreeRegular}
                       fontSize={textSize.small_2x}
                       color={Colors.secondary_004}
@@ -238,7 +241,7 @@ const CaregiverAboutDetails = () => {
                       color={Colors.secondary_006}
                     />
                     <CustomText
-                      text={'Reviews'}
+                      text={translate(lngKey.Reviews)}
                       fontFamily={FontsVariant.FigtreeRegular}
                       fontSize={textSize.small_2x}
                       color={Colors.secondary_004}
@@ -250,14 +253,13 @@ const CaregiverAboutDetails = () => {
           </View>
         </BlurWrapper>
 
-        <View style={{
-          position: 'absolute',
-          top: hp(6), // adjust for status bar
-          left: wp(4),
-          zIndex: 10, // ensures it's above the image
-        }}>
-
-
+        <View
+          style={{
+            position: 'absolute',
+            top: hp(6), // adjust for status bar
+            left: wp(4),
+            zIndex: 10, // ensures it's above the image
+          }}>
           <TouchableOpacity
             onPress={() => navigation.goBack()}
             style={{
@@ -267,7 +269,6 @@ const CaregiverAboutDetails = () => {
               alignItems: 'center',
               justifyContent: 'center',
               backgroundColor: 'white',
-
             }}>
             <CustomImage
               source={require('../../../Assets/Images/backarrow.png')}
@@ -275,12 +276,11 @@ const CaregiverAboutDetails = () => {
               width={wp(5)}
               resizeMode="contain"
               onPress={() => navigation.goBack()}
-              style={{ alignSelf: 'center' }}
+              style={{alignSelf: 'center'}}
             />
           </TouchableOpacity>
 
-          <View style={{ paddingTop: hp(5) }}>
-
+          <View style={{paddingTop: hp(5)}}>
             <View
               style={{
                 // marginLeft: wp(9),
@@ -320,27 +320,29 @@ const CaregiverAboutDetails = () => {
               color={Colors.secondary_006}
             />
             <BlankSpace height={hp(1)} />
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: wp(2) }}>
-              {profile?.services?.map((service: { name: string }, index: number) => (
-                <View
-                  key={index}
-                  style={{
-                    backgroundColor: Colors.secondary_026,
-                    borderWidth: wp(0.4),
-                    borderColor: Colors.secondary_027,
-                    borderRadius: wp(5),
-                    paddingHorizontal: wp(4),
-                    paddingVertical: hp(0.8),
-                    marginBottom: hp(1),
-                  }}>
-                  <CustomText
-                    text={service?.name || ''}
-                    fontSize={textSize.small_3x}
-                    fontFamily={FontsVariant.FigtreeRegular}
-                    color={Colors.secondary_006}
-                  />
-                </View>
-              ))}
+            <View style={{flexDirection: 'row', flexWrap: 'wrap', gap: wp(2)}}>
+              {profile?.services?.map(
+                (service: {name: string}, index: number) => (
+                  <View
+                    key={index}
+                    style={{
+                      backgroundColor: Colors.secondary_026,
+                      borderWidth: wp(0.4),
+                      borderColor: Colors.secondary_027,
+                      borderRadius: wp(5),
+                      paddingHorizontal: wp(4),
+                      paddingVertical: hp(0.8),
+                      marginBottom: hp(1),
+                    }}>
+                    <CustomText
+                      text={service?.name || ''}
+                      fontSize={textSize.small_3x}
+                      fontFamily={FontsVariant.FigtreeRegular}
+                      color={Colors.secondary_006}
+                    />
+                  </View>
+                ),
+              )}
               {(!profile?.services || profile?.services?.length === 0) && (
                 <View
                   style={{
@@ -352,7 +354,7 @@ const CaregiverAboutDetails = () => {
                     paddingVertical: hp(0.8),
                   }}>
                   <CustomText
-                    text="No services available"
+                    text={translate(lngKey.Noservicesavailable)}
                     fontSize={textSize.small_3x}
                     fontFamily={FontsVariant.FigtreeRegular}
                     color={Colors.secondary_006}
@@ -373,9 +375,9 @@ const CaregiverAboutDetails = () => {
           marginTop: -hp(3),
           overflow: 'hidden',
         }}>
-        <View style={{ padding: 20 }}>
+        <View style={{padding: 20}}>
           <CustomText
-            text="About"
+            text={translate(lngKey.About)}
             fontSize={textSize.small_5x}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_006}
@@ -390,60 +392,70 @@ const CaregiverAboutDetails = () => {
           <BlankSpace height={hp(2)} />
           <View style={styles.infoBox}>
             <ProfileDetailsListCard
-              heading={'Gender'}
+              heading={translate(lngKey.Gender)}
               details={capitalizeFirstLetter(user?.gender) ?? ''}
             />
             <ProfileDetailsListCard
-              heading={'Date of Birth'}
+              heading={translate(lngKey.DOB)}
               details={profile?.date_of_birth ?? ''}
             />
             <ProfileDetailsListCard
-              heading={'Location'}
-              details={user ? `${user.address ?? ""}, ${user.city ?? ""}, ${user.country ?? ""}` : ""}
-
+              heading={translate(lngKey.Location)}
+              details={
+                user
+                  ? `${user.address ?? ''}, ${user.city ?? ''}, ${
+                      user.country ?? ''
+                    }`
+                  : ''
+              }
             />
-            {user?.language !== null && user?.language !== "" && <ProfileDetailsListCard
-              heading={'Language'}
-              details={getLanguageName(user?.language)}
-            />}
+            {user?.language !== null && user?.language !== '' && (
+              <ProfileDetailsListCard
+                heading={translate(lngKey.Language)}
+                details={getLanguageName(user?.language)}
+              />
+            )}
           </View>
           <BlankSpace height={hp(2)} />
           {/* <CarePlans disable /> */}
-          {certificates?.length > 0 && <CategoryHeader
-            headText={'Certifications & Qualifications'}
-            hideViewAllBtn
-            renderComponent={
-              <Carousel
-                data={certificates ?? []}
-                renderItem={({ item }: { item: Certificate }) => (
-                  <CertificateCard cardWidth={wp(37)} item={item} />
-                )}
-                itemWidth={wp(37)}
-              />
-            }
-          />}
+          {certificates?.length > 0 && (
+            <CategoryHeader
+              headText={translate(lngKey.CertificationsQualifications)}
+              hideViewAllBtn
+              renderComponent={
+                <Carousel
+                  data={certificates ?? []}
+                  renderItem={({item}: {item: Certificate}) => (
+                    <CertificateCard cardWidth={wp(37)} item={item} />
+                  )}
+                  itemWidth={wp(37)}
+                />
+              }
+            />
+          )}
           <BlankSpace height={hp(2)} />
 
           <Button
             titleSize={getSize(SizeType.small_4x)}
             height={hp(6.3)}
             width={'100%'}
-            title={'Chat'}
+            title={translate(lngKey.Chat)}
             variant={ButtonVariant.defaultBackground}
-            onPress={() => (navigation as any).navigate(Screens.ChatScreen, {
-              roomId: '',
-              otherUserId: user.id,
-              otherUser: {
-                id: user.id,
-                name: user.full_name,
-                profilePhoto: user.profile_picture,
-              }
-            })}
+            onPress={() =>
+              (navigation as any).navigate(Screens.ChatScreen, {
+                roomId: '',
+                otherUserId: user.id,
+                otherUser: {
+                  id: user.id,
+                  name: user.full_name,
+                  profilePhoto: user.profile_picture,
+                },
+              })
+            }
             isButtonDisabled={false}
             isButtonLoading={false}
           />
           <BlankSpace height={hp(2)} />
-
         </View>
       </View>
     </ScrollView>

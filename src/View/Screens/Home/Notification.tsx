@@ -1,36 +1,37 @@
-import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import React, { useState } from 'react';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../Model/Color/useColor';
-import { useSize } from '../../../Utils/useSize';
+import {Platform, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
+import React, {useState} from 'react';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../Model/Color/useColor';
+import {useSize} from '../../../Utils/useSize';
 import Defaultbackground from '../../Components/Defaultbackground';
 import CommonHeader from '../../Components/CommonHeader';
-import { CustomText } from '../../Components/CustomText';
-import { textSize } from '../../../Utils/textSize';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { BlankSpace } from '../../Components/BlankSpace';
+import {CustomText} from '../../Components/CustomText';
+import {textSize} from '../../../Utils/textSize';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {BlankSpace} from '../../Components/BlankSpace';
 import ComplianceForm from '../Caregiver /Notification/ComplianceForm';
-import { useSafeArea } from '../../../Adapter/SafeAreaView/useSafeArea';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import {useSafeArea} from '../../../Adapter/SafeAreaView/useSafeArea';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import General from '../Caregiver /Notification/General';
 import JobPost from '../Caregiver /Notification/JobPost';
-import { isCaregiver } from '../../../Utils/utilsMethods';
-import { UserType } from '../../../Types/AuthTypes';
-import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import {isCaregiver} from '../../../Utils/utilsMethods';
+import {UserType} from '../../../Types/AuthTypes';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 const Notification = () => {
-  const { wp, hp } = useResponsive();
+  const {wp, hp} = useResponsive();
   const Colors = useColor();
-  const { getSize } = useSize();
+  const {translate} = useTranslate();
+  const {getSize} = useSize();
   const [selectedTab, setselectedTab] = useState<
     'General' | 'Complaince Form' | 'Job Post'
   >('General');
 
-
-  const { hasNotch } = useSafeArea();
+  const {hasNotch} = useSafeArea();
   const insets = useSafeAreaInsets();
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
-
 
   const styles = StyleSheet.create({
     tabContainer: {
@@ -73,7 +74,7 @@ const Notification = () => {
     },
     contentContainer: {
       paddingHorizontal: wp(5),
-      flex:1
+      flex: 1,
       //   marginTop: hp(5),
     },
   });
@@ -87,7 +88,7 @@ const Notification = () => {
   const renderHeader = () => {
     return (
       <>
-        <CommonHeader title={'Notification'} isBack={true} />
+        <CommonHeader title={translate(lngKey.Notification)} isBack={true} />
       </>
     );
   };
@@ -118,31 +119,32 @@ const Notification = () => {
             selectedTab === 'Complaince Form' && styles.activeTabButton,
           ]}>
           <CustomText
-            text={'Complaince Form'}
+            text={translate(lngKey.ComplainceForm)}
             fontSize={textSize.small_3x}
             style={[
               styles.tabText,
               selectedTab === 'Complaince Form' && styles.activeTabText,
             ]}
           />
-          
         </TouchableOpacity>
 
-       { isCaregiver(userDetails?.role) && <TouchableOpacity
-          onPress={() => handleTabPress('Job Post')}
-          style={[
-            styles.tabButton,
-            selectedTab === 'Job Post' && styles.activeTabButton,
-          ]}>
-          <CustomText
-            text={'Job Post'}
-            fontSize={textSize.small_3x}
+        {isCaregiver(userDetails?.role) && (
+          <TouchableOpacity
+            onPress={() => handleTabPress('Job Post')}
             style={[
-              styles.tabText,
-              selectedTab === 'Job Post' && styles.activeTabText,
-            ]}
-          />
-        </TouchableOpacity>} 
+              styles.tabButton,
+              selectedTab === 'Job Post' && styles.activeTabButton,
+            ]}>
+            <CustomText
+              text={translate(lngKey.JobPost  )}
+              fontSize={textSize.small_3x}
+              style={[
+                styles.tabText,
+                selectedTab === 'Job Post' && styles.activeTabText,
+              ]}
+            />
+          </TouchableOpacity>
+        )}
       </View>
     );
   };
@@ -161,7 +163,12 @@ const Notification = () => {
   };
 
   return (
-    <View style={{ flex: 1, paddingTop: hasNotch() ? insets.top / 2 : 0, backgroundColor: 'white' }}>
+    <View
+      style={{
+        flex: 1,
+        paddingTop: hasNotch() ? insets.top / 2 : 0,
+        backgroundColor: 'white',
+      }}>
       {renderHeader()}
       {renderTopTab()}
       <BlankSpace height={hp(1.5)} />

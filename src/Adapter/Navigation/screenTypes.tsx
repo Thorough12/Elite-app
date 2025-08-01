@@ -48,8 +48,7 @@ export enum Screens {
   UpcomingShiftScreen = 'UpcomingShiftScreen',
   CaregiverEmergencyScreen = 'CaregiverEmergencyScreen',
   EvvDetailsScreen = 'EvvDetailsScreen',
-  // ----------------------Assesment---------------
-  CareGiverAssesment = 'CareGiverAssesment',
+
 
   // -----------Notification-----------------
   CareGiverNotification = 'CareGiverNotification',
@@ -121,8 +120,6 @@ export type ScreenParamList = {
   [Screens.UpcomingShiftScreen]: undefined;
   [Screens.CaregiverEmergencyScreen]: undefined;
   [Screens.EvvDetailsScreen]: undefined;
-  // ---------------Assesment-------------
-  [Screens.CareGiverAssesment]: undefined;
 
   // ------Notification------------
 
