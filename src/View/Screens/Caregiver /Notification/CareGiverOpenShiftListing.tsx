@@ -6,17 +6,20 @@ import {useSize} from '../../../../Utils/useSize';
 import CareGiverOpenShiftComp from '../../../Components/CareGiverOpenShiftComp';
 import CommonHeader from '../../../Components/CommonHeader';
 import {BlankSpace} from '../../../Components/BlankSpace';
+import {useTranslate} from '../../../../i18n/useTranslate';
+import {lngKey} from '../../../../i18n/lngKey';
 
 const CareGiverOpenShiftListing = () => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
+  const {translate} = useTranslate();
   const {getSize} = useSize();
   const styles = StyleSheet.create({});
 
   const renderHeader = () => {
     return (
       <>
-        <CommonHeader title={'Open Shift'} isBack={true} />
+        <CommonHeader title={translate(lngKey.OpenShift)} isBack={true} />
       </>
     );
   };

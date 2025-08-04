@@ -1,17 +1,17 @@
-import { ScrollView, StyleSheet, Text, View, Image } from 'react-native';
-import React, { useCallback, useEffect, useState } from 'react';
+import {ScrollView, StyleSheet, Text, View, Image} from 'react-native';
+import React, {useCallback, useEffect, useState} from 'react';
 
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
-import { useResponsive } from '../../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../../Model/Color/useColor';
-import { SizeType, useSize } from '../../../../Utils/useSize';
-import { CustomText } from '../../../Components/CustomText';
-import { FontsVariant } from '../../../../Utils/fontsVariant';
-import { textSize } from '../../../../Utils/textSize';
-import { BlankSpace } from '../../../Components/BlankSpace';
-import { Button, ButtonVariant } from '../../../Components/Button';
-import { CustomImage } from '../../../Components/CustomImage';
-import { images } from '../../../../Utils/ImagePath';
+import {useResponsive} from '../../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../../Model/Color/useColor';
+import {SizeType, useSize} from '../../../../Utils/useSize';
+import {CustomText} from '../../../Components/CustomText';
+import {FontsVariant} from '../../../../Utils/fontsVariant';
+import {textSize} from '../../../../Utils/textSize';
+import {BlankSpace} from '../../../Components/BlankSpace';
+import {Button, ButtonVariant} from '../../../Components/Button';
+import {CustomImage} from '../../../Components/CustomImage';
+import {images} from '../../../../Utils/ImagePath';
 import SignatureModal from '../../../Components/SignatureModal';
 import CalendarView from '../../../Components/CalenderView';
 import Checkbox from '../../../Components/Checkbox';
@@ -30,36 +30,39 @@ import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 import { setTheFormDetails } from '../../../../Model/Notification/notificationSlice';
 import ComplianceFormSkeleton from '../../../../Model/Skeleton/ComplianceFormSkeleton';
+import {useTranslate} from '../../../../i18n/useTranslate';
+import {lngKey} from '../../../../i18n/lngKey';
 
 const ComplianceForm = () => {
-  const { wp, hp } = useResponsive();
+  const {wp, hp} = useResponsive();
 
   const Colors = useColor();
-  const { getSize } = useSize();
+  const {translate} = useTranslate();
+  const {getSize} = useSize();
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
 
   const token = useAppSelector(state => state.AuthSlice.TOKEN);
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
-  const complianceFormResp: ComplainceFormResp = useAppSelector(state => state.NotificationSlice.COMPLIANCE_FORM_LIST);
-  const { form_submission, pagination } = complianceFormResp;
-  const { fetchComplainsList, isFetchingComplainsList, currentPage } = useComplainsListGet(token, userDetails?.id);
+  const complianceFormResp: ComplainceFormResp = useAppSelector(
+    state => state.NotificationSlice.COMPLIANCE_FORM_LIST,
+  );
+  const {form_submission, pagination} = complianceFormResp;
+  const {fetchComplainsList, isFetchingComplainsList, currentPage} =
+    useComplainsListGet(token, userDetails?.id);
 
   const [isRefreshing, setIsRefreshing] = React.useState(false);
 
-
   // Initial fetch on mount
   React.useEffect(() => {
-    fetchComplainsList({ page: 1, limit: 10 });
-
+    fetchComplainsList({page: 1, limit: 10});
   }, []);
 
   // Set isFirstLoad to false after first fetch completes
 
-
   const handleRefresh = () => {
     setIsRefreshing(true);
-    fetchComplainsList({ page: 1, limit: 10 });
+    fetchComplainsList({page: 1, limit: 10});
   };
 
   React.useEffect(() => {
@@ -71,12 +74,12 @@ const ComplianceForm = () => {
   const handleLoadMore = () => {
     if (isFetchingComplainsList) return;
     if (currentPage && currentPage < pagination.total_pages) {
-      fetchComplainsList({ page: currentPage + 1, limit: 10 });
+      fetchComplainsList({page: currentPage + 1, limit: 10});
     }
   };
 
   // Card renderer for each item
-  const renderHomeHealthService = ({ item }: { item: any }) => {
+  const renderHomeHealthService = ({item}: {item: any}) => {
     return (
       <View
         style={{
@@ -89,11 +92,11 @@ const ComplianceForm = () => {
           marginBottom: hp(2),
         }}>
         <CustomText
-          text={item?.form_title || 'Home health services of care'}
+          text={item?.form_title || translate(lngKey.Homehealthservicesofcare)}
           fontFamily={FontsVariant.FigtreeSemiBold}
           fontSize={textSize.small_5x}
           color={Colors.secondary_006}
-          style={{ marginTop: hp(1.5), paddingHorizontal: wp(5) }}
+          style={{marginTop: hp(1.5), paddingHorizontal: wp(5)}}
         />
         <BlankSpace height={hp(2)} />
         <View
@@ -111,14 +114,14 @@ const ComplianceForm = () => {
               flexDirection: 'row',
             }}>
             <CustomText
-              text={'Contact: '}
+              text={translate(lngKey.Contact)}
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_4x}
               color={Colors.secondary_003}
             />
             <BlankSpace width={wp(2)} />
             <CustomText
-              text={item?.contact || 'N/A'}
+              text={item?.contact || translate(lngKey.NA)}
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_4x}
               color={Colors.secondary_003}
@@ -132,7 +135,7 @@ const ComplianceForm = () => {
               flexDirection: 'row',
             }}>
             <CustomText
-              text={'Address: '}
+              text={translate(lngKey.Address)}
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_4x}
               color={Colors.secondary_003}
@@ -143,7 +146,7 @@ const ComplianceForm = () => {
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_4x}
               color={Colors.secondary_003}
-              style={{ width: '80%' }}
+              style={{width: '80%'}}
             />
           </View>
           <View
@@ -153,7 +156,7 @@ const ComplianceForm = () => {
               flexDirection: 'row',
             }}>
             <CustomText
-              text={'Accept Agrement: '}
+              text={translate(lngKey.AcceptAgrement)}
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_4x}
               color={Colors.secondary_003}
@@ -168,15 +171,15 @@ const ComplianceForm = () => {
           </View>
         </View>
         <BlankSpace height={hp(1.5)} />
-        <View style={{ alignSelf: 'center' }}>
+        <View style={{alignSelf: 'center'}}>
           <Button
             titleSize={getSize(SizeType.small_4x)}
             height={hp(5.5)}
             width={wp(85)}
-            title={'View'}
+            title={translate(lngKey.View)}
             onPress={() => {
-              dispatch(setTheFormDetails(item))
-              navigation.navigate(Screens.ComplianceFormDetails)
+              dispatch(setTheFormDetails(item));
+              navigation.navigate(Screens.ComplianceFormDetails);
             }}
             variant={ButtonVariant.defaultBackground}
             isButtonDisabled={false}
