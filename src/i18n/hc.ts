@@ -259,5 +259,7 @@ export const hc = {
     MedicalTrainingModules: 'Modil fòmasyon medikal',
     Topics: 'Tèm',
     Searching: 'Ap chèche…',
+    ChangeLanguage:'Chanje lang',
+    Dashboard:'Tablo de bord'
   },
 };

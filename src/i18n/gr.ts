@@ -260,5 +260,7 @@ export const gr = {
     MedicalTrainingModules: 'Medizinische Trainingsmodule',
     Topics: 'Themen',
     Searching: 'Suche…',
+    ChangeLanguage:'Sprache ändern',
+    Dashboard:'Armaturenbrett'
   },
 };

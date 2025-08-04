@@ -259,5 +259,7 @@ export const rs = {
     MedicalTrainingModules: 'Модули медицинского обучения',
     Topics: 'Темы',
     Searching: 'Поиск…',
+    ChangeLanguage: 'Изменить язык',
+    Dashboard:'Панель управления'
   },
 };

@@ -16,12 +16,9 @@ import {useColor} from '../../Model/Color/useColor';
 
 import {FontsVariant} from '../../Utils/fontsVariant';
 import Dashboard from '../../View/Screens/Home/Dashboard';
-import History from '../../View/Screens/Home/History';
 import Emergency from '../../View/Screens/Home/Emergency';
 import Settings from '../../View/Screens/Home/Settings';
-import Assesment from '../../View/Screens/Home/Assesment';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import { useTranslation } from 'react-i18next';
 
 const Bottom = createBottomTabNavigator();
 
@@ -29,7 +26,8 @@ const Bottom = createBottomTabNavigator();
 const CustomTabBar = ({state, descriptors, navigation}: any) => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
-
+  const {t} = useTranslation();
+  
   return (
     <View
       style={[
@@ -101,7 +99,7 @@ const CustomTabBar = ({state, descriptors, navigation}: any) => {
                   color: isFocused ? Colors.default_001 : Colors.secondary_004,
                 },
               ]}>
-              {label}
+              {t(label)}
             </Text>
           </TouchableOpacity>
         );

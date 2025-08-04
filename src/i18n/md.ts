@@ -259,5 +259,7 @@ export const md = {
     MedicalTrainingModules: '医学培训模块',
     Topics: '主题',
     Searching: '搜索中…',
+    ChangeLanguage:'更改语言',
+    Dashboard:'仪表板'
   },
 };

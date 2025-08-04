@@ -1,39 +1,46 @@
-import {ScrollView, StatusBar, StyleSheet, Text, View} from 'react-native';
-import React, {useState} from 'react';
+import { ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
 import Background from '../../Components/Background';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {CustomText} from '../../Components/CustomText';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { CustomText } from '../../Components/CustomText';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
 import LanguageSelectComp from '../../Components/LanguageSelectComp';
-import {Button, ButtonVariant} from '../../Components/Button';
-import {LanguageType} from '../../../Model/Types/types';
-import {lngKey} from '../../../i18n/lngKey';
-import {useTranslation} from 'react-i18next';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
-import {setLanguage, AuthSlice} from '../../../Model/Auth/authSlice';
-import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import { Button, ButtonVariant } from '../../Components/Button';
+import { errorTypes, LanguageType } from '../../../Types/types';
+import { lngKey } from '../../../i18n/lngKey';
+import { useTranslation } from 'react-i18next';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import { setLanguage, AuthSlice, setUser } from '../../../Model/Auth/authSlice';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import {
   AsyncStorageController,
   PersistanceStorageKey,
 } from '../../../Adapter/AsyncStorage/AsyncStorageController';
 import CommonHeader from '../../Components/CommonHeader';
+import i18n from '../../../i18n/config';
+import { useMutation } from '@tanstack/react-query';
+import { END_POINTS } from '../../../Utils/constants';
+import { apiServices } from '../../../Adapter/Axios/axiosService';
+import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
+import { ErrorMethods } from '../../../Utils/ErrorHandler';
+import { colorLog } from '../../../Utils/colorLog';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.LanguageSelection>;
-const LanguageSelection = ({navigation}: Props): JSX.Element => {
-  const {translate, changeLanguage} = useTranslate();
-  const {wp, hp} = useResponsive();
+const LanguageSelection = ({ navigation }: Props): JSX.Element => {
+  const { translate, changeLanguage } = useTranslate();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   const styles = StyleSheet.create({});
   const dispatch = useAppDispatch();
 
@@ -41,19 +48,66 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
     state => state.AuthSlice.LANGUAGE,
   );
   const token = useAppSelector(state => state.AuthSlice.TOKEN);
+  const userDetails = useAppSelector(state => state.AuthSlice.USER);
 
   const setSelectedLanguage = async (item: LanguageType) => {
+
+    console.log('select language', item)
     const lng = {
       language: item.language,
       value: item.value,
     };
-    await AsyncStorageController.SET_DATA(PersistanceStorageKey.LANGUAGE, lng);
+    // await AsyncStorageController.SET_DATA(PersistanceStorageKey.LANGUAGE, lng);
     dispatch(setLanguage(lng));
+    // i18n.changeLanguage(lng.value)
+    console.log('change language to', lng.value)
+
   };
+
+
+
+  const {
+    mutateAsync: mutedLanguageChange, // this returns a Promise
+    isPending: isPendingLanguageChange,
+  } = useMutation({
+    mutationKey: [END_POINTS.CHANGE_LANGUAGE],
+    mutationFn: async ({
+      body,
+
+    }: {
+      body: { language: string };
+
+    }): Promise<any> => {
+      return await apiServices.patchCall(
+        END_POINTS.CHANGE_LANGUAGE, body,
+        {},
+        {
+          Authorization: `Bearer ${token}`,
+        }
+      );
+    },
+    onSuccess: async (data: any) => {
+      colorLog.green(data?.data);
+      ToastMessage.TOAST_LONG_BOTTOM('Change language');
+
+      await AsyncStorageController.SET_DATA(PersistanceStorageKey.LANGUAGE, language);
+      i18n.changeLanguage(language.value);
+      dispatch(setUser({...userDetails,language:language.value}));
+      navigation.goBack();
+
+    },
+    onError: (error: errorTypes) => {
+      ErrorMethods.errorHandler(error);
+      console.error('Schedule accept or reject failed', error);
+
+    },
+  });
+
+
   const renderTitle = () => {
     return (
       <>
-        <View style={{paddingHorizontal: wp(5)}}>
+        <View style={{ paddingHorizontal: wp(5) }}>
           <CustomText
             text={translate(lngKey.selectLanguage)}
             fontFamily={FontsVariant.FigtreeBold}
@@ -75,14 +129,19 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
 
   const renderButton = () => {
     return (
-      <View style={{paddingHorizontal: wp(5)}}>
+      <View style={{ paddingHorizontal: wp(5) }}>
         <Button
           isButtonDisabled={language.value == '' && language.language == ''}
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6.9)}
           width={wp(90)}
           title={translate(lngKey.Continue)}
-          onPress={() => navigation.replace(Screens.SignUp)}
+          onPress={async () => {
+            await AsyncStorageController.SET_DATA(PersistanceStorageKey.LANGUAGE, language);
+            i18n.changeLanguage(language.value)
+            navigation.replace(Screens.SignUp)
+          }
+          }
           variant={ButtonVariant.defaultBackground}
         />
       </View>
@@ -91,14 +150,14 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
 
   const renderButtonForChange = () => {
     return (
-      <View style={{paddingHorizontal: wp(5)}}>
+      <View style={{ paddingHorizontal: wp(5) }}>
         <Button
           isButtonDisabled={language.value == '' && language.language == ''}
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6.9)}
           width={wp(90)}
           title={translate(lngKey.saveChange)}
-          onPress={() =>{navigation.goBack()}}
+          onPress={() => mutedLanguageChange({ body: { language: language.value } })}
           variant={ButtonVariant.defaultBackground}
         />
       </View>
@@ -111,9 +170,9 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
         backgroundColor={Colors.secondary_001}
         barStyle="dark-content"
       />
-      {token != '' && <CommonHeader title={'Change language'} isBack={true} />}
+      {token != '' && <CommonHeader title={translate(lngKey.ChangeLanguage)} isBack={true} />}
       <BlankSpace height={hp(4)} />
-      <ScrollView style={{flex: 1}} showsVerticalScrollIndicator={false}>
+      <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
         {token == '' && renderTitle()}
         <LanguageSelectComp
           onPress={(item: LanguageType) => setSelectedLanguage(item)}

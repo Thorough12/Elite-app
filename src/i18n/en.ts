@@ -253,5 +253,7 @@ export const en = {
     MedicalTrainingModules: 'Medical Training Modules',
     Topics: 'Topics',
     Searching: 'Searching...',
+    ChangeLanguage:'Change language',
+    Dashboard:'Dashboard'
   },
 };

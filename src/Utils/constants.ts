@@ -88,7 +88,10 @@ export const END_POINTS = {
 
   // for job list
   JOB_LIST: '/agency/job-list',
-  JOB_APPLY: '/agency/job-apply'
+  JOB_APPLY: '/agency/job-apply',
+
+  //Change language
+  CHANGE_LANGUAGE:'/profile/change-language'
 };
 
 

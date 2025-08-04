@@ -107,6 +107,7 @@ export const CustomGoogleAutoComplete: React.FC<Props> = ({
                 padding: 10,
                 borderBottomWidth: 1,
                 borderColor: '#eee',
+                color:'gray'
               }}
             >
               {item.placePrediction.text.text}

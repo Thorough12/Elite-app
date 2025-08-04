@@ -1,5 +1,6 @@
 
-import { LanguageType } from '../../Model/Types/types';
+
+import { LanguageType } from '../../Types/types';
 import {images} from '../../Utils/ImagePath';
 
 

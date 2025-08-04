@@ -96,7 +96,6 @@ const SignUp = ({navigation}: Props): JSX.Element => {
     },
   });
 
-  console.log('errors', errors);
 
   const renderTitle = () => {
     return (

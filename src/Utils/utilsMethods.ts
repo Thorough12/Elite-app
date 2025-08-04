@@ -2,11 +2,11 @@ import {
   AsyncStorageController,
   PersistanceStorageKey,
 } from '../Adapter/AsyncStorage/AsyncStorageController';
-import {store} from '../Adapter/Redux/Store/Store';
-import {AuthSlice} from '../Model/Auth/authSlice';
-import {SetTokenType} from '../Types/AuthTypes';
-import {AddressComponent, ExtractedAddress, GeocodeResponse, GeocodeResult, GeolocationErrorCode, LanguageType, LocationData, LocationErrorCode, LocationResponse, PermissionResult} from '../Types/types';
-import {LanguageSelectionData} from '../View/Components/Const';
+import { store } from '../Adapter/Redux/Store/Store';
+import { AuthSlice } from '../Model/Auth/authSlice';
+import { SetTokenType } from '../Types/AuthTypes';
+import { AddressComponent, ExtractedAddress, GeocodeResponse, GeocodeResult, GeolocationErrorCode, LanguageType, LocationData, LocationErrorCode, LocationResponse, PermissionResult } from '../Types/types';
+import { LanguageSelectionData } from '../View/Components/Const';
 import moment from 'moment';
 import { ScheduleDaysMap } from '../Types/Schedule';
 import { ScheduleDay } from '../Types/AppointmentSchedule';
@@ -18,6 +18,7 @@ import { END_POINTS, google_key } from './constants';
 import Geolocation from '@react-native-community/geolocation';
 import { checkMultiple, PERMISSIONS, requestMultiple } from 'react-native-permissions';
 import { ToastMessage } from '../Adapter/Alert/ToastMessage';
+import i18n from '../i18n/config';
 
 // Function to check if the year is a leap year
 const isLeapYear = (year: number) => {
@@ -53,7 +54,7 @@ export const validateDateOfBirth = (dob: {
   month: number | null;
   year: number | null;
 }) => {
-  const {day, month, year} = dob;
+  const { day, month, year } = dob;
 
   // Check if day, month, or year is null or invalid
   if (day === null || month === null || year === null) {
@@ -98,7 +99,7 @@ export const formatDateOfBirth = (dob: {
   month: number | null;
   year: number | null;
 }) => {
-  const {day, month, year} = dob;
+  const { day, month, year } = dob;
 
   // Check for null values and provide default value if needed
   const dayStr = day !== null ? day.toString().padStart(2, '0') : '00';
@@ -110,8 +111,8 @@ export const formatDateOfBirth = (dob: {
 
 export const parseDateString = (
   dateString?: string,
-): {day: string; month: string; year: string} => {
-  if (!dateString) return {day: '00', month: '00', year: '0000'};
+): { day: string; month: string; year: string } => {
+  if (!dateString) return { day: '00', month: '00', year: '0000' };
 
   const [yearStr, monthStr, dayStr] = dateString.split('-');
 
@@ -136,7 +137,7 @@ export const setTokenLocalStorage = async (data: SetTokenType) => {
 
 export const isCaregiver = (role: string): boolean => role === 'Caregiver';
 
-export const setTheUserLanguage = (value: string) => {
+export const setTheUserLanguage = async (value: string) => {
   const details = LanguageSelectionData.find(lang => lang.value === value) || {
     language: 'English',
     value: 'en',
@@ -146,13 +147,14 @@ export const setTheUserLanguage = (value: string) => {
     language: details.language,
     value: details.value,
   };
-  
+  await AsyncStorageController.SET_DATA(PersistanceStorageKey.LANGUAGE, setDetails);
+  i18n.changeLanguage(setDetails.value);
   store.dispatch(AuthSlice.actions.setLanguage(setDetails));
 };
 
-export const returnTheLanguage  = (value:string) =>{
-   const details = LanguageSelectionData.find(lang => lang.value === value);
-   return details?.language || ''
+export const returnTheLanguage = (value: string) => {
+  const details = LanguageSelectionData.find(lang => lang.value === value);
+  return details?.language || ''
 }
 
 
@@ -166,8 +168,8 @@ export const formatToAmPm = (timeString: string): string => {
 
 
 export const convertToScheduleDaysMap = (schedules: ScheduleDay[]): ScheduleDaysMap => {
-  if(!schedules) return {};
-  if(schedules.length === 0) return {};
+  if (!schedules) return {};
+  if (schedules.length === 0) return {};
   const result: ScheduleDaysMap = {};
 
   schedules.forEach(({ day, start_time, end_time }) => {
@@ -232,7 +234,7 @@ export const getLanguageName = (languageCode: string): string => {
 
 
 export const getAndSetFcmToken = async (accessToken?: string) => {
-  console.log('callling the get FCM method ',accessToken)
+  console.log('callling the get FCM method ', accessToken)
   try {
     const messaging = getMessaging();
     // get permission, I'm using notify for local notifications
@@ -271,7 +273,7 @@ export const getAndSetFcmToken = async (accessToken?: string) => {
 
 export const CapitalTheFastLetter = (text: string | boolean): string => {
   if (!text) return "";
-  
+
   if (typeof text === 'boolean') {
     const str = text.toString();
     return str.charAt(0).toUpperCase() + str.slice(1);
@@ -438,13 +440,13 @@ const extractAddressFromComponents = (components: any[]) => {
     if (types.includes('sublocality_level_1')) address.sublocality = component.long_name;
 
   }
-  
+
   street_address = [address.sublocality, address.locality].filter(Boolean).join(', ');
 
   return { street_address, city, state, zipcode, country };
 };
 
-export function convertToFancyDate(input:string) {
+export function convertToFancyDate(input: string) {
   const parsedDate = moment(input, "YYYY-MM-DD");
   if (!parsedDate.isValid()) {
     return null;
@@ -452,7 +454,7 @@ export function convertToFancyDate(input:string) {
   return parsedDate.format("Do MMM, YYYY");
 }
 
-export function getAgeFromDOB(dob:string) {
+export function getAgeFromDOB(dob: string) {
   const birthDate = moment(dob, "YYYY-MM-DD");
   if (!birthDate.isValid()) {
     return null;
@@ -465,12 +467,12 @@ export function getAgeFromDOB(dob:string) {
 // Main location handler function
 export const handleGetLocation = async (): Promise<LocationData | null> => {
   const permission: PermissionResult = await grantLocationPermission();
-  
+
   if (permission === true) {
     console.log('permission', permission);
     const result: LocationResponse = await getLocationAddress();
     console.log('result', result);
-    
+
     if (result.success) {
       console.log('Location fetched:', result, result.location);
       return result.location;
@@ -481,14 +483,14 @@ export const handleGetLocation = async (): Promise<LocationData | null> => {
   } else if (permission === 'blocked') {
     ToastMessage.TOAST_LONG_BOTTOM('Please enable location services from app settings.');
   }
-  
+
   return null;
 };
 
 // Helper function to handle location errors with user-friendly messages
 const handleLocationError = (errorCode: LocationErrorCode, message: string): void => {
   const userMessage: string = getLocationErrorMessage(errorCode);
-  
+
   console.error('Location Error:', message);
   ToastMessage.TOAST_LONG_BOTTOM(userMessage);
 };
@@ -503,7 +505,7 @@ export const getLocationErrorMessage = (errorCode: LocationErrorCode): string =>
     API_ERROR: 'Unable to retrieve location details. Please try again later.',
     UNKNOWN_ERROR: 'Unable to access your location. Please ensure location services are enabled and try again.'
   };
-  
+
   return errorMessages[errorCode] || errorMessages.UNKNOWN_ERROR;
 };
 
@@ -520,7 +522,7 @@ export const getLocationAddress = async (): Promise<LocationResponse> => {
           .then((resJson: GeocodeResponse) => {
             if (resJson?.status === 'OK' && resJson.results[0]) {
               const result: GeocodeResult = resJson.results[0];
-              const { street_address, city, state, zipcode, country }: ExtractedAddress = 
+              const { street_address, city, state, zipcode, country }: ExtractedAddress =
                 extractAddressFromComponents(result.address_components);
 
               resolve({
@@ -555,7 +557,7 @@ export const getLocationAddress = async (): Promise<LocationResponse> => {
       (error: any) => {
         // Map geolocation error codes to our custom error codes
         let errorCode: LocationErrorCode = 'UNKNOWN_ERROR';
-        
+
         switch (error.code) {
           case GeolocationErrorCode.PERMISSION_DENIED:
             errorCode = 'PERMISSION_DENIED';
@@ -569,7 +571,7 @@ export const getLocationAddress = async (): Promise<LocationResponse> => {
           default:
             errorCode = 'UNKNOWN_ERROR';
         }
-        
+
         resolve({
           success: false,
           error_code: errorCode,

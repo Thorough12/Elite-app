@@ -259,5 +259,7 @@ export const tg = {
     MedicalTrainingModules: 'Mga Module ng Medical Training',
     Topics: 'Mga Paksa',
     Searching: 'Naghahanap…',
+    ChangeLanguage: 'Palitan ang wika',
+    Dashboard:'Dashboard'
   },
 };

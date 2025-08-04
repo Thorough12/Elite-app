@@ -70,8 +70,9 @@ const Splash = ({navigation}: Props): JSX.Element => {
         PersistanceStorageKey.LANGUAGE,
       );
       if (getLanguage) {
+        console.log('set language.................',getLanguage)
         dispatch(setLanguage(getLanguage));
-        //i18n.changeLanguage('en')
+        i18n.changeLanguage(getLanguage.value)
       }
       const tokens: SetTokenType = await AsyncStorageController.GET_DATA(
         PersistanceStorageKey.TOKEN,
@@ -94,7 +95,7 @@ const Splash = ({navigation}: Props): JSX.Element => {
           }, 1000);
         }
       } else {
-        AsyncStorageController.CLEAR_ALL();
+        // AsyncStorageController.CLEAR_ALL();
         setTimeout(() => {
           navigation.replace(Screens.Welcome);
         }, 1000);

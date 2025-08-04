@@ -259,5 +259,7 @@ export const pr = {
     MedicalTrainingModules: 'Módulos de treinamento médico',
     Topics: 'Tópicos',
     Searching: 'Pesquisando…',
+    ChangeLanguage: 'Mudar idioma',
+    Dashboard:'Painel'
   },
 };

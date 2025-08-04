@@ -260,5 +260,7 @@ export const pl = {
     MedicalTrainingModules: 'Moduły szkoleniowe medyczne',
     Topics: 'Tematy',
     Searching: 'Wyszukiwanie…',
+    ChangeLanguage: 'Zmień język',
+    Dashboard:'Pulpit nawigacyjny'
   },
 };

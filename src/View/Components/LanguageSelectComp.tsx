@@ -18,7 +18,7 @@ import {CustomImage} from './CustomImage';
 import {CustomText} from './CustomText';
 import {textSize} from '../../Utils/textSize';
 import {FontsVariant} from '../../Utils/fontsVariant';
-import {LanguageType} from '../../Model/Types/types';
+import {LanguageType} from '../../Types/types';
 import {useAppSelector} from '../../Adapter/Redux/Store/useAppSelector';
 
 interface LanguageSelectCompProps {

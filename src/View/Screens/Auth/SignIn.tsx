@@ -47,7 +47,7 @@ import {
   setToken,
   setUser,
 } from '../../../Model/Auth/authSlice';
-import {errorTypes} from '../../../Model/Types/types';
+import {errorTypes} from '../../../Types/types';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
 import {END_POINTS} from '../../../Utils/constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';

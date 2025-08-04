@@ -249,5 +249,7 @@ export const cn = {
     MedicalTrainingModules: '醫療訓練模組',
     Topics: '主題',
     Searching: '搜尋中...',
+    ChangeLanguage:'更改語言',
+    Dashboard:'儀表板'
   },
 };
