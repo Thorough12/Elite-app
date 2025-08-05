@@ -1,4 +1,3 @@
-
 // german ----------
 
 export const gr = {
@@ -90,11 +89,29 @@ export const gr = {
     Upcomming: 'Bevorstehend',
     Completed: 'Abgeschlossen',
     Recent: 'Aktuell',
+    Careplans: 'Pflegepläne',
+    hello: 'Hallo,',
+    Waiting: 'Warten',
+    Hospitalized: 'Hospitalisiert',
+    Home: 'Startseite',
+    Reject: 'Ablehnen',
+    Search: 'Suchen...',
+    Reschedule: 'Neu planen',
     Assesments: 'Beurteilungen',
     FallRiskAssessment: 'Sturzrisikobewertung',
     years: 'Jahre',
+    ViewDetails: 'Details anzeigen',
+    Support1: 'Support',
+    ChangePassword1: 'Passwort\nändern',
+    LanguagenSetting: 'Sprachein\nstellungen',
+    History: 'Verlauf',
+    EVV: 'Elektronische Besuchsverifizierung',
+    Training: 'Schulung',
+    Assessment: 'Bewertung',
     Experience: 'Erfahrung',
     Patients: 'Patienten',
+    ForCaregiver: 'Für die Pflegekraft',
+    Patient: 'Patient',
     Reviews: 'Bewertungen',
     Noservicesavailable: 'Keine Services verfügbar',
     Gender: 'Geschlecht',
@@ -260,7 +277,7 @@ export const gr = {
     MedicalTrainingModules: 'Medizinische Trainingsmodule',
     Topics: 'Themen',
     Searching: 'Suche…',
-    ChangeLanguage:'Sprache ändern',
-    Dashboard:'Armaturenbrett'
+    ChangeLanguage: 'Sprache ändern',
+    Dashboard: 'Armaturenbrett',
   },
 };

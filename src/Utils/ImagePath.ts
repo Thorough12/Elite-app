@@ -5,6 +5,7 @@ export const images = {
   clap: require('../Assets/Images/clap.png') as ImageRequireSource,
   microphone: require('../Assets/Images/microphone.png') as ImageRequireSource,
   gender: require('../Assets/Images/gender.png') as ImageRequireSource,
+  ukflag: require('../Assets/Images/ukflag.png') as ImageRequireSource,
   languageselect:
     require('../Assets/Images/languageselect.png') as ImageRequireSource,
   bell: require('../Assets/Images/bell.png') as ImageRequireSource,

@@ -6,18 +6,20 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { useState } from 'react';
-import { useResponsive } from '../../Controller/Styles/useResponsive';
-import { useColor } from '../../Model/Color/useColor';
-import { CustomText } from './CustomText';
-import { textSize } from '../../Utils/textSize';
-import { FontsVariant } from '../../Utils/fontsVariant';
-import { CustomImage } from './CustomImage';
-import { images } from '../../Utils/ImagePath';
-import { useNavigation } from '@react-navigation/native';
-import { BlankSpace } from './BlankSpace';
-import { UserType } from '../../Types/AuthTypes';
-import { useAppSelector } from '../../Adapter/Redux/Store/useAppSelector';
+import React, {useState} from 'react';
+import {useResponsive} from '../../Controller/Styles/useResponsive';
+import {useColor} from '../../Model/Color/useColor';
+import {CustomText} from './CustomText';
+import {textSize} from '../../Utils/textSize';
+import {FontsVariant} from '../../Utils/fontsVariant';
+import {CustomImage} from './CustomImage';
+import {images} from '../../Utils/ImagePath';
+import {useNavigation} from '@react-navigation/native';
+import {BlankSpace} from './BlankSpace';
+import {UserType} from '../../Types/AuthTypes';
+import {useAppSelector} from '../../Adapter/Redux/Store/useAppSelector';
+import {useTranslate} from '../../i18n/useTranslate';
+import { lngKey } from '../../i18n/lngKey';
 
 type CommonHeaderPropType = {
   userName: string;
@@ -39,16 +41,19 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
   image,
   hideChatIcon = false,
 }) => {
-  const { hp, wp } = useResponsive();
+  const {hp, wp} = useResponsive();
   const Colors = useColor();
   const [searchText, setSearchText] = useState('');
   const navigation = useNavigation();
+  const {translate} = useTranslate();
 
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
-  const newNotification: boolean = useAppSelector(state => state.NotificationSlice.NEW_NOTIFICATION);
+  const newNotification: boolean = useAppSelector(
+    state => state.NotificationSlice.NEW_NOTIFICATION,
+  );
 
   return (
-    <View style={{ paddingTop: hp(4), width: wp(90) }}>
+    <View style={{paddingTop: hp(4), width: wp(90)}}>
       {/* Top Section */}
       <View
         style={{
@@ -59,35 +64,36 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
         {/* Greeting Text */}
         <View>
           <CustomText
-            text="Hello,"
+            text={translate(lngKey.hello)}
             fontSize={textSize.small_5x}
             fontFamily={FontsVariant.FigtreeMedium}
-            style={{ color: Colors.secondary_006 }}
+            style={{color: Colors.secondary_006}}
           />
           <CustomText
             text={userName}
             fontSize={textSize.medium_3x}
             fontFamily={FontsVariant.FigtreeExtraBold}
-            style={{ color: Colors.default_001 }}
+            style={{color: Colors.default_001}}
           />
         </View>
 
         {/* Icons and Profile Image */}
 
-        <View style={{
-          flexDirection: 'row', alignItems: 'center',
-          backgroundColor: 'white',
-          borderRadius: wp(7),
-          height: wp(14),
-          paddingLeft: wp(4),
-          justifyContent: 'space-between',
-        }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            backgroundColor: 'white',
+            borderRadius: wp(7),
+            height: wp(14),
+            paddingLeft: wp(4),
+            justifyContent: 'space-between',
+          }}>
           <View
             style={{
               flexDirection: 'row',
               alignItems: 'center',
               gap: wp(4),
-
             }}>
             {/* Chat Icon */}
 
@@ -126,29 +132,29 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                   resizeMode="contain"
                 />
                 {/* Purple dot */}
-                {newNotification && <View
-                  style={{
-                    position: 'absolute',
-                    top: -1,
-                    right: 2,
-                    height: wp(2.8),
-                    width: wp(2.8),
-                    borderRadius: wp(2.8) / 2,
-                    backgroundColor: Colors.default_001,
-                    borderWidth: 0.5,
-                    borderColor: 'white'
-                  }}
-                />}
+                {newNotification && (
+                  <View
+                    style={{
+                      position: 'absolute',
+                      top: -1,
+                      right: 2,
+                      height: wp(2.8),
+                      width: wp(2.8),
+                      borderRadius: wp(2.8) / 2,
+                      backgroundColor: Colors.default_001,
+                      borderWidth: 0.5,
+                      borderColor: 'white',
+                    }}
+                  />
+                )}
               </View>
             </TouchableOpacity>
 
-            <TouchableOpacity
-
-              onPress={onIconPress}>
+            <TouchableOpacity onPress={onIconPress}>
               <CustomImage
                 source={
                   userDetails?.profile_picture_url != ''
-                    ? { uri: userDetails?.profile_picture_url }
+                    ? {uri: userDetails?.profile_picture_url}
                     : images.emptyProfile
                 }
                 resizeMode="cover"
@@ -161,10 +167,7 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                 }}
               />
             </TouchableOpacity>
-
-
           </View>
-
         </View>
       </View>
 
@@ -185,7 +188,7 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
           }}>
           <Image
             source={images.search}
-            style={{ width: 20, height: 20, marginRight: 10 }}
+            style={{width: 20, height: 20, marginRight: 10}}
           />
           <TextInput
             style={{
@@ -195,7 +198,7 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
               fontWeight: '500',
               fontFamily: FontsVariant.FigtreeMedium,
             }}
-            placeholder="Search"
+            placeholder={translate(lngKey.Search)}
             placeholderTextColor="#7C7C7C"
             value={searchText}
             onChangeText={setSearchText}

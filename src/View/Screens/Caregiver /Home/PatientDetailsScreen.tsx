@@ -510,8 +510,8 @@ const PatientDetails = () => {
                 title={
                   RESCHEDULE_STATUS[0].value ===
                   appointmentDetails?.schedule?.residence_status
-                    ? RESCHEDULE_STATUS[1].label
-                    : RESCHEDULE_STATUS[0].label
+                    ? translate(lngKey[RESCHEDULE_STATUS[1].label])
+                    : translate(lngKey[RESCHEDULE_STATUS[0].label])
                 }
                 variant={ButtonVariant.defaultBackground}
                 onPress={() =>

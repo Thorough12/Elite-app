@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, {useState} from 'react';
 import {
   View,
   FlatList,
@@ -7,87 +7,87 @@ import {
   Dimensions,
 } from 'react-native';
 
-import { textSize } from '../../../Utils/textSize';
-import { CustomText } from '../CustomText';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { useColor } from '../../../Model/Color/useColor';
+import {textSize} from '../../../Utils/textSize';
+import {CustomText} from '../CustomText';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {useColor} from '../../../Model/Color/useColor';
 import RoundCheckBox from '../RoundCheckBox';
-import { BlankSpace } from '../BlankSpace';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { ColorObject } from '../../../Model/Color/ColorName';
-import { CarePlan } from '../../../Types/CommonTypes';
-import { getCarePlanSchedule } from '../../../Utils/utilsMethods';
-import { useMutation } from '@tanstack/react-query';
-import { END_POINTS } from '../../../Utils/constants';
-import { apiServices } from '../../../Adapter/Axios/axiosService';
-import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
-import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
-import { ErrorMethods } from '../../../Utils/ErrorHandler';
-import { errorTypes } from '../../../Types/types';
-import { updateCarePlanCompletion } from '../../../Model/Appointment/appointmentSlice';
-import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import {BlankSpace} from '../BlankSpace';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {ColorObject} from '../../../Model/Color/ColorName';
+import {CarePlan} from '../../../Types/CommonTypes';
+import {getCarePlanSchedule} from '../../../Utils/utilsMethods';
+import {useMutation} from '@tanstack/react-query';
+import {END_POINTS} from '../../../Utils/constants';
+import {apiServices} from '../../../Adapter/Axios/axiosService';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
+import {ErrorMethods} from '../../../Utils/ErrorHandler';
+import {errorTypes} from '../../../Types/types';
+import {updateCarePlanCompletion} from '../../../Model/Appointment/appointmentSlice';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import {useTranslate} from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
 
 const data = [
-  { id: 1, title: 'Bathing & Grooming', day: 'Monday & Friday' },
-  { id: 2, title: 'Light Housekeeping', day: 'Monday & Friday' },
-  { id: 3, title: 'Dressing', day: 'Monday & Friday' },
-  { id: 4, title: 'Ambulatory Assistance', day: 'Monday & Friday' },
-  { id: 5, title: 'Transfer', day: 'Daily' },
-  { id: 6, title: 'Meal Prep', day: 'Monday & Friday' },
-  { id: 7, title: 'Bathing & Grooming', day: 'Monday & Friday' },
+  {id: 1, title: 'Bathing & Grooming', day: 'Monday & Friday'},
+  {id: 2, title: 'Light Housekeeping', day: 'Monday & Friday'},
+  {id: 3, title: 'Dressing', day: 'Monday & Friday'},
+  {id: 4, title: 'Ambulatory Assistance', day: 'Monday & Friday'},
+  {id: 5, title: 'Transfer', day: 'Daily'},
+  {id: 6, title: 'Meal Prep', day: 'Monday & Friday'},
+  {id: 7, title: 'Bathing & Grooming', day: 'Monday & Friday'},
 ];
 
-const CarePlans = ({ disable = false, plans }: { disable?: boolean, plans?: CarePlan[] }) => {
+const CarePlans = ({
+  disable = false,
+  plans,
+}: {
+  disable?: boolean;
+  plans?: CarePlan[];
+}) => {
   const Colors = useColor();
-  const { wp, hp } = useResponsive();
+  const {translate} = useTranslate();
+  const {wp, hp} = useResponsive();
   const styles = makeStyleSheet(Colors, wp, hp);
   const dispatch = useAppDispatch();
 
-  const accessToken = useAppSelector((state) => state.AuthSlice.TOKEN);
+  const accessToken = useAppSelector(state => state.AuthSlice.TOKEN);
 
   const [loading, setLoading] = useState(false);
-  
 
   const {
     mutateAsync: mutedCarePlanAPI, // this returns a Promise
     isPending: isAcceptingOrRejecting,
   } = useMutation({
     mutationKey: [END_POINTS.MAKE_COMPLETE_CAREPLAN],
-    mutationFn: async ({
-      carePlanId,
-
-    }: {
-      carePlanId: string;
-
-    }): Promise<any> => {
+    mutationFn: async ({carePlanId}: {carePlanId: string}): Promise<any> => {
       return await apiServices.patchCall(
         `${END_POINTS.MAKE_COMPLETE_CAREPLAN}${carePlanId}`,
         {},
         {
           Authorization: `Bearer ${accessToken}`,
-        }
+        },
       );
     },
     onSuccess: (data: any) => {
       // colorLog.green(data?.data);
       ToastMessage.TOAST_LONG_BOTTOM('Complete careplan');
-      dispatch(updateCarePlanCompletion({ carePlanId: data?.data?.id }));
+      dispatch(updateCarePlanCompletion({carePlanId: data?.data?.id}));
       setLoading(false);
-
     },
     onError: (error: errorTypes) => {
       ErrorMethods.errorHandler(error);
       console.error('Schedule accept or reject failed', error);
-      setLoading(false)
+      setLoading(false);
     },
   });
-
 
   return (
     <View style={styles.cardWrapper}>
       <View style={styles.cardHeader}>
         <CustomText
-          text="Care plans"
+          text={translate(lngKey.Careplans)}
           fontSize={textSize.small_5x}
           fontFamily={FontsVariant.FigtreeMedium}
           color={Colors.secondary_001}
@@ -100,22 +100,21 @@ const CarePlans = ({ disable = false, plans }: { disable?: boolean, plans?: Care
           keyExtractor={item => item.id.toString()}
           numColumns={2}
           showsVerticalScrollIndicator={false}
-          renderItem={({ item }: { item: CarePlan }) => (
+          renderItem={({item}: {item: CarePlan}) => (
             <TouchableOpacity
               disabled={disable || loading || item?.is_completed}
               style={styles.cardItem}
               onPress={() => {
                 setLoading(true);
-                mutedCarePlanAPI({ carePlanId: item?.id })
-              }}
-            >
+                mutedCarePlanAPI({carePlanId: item?.id});
+              }}>
               {!disable && (
                 <RoundCheckBox
                   disabled={disable || loading || item?.is_completed}
                   selected={item?.is_completed}
                   onPress={() => {
                     setLoading(true);
-                    mutedCarePlanAPI({ carePlanId: item?.id })
+                    mutedCarePlanAPI({carePlanId: item?.id});
                   }}
                   style={styles.checkBox}
                 />

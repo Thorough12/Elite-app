@@ -30,7 +30,7 @@ const Support = ({navigation}: Props): JSX.Element => {
   const styles = StyleSheet.create({});
 
   const renderHeader = () => {
-    return <CommonHeader title={translate(lngKey.Support)} isBack={true} />;
+    return <CommonHeader title={translate(lngKey.Support1)} isBack={true} />;
   };
   const renderTitle = () => {
     return (

@@ -102,7 +102,7 @@ export const RESCHEDULE_STATUS = [
 
 export const USER_TYPE = [
   { label: 'Patient', value: 'client' },
-  { label: 'For Caregiver', value: 'caregiver' },
+  { label: 'ForCaregiver', value: 'caregiver' },
 ];
 
 export const ScheduleStatus = {
@@ -114,5 +114,7 @@ export const ScheduleStatus = {
   FINISHED: "Finished",
   MISSED: "Missed"
 }
+
+
 
 

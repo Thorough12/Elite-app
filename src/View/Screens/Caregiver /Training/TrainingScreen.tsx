@@ -227,7 +227,7 @@ const TrainingScreen = () => {
                 fontWeight: '500',
                 fontFamily: FontsVariant.FigtreeMedium,
               }}
-              placeholder="Search..."
+              placeholder={translate(lngKey.Search)}
               placeholderTextColor={Colors.secondary_004}
               value={searchText}
               // cursorColor={Colors.secondary_001}

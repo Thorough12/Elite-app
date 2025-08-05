@@ -1,20 +1,26 @@
 import React from 'react';
-import { View, StyleSheet, Image, TouchableOpacity } from 'react-native';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../Model/Color/useColor';
-import { CustomText } from '../CustomText';
-import { textSize } from '../../../Utils/textSize';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { SizeType, useSize } from '../../../Utils/useSize';
-import { Button, ButtonVariant } from '../Button';
-import { ColorObject } from '../../../Model/Color/ColorName';
-import { BlankSpace } from '../BlankSpace';
+import {View, StyleSheet, Image, TouchableOpacity} from 'react-native';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../Model/Color/useColor';
+import {CustomText} from '../CustomText';
+import {textSize} from '../../../Utils/textSize';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {SizeType, useSize} from '../../../Utils/useSize';
+import {Button, ButtonVariant} from '../Button';
+import {ColorObject} from '../../../Model/Color/ColorName';
+import {BlankSpace} from '../BlankSpace';
 import LinearGradient from 'react-native-linear-gradient';
-import { useNavigation } from '@react-navigation/native';
-import { NavigationProp } from '../../../Types/CommonTypes';
-import { Screens } from '../../../Adapter/Navigation/screenTypes';
-import { CourseDetails, OngoingCourseDetails, Course } from '../../../Types/TrainingType';
-import { CustomImage } from '../CustomImage';
+import {useNavigation} from '@react-navigation/native';
+import {NavigationProp} from '../../../Types/CommonTypes';
+import {Screens} from '../../../Adapter/Navigation/screenTypes';
+import {
+  CourseDetails,
+  OngoingCourseDetails,
+  Course,
+} from '../../../Types/TrainingType';
+import {CustomImage} from '../CustomImage';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 const TrainingCard = ({
   itemWidth,
@@ -25,10 +31,11 @@ const TrainingCard = ({
   hideProgressBar?: boolean;
   item: CourseDetails | OngoingCourseDetails | Course;
 }) => {
-  const { hp, wp } = useResponsive();
+  const {hp, wp} = useResponsive();
   const Colors = useColor();
-  const { getSize } = useSize();
+  const {getSize} = useSize();
   const cardWidth = itemWidth ?? wp(78);
+  const {translate} = useTranslate();
   const styles = makeStyles(Colors, hp, wp, cardWidth);
   const navigation = useNavigation<NavigationProp>();
 
@@ -41,23 +48,25 @@ const TrainingCard = ({
   };
 
   const courseData = getCourseData();
-  // 
+  //
   return (
-    <View style={[styles.card, { shadowColor: Colors.secondary_001 }]}>
+    <View style={[styles.card, {shadowColor: Colors.secondary_001}]}>
       <CustomImage
-        source={courseData?.banner_url ? { uri: courseData?.banner_url } : require('../../../Assets/Images/training_image.png')} // Replace with your actual image
-        style={
-          {
-            borderTopLeftRadius: 15,
-            borderTopRightRadius: 15,
-            zIndex: 999,
-            borderRadius: 30,
-          } 
-        }
-        resizeMode="cover" 
+        source={
+          courseData?.banner_url
+            ? {uri: courseData?.banner_url}
+            : require('../../../Assets/Images/training_image.png')
+        } // Replace with your actual image
+        style={{
+          borderTopLeftRadius: 15,
+          borderTopRightRadius: 15,
+          zIndex: 999,
+          borderRadius: 30,
+        }}
+        resizeMode="cover"
         width={cardWidth}
-        height={hp(20)}      
-        />
+        height={hp(20)}
+      />
 
       <View style={styles.content}>
         <BlankSpace height={hp(2)} />
@@ -73,9 +82,13 @@ const TrainingCard = ({
             titleSize={getSize(SizeType.small_4x)}
             height={hp(3.6)}
             width={wp(20)}
-            title={'View'}
+            title={translate(lngKey.View)}
             isButtonDisabled={false}
-            onPress={() => navigation.navigate(Screens.TrainingDetailsScreen, { courseId: courseData?.course_id })}
+            onPress={() =>
+              navigation.navigate(Screens.TrainingDetailsScreen, {
+                courseId: courseData?.course_id,
+              })
+            }
             variant={ButtonVariant.defaultBackground}
           />
         </View>
@@ -94,27 +107,35 @@ const TrainingCard = ({
             <View
               style={[
                 styles.progressTrack,
-                { backgroundColor: 'rgba(224, 212, 243, 0.9)' },
+                {backgroundColor: 'rgba(224, 212, 243, 0.9)'},
               ]}>
               <LinearGradient
                 style={[
                   styles.progressFill,
                   {
-                    width: `${('total_videos' in item && 'watched_videos' in item && item?.total_videos > 0)
-                      ? Math.round((item?.watched_videos / item?.total_videos) * 100)
-                      : 0}%`
-                  }
+                    width: `${
+                      'total_videos' in item &&
+                      'watched_videos' in item &&
+                      item?.total_videos > 0
+                        ? Math.round(
+                            (item?.watched_videos / item?.total_videos) * 100,
+                          )
+                        : 0
+                    }%`,
+                  },
                 ]}
                 colors={[Colors.secondary_031, Colors.secondary_032]}
               />
             </View>
             <BlankSpace height={hp(1)} />
             <CustomText
-              text={`Completed ${('watched_videos' in item ? item?.watched_videos : 0)} modules of ${('total_videos' in item ? item?.total_videos : 0)}`}
+              text={`Completed ${
+                'watched_videos' in item ? item?.watched_videos : 0
+              } modules of ${'total_videos' in item ? item?.total_videos : 0}`}
               fontSize={textSize.small_2xl}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_004}
-              style={{ alignSelf: 'center' }}
+              style={{alignSelf: 'center'}}
             />
           </View>
         )}
@@ -141,7 +162,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any, cardWidth: number) =>
       borderBottomLeftRadius: 30,
       borderBottomRightRadius: 30,
       backgroundColor: 'white',
-      shadowOffset: { width: 0, height: 2 },
+      shadowOffset: {width: 0, height: 2},
       shadowOpacity: 0.1,
       shadowRadius: 5,
       elevation: 5,

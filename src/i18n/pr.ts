@@ -1,4 +1,3 @@
-
 // portuguse
 export const pr = {
   translation: {
@@ -94,6 +93,13 @@ export const pr = {
     years: 'anos',
     Experience: 'Experiência',
     Patients: 'Pacientes',
+    ForCaregiver: 'Para o cuidador',
+    Support1: 'Suporte',
+    ChangePassword1: 'Alterar\nSenha',
+    LanguagenSetting: 'Configuração\nde idioma',
+    History: 'Histórico',
+    Assessment: 'Avaliação',
+    Patient: 'Paciente',
     Reviews: 'Avaliações',
     Noservicesavailable: 'Nenhum serviço disponível',
     Gender: 'Gênero',
@@ -101,6 +107,17 @@ export const pr = {
     Language: 'Idioma',
     CertificationsQualifications: 'Certificações & Qualificações',
     Chat: 'Chat',
+    Careplans: 'Planos de cuidados',
+    hello: 'Olá,',
+    Hospitalized: 'Hospitalizado',
+    Home: 'Início',
+    Reject: 'Rejeitar',
+    Reschedule: 'Reagendar',
+    Search: 'Pesquisar...',
+    Waiting: 'Aguardando',
+    EVV: 'Verificação Eletrônica de Visitas',
+    Training: 'Treinamento',
+    ViewDetails: 'Ver detalhes',
     Caregiverlisting: 'Lista de cuidadores',
     AllServices: 'Todos os serviços',
     ChangePassword: 'Alterar senha',
@@ -189,8 +206,7 @@ export const pr = {
     Entertitle: 'Digite o título',
     Pleaseaddthetitle: 'Por favor adicione o título',
     Help: 'Ajuda',
-    Yournewpasswordmust:
-      'Sua nova senha deve ser diferente da anterior.',
+    Yournewpasswordmust: 'Sua nova senha deve ser diferente da anterior.',
     WriteaNote: 'Escrever uma nota',
     Writeyournotes: 'Escreva suas notas',
     Accept: 'Aceitar',
@@ -260,6 +276,6 @@ export const pr = {
     Topics: 'Tópicos',
     Searching: 'Pesquisando…',
     ChangeLanguage: 'Mudar idioma',
-    Dashboard:'Painel'
+    Dashboard: 'Painel',
   },
 };

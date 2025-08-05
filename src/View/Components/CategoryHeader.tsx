@@ -6,30 +6,36 @@ import {useColor} from '../../Model/Color/useColor';
 import {BlankSpace} from './BlankSpace';
 import {CustomImage} from './CustomImage';
 import {useResponsive} from '../../Controller/Styles/useResponsive';
+import {useTranslate} from '../../i18n/useTranslate';
+import { lngKey } from '../../i18n/lngKey';
 
 const CategoryHeader = ({
   renderComponent,
   hideViewAllBtn,
   headText,
   onPressViewAll,
-  topContainerStyle
+  topContainerStyle,
 }: {
   renderComponent: JSX.Element;
   hideViewAllBtn?: boolean;
   headText: string;
-  onPressViewAll?:()=>void
-  topContainerStyle?:ViewStyle
+  onPressViewAll?: () => void;
+  topContainerStyle?: ViewStyle;
 }) => {
   const Colors = useColor();
+  const {translate} = useTranslate();
   const {wp, hp} = useResponsive();
   return (
     <View>
       <View
-        style={[{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        },topContainerStyle]}>
+        style={[
+          {
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+          },
+          topContainerStyle,
+        ]}>
         <CustomText
           text={headText}
           fontSize={textSize.small_5x}
@@ -37,11 +43,11 @@ const CategoryHeader = ({
           color={Colors.secondary_014}
         />
         {!hideViewAllBtn && (
-          <TouchableOpacity 
-          onPress={()=> onPressViewAll && onPressViewAll()}
-          style={{flexDirection: 'row', alignItems: 'center'}}>
+          <TouchableOpacity
+            onPress={() => onPressViewAll && onPressViewAll()}
+            style={{flexDirection: 'row', alignItems: 'center'}}>
             <CustomText
-              text="View all"
+              text={translate(lngKey.Viewall)}
               fontSize={textSize.small_4x}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.default_001}

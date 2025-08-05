@@ -218,25 +218,34 @@ const SignIn = ({navigation}: Props): JSX.Element => {
         </View>
         <BlankSpace height={hp(2)} />
         <View
-          style={{flexDirection: 'row', alignItems: 'center', right: wp(2)}}>
-          <Checkbox
-            initialChecked={rememberMe}
-            onChange={(item: boolean) => setRememberMe(item)}
-          />
-          <BlankSpace width={wp(2)} />
-          <CustomText
-            text={translate(lngKey.RememberMe)}
-            fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={textSize.small_4x}
-            color={Colors.secondary_003}
-          />
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            paddingHorizontal: wp(2), // optional padding
+          }}>
+          {/* Left side: Checkbox + Remember Me */}
+          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+            <Checkbox
+              initialChecked={rememberMe}
+              onChange={(item: boolean) => setRememberMe(item)}
+            />
+            <BlankSpace width={wp(2)} />
+            <CustomText
+              text={translate(lngKey.RememberMe)}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_4x}
+              color={Colors.secondary_003}
+            />
+          </View>
+
+          {/* Right side: Forgot Password */}
           <CustomText
             onPress={() => navigation.navigate(Screens.ForgotPassword)}
             text={translate(lngKey.ForgotPassword)}
             fontFamily={FontsVariant.FigtreeMedium}
             fontSize={textSize.small_4x}
             color={Colors.secondary_009}
-            style={{left: wp(23)}}
           />
         </View>
       </>

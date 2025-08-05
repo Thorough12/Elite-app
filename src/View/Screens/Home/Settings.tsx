@@ -283,7 +283,7 @@ const Settings = ({navigation}: Props): JSX.Element => {
                     justifyContent: 'space-between',
                   }}>
                   <CustomText
-                    text={item.title}
+                    text={translate(item.title)}
                     fontFamily={FontsVariant.FigtreeSemiBold}
                     fontSize={textSize.small_3x}
                     color={Colors.secondary_006}

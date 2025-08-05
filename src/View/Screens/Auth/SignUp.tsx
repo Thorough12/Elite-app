@@ -96,7 +96,6 @@ const SignUp = ({navigation}: Props): JSX.Element => {
     },
   });
 
-
   const renderTitle = () => {
     return (
       <>
@@ -151,7 +150,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
                   borderColor: Colors.secondary_013,
                 }}>
                 <CustomText
-                  text={item.label}
+                  text={translate(item.label)}
                   fontFamily={FontsVariant.FigtreeMedium}
                   fontSize={textSize.small_3x}
                   color={isSelected ? Colors.secondary_001 : Colors.default_001}

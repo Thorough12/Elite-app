@@ -1,4 +1,3 @@
-
 ////french
 export const fr = {
   translation: {
@@ -92,8 +91,16 @@ export const fr = {
     Assesments: 'Évaluations',
     FallRiskAssessment: 'Évaluation du risque de chute',
     years: 'ans',
+    ViewDetails: 'Voir les détails',
     Experience: 'Expérience',
+    Support1: 'Assistance',
+    ChangePassword1: 'Changer\nle mot de passe',
+    LanguagenSetting: 'Paramètres\nde langue',
+    History: 'Historique',
+    Assessment: 'Évaluation',
     Patients: 'Patients',
+    ForCaregiver: 'Pour le soignant',
+    Patient: 'Patient',
     Reviews: 'Avis',
     Noservicesavailable: 'Aucun service disponible',
     Gender: 'Genre',
@@ -110,13 +117,23 @@ export const fr = {
     NewPassword: 'Nouveau mot de passe',
     Reenterpassword: 'Re‑entrez le mot de passe',
     Save: 'Enregistrer',
+    Waiting: 'En attente',
     Elite: 'Elite',
+    hello: 'Bonjour,',
+    Reject: 'Rejeter',
+    Search: 'Rechercher...',
+    Reschedule: 'Reprogrammer',
+    Careplans: 'Plans de soins',
+    Hospitalized: 'Hospitalisé',
+    Home: 'Accueil',
     SelectImage: 'Sélectionner une image',
     SelectFile: 'Sélectionner un fichier',
     TypeYourMessage: 'Tapez votre message…',
     Homehealth: 'Services de soins à domicile',
     Contact: 'Contact',
     Title: 'Titre :',
+    EVV: 'Vérification électronique des visites',
+    Training: 'Formation',
     IndoreMadhyapradesh: 'Indore, Madhya Pradesh',
     Currentpastcaregivers: 'Soignants actuels/anciens',
     PalliativHospiceCare: 'Soins palliatifs & hospice',
@@ -128,13 +145,11 @@ export const fr = {
     EditDetails: 'Modifier les détails',
     Selectgender: 'Sélectionnez le genre',
     Pleaseselectat: 'Veuillez sélectionner au moins un jour.',
-    Pleasesetavalid: 'Veuillez définir une heure de début et de fin valide pour',
-    Invalidtimeformatfor:
-      'Format d’heure invalide pour',
-    Starttimemustbe:
-      'L’heure de début doit être avant l’heure de fin pour',
-    Yourrequesthasbeensent:
-      'Votre demande a été envoyée avec succès',
+    Pleasesetavalid:
+      'Veuillez définir une heure de début et de fin valide pour',
+    Invalidtimeformatfor: 'Format d’heure invalide pour',
+    Starttimemustbe: 'L’heure de début doit être avant l’heure de fin pour',
+    Yourrequesthasbeensent: 'Votre demande a été envoyée avec succès',
     Clickbellowfornemergencybooking:
       'Cliquez ci‑dessous pour\nréservation d’urgence',
     EmergencyBook: 'Réservation d’urgence',
@@ -156,8 +171,7 @@ export const fr = {
     Explaintheproblem: 'Expliquez le problème',
     Typeyourqueryhere: 'Tapez votre requête ici',
     Submit: 'Soumettre',
-    Youcancontactusonhisnumber:
-      'Vous pouvez nous contacter à ce numéro',
+    Youcancontactusonhisnumber: 'Vous pouvez nous contacter à ce numéro',
     Past: 'Passé',
     AppointmentHistory: 'Historique des rendez‑vous',
     Notification: 'Notification',
@@ -198,7 +212,7 @@ export const fr = {
     WriteaNote: 'Rédiger une note',
     Writeyournotes: 'Rédigez vos notes',
     Accept: 'Accepter',
-    PatientAge: "Âge du patient",
+    PatientAge: 'Âge du patient',
     PhoneNo: 'N° de téléphone',
     SpecialNote: 'Note spéciale',
     Start: 'Début',
@@ -207,7 +221,7 @@ export const fr = {
     HrsWorked: 'Heures travaillées',
     Showtask: 'Afficher la tâche',
     EVVDetails: 'Détails EVV',
-    LoadingEVVdata: "Chargement des données EVV…",
+    LoadingEVVdata: 'Chargement des données EVV…',
     NoEVVdataavailablefor:
       'Aucune donnée EVV disponible pour la plage de dates sélectionnée',
     TotalWorkinghrs: 'Total des heures travaillées',
@@ -235,8 +249,7 @@ export const fr = {
     PayRate: 'Tarif',
     Cancel: 'Annuler',
     RejectShift: 'Refuser le poste',
-    Pleaseprovideareason:
-      'Veuillez fournir une raison pour refuser ce poste.',
+    Pleaseprovideareason: 'Veuillez fournir une raison pour refuser ce poste.',
     IAgreeSign: "J'accepte & signe",
     Drawyoursignature: 'Tracez votre signature :',
     Dateofagreement: "Date de l'accord",
@@ -263,7 +276,7 @@ export const fr = {
     MedicalTrainingModules: 'Modules de formation médicale',
     Topics: 'Sujets',
     Searching: 'Recherche en cours…',
-    ChangeLanguage:'Changer de langue',
-    Dashboard:'Tableau de bord'
+    ChangeLanguage: 'Changer de langue',
+    Dashboard: 'Tableau de bord',
   },
 };

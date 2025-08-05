@@ -1,4 +1,3 @@
-
 //mandarin---
 export const md = {
   translation: {
@@ -6,8 +5,7 @@ export const md = {
     Continue: '继续',
     SignIn: '登录',
     selectLanguage: '选择语言',
-    pleaseChooseYourPreferred:
-      '请选择您偏好的语言\n以获取个性化体验。',
+    pleaseChooseYourPreferred: '请选择您偏好的语言\n以获取个性化体验。',
     firstName: '名字',
     enterFirstName: '请输入名字',
     lastName: '姓氏',
@@ -50,8 +48,7 @@ export const md = {
     OR: '或者',
     Youcanloginvia: '您可以通过以下方式登录',
     Donthaveanaccount: '还没有账户？',
-    Noworrieswellsend:
-      '别担心，我们会发送重置说明。',
+    Noworrieswellsend: '别担心，我们会发送重置说明。',
     ResetPassword: '重置密码',
     Backtosignin: '返回登录',
     Resetyournpassword: '重置您的\n密码',
@@ -94,6 +91,18 @@ export const md = {
     years: '年',
     Experience: '经验',
     Patients: '患者',
+    Careplans: '護理計劃',
+    hello: '你好，',
+    Hospitalized: '住院',
+    Home: '首页',
+    ViewDetails: '查看详情',
+    ForCaregiver: '为照护者',
+    Support1: '支持',
+    ChangePassword1: '修改\n密码',
+    LanguagenSetting: '语言\n设置',
+    History: '历史记录',
+    Assessment: '评估',
+    Patient: '病人',
     Reviews: '评价',
     Noservicesavailable: '暂无可用服务',
     Gender: '性别',
@@ -120,8 +129,7 @@ export const md = {
     IndoreMadhyapradesh: '印多尔，中央邦',
     Currentpastcaregivers: '当前/曾用护理员',
     PalliativHospiceCare: '姑息治疗与临终关怀',
-    Withtheonlinetextgenerator:
-      '使用在线文本生成器即可处理您的个人信息。',
+    Withtheonlinetextgenerator: '使用在线文本生成器即可处理您的个人信息。',
     Viewall: '查看全部',
     AllCaregivers: '所有护理员',
     Emergency: '紧急',
@@ -132,8 +140,7 @@ export const md = {
     Invalidtimeformatfor: '以下的时间格式无效',
     Starttimemustbe: '开始时间必须早于结束时间用于',
     Yourrequesthasbeensent: '您的请求已成功发送',
-    Clickbellowfornemergencybooking:
-      '点击下方进行\n紧急预约',
+    Clickbellowfornemergencybooking: '点击下方进行\n紧急预约',
     EmergencyBook: '紧急预约',
     StartDate: '开始日期',
     EndDate: '结束日期',
@@ -189,8 +196,7 @@ export const md = {
     Entertitle: '输入标题',
     Pleaseaddthetitle: '请添加标题',
     Help: '帮助',
-    Yournewpasswordmust:
-      '您的新密码必须与之前使用的不同。',
+    Yournewpasswordmust: '您的新密码必须与之前使用的不同。',
     WriteaNote: '写备注',
     Writeyournotes: '写下您的备注',
     Accept: '接受',
@@ -204,17 +210,14 @@ export const md = {
     Showtask: '显示任务',
     EVVDetails: 'EVV 详情',
     LoadingEVVdata: '正在加载 EVV 数据…',
-    NoEVVdataavailablefor:
-      '选定日期范围内无 EVV 数据',
+    NoEVVdataavailablefor: '选定日期范围内无 EVV 数据',
     TotalWorkinghrs: '总工作小时数',
     Servicesofcareplans: '护理计划服务',
     ConfirmClockOut: '确认下班',
-    Areyousureyouwanttoclockout:
-      '您确定要结束此日程吗？',
+    Areyousureyouwanttoclockout: '您确定要结束此日程吗？',
     YesClockOut: '是，确认下班',
     ConfirmShiftAcceptance: '确认接受班次',
-    Areyousureyouwanttoacceptthisshift:
-      '您确定要接受该班次吗？',
+    Areyousureyouwanttoacceptthisshift: '您确定要接受该班次吗？',
     Pleasefindthecertificate: '请查看证书',
     YesAcceptShift: '是，接受班次',
     OpenShift: '开放班次',
@@ -231,8 +234,7 @@ export const md = {
     PayRate: '支付费率',
     Cancel: '取消',
     RejectShift: '拒绝班次',
-    Pleaseprovideareason:
-      '请提供拒绝该班次的理由。',
+    Pleaseprovideareason: '请提供拒绝该班次的理由。',
     IAgreeSign: '我同意并签名',
     Drawyoursignature: '签署您的签名：',
     Dateofagreement: '协议日期',
@@ -259,7 +261,13 @@ export const md = {
     MedicalTrainingModules: '医学培训模块',
     Topics: '主题',
     Searching: '搜索中…',
-    ChangeLanguage:'更改语言',
-    Dashboard:'仪表板'
+    ChangeLanguage: '更改语言',
+    Dashboard: '仪表板',
+    EVV: '电子访问验证',
+    Training: '培训',
+    Reject: '拒绝',
+    Waiting: '等待',
+    Reschedule: '重新安排',
+    Search: '搜索...',
   },
 };

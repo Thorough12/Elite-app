@@ -1,4 +1,3 @@
-
 //spanish----
 export const sp = {
   translation: {
@@ -93,7 +92,15 @@ export const sp = {
     FallRiskAssessment: 'Evaluación de riesgo de caídas',
     years: 'años',
     Experience: 'Experiencia',
+    Support1: 'Soporte',
+    ChangePassword1: 'Cambiar\nContraseña',
+    LanguagenSetting: 'Configuración\nde idioma',
+    History: 'Historial',
+    ViewDetails: 'Ver detalles',
+    Assessment: 'Evaluación',
     Patients: 'Pacientes',
+    ForCaregiver: 'Para el cuidador',
+    Patient: 'Paciente',
     Reviews: 'Reseñas',
     Noservicesavailable: 'No hay servicios disponibles',
     Gender: 'Género',
@@ -123,9 +130,19 @@ export const sp = {
     Withtheonlinetextgenerator:
       'Con el generador de texto en línea puedes procesar tu información personal.',
     Viewall: 'Ver todo',
+    hello: 'Hola,',
+    Hospitalized: 'Hospitalizado',
+    Home: 'Inicio',
+    EVV: 'Verificación Electrónica de Visitas',
+    Training: 'Capacitación',
+    Careplans: 'Planes de cuidado',
     AllCaregivers: 'Todos los cuidadores',
     Emergency: 'Emergencia',
     EditDetails: 'Editar detalles',
+    Reject: 'Rechazar',
+    Waiting: 'Esperando',
+    Search: 'Buscar...',
+    Reschedule: 'Reagendar',
     Selectgender: 'Seleccionar género',
     Pleaseselectat: 'Por favor selecciona al menos un día.',
     Pleasesetavalid: 'Por favor define una hora de inicio y fin válida para',
@@ -209,8 +226,7 @@ export const sp = {
     TotalWorkinghrs: 'Total de horas trabajadas',
     Servicesofcareplans: 'Servicios de planes de atención',
     ConfirmClockOut: 'Confirmar cierre de sesión',
-    Areyousureyouwanttoclockout:
-      '¿Seguro que quieres cerrar el horario?',
+    Areyousureyouwanttoclockout: '¿Seguro que quieres cerrar el horario?',
     YesClockOut: 'Sí, cerrar sesión',
     ConfirmShiftAcceptance: 'Confirmar aceptación de turno',
     Areyousureyouwanttoacceptthisshift:
@@ -260,6 +276,6 @@ export const sp = {
     Topics: 'Temas',
     Searching: 'Buscando…',
     ChangeLanguage: 'Cambiar idioma',
-    Dashboard:'Tablero'
+    Dashboard: 'Tablero',
   },
 };

@@ -1,5 +1,3 @@
-
-
 //polish
 export const pl = {
   translation: {
@@ -51,8 +49,7 @@ export const pl = {
     OR: 'LUB',
     Youcanloginvia: 'Możesz zalogować się przez',
     Donthaveanaccount: 'Nie masz konta?',
-    Noworrieswellsend:
-      'Nie martw się, wyślemy instrukcje dotyczące resetu.',
+    Noworrieswellsend: 'Nie martw się, wyślemy instrukcje dotyczące resetu.',
     ResetPassword: 'Resetuj hasło',
     Backtosignin: 'Wróć do logowania',
     Resetyournpassword: 'Zresetuj swoje\nhasło',
@@ -95,9 +92,21 @@ export const pl = {
     years: 'lata',
     Experience: 'Doświadczenie',
     Patients: 'Pacjenci',
+    Patient: 'Pacjent',
+    Support1: 'Wsparcie',
+    ChangePassword1: 'Zmień\nhasło',
+    LanguagenSetting: 'Ustawienia\njęzyka',
+    History: 'Historia',
+    Assessment: 'Ocena',
+    ForCaregiver: 'Dla opiekuna',
     Reviews: 'Opinie',
+    Careplans: 'Plany opieki',
+    hello: 'Cześć,',
+    Hospitalized: 'Hospitalizowany',
+    Home: 'Strona główna',
     Noservicesavailable: 'Brak dostępnych usług',
     Gender: 'Płeć',
+    ViewDetails: 'Zobacz szczegóły',
     About: 'O programie',
     Language: 'Język',
     CertificationsQualifications: 'Certyfikaty i kwalifikacje',
@@ -129,7 +138,8 @@ export const pl = {
     EditDetails: 'Edytuj szczegóły',
     Selectgender: 'Wybierz płeć',
     Pleaseselectat: 'Proszę wybrać co najmniej jeden dzień.',
-    Pleasesetavalid: 'Proszę ustawić prawidłowy czas rozpoczęcia i zakończenia dla',
+    Pleasesetavalid:
+      'Proszę ustawić prawidłowy czas rozpoczęcia i zakończenia dla',
     Invalidtimeformatfor: 'Nieprawidłowy format czasu dla',
     Starttimemustbe: 'Czas rozpoczęcia musi być przed czasem zakończenia dla',
     Yourrequesthasbeensent: 'Twoje żądanie zostało wysłane pomyślnie',
@@ -154,7 +164,8 @@ export const pl = {
     Explaintheproblem: 'Wyjaśnij problem',
     Typeyourqueryhere: 'Wpisz swoje pytanie tutaj',
     Submit: 'Wyślij',
-    Youcancontactusonhisnumber: 'Możesz skontaktować się z nami pod tym numerem',
+    Youcancontactusonhisnumber:
+      'Możesz skontaktować się z nami pod tym numerem',
     Past: 'Zeszłe',
     AppointmentHistory: 'Historia wizyt',
     Notification: 'Powiadomienie',
@@ -199,14 +210,19 @@ export const pl = {
     PhoneNo: 'Telefon',
     SpecialNote: 'Notatka specjalna',
     Start: 'Start',
+    Search: 'Szukaj...',
+    Waiting: 'Oczekiwanie',
+    Reschedule: 'Przełożyć',
+    Reject: 'Odrzuć',
     Off: 'Wyłączone',
+    EVV: 'Elektroniczna weryfikacja wizyt',
+    Training: 'Szkolenie',
     End: 'Koniec',
     HrsWorked: 'Przepracowane godziny',
     Showtask: 'Pokaż zadanie',
     EVVDetails: 'Szczegóły EVV',
     LoadingEVVdata: 'Ładowanie danych EVV…',
-    NoEVVdataavailablefor:
-      'Brak danych EVV dla wybranego zakresu dat',
+    NoEVVdataavailablefor: 'Brak danych EVV dla wybranego zakresu dat',
     TotalWorkinghrs: 'Łączne godziny pracy',
     Servicesofcareplans: 'Usługi planów opieki',
     ConfirmClockOut: 'Potwierdź wylogowanie',
@@ -232,8 +248,7 @@ export const pl = {
     PayRate: 'Stawka płacy',
     Cancel: 'Anuluj',
     RejectShift: 'Odrzuć zmianę',
-    Pleaseprovideareason:
-      'Proszę podać powód odrzucenia tej zmiany.',
+    Pleaseprovideareason: 'Proszę podać powód odrzucenia tej zmiany.',
     IAgreeSign: 'Zgadzam się i podpisuję',
     Drawyoursignature: 'Narysuj swój podpis:',
     Dateofagreement: 'Data umowy',
@@ -261,6 +276,6 @@ export const pl = {
     Topics: 'Tematy',
     Searching: 'Wyszukiwanie…',
     ChangeLanguage: 'Zmień język',
-    Dashboard:'Pulpit nawigacyjny'
+    Dashboard: 'Pulpit nawigacyjny',
   },
 };

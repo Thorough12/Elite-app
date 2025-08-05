@@ -1,30 +1,41 @@
 import React from 'react';
-import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
+import {View, Text, Image, TouchableOpacity, StyleSheet} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import { CustomImage } from '../CustomImage';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { ColorObject } from '../../../Model/Color/ColorName';
-import { useColor } from '../../../Model/Color/useColor';
-import { BlankSpace } from '../BlankSpace';
-import { CustomText } from '../CustomText';
-import { textSize } from '../../../Utils/textSize';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { Button, ButtonVariant } from '../Button';
-import { SizeType, useSize } from '../../../Utils/useSize';
-import { images } from '../../../Utils/ImagePath';
-import { Screens } from '../../../Adapter/Navigation/screenTypes';
-import { useNavigation } from '@react-navigation/native';
-import { NavigationProp } from '../../../Types/types';
-import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
-import { setAppointmentDetails } from '../../../Model/Appointment/appointmentSlice';
-import { ScheduleDetails } from '../../../Types/AppointmentSchedule';
+import {CustomImage} from '../CustomImage';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {ColorObject} from '../../../Model/Color/ColorName';
+import {useColor} from '../../../Model/Color/useColor';
+import {BlankSpace} from '../BlankSpace';
+import {CustomText} from '../CustomText';
+import {textSize} from '../../../Utils/textSize';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {Button, ButtonVariant} from '../Button';
+import {SizeType, useSize} from '../../../Utils/useSize';
+import {images} from '../../../Utils/ImagePath';
+import {Screens} from '../../../Adapter/Navigation/screenTypes';
+import {useNavigation} from '@react-navigation/native';
+import {NavigationProp} from '../../../Types/types';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import {setAppointmentDetails} from '../../../Model/Appointment/appointmentSlice';
+import {ScheduleDetails} from '../../../Types/AppointmentSchedule';
+import {useTranslate} from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
 
-const EmergencyCard = ({ item, onPress, isLoading = false }: { item: ScheduleDetails, onPress: () => void, isLoading: boolean }) => {
-  const { wp, hp } = useResponsive();
+const EmergencyCard = ({
+  item,
+  onPress,
+  isLoading = false,
+}: {
+  item: ScheduleDetails;
+  onPress: () => void;
+  isLoading: boolean;
+}) => {
+  const {wp, hp} = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
-  const { getSize } = useSize();
+  const {getSize} = useSize();
   const dispatch = useAppDispatch();
+  const {translate} = useTranslate();
   const navigation = useNavigation<NavigationProp>();
 
   return (
@@ -35,14 +46,12 @@ const EmergencyCard = ({ item, onPress, isLoading = false }: { item: ScheduleDet
         colors={[Colors.secondary_039, Colors.default_001]}
         style={styles.gradientHeader}>
         <CustomText
-          text="Emergency"
+          text={translate(lngKey.Emergency)}
           fontSize={textSize.small_5x}
           fontFamily={FontsVariant.FigtreeBold}
           color={Colors.secondary_001}
         />
-
       </LinearGradient>
-
 
       <View
         style={{
@@ -55,23 +64,24 @@ const EmergencyCard = ({ item, onPress, isLoading = false }: { item: ScheduleDet
           alignSelf: 'center',
           justifyContent: 'center',
           alignItems: 'center',
-
         }}>
-
         <CustomImage
           source={images.shadowAlert}
           height={wp(25)}
           width={wp(25)}
           resizeMode="contain"
         />
-
       </View>
 
       <BlankSpace height={hp(6)} />
       <View style={styles.profileSection}>
-        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <View style={{flexDirection: 'row', alignItems: 'center'}}>
           <CustomImage
-            source={item?.client_photo != "" ? { uri: item?.client_photo } : images.emptyProfile}
+            source={
+              item?.client_photo != ''
+                ? {uri: item?.client_photo}
+                : images.emptyProfile
+            }
             height={wp(13)}
             width={wp(13)}
             resizeMode="cover"
@@ -83,7 +93,7 @@ const EmergencyCard = ({ item, onPress, isLoading = false }: { item: ScheduleDet
           />
           <BlankSpace width={wp(4)} />
           <CustomText
-                text={item?.client_name || ""}
+            text={item?.client_name || ''}
             fontSize={textSize.small_4x}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_003}
@@ -99,41 +109,39 @@ const EmergencyCard = ({ item, onPress, isLoading = false }: { item: ScheduleDet
           />
           <BlankSpace width={wp(2)} />
           <CustomText
-          numberOfLines={2}
+            numberOfLines={2}
             text={item?.address || ''}
             fontSize={textSize.small_3x}
             fontFamily={FontsVariant.FigtreeRegular}
             color={Colors.secondary_004}
-            style={{width:'60%'}}
+            style={{width: '60%'}}
           />
         </View>
       </View>
       <BlankSpace height={hp(1)} />
       <View style={styles.buttonRow}>
-        <View style={{ flex: 1, alignItems: 'flex-start' }}>
+        <View style={{flex: 1, alignItems: 'flex-start'}}>
           <Button
             isButtonDisabled={isLoading}
             isButtonLoading={isLoading}
             titleSize={getSize(SizeType.small_4x)}
             height={hp(4.8)}
             width={'95%'}
-            title="Accept"
+            title={translate(lngKey.Accept)}
             variant={ButtonVariant.defaultBackground}
             onPress={() => onPress && onPress()}
-
           />
         </View>
-        <View style={{ flex: 1, alignItems: 'flex-end' }}>
+        <View style={{flex: 1, alignItems: 'flex-end'}}>
           <Button
             titleSize={getSize(SizeType.small_4x)}
             height={hp(4.8)}
             width={'95%'}
-            title="View Details"
+            title={translate(lngKey.ViewDetails)}
             variant={ButtonVariant.blueTransparent}
             onPress={() => {
-              dispatch(setAppointmentDetails({ schedule: item, care_plan: [] }))
-              navigation.navigate(Screens.EmergencyDetailsScreen)
-
+              dispatch(setAppointmentDetails({schedule: item, care_plan: []}));
+              navigation.navigate(Screens.EmergencyDetailsScreen);
             }}
             isButtonDisabled={isLoading}
           />

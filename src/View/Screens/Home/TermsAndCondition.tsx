@@ -27,7 +27,7 @@ const TermsAndCondition = ({navigation}: Props): JSX.Element => {
   const styles = StyleSheet.create({});
 
   const renderHeader = () => {
-    return <CommonHeader title={'Terms & Conditions'} isBack={true} />;
+    return <CommonHeader title={translate(lngKey.TermsConditions)} isBack={true} />;
   };
 
   const renderBody = () => {

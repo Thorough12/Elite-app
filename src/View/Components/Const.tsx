@@ -1,9 +1,5 @@
-
-
-import { LanguageType } from '../../Types/types';
+import {LanguageType} from '../../Types/types';
 import {images} from '../../Utils/ImagePath';
-
-
 
 export const LanguageSelectionData: LanguageType[] = [
   {
@@ -538,4 +534,4 @@ export const Dropdowndata = [
 export const GenderList = [
   {label: 'Male', value: 'male'},
   {label: 'Female', value: 'female'},
-]
+];
