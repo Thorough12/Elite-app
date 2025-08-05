@@ -87,7 +87,7 @@ export const SettingsData = [
     id: 3,
     icon: images.langauge,
     sidearrow: images.sidearrow,
-    title: 'Language\nSetting',
+    title: 'LanguagenSetting',
   },
   {
     id: 4,
