@@ -4,7 +4,7 @@ import {images} from '../../Utils/ImagePath';
 export const LanguageSelectionData: LanguageType[] = [
   {
     id: 1,
-    img: images.flag1,
+    img: images.ukflag,
     language: 'English',
     value: 'en',
   },
@@ -85,27 +85,27 @@ export const SettingsData = [
   },
   {
     id: 3,
-    icon: images.langauge,
-    sidearrow: images.sidearrow,
-    title: 'LanguagenSetting',
-  },
-  {
-    id: 4,
-    icon: images.violetlogout,
-    sidearrow: images.sidearrow,
-    title: 'Logout',
-  },
-  {
-    id: 5,
     icon: images.settingshistory,
     sidearrow: images.sidearrow,
     title: 'History',
   },
   {
-    id: 6,
+    id: 4,
     icon: images.settingschecklist,
     sidearrow: images.sidearrow,
     title: 'Assessment',
+  },
+  {
+    id: 5,
+    icon: images.langauge,
+    sidearrow: images.sidearrow,
+    title: 'LanguagenSetting',
+  },
+  {
+    id: 6,
+    icon: images.violetlogout,
+    sidearrow: images.sidearrow,
+    title: 'Logout',
   },
 ];
 
@@ -532,6 +532,7 @@ export const Dropdowndata = [
 ];
 
 export const GenderList = [
+  {label: 'Select gender', value: ''},
   {label: 'Male', value: 'male'},
   {label: 'Female', value: 'female'},
 ];

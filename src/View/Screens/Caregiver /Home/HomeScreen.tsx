@@ -204,10 +204,36 @@ export const HomeScreen = () => {
     isFetchingOngoingAppointments,
     isFetchingOpenAppointments,
   ]);
+  //if there is no data
+  const isNoData =
+    !userDetails?.attendance?.is_logged_in &&
+    (!openAppointmentSchedule || openAppointmentSchedule.length === 0) &&
+    (!pendingAppointmentSchedule || pendingAppointmentSchedule.length === 0) &&
+    (!ongoingAppointmentSchedule || ongoingAppointmentSchedule.length === 0) &&
+    (!upComingAppointmentSchedule ||
+      upComingAppointmentSchedule.length === 0) &&
+    (!certificates || certificates.length === 0);
 
   // Show skeleton during initial loading
   if (isInitialLoading) {
     return <HomeScreenSkeleton />;
+  }
+
+  if (isNoData) {
+    return (
+      <Defaultbackground>
+        {renderHeader()}
+        <BlankSpace height={hp(40)} />
+        <View style={{alignItems: 'center', justifyContent: 'center'}}>
+          <CustomText
+            text={translate(lngKey.NoDataFound) || 'No data found'}
+            fontFamily={FontsVariant.FigtreeRegular}
+            fontSize={textSize.medium_3x}
+            color={'grey'}
+          />
+        </View>
+      </Defaultbackground>
+    );
   }
 
   return (

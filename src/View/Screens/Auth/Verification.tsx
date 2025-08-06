@@ -100,7 +100,7 @@ const Verification = ({navigation}: Props): JSX.Element => {
         titleSize={getSize(SizeType.small_5x)}
         height={hp(6.9)}
         width={wp(90)}
-        title={'Verify'}
+        title={translate(lngKey.Verify)}
         onPress={() => {
           Keyboard.dismiss();
           mutate({

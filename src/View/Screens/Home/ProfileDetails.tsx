@@ -278,8 +278,10 @@ const ProfileDetails = () => {
         <ProfileDetailsListCard
           heading={translate(lngKey.Gender)}
           details={
-            userDetails.gender.charAt(0).toUpperCase() +
-              userDetails.gender.slice(1) || ''
+            userDetails.gender?.length
+              ? userDetails.gender.charAt(0).toUpperCase() +
+                userDetails.gender.slice(1)
+              : ''
           }
         />
         <ProfileDetailsListCard
@@ -296,11 +298,13 @@ const ProfileDetails = () => {
         />
         <ProfileDetailsListCard
           heading={translate(lngKey.Medicalconditions)}
-          details={'Abcd'}
+          details={
+            userDetails?.medical_condition || translate(lngKey.NoDataFound)
+          }
         />
         <ProfileDetailsListCard
           heading={lngKey.MedicalNotes}
-          details={'Abcd'}
+          details={userDetails?.medical_note || translate(lngKey.NoDataFound)}
         />
 
         <ProfileDetailsListCard

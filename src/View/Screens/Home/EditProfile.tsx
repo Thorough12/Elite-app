@@ -329,6 +329,7 @@ const EditProfile = () => {
         </View>
         <BlankSpace height={hp(2)} />
         <InputField
+          // selection={{start: 0, end: 1}}
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}

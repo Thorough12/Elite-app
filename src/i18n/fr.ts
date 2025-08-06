@@ -119,8 +119,13 @@ export const fr = {
     Save: 'Enregistrer',
     Waiting: 'En attente',
     Elite: 'Elite',
+    Verify: 'Vérifier',
+    Alreadyhaveanaccount: 'Vous avez déjà un compte ?',
+    InvalidDateMsg:
+      'Oups ! Cela ne semble pas être une date de naissance valide.',
     hello: 'Bonjour,',
     Reject: 'Rejeter',
+    NoDataFound: 'Aucune donnée trouvée',
     Search: 'Rechercher...',
     ScheduleDate: 'Date de rendez-vous :',
     ScheduleTime: 'Heure de rendez-vous :',

@@ -269,6 +269,9 @@ export const hc = {
     SearchResultsfor: 'Rezilta rechèch pou',
     Nocoursesfoundfor: 'Pa jwenn kou pou',
     in: 'nan',
+    NoDataFound: 'Pa jwenn okenn done',
+    Alreadyhaveanaccount: 'Ou deja gen yon kont?',
+    Verify: 'Verifye',
     Videos: 'Videyo',
     MedicalTrainingModules: 'Modil fòmasyon medikal',
     Topics: 'Tèm',
@@ -277,5 +280,6 @@ export const hc = {
     Searching: 'Ap chèche…',
     ChangeLanguage: 'Chanje lang',
     Dashboard: 'Tablo de bord',
+    InvalidDateMsg: 'Oup! Sa a pa sanble ak yon dat nesans ki valab.',
   },
 };
