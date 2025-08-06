@@ -98,6 +98,8 @@ export const rs = {
     LanguagenSetting: 'Настройки\nязыка',
     History: 'История',
     hello: 'Привет,',
+    ScheduleDate: 'Дата записи:',
+    ScheduleTime: 'Время записи:',
     Waiting: 'Ожидание',
     Reschedule: 'Перенести',
     Search: 'Поиск...',

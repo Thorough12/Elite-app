@@ -102,6 +102,8 @@ export const gr = {
     years: 'Jahre',
     ViewDetails: 'Details anzeigen',
     Support1: 'Support',
+    ScheduleDate: 'Geplantes Datum:',
+    ScheduleTime: 'Geplante Uhrzeit:',
     ChangePassword1: 'Passwort\nändern',
     LanguagenSetting: 'Sprachein\nstellungen',
     History: 'Verlauf',

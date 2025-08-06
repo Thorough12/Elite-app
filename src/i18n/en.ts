@@ -90,6 +90,8 @@ export const en = {
     Assesments: 'Assesments',
     FallRiskAssessment: 'Fall Risk Assessment',
     years: 'years',
+    ScheduleDate: 'Schedule Date:',
+    ScheduleTime: 'Schedule Time:',
     ViewDetails: 'View Details',
     Support1: 'Support',
     ChangePassword1: 'Change\nPassword',

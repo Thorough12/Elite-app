@@ -208,6 +208,8 @@ export const pl = {
     Accept: 'Akceptuj',
     PatientAge: 'Wiek pacjenta',
     PhoneNo: 'Telefon',
+    ScheduleDate: 'Data wizyty:',
+    ScheduleTime: 'Godzina wizyty:',
     SpecialNote: 'Notatka specjalna',
     Start: 'Start',
     Search: 'Szukaj...',

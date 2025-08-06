@@ -113,6 +113,8 @@ export const pr = {
     Home: 'Início',
     Reject: 'Rejeitar',
     Reschedule: 'Reagendar',
+    ScheduleDate: 'Data da Consulta:',
+    ScheduleTime: 'Hora da Consulta:',
     Search: 'Pesquisar...',
     Waiting: 'Aguardando',
     EVV: 'Verificação Eletrônica de Visitas',

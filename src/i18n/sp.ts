@@ -98,6 +98,8 @@ export const sp = {
     History: 'Historial',
     ViewDetails: 'Ver detalles',
     Assessment: 'Evaluación',
+    ScheduleDate: 'Fecha de la cita:',
+    ScheduleTime: 'Hora de la cita:',
     Patients: 'Pacientes',
     ForCaregiver: 'Para el cuidador',
     Patient: 'Paciente',

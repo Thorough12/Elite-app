@@ -85,6 +85,8 @@ export const cn = {
     TapHere: '撳呢度',
     Reschedule: '重新安排',
     Search: '搜尋...',
+    ScheduleDate: '預約日期：',
+    ScheduleTime: '預約時間：',
     VoiceNotelisting: '語音筆記清單',
     AddWrittenNote: '新增書面筆記',
     AddNote: '新增筆記',

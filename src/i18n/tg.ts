@@ -110,6 +110,8 @@ export const tg = {
     Hospitalized: 'Naospital',
     Home: 'Bahay',
     About: 'Tungkol sa',
+    ScheduleDate: 'Petsa ng Appointment:',
+    ScheduleTime: 'Oras ng Appointment:',
     Search: 'Maghanap...',
     EVV: 'Elektronikong Pagpapatunay ng Pagbisita',
     Training: 'Pagsasanay',

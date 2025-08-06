@@ -122,6 +122,8 @@ export const fr = {
     hello: 'Bonjour,',
     Reject: 'Rejeter',
     Search: 'Rechercher...',
+    ScheduleDate: 'Date de rendez-vous :',
+    ScheduleTime: 'Heure de rendez-vous :',
     Reschedule: 'Reprogrammer',
     Careplans: 'Plans de soins',
     Hospitalized: 'Hospitalisé',

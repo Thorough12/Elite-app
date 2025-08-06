@@ -1,16 +1,18 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
-import { useResponsive } from '../../Controller/Styles/useResponsive';
-import { useColor } from '../../Model/Color/useColor';
-import { SizeType, useSize } from '../../Utils/useSize';
-import { CustomText } from './CustomText';
-import { FontsVariant } from '../../Utils/fontsVariant';
-import { textSize } from '../../Utils/textSize';
-import { BlankSpace } from './BlankSpace';
-import { CustomImage } from './CustomImage';
-import { images } from '../../Utils/ImagePath';
-import { Button, ButtonVariant } from './Button';
-import { formatDate, formatToAmPm } from '../../Utils/utilsMethods';
+import {StyleSheet, View} from 'react-native';
+import {useResponsive} from '../../Controller/Styles/useResponsive';
+import {useColor} from '../../Model/Color/useColor';
+import {SizeType, useSize} from '../../Utils/useSize';
+import {CustomText} from './CustomText';
+import {FontsVariant} from '../../Utils/fontsVariant';
+import {textSize} from '../../Utils/textSize';
+import {BlankSpace} from './BlankSpace';
+import {CustomImage} from './CustomImage';
+import {images} from '../../Utils/ImagePath';
+import {Button, ButtonVariant} from './Button';
+import {formatDate, formatToAmPm} from '../../Utils/utilsMethods';
+import {useTranslate} from '../../i18n/useTranslate';
+import {lngKey} from '../../i18n/lngKey';
 
 type AssesmentCompProp = {
   title: string;
@@ -23,11 +25,12 @@ const AssesmentComp: React.FC<AssesmentCompProp> = ({
   title,
   date,
   time,
-  onViewDetails
+  onViewDetails,
 }) => {
-  const { wp, hp } = useResponsive();
+  const {wp, hp} = useResponsive();
   const Colors = useColor();
-  const { getSize } = useSize();
+  const {translate} = useTranslate();
+  const {getSize} = useSize();
 
   return (
     <View
@@ -39,14 +42,13 @@ const AssesmentComp: React.FC<AssesmentCompProp> = ({
         alignSelf: 'center',
         borderWidth: wp(0.1),
         borderColor: Colors.default_001,
-      }}
-    >
+      }}>
       <CustomText
         text={title}
         fontFamily={FontsVariant.FigtreeSemiBold}
         fontSize={textSize.small_4x}
         color={Colors.secondary_003}
-        style={{ marginTop: hp(2), paddingHorizontal: wp(5) }}
+        style={{marginTop: hp(2), paddingHorizontal: wp(5)}}
       />
 
       <BlankSpace height={hp(1.5)} />
@@ -61,10 +63,9 @@ const AssesmentComp: React.FC<AssesmentCompProp> = ({
           flexDirection: 'row',
           alignItems: 'center',
           paddingHorizontal: wp(5),
-        }}
-      >
+        }}>
         <CustomText
-          text="Schedule Date: "
+          text={translate(lngKey.ScheduleDate)}
           fontFamily={FontsVariant.FigtreeSemiBold}
           fontSize={textSize.small_4x}
           color={Colors.secondary_003}
@@ -96,10 +97,9 @@ const AssesmentComp: React.FC<AssesmentCompProp> = ({
           flexDirection: 'row',
           alignItems: 'center',
           paddingHorizontal: wp(5),
-        }}
-      >
+        }}>
         <CustomText
-          text="Schedule Time: "
+          text={translate(lngKey.ScheduleTime)}
           fontFamily={FontsVariant.FigtreeSemiBold}
           fontSize={textSize.small_4x}
           color={Colors.secondary_003}
@@ -123,7 +123,7 @@ const AssesmentComp: React.FC<AssesmentCompProp> = ({
 
       {onViewDetails && (
         <>
-          <View style={{ alignSelf: 'center' }}>
+          <View style={{alignSelf: 'center'}}>
             <Button
               titleSize={getSize(SizeType.small_4x)}
               height={hp(5.5)}

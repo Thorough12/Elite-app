@@ -264,6 +264,8 @@ export const md = {
     ChangeLanguage: '更改语言',
     Dashboard: '仪表板',
     EVV: '电子访问验证',
+    ScheduleDate: '预约日期：',
+    ScheduleTime: '预约时间：',
     Training: '培训',
     Reject: '拒绝',
     Waiting: '等待',

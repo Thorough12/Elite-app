@@ -272,6 +272,8 @@ export const hc = {
     Videos: 'Videyo',
     MedicalTrainingModules: 'Modil fòmasyon medikal',
     Topics: 'Tèm',
+    ScheduleDate: 'Dat Randevou a:',
+    ScheduleTime: 'Lè Randevou a:',
     Searching: 'Ap chèche…',
     ChangeLanguage: 'Chanje lang',
     Dashboard: 'Tablo de bord',
