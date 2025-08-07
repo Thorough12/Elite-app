@@ -9,8 +9,9 @@ import {
   StyleSheet,
   Image,
   ActivityIndicator,
+  NativeModules,
 } from 'react-native';
-import AudioRecorderPlayer from 'react-native-audio-recorder-player';
+import AudioRecord from 'react-native-audio-record';
 import { useResponsive } from '../../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../../Model/Color/useColor';
 import { useSize } from '../../../../Utils/useSize';
@@ -34,12 +35,12 @@ import { ErrorMethods } from '../../../../Utils/ErrorHandler';
 import { useMutation } from '@tanstack/react-query';
 import { useTranslate } from '../../../../i18n/useTranslate';
 import { lngKey } from '../../../../i18n/lngKey';
-const audioRecorderPlayer = AudioRecorderPlayer;
+import AudioSession from 'react-native-audio-session';
 
 const VoiceNote = () => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {translate}=useTranslate();
+  const { translate } = useTranslate();
   const { getSize } = useSize();
   const dispatch = useAppDispatch();
   const navigation = useNavigation<NavigationProp>();
@@ -48,41 +49,151 @@ const VoiceNote = () => {
   const appointmentDetails = useAppSelector((state) => state.AppointmentSlice.APPOINTMENT_DETAILS);
 
   const { care_plan, schedule } = appointmentDetails
+
   // States
   const [recordingUri, setRecordingUri] = useState('');
   const [isRecording, setIsRecording] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
   const [recordingTime, setRecordingTime] = useState(0);
   const [totalRecordingTime, setTotalRecordingTime] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [svgProgress, setSvgProgress] = useState(0); // Separate state for SVG progress
-  const [isUploading, setIsUploading] = useState(false); // Upload/save state
+  const [svgProgress, setSvgProgress] = useState(0);
+  const [isUploading, setIsUploading] = useState(false);
 
+  // Recording timer ref
+  const recordingTimer = useRef(null);
+  const startTime = useRef(0);
 
-
-  console.log('state.......', recordingUri, isRecording, isPaused, isPlaying, totalRecordingTime, duration, svgProgress, isUploading)
+  console.log('state.......', recordingUri, isRecording, totalRecordingTime, duration, svgProgress, isUploading)
 
   // Animation refs
   const progressAnim = useRef(new Animated.Value(0)).current;
   const rippleAnim = useRef(new Animated.Value(0)).current;
-  const svgProgressAnim = useRef(new Animated.Value(0)).current; // Separate animation for SVG
+  const svgProgressAnim = useRef(new Animated.Value(0)).current;
 
   const styles = StyleSheet.create({});
 
-  // Auto-stop recording after 2 minutes
+  // Function to reset audio session for playback
+  const resetAudioSessionForPlayback = () => {
+    if (Platform.OS === 'ios') {
+      console.log('Resetting audio session for playback...');
+      
+      // Method 1: Using NativeModules (if available)
+      // const { AudioSession } = NativeModules;
+      if (AudioSession && AudioSession.setCategory) {
+        AudioSession.setCategory('Playback')
+        .then(() => AudioSession.setActive(true))
+        .catch(error => console.log('Error:', error));
+      } else {
+        // Method 2: Alternative approach
+        console.log('AudioSession NativeModule not available, using alternative method');
+        
+        // Clear any existing audio record instance
+        try {
+          AudioRecord.stop();
+        } catch (e) {
+          // Ignore error, just ensuring cleanup
+        }
+        
+        // Re-initialize with fresh settings after delay
+        setTimeout(() => {
+          try {
+            const playbackOptions = {
+              sampleRate: 44100,
+              channels: 2,
+              bitsPerSample: 16,
+              audioSource: 6,
+              wavFile: 'temp_playback.wav',
+            };
+            AudioRecord.init(playbackOptions);
+            
+            // Immediately stop to reset session
+            setTimeout(() => {
+              try {
+                AudioRecord.stop();
+                console.log('Audio session reset completed');
+              } catch (e) {
+                console.log('Cleanup after reset:', e);
+              }
+            }, 100);
+          } catch (error) {
+            console.log('Error in alternative audio session reset:', error);
+          }
+        }, 100);
+      }
+    }
+  };
+
+  // Initialize AudioRecord with proper options
+  const initializeAudioRecord = () => {
+    const options = {
+      sampleRate: 16000,
+      channels: 1,
+      bitsPerSample: 16,
+      audioSource: 6,
+      wavFile: 'recording.wav',
+    };
+
+    try {
+      AudioRecord.init(options);
+      console.log('AudioRecord initialized successfully');
+    } catch (error) {
+      console.log('AudioRecord initialization error:', error);
+    }
+  };
+
+  // Cleanup on unmount
+  useEffect(() => {
+    console.log('call the use effect...........')
+    return () => {
+      try {
+        AudioRecord.stop();
+      } catch (error) {
+        console.log('Error stopping AudioRecord on unmount:', error);
+      }
+      if (recordingTimer.current) {
+        clearInterval(recordingTimer.current);
+      }
+      
+      // Reset audio session on unmount
+      resetAudioSessionForPlayback();
+    };
+  }, []);
+
+  // Auto-stop recording after 1 minute
   useEffect(() => {
     let timer;
-    if (isRecording && !isPaused) {
+    if (isRecording) {
       timer = setTimeout(() => {
         onStopRecord();
-        handleSave(); // Auto-save after 2 minutes
+        // Reset audio session before auto-save
+        setTimeout(() => {
+          resetAudioSessionForPlayback();
+          setTimeout(() => {
+            handleSave();
+          }, 300);
+        }, 500);
       }, (1 * 60 * 1000) - totalRecordingTime);
     }
     return () => {
       if (timer) clearTimeout(timer);
     };
-  }, [isRecording, isPaused, totalRecordingTime]);
+  }, [isRecording, totalRecordingTime]);
+
+  // Timer for recording duration
+  const startRecordingTimer = () => {
+    startTime.current = Date.now() - totalRecordingTime;
+    recordingTimer.current = setInterval(() => {
+      const currentTime = Date.now() - startTime.current;
+      setRecordingTime(currentTime);
+    }, 100);
+  };
+
+  const stopRecordingTimer = () => {
+    if (recordingTimer.current) {
+      clearInterval(recordingTimer.current);
+      recordingTimer.current = null;
+    }
+  };
 
   const renderHeader = () => {
     return <CommonHeader title={'Voice Note'} isBack={true} />;
@@ -90,7 +201,6 @@ const VoiceNote = () => {
 
   const stopRecordingAnimations = () => {
     setIsRecording(false);
-    setIsPaused(false);
     progressAnim.setValue(0);
     svgProgressAnim.stopAnimation();
     rippleAnim.stopAnimation();
@@ -99,10 +209,9 @@ const VoiceNote = () => {
 
   const startRecordingAnimations = () => {
     setIsRecording(true);
-    setIsPaused(false);
 
     // Calculate remaining duration and current progress
-    const maxTime = 1 * 60 * 1000; // 2 minutes
+    const maxTime = 1 * 60 * 1000; // 1 minute
     const currentTotalTime = totalRecordingTime;
     const remainingDuration = maxTime - currentTotalTime;
     const startValue = currentTotalTime / maxTime;
@@ -142,14 +251,6 @@ const VoiceNote = () => {
     ).start();
   };
 
-  const pauseRecordingAnimations = () => {
-    setIsPaused(true);
-    progressAnim.stopAnimation();
-    svgProgressAnim.stopAnimation();
-    rippleAnim.stopAnimation();
-    rippleAnim.setValue(0);
-  };
-
   // Recording functions
   const onStartRecord = async () => {
     try {
@@ -170,104 +271,42 @@ const VoiceNote = () => {
         }
       }
 
-      const result = await audioRecorderPlayer.startRecorder();
+      // Initialize AudioRecord after permission is granted
+      initializeAudioRecord();
 
-      audioRecorderPlayer.addRecordBackListener((e) => {
-        const currentTime = (e.currentPosition || 0) + totalRecordingTime;
-        console.log('currentTime from start......', currentTime)
-        setRecordingTime(currentTime);
-        return;
-      });
+      // Small delay to ensure initialization is complete
+      setTimeout(() => {
+        try {
+          AudioRecord.start();
+          startRecordingTimer();
+          startRecordingAnimations();
+        } catch (error) {
+          console.log('Error starting recording after init:', error);
+          Alert.alert('Error', 'Failed to start recording');
+        }
+      }, 100);
 
-      console.log('result from start......', result)
-
-      setRecordingUri(result);
-      startRecordingAnimations();
     } catch (e) {
       console.log('Error starting recording:', e);
       Alert.alert('Error', 'Failed to start recording');
     }
   };
 
-  const onPauseRecord = async () => {
-    try {
-      await audioRecorderPlayer.pauseRecorder();
-      audioRecorderPlayer.removeRecordBackListener();
-      setTotalRecordingTime(recordingTime);
-      pauseRecordingAnimations();
-    } catch (e) {
-      console.log('Error pausing recording:', e);
-      Alert.alert('Error', 'Failed to pause recording');
-    }
-  };
-
-  const onResumeRecord = async () => {
-    try {
-      await audioRecorderPlayer.resumeRecorder();
-
-      audioRecorderPlayer.addRecordBackListener((e) => {
-        const currentTime = (e.currentPosition || 0) + totalRecordingTime;
-        setRecordingTime(currentTime);
-        return;
-      });
-
-      startRecordingAnimations();
-    } catch (e) {
-      console.log('Error resuming recording:', e);
-      Alert.alert('Error', 'Failed to resume recording');
-    }
-  };
-
   const onStopRecord = async () => {
     try {
-      const result = await audioRecorderPlayer.stopRecorder();
-      audioRecorderPlayer.removeRecordBackListener();
-      setRecordingUri(result);
+      const audioFile = await AudioRecord.stop();
+      stopRecordingTimer();
+      setRecordingUri(audioFile);
       setTotalRecordingTime(recordingTime);
       stopRecordingAnimations();
+      
+      // Reset audio session after recording stops
+      setTimeout(() => {
+        resetAudioSessionForPlayback();
+      }, 500);
     } catch (e) {
       console.log('Error stopping recording:', e);
       Alert.alert('Error', 'Failed to stop recording');
-    }
-  };
-
-  const onStartPlay = async () => {
-    try {
-      await audioRecorderPlayer.startPlayer(recordingUri);
-      audioRecorderPlayer.setVolume(1.0);
-
-      audioRecorderPlayer.addPlayBackListener((e) => {
-        setDuration(e.duration || duration);
-
-        if (e.currentPosition >= e.duration) {
-          onStopPlay();
-        }
-        return;
-      });
-
-      setIsPlaying(true);
-    } catch (e) {
-      console.log('Error playing recording:', e);
-      Alert.alert('Error', 'Failed to play recording');
-    }
-  };
-
-  const onPausePlay = async () => {
-    try {
-      await audioRecorderPlayer.pausePlayer();
-      setIsPlaying(false);
-    } catch (e) {
-      console.log('Error pausing playback:', e);
-    }
-  };
-
-  const onStopPlay = async () => {
-    try {
-      await audioRecorderPlayer.stopPlayer();
-      audioRecorderPlayer.removePlayBackListener();
-      setIsPlaying(false);
-    } catch (e) {
-      console.log('Error stopping playback:', e);
     }
   };
 
@@ -277,8 +316,8 @@ const VoiceNote = () => {
     try {
       const formData = new FormData();
 
-      const audioType = Platform.OS === 'ios' ? 'audio/m4a' : 'audio/mp4';
-      const fileName = Platform.OS === 'ios' ? 'recording.m4a' : 'recording.mp4';
+      const audioType = 'audio/wav';
+      const fileName = 'recording.wav';
 
       formData.append(`file`, {
         uri: Platform.OS === 'android' ? `file://${audioUri}` : audioUri,
@@ -286,7 +325,7 @@ const VoiceNote = () => {
         type: audioType,
       });
 
-      const response: any = await apiServices.postCall(
+      const response = await apiServices.postCall(
         END_POINTS.UPLOAD_VOICE_URL,
         formData,
         {},
@@ -296,11 +335,11 @@ const VoiceNote = () => {
         }
       );
 
-
       console.log('response.....', response)
 
       const { sucess, data, message } = response
       if (response?.sucess) {
+        // resetAudioSessionForPlayback();
         mutate({
           body: {
             title: generateVoiceNoteFunctionName(),
@@ -309,13 +348,6 @@ const VoiceNote = () => {
           }
         })
       }
-      // if (response.ok) {
-      //   const result = await response.json();
-      //   Alert.alert('Success', 'Recording uploaded successfully!');
-      //   return result;
-      // } else {
-      //   throw new Error('Upload failed');
-      // }
     } catch (error) {
       console.log('Upload error:', error);
       handleReset();
@@ -324,8 +356,8 @@ const VoiceNote = () => {
     }
   };
 
-  function generateVoiceNoteFunctionName(): string {
-    const timestamp = Date.now(); // or use a random number if preferred
+  function generateVoiceNoteFunctionName() {
+    const timestamp = Date.now();
     return `Voice_note${timestamp}`;
   }
 
@@ -345,12 +377,13 @@ const VoiceNote = () => {
         Authorization: `Bearer ${accessToken}`,
       });
     },
-    onSuccess: (data: any) => {
+    onSuccess: (data) => {
+      resetAudioSessionForPlayback();
       ToastMessage.TOAST_LONG_BOTTOM(data?.message);
       dispatch(addNoteInAppointmentDetails(data?.data))
       navigation.goBack();
     },
-    onError: (error: errorTypes) => {
+    onError: (error) => {
       ErrorMethods.errorHandler(error);
     },
   });
@@ -359,16 +392,20 @@ const VoiceNote = () => {
     if (isUploading) return; // Prevent multiple save attempts
 
     let uriToUpload = recordingUri;
+    console.log('uriToUpload........', uriToUpload)
 
     // If currently recording, stop it first to get the URI
-    if (isRecording || isPaused) {
+    if (isRecording) {
       try {
-        const result = await audioRecorderPlayer.stopRecorder();
-        audioRecorderPlayer.removeRecordBackListener();
-        // uriToUpload = result;
+        const result = await AudioRecord.stop();
+        stopRecordingTimer();
         setRecordingUri(result);
         setTotalRecordingTime(recordingTime);
         stopRecordingAnimations();
+        uriToUpload = result;
+        
+        // Reset audio session after stopping recording for save
+        
       } catch (e) {
         console.log('Error stopping recording for save:', e);
         Alert.alert('Error', 'Failed to save recording');
@@ -379,6 +416,7 @@ const VoiceNote = () => {
     if (uriToUpload) {
       setIsUploading(true);
       try {
+        console.log('file url uriToUpload ........', uriToUpload)
         await uploadRecording(uriToUpload);
         // Reset everything after successful upload
         handleReset();
@@ -393,12 +431,10 @@ const VoiceNote = () => {
   };
 
   const handleReset = () => {
-    // Stop any ongoing recording or playback
-    if (isRecording || isPaused) {
-      audioRecorderPlayer.stopRecorder();
-      audioRecorderPlayer.removeRecordBackListener();
-    } else if (isPlaying) {
-      onStopPlay();
+    console.log('handel reset................')
+    if (isRecording) {
+      AudioRecord.stop();
+      stopRecordingTimer();
     }
 
     // Reset all states
@@ -413,55 +449,20 @@ const VoiceNote = () => {
     // Reset all animations
     progressAnim.setValue(0);
     svgProgressAnim.setValue(0);
+    
+    // Reset audio session when resetting
+    setTimeout(() => {
+      resetAudioSessionForPlayback();
+    }, 200);
   };
 
-  const handlePlayPause = () => {
-    if (recordingUri) {
-      if (isPlaying) {
-        onPausePlay();
-      } else {
-        onStartPlay();
-      }
-    }
-  };
-
-  // Fixed handleMicPress function - removed platform restriction
+  // Fixed handleMicPress function
   const handleMicPress = async () => {
     // Don't allow mic actions while uploading
     if (isUploading) return;
+    if (isRecording) return;
 
-    // Request permission for Android
-    if (Platform.OS === 'android') {
-      const granted = await PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.RECORD_AUDIO,
-        {
-          title: 'Microphone Permission',
-          message: 'App needs access to your microphone',
-          buttonNeutral: 'Ask Me Later',
-          buttonNegative: 'Cancel',
-          buttonPositive: 'OK',
-        }
-      );
-      if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
-        Alert.alert('Permission Denied', 'Microphone permission is required');
-        return;
-      }
-    }
-
-    // Handle different states
-    if (isRecording && !isPaused) {
-      // Currently recording -> Pause
-      onPauseRecord();
-    } else if (isPaused) {
-      // Currently paused -> Resume
-      onResumeRecord();
-    } else if (recordingUri && !isRecording) {
-      // Has recording but not recording -> Play/Pause playback
-      handlePlayPause();
-    } else {
-      // No recording -> Start new recording
-      onStartRecord();
-    }
+    onStartRecord();
   };
 
   // Generic Animated SVG Progress Circle Component
@@ -534,14 +535,17 @@ const VoiceNote = () => {
             progressColor={Colors.default_001}
           >
             {/* Mic Button */}
-            <View
+            <TouchableOpacity
+              disabled={isUploading || isRecording}
+              onPress={() => handleMicPress()}
               style={{
                 width: wp(30),
                 height: wp(30),
                 borderRadius: wp(15),
-                backgroundColor: Colors.default_001,
+                backgroundColor:  Colors.default_001,
                 justifyContent: 'center',
                 alignItems: 'center',
+                opacity: (isUploading || isRecording) ? 0.7 : 1,
               }}
             >
               <CustomImage
@@ -549,12 +553,13 @@ const VoiceNote = () => {
                 height={wp(10)}
                 width={wp(10)}
                 resizeMode="contain"
+               
               />
-            </View>
+            </TouchableOpacity>
           </AnimatedProgressCircle>
 
           {/* Multiple ripple effects during recording */}
-          {isRecording && !isPaused && (
+          {isRecording && (
             <>
               <Animated.View
                 style={{
@@ -654,19 +659,7 @@ const VoiceNote = () => {
       );
     }
 
-    const getRecordButtonIcon = () => {
-      if (isRecording && !isPaused) return images.playpause; // Show pause icon when recording
-      if (isPaused) return images.play; // Show play/resume icon when paused
-      return images.microphone; // Show mic icon for start
-    };
-
-    const getButtonText = () => {
-      if (isRecording && !isPaused) return 'Pause';
-      if (isPaused) return 'Resume';
-      return 'Start';
-    };
-
-    const canSave = recordingUri || isRecording || isPaused;
+    const canSave = recordingUri || isRecording;
 
     return (
       <View
@@ -703,36 +696,6 @@ const VoiceNote = () => {
           <BlankSpace height={hp(1)} />
           <CustomText
             text="Reset"
-            fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={textSize.small_1xl}
-            color={Colors.secondary_006}
-          />
-        </View>
-
-        {/* Single Central Button: Start / Pause / Resume */}
-        <View style={{ alignItems: 'center' }}>
-          <TouchableOpacity
-            onPress={handleMicPress}
-            style={{
-              width: wp(16),
-              height: wp(16),
-              borderRadius: wp(8),
-              backgroundColor: Colors.default_001,
-              justifyContent: 'center',
-              alignItems: 'center',
-            }}
-          >
-            <Image
-              source={getRecordButtonIcon()}
-
-              tintColor={'white'}
-              style={{ height: wp(6), width: wp(6), resizeMode: 'contain' }}
-
-            />
-          </TouchableOpacity>
-          <BlankSpace height={hp(1)} />
-          <CustomText
-            text={getButtonText()}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_1xl}
             color={Colors.secondary_006}

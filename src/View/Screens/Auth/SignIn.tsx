@@ -276,8 +276,8 @@ const SignIn = ({navigation}: Props): JSX.Element => {
         'email',
         'https://www.googleapis.com/auth/drive.readonly',
       ],
-      // webClientId:
-      //   '253665144930-omu6j1ukvhim4tdk5lmvq8r44eijh42a.apps.googleusercontent.com',
+       webClientId:
+       '740810938609-j4a7g9pqrqftphbm2rdraigk1565doia.apps.googleusercontent.com',
 
       offlineAccess: false,
       hostedDomain: '',
@@ -289,7 +289,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
         if (hasPlayService) {
           GoogleSignin.signIn()
             .then(userInfo => {
-              console.log(JSON.stringify(userInfo));
+              console.log('user info from the google sign in',JSON.stringify(userInfo));
             })
             .catch(e => {
               console.log('ERROR IS: ' + JSON.stringify(e));
@@ -301,57 +301,57 @@ const SignIn = ({navigation}: Props): JSX.Element => {
       });
   };
 
-  const handleFacebookLogin = async () => {
-    try {
-      // Request Facebook login permissions
-      const loginResult = await LoginManager.logInWithPermissions([
-        'public_profile',
-        'openid',
-      ]);
+  // const handleFacebookLogin = async () => {
+  //   try {
+  //     // Request Facebook login permissions
+  //     const loginResult = await LoginManager.logInWithPermissions([
+  //       'public_profile',
+  //       'openid',
+  //     ]);
 
-      if (loginResult.isCancelled) {
-        console.log('Facebook login was cancelled by user.');
-        return;
-      }
+  //     if (loginResult.isCancelled) {
+  //       console.log('Facebook login was cancelled by user.');
+  //       return;
+  //     }
 
-      let accessToken: string | null = null;
+  //     let accessToken: string | null = null;
 
-      if (Platform.OS === 'ios') {
-        // Get iOS authentication token
-        const authTokenResult =
-          await AuthenticationToken.getAuthenticationTokenIOS();
-        accessToken = authTokenResult?.authenticationToken ?? null;
-      } else {
-        // Get Android access token
-        const accessTokenResult = await AccessToken.getCurrentAccessToken();
-        accessToken = accessTokenResult?.accessToken ?? null;
-      }
+  //     if (Platform.OS === 'ios') {
+  //       // Get iOS authentication token
+  //       const authTokenResult =
+  //         await AuthenticationToken.getAuthenticationTokenIOS();
+  //       accessToken = authTokenResult?.authenticationToken ?? null;
+  //     } else {
+  //       // Get Android access token
+  //       const accessTokenResult = await AccessToken.getCurrentAccessToken();
+  //       accessToken = accessTokenResult?.accessToken ?? null;
+  //     }
 
-      if (!accessToken) {
-        console.log('Failed to obtain access token.');
-        return;
-      }
+  //     if (!accessToken) {
+  //       console.log('Failed to obtain access token.');
+  //       return;
+  //     }
 
-      console.log('Access Token:', accessToken);
+  //     console.log('Access Token:', accessToken);
 
-      // Optional: Fetch additional user info from Facebook Graph API
-      const userData = await fetchFacebookUserData(accessToken);
-      console.log('Facebook User Data:', userData);
-    } catch (error) {
-      console.error('Facebook login error:', error);
-    }
-  };
+  //     // Optional: Fetch additional user info from Facebook Graph API
+  //     const userData = await fetchFacebookUserData(accessToken);
+  //     console.log('Facebook User Data:', userData);
+  //   } catch (error) {
+  //     console.error('Facebook login error:', error);
+  //   }
+  // };
 
   // Helper function to fetch user info from Facebook Graph API
-  const fetchFacebookUserData = async (token: string) => {
-    const response = await fetch(
-      `https://graph.facebook.com/me?fields=id,name,email,picture.type(large)&access_token=${token}`,
-    );
-    if (!response.ok) {
-      throw new Error('Failed to fetch Facebook user data');
-    }
-    return response.json();
-  };
+  // const fetchFacebookUserData = async (token: string) => {
+  //   const response = await fetch(
+  //     `https://graph.facebook.com/me?fields=id,name,email,picture.type(large)&access_token=${token}`,
+  //   );
+  //   if (!response.ok) {
+  //     throw new Error('Failed to fetch Facebook user data');
+  //   }
+  //   return response.json();
+  // };
 
   const renderSocialIcons = () => {
     return (

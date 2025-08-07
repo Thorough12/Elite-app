@@ -58,7 +58,7 @@
 		<string>The app needs temporary access to your location to complete this action.</string>
 	</dict>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>We need access to your microphone to upload photos</string>
+	<string>We need access to your microphone to record voice notes.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>We need access to your photo library to upload photos</string>
 	<key>UIAppFonts</key>

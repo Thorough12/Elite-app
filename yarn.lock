@@ -6645,10 +6645,15 @@ react-is@^19.1.0:
   resolved "https://registry.npmjs.org/react-is/-/react-is-19.1.0.tgz"
   integrity sha512-Oe56aUPnkHyyDxxkvqtd7KkdQP5uIUfHxd5XTb3wE9d/kRnZLmKbDB0GWk919tdQ+mxxPtG6EAs6RMT6i1qtHg==
 
-react-native-audio-recorder-player@^4.2.1:
-  version "4.2.1"
-  resolved "https://registry.yarnpkg.com/react-native-audio-recorder-player/-/react-native-audio-recorder-player-4.2.1.tgz#c6ddb373695227aef03e5d1ca093bb2e51f4fde4"
-  integrity sha512-bNMw3yJqcikhEAdHKP3czSVHRF9fuebs+nxLt4F35MKwG5cMT8COM/NrhHJSSKoFGsdvtfAyAIbyras8ujY1AA==
+react-native-audio-record@^0.2.2:
+  version "0.2.2"
+  resolved "https://registry.yarnpkg.com/react-native-audio-record/-/react-native-audio-record-0.2.2.tgz#9cbb0ddd3cbdd18f5edfabae812c0bc9c680e928"
+  integrity sha512-+JEY3AWz21xylePbXZ81DLHcqU5oJYztn3Uel3ay53P3ZrvJlwfmOmyOuoavA9boPV1O0dLLQIu9gC7xbKwNvQ==
+
+react-native-audio-session@^0.0.6:
+  version "0.0.6"
+  resolved "https://registry.yarnpkg.com/react-native-audio-session/-/react-native-audio-session-0.0.6.tgz#b22ef538377c0694454a32d09dd66dfd5b0cd89b"
+  integrity sha512-JKhfYhJXExdp29sRNGG/RKy9e9XlXUTIdx8QCBtIFGEJ62ADW9kHJmChu97qdZveVgyYzjoolE/XZFBNk2Zm0g==
 
 react-native-create-thumbnail@^2.1.1:
   version "2.1.1"
@@ -6716,11 +6721,6 @@ react-native-modal-datetime-picker@^18.0.0:
   dependencies:
     prop-types "^15.7.2"
 
-react-native-nitro-modules@^0.27.1:
-  version "0.27.2"
-  resolved "https://registry.yarnpkg.com/react-native-nitro-modules/-/react-native-nitro-modules-0.27.2.tgz#1394c50096f55d3ef9da612299eb48ffb45bc572"
-  integrity sha512-wHUs6m4e1MkhV7oPMNSZwCZcoaepLNfPScc+Pm9pwgtv26sTADXnu66MzyodSl6kO6TcTC1Pf+5VyQMgesx08w==
-
 react-native-paper@^5.14.5:
   version "5.14.5"
   resolved "https://registry.npmjs.org/react-native-paper/-/react-native-paper-5.14.5.tgz"
@@ -6785,6 +6785,11 @@ react-native-skeleton-placeholder@^5.2.4:
   version "5.2.4"
   resolved "https://registry.npmjs.org/react-native-skeleton-placeholder/-/react-native-skeleton-placeholder-5.2.4.tgz"
   integrity sha512-OZntVq1hU1UX33FltxK2ezT2v9vHIhV8YnEbnMWUCvxT0N9OsgD1qxiHm6qb9YRJVgq2o5z3S7dNPsPnDF/jNg==
+
+react-native-sound-player@^0.14.5:
+  version "0.14.5"
+  resolved "https://registry.yarnpkg.com/react-native-sound-player/-/react-native-sound-player-0.14.5.tgz#cb9f854ab18859fd955e23448d97c85da0af29d9"
+  integrity sha512-/fCP91KNNCJ8RindTMERklLCbQ+Vjbd6aGY7ZX2W92mRNvAkbPCQ99PZkvYqJsC7VgUn18rxvGmneZbhb7LnxQ==
 
 react-native-svg@^15.12.0:
   version "15.12.0"
