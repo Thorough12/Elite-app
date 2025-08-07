@@ -13,7 +13,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {memo, useEffect, useRef} from 'react';
+import React, {memo, useEffect, useRef, useState} from 'react';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
 import {SizeType, useSize} from '../../../Utils/useSize';
@@ -118,7 +118,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
   const dispatch = useAppDispatch();
 
   const service = useAppSelector(state => state.MasterDataSlice.SERVICE);
-
+  const [cleanSuggestion, setcleanSuggestion] = useState<any>(false);
   const dayRef = useRef<TextInput>(null);
   const monthRef = useRef<TextInput>(null);
   const yearRef = useRef<TextInput>(null);
@@ -203,6 +203,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
   };
 
   const handelPlaces = (item: any) => {
+    setcleanSuggestion(true)
     const city =
       item.addressComponents.find(comp => comp.types?.includes('locality'))
         ?.longText || '';
@@ -359,6 +360,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           text={values.street_address}
           label={translate(lngKey.Location)}
           placeData={handelPlaces}
+          cleanSuggetion={cleanSuggestion}
         />
         <BlankSpace height={hp(2)} />
         <CustomText

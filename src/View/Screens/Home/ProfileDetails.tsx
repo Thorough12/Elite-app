@@ -42,6 +42,7 @@ import {ProfileDetailsListCard} from '../../Components/ProfileDetailsListCard';
 import LinearGradientWrapper from '../../../Utils/LinearGradientWrapper';
 import {useTranslate} from '../../../i18n/useTranslate';
 import {lngKey} from '../../../i18n/lngKey';
+import {LanguageSelectionData} from '../../Components/Const';
 
 const ProfileDetails = () => {
   const {wp, hp} = useResponsive();
@@ -56,6 +57,15 @@ const ProfileDetails = () => {
   //Redux
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const token = useAppSelector(state => state.AuthSlice.TOKEN);
+  console.log('userDetails.language:', userDetails?.language);
+  console.log(
+    'Matched language:',
+    LanguageSelectionData.find(
+      lang =>
+        lang.value.toLowerCase() ===
+        (userDetails?.language ?? '').toLowerCase(),
+    ),
+  );
 
   const styles = StyleSheet.create({
     profileImageMainView: {
@@ -292,10 +302,12 @@ const ProfileDetails = () => {
           heading={translate(lngKey.Location)}
           details={userDetails?.street_address || ''}
         />
+
         <ProfileDetailsListCard
           heading={translate(lngKey.PrimaryLanguage)}
           details={returnTheLanguage(userDetails?.language) || ''}
         />
+
         <ProfileDetailsListCard
           heading={translate(lngKey.Medicalconditions)}
           details={
@@ -344,6 +356,11 @@ const ProfileDetails = () => {
           <ProfileDetailsListCard
             heading={translate(lngKey.Homeaddress)}
             details={userDetails?.street_address || ''}
+          />
+          {/* ---added primaryt language suggestion */}
+          <ProfileDetailsListCard
+            heading={translate(lngKey.PrimaryLanguage)}
+            details={userDetails?.language || ''}
           />
 
           <ProfileDetailsListCard

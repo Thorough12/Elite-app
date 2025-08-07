@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useRef} from 'react';
+import React, {useRef, useState} from 'react';
 import Background from '../../Components/Background';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
@@ -63,6 +63,7 @@ const EditProfile = () => {
   const dayRef = useRef<TextInput>(null);
   const monthRef = useRef<TextInput>(null);
   const yearRef = useRef<TextInput>(null);
+   const [cleanSuggestion, setcleanSuggestion] = useState<any>(true);
 
   //Redux
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
@@ -157,6 +158,7 @@ const EditProfile = () => {
 
   //Handling date selection.
   const handelPlaces = (item: any) => {
+      setcleanSuggestion(true)
     const city =
       item.addressComponents.find(comp => comp.types?.includes('locality'))
         ?.longText || '';
@@ -348,6 +350,7 @@ const EditProfile = () => {
           text={values.street_address}
           label={translate(lngKey.Location)}
           placeData={handelPlaces}
+          cleanSuggetion={cleanSuggestion}
         />
         <BlankSpace height={hp(2)} />
 
