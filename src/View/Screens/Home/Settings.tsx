@@ -135,6 +135,12 @@ const Settings = ({navigation}: Props): JSX.Element => {
     return <CommonHeader title={translate(lngKey.Settings)} isBack={true} />;
   };
 
+  const truncateName = (name?: string, maxLen: number = 15): string => {
+    if (!name) return '';
+    if (name.length <= maxLen) return name;
+    return name.substring(0, maxLen) + '...';
+  };
+
   const renderProfileBar = () => {
     return (
       <LinearGradientWrapper
@@ -179,10 +185,13 @@ const Settings = ({navigation}: Props): JSX.Element => {
             />
             <BlankSpace width={wp(3)} />
             <CustomText
-              text={userDetails?.full_name}
+              text={truncateName(userDetails?.full_name, 15)}
+              ellipsizeMode="tail"
+              numberOfLines={1}
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.medium_1x}
               color={Colors.secondary_001}
+              style={{maxWidth: '100%'}}
             />
             <View
               style={{
@@ -230,16 +239,16 @@ const Settings = ({navigation}: Props): JSX.Element => {
                 setSelectedItem(item.id);
                 setTimeout(() => {
                   if (item.id === 3) {
-                    navigation.navigate(Screens.LanguageSelection);
+                    navigation.navigate(Screens.History);
                   } else if (item.id === 2) {
                     navigation.navigate(Screens.ChangePassword);
                   } else if (item.id === 1) {
                     navigation.navigate(Screens.Support);
                   } else if (item.id === 5) {
-                    navigation.navigate(Screens.History);
-                  } else if (item.id === 6) {
-                    navigation.navigate(Screens.Assesment);
+                    navigation.navigate(Screens.LanguageSelection);
                   } else if (item.id === 4) {
+                    navigation.navigate(Screens.Assesment);
+                  } else if (item.id === 6) {
                     setShowLogoutModal(true);
                   }
                 }, 200);

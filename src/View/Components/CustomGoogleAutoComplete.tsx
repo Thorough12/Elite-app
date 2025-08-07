@@ -24,6 +24,8 @@ type Props = {
   label?: string;
   placeData: (data: PlaceDetails & { address: string }) => void;
   children?: React.ReactNode;
+  predictionState?:[];
+  cleanSuggetion:boolean
 };
 
 export const CustomGoogleAutoComplete: React.FC<Props> = ({
@@ -31,6 +33,8 @@ export const CustomGoogleAutoComplete: React.FC<Props> = ({
   label,
   placeData,
   children,
+  predictionState=[],
+  cleanSuggetion=false,
 }) => {
     
   const [predictions, setPredictions] = useState<Prediction[] | null>(null);
@@ -62,7 +66,14 @@ export const CustomGoogleAutoComplete: React.FC<Props> = ({
     });
 
     const data = await response.json();
-    setPredictions(data?.suggestions ?? []);
+    // setPredictions(predictionState)
+    if(cleanSuggetion){
+      setPredictions(predictionState)
+    }
+    else{
+
+      setPredictions(data?.suggestions ?? predictionState);
+    }
     console.log('Predictions:', JSON.stringify(data));
   }
 

@@ -1,3 +1,6 @@
+/* eslint-disable react/no-unstable-nested-components */
+/* eslint-disable @typescript-eslint/no-shadow */
+/* eslint-disable react-native/no-inline-styles */
 import {
   FlatList,
   Keyboard,
@@ -10,7 +13,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useEffect, useRef} from 'react';
+import React, {memo, useEffect, useRef, useState} from 'react';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
 import {SizeType, useSize} from '../../../Utils/useSize';
@@ -60,6 +63,54 @@ type Props = NativeStackScreenProps<ScreenParamList, Screens.SignUp>;
 const SignUp = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
 
+  // used memo to avoid unecessary re renders
+  const UserTypeButton = memo(
+    ({
+      item,
+      isSelected,
+      onPress,
+      Colors,
+      translate,
+      wp,
+      hp,
+    }: {
+      item: {label: string; value: string};
+      isSelected: boolean;
+      onPress: () => void;
+      Colors: ReturnType<typeof useColor>;
+      translate: (key: string) => string;
+      wp: (percentage: number) => number;
+      hp: (percentage: number) => number;
+    }) => {
+      return (
+        <TouchableOpacity
+          onPress={onPress}
+          style={{
+            height: hp(4.5),
+            paddingHorizontal: wp(4),
+            backgroundColor: isSelected
+              ? Colors.default_001
+              : Colors.secondary_001,
+            borderRadius: wp(3.5),
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderWidth: wp(0.5),
+            borderColor: Colors.secondary_013,
+          }}>
+          <CustomText
+            text={translate(item.label)}
+            fontFamily={FontsVariant.FigtreeMedium}
+            fontSize={textSize.small_3x}
+            color={isSelected ? Colors.secondary_001 : Colors.default_001}
+          />
+        </TouchableOpacity>
+      );
+    },
+    (prevProps, nextProps) =>
+      prevProps.isSelected === nextProps.isSelected &&
+      prevProps.item.value === nextProps.item.value,
+  );
+
   const Colors = useColor();
   const {getSize} = useSize();
   const {translate} = useTranslate();
@@ -67,7 +118,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
   const dispatch = useAppDispatch();
 
   const service = useAppSelector(state => state.MasterDataSlice.SERVICE);
-
+  const [cleanSuggestion, setcleanSuggestion] = useState<any>(false);
   const dayRef = useRef<TextInput>(null);
   const monthRef = useRef<TextInput>(null);
   const yearRef = useRef<TextInput>(null);
@@ -90,7 +141,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
       if (validateDateOfBirth(values.dob)) {
         mutate({...values, dob: formatDateOfBirth(values.dob)});
       } else {
-        ToastMessage.TOAST_LONG_BOTTOM(translate(lngKey.Invaliddaterange));
+        ToastMessage.TOAST_LONG_BOTTOM(translate(lngKey.InvalidDateMsg));
       }
       mutate(values);
     },
@@ -131,31 +182,19 @@ const SignUp = ({navigation}: Props): JSX.Element => {
             const isSelected = values.role === item.value;
 
             return (
-              <TouchableOpacity
+              <UserTypeButton
+                item={item}
+                isSelected={isSelected}
+                Colors={Colors}
+                translate={translate}
+                wp={wp}
+                hp={hp}
                 onPress={() => {
                   setFieldValue('social_security_no', '');
                   setFieldValue('services', []);
                   setFieldValue('role', item.value);
                 }}
-                style={{
-                  height: hp(4.5),
-                  paddingHorizontal: wp(4),
-                  backgroundColor: isSelected
-                    ? Colors.default_001
-                    : Colors.secondary_001,
-                  borderRadius: wp(3.5),
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  borderWidth: wp(0.5),
-                  borderColor: Colors.secondary_013,
-                }}>
-                <CustomText
-                  text={translate(item.label)}
-                  fontFamily={FontsVariant.FigtreeMedium}
-                  fontSize={textSize.small_3x}
-                  color={isSelected ? Colors.secondary_001 : Colors.default_001}
-                />
-              </TouchableOpacity>
+              />
             );
           }}
         />
@@ -164,6 +203,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
   };
 
   const handelPlaces = (item: any) => {
+    setcleanSuggestion(true)
     const city =
       item.addressComponents.find(comp => comp.types?.includes('locality'))
         ?.longText || '';
@@ -320,6 +360,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           text={values.street_address}
           label={translate(lngKey.Location)}
           placeData={handelPlaces}
+          cleanSuggetion={cleanSuggestion}
         />
         <BlankSpace height={hp(2)} />
         <CustomText
@@ -586,7 +627,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
                 />
                 <BlankSpace height={hp(2)} />
                 <CustomDropdown
-                  dropdownPosition={'top'}
+                  dropdownPosition={'bottom'}
                   label={translate(lngKey.Services)}
                   data={service}
                   values={values?.services || []} // Formik current value
@@ -600,6 +641,28 @@ const SignUp = ({navigation}: Props): JSX.Element => {
             <BlankSpace height={hp(3)} />
 
             {renderButton()}
+            <View
+              style={{
+                flexDirection: 'row',
+                // position: 'absolute',
+                top: hp(3),
+                alignSelf: 'center',
+              }}>
+              <CustomText
+                text={translate(lngKey.Alreadyhaveanaccount)}
+                fontFamily={FontsVariant.FigtreeRegular}
+                fontSize={textSize.small_4x}
+                color={Colors.secondary_003}
+              />
+              <BlankSpace width={wp(1)} />
+              <CustomText
+                onPress={() => navigation.navigate(Screens.SignIn)}
+                text={translate(lngKey.SignIn)}
+                fontFamily={FontsVariant.FigtreeSemiBold}
+                fontSize={textSize.small_4x}
+                color={Colors.secondary_009}
+              />
+            </View>
             <BlankSpace height={hp(3)} />
           </ScrollView>
         </KeyboardAvoidingView>

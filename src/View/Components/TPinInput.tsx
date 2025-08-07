@@ -1,10 +1,10 @@
-import React, { createRef, useEffect, useState } from 'react';
-import { TextInput, View, TextInputProps, StyleSheet } from 'react-native';
-import { useResponsive } from '../../Controller/Styles/useResponsive';
-import { useColor } from '../../Model/Color/useColor';
-import { textSize } from '../../Utils/textSize';
-import { FontsVariant } from '../../Utils/fontsVariant';
-
+/* eslint-disable react-native/no-inline-styles */
+import React, {createRef, useEffect, useState} from 'react';
+import {TextInput, View, TextInputProps, StyleSheet} from 'react-native';
+import {useResponsive} from '../../Controller/Styles/useResponsive';
+import {useColor} from '../../Model/Color/useColor';
+import {textSize} from '../../Utils/textSize';
+import {FontsVariant} from '../../Utils/fontsVariant';
 
 type Props = {
   inputCount?: number;
@@ -17,7 +17,7 @@ export const TPinInput = ({
   onChange,
   disabled = false,
 }: Props): JSX.Element => {
-  const { wp } = useResponsive();
+  const {wp} = useResponsive();
   const Colors = useColor();
 
   const [tpin, setTpin] = useState<string[]>(Array(inputCount).fill(''));
@@ -55,7 +55,7 @@ export const TPinInput = ({
             borderColor: Colors.secondary_005,
             borderRadius: wp(5),
             backgroundColor: Colors.secondary_001,
-            color: Colors.secondary_004,
+            color: 'grey',
             fontSize: textSize.medium_1x,
             fontFamily: FontsVariant.FigtreeRegular,
             marginLeft: i === 0 ? 0 : wp(2),
@@ -71,12 +71,8 @@ export const TPinInput = ({
               inputRefs[i + 1].current?.focus();
             }
           }}
-          onKeyPress={({ nativeEvent }) => {
-            if (
-              nativeEvent.key === 'Backspace' &&
-              tpin[i] === '' &&
-              i > 0
-            ) {
+          onKeyPress={({nativeEvent}) => {
+            if (nativeEvent.key === 'Backspace' && tpin[i] === '' && i > 0) {
               inputRefs[i - 1].current?.focus();
             }
           }}

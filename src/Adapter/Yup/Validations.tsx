@@ -32,8 +32,14 @@ export const Validations = {
   old_password: string().required('Old password is required'),
   phone: string()
     .required('Phone number is required')
-    .matches(/^\d{10}$/, 'Phone number must be exactly 10 digits'),
-
+    .matches(/^\d+$/, 'Phone number must contain only digits')
+    .min(7, 'Phone number must be at least 7 digits')
+    .max(15, 'Phone number cannot exceed 15 digits')
+    .test('not-all-same', 'Invalid phone number', value => {
+      if (!value) return false;
+      // Reject if all digits are the same
+      return !/^(.)\1+$/.test(value);
+    }),
   dob: object({
     day: string()
       .required('Day is required')
@@ -77,6 +83,6 @@ export const Validations = {
 
   profile_picture_url: string(),
   gender: string().required('Gender is required'),
-  user_description:string().required('Bio is required'),
+  user_description: string().required('Bio is required'),
   services: array().of(string()),
 };
