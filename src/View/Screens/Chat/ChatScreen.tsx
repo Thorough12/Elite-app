@@ -42,7 +42,7 @@ import { apiServices } from '../../../Adapter/Axios/axiosService';
 import { colorLog } from '../../../Utils/colorLog';
 import { errorTypes } from '../../../Types/types';
 import { ErrorMethods } from '../../../Utils/ErrorHandler';
-import { getOrCreateChatId, sendMessage as sendMessageHelper, markUnseenMessagesAsSeen, updateUserFcmToken } from '../../../Utils/firebaseChatHelpers';
+import { getOrCreateChatId, sendMessage as sendMessageHelper, markUnseenMessagesAsSeen, updateUserFcmToken, sendGroupMessage } from '../../../Utils/firebaseChatHelpers';
 import Icon from '@react-native-vector-icons/material-design-icons';
 import messaging from '@react-native-firebase/messaging';
 
@@ -67,11 +67,10 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const route = useRoute<any>();
-  const { chatId: navChatId, otherUserId, otherUser } = route.params || {};
+  const { chatId: navChatId, otherUserId, otherUser, groupDetails, isGroup } = route.params || {};
 
 
 
-  console.log(otherUser, '...................')
 
   const [messages, setMessages] = useState<FirestoreMessage[]>([]);
   const [input, setInput] = useState('');
@@ -81,6 +80,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
   const [isUploading, setIsUploading] = useState(false);
   const [activeChatId, setActiveChatId] = useState(navChatId);
 
+
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const token = useAppSelector(state => state.AuthSlice.TOKEN);
   const FCM_Token = useAppSelector(state => state.AuthSlice.FCM_TOKEN);
@@ -88,7 +88,10 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
   const userId = userDetails?.id;
 
 
+  console.log(otherUser, '...................', navChatId, '.....', otherUserId)
+  console.log('activeChat id', activeChatId)
   console.log('message', messages)
+  console.log('groupDetails', groupDetails)
 
   // Setup chatId if not present
   useEffect(() => {
@@ -104,7 +107,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
             avatarUrl: otherUser.profilePhoto,
           },
         };
-        const newChatId = await getOrCreateChatId(userId, otherUserId, userInfo,FCM_Token);
+        const newChatId = await getOrCreateChatId(userId, otherUserId, userInfo, FCM_Token);
         setActiveChatId(newChatId);
       }
     };
@@ -122,6 +125,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
       .onSnapshot(snapshot => {
         const msgs: FirestoreMessage[] = snapshot.docs.map(doc => {
           const data = doc.data();
+          console.log('data from chat screen', data)
           return {
             id: doc.id,
             senderId: data.senderId || '',
@@ -148,7 +152,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
     }
   }, [activeChatId, userId, messages.length]);
 
- 
+
 
   // Send message
   const handleSendMessage = async () => {
@@ -197,6 +201,63 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
     setSelectedFile(null);
     setIsUploading(false);
   };
+
+
+  const handleSendGroupMessage = async () => {
+    if ((input.trim() === '' && !selectedFile) || isUploading || !activeChatId) return;
+    setIsUploading(true);
+
+    if (userId && FCM_Token) {
+      await updateUserFcmToken(userId, FCM_Token);
+    }
+
+    let fileUrl = '';
+    let type = 'text';
+
+    // If a file is selected, upload it first
+    if (selectedFile) {
+      try {
+        const formData = new FormData();
+        formData.append('file', {
+          uri: selectedFile.uri,
+          name: selectedFile.fileName || selectedFile.name,
+          type: selectedFile.type,
+        });
+
+        const response: any = await apiServices.postCall(
+          END_POINTS.FILE_UPLOAD,
+          formData,
+          {},
+          {
+            Authorization: `Bearer ${token}`,
+            'Content-Type': 'multipart/form-data',
+          }
+        );
+
+        fileUrl = response.data?.image_url || response.data?.file_url;
+        type = selectedFile.type?.startsWith('image') ? 'image' : 'file';
+      } catch (error) {
+        ErrorMethods.errorHandler(error);
+        setIsUploading(false);
+        return;
+      }
+    }
+
+    // Send group message using the group message helper
+    await sendGroupMessage(
+      activeChatId,
+      userId,
+      groupDetails?.members, // Pass group members array
+      input,
+      type,
+      fileUrl
+    );
+
+    setInput('');
+    setSelectedFile(null);
+    setIsUploading(false);
+  };
+
 
   // Placeholder handlers for selecting image and file
   const handleSelectImage = () => {
@@ -257,10 +318,31 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
   const renderHeader = () => {
     return (
       <View>
-        <CommonHeader title={otherUser?.name || ''} isBack={true} isThreedot={false} />
+        <CommonHeader title={isGroup ? `${groupDetails?.name} . ${groupDetails?.members?.length} members` : otherUser?.name} isBack={true} isThreedot={false} />
       </View>
     );
   };
+
+
+  const getProfilePicture = (userId: string, usersObject: any) => {
+    if (!userId || !usersObject || !usersObject[userId]) {
+      return null;
+    }
+
+    const userData = usersObject[userId];
+    return userData.profilePicture || userData.avatarUrl || null;
+  };
+
+
+  const getSenderName = (senderId: string, usersObject: any) => {
+    if (!senderId || !usersObject || !usersObject[senderId]) {
+      return null;
+    }
+
+    const userData = usersObject[senderId];
+    return userData.name || userData.full_name || userData.displayName || null;
+  };
+
 
   const renderChat = () => {
     return (
@@ -325,13 +407,35 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                     />
                   </React.Fragment>
                 ) : (
-                  <CustomImage
-                    source={otherUser.profilePhoto ? { uri: otherUser.profilePhoto } : images.user}
-                    resizeMode="cover"
-                    height={wp(11)}
-                    width={wp(11)}
-                    style={{ borderRadius: wp(11) / 2, backgroundColor: Colors.secondary_061 }}
-                  />
+                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                    <CustomImage
+                      source={
+                        isGroup
+                          ? (() => {
+                            // For group chats, try to get profile from the users object using user ID
+                            const profilePic = getProfilePicture(item?.senderId, groupDetails?.userDetails);
+                            return profilePic ? { uri: profilePic } : images.user;
+                          })()
+                          : (otherUser?.profilePhoto ? { uri: otherUser?.profilePhoto } : images.user)
+                      }
+                      resizeMode="cover"
+                      height={wp(11)}
+                      width={wp(11)}
+                      style={{ borderRadius: wp(11) / 2, backgroundColor: Colors.secondary_061 }}
+                    />
+                    {/* Show sender name for group chats */}
+                    {isGroup && (
+                      <View style={{ marginLeft: wp(2), flex: 1 }}>
+                        <CustomText
+                          text={getSenderName(item?.senderId, groupDetails?.userDetails) || 'Unknown User'}
+                          fontFamily={FontsVariant.FigtreeSemiBold}
+                          fontSize={textSize.small_2x}
+                          color={Colors.secondary_006}
+                          numberOfLines={1}
+                        />
+                      </View>
+                    )}
+                  </View>
                 )}
               </View>
               <BlankSpace height={hp(1)} />
@@ -517,8 +621,8 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
               borderRadius: wp(10),
               paddingHorizontal: wp(3),
               justifyContent: 'center',
-             paddingVertical:wp(3)
-            
+              paddingVertical: wp(3)
+
             }}>
             <TextInput
               placeholder="Type Your Message..."
@@ -547,7 +651,9 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
               justifyContent: 'center',
               alignItems: 'center',
             }}
-            onPress={handleSendMessage}
+            onPress={() => {
+              isGroup ? handleSendGroupMessage() : handleSendMessage()
+            }}
             disabled={isUploading}
           >
             {isUploading ? (

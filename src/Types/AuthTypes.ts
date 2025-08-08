@@ -139,7 +139,7 @@ export interface UserType {
     is_logged_in:boolean
     schedule_id:string
   }
-
+  is_conn_to_agency:boolean
 }
 
 export interface ForgotPasswordtypes {

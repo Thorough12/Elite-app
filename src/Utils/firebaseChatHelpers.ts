@@ -63,11 +63,11 @@ export const getOrCreateChatId = async (
   userInfo: Record<string, any>,
   fcmToken?: string
 ): Promise<string> => {
-    console.log(userId1,userId2,userInfo)
+  console.log(userId1, userId2, userInfo)
   // Ensure both users exist in Firestore
   await Promise.all([
     ensureUserExists(userId1, userInfo[userId1], fcmToken),
-    ensureUserExists(userId2, userInfo[userId2],''),
+    ensureUserExists(userId2, userInfo[userId2], ''),
   ]);
   // Sort user IDs to ensure unique chat for any pair
   const members = [userId1, userId2].sort();
@@ -209,21 +209,35 @@ export const useChatList = (currentUserId: string) => {
         }
         // For each chatRef, resolve lastMessage and receiver details
         const chats: UserChatRef[] = await Promise.all(snapshot.docs.map(async (doc) => {
-          const data = doc.data() as UserChatRef;
+
+          const data = doc.data() as UserChatRef
+          console.log('data', data)
           let lastMessageData = null;
           if (data.lastMessage) {
             const msgSnap = await data.lastMessage.get();
             lastMessageData = msgSnap.exists() ? msgSnap.data() : null;
           }
           let receiverData = null;
+          let groupData = null;
+          let isGroup = false;
+
           if (data.receiver) {
             const receiverSnap = await data.receiver.get();
             receiverData = receiverSnap.exists() ? receiverSnap.data() : null;
+          } else {
+
+            const chat = await data.chat.get();
+            groupData = chat.exists() ? chat.data() : null;
+            if (groupData?.type == 'group') {
+              isGroup = true
+            }
           }
           return {
             ...data,
             lastMessageData,
             receiverData,
+            isGroup,
+            groupData
           };
         }));
         setChatList(chats);
@@ -253,3 +267,55 @@ export const setupPresence = (userId: string) => {
     });
   });
 }; 
+
+// Send a message to a group chat (Mobile App Compatible)
+export const sendGroupMessage = async (
+  chatId: string,
+  senderId: string,
+  members: string[],
+  messageText: string,
+  type: string = 'text',
+  fileUrl: string = ''
+) => {
+  const timestamp = firestore.FieldValue.serverTimestamp();
+  const chatRef = firestore().collection('chats').doc(chatId);
+  const messageRef = chatRef.collection('messages').doc();
+
+  const messageData = {
+    messageId: messageRef.id,
+    senderId,
+    text: messageText,
+    timestamp,
+    type,
+    fileUrl,
+    isSeen: false,
+  };
+
+  console.log('Group messageData', messageData);
+
+  // Add the message to the messages subcollection
+  await messageRef.set(messageData);
+
+  // Update the chat room's last message
+  await chatRef.update({
+    lastMessage: messageRef,
+    lastMessageTime: timestamp,
+  });
+
+  // Update user chatRefs for all members using batch
+  const batch = firestore().batch();
+
+  members.forEach(memberId => {
+    const userChatRef = firestore().collection('users').doc(memberId).collection('chats').doc(chatId);
+    batch.update(userChatRef, {
+      lastMessage: messageRef,
+      lastMessageTime: timestamp,
+      unreadCount: memberId === senderId ? 0 : firestore.FieldValue.increment(1), // Sender doesn't get unread count
+    });
+  });
+
+  await batch.commit();
+
+  // Update lastUpdated for the sender (if you have this function)
+  await updateUserLastUpdated(senderId);
+};

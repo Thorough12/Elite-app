@@ -159,4 +159,5 @@ export const images = {
     require('../Assets/Images/welcome_note.png') as ImageRequireSource,
   doubleCheck:
     require('../Assets/Images/double_check.png') as ImageRequireSource,
+    groupPlaceHolder:require('../Assets/Images/group_default.png') as ImageRequireSource
 };

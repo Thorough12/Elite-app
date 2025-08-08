@@ -1,138 +1,98 @@
-// import {CommonActions, useNavigation} from '@react-navigation/native';
-// import {
-//   AsyncStorageController,
-//   PersistanceStorageKey,
-// } from '../AsyncStorage/AsyncStorageController';
-// import {axiosInstance} from './axiosInstance';
-// import {Screens} from '../Navigation/screenTypes';
-
-// import {useMutation} from '@tanstack/react-query';
-// import {ApiQueryKeys} from '../TanstackQuery/ApiQueryKeys';
-// import {apiServices} from './axiosService';
-// import {errorTypes} from '../../Types/types';
-// import {ErrorMethods} from '../../Utils/ErrorHandler';
-// import {ToastMessage} from '../Alert/ToastMessage';
-// import { END_POINTS } from '../../Utils/constants';
-// import { SetTokenType } from '../../Types/AuthTypes';
-// // import { UNAUTHORIZED_USER } from '../../Utils/constants';
-
-// type Props = {
-//   children: string | JSX.Element | JSX.Element[];
-// };
-
-// export const Interceptor = ({children}: Props) => {
-//   const navigation = useNavigation();
-//   //login api call
-//   const {mutate, data} = useMutation({
-//     mutationKey: [ApiQueryKeys.accessTokenGeneration],
-//     mutationFn: async (body: {
-//       refreshToken: string;
-//     }): Promise<any> => {
-//       return await apiServices.postCall(END_POINTS.REFRESH_TOKEN, body);
-//     },
-//     onSuccess: async (data: any) => {
-//       await AsyncStorageController.SET_DATA(
-//         PersistanceStorageKey.TOKEN,
-//         data.data,
-//       );
-//     },
-//     onError: (error: errorTypes) => {
-//       ErrorMethods.errorHandler(error);
-//       navigation.dispatch(
-//         CommonActions.reset({
-//           index: 1,
-//           routes: [{name: Screens.Splash}], // need to change to login screen
-//         }),
-//       );
-//       ToastMessage.TOAST_SHORT_BOTTOM('Session Expired');
-//     },
-//   });
-
-//   axiosInstance.interceptors.request.use(
-//     async config => {
-//       const storeToken: SetTokenType | undefined =
-//         await AsyncStorageController.GET_DATA(PersistanceStorageKey.TOKEN);
-
-//       if (storeToken) {
-//         config.headers.Authorization = `Bearer ${storeToken.access_token}`;
-//       }
-//       return config;
-//     },
-//     error => {
-//       return Promise.reject(error);
-//     },
-//   );
-
-//   axiosInstance.interceptors.response.use(
-//     response => {
-//       return response;
-//     },
-//     async error => {
-//       const originalConfig = error.config;
-//       if (
-//         error.response &&
-//         error.response.status === 401 &&
-//         !originalConfig._retry
-//       ) {
-//         console.log('error.response', error.response);
-//         const storeToken: SetTokenType | undefined =
-//           await AsyncStorageController.GET_DATA(PersistanceStorageKey.TOKEN);
-
-//         if (storeToken) {
-//           mutate({refreshToken: storeToken?.refresh_token});
-//           if (data) {
-//             originalConfig.headers.Authorization = `Bearer ${data.data.access_token}`;
-//           }
-//         }
-
-//         return axiosInstance(originalConfig);
-//       }
-//       return Promise.reject(error);
-//     },
-//   );
-
-//   return children;
-// };
-
-// ----------------------------------------------------------------------------------
-
-import {CommonActions, useNavigation} from '@react-navigation/native';
+import { CommonActions, useNavigation } from '@react-navigation/native';
 import {
   AsyncStorageController,
   PersistanceStorageKey,
 } from '../AsyncStorage/AsyncStorageController';
-import {axiosInstance} from './axiosInstance';
-import {Screens} from '../Navigation/screenTypes';
-import {apiServices} from './axiosService';
-import {ToastMessage} from '../Alert/ToastMessage';
-import {colorLog} from '../../Utils/colorLog';
-import i18next from 'i18next';
-import {SetTokenType} from '../../Types/AuthTypes';
-import {END_POINTS} from '../../Utils/constants';
+import { axiosInstance } from './axiosInstance';
+import { Screens } from '../Navigation/screenTypes';
+import { apiServices } from './axiosService';
+import { errorTypes } from '../../Types/types';
+import { ErrorMethods } from '../../Utils/ErrorHandler';
+import { ToastMessage } from '../Alert/ToastMessage';
+import { END_POINTS } from '../../Utils/constants';
+import { SetTokenType } from '../../Types/AuthTypes';
 import { useAppDispatch } from '../Redux/Store/useAppDispatch';
-import { setToken } from '../../Model/Auth/authSlice';
+import { logoutAuth, setRefreshToken, setToken } from '../../Model/Auth/authSlice';
+import { logoutDashboard } from '../../Model/Client/dashboardSlice';
+import { logoutAppointment } from '../../Model/Appointment/appointmentSlice';
+import { setTokenLocalStorage } from '../../Utils/utilsMethods';
 
 type Props = {
   children: string | JSX.Element | JSX.Element[];
 };
 
-export const Interceptor = ({children}: Props) => {
+// Global variables to handle token refresh state
+let isRefreshing = false;
+let failedQueue: Array<{
+  resolve: (value: any) => void;
+  reject: (error: any) => void;
+}> = [];
+
+const processQueue = (error: any, token: string | null = null) => {
+  failedQueue.forEach(({ resolve, reject }) => {
+    if (error) {
+      reject(error);
+    } else {
+      resolve(token);
+    }
+  });
+  
+  failedQueue = [];
+};
+
+export const Interceptor = ({ children }: Props) => {
   const navigation = useNavigation();
   const dispatch = useAppDispatch();
+
+  // Function to handle logout
+  const handleLogout = async (message: string = 'Session Expired') => {
+    await AsyncStorageController.CLEAR_ALL();
+    dispatch(logoutAuth());
+    dispatch(logoutDashboard());
+    dispatch(logoutAppointment());
+
+    navigation.dispatch(
+      CommonActions.reset({
+        index: 0,
+        routes: [{ name: Screens.Splash }],
+      }),
+    );
+    ToastMessage.TOAST_SHORT_BOTTOM(message);
+  };
+
+  // Function to refresh token
+  const refreshToken = async (refreshTokenValue: string): Promise<string> => {
+    try {
+      const response = await apiServices.postCall(END_POINTS.REFRESH_TOKEN, {
+        refresh_token: refreshTokenValue,
+      });
+
+      const newAccessToken = response?.data?.access_token;
+      const newRefreshToken = response?.data?.refresh_token;
+
+      // Update tokens in storage and Redux
+      setTokenLocalStorage({
+        refresh_token: newRefreshToken,
+        access_token: newAccessToken,
+      });
+      
+      dispatch(setToken(newAccessToken));
+      dispatch(setRefreshToken(newRefreshToken));
+
+      return newAccessToken;
+    } catch (error) {
+      throw error;
+    }
+  };
 
   axiosInstance.interceptors.request.use(
     async config => {
       const storeToken: SetTokenType | undefined =
         await AsyncStorageController.GET_DATA(PersistanceStorageKey.TOKEN);
 
-      const checkLanguage = i18next.language;
-
-      colorLog.red(checkLanguage);
-
       if (storeToken) {
-        config.headers.Authorization = `Bearer ${storeToken.access_token}`;
+        config.headers.Authorization = `Bearer ${storeToken?.access_token}`;
       }
-      config.headers['Accept-Language'] = checkLanguage;
       return config;
     },
     error => {
@@ -145,60 +105,60 @@ export const Interceptor = ({children}: Props) => {
       return response;
     },
     async error => {
-      const originalConfig = error.config;
+      const originalConfig = error?.config;
+      const { status } = error?.response || {};
 
-      // Handle 403 error by immediately logging out the user
-      if (error.response && error.response.status === 403) {
-        navigation.dispatch(
-          CommonActions.reset({
-            index: 1,
-            routes: [{name: Screens.SignIn}],
-          }),
-        );
-        await AsyncStorageController.CLEAR_ALL();
-        dispatch(setToken(null));
-        ToastMessage.TOAST_SHORT_BOTTOM('Session Expired');
+      console.log('interceptor error', error, error?.response);
+
+      // Handle 403 - Forbidden (immediate logout)
+      if (status === 403) {
+        await handleLogout('Session Expired');
         return Promise.reject(error);
       }
 
-      // Handle 401 error by attempting to refresh the token
-      if (
-        error.response &&
-        error.response.status === 401 &&
-        !originalConfig._retry
-      ) {
+      // Handle 401 - Unauthorized (token refresh)
+      if (status === 401 && !originalConfig?._retry) {
+        if (isRefreshing) {
+          // If refresh is already in progress, queue this request
+          return new Promise((resolve, reject) => {
+            failedQueue.push({ resolve, reject });
+          }).then(token => {
+            originalConfig.headers.Authorization = `Bearer ${token}`;
+            return axiosInstance(originalConfig);
+          }).catch(err => {
+            return Promise.reject(err);
+          });
+        }
+
         originalConfig._retry = true;
+        isRefreshing = true;
 
         try {
           const storeToken: SetTokenType | undefined =
             await AsyncStorageController.GET_DATA(PersistanceStorageKey.TOKEN);
 
           if (storeToken?.refresh_token) {
-            const response = await apiServices.postCall(END_POINTS.REFRESH_TOKEN, {
-              refreshToken: storeToken.refresh_token,
-            });
-
-            originalConfig.headers.Authorization = `Bearer ${response.data.access_token}`;
-            await AsyncStorageController.SET_DATA(
-              PersistanceStorageKey.TOKEN,
-              response.data,
-            );
-
-            // Resend the original failed request
+            const newAccessToken = await refreshToken(storeToken?.refresh_token);
+            
+            // Process queued requests with new token
+            processQueue(null, newAccessToken);
+            
+            // Retry original request with new token
+            originalConfig.headers.Authorization = `Bearer ${newAccessToken}`;
             return axiosInstance(originalConfig);
+          } else {
+            // No refresh token available
+            processQueue(new Error('No refresh token'), null);
+            await handleLogout('Session Expired');
+            return Promise.reject(error);
           }
         } catch (refreshError) {
-          // If refresh token fails, log out the user
-          await AsyncStorageController.CLEAR_ALL();
-          dispatch(setToken(null));
-          navigation.dispatch(
-            CommonActions.reset({
-              index: 1,
-              routes: [{name: Screens.SignIn}],
-            }),
-          );
-          ToastMessage.TOAST_SHORT_BOTTOM('Session Expired');
+          // Refresh token failed
+          processQueue(refreshError, null);
+          await handleLogout('Session Expired');
           return Promise.reject(refreshError);
+        } finally {
+          isRefreshing = false;
         }
       }
 

@@ -4,7 +4,7 @@ import { useColor } from '../../Model/Color/useColor';
 
 interface CustomFlatListProps<T> {
   data: T[];
-  renderItem: ({ item, index }: { item: T; index: number }) => JSX.Element;
+  renderItem: ({ item, index }: { item: any; index: number }) => JSX.Element;
   keyExtractor?: (item: T, index: number) => string;
   onRefresh?: () => void;
   onEndReached?: () => void;

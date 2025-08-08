@@ -27,17 +27,15 @@ const ChatList = () => {
   const Colors = useColor();
   const { hasNotch } = useSafeArea();
   const insets = useSafeAreaInsets();
-  type typeOfTab = 'Agency' | 'Client' | 'Caregiver'
 
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
-  const preSelectedTab = isCaregiver(userDetails?.role) ? 'Client' : 'Caregiver'
-  const [selectedTab, setselectedTab] = React.useState<typeOfTab>(preSelectedTab);
+
 
   const navigation = useNavigation();
   const chatRooms = useChatList(userDetails?.id);
   const loading = !chatRooms;
 
-  console.log('chatRooms.....', chatRooms,loading)
+  console.log('chatRooms.....', chatRooms, loading)
 
   // Helper to format Firestore timestamp
   const formatMessageTime = (timestamp: any) => {
@@ -106,12 +104,6 @@ const ChatList = () => {
     },
   });
 
-  const handleTabPress = (
-    tabName: typeOfTab,
-  ) => {
-    setselectedTab(tabName);
-  };
-
   const renderHeader = () => {
     return (
       <>
@@ -120,69 +112,44 @@ const ChatList = () => {
     );
   };
 
-  const renderTopTab = () => {
-    return (
-      <View style={styles.tabContainer}>
-        <TouchableOpacity
-          onPress={() => handleTabPress(preSelectedTab)}
-          style={[
-            styles.tabButton,
-            selectedTab === preSelectedTab && styles.activeTabButton,
-          ]}>
-          <CustomText
-            text={preSelectedTab}
-            fontSize={textSize.small_3x}
-            style={[
-              styles.tabText,
-              selectedTab === preSelectedTab && styles.activeTabText,
-            ]}
-          />
-        </TouchableOpacity>
-        <TouchableOpacity
-          onPress={() => handleTabPress('Agency')}
-          style={[
-            styles.tabButton,
-            selectedTab === 'Agency' && styles.activeTabButton,
-          ]}>
-          <CustomText
-            text={'Agency'}
-            fontSize={textSize.small_3x}
-            style={[
-              styles.tabText,
-              selectedTab === 'Agency' && styles.activeTabText,
-            ]}
-          />
-        </TouchableOpacity>
-      </View>
-    );
-  };
-
-  const renderContent = () => {
-    switch (selectedTab) {
-      case preSelectedTab:
-        return <RenderAllChatList />;
-      case 'Agency':
-        return <RenderAgentChatList />;
-      default:
-        return null;
-    }
-  };
-
   const RenderAllChatList = () => {
     return (
       <CustomPaginatedFlatList
         data={chatRooms || []}
         isLoading={loading}
         renderItem={({ item }) => {
-          const otherUser = {
-            id: item.receiver?.id,
-            name: item.receiverData?.full_name || item.receiverData?.name,
-            profilePhoto: item.receiverData?.profile_picture_url || item.receiverData?.avatarUrl,
+          let groupDetails = null;
+          let otherUser = null;
+
+          const isGroup = item?.isGroup || false;
+
+          if (isGroup) {
+            groupDetails = item?.groupData;
+          } else {
+            otherUser = {
+              id: item.receiver?.id || item.receiverData?.id,
+              name: item.receiverData?.full_name || item.receiverData?.name || 'User',
+              profilePhoto: item.receiverData?.profile_picture_url || item.receiverData?.avatarUrl,
+            };
+          }
+
+          const unreadCount = typeof item?.unreadCount === 'number' ? item.unreadCount : 0;
+          const profilePhoto = isGroup ? groupDetails?.groupPicture : otherUser?.profilePhoto;
+          const name = isGroup ? groupDetails?.name || 'Group Chat' : otherUser?.name || 'User';
+
+          const getImageSource = () => {
+            if (profilePhoto &&
+              profilePhoto.trim() !== '' &&
+              profilePhoto !== null &&
+              profilePhoto !== undefined) {
+              return { uri: profilePhoto };
+            } else {
+              // Use group placeholder for group chats, default placeholder for individual chats
+              return isGroup ? images.groupPlaceHolder : images.defultPlaceholder;
+            }
           };
 
-          console.log(otherUser)
-          const unreadCount = typeof item?.unreadCount === 'number' ? item.unreadCount : 0;
-
+          console.log('profilePhoto', profilePhoto)
           return (
             <TouchableOpacity
               style={{
@@ -192,31 +159,31 @@ const ChatList = () => {
                 borderBottomWidth: 1,
                 borderColor: '#eee',
               }}
-              onPress={() => (navigation as any).navigate('ChatScreen', { chatId: item.chat.id, otherUserId: otherUser.id, otherUser })}
+              onPress={() => (navigation as any).navigate('ChatScreen', { chatId: item.chat.id, otherUserId: otherUser?.id, otherUser: otherUser, groupDetails: groupDetails, isGroup: isGroup })}
             >
               <CustomImage
-                source={otherUser.profilePhoto ? { uri: otherUser.profilePhoto } : images.defultPlaceholder}
+                source={getImageSource()}
                 style={{
                   // width: 40,
                   // height: 40,
                   borderRadius: 20,
                   backgroundColor: Colors.secondary_065,
                   // marginRight: wp(3),
-                
+
                 }}
-                resizeMode="cover" 
-                width={40} 
-                height={40}              
-                />
-                <BlankSpace width={10}/>
-              <View style={{ flex: 1 , }}>
-                <CustomText text={otherUser.name || 'User'} fontSize={textSize.small_3x} fontFamily={FontsVariant.FigtreeSemiBold} />
-                {item.lastMessageData?.text === '' &&  item.lastMessageData?.fileUrl !== '' ? 
-               ( item.lastMessageData?.type === 'image' ? 
-                <CustomText text={'Image'} fontSize={textSize.small_2x} color={'#888'} numberOfLines={1} /> :
-                <CustomText text={'File'} fontSize={textSize.small_2x} color={'#888'} numberOfLines={1} />)
-                :
-                <CustomText text={item.lastMessageData?.text || ''} fontSize={textSize.small_2x} color={'#888'} numberOfLines={1} />}
+                resizeMode="cover"
+                width={40}
+                height={40}
+              />
+              <BlankSpace width={10} />
+              <View style={{ flex: 1, }}>
+                <CustomText text={name || 'User'} fontSize={textSize.small_3x} fontFamily={FontsVariant.FigtreeSemiBold} />
+                {item.lastMessageData?.text === '' && item.lastMessageData?.fileUrl !== '' ?
+                  (item.lastMessageData?.type === 'image' ?
+                    <CustomText text={'Image'} fontSize={textSize.small_2x} color={'#888'} numberOfLines={1} /> :
+                    <CustomText text={'File'} fontSize={textSize.small_2x} color={'#888'} numberOfLines={1} />)
+                  :
+                  <CustomText text={item.lastMessageData?.text || ''} fontSize={textSize.small_2x} color={'#888'} numberOfLines={1} />}
               </View>
               <View style={{ marginLeft: wp(2), alignItems: 'flex-end' }}>
                 <CustomText text={formatMessageTime(item.lastMessageData?.timestamp)} fontSize={textSize.small_2x} color={'#aaa'} />
@@ -244,28 +211,14 @@ const ChatList = () => {
             </TouchableOpacity>
           );
         }}
-        // keyExtractor={item => item.chat.id}
+      // keyExtractor={item => item.chat.id}
       />
     );
   };
 
-  const RenderAgentChatList = () => {
-    return (
-      <CustomPaginatedFlatList
-        data={[]}
-        renderItem={({ item }) => {
-          return (
-            <View></View>
-          )
-        }}
-      />
-    )
-  }
-
   return (
     <View style={{ flex: 1, paddingTop: hasNotch() ? insets.top / 2 : 0, backgroundColor: 'white' }}>
       {renderHeader()}
-      {/* {renderTopTab()} */}
       <BlankSpace height={hp(1.5)} />
       <View style={styles.contentContainer}><RenderAllChatList /></View>
     </View>

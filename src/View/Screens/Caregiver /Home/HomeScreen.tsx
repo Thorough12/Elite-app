@@ -7,15 +7,15 @@ import {
   View,
 } from 'react-native';
 import Defaultbackground from '../../../Components/Defaultbackground';
-import {BlankSpace} from '../../../Components/BlankSpace';
+import { BlankSpace } from '../../../Components/BlankSpace';
 import DashboardHeader from '../../../Components/DashboardHeader';
-import {useResponsive} from '../../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../../Model/Color/useColor';
-import {CustomText} from '../../../Components/CustomText';
-import {textSize} from '../../../../Utils/textSize';
-import {FontsVariant} from '../../../../Utils/fontsVariant';
-import {Button, ButtonVariant} from '../../../Components/Button';
-import {SizeType, useSize} from '../../../../Utils/useSize';
+import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../../Model/Color/useColor';
+import { CustomText } from '../../../Components/CustomText';
+import { textSize } from '../../../../Utils/textSize';
+import { FontsVariant } from '../../../../Utils/fontsVariant';
+import { Button, ButtonVariant } from '../../../Components/Button';
+import { SizeType, useSize } from '../../../../Utils/useSize';
 import ClockInCard from '../../../Components/Caregiver/ClockInCard';
 import EmergencyCard from '../../../Components/Caregiver/EmergencyCard';
 import AppointmentCard from '../../../Components/Caregiver/AssignshiftCard';
@@ -24,16 +24,16 @@ import CategoryHeader from '../../../Components/CategoryHeader';
 import UpcomingSiftCard from '../../../Components/Caregiver/UpcomingSiftCard';
 import CurrentShiftCard from '../../../Components/Caregiver/CurrentShiftCard';
 import CertificateCard from '../../../Components/Caregiver/CertificateCard';
-import {useNavigation} from '@react-navigation/native';
-import {NavigationProp} from '../../../../Types/CommonTypes';
-import {Screens} from '../../../../Adapter/Navigation/screenTypes';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../../Types/CommonTypes';
+import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 import RBSheetWrapper from '../../../../Adapter/BottomSheet/RBSheetWraper';
-import {createRef, useEffect, useState} from 'react';
-import {getHeightPercentage} from '../../../../Utils/PercentageCalculator';
-import {TextInput} from 'react-native-gesture-handler';
-import {produce} from 'immer';
-import {useAppSelector} from '../../../../Adapter/Redux/Store/useAppSelector';
-import {useGetMyCertificates} from '../../../../Utils/apiCommonMethods';
+import { createRef, useEffect, useState } from 'react';
+import { getHeightPercentage } from '../../../../Utils/PercentageCalculator';
+import { TextInput } from 'react-native-gesture-handler';
+import { produce } from 'immer';
+import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
+import { useGetMyCertificates } from '../../../../Utils/apiCommonMethods';
 import {
   useOngoingAppointments,
   useOpenAppointments,
@@ -41,10 +41,10 @@ import {
   useScheduleAcceptOrRejectAPI,
   useUpcomingAppointments,
 } from '../../../../Utils/apiAppointmentsMethods';
-import {Schedule} from '../../../../Types/AppointmentSchedule';
+import { Schedule } from '../../../../Types/AppointmentSchedule';
 import ConfirmScheduleModal from './ConfirmScheduleModal';
-import {RescheduleRequest} from '../../../../Types/Schedule';
-import {colorLog} from '../../../../Utils/colorLog';
+import { RescheduleRequest } from '../../../../Types/Schedule';
+import { colorLog } from '../../../../Utils/colorLog';
 import {
   filterNewAppointment,
   filterOpenAppointment,
@@ -54,21 +54,23 @@ import {
   setAppointmentDetails,
   setAppointmentId,
 } from '../../../../Model/Appointment/appointmentSlice';
-import {useAppDispatch} from '../../../../Adapter/Redux/Store/useAppDispatch';
+import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import RejectScheduleModal from './RejectScheduleModal';
-import {Certificate} from '../../../../Types/CaregiverType';
-import {UserType} from '../../../../Types/AuthTypes';
+import { Certificate } from '../../../../Types/CaregiverType';
+import { UserType } from '../../../../Types/AuthTypes';
 import ClockOutModal from './ClockOutModal';
-import {useToClockOut} from '../../../../Utils/apiCheckInAndOut';
-import {updateUserDetails} from '../../../../Model/Auth/authSlice';
+import { useToClockOut } from '../../../../Utils/apiCheckInAndOut';
+import { updateUserDetails } from '../../../../Model/Auth/authSlice';
 import HomeScreenSkeleton from '../../../../Model/Skeleton/HomeScreenSkeleton';
-import {useTranslate} from '../../../../i18n/useTranslate';
-import {lngKey} from '../../../../i18n/lngKey';
+import { useTranslate } from '../../../../i18n/useTranslate';
+import { lngKey } from '../../../../i18n/lngKey';
+import { CustomImage } from '../../../Components/CustomImage';
+import { images } from '../../../../Utils/ImagePath';
 
 export const HomeScreen = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {translate} = useTranslate();
+  const { translate } = useTranslate();
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
 
@@ -105,19 +107,19 @@ export const HomeScreen = () => {
     pagination: paginationForOngoingAppointment,
   } = ongoingAppointment;
 
-  const {fetchPendingAppointments, isFetchingPendingAppointments} =
+  const { fetchPendingAppointments, isFetchingPendingAppointments } =
     usePendingAppointments(access_token);
-  const {fetchUpcomingAppointments, isFetchingUpcomingAppointments} =
+  const { fetchUpcomingAppointments, isFetchingUpcomingAppointments } =
     useUpcomingAppointments(access_token);
-  const {scheduleAcceptOrReject, isAcceptingOrRejecting} =
+  const { scheduleAcceptOrReject, isAcceptingOrRejecting } =
     useScheduleAcceptOrRejectAPI(access_token);
-  const {getMyCertificates, certificateLoding} =
+  const { getMyCertificates, certificateLoding } =
     useGetMyCertificates(access_token);
-  const {fetchOpenAppointments, isFetchingOpenAppointments} =
+  const { fetchOpenAppointments, isFetchingOpenAppointments } =
     useOpenAppointments(access_token);
-  const {fetchOngoingAppointments, isFetchingOngoingAppointments} =
+  const { fetchOngoingAppointments, isFetchingOngoingAppointments } =
     useOngoingAppointments(access_token);
-  const {doCheckOut, isDoCheckOut} = useToClockOut(
+  const { doCheckOut, isDoCheckOut } = useToClockOut(
     access_token,
     userDetails?.attendance?.checkin_id,
   );
@@ -135,13 +137,13 @@ export const HomeScreen = () => {
     status: boolean;
     body: RescheduleRequest;
     schedule_id: string;
-  } | null>({status: false, body: {}, schedule_id: ''});
+  } | null>({ status: false, body: {}, schedule_id: '' });
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [showRejectModal, setShowRejectModal] = useState<{
     status: boolean;
     body: RescheduleRequest;
     schedule_id: string;
-  } | null>({status: false, body: {}, schedule_id: ''});
+  } | null>({ status: false, body: {}, schedule_id: '' });
 
   const isInitialLoading =
     isFetchingPendingAppointments &&
@@ -162,10 +164,10 @@ export const HomeScreen = () => {
 
   useEffect(() => {
     console.log('call the useEffect');
-    fetchPendingAppointments({page: 1, limit: 5});
-    fetchUpcomingAppointments({page: 1, limit: 5});
-    fetchOpenAppointments({page: 1, limit: 5});
-    fetchOngoingAppointments({page: 1, limit: 5});
+    fetchPendingAppointments({ page: 1, limit: 5 });
+    fetchUpcomingAppointments({ page: 1, limit: 5 });
+    fetchOpenAppointments({ page: 1, limit: 5 });
+    fetchOngoingAppointments({ page: 1, limit: 5 });
     getMyCertificates();
   }, []);
 
@@ -174,10 +176,10 @@ export const HomeScreen = () => {
     setIsRefreshing(true);
     try {
       await Promise.all([
-        fetchPendingAppointments({page: 1, limit: 5}),
-        fetchUpcomingAppointments({page: 1, limit: 5}),
-        fetchOpenAppointments({page: 1, limit: 5}),
-        fetchOngoingAppointments({page: 1, limit: 5}),
+        fetchPendingAppointments({ page: 1, limit: 5 }),
+        fetchUpcomingAppointments({ page: 1, limit: 5 }),
+        fetchOpenAppointments({ page: 1, limit: 5 }),
+        fetchOngoingAppointments({ page: 1, limit: 5 }),
         getMyCertificates(),
       ]);
     } catch (err) {
@@ -219,35 +221,40 @@ export const HomeScreen = () => {
     return <HomeScreenSkeleton />;
   }
 
-  if (isNoData) {
+  
+  const renderWelcomeNote = () => {
     return (
-      <Defaultbackground>
-        {renderHeader()}
-        <BlankSpace height={hp(40)} />
-        <View style={{alignItems: 'center', justifyContent: 'center'}}>
-          <CustomText
-            text={translate(lngKey.NoDataFound) || 'No data found'}
-            fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={textSize.medium_3x}
-            color={'grey'}
-          />
-        </View>
-      </Defaultbackground>
+      <View
+        style={{
+          width: '100%',
+          flex: 0.8,
+          justifyContent: 'center',
+          alignItems: 'center',
+        }}>
+        <CustomImage
+          source={images.welcome_note}
+          resizeMode="contain"
+          height={wp(85)}
+          width={wp(85)}
+          style={{ alignSelf: 'center' }}
+        />
+      </View>
     );
-  }
+  };
 
   return (
-    <View style={{flex: 1}}>
+    <View style={{ flex: 1 }}>
       <Defaultbackground>
         {renderHeader()}
         <BlankSpace height={hp(2)} />
-        <ScrollView
+
+        {!userDetails?.is_conn_to_agency ? renderWelcomeNote() : <ScrollView
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={{flexGrow: 1}}
+          contentContainerStyle={{ flexGrow: 1 }}
           refreshControl={
             <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />
           }>
-          <View style={{width: wp(90)}}>
+          <View style={{ width: wp(90) }}>
             {userDetails?.attendance?.is_logged_in && (
               <ClockInCard
                 item={userDetails?.attendance}
@@ -266,14 +273,14 @@ export const HomeScreen = () => {
                     <Carousel
                       loading={!isRefreshing && isFetchingOpenAppointments}
                       data={openAppointmentSchedule?.slice(0, 4)}
-                      renderItem={({item}: {item: Schedule}) => (
+                      renderItem={({ item }: { item: Schedule }) => (
                         <AppointmentCard
                           hideWaiting
                           onPress={() => {
                             dispatch(setAppointmentId(item.id));
                             navigation.navigate(Screens.PatientDetails);
                           }}
-                          mainContainerStyle={{marginRight: 15}}
+                          mainContainerStyle={{ marginRight: 15 }}
                           item={item}
                           cardWidth={wp(80)}
                           setShowConfirmModal={val => setShowConfirmModal(val)}
@@ -301,13 +308,13 @@ export const HomeScreen = () => {
                     <Carousel
                       loading={!isRefreshing && isFetchingPendingAppointments}
                       data={pendingAppointmentSchedule?.slice(0, 4)}
-                      renderItem={({item}: {item: Schedule}) => (
+                      renderItem={({ item }: { item: Schedule }) => (
                         <AppointmentCard
                           onPress={() => {
                             dispatch(setAppointmentId(item.id));
                             navigation.navigate(Screens.PatientDetails);
                           }}
-                          mainContainerStyle={{marginRight: 15}}
+                          mainContainerStyle={{ marginRight: 15 }}
                           item={item}
                           cardWidth={wp(80)}
                           setShowConfirmModal={val => setShowConfirmModal(val)}
@@ -335,9 +342,9 @@ export const HomeScreen = () => {
                     <Carousel
                       loading={!isRefreshing && isFetchingOngoingAppointments}
                       data={ongoingAppointmentSchedule?.slice(0, 4)}
-                      renderItem={({item}: {item: any}) => (
+                      renderItem={({ item }: { item: any }) => (
                         <CurrentShiftCard
-                          mainContainerStyle={{marginRight: 15}}
+                          mainContainerStyle={{ marginRight: 15 }}
                           item={item}
                           onPress={() => {
                             dispatch(setAppointmentId(item.id));
@@ -365,13 +372,13 @@ export const HomeScreen = () => {
                     <Carousel
                       loading={!isRefreshing && isFetchingUpcomingAppointments}
                       data={upComingAppointmentSchedule?.slice(0, 4)}
-                      renderItem={({item}: {item: any}) => (
+                      renderItem={({ item }: { item: any }) => (
                         <UpcomingSiftCard
                           onPress={() => {
                             dispatch(setAppointmentId(item.id));
                             navigation.navigate(Screens.PatientDetails);
                           }}
-                          mainContainerStyle={{marginRight: 15}}
+                          mainContainerStyle={{ marginRight: 15 }}
                           item={item}
                           cardWidth={wp(80)}
                           setShowCancelModal={val => setShowRejectModal(val)}
@@ -398,7 +405,7 @@ export const HomeScreen = () => {
                       data={certificates}
                       itemWidth={wp(80)}
                       space={60}
-                      renderItem={({item}: {item: Certificate}) => (
+                      renderItem={({ item }: { item: Certificate }) => (
                         <CertificateCard cardWidth={wp(34)} item={item} />
                       )}
                     />
@@ -408,14 +415,15 @@ export const HomeScreen = () => {
             )}
             <BlankSpace height={hp(2)} />
           </View>
-        </ScrollView>
+        </ScrollView>}
+
       </Defaultbackground>
 
       <ConfirmScheduleModal
         isLoading={isAcceptingOrRejecting}
         visible={showConfirmModal?.status ?? false}
         onClose={() =>
-          setShowConfirmModal({status: false, body: {}, schedule_id: ''})
+          setShowConfirmModal({ status: false, body: {}, schedule_id: '' })
         }
         onConfirm={() => {
           if (
@@ -433,7 +441,7 @@ export const HomeScreen = () => {
                 dispatch(filterNewAppointment(showConfirmModal.schedule_id));
                 dispatch(filterOpenAppointment(showConfirmModal.schedule_id));
 
-                setShowConfirmModal({status: false, body: {}, schedule_id: ''});
+                setShowConfirmModal({ status: false, body: {}, schedule_id: '' });
               })
               .catch(err => {
                 colorLog.red(err);
@@ -447,7 +455,7 @@ export const HomeScreen = () => {
         visible={showRejectModal?.status ?? false}
         onClose={() => {
           Keyboard.dismiss();
-          setShowRejectModal({status: false, body: {}, schedule_id: ''});
+          setShowRejectModal({ status: false, body: {}, schedule_id: '' });
         }}
         onReject={reason => {
           if (
@@ -457,7 +465,7 @@ export const HomeScreen = () => {
           ) {
             scheduleAcceptOrReject({
               scheduleId: showRejectModal.schedule_id,
-              body: {...showRejectModal.body, reason: reason},
+              body: { ...showRejectModal.body, reason: reason },
             })
               .then(res => {
                 colorLog.green(res);
@@ -468,7 +476,7 @@ export const HomeScreen = () => {
                 );
                 dispatch(rejectOpenAppointment(showRejectModal.schedule_id));
 
-                setShowRejectModal({status: false, body: {}, schedule_id: ''});
+                setShowRejectModal({ status: false, body: {}, schedule_id: '' });
               })
               .catch(err => {
                 colorLog.red(err);
