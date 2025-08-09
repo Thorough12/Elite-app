@@ -4,6 +4,7 @@ import {
   Platform,
   RefreshControl,
   ScrollView,
+  TouchableOpacity,
   View,
 } from 'react-native';
 import Defaultbackground from '../../../Components/Defaultbackground';
@@ -66,6 +67,8 @@ import { useTranslate } from '../../../../i18n/useTranslate';
 import { lngKey } from '../../../../i18n/lngKey';
 import { CustomImage } from '../../../Components/CustomImage';
 import { images } from '../../../../Utils/ImagePath';
+import { ImageViewModal } from '../../../Components/ImageViewModal';
+import React from 'react';
 
 export const HomeScreen = () => {
   const { wp, hp } = useResponsive();
@@ -144,6 +147,8 @@ export const HomeScreen = () => {
     body: RescheduleRequest;
     schedule_id: string;
   } | null>({ status: false, body: {}, schedule_id: '' });
+  const [modalVisibleForImg, setModalVisibleForImg] = React.useState(false);
+  const [imageUrl, setImageUrl] = React.useState('');
 
   const isInitialLoading =
     isFetchingPendingAppointments &&
@@ -221,7 +226,7 @@ export const HomeScreen = () => {
     return <HomeScreenSkeleton />;
   }
 
-  
+
   const renderWelcomeNote = () => {
     return (
       <View
@@ -244,9 +249,14 @@ export const HomeScreen = () => {
 
   return (
     <View style={{ flex: 1 }}>
+      <ImageViewModal visible={modalVisibleForImg} imageUrl={imageUrl} onClose={() => {
+        setModalVisibleForImg(false);
+        setImageUrl('')
+      }} />
       <Defaultbackground>
         {renderHeader()}
         <BlankSpace height={hp(2)} />
+
 
         {!userDetails?.is_conn_to_agency ? renderWelcomeNote() : <ScrollView
           showsVerticalScrollIndicator={false}
@@ -406,7 +416,15 @@ export const HomeScreen = () => {
                       itemWidth={wp(80)}
                       space={60}
                       renderItem={({ item }: { item: Certificate }) => (
-                        <CertificateCard cardWidth={wp(34)} item={item} />
+                        <TouchableOpacity
+                          onPress={() => {
+                            setModalVisibleForImg(true);
+                            setImageUrl(item.certificate_url_image)
+
+                          }}
+                        >
+                          <CertificateCard cardWidth={wp(34)} item={item} />
+                        </TouchableOpacity>
                       )}
                     />
                   }

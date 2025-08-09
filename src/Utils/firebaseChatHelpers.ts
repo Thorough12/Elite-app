@@ -2,6 +2,11 @@ import firestore from '@react-native-firebase/firestore';
 import type { FirebaseFirestoreTypes } from '@react-native-firebase/firestore';
 import database from '@react-native-firebase/database';
 import { useEffect, useState } from 'react';
+import { useMutation } from '@tanstack/react-query';
+import { END_POINTS } from './constants';
+import { apiServices } from '../Adapter/Axios/axiosService';
+import { store } from '../Adapter/Redux/Store/Store';
+import { ErrorMethods } from './ErrorHandler';
 
 // --- Types ---
 export interface UserDetails {
@@ -172,6 +177,11 @@ export const sendMessage = async (
   ]);
   // Update lastUpdated for the sender
   await updateUserLastUpdated(senderId);
+
+  await messageNotificationSend({
+    member: [receiverId],
+    message: messageText
+  })
 };
 
 // Mark all unseen messages as seen for the current user
@@ -266,7 +276,7 @@ export const setupPresence = (userId: string) => {
       lastSeen: firestore.FieldValue.serverTimestamp(),
     });
   });
-}; 
+};
 
 // Send a message to a group chat (Mobile App Compatible)
 export const sendGroupMessage = async (
@@ -318,4 +328,39 @@ export const sendGroupMessage = async (
 
   // Update lastUpdated for the sender (if you have this function)
   await updateUserLastUpdated(senderId);
+  await messageNotificationSend({
+    member: members?.filter(item => item !== senderId),
+    message: messageText
+  })
 };
+
+function getAccessToken(): any {
+  const state = store.getState();
+  return state.AuthSlice.TOKEN;
+}
+
+
+export const messageNotificationSend = async (
+  body: {
+    member: string[]
+    message: string
+  }
+): Promise<any> => {
+  try {
+    const res = await apiServices.postCall(
+      END_POINTS.SEND_NOTIFICATION,
+      body,
+      {},
+      {
+        Authorization: `Bearer ${getAccessToken()}`,
+      }
+    );
+
+    return res;
+  } catch (error: any) {
+    ErrorMethods.errorHandler(error);
+    console.error('Schedule accept or reject failed', error);
+
+  }
+};
+

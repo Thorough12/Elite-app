@@ -91,7 +91,10 @@ export const END_POINTS = {
   JOB_APPLY: '/agency/job-apply',
 
   //Change language
-  CHANGE_LANGUAGE:'/profile/change-language'
+  CHANGE_LANGUAGE:'/profile/change-language',
+
+  //Send Notification
+  SEND_NOTIFICATION:'/core/send-message'
 };
 
 

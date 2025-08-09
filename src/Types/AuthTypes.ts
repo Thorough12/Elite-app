@@ -140,6 +140,7 @@ export interface UserType {
     schedule_id:string
   }
   is_conn_to_agency:boolean
+  radius:number
 }
 
 export interface ForgotPasswordtypes {

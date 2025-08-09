@@ -45,6 +45,7 @@ import { ErrorMethods } from '../../../Utils/ErrorHandler';
 import { getOrCreateChatId, sendMessage as sendMessageHelper, markUnseenMessagesAsSeen, updateUserFcmToken, sendGroupMessage } from '../../../Utils/firebaseChatHelpers';
 import Icon from '@react-native-vector-icons/material-design-icons';
 import messaging from '@react-native-firebase/messaging';
+import { ImageViewModal } from '../../Components/ImageViewModal';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Chat>;
 
@@ -79,6 +80,8 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
   const [selectedFile, setSelectedFile] = useState<any>(null);
   const [isUploading, setIsUploading] = useState(false);
   const [activeChatId, setActiveChatId] = useState(navChatId);
+  const [modalVisible, setModalVisible] = React.useState(false);
+  const [imageUrl, setImageUrl] = React.useState('');
 
 
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
@@ -87,11 +90,6 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
 
   const userId = userDetails?.id;
 
-
-  console.log(otherUser, '...................', navChatId, '.....', otherUserId)
-  console.log('activeChat id', activeChatId)
-  console.log('message', messages)
-  console.log('groupDetails', groupDetails)
 
   // Setup chatId if not present
   useEffect(() => {
@@ -189,6 +187,8 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
         return;
       }
     }
+    setInput('');
+    setSelectedFile(null);
     await sendMessageHelper(
       activeChatId,
       userId,
@@ -197,8 +197,8 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
       type,
       fileUrl
     );
-    setInput('');
-    setSelectedFile(null);
+    // setInput('');
+    // setSelectedFile(null);
     setIsUploading(false);
   };
 
@@ -243,6 +243,8 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
       }
     }
 
+    setInput('');
+    setSelectedFile(null);
     // Send group message using the group message helper
     await sendGroupMessage(
       activeChatId,
@@ -253,8 +255,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
       fileUrl
     );
 
-    setInput('');
-    setSelectedFile(null);
+
     setIsUploading(false);
   };
 
@@ -467,13 +468,22 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                   />
                   {/* Image */}
                   {showImage && (
-                    <CustomImage
-                      source={{ uri: item.fileUrl }}
-                      width={120}
-                      height={120}
-                      style={{ borderRadius: 8, marginTop: 8 }}
-                      resizeMode='cover'
-                    />
+                    <TouchableOpacity
+                      onPress={() => {
+                        setModalVisible(true);
+                        setImageUrl(item.fileUrl)
+
+                      }}
+                    >
+
+                      <CustomImage
+                        source={{ uri: item.fileUrl }}
+                        width={120}
+                        height={120}
+                        style={{ borderRadius: 8, marginTop: 8 }}
+                        resizeMode='cover'
+                      />
+                    </TouchableOpacity>
                   )}
                   {/* Document */}
                   {showDoc && (
@@ -724,6 +734,10 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
 
   return (
     <ChatBackground isFullWidthEnabled={true}>
+      <ImageViewModal visible={modalVisible} imageUrl={imageUrl} onClose={() => {
+        setModalVisible(false);
+        setImageUrl('')
+      }} />
       <StatusBar barStyle="dark-content" hidden={true} />
       <KeyboardAvoidingView
         style={{ flex: 1 }}
