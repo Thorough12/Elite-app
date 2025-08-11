@@ -9,53 +9,53 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useState} from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
+import React, { useState } from 'react';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
 import Background from '../../Components/Background';
-import {CustomText} from '../../Components/CustomText';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {InputField, InputVariant} from '../../Components/InputField';
-import {images} from '../../../Utils/ImagePath';
+import { CustomText } from '../../Components/CustomText';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { InputField, InputVariant } from '../../Components/InputField';
+import { images } from '../../../Utils/ImagePath';
 import Checkbox from '../../Components/Checkbox';
-import {Button, ButtonVariant} from '../../Components/Button';
-import {CustomImage} from '../../Components/CustomImage';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import { Button, ButtonVariant } from '../../Components/Button';
+import { CustomImage } from '../../Components/CustomImage';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
-import {produce} from 'immer';
-import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
-import {useFormik} from 'formik';
-import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
+import { produce } from 'immer';
+import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import { useFormik } from 'formik';
+import { initialFormValues, Schemas } from '../../../Adapter/Yup/Schemas';
 import {
   SigninUserInformationTypes,
   SigninUserResponseType,
   UserType,
 } from '../../../Types/AuthTypes';
-import {useMutation} from '@tanstack/react-query';
-import {apiServices} from '../../../Adapter/Axios/axiosService';
-import {colorLog} from '../../../Utils/colorLog';
-import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
+import { useMutation } from '@tanstack/react-query';
+import { apiServices } from '../../../Adapter/Axios/axiosService';
+import { colorLog } from '../../../Utils/colorLog';
+import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
 import {
   setRefreshToken,
   setSessionId,
   setToken,
   setUser,
 } from '../../../Model/Auth/authSlice';
-import {errorTypes} from '../../../Types/types';
-import {ErrorMethods} from '../../../Utils/ErrorHandler';
-import {END_POINTS} from '../../../Utils/constants';
+import { errorTypes } from '../../../Types/types';
+import { ErrorMethods } from '../../../Utils/ErrorHandler';
+import { END_POINTS } from '../../../Utils/constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   AsyncStorageController,
   PersistanceStorageKey,
 } from '../../../Adapter/AsyncStorage/AsyncStorageController';
-import {GoogleSignin} from '@react-native-google-signin/google-signin';
+import { GoogleSignin } from '@react-native-google-signin/google-signin';
 import {
   AccessToken,
   AuthenticationToken,
@@ -67,17 +67,17 @@ import {
   setTheUserLanguage,
   setTokenLocalStorage,
 } from '../../../Utils/utilsMethods';
-import {useFetchUserProfile} from '../../../Utils/apiCommonMethods';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {lngKey} from '../../../i18n/lngKey';
+import { useFetchUserProfile } from '../../../Utils/apiCommonMethods';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignIn>;
-const SignIn = ({navigation}: Props): JSX.Element => {
-  const {wp, hp} = useResponsive();
+const SignIn = ({ navigation }: Props): JSX.Element => {
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   const dispatch = useAppDispatch();
-  const {translate} = useTranslate();
+  const { translate } = useTranslate();
   const [rememberMe, setRememberMe] = useState(false);
 
   const {
@@ -102,36 +102,44 @@ const SignIn = ({navigation}: Props): JSX.Element => {
     },
   });
 
-  const {mutate, isPending} = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationKey: [END_POINTS.LOGIN],
     mutationFn: async (body: SigninUserInformationTypes): Promise<any> => {
       return await apiServices.postCall(END_POINTS.LOGIN, body);
     },
     onSuccess: async (data: SigninUserResponseType) => {
       ToastMessage.TOAST_LONG_BOTTOM(data?.message);
-      colorLog.green(data.data);
-      const {refresh_token, access_token, role} = data.data;
+      colorLog.green(data);
+      const { refresh_token, access_token, role, session } = data.data;
 
       colorLog.green(data.data);
 
-      //Fetch user
-      fetchUserProfile(access_token);
-      //get and set fcm token
-      getAndSetFcmToken(access_token);
-      setTokenLocalStorage({
-        refresh_token: refresh_token,
-        access_token: access_token,
-      });
-      if (rememberMe) {
-        AsyncStorageController.SET_DATA(
-          PersistanceStorageKey.REMEMBER_ME,
-          'true',
-        );
+
+      if (session) {
+        ToastMessage.TOAST_LONG_BOTTOM(data?.message);
+        dispatch(setSessionId(data.data));
+        navigation.replace(Screens.Verification);
+      } else {
+        // Fetch user
+        fetchUserProfile(access_token);
+        //get and set fcm token
+        getAndSetFcmToken(access_token);
+        setTokenLocalStorage({
+          refresh_token: refresh_token,
+          access_token: access_token,
+        });
+        if (rememberMe) {
+          AsyncStorageController.SET_DATA(
+            PersistanceStorageKey.REMEMBER_ME,
+            'true',
+          );
+        }
+
+        //Set details to reducer
+        dispatch(setToken(access_token));
+        dispatch(setRefreshToken(refresh_token));
       }
 
-      //Set details to reducer
-      dispatch(setToken(access_token));
-      dispatch(setRefreshToken(refresh_token));
     },
     onError: (error: errorTypes) => {
       console.log('error', error);
@@ -139,25 +147,25 @@ const SignIn = ({navigation}: Props): JSX.Element => {
     },
   });
 
-  const {mutate: fetchUserProfile, isPending: isFetchingUser} =
+  const { mutate: fetchUserProfile, isPending: isFetchingUser } =
     useFetchUserProfile(async (userDetails: UserType) => {
       colorLog.red(userDetails);
       setTheUserLanguage(userDetails.language);
       dispatch(setUser(userDetails));
       isCaregiver(userDetails?.role)
         ? navigation.reset({
-            index: 0,
-            routes: [{name: Screens.CaregiverBottomTab}],
-          })
+          index: 0,
+          routes: [{ name: Screens.CaregiverBottomTab }],
+        })
         : navigation.reset({
-            index: 0,
-            routes: [{name: Screens.TabScreen}],
-          });
+          index: 0,
+          routes: [{ name: Screens.TabScreen }],
+        });
     });
 
   const renderTitle = () => {
     return (
-      <View style={{padding: wp(5)}}>
+      <View style={{ padding: wp(5) }}>
         <BlankSpace height={hp(0.5)} />
         <View>
           <CustomText
@@ -225,7 +233,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
             paddingHorizontal: wp(2), // optional padding
           }}>
           {/* Left side: Checkbox + Remember Me */}
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <Checkbox
               initialChecked={rememberMe}
               onChange={(item: boolean) => setRememberMe(item)}
@@ -276,8 +284,8 @@ const SignIn = ({navigation}: Props): JSX.Element => {
         'email',
         'https://www.googleapis.com/auth/drive.readonly',
       ],
-       webClientId:
-       '740810938609-j4a7g9pqrqftphbm2rdraigk1565doia.apps.googleusercontent.com',
+      webClientId:
+        '740810938609-j4a7g9pqrqftphbm2rdraigk1565doia.apps.googleusercontent.com',
 
       offlineAccess: false,
       hostedDomain: '',
@@ -289,7 +297,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
         if (hasPlayService) {
           GoogleSignin.signIn()
             .then(userInfo => {
-              console.log('user info from the google sign in',JSON.stringify(userInfo));
+              console.log('user info from the google sign in', JSON.stringify(userInfo));
             })
             .catch(e => {
               console.log('ERROR IS: ' + JSON.stringify(e));
@@ -356,7 +364,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
   const renderSocialIcons = () => {
     return (
       <>
-        <View style={{flexDirection: 'row', alignSelf: 'center'}}>
+        <View style={{ flexDirection: 'row', alignSelf: 'center' }}>
           <TouchableOpacity
             style={{
               borderRadius: wp(50),
@@ -435,11 +443,11 @@ const SignIn = ({navigation}: Props): JSX.Element => {
         {renderTitle()}
         <BlankSpace height={hp(1)} />
         <KeyboardAvoidingView
-          style={{flex: 1}}
+          style={{ flex: 1 }}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}>
           <ScrollView
-            style={{flex: 1, padding: wp(5)}}
+            style={{ flex: 1, padding: wp(5) }}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}>
             <>
@@ -447,7 +455,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
               <BlankSpace height={hp(4)} />
               {renderButton()}
               <BlankSpace height={hp(3.5)} />
-              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <BlankSpace
                   height={wp(0.3)}
                   backgroundColor={Colors.secondary_011}
@@ -473,7 +481,7 @@ const SignIn = ({navigation}: Props): JSX.Element => {
                 fontFamily={FontsVariant.FigtreeRegular}
                 fontSize={textSize.small_3x}
                 color={Colors.secondary_003}
-                style={{alignSelf: 'center'}}
+                style={{ alignSelf: 'center' }}
               />
               <BlankSpace height={hp(2)} />
               {renderSocialIcons()}

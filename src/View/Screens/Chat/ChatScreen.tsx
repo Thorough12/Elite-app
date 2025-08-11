@@ -511,30 +511,36 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
         style={{
           backgroundColor: '#fff',
           width: wp(100),
-          height: hp(10),
+          minHeight: hp(10), // Use minHeight instead of fixed height
           shadowColor: 'gray',
           shadowOffset: { width: 0, height: -3 },
           shadowOpacity: 0.5,
           shadowRadius: 4,
           elevation: 8,
-
+          paddingBottom: Platform.OS === 'ios' ? hp(2) : hp(3),
+          position: 'relative', // Ensure proper positioning
+          zIndex: 10, // Add z-index to ensure it stays on top
         }}>
         <View
           style={{
             flexDirection: 'row',
-            alignItems: 'center',
+            alignItems: 'flex-end', // Changed from 'center' to 'flex-end'
             marginHorizontal: wp(5),
             marginBottom: hp(2),
             borderRadius: wp(10),
             paddingHorizontal: wp(2),
             backgroundColor: Colors.secondary_001,
             borderWidth: wp(0.3),
-            height: wp(13),
+            minHeight: wp(13), // Use minHeight for dynamic height
             marginTop: hp(1.5),
             borderColor: Colors.secondary_002,
           }}>
+          
           {/* Plus Button */}
-          <View style={{ position: 'relative' }}>
+          <View style={{ 
+            position: 'relative',
+            marginBottom: wp(1.5), // Add margin to align with text input
+          }}>
             <TouchableOpacity
               style={{
                 height: wp(10),
@@ -555,7 +561,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                 width={wp(5)}
               />
             </TouchableOpacity>
-
+  
             {showAttachmentOptions && (
               <View
                 style={{
@@ -564,7 +570,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                   bottom: wp(12) + 8,
                   width: wp(100),
                   height: hp(100),
-                  zIndex: 100,
+                  zIndex: 1000, // Increased z-index
                   justifyContent: 'flex-end',
                   alignItems: 'flex-start',
                 }}
@@ -578,7 +584,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                   activeOpacity={1}
                   onPress={() => setShowAttachmentOptions(false)}
                 />
-
+  
                 {/* Floating Menu */}
                 <View
                   style={{
@@ -623,6 +629,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
               </View>
             )}
           </View>
+  
           {/* TextInput Area */}
           <View
             style={{
@@ -630,9 +637,9 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
               backgroundColor: '#FFFFFF',
               borderRadius: wp(10),
               paddingHorizontal: wp(3),
-              justifyContent: 'center',
-              paddingVertical: wp(3)
-
+              paddingVertical: wp(2), // Reduced padding
+              marginHorizontal: wp(2),
+              maxHeight: wp(25), // Add maxHeight to prevent excessive growth
             }}>
             <TextInput
               placeholder="Type Your Message..."
@@ -641,16 +648,19 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                 fontFamily: FontsVariant.FigtreeRegular,
                 fontSize: textSize.small_3x,
                 color: Colors.secondary_006,
-                paddingVertical: 0,
+                paddingVertical: wp(1),
+                paddingHorizontal: 0,
+                textAlignVertical: 'center', // For Android
+                minHeight: wp(8), // Minimum height for text input
+                maxHeight: wp(20), // Maximum height before scrolling
               }}
               multiline={true}
               value={input}
               onChangeText={setInput}
+              scrollEnabled={true} // Allow scrolling when text exceeds maxHeight
             />
           </View>
-
-          <BlankSpace width={wp(2)} />
-
+  
           {/* Send Button */}
           <TouchableOpacity
             style={{
@@ -660,6 +670,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
               backgroundColor: Colors.default_001,
               justifyContent: 'center',
               alignItems: 'center',
+              marginBottom: wp(1.5), // Add margin to align with text input
             }}
             onPress={() => {
               isGroup ? handleSendGroupMessage() : handleSendMessage()

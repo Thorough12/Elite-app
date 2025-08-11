@@ -94,7 +94,10 @@ export const END_POINTS = {
   CHANGE_LANGUAGE:'/profile/change-language',
 
   //Send Notification
-  SEND_NOTIFICATION:'/core/send-message'
+  SEND_NOTIFICATION:'/core/send-message',
+
+  //Set emergency radious
+  SET_RADIUS:'/agency/set-radius'
 };
 
 

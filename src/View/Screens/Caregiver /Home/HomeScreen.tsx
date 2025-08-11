@@ -69,6 +69,7 @@ import { CustomImage } from '../../../Components/CustomImage';
 import { images } from '../../../../Utils/ImagePath';
 import { ImageViewModal } from '../../../Components/ImageViewModal';
 import React from 'react';
+import { changeNewNotificationStatus } from '../../../../Model/Notification/notificationSlice';
 
 export const HomeScreen = () => {
   const { wp, hp } = useResponsive();
@@ -162,7 +163,10 @@ export const HomeScreen = () => {
       userName={userDetails?.full_name || ''}
       isSearch
       onIconPress={() => navigation.navigate(Screens.ProfileDetails)}
-      onBellPress={() => navigation.navigate(Screens.Notification)}
+      onBellPress={() => {
+        dispatch(changeNewNotificationStatus(false));
+        navigation.navigate(Screens.Notification)
+      }}
       onChatPress={() => navigation.navigate(Screens.ChatList)}
     />
   );

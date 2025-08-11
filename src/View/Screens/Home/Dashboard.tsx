@@ -49,6 +49,7 @@ import LinearGradientWrapper from '../../../Utils/LinearGradientWrapper';
 import DashboardScreenSkeleton from '../../../Model/Skeleton/DashboardScreenSkeleton';
 import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
+import { changeNewNotificationStatus } from '../../../Model/Notification/notificationSlice';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Dashboard>;
 const Dashboard = ({ navigation }: Props): JSX.Element => {
@@ -136,7 +137,10 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
           isSearch={!isAllListsEmpty()}
           onIconPress={() => navigation.navigate(Screens.ProfileDetails)}
           onChatPress={() => navigation.navigate(Screens.ChatList)}
-          onBellPress={() => navigation.navigate(Screens.Notification)}
+          onBellPress={() => {
+            dispatch(changeNewNotificationStatus(false));
+            navigation.navigate(Screens.Notification)
+          }}
         />
       </>
     );
@@ -221,7 +225,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                           color={Colors.secondary_001}
                           numberOfLines={1}
                           ellipsizeMode='tail'
-                          style={{width:'90%'}}
+                          style={{ width: '90%' }}
                         />
                       </View>
                     </View>

@@ -30,7 +30,7 @@ import {useMutation} from '@tanstack/react-query';
 import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
 import {colorLog} from '../../../Utils/colorLog';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
-import {errorTypes} from '../../../Model/Types/types';
+import {errorTypes} from '../../../Types/types';
 import {
   SigninUserResponseType,
   UserType,

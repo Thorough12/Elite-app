@@ -197,7 +197,7 @@ const ProfileDetails = () => {
             }}
           />
 
-          {isCaregiver(userDetails?.role) && (
+          {/* {isCaregiver(userDetails?.role) && ( */}
             <View>
               <CustomText
                 text={translate(lngKey.Registerpin)}
@@ -228,7 +228,7 @@ const ProfileDetails = () => {
               </View>
               <BlankSpace height={hp(2)} />
             </View>
-          )}
+          {/* )} */}
 
           <View
             style={{

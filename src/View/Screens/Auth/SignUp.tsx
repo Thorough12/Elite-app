@@ -143,7 +143,6 @@ const SignUp = ({navigation}: Props): JSX.Element => {
       } else {
         ToastMessage.TOAST_LONG_BOTTOM(translate(lngKey.InvalidDateMsg));
       }
-      mutate(values);
     },
   });
 
@@ -668,14 +667,6 @@ const SignUp = ({navigation}: Props): JSX.Element => {
         </KeyboardAvoidingView>
         <BlankSpace height={hp(1)} />
       </Background>
-
-      {/* --------Registration modal------------ */}
-      {/* <RBSheetWrapper
-        height={hp(50)}
-        visible={showRegistrationModal}
-        onClose={() => setShowRegistrationModal(false)}>
-        <RegisterPinForCaregiver />
-      </RBSheetWrapper> */}
     </>
   );
 };

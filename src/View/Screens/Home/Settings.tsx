@@ -1,4 +1,4 @@
-import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { FlatList, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import Background from '../../Components/Background';
 import { useResponsive } from '../../../Controller/Styles/useResponsive';
@@ -30,9 +30,9 @@ import { CommonActions } from '@react-navigation/native';
 import { ErrorMethods } from '../../../Utils/ErrorHandler';
 import { END_POINTS } from '../../../Utils/constants';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
-import { logoutAuth } from '../../../Model/Auth/authSlice';
+import { logoutAuth, setUser } from '../../../Model/Auth/authSlice';
 import { AsyncStorageController } from '../../../Adapter/AsyncStorage/AsyncStorageController';
-import { getLanguage } from '../../../Utils/utilsMethods';
+import { getLanguage, isCaregiver } from '../../../Utils/utilsMethods';
 
 import LinearGradientWrapper from '../../../Utils/LinearGradientWrapper';
 import { ColorName } from '../../../Model/Color/ColorName';
@@ -64,36 +64,44 @@ const Settings = ({ navigation }: Props): JSX.Element => {
   const [selected, setSelectedItem] = useState(0);
   const [radious, setRadious] = useState(userDetails?.radius || 1)
   const [isLoading, setIsLoading] = useState(false);
-  
+
+
+
+  console.log('radious', radious)
+
   // Debounce the radius value with 500ms delay
-  const debouncedRadius = useDebounce(radious, 500);
+  const debouncedRadius = useDebounce(radious, 1000);
 
   // API call function
   const updateRadiusOnServer = async (newRadius: number) => {
     try {
       setIsLoading(true);
       console.log('Calling API with radius:', newRadius);
-      
+
       // Replace with your actual API endpoint
-      const response = await fetch('your-api-endpoint', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
+      const response: any = await apiServices.patchCall(
+        END_POINTS.SET_RADIUS,
+        {
+          radius: newRadius
         },
-        body: JSON.stringify({
-          emergencyRadius: newRadius,
-        }),
-      });
-      
-      if (response.ok) {
+        {},
+        {
+          Authorization: `Bearer ${access_token}`,
+        }
+      );
+
+
+      const { data, message, sucess } = response
+
+      if (sucess) {
         console.log('Radius updated successfully');
+        ToastMessage.TOAST_LONG_BOTTOM(message)
+        dispatch(setUser({ ...userDetails, radius: data?.radious }));
         // Handle success (show toast, update UI, etc.)
-      } else {
-        console.error('Failed to update radius');
-        // Handle error
       }
     } catch (error) {
       console.error('API call failed:', error);
+      ErrorMethods.errorHandler(error);
       // Handle error
     } finally {
       setIsLoading(false);
@@ -104,7 +112,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
   useEffect(() => {
     // Don't call API on initial render (when component mounts)
     // Only call when user actually changes the slider
-    if (debouncedRadius !== 1 || radious !== 1) {
+    if (userDetails?.radius && userDetails?.radius !== radious && isCaregiver(userDetails?.role)) {
       updateRadiusOnServer(debouncedRadius);
     }
   }, [debouncedRadius]);
@@ -281,7 +289,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
           styles.mainContainer,
           {
             width: '90%',
-            height: wp(25),
+            height: wp(27),
             alignSelf: 'center',
             borderRadius: wp(5),
             padding: 15,
@@ -305,10 +313,10 @@ const Settings = ({ navigation }: Props): JSX.Element => {
           minimumTrackTintColor={Colors.default_001}
           maximumTrackTintColor="gray"
           thumbTintColor='white'
-          onValueChange={(targetedAudience: any) =>handleSliderChange(targetedAudience)}
+          onValueChange={(targetedAudience: any) => handleSliderChange(targetedAudience)}
 
         />
-
+        <BlankSpace height={hp(1)} />
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: wp(2) }}>
           <Text style={{ color: Colors.secondary_002, fontSize: textSize.small_4x, fontFamily: FontsVariant.FigtreeRegular }}>1</Text>
           <Text style={{ color: Colors.secondary_002, fontSize: textSize.small_4x, fontFamily: FontsVariant.FigtreeRegular }}>{radious}</Text>
@@ -321,7 +329,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
 
   const renderTabs = () => {
     return (
-      <View style={{ alignSelf: 'center' }}>
+      <View style={{ alignSelf: 'center', flex: 1, }}>
         <FlatList
           showsVerticalScrollIndicator={false}
           data={SettingsData}
@@ -432,8 +440,12 @@ const Settings = ({ navigation }: Props): JSX.Element => {
       {renderHeader()}
       <BlankSpace height={hp(2)} />
       {renderProfileBar()}
-      <BlankSpace height={hp(1.5)} />
-      {renderEmergencyNotificationRadious()}
+      {isCaregiver(userDetails?.role) &&
+        <>
+          <BlankSpace height={hp(1.5)} />
+         { renderEmergencyNotificationRadious()}
+        </>
+      }
       <BlankSpace height={hp(1.5)} />
       {renderTabs()}
 
