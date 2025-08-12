@@ -64,6 +64,7 @@ export interface verifyUserBody {
 export interface SigninUserInformationTypes {
   email: string;
   password: string;
+  platform: string;
 }
 export interface ResetPasswordTypes {
   new_password: string;

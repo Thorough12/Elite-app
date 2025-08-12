@@ -4,6 +4,7 @@ import {
 } from '../Adapter/AsyncStorage/AsyncStorageController';
 import { store } from '../Adapter/Redux/Store/Store';
 import { AuthSlice } from '../Model/Auth/authSlice';
+import {UtilitySlice} from '../Model/Utility/UtilitySlice';
 import { SetTokenType } from '../Types/AuthTypes';
 import { AddressComponent, ExtractedAddress, GeocodeResponse, GeocodeResult, GeolocationErrorCode, LanguageType, LocationData, LocationErrorCode, LocationResponse, PermissionResult } from '../Types/types';
 import { LanguageSelectionData } from '../View/Components/Const';
@@ -14,11 +15,12 @@ import { CarePlan } from '../Types/CommonTypes';
 import { Platform } from 'react-native';
 import { getMessaging } from '@react-native-firebase/messaging';
 import { apiServices } from '../Adapter/Axios/axiosService';
-import { END_POINTS, google_key } from './constants';
+import { DeviceInfoType, END_POINTS, google_key } from './constants';
 import Geolocation from '@react-native-community/geolocation';
 import { checkMultiple, PERMISSIONS, requestMultiple } from 'react-native-permissions';
 import { ToastMessage } from '../Adapter/Alert/ToastMessage';
 import i18n from '../i18n/config';
+import DeviceInfo from 'react-native-device-info';
 
 // Function to check if the year is a leap year
 const isLeapYear = (year: number) => {
@@ -254,6 +256,7 @@ export const getAndSetFcmToken = async (accessToken?: string) => {
           END_POINTS.SEND_FCM,
           {
             token: token,
+            mobile_id: getDeviceState().device_id,
           },
           {},
           {
@@ -583,5 +586,33 @@ export const getLocationAddress = async (): Promise<LocationResponse> => {
     );
   });
 };
+
+
+/**
+ * This method help to get device information from the device
+ */
+export const getDeviceInfo = async () => {
+  try {
+    const deviceType = DeviceInfo.getDeviceType(); // Sync
+    const deviceId = await DeviceInfo.getUniqueId(); // Async
+    const deviceName = await DeviceInfo.getDeviceName(); // Async
+
+    store.dispatch(UtilitySlice.actions.setDeviceInfo({
+      device_type: deviceType,
+      device_id: deviceId,
+      device_name: deviceName
+    }));
+  } catch (error) {
+    console.error('Error getting device info:', error);
+    throw error;
+  }
+}
+
+/**
+ * This method help to get device information from the store
+ */
+export const getDeviceState = () => {
+  return store.getState().UtilitySlice.DEVICE_INFO;
+}
 
 

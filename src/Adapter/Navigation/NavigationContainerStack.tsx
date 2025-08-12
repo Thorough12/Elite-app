@@ -1,10 +1,10 @@
-import {useNavigation} from '@react-navigation/native';
-import {NavigationProp} from '../../Types/types';
-import {Interceptor} from '../Axios/Interceptor';
-import {StackNavigation} from './StackNavigation';
-import {useAppDispatch} from '../Redux/Store/useAppDispatch';
-import {useEffect} from 'react';
-import {PermissionsAndroid, Platform} from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../Types/types';
+import { Interceptor } from '../Axios/Interceptor';
+import { StackNavigation } from './StackNavigation';
+import { useAppDispatch } from '../Redux/Store/useAppDispatch';
+import { useEffect } from 'react';
+import { PermissionsAndroid, Platform } from 'react-native';
 import {
   PERMISSIONS,
   RESULTS,
@@ -16,14 +16,16 @@ import messaging, {
   AuthorizationStatus,
   getMessaging,
 } from '@react-native-firebase/messaging';
-import {changeNewNotificationStatus} from '../../Model/Notification/notificationSlice';
-import {successMsg} from '../../Utils/messageUtils';
+import { changeNewNotificationStatus } from '../../Model/Notification/notificationSlice';
+import { successMsg } from '../../Utils/messageUtils';
+import { getDeviceInfo } from '../../Utils/utilsMethods';
 
 export const NavigationContainerStack = (): JSX.Element => {
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
 
   useEffect(() => {
+     getDeviceInfo(); // add devcie information
     if (Platform.OS === 'android') {
       requestPermission();
       permissionForNotification();

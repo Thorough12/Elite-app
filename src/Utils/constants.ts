@@ -121,6 +121,12 @@ export const ScheduleStatus = {
   MISSED: "Missed"
 }
 
+export const DeviceInfoType = {
+  DEVICE_TYPE: 'device_type',
+  DEVICE_ID: 'device_id',
+  DEVICE_NAME: 'device_name'
+}
+
 
 
 

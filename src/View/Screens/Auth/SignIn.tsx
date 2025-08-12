@@ -49,7 +49,7 @@ import {
 } from '../../../Model/Auth/authSlice';
 import { errorTypes } from '../../../Types/types';
 import { ErrorMethods } from '../../../Utils/ErrorHandler';
-import { END_POINTS } from '../../../Utils/constants';
+import { DeviceInfoType, END_POINTS } from '../../../Utils/constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   AsyncStorageController,
@@ -93,11 +93,10 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
     validationSchema: Schemas.signInSchema,
     onSubmit: (values: SigninUserInformationTypes) => {
       Keyboard.dismiss();
-      console.log('asycn problem', values);
-      console.log('values', values);
       mutate({
         email: values.email,
         password: values.password,
+        platform: Platform.OS,
       });
     },
   });
@@ -111,9 +110,6 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
       ToastMessage.TOAST_LONG_BOTTOM(data?.message);
       colorLog.green(data);
       const { refresh_token, access_token, role, session } = data.data;
-
-      colorLog.green(data.data);
-
 
       if (session) {
         ToastMessage.TOAST_LONG_BOTTOM(data?.message);

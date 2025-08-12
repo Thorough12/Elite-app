@@ -43,6 +43,7 @@
     "react-native-audio-record": "^0.2.2",
     "react-native-audio-session": "^0.0.6",
     "react-native-create-thumbnail": "^2.1.1",
+    "react-native-device-info": "^14.0.4",
     "react-native-element-dropdown": "^2.12.4",
     "react-native-fast-image": "^8.6.3",
     "react-native-fbsdk-next": "^13.4.1",

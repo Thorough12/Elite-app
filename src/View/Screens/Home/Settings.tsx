@@ -28,11 +28,11 @@ import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
 import { CommonActions } from '@react-navigation/native';
 
 import { ErrorMethods } from '../../../Utils/ErrorHandler';
-import { END_POINTS } from '../../../Utils/constants';
+import { DeviceInfoType, END_POINTS } from '../../../Utils/constants';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { logoutAuth, setUser } from '../../../Model/Auth/authSlice';
 import { AsyncStorageController } from '../../../Adapter/AsyncStorage/AsyncStorageController';
-import { getLanguage, isCaregiver } from '../../../Utils/utilsMethods';
+import { getDeviceState, getLanguage, isCaregiver } from '../../../Utils/utilsMethods';
 
 import LinearGradientWrapper from '../../../Utils/LinearGradientWrapper';
 import { ColorName } from '../../../Model/Color/ColorName';
@@ -161,6 +161,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
         END_POINTS.LOGOUT,
         {
           refresh_token: refreshToken,
+          mobile_id: getDeviceState().device_id,
         },
         {},
         {

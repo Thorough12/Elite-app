@@ -108,8 +108,6 @@ export const Interceptor = ({ children }: Props) => {
       const originalConfig = error?.config;
       const { status } = error?.response || {};
 
-      console.log('interceptor error', error, error?.response);
-
       // Handle 403 - Forbidden (immediate logout)
       if (status === 403) {
         await handleLogout('Session Expired');
