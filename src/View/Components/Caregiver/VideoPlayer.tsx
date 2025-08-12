@@ -1,4 +1,4 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
 import {
   View,
   TouchableOpacity,
@@ -10,13 +10,14 @@ import {
   TouchableWithoutFeedback,
   GestureResponderEvent,
 } from 'react-native';
-import Video from 'react-native-video';
+import Video, { OnPlaybackStateChangedData } from 'react-native-video';
 import { CustomImage } from '../CustomImage';
 import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useVideoThumbnail } from '../../../Utils/imageExtraction';
 
 const { width } = Dimensions.get('window');
 
-const VideoPlayer = ({ source, paused = true, onEnd, reset = false }: { source: any, paused?: boolean, onEnd?: () => void, reset?: boolean }) => {
+const VideoPlayer = ({ source, paused = true, onEnd, reset = false, onGetPlaybackState }: { source: any, paused?: boolean, onEnd?: () => void, reset?: boolean, onGetPlaybackState?: (state: OnPlaybackStateChangedData) => void, }) => {
   const { wp, hp } = useResponsive();
 
   const playerRef = useRef<any>(null);
@@ -24,15 +25,26 @@ const VideoPlayer = ({ source, paused = true, onEnd, reset = false }: { source: 
   const [currentTime, setCurrentTime] = useState(0);
   const [isBuffering, setIsBuffering] = useState(true);
   const [showControls, setShowControls] = useState(true);
+  const [hasEnded, setHasEnded] = useState(false); // Add flag to prevent multiple onEnd calls
   const controlTimeout = useRef<NodeJS.Timeout | null>(null);
+  const { thumbnail, loading, error } = useVideoThumbnail(source);
 
-  // Reset video to beginning when reset prop changes
+  // Reset video and clear end flag when reset prop changes
   useEffect(() => {
-    if (reset && playerRef.current) {
-      playerRef.current.seek(0);
-      setCurrentTime(0);
+    if (reset) {
+      setHasEnded(false);
+      if (playerRef.current) {
+        playerRef.current.seek(0);
+        setCurrentTime(0);
+      }
     }
   }, [reset]);
+
+  // Reset hasEnded when source changes
+  useEffect(() => {
+    setHasEnded(false);
+    setIsBuffering(true);
+  }, [source]);
 
   const formatTime = (seconds: number) => {
     const m = Math.floor(seconds / 60);
@@ -54,6 +66,39 @@ const VideoPlayer = ({ source, paused = true, onEnd, reset = false }: { source: 
     setCurrentTime(newTime);
   };
 
+  // Memoized callback to prevent multiple onEnd calls
+  const handleVideoEnd = useCallback(() => {
+    if (!hasEnded) {
+      setHasEnded(true);
+      onEnd?.();
+    }
+  }, [hasEnded, onEnd, currentTime, duration]);
+
+  // Memoized callback for load event
+  const handleVideoLoad = useCallback((data: any) => {
+    setIsBuffering(false);
+    setDuration(data.duration);
+    setHasEnded(false); // Reset end flag when video loads
+    showAndHideControls();
+  }, []);
+
+  // Memoized callback for progress event
+  const handleProgress = useCallback((data: any) => {
+    setCurrentTime(data.currentTime);
+  }, []);
+
+  // Memoized callback for buffer event
+  const handleBuffer = useCallback(({ isBuffering }: { isBuffering: boolean }) => {
+    setIsBuffering(isBuffering);
+  }, []);
+
+  // Memoized callback for playback state change
+  const handlePlaybackStateChange = useCallback((state: OnPlaybackStateChangedData) => {
+    if (onGetPlaybackState) {
+      onGetPlaybackState(state);
+    }
+  }, [onGetPlaybackState]);
+
   return (
     <View style={styles.container}>
       <StatusBar
@@ -64,42 +109,21 @@ const VideoPlayer = ({ source, paused = true, onEnd, reset = false }: { source: 
 
       <TouchableWithoutFeedback onPress={showAndHideControls}>
         <View style={[StyleSheet.absoluteFill, { marginBottom: 30 }]}>
-          {/* <Video
-            ref={playerRef}
-            source={{ uri: 'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4' }}
-            style={styles.video}
-            resizeMode="cover"
-            paused={paused}
-            muted={false}
-            controls={false}
-            repeat={false}
-            onLoad={data => {
-              setIsBuffering(false);
-              setDuration(data.duration);
-              showAndHideControls();
-            }}
-            onProgress={data => setCurrentTime(data.currentTime)}
-            onLoadStart={() => setIsBuffering(true)}
-            onBuffer={({ isBuffering }) => setIsBuffering(isBuffering)}
-            onError={e => console.log('Video error:', e)}
-          /> */}
-
           <Video
+            key={`${source}-${reset}`} // Force remount on source or reset change
             ref={playerRef}
             source={{ uri: source }}
-            // style={{ width: '100%', aspectRatio: 16 / 9 }}
             style={styles.video}
             controls={true}
             paused={paused}
-            onProgress={data => setCurrentTime(data.currentTime)}
+            poster={thumbnail && typeof thumbnail === 'string' ? thumbnail : undefined}
+            onLoad={handleVideoLoad}
+            onProgress={handleProgress}
             onLoadStart={() => setIsBuffering(true)}
-            onEnd={() => {
-              console.log('Video ended');
-              onEnd?.();
-            }}
-            // onEnd={onEnd}
-            onBuffer={({ isBuffering }) => setIsBuffering(isBuffering)}
+            onEnd={handleVideoEnd}
+            onBuffer={handleBuffer}
             onError={e => console.log('Video error:', e)}
+            onPlaybackStateChanged={handlePlaybackStateChange}
           />
 
           {isBuffering && (
@@ -113,6 +137,7 @@ const VideoPlayer = ({ source, paused = true, onEnd, reset = false }: { source: 
             />
           )}
 
+          {/* Custom controls are commented out but preserved for future use */}
           {/* {showControls && (
             <>
               <View style={styles.overlay}>
@@ -130,7 +155,6 @@ const VideoPlayer = ({ source, paused = true, onEnd, reset = false }: { source: 
                     width={wp(8)}
                     resizeMode="contain"
                   />}
-
                 </TouchableOpacity>
               </View>
 
@@ -180,7 +204,6 @@ const styles = StyleSheet.create({
   video: {
     width: '100%',
     height: '100%',
-
   },
   overlay: {
     ...StyleSheet.absoluteFillObject,

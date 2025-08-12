@@ -29,10 +29,13 @@ const ContentPlayCard = ({
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
   const currentVideo = useAppSelector((state) => state.TrainingSlice.currentVideo);
-
+  
+  // Add state for image loading error handling
+  const [imageError, setImageError] = useState(false);
+  
   // Extract thumbnail from video URL
   const { thumbnail, loading, error } = useVideoThumbnail(item?.video_url);
-
+ 
   // Check if this is the current video
   const isCurrentVideo = currentVideo?.id === item?.id;
 
@@ -56,7 +59,6 @@ const ContentPlayCard = ({
       }
       break;
 
-
     case VideoStatus.Started:
     case VideoStatus.ONGOING:
       if (isCurrentVideo) {
@@ -75,16 +77,40 @@ const ContentPlayCard = ({
     }
   };
 
-  // Determine image source
+  // Enhanced image source logic with better error handling
   const getImageSource = () => {
+    // If there was an error loading the thumbnail image, use fallback
+    if (imageError) {
+      return require('../../../Assets/Images/training_image.png');
+    }
+    
+    // If still loading, show default image
     if (loading) {
       return require('../../../Assets/Images/training_image.png');
     }
-    if (thumbnail && !error) {
-      return { uri: `file://${thumbnail.path}` };
+    
+    // If thumbnail exists and no extraction error, try to use it
+    if (thumbnail && !error && thumbnail.path) {
+      // Ensure the path is valid
+      const thumbnailUri = thumbnail.path.startsWith('file://') 
+        ? thumbnail.path 
+        : `file://${thumbnail.path}`;
+      return { uri: thumbnailUri };
     }
+    
+    // Fallback to default image
     return require('../../../Assets/Images/training_image.png');
   };
+
+  // Handle image load error
+  const handleImageError = () => {
+    setImageError(true);
+  };
+
+  // Reset image error when item changes
+  React.useEffect(() => {
+    setImageError(false);
+  }, [item?.id, thumbnail]);
 
   return (
     <>
@@ -102,6 +128,8 @@ const ContentPlayCard = ({
               source={getImageSource()}
               style={styles.thumbnail}
               resizeMode="cover"
+              onError={handleImageError}
+              defaultSource={require('../../../Assets/Images/training_image.png')}
             />
             <View style={styles.infoContainer}>
               <CustomText
@@ -147,6 +175,8 @@ const ContentPlayCard = ({
               source={getImageSource()}
               style={styles.thumbnail}
               resizeMode="cover"
+              onError={handleImageError}
+              defaultSource={require('../../../Assets/Images/training_image.png')}
             />
             <View style={styles.infoContainer}>
               <CustomText
