@@ -70,6 +70,7 @@ import {
 import { useFetchUserProfile } from '../../../Utils/apiCommonMethods';
 import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
+import { appleAuth } from '@invertase/react-native-apple-authentication';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignIn>;
 const SignIn = ({ navigation }: Props): JSX.Element => {
@@ -357,11 +358,34 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
   //   return response.json();
   // };
 
+
+  const handleAppleLogin = async () => {
+    console.log('handleAppleLogin ... 1')
+    const appleAuthRequestResponse = await appleAuth.performRequest({
+      requestedOperation: appleAuth.Operation.LOGIN,
+      // Note: it appears putting FULL_NAME first is important, see issue #293
+      requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
+    });
+  
+    // get current authentication state for user
+    // /!\ This method must be tested on a real device. On the iOS simulator it always throws an error.
+    const credentialState = await appleAuth.getCredentialStateForUser(appleAuthRequestResponse.user);
+    console.log('user is authenticated ... 1',appleAuthRequestResponse,credentialState)
+
+    // use credentialState response to ensure the user is authenticated
+    if (credentialState === appleAuth.State.AUTHORIZED) {
+      // user is authenticated
+      console.log('user is authenticated ... 2',appleAuthRequestResponse,credentialState)
+    }
+  };
+
+
   const renderSocialIcons = () => {
     return (
       <>
         <View style={{ flexDirection: 'row', alignSelf: 'center' }}>
           <TouchableOpacity
+          onPress={()=>handleAppleLogin()}
             style={{
               borderRadius: wp(50),
               borderWidth: wp(0.1),
