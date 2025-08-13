@@ -280,5 +280,12 @@ export const en = {
     Search: 'Search...',
     ChangeLanguage: 'Change language',
     Dashboard: 'Dashboard',
+    ViewCertificate : 'View Certificate',
+    Downloading : 'Downloading',
+    StartingVideo:'Starting Video',
+    SavingProgress:'Saving Progress',
+    GeneratingCertificate:'Generating Certificate',
+    FailedToLoadCourseData: 'Failed to load course data',
+    LoadingCourseData:'Loading course data'
   },
 };

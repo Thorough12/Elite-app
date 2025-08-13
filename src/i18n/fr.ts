@@ -285,5 +285,12 @@ export const fr = {
     Searching: 'Recherche en cours…',
     ChangeLanguage: 'Changer de langue',
     Dashboard: 'Tableau de bord',
+    ViewCertificate: 'Voir le certificat',
+    Downloading: 'Téléchargement',
+    StartingVideo: 'Démarrage de la vidéo',
+    SavingProgress: 'Enregistrement de la progression',
+    GeneratingCertificate: 'Génération du certificat',
+    FailedToLoadCourseData: 'Échec du chargement des données du cours',
+    LoadingCourseData: 'Chargement des données du cours'
   },
 };

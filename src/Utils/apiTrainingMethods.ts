@@ -282,8 +282,11 @@ export const useEndVideo = (accessToken: string, videoId: string) => {
         mutationFn: async (): Promise<any> => {
             return await apiServices.postCall(
                 `${END_POINTS.END_VIDEO}/${videoId}/mark-watched`,
+                {}, // empty request body
                 {
-                    Authorization: `Bearer ${accessToken}`,
+                    headers: {
+                        Authorization: `Bearer ${accessToken}`,
+                    }
                 }
             );
         },
@@ -291,7 +294,7 @@ export const useEndVideo = (accessToken: string, videoId: string) => {
             colorLog.green(data);
         },
         onError: (error: errorTypes) => {
-            console.error('start a mark-watched ', error);
+            console.error('Error marking video as watched:', error);
         },
     });
 

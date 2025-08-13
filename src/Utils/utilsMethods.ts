@@ -4,7 +4,7 @@ import {
 } from '../Adapter/AsyncStorage/AsyncStorageController';
 import { store } from '../Adapter/Redux/Store/Store';
 import { AuthSlice } from '../Model/Auth/authSlice';
-import {UtilitySlice} from '../Model/Utility/UtilitySlice';
+import { UtilitySlice } from '../Model/Utility/UtilitySlice';
 import { SetTokenType } from '../Types/AuthTypes';
 import { AddressComponent, ExtractedAddress, GeocodeResponse, GeocodeResult, GeolocationErrorCode, LanguageType, LocationData, LocationErrorCode, LocationResponse, PermissionResult } from '../Types/types';
 import { LanguageSelectionData } from '../View/Components/Const';
@@ -12,7 +12,7 @@ import moment from 'moment';
 import { ScheduleDaysMap } from '../Types/Schedule';
 import { ScheduleDay } from '../Types/AppointmentSchedule';
 import { CarePlan } from '../Types/CommonTypes';
-import { Platform } from 'react-native';
+import { Alert, Linking, Platform } from 'react-native';
 import { getMessaging } from '@react-native-firebase/messaging';
 import { apiServices } from '../Adapter/Axios/axiosService';
 import { DeviceInfoType, END_POINTS, google_key } from './constants';
@@ -615,4 +615,34 @@ export const getDeviceState = () => {
   return store.getState().UtilitySlice.DEVICE_INFO;
 }
 
+export const downloadFile = async (certificateUrl: string) => {
+  if (!certificateUrl) {
+    Alert.alert('Error', 'Certificate URL not found');
+    return;
+  }
 
+  try {
+    if (Platform.OS === 'web') {
+      if (typeof document !== 'undefined') {
+        const link = document.createElement('a');
+        link.href = certificateUrl;
+        link.download = 'Certificate.pdf';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } else {
+        Alert.alert('Error', 'Document object is not available.');
+      }
+    } else {
+      const supported = await Linking.canOpenURL(certificateUrl);
+      if (supported) {
+        await Linking.openURL(certificateUrl);
+      } else {
+        Alert.alert('Download Failed', 'Unable to download certificate.');
+      }
+    }
+  } catch (error) {
+    console.error('Certificate download error:', error);
+    Alert.alert('Download Failed', 'An error occurred while downloading.');
+  }
+};

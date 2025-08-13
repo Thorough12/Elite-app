@@ -1,9 +1,9 @@
-import {StyleProp, TouchableOpacity, View, ViewStyle} from 'react-native';
+import {DimensionValue, StyleProp, TouchableOpacity, View, ViewStyle} from 'react-native';
 import React from 'react';
 import FastImage, {FastImageProps} from 'react-native-fast-image';
 export interface CustomImagePropType extends FastImageProps {
-  width: number;
-  height: number;
+  width: DimensionValue;
+  height: DimensionValue;
   onPress?: () => void;
   containerStyle?: StyleProp<ViewStyle>;
   source?: any;

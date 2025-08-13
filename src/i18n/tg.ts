@@ -288,5 +288,12 @@ export const tg = {
     Searching: 'Naghahanap…',
     ChangeLanguage: 'Palitan ang wika',
     Dashboard: 'Dashboard',
+    ViewCertificate: 'Tingnan ang Sertipiko',
+    Downloading: 'Nagda-download',
+    StartingVideo: 'Sinisimulan ang video',
+    SavingProgress: 'Sine-save ang progreso',
+    GeneratingCertificate: 'Gumagawa ng sertipiko',
+    FailedToLoadCourseData: 'Nabigong i-load ang data ng kurso',
+    LoadingCourseData: 'Naglo-load ng data ng kurso'
   },
 };

@@ -275,5 +275,12 @@ export const md = {
     Search: '搜索...',
     InvalidDateMsg: '哎呀！這似乎不是一個有效的出生日期。',
     NoDataFound: '未找到資料',
+    ViewCertificate: '查看证书',
+    Downloading: '正在下载',
+    StartingVideo: '正在开始视频',
+    SavingProgress: '正在保存进度',
+    GeneratingCertificate: '正在生成证书',
+    FailedToLoadCourseData: '无法加载课程数据',
+    LoadingCourseData: '正在加载课程数据'
   },
 };

@@ -275,5 +275,12 @@ export const cn = {
     Searching: '搜尋中...',
     ChangeLanguage: '更改語言',
     Dashboard: '儀表板',
+    ViewCertificate: '檢視證書',
+    Downloading: '下載中',
+    StartingVideo: '正在播放影片',
+    SavingProgress: '儲存進度中',
+    GeneratingCertificate: '正在生成證書',
+    FailedToLoadCourseData: '無法載入課程資料',
+    LoadingCourseData: '正在載入課程資料'
   },
 };

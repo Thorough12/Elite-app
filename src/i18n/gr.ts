@@ -285,5 +285,12 @@ export const gr = {
     Searching: 'Suche…',
     ChangeLanguage: 'Sprache ändern',
     Dashboard: 'Armaturenbrett',
+    ViewCertificate: 'Zertifikat anzeigen',
+    Downloading: 'Wird heruntergeladen',
+    StartingVideo: 'Video wird gestartet',
+    SavingProgress: 'Fortschritt wird gespeichert',
+    GeneratingCertificate: 'Zertifikat wird erstellt',
+    FailedToLoadCourseData: 'Kursdaten konnten nicht geladen werden',
+    LoadingCourseData: 'Kursdaten werden geladen'
   },
 };

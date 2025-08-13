@@ -283,5 +283,12 @@ export const pr = {
     Searching: 'Pesquisando…',
     ChangeLanguage: 'Mudar idioma',
     Dashboard: 'Painel',
+    ViewCertificate: 'Ver certificado',
+    Downloading: 'Baixando',
+    StartingVideo: 'Iniciando vídeo',
+    SavingProgress: 'Salvando progresso',
+    GeneratingCertificate: 'Gerando certificado',
+    FailedToLoadCourseData: 'Falha ao carregar os dados do curso',
+    LoadingCourseData: 'Carregando dados do curso'
   },
 };
