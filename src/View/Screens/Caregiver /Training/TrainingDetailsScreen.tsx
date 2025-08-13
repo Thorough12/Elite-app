@@ -445,7 +445,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
                 height={wp(15)}
                 width={wp(15)}
                 resizeMode="contain"
-                tintColor="rgba(255, 255, 255, 0.7)"
+                // tintColor="rgba(255, 255, 255, 0.7)"
               />
               <BlankSpace height={hp(1)} />
               <CustomText
@@ -646,7 +646,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
                 height={wp(4)}
                 width={wp(4)}
                 resizeMode="contain"
-                tintColor="white"
+                // tintColor="white"
               />
               <BlankSpace width={wp(2)} />
             </>
