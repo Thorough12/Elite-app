@@ -121,6 +121,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
   const [resetVideo, setResetVideo] = useState(false);
   const [videoError, setVideoError] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
+  const [modalVisibleForImg, setModalVisibleForImg] = React.useState<boolean>(false);
 
   // Redux selectors
   const accessToken = useAppSelector(state => state.AuthSlice.TOKEN);
@@ -240,15 +241,6 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
     if (!currentVideo) return;
     setIsVideoPlaying(state?.isPlaying || false);
   }, [currentVideo]);
-
-  // Handle certificate download
-  const handleDownloadCertificate = useCallback(async () => {
-    if (!courseDetails?.course?.certificate || isDownloading) return;
-
-    setIsDownloading(true);
-    await downloadFile(courseDetails?.course?.certificate); // Only pass the URL
-    setIsDownloading(false);
-  }, [courseDetails?.course?.certificate, courseDetails?.course?.course_name, isDownloading]);
 
   const renderVideoItem = useCallback(({ item }: { item: Video }) => (
     <ContentPlayCard
@@ -390,6 +382,9 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
 
   return (
     <View style={{ flex: 1, backgroundColor: 'white' }}>
+      <ImageViewModal visible={modalVisibleForImg} donwloadFile={courseDetails?.course?.certificate} imageUrl={courseDetails?.course?.certificate_url_image} onClose={() => {
+        setModalVisibleForImg(false);
+      }} />
       {/* Back Button */}
       <TouchableOpacity
         style={{
@@ -445,7 +440,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
                 height={wp(15)}
                 width={wp(15)}
                 resizeMode="contain"
-                // tintColor="rgba(255, 255, 255, 0.7)"
+              // tintColor="rgba(255, 255, 255, 0.7)"
               />
               <BlankSpace height={hp(1)} />
               <CustomText
@@ -630,7 +625,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
             opacity: isDownloading ? 0.7 : 1,
           }}
           activeOpacity={0.8}
-          onPress={handleDownloadCertificate}
+          onPress={()=>setModalVisibleForImg(true)}
           disabled={isDownloading}
         >
           {isDownloading ? (
@@ -646,7 +641,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
                 height={wp(4)}
                 width={wp(4)}
                 resizeMode="contain"
-                // tintColor="white"
+              // tintColor="white"
               />
               <BlankSpace width={wp(2)} />
             </>

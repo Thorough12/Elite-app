@@ -47,20 +47,20 @@
 	<key>NSAppleMusicUsageDescription</key>
 	<string>We need access to your Apple Music to upload photos</string>
 	<key>NSCameraUsageDescription</key>
-	<string>We need access to your camera to upload photos</string>
+	<string>$(PRODUCT_NAME) app needs your access to camera for uploding picture</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>This app needs access to your location to provide location-based services.</string>
+	<string>$(PRODUCT_NAME) app needs access to your location to provide location-based services.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>This app needs access to your location to provide location-based services even when the app is in the background.</string>
+	<string>$(PRODUCT_NAME) app needs access to your location to provide location-based services even when the app is in the background.</string>
 	<key>NSLocationTemporaryUsageDescriptionDictionary</key>
 	<dict>
 		<key>YourPurposeKey</key>
-		<string>The app needs temporary access to your location to complete this action.</string>
+		<string>$(PRODUCT_NAME) app needs temporary access to your location to complete this action.</string>
 	</dict>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>We need access to your microphone to record voice notes.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>We need access to your photo library to upload photos</string>
+	<string>$(PRODUCT_NAME) app needs your access to photo galary for uploding picture</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>Figtree-Black.ttf</string>

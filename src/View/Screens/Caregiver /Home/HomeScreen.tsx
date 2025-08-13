@@ -150,6 +150,7 @@ export const HomeScreen = () => {
   } | null>({ status: false, body: {}, schedule_id: '' });
   const [modalVisibleForImg, setModalVisibleForImg] = React.useState(false);
   const [imageUrl, setImageUrl] = React.useState('');
+  const [certificateUrl, setCertificateUrl] = React.useState('');
 
   const isInitialLoading =
     isFetchingPendingAppointments &&
@@ -253,9 +254,10 @@ export const HomeScreen = () => {
 
   return (
     <View style={{ flex: 1 }}>
-      <ImageViewModal visible={modalVisibleForImg} imageUrl={imageUrl} onClose={() => {
+      <ImageViewModal visible={modalVisibleForImg} donwloadFile={certificateUrl} imageUrl={imageUrl} onClose={() => {
         setModalVisibleForImg(false);
         setImageUrl('')
+        setCertificateUrl("")
       }} />
       <Defaultbackground>
         {renderHeader()}
@@ -424,7 +426,7 @@ export const HomeScreen = () => {
                           onPress={() => {
                             setModalVisibleForImg(true);
                             setImageUrl(item.certificate_url_image)
-
+                            setCertificateUrl(item?.certificate_url_pdf)
                           }}
                         >
                           <CertificateCard cardWidth={wp(34)} item={item} />

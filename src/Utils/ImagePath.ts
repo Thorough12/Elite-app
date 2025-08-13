@@ -1,5 +1,5 @@
-import {ImageRequireSource} from 'react-native';
-import {Image} from 'react-native-reanimated/lib/typescript/Animated';
+import { ImageRequireSource } from 'react-native';
+import { Image } from 'react-native-reanimated/lib/typescript/Animated';
 export const images = {
   logo: require('../Assets/Images/logo.png') as ImageRequireSource,
   clap: require('../Assets/Images/clap.png') as ImageRequireSource,
@@ -159,5 +159,6 @@ export const images = {
     require('../Assets/Images/welcome_note.png') as ImageRequireSource,
   doubleCheck:
     require('../Assets/Images/double_check.png') as ImageRequireSource,
-    groupPlaceHolder:require('../Assets/Images/group_default.png') as ImageRequireSource
+  groupPlaceHolder: require('../Assets/Images/group_default.png') as ImageRequireSource,
+  downloadImg: require('../Assets/Images/download.png') as ImageRequireSource
 };
