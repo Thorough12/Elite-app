@@ -101,7 +101,13 @@ export const END_POINTS = {
   SET_RADIUS:'/agency/set-radius',
 
   //Social login register
-  SOCIAL_REGISTER:'/auth/login/social/register'
+  SOCIAL_REGISTER:'/auth/login/social/register',
+
+  //Terms and condition
+  TERMS_AND_CONDITION:'/core/terms-condition',
+
+  //Privacy and policy
+  PRIVACY_POLICY:'/core/privacy-policy'
 };
 
 

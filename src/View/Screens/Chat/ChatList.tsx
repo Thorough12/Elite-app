@@ -21,6 +21,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useChatList } from '../../../Utils/firebaseChatHelpers';
 import { images } from '../../../Utils/ImagePath';
 import { CustomImage } from '../../Components/CustomImage';
+import ChatListSkeleton from '../../../Model/Skeleton/ChatListSkeleton';
 
 const ChatList = () => {
   const { wp, hp } = useResponsive();
@@ -113,6 +114,9 @@ const ChatList = () => {
   };
 
   const RenderAllChatList = () => {
+    if (loading && (!chatRooms || (chatRooms as any)?.length === 0)) {
+      return <ChatListSkeleton />;
+    }
     return (
       <CustomPaginatedFlatList
         data={chatRooms || []}

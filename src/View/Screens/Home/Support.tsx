@@ -51,7 +51,7 @@ const Support = ({navigation}: Props): JSX.Element => {
         style={{
           backgroundColor: Colors.secondary_001,
           width: wp(90),
-          height: wp(70),
+          // height: wp(70),
           borderRadius: wp(5),
           borderWidth: wp(0.3),
           borderColor: Colors.secondary_017,
@@ -105,12 +105,12 @@ const Support = ({navigation}: Props): JSX.Element => {
           </TouchableOpacity>
         </View>
         <BlankSpace height={hp(2.5)} />
-        <BlankSpace
+        {/* <BlankSpace
           height={wp(0.3)}
           backgroundColor={Colors.secondary_018}
           width={wp(90)}
-        />
-        <View
+        /> */}
+        {/* <View
           style={{
             flexDirection: 'row',
             paddingHorizontal: wp(5),
@@ -152,7 +152,7 @@ const Support = ({navigation}: Props): JSX.Element => {
             />
           </TouchableOpacity>
         </View>
-        <BlankSpace height={hp(2.5)} />
+        <BlankSpace height={hp(2.5)} /> */}
         <BlankSpace
           height={wp(0.3)}
           backgroundColor={Colors.secondary_018}
@@ -251,6 +251,7 @@ const Support = ({navigation}: Props): JSX.Element => {
             />
           </TouchableOpacity>
         </View>
+        <BlankSpace height={hp(2.5)} />
       </View>
     );
   };
