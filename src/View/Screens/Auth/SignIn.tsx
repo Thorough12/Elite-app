@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../Utils/useSize';
@@ -33,6 +33,7 @@ import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
 import { useFormik } from 'formik';
 import { initialFormValues, Schemas } from '../../../Adapter/Yup/Schemas';
 import {
+  registerAccountInformationTypes,
   SigninUserInformationTypes,
   SigninUserResponseType,
   UserType,
@@ -49,28 +50,34 @@ import {
 } from '../../../Model/Auth/authSlice';
 import { errorTypes } from '../../../Types/types';
 import { ErrorMethods } from '../../../Utils/ErrorHandler';
-import { DeviceInfoType, END_POINTS } from '../../../Utils/constants';
+import { DeviceInfoType, END_POINTS, USER_TYPE } from '../../../Utils/constants';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   AsyncStorageController,
   PersistanceStorageKey,
 } from '../../../Adapter/AsyncStorage/AsyncStorageController';
 import { GoogleSignin } from '@react-native-google-signin/google-signin';
+
 import {
-  AccessToken,
-  AuthenticationToken,
-  LoginManager,
-} from 'react-native-fbsdk-next';
-import {
+  formatDateOfBirth,
   getAndSetFcmToken,
   isCaregiver,
   setTheUserLanguage,
   setTokenLocalStorage,
+  validateDateOfBirth,
 } from '../../../Utils/utilsMethods';
 import { useFetchUserProfile } from '../../../Utils/apiCommonMethods';
 import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
 import { appleAuth } from '@invertase/react-native-apple-authentication';
+import RBSheetWrapper from '../../../Adapter/BottomSheet/RBSheetWraper';
+import { CustomDropdown } from '../../Components/CustomDropdown';
+import { CustomGoogleAutoComplete } from '../../Components/CustomGoogleAutoComplete';
+// @ts-ignore
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { TextInput } from 'react-native-gesture-handler';
+import { UserTypeButton } from '../../Components/UserSelectComponent';
+import { useSafeArea } from '../../../Adapter/SafeAreaView/useSafeArea';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignIn>;
 const SignIn = ({ navigation }: Props): JSX.Element => {
@@ -79,8 +86,21 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
   const { getSize } = useSize();
   const dispatch = useAppDispatch();
   const { translate } = useTranslate();
+  const { hasNotch } = useSafeArea();
   const [rememberMe, setRememberMe] = useState(false);
 
+  // Services master data
+  const service = useAppSelector((state: any) => state.MasterDataSlice?.SERVICE);
+
+  // Social sign-up modal state
+  const [socialSignupVisible, setSocialSignupVisible] = useState(false);
+  const [cleanSuggestion, setcleanSuggestion] = useState<boolean>(false);
+  const dayRef = useRef<TextInput>(null);
+  const monthRef = useRef<TextInput>(null);
+  const yearRef = useRef<TextInput>(null);
+
+
+  //Validation for the sign in
   const {
     values,
     handleSubmit,
@@ -102,6 +122,8 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
     },
   });
 
+
+  //Api call for sign in
   const { mutate, isPending } = useMutation({
     mutationKey: [END_POINTS.LOGIN],
     mutationFn: async (body: SigninUserInformationTypes): Promise<any> => {
@@ -144,6 +166,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
     },
   });
 
+  //Fetch user profile
   const { mutate: fetchUserProfile, isPending: isFetchingUser } =
     useFetchUserProfile(async (userDetails: UserType) => {
       colorLog.red(userDetails);
@@ -159,6 +182,147 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
           routes: [{ name: Screens.TabScreen }],
         });
     });
+
+  // Mutation: check if social user exists in DB
+  const { mutate: checkUserExistMutate } = useMutation({
+    mutationKey: [END_POINTS.LOGIN_SOCIAL],
+    mutationFn: async (body: {
+      provider: string;
+      token?: string;
+      email?: string | null;
+      apple_user_id?: string;
+      first_name?: string;
+      last_name?: string;
+    }): Promise<any> => {
+      return await apiServices.postCall(END_POINTS.LOGIN_SOCIAL, body);
+    },
+    onSuccess: async (data: any) => {
+      colorLog.green(data);
+
+      const { data: { email, id, apple_user_id, first_name, last_name,access_token,refresh_token }, is_account_exist } = data
+
+      if (!is_account_exist) {
+
+        if (email) setFieldValueForRegister('email', email);
+        if (first_name) setFieldValueForRegister('first_name', first_name);
+        if (last_name) setFieldValueForRegister('last_name', last_name);
+        if (apple_user_id) setFieldValueForRegister('apple_user_id', apple_user_id)
+
+        setSocialSignupVisible(true);
+
+      } else {
+
+        // Fetch user
+        fetchUserProfile(access_token);
+        //get and set fcm token
+        getAndSetFcmToken(access_token);
+        setTokenLocalStorage({
+          refresh_token: refresh_token,
+          access_token: access_token,
+        });
+        if (rememberMe) {
+          AsyncStorageController.SET_DATA(
+            PersistanceStorageKey.REMEMBER_ME,
+            'true',
+          );
+        }
+
+        //Set details to reducer
+        dispatch(setToken(access_token));
+        dispatch(setRefreshToken(refresh_token));
+        setSocialSignupVisible(false);
+      }
+
+    },
+    onError: (error: errorTypes) => {
+      console.log('error', error);
+      ErrorMethods.errorHandler(error);
+    },
+  });
+
+//Api call for register user.
+  const { mutate: registerUser, isPending: isPendingRegister } = useMutation({
+    mutationKey: [END_POINTS.LOGIN],
+    mutationFn: async (body: registerAccountInformationTypes): Promise<any> => {
+      return await apiServices.postCall(END_POINTS.SOCIAL_REGISTER, body);
+    },
+    onSuccess: async (data: SigninUserResponseType) => {
+      ToastMessage.TOAST_LONG_BOTTOM(data?.message);
+      colorLog.green(data);
+      const { refresh_token, access_token, role, session } = data.data;
+
+      // Fetch user
+      fetchUserProfile(access_token);
+      //get and set fcm token
+      getAndSetFcmToken(access_token);
+      setTokenLocalStorage({
+        refresh_token: refresh_token,
+        access_token: access_token,
+      });
+      if (rememberMe) {
+        AsyncStorageController.SET_DATA(
+          PersistanceStorageKey.REMEMBER_ME,
+          'true',
+        );
+      }
+
+      //Set details to reducer
+      dispatch(setToken(access_token));
+      dispatch(setRefreshToken(refresh_token));
+      setSocialSignupVisible(false);
+
+
+    },
+    onError: (error: errorTypes) => {
+      console.log('error', error);
+      ErrorMethods.errorHandler(error);
+    },
+  });
+
+
+  // Social sign-up form validation
+  const {
+    values: valuesForRegister,
+    handleSubmit: handleSubmitForRegister,
+    handleBlur: handelBlurForRegister,
+    setFieldValue: setFieldValueForRegister,
+    errors: errorsForRegister,
+    touched: touchedForRegister,
+    handleChange: handleChangeForRegister,
+  } = useFormik({
+
+    initialValues: initialFormValues.registerAccountInitialValues,
+    validationSchema: Schemas.registerAccountSchema,
+    onSubmit: values => {
+      // TODO: Hook up social sign-up API when available
+      colorLog.green(values);
+      Keyboard.dismiss();
+      if (validateDateOfBirth(values.dob)) {
+        registerUser({ ...values,  dob: formatDateOfBirth(values.dob) });
+      } else {
+        ToastMessage.TOAST_LONG_BOTTOM(translate(lngKey.InvalidDateMsg));
+      }
+    },
+  });
+
+  const handlePlaces = (item: any) => {
+    setcleanSuggestion(true);
+    const city = item.addressComponents?.find((comp: any) => comp.types?.includes('locality'))?.longText || '';
+    const country = item.addressComponents?.find((comp: any) => comp.types?.includes('country'))?.longText || '';
+    const zipcode = item.addressComponents?.find((comp: any) => comp.types?.includes('postal_code'))?.longText || '';
+    const state = item.addressComponents?.find((comp: any) => comp.types?.includes('administrative_area_level_1'))?.longText || '';
+    const lat = item.location?.latitude ?? null;
+    const lon = item.location?.longitude ?? null;
+    const street_address = item.address || '';
+
+    setFieldValueForRegister('city', city);
+    setFieldValueForRegister('zipcode', zipcode);
+    setFieldValueForRegister('state', state);
+    setFieldValueForRegister('lat', lat);
+    setFieldValueForRegister('lon', lon);
+    setFieldValueForRegister('street_address', street_address);
+    setFieldValueForRegister('country', country);
+  };
 
   const renderTitle = () => {
     return (
@@ -293,8 +457,17 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
       .then(hasPlayService => {
         if (hasPlayService) {
           GoogleSignin.signIn()
-            .then(userInfo => {
+            .then((userInfo: any) => {
               console.log('user info from the google sign in', JSON.stringify(userInfo));
+              // Prefill email and open modal if needed
+              const email = userInfo?.user?.email ?? '';
+              if (email) setFieldValueForRegister('email', email);
+              // checkUserExistMutate({
+              //   provider: 'google',
+              //   token: '',
+              //   email: email,
+              //   apple_id: '',
+              // });
             })
             .catch(e => {
               console.log('ERROR IS: ' + JSON.stringify(e));
@@ -306,86 +479,338 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
       });
   };
 
-  // const handleFacebookLogin = async () => {
-  //   try {
-  //     // Request Facebook login permissions
-  //     const loginResult = await LoginManager.logInWithPermissions([
-  //       'public_profile',
-  //       'openid',
-  //     ]);
-
-  //     if (loginResult.isCancelled) {
-  //       console.log('Facebook login was cancelled by user.');
-  //       return;
-  //     }
-
-  //     let accessToken: string | null = null;
-
-  //     if (Platform.OS === 'ios') {
-  //       // Get iOS authentication token
-  //       const authTokenResult =
-  //         await AuthenticationToken.getAuthenticationTokenIOS();
-  //       accessToken = authTokenResult?.authenticationToken ?? null;
-  //     } else {
-  //       // Get Android access token
-  //       const accessTokenResult = await AccessToken.getCurrentAccessToken();
-  //       accessToken = accessTokenResult?.accessToken ?? null;
-  //     }
-
-  //     if (!accessToken) {
-  //       console.log('Failed to obtain access token.');
-  //       return;
-  //     }
-
-  //     console.log('Access Token:', accessToken);
-
-  //     // Optional: Fetch additional user info from Facebook Graph API
-  //     const userData = await fetchFacebookUserData(accessToken);
-  //     console.log('Facebook User Data:', userData);
-  //   } catch (error) {
-  //     console.error('Facebook login error:', error);
-  //   }
-  // };
-
-  // Helper function to fetch user info from Facebook Graph API
-  // const fetchFacebookUserData = async (token: string) => {
-  //   const response = await fetch(
-  //     `https://graph.facebook.com/me?fields=id,name,email,picture.type(large)&access_token=${token}`,
-  //   );
-  //   if (!response.ok) {
-  //     throw new Error('Failed to fetch Facebook user data');
-  //   }
-  //   return response.json();
-  // };
 
 
   const handleAppleLogin = async () => {
-    console.log('handleAppleLogin ... 1')
+
     const appleAuthRequestResponse = await appleAuth.performRequest({
       requestedOperation: appleAuth.Operation.LOGIN,
       // Note: it appears putting FULL_NAME first is important, see issue #293
       requestedScopes: [appleAuth.Scope.FULL_NAME, appleAuth.Scope.EMAIL],
     });
-  
+
     // get current authentication state for user
-    // /!\ This method must be tested on a real device. On the iOS simulator it always throws an error.
+    // /!\\ This method must be tested on a real device. On the iOS simulator it always throws an error.
     const credentialState = await appleAuth.getCredentialStateForUser(appleAuthRequestResponse.user);
-    console.log('user is authenticated ... 1',appleAuthRequestResponse,credentialState)
+    console.log('user is authenticated ... 1', appleAuthRequestResponse, credentialState)
 
     // use credentialState response to ensure the user is authenticated
     if (credentialState === appleAuth.State.AUTHORIZED) {
       // user is authenticated
-      console.log('user is authenticated ... 2',appleAuthRequestResponse,credentialState)
+
+      const email = appleAuthRequestResponse?.email ?? null;
+      const fastName = appleAuthRequestResponse?.fullName?.givenName ?? '';
+      const lastName = appleAuthRequestResponse?.fullName?.familyName ?? '';
+      const user = appleAuthRequestResponse?.user ?? ''
+      if (email) setFieldValueForRegister('email', email);
+      if (fastName) setFieldValueForRegister('first_name', fastName);
+      if (lastName) setFieldValueForRegister('last_name', lastName);
+      if (user) setFieldValueForRegister('apple_user_id', user);
+
+      checkUserExistMutate({
+        provider: 'apple',
+        token: appleAuthRequestResponse?.identityToken ?? '',
+        email: email,
+        apple_user_id: appleAuthRequestResponse?.user ?? '',
+        first_name: fastName,
+        last_name: lastName
+      });
     }
   };
 
+
+  const renderSocialSignupModal = () => {
+    const s = {
+      values: valuesForRegister,
+      handleSubmit: handleSubmitForRegister,
+      handleBlur: handelBlurForRegister,
+      setFieldValue: setFieldValueForRegister,
+      errors: errorsForRegister as any,
+      touched: touchedForRegister as any,
+      handleChange: handleChangeForRegister,
+    } as any;
+
+    return (
+      <RBSheetWrapper
+        height={hp(80)}
+        visible={socialSignupVisible}
+        onClose={() => setSocialSignupVisible(false)}>
+        <ScrollView
+          style={{ flexGrow: 1 }}
+          contentContainerStyle={{
+            padding: wp(5),
+            paddingBottom: hp(12),
+            width: wp(100),
+            backgroundColor: '#fff',
+            borderTopLeftRadius: wp(7),
+            borderTopRightRadius: wp(7),
+
+          }}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}>
+          <BlankSpace height={hasNotch() ? hp(3) : hp(1)} />
+          <CustomText
+            text={translate(lngKey.signUp)}
+            fontFamily={FontsVariant.FigtreeBold}
+            fontSize={textSize.extraLarge_1x}
+            color={Colors.secondary_014}
+            style={{ textAlign: 'center' }}
+          />
+          <BlankSpace height={hp(2)} />
+
+          <View style={{ flexDirection: 'row' }}>
+            <UserTypeButton
+              item={{ label: 'Patient', value: 'client' }}
+              isSelected={s.values?.role === 'client'}
+              Colors={Colors}
+              translate={translate}
+              wp={wp}
+              hp={hp}
+              onPress={() => {
+                s.setFieldValue('social_security_no', '');
+                s.setFieldValue('services', []);
+                s.setFieldValue('role', 'client');
+              }}
+            />
+            <BlankSpace width={wp(2)} />
+            <UserTypeButton
+              item={{ label: 'ForCaregiver', value: 'caregiver' }}
+              isSelected={s.values?.role === 'caregiver'}
+              Colors={Colors}
+              translate={translate}
+              wp={wp}
+              hp={hp}
+              onPress={() => {
+                s.setFieldValue('social_security_no', '');
+                s.setFieldValue('services', []);
+                s.setFieldValue('role', 'caregiver');
+              }}
+            />
+          </View>
+          <BlankSpace height={hp(3)} />
+          <InputField
+            inputTextFont={FontsVariant.FigtreeRegular}
+            inputTextSize={textSize.small_2xl}
+            variant={InputVariant.SECONDARY}
+            placeHolder={translate(lngKey.enterFirstName)}
+            keyboardType="default"
+            label={translate(lngKey.firstName)}
+            leftIcon={true}
+            leftImage={images.user}
+            onBlur={s.handleBlur('first_name')}
+            value={s.values.first_name}
+            error={(s.errors as any).first_name}
+            isEnableError={!!((s.errors as any).first_name && (s.touched as any).first_name)}
+            onChangeText={s.handleChange('first_name')}
+          />
+          <BlankSpace height={hp(2)} />
+          <InputField
+            inputTextFont={FontsVariant.FigtreeRegular}
+            inputTextSize={textSize.small_2xl}
+            variant={InputVariant.SECONDARY}
+            placeHolder={translate(lngKey.enterLastName)}
+            keyboardType="default"
+            label={translate(lngKey.lastName)}
+            leftIcon={true}
+            leftImage={images.user}
+            onBlur={s.handleBlur('last_name')}
+            value={s.values.last_name}
+            error={(s.errors as any).last_name}
+            isEnableError={!!((s.errors as any).last_name && (s.touched as any).last_name)}
+            onChangeText={s.handleChange('last_name')}
+          />
+          <BlankSpace height={hp(2)} />
+          <InputField
+            inputTextFont={FontsVariant.FigtreeRegular}
+            inputTextSize={textSize.small_2xl}
+            variant={InputVariant.SECONDARY}
+            placeHolder={translate(lngKey.enterEmailAddress)}
+            keyboardType="email-address"
+            label={translate(lngKey.emailAddress)}
+            leftIcon={true}
+            leftImage={images.email1}
+            onBlur={s.handleBlur('email')}
+            value={s.values.email}
+            error={(s.errors as any).email}
+            isEnableError={!!((s.errors as any).email && (s.touched as any).email)}
+            onChangeText={s.handleChange('email')}
+          />
+          <BlankSpace height={hp(2)} />
+
+          <InputField
+            inputTextFont={FontsVariant.FigtreeRegular}
+            inputTextSize={textSize.small_2xl}
+            variant={InputVariant.SECONDARY}
+            placeHolder={translate(lngKey.Enterphone)}
+            keyboardType="number-pad"
+            label={translate(lngKey.PhoneNumber)}
+            leftIcon={true}
+            leftImage={images.phone}
+            onBlur={s.handleBlur('phone')}
+            value={s.values.phone}
+            error={s.errors.phone}
+            isEnableError={!!((s.errors as any).phone && (s.touched as any).phone)}
+            onChangeText={s.handleChange('phone')}
+          />
+
+          <BlankSpace height={hp(2)} />
+          <CustomText
+            text={translate(lngKey.DOB)}
+            fontFamily={FontsVariant.FigtreeSemiBold}
+            fontSize={textSize.small_4x}
+            color={Colors.secondary_003}
+          />
+          <BlankSpace height={hp(1)} />
+          <View style={{ flexDirection: 'row' }}>
+            <InputField
+              ref={dayRef}
+              maxLength={2}
+              inputTextFont={FontsVariant.FigtreeRegular}
+              inputTextSize={textSize.small_2xl}
+              variant={InputVariant.SECONDARY}
+              placeHolder={translate(lngKey.DD)}
+              keyboardType="numeric"
+              width={wp(20)}
+              onChangeText={text => {
+                s.setFieldValue('dob.day', text ? parseInt(text, 10) : null);
+                if (text.length === 2) monthRef.current?.focus();
+              }}
+              onBlur={s.handleBlur('dob.day') as any}
+              error={(s.errors as any)?.dob?.day}
+              isEnableError={!!((s.errors as any)?.dob?.day && (s.touched as any)?.dob?.day)}
+            />
+            <BlankSpace width={wp(1)} />
+            <InputField
+              ref={monthRef}
+              maxLength={2}
+              inputTextFont={FontsVariant.FigtreeRegular}
+              inputTextSize={textSize.small_2xl}
+              variant={InputVariant.SECONDARY}
+              placeHolder={translate(lngKey.MM)}
+              keyboardType="numeric"
+              width={wp(20)}
+              onChangeText={text => {
+                s.setFieldValue('dob.month', text ? parseInt(text, 10) : null);
+                if (text.length === 2) yearRef.current?.focus();
+              }}
+              onBlur={s.handleBlur('dob.month') as any}
+              error={(s.errors as any)?.dob?.month}
+              isEnableError={!!((s.errors as any)?.dob?.month && (s.touched as any)?.dob?.month)}
+            />
+            <BlankSpace width={wp(1)} />
+            <InputField
+              ref={yearRef}
+              maxLength={4}
+              inputTextFont={FontsVariant.FigtreeRegular}
+              inputTextSize={textSize.small_2xl}
+              variant={InputVariant.SECONDARY}
+              placeHolder={translate(lngKey.YYYY)}
+              keyboardType="numeric"
+              onChangeText={text => {
+                s.setFieldValue('dob.year', text ? parseInt(text, 10) : null);
+              }}
+              onBlur={s.handleBlur('dob.year') as any}
+              error={(s.errors as any)?.dob?.year}
+              isEnableError={!!((s.errors as any)?.dob?.year && (s.touched as any)?.dob?.year)}
+              width={wp(20)}
+            />
+          </View>
+
+          <BlankSpace height={hp(2)} />
+          <InputField
+            inputTextFont={FontsVariant.FigtreeRegular}
+            inputTextSize={textSize.small_2xl}
+            variant={InputVariant.SECONDARY}
+            placeHolder={translate(lngKey.Enternumber)}
+            keyboardType="numeric"
+            label={translate(lngKey.SocialSecuritynumber)}
+            leftIcon={true}
+            leftImage={images.shieldcheck}
+            onBlur={s.handleBlur('social_security_no')}
+            value={s.values.social_security_no}
+            error={(s.errors as any).social_security_no}
+            isEnableError={!!((s.errors as any).social_security_no && (s.touched as any).social_security_no)}
+            onChangeText={s.handleChange('social_security_no')}
+          />
+
+          <BlankSpace height={hp(2)} />
+          <InputField
+            inputTextFont={FontsVariant.FigtreeRegular}
+            inputTextSize={textSize.small_2xl}
+            variant={InputVariant.SECONDARY}
+            placeHolder={translate(lngKey.EnterAddress)}
+            keyboardType="default"
+            label={translate(lngKey.Address)}
+            leftIcon={true}
+            leftImage={images.locationmarker}
+            onBlur={s.handleBlur('street_address')}
+            value={s.values.street_address}
+            error={(s.errors as any).street_address}
+            isEnableError={!!((s.errors as any).street_address && (s.touched as any).street_address)}
+            onChangeText={text => {
+              s.handleChange('street_address')(text);
+            }}
+          />
+          <CustomGoogleAutoComplete
+            text={s.values.street_address}
+            label={translate(lngKey.Location)}
+            placeData={handlePlaces}
+            cleanSuggetion={cleanSuggestion}
+          />
+
+          <BlankSpace height={hp(2)} />
+          <InputField
+            inputTextFont={FontsVariant.FigtreeRegular}
+            inputTextSize={textSize.small_2xl}
+            variant={InputVariant.SECONDARY}
+            placeHolder={translate(lngKey.Enterbio)}
+            keyboardType="default"
+            label={translate(lngKey.Description)}
+            leftIcon={true}
+            leftImage={images.inactiveassesment}
+            onBlur={s.handleBlur('user_description')}
+            value={s.values.user_description}
+            error={(s.errors as any).user_description}
+            isEnableError={!!((s.errors as any).user_description && (s.touched as any).user_description)}
+            onChangeText={s.handleChange('user_description')}
+            multiline
+          />
+
+          <BlankSpace height={hp(2)} />
+          <CustomDropdown
+            dropdownPosition={'bottom'}
+            label={translate(lngKey.Services)}
+            data={service}
+            values={s.values.services}
+            onSelect={(value) => s.setFieldValue('services', value)}
+            placeholder={translate(lngKey.Selectyourservice)}
+            leftIcon={images.person}
+            multiSelector
+          />
+
+          <BlankSpace height={hp(3)} />
+          <Button
+            isButtonDisabled={isPendingRegister}
+            isButtonLoading={isPendingRegister}
+            title={translate(lngKey.Submit)}
+            width={wp(90)}
+            height={hp(6)}
+            variant={ButtonVariant.defaultBackground}
+            onPress={() => handleSubmitForRegister()}
+            titleSize={getSize(SizeType.small_4x)}
+          />
+          <BlankSpace height={hp(3)} />
+        </ScrollView>
+      </RBSheetWrapper>
+    );
+  };
 
   const renderSocialIcons = () => {
     return (
       <>
         <View style={{ flexDirection: 'row', alignSelf: 'center' }}>
           <TouchableOpacity
-          onPress={()=>handleAppleLogin()}
+            onPress={() => handleAppleLogin()}
             style={{
               borderRadius: wp(50),
               borderWidth: wp(0.1),
@@ -421,36 +846,10 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
               width={wp(8)}
             />
           </TouchableOpacity>
-          {/* <BlankSpace width={wp(5)} /> 
-          <TouchableOpacity
-            style={{
-              borderRadius: wp(50),
-              borderWidth: wp(0.1),
-              borderColor: Colors.secondary_012,
-              height: wp(15),
-              width: wp(15),
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}>
-            <CustomImage
-              onPress={() => handleFacebookLogin()}
-              source={images.fblogo}
-              resizeMode="contain"
-              height={wp(8)}
-              width={wp(8)}
-            />
-          </TouchableOpacity> */}
         </View>
       </>
     );
   };
-
-  // google login api call
-
-  // const {mutate,isPending}=useMutation({
-  //     mutationKey:[END_POINTS.Goo],
-  //     mutationFn:END_POINTS.
-  // })
 
   return (
     <>
@@ -530,6 +929,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             </>
           </ScrollView>
         </KeyboardAvoidingView>
+        {renderSocialSignupModal()}
       </Background>
     </>
   );

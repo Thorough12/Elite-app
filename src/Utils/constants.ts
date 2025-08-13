@@ -5,6 +5,7 @@ export const END_POINTS = {
   REGISTER: '/auth/register',
   VERIFY_USER: '/auth/verify-user',
   LOGIN: '/auth/login',
+  LOGIN_SOCIAL: '/auth/login/social',
   LOGOUT: '/auth/logout',
   FORGOT_PASSWORD: '/auth/forget-password',
   GET_PROFILE: '/profile/view-profile',
@@ -97,7 +98,10 @@ export const END_POINTS = {
   SEND_NOTIFICATION:'/core/send-message',
 
   //Set emergency radious
-  SET_RADIUS:'/agency/set-radius'
+  SET_RADIUS:'/agency/set-radius',
+
+  //Social login register
+  SOCIAL_REGISTER:'/auth/login/social/register'
 };
 
 

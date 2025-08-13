@@ -78,6 +78,10 @@ const CareGiverJobPostComp = ({ data, cardWidth }: { data: JobItem, cardWidth: n
           width: cardWidth,
           height: wp(45),
           elevation: 3,
+          shadowColor: '#000',
+          shadowOffset: { width: 0, height: 2 },
+          shadowOpacity: 0.15,
+          shadowRadius: 4,
           borderRadius: wp(5),
           backgroundColor: Colors.secondary_001,
         }}>

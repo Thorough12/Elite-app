@@ -43,10 +43,20 @@ export const Validations = {
   dob: object({
     day: string()
       .required('Day is required')
-      .matches(/^\d{2}$/, 'Enter valid day'),
+      .test('day-valid', 'Enter valid day', value => {
+        if (value == null) return false;
+        if (!/^\d{1,2}$/.test(value)) return false;
+        const d = parseInt(value, 10);
+        return d >= 1 && d <= 31;
+      }),
     month: string()
       .required('Month is required')
-      .matches(/^\d{2}$/, 'Enter valid month'),
+      .test('month-valid', 'Enter valid month', value => {
+        if (value == null) return false;
+        if (!/^\d{1,2}$/.test(value)) return false;
+        const m = parseInt(value, 10);
+        return m >= 1 && m <= 12;
+      }),
     year: string()
       .required('Year is required')
       .matches(/^\d{4}$/, 'Enter valid year'),

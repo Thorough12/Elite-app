@@ -51,6 +51,9 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
   const newNotification: boolean = useAppSelector(
     state => state.NotificationSlice.NEW_NOTIFICATION,
   );
+  const newChatMessage: boolean = useAppSelector(
+    state => state.NotificationSlice.NEW_CHAT_MESSAGE,
+  );
 
   return (
     <View style={{paddingTop: hp(4), width: wp(90)}}>
@@ -107,17 +110,21 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                     resizeMode="contain"
                   />
                   {/* Purple dot */}
-                  {/* <View
-                    style={{
-                      position: 'absolute',
-                      top: -2,
-                      right: -2,
-                      height: wp(2.5),
-                      width: wp(2.5),
-                      borderRadius: wp(1.25),
-                      backgroundColor: Colors.secondary_008,
-                    }}
-                  /> */}
+                  {newChatMessage && (
+                    <View
+                      style={{
+                        position: 'absolute',
+                        top: -1,
+                        right: 2,
+                        height: wp(2.8),
+                        width: wp(2.8),
+                        borderRadius: wp(2.8) / 2,
+                        backgroundColor: Colors.default_001,
+                        borderWidth: 0.5,
+                        borderColor: 'white',
+                      }}
+                    />
+                  )}
                 </View>
               </TouchableOpacity>
             )}

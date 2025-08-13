@@ -10,6 +10,7 @@ import { BlankSpace } from '../../../Components/BlankSpace';
 import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
 import { useJobPostListGet } from '../../../../Utils/apiComplainsForm';
 import { JobItem } from '../../../../Types/ComplainsFormType';
+import JobPostSkeleton from '../../../../Model/Skeleton/JobPostSkeleton';
 
 const JobPost = () => {
   const { wp, hp } = useResponsive();
@@ -49,24 +50,28 @@ const JobPost = () => {
 
   const renderItem = ({ item }: { item: JobItem }) => (
     <>
-      <CareGiverJobPostComp data={item} cardWidth={wp(90)} />
-      <BlankSpace height={hp(1.5)} />
+    <BlankSpace height={hp(1.5)} />
+      <CareGiverJobPostComp data={item} cardWidth={wp(89)} />
+      
     </>
   );
   return (
     <View style={{ flex: 1 }}>
-      <BlankSpace height={hp(2)} />
-      <CustomPaginatedFlatList
-        data={jobPostList || []}
-        renderItem={renderItem}
-        keyExtractor={(item, index) => item.id || index.toString()}
-        onRefresh={handleRefresh}
-        isRefreshing={isRefreshing}
-        onEndReached={handleLoadMore}
-        isPaginating={isFetchingComplainsList && (pagination?.page ?? 1) > 1}
-        isLoading={isFetchingComplainsList && jobPostList.length === 0}
-        contentContainerStyle={{ paddingBottom: hp(45), alignItems: 'center' }}
-      />
+      {isFetchingComplainsList && jobPostList.length === 0 ? (
+        <JobPostSkeleton />
+      ) : (
+        <CustomPaginatedFlatList
+          data={jobPostList || []}
+          renderItem={renderItem}
+          keyExtractor={(item: any, index) => (item?.id ?? index).toString()}
+          onRefresh={handleRefresh}
+          isRefreshing={isRefreshing}
+          onEndReached={handleLoadMore}
+          isPaginating={isFetchingComplainsList && (pagination?.page ?? 1) > 1}
+          isLoading={isFetchingComplainsList && jobPostList.length === 0}
+          contentContainerStyle={{ paddingBottom: hp(45), alignItems: 'center' }}
+        />
+      )}
     </View>
   );
 };
