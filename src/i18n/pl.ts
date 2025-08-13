@@ -283,5 +283,12 @@ export const pl = {
     Searching: 'Wyszukiwanie…',
     ChangeLanguage: 'Zmień język',
     Dashboard: 'Pulpit nawigacyjny',
+    ViewCertificate: 'Zobacz certyfikat',
+    Downloading: 'Pobieranie',
+    StartingVideo: 'Rozpoczynanie wideo',
+    SavingProgress: 'Zapisywanie postępu',
+    GeneratingCertificate: 'Generowanie certyfikatu',
+    FailedToLoadCourseData: 'Nie udało się załadować danych kursu',
+    LoadingCourseData: 'Ładowanie danych kursu'
   },
 };

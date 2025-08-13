@@ -282,5 +282,12 @@ export const rs = {
     Searching: 'Поиск…',
     ChangeLanguage: 'Изменить язык',
     Dashboard: 'Панель управления',
+    ViewCertificate: 'Просмотреть сертификат',
+    Downloading: 'Загрузка',
+    StartingVideo: 'Запуск видео',
+    SavingProgress: 'Сохранение прогресса',
+    GeneratingCertificate: 'Создание сертификата',
+    FailedToLoadCourseData: 'Не удалось загрузить данные курса',
+    LoadingCourseData: 'Загрузка данных курса'
   },
 };

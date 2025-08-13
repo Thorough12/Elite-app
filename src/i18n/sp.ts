@@ -283,5 +283,12 @@ export const sp = {
     Searching: 'Buscando…',
     ChangeLanguage: 'Cambiar idioma',
     Dashboard: 'Tablero',
+    ViewCertificate: 'Ver certificado',
+    Downloading: 'Descargando',
+    StartingVideo: 'Iniciando video',
+    SavingProgress: 'Guardando progreso',
+    GeneratingCertificate: 'Generando certificado',
+    FailedToLoadCourseData: 'No se pudieron cargar los datos del curso',
+    LoadingCourseData: 'Cargando datos del curso'
   },
 };

@@ -281,5 +281,12 @@ export const hc = {
     ChangeLanguage: 'Chanje lang',
     Dashboard: 'Tablo de bord',
     InvalidDateMsg: 'Oup! Sa a pa sanble ak yon dat nesans ki valab.',
+    ViewCertificate: 'Gade Sètifika',
+    Downloading: 'Ap telechaje',
+    StartingVideo: 'Ap kòmanse videyo a',
+    SavingProgress: 'Ap sove pwogrè a',
+    GeneratingCertificate: 'Ap kreye sètifika a',
+    FailedToLoadCourseData: 'Echwe pou chaje done kou a',
+    LoadingCourseData: 'Ap chaje done kou a'
   },
 };

@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useCallback, useMemo } from 'react';
-import { View, FlatList, TouchableOpacity, ActivityIndicator } from 'react-native';
+import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
+import { View, FlatList, TouchableOpacity, ActivityIndicator, Linking, Alert, Platform } from 'react-native';
 import VideoPlayer from '../../../Components/Caregiver/VideoPlayer';
 import { CustomText } from '../../../Components/CustomText';
 import { textSize } from '../../../../Utils/textSize';
@@ -32,6 +32,9 @@ import { Video, VideoStatus } from '../../../../Types/TrainingType';
 import { useTranslate } from '../../../../i18n/useTranslate';
 import { lngKey } from '../../../../i18n/lngKey';
 import { OnPlaybackStateChangedData } from 'react-native-video';
+import FastImage from 'react-native-fast-image';
+import { ImageViewModal } from '../../../Components/ImageViewModal';
+import { downloadFile } from '../../../../Utils/utilsMethods';
 
 type Props = NativeStackScreenProps<
   ScreenParamList,
@@ -106,11 +109,18 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
   const dispatch = useAppDispatch();
   const { translate } = useTranslate();
 
+  // Refs for tracking state
+  const isInitialized = useRef(false);
+  const certificateCreated = useRef(false);
+  const lastCourseId = useRef<string | null>(null);
+  const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
   // Local state
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [hasStartedVideo, setHasStartedVideo] = useState(false);
   const [resetVideo, setResetVideo] = useState(false);
   const [videoError, setVideoError] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
 
   // Redux selectors
   const accessToken = useAppSelector(state => state.AuthSlice.TOKEN);
@@ -125,6 +135,13 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
   const { startVideoWatch, isStartingVideo } = useStartVideo(accessToken, currentVideo?.id);
   const { endVideoWatch, isEndingVideo } = useEndVideo(accessToken, currentVideo?.id);
   const { createCertificate, isCreatingCertificate } = useCreateCertificate(accessToken);
+
+  // Stable references for callbacks
+  const stableFetchCourseDetails = useCallback(() => {
+    if (courseId) {
+      fetchCourseDetails();
+    }
+  }, [fetchCourseDetails, courseId]);
 
   // Memoized values
   const videoSource = useMemo(() => {
@@ -145,35 +162,41 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
   }, [currentVideo?.video_url, courseDetails?.videos]);
 
   const allVideosCompleted = useMemo(() => {
-    if (!courseDetails?.videos) return false;
+    if (!courseDetails?.videos || courseDetails?.videos.length === 0) return false;
     return courseDetails.videos.every(
       (video: Video) => video.video_status === VideoStatus.COMPLETED,
     );
   }, [courseDetails?.videos]);
+
+  const hasCertificate = useMemo(() => {
+    return courseDetails?.course?.certificate !== undefined &&
+      courseDetails?.course?.certificate !== null &&
+      courseDetails?.course?.certificate.length > 0;
+  }, [courseDetails?.course?.certificate]);
 
   // Callbacks
   const handleGoBack = useCallback(() => {
     navigation.goBack();
   }, [navigation]);
 
-  // for handle Certificate generation
+  // Optimized certificate creation handler
   const handleCertificateCreation = useCallback(() => {
-    if (courseDetails?.videos) {
-      const allCompleted = courseDetails.videos.every(
-        (video: Video) =>
-          video.video_status === VideoStatus.COMPLETED
-        // ||
-        //   (video.id === currentVideo.id && video.video_status === VideoStatus.ONGOING),
-      );
-
-      if (allCompleted) {
-        createCertificate({
-          course_id: courseId,
-          agency_id: courseDetails?.agency_id || '',
-        });
-      }
+    if (!courseDetails?.videos || !allVideosCompleted || certificateCreated.current || hasCertificate) {
+      return;
     }
-  }, [courseDetails, createCertificate, courseId])
+
+    certificateCreated.current = true;
+    createCertificate({
+      course_id: courseId,
+      agency_id: courseDetails?.agency_id || '',
+    }).then(() => {
+      // Only fetch course details after successful certificate creation
+      stableFetchCourseDetails();
+    }).catch((error) => {
+      console.error('Certificate creation failed:', error);
+      certificateCreated.current = false; // Reset on error
+    });
+  }, [courseDetails, allVideosCompleted, hasCertificate, createCertificate, courseId, stableFetchCourseDetails]);
 
   const handleVideoEnd = useCallback(() => {
     if (!currentVideo?.id) return;
@@ -188,11 +211,15 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
       }),
     );
 
+    // Reset certificate creation flag when a new video completes
+    certificateCreated.current = false;
+
     // Check if all videos are completed after ending this video
-    handleCertificateCreation();
+    // Use a small delay to ensure Redux state is updated
+    setTimeout(() => {
+      handleCertificateCreation();
+    }, 100);
   }, [currentVideo, endVideoWatch, dispatch, handleCertificateCreation]);
-
-
 
   const handlePlayPause = useCallback((playing: boolean, item: Video) => {
     setIsVideoPlaying(playing);
@@ -209,13 +236,27 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
     }
   }, [hasStartedVideo, currentVideo, startVideoWatch]);
 
+  const handlePlaybackStateChanged = useCallback((state: OnPlaybackStateChangedData) => {
+    if (!currentVideo) return;
+    setIsVideoPlaying(state?.isPlaying || false);
+  }, [currentVideo]);
+
+  // Handle certificate download
+  const handleDownloadCertificate = useCallback(async () => {
+    if (!courseDetails?.course?.certificate || isDownloading) return;
+
+    setIsDownloading(true);
+    await downloadFile(courseDetails?.course?.certificate); // Only pass the URL
+    setIsDownloading(false);
+  }, [courseDetails?.course?.certificate, courseDetails?.course?.course_name, isDownloading]);
+
   const renderVideoItem = useCallback(({ item }: { item: Video }) => (
     <ContentPlayCard
       item={item}
       isPlaying={currentVideo?.id === item.id && isVideoPlaying}
       onPlayPause={(playing) => handlePlayPause(playing, item)}
     />
-  ), [isVideoPlaying, handlePlayPause]);
+  ), [currentVideo?.id, isVideoPlaying, handlePlayPause]);
 
   const getItemLayout = useCallback((data: any, index: number) => ({
     length: hp(10), // Approximate item height
@@ -225,43 +266,66 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
 
   // Effects
   useEffect(() => {
-    fetchCourseDetails();
-  }, [courseId, fetchCourseDetails]);
+    // Only fetch if course ID changed or component is mounting for the first time
+    if (!isInitialized.current || lastCourseId.current !== courseId) {
+      isInitialized.current = true;
+      lastCourseId.current = courseId;
+      certificateCreated.current = false; // Reset certificate flag for new course
+      stableFetchCourseDetails();
+    }
+  }, [courseId, stableFetchCourseDetails]);
 
-  // Effect to find and set the first 'notstarted' video
+  // Effect to find and set the next video to play - optimized to prevent infinite loops
   useEffect(() => {
-    if (!courseDetails?.videos || courseDetails.videos.length === 0) return;
+    if (!courseDetails?.videos || courseDetails?.videos.length === 0) return;
 
     const videos = courseDetails.videos;
+
+    // Clear any existing timeout
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+    }
 
     setIsVideoPlaying(false);
     setResetVideo(true);
 
     // Reset the reset flag after a short delay
-    const timeoutId = setTimeout(() => setResetVideo(false), 100);
+    timeoutRef.current = setTimeout(() => setResetVideo(false), 100);
 
     const nextVideoResult = findNextVideoToPlay(videos);
 
     if (nextVideoResult) {
       const { video, hasStarted } = nextVideoResult;
 
-      dispatch(setCurrentVideo(video));
-      setHasStartedVideo(hasStarted);
+      // Only update if the video has actually changed
+      if (currentVideo?.id !== video.id) {
+        dispatch(setCurrentVideo(video));
+        setHasStartedVideo(hasStarted);
+      }
     }
 
-    // Check if all videos are completed
-    if (allVideosCompleted) {
-      createCertificate({
-        course_id: courseId,
-        agency_id: courseDetails?.agency_id || '',
-      });
+    // Handle certificate creation for completed courses
+    if (allVideosCompleted && !hasCertificate && !certificateCreated.current) {
+      handleCertificateCreation();
     }
 
-    return () => clearTimeout(timeoutId);
-  }, [courseDetails, dispatch, allVideosCompleted, createCertificate, courseId]);
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, [courseDetails?.videos, dispatch, currentVideo?.id, allVideosCompleted, hasCertificate, handleCertificateCreation]);
 
+  // Cleanup effect
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+    };
+  }, []);
 
-  // Show loader while fetching data
+  // Show loader while fetching data initially or when no course details exist
   if (pendingCourseDetails) {
     return (
       <View style={{
@@ -276,7 +340,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
         />
         <BlankSpace height={hp(2)} />
         <CustomText
-          text="Loading course data..."
+          text={`${translate(lngKey.LoadingCourseData)}...`}
           fontSize={textSize.small_4x}
           fontFamily={FontsVariant.FigtreeRegular}
           color={Colors.secondary_006}
@@ -297,7 +361,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
         paddingHorizontal: wp(8),
       }}>
         <CustomText
-          text="Failed to load course data"
+          text={translate(lngKey.FailedToLoadCourseData)}
           fontSize={textSize.small_4x}
           fontFamily={FontsVariant.FigtreeMedium}
           color={Colors.default_001 || '#FF3B30'}
@@ -311,7 +375,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
             paddingVertical: hp(1.5),
             borderRadius: wp(2),
           }}
-          onPress={() => fetchCourseDetails()}
+          onPress={stableFetchCourseDetails}
         >
           <CustomText
             text="Retry"
@@ -322,17 +386,6 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
         </TouchableOpacity>
       </View>
     );
-  }
-
-  // for handle play and pause
-  const handlePlaybackStateChanged = (state: OnPlaybackStateChangedData) => {
-    if (!currentVideo) return;
-
-    if (state?.isPlaying) {
-      setIsVideoPlaying(true);
-    } else {
-      setIsVideoPlaying(false);
-    }
   }
 
   return (
@@ -364,7 +417,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
       </TouchableOpacity>
 
       {/* Video Player or Error State */}
-      {videoError || !videoSource ? (
+      {allVideosCompleted && hasCertificate ? (
         <View style={{
           height: hp(30),
           backgroundColor: '#000',
@@ -372,36 +425,54 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
           alignItems: 'center',
         }}>
           <CustomImage
-            source={require('../../../../Assets/Images/video_error.png')}
-            height={wp(15)}
-            width={wp(15)}
+            source={{ uri: courseDetails?.course?.banner_url }}
+            height={'100%'}
+            width={'100%'}
             resizeMode="contain"
-            tintColor="rgba(255, 255, 255, 0.7)"
-          />
-          <BlankSpace height={hp(1)} />
-          <CustomText
-            text="Video not available"
-            fontSize={textSize.small_4x}
-            fontFamily={FontsVariant.FigtreeMedium}
-            color="rgba(255, 255, 255, 0.7)"
-            style={{ textAlign: 'center' }}
-          />
-          <CustomText
-            text="Please select another video"
-            fontSize={textSize.small_3x}
-            fontFamily={FontsVariant.FigtreeRegular}
-            color="rgba(255, 255, 255, 0.5)"
-            style={{ textAlign: 'center' }}
           />
         </View>
       ) : (
-        <VideoPlayer
-          source={videoSource}
-          paused={!isVideoPlaying}
-          reset={resetVideo}
-          onEnd={handleVideoEnd}
-          onGetPlaybackState={(state) => handlePlaybackStateChanged(state)}
-        />
+        <>
+          {videoError || !videoSource ? (
+            <View style={{
+              height: hp(30),
+              backgroundColor: '#000',
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}>
+              <CustomImage
+                source={require('../../../../Assets/Images/video_error.png')}
+                height={wp(15)}
+                width={wp(15)}
+                resizeMode="contain"
+                tintColor="rgba(255, 255, 255, 0.7)"
+              />
+              <BlankSpace height={hp(1)} />
+              <CustomText
+                text="Video not available"
+                fontSize={textSize.small_4x}
+                fontFamily={FontsVariant.FigtreeMedium}
+                color="rgba(255, 255, 255, 0.7)"
+                style={{ textAlign: 'center' }}
+              />
+              <CustomText
+                text="Please select another video"
+                fontSize={textSize.small_3x}
+                fontFamily={FontsVariant.FigtreeRegular}
+                color="rgba(255, 255, 255, 0.5)"
+                style={{ textAlign: 'center' }}
+              />
+            </View>
+          ) : (
+            <VideoPlayer
+              source={videoSource}
+              paused={!isVideoPlaying}
+              reset={resetVideo}
+              onEnd={handleVideoEnd}
+              onGetPlaybackState={handlePlaybackStateChanged}
+            />
+          )}
+        </>
       )}
 
       {/* Content Container */}
@@ -425,24 +496,6 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
                 color={Colors.default_001}
               />
             </View>
-            {/* <View
-              style={{ flex: 1, flexDirection: 'row', justifyContent: 'center' }}>
-              <CustomImage
-                source={require('../../../../Assets/Images/share_details.png')}
-                height={wp(6)}
-                width={wp(6)}
-                resizeMode="contain"
-                onPress={() => { }}
-              />
-              <BlankSpace width={wp(5)} />
-              <CustomImage
-                source={require('../../../../Assets/Images/bookmark.png')}
-                height={wp(6)}
-                width={wp(6)}
-                resizeMode="contain"
-                onPress={() => { }}
-              />
-            </View> */}
           </View>
 
           <BlankSpace height={hp(1)} />
@@ -535,10 +588,10 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
             <CustomText
               text={
                 isStartingVideo
-                  ? "Starting video..."
+                  ? `${translate(lngKey.StartingVideo)}...`
                   : isEndingVideo
-                    ? "Saving progress..."
-                    : "Generating certificate..."
+                    ? `${translate(lngKey.SavingProgress)}...`
+                    : `${translate(lngKey.GeneratingCertificate)}...`
               }
               fontSize={textSize.small_3x}
               fontFamily={FontsVariant.FigtreeRegular}
@@ -547,6 +600,64 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
             />
           </View>
         </View>
+      )}
+
+      {/* Floating Download Certificate Button */}
+      {allVideosCompleted && hasCertificate && (
+        <TouchableOpacity
+          style={{
+            position: 'absolute',
+            bottom: hp(2),
+            right: wp(25),
+            left: wp(25),
+            backgroundColor: Colors.default_001 || '#007AFF',
+            paddingHorizontal: wp(4),
+            paddingVertical: hp(1.5),
+            borderRadius: wp(6),
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            alignSelf: 'center',
+            shadowColor: '#000',
+            shadowOffset: {
+              width: 0,
+              height: 4,
+            },
+            shadowOpacity: 0.3,
+            shadowRadius: 4.65,
+            elevation: 8,
+            zIndex: 15,
+            opacity: isDownloading ? 0.7 : 1,
+          }}
+          activeOpacity={0.8}
+          onPress={handleDownloadCertificate}
+          disabled={isDownloading}
+        >
+          {isDownloading ? (
+            <ActivityIndicator
+              size="small"
+              color="white"
+              style={{ marginRight: wp(2) }}
+            />
+          ) : (
+            <>
+              <CustomImage
+                source={require('../../../../Assets/Images/ShowIcon.png')}
+                height={wp(4)}
+                width={wp(4)}
+                resizeMode="contain"
+                tintColor="white"
+              />
+              <BlankSpace width={wp(2)} />
+            </>
+          )}
+          <CustomText
+            text={isDownloading ? `${translate(lngKey.Downloading)}...` : translate(lngKey.ViewCertificate)}
+            fontSize={textSize.small_3x}
+            fontFamily={FontsVariant.FigtreeMedium}
+            color="white"
+          />
+        </TouchableOpacity>
       )}
     </View>
   );

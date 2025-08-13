@@ -107,7 +107,7 @@ const VideoPlayer = ({ source, paused = true, onEnd, reset = false, onGetPlaybac
         barStyle="light-content"
       />
 
-      <TouchableWithoutFeedback onPress={showAndHideControls}>
+      <TouchableWithoutFeedback style={{flex:1}} onPress={showAndHideControls}>
         <View style={[StyleSheet.absoluteFill, { marginBottom: 30 }]}>
           <Video
             key={`${source}-${reset}`} // Force remount on source or reset change
