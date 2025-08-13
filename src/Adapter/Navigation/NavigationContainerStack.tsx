@@ -16,7 +16,7 @@ import messaging, {
   AuthorizationStatus,
   getMessaging,
 } from '@react-native-firebase/messaging';
-import { changeNewNotificationStatus } from '../../Model/Notification/notificationSlice';
+import { changeNewNotificationStatus, changeNewChatStatus } from '../../Model/Notification/notificationSlice';
 import { successMsg } from '../../Utils/messageUtils';
 import { getDeviceInfo } from '../../Utils/utilsMethods';
 
@@ -92,6 +92,12 @@ export const NavigationContainerStack = (): JSX.Element => {
       const title = remoteMessage?.notification?.title ?? 'Notification';
       const body = remoteMessage?.notification?.body ?? '';
 
+      // mark chat flag for chat notifications
+      const messageType = (remoteMessage?.data as any)?.type;
+      if (messageType === 'chat') {
+        dispatch(changeNewChatStatus(true));
+      }
+
       successMsg({
         message: title,
         description: body,
@@ -106,6 +112,10 @@ export const NavigationContainerStack = (): JSX.Element => {
           remoteMessage,
         );
         dispatch(changeNewNotificationStatus(true));
+        const messageType = (remoteMessage?.data as any)?.type;
+        if (messageType === 'chat') {
+          dispatch(changeNewChatStatus(true));
+        }
       },
     );
 
@@ -119,6 +129,10 @@ export const NavigationContainerStack = (): JSX.Element => {
             remoteMessage,
           );
           dispatch(changeNewNotificationStatus(true));
+          const messageType = (remoteMessage?.data as any)?.type;
+          if (messageType === 'chat') {
+            dispatch(changeNewChatStatus(true));
+          }
         }
       });
 

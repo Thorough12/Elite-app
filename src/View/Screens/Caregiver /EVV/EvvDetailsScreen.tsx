@@ -30,6 +30,7 @@ import moment from 'moment';
 import EvvDetailsSkeleton from '../../../../Model/Skeleton/EvvDetailsSkeleton';
 import {useTranslate} from '../../../../i18n/useTranslate';
 import {lngKey} from '../../../../i18n/lngKey';
+import Background from '../../../Components/Background';
 
 const handleDate = (date: Date) => {
   const formattedDate = moment(date).format('YYYY-MM-DD');
@@ -323,8 +324,9 @@ const EvvDetailsScreen = () => {
   );
 
   return (
-    <View style={styles.container}>
-      <StatusBar backgroundColor={Colors.secondary_050} barStyle="dark-content" />
+    // <View style={styles.container}>
+      // <StatusBar backgroundColor={Colors.secondary_050} barStyle="dark-content" />
+      <Background isFullWidthEnabled={true}>
       <CommonHeader
         title={translate(lngKey.EVVDetails)}
         isBack
@@ -461,7 +463,7 @@ const EvvDetailsScreen = () => {
           />
         </View>
       </RBSheetWrapper>
-    </View>
+      </Background>
   );
 };
 

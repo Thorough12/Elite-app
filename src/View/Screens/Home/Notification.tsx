@@ -73,7 +73,7 @@ const Notification = () => {
       color: 'white',
     },
     contentContainer: {
-      paddingHorizontal: wp(5),
+     
       flex: 1,
       //   marginTop: hp(5),
     },

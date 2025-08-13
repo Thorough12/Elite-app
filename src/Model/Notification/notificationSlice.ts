@@ -5,6 +5,7 @@ import { FormSubmission, JobItem, Pagination } from '../../Types/ComplainsFormTy
 export const initialState: NotificationSliceType = {
     NOTIFICATION: {} as NofificationDetails,
     NEW_NOTIFICATION: false,
+    NEW_CHAT_MESSAGE: false,
     COMPLIANCE_FORM_LIST: {
         form_submission: [],
         pagination: {
@@ -86,6 +87,9 @@ export const NotificationSlice = createSlice({
         changeNewNotificationStatus: (state, action: PayloadAction<boolean>) => {
             state.NEW_NOTIFICATION = action.payload;
         },
+        changeNewChatStatus: (state, action: PayloadAction<boolean>) => {
+            state.NEW_CHAT_MESSAGE = action.payload;
+        },
 
         // Reset all appointment state (for logout)
         logoutNotificationSlice: (state) => {
@@ -137,6 +141,7 @@ export const {
     setNotification,
     addNotification,
     changeNewNotificationStatus,
+    changeNewChatStatus,
     logoutNotificationSlice,
     setComplainsFormList,
     addComplainsFormList,

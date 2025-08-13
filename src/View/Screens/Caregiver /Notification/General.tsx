@@ -358,20 +358,7 @@ const General = () => {
   };
 
   return (
-    <View style={{flex: 1}}>
-      {/* <View>
-            <CustomText
-              text={'Today Mar 14, 2025'}
-              fontFamily={FontsVariant.FigtreeRegular}
-              fontSize={textSize.small_3x}
-              color={Colors.secondary_004}
-            />
-            <BlankSpace height={hp(1.5)} />
-            <OpenShiftComp />
-
-
-          </View> */}
-
+    <View style={{flex: 1, paddingHorizontal: wp(5),}}>
       {isFetchingNotification &&
       (!notifications || notifications?.length === 0) ? (
         <NotificationScreenSkeleton />
@@ -391,14 +378,6 @@ const General = () => {
             }
             fetchNotification({page: currentPage + 1, limit: 5});
           }}
-          // ListHeaderComponent={
-          //   <View>
-          //     {  !isCaregiver(userDetails?.role) &&  renderCard()}
-          //     <BlankSpace height={hp(2)} />
-          //     { isCaregiver(userDetails?.role) &&  <EmergencyCardNotification onYessPress={() => setShowOpenShift(true)} />}
-          //     <BlankSpace height={hp(2)} />
-          //   </View>
-          // }
         />
       )}
     </View>

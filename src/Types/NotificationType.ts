@@ -4,12 +4,13 @@ import { FormSubmission, JobItem, Pagination } from "./ComplainsFormType";
 export interface NotificationSliceType {
     NOTIFICATION: NofificationDetails,
     NEW_NOTIFICATION: boolean,
+    NEW_CHAT_MESSAGE: boolean,
     COMPLIANCE_FORM_LIST: {
         form_submission: FormSubmission[];
         pagination: Pagination;
     },
     COMPLIANCE_FORM_DETAILS: FormSubmission,
-    UPCOMING_ASSESSMENT_LIST: AssessmentItem[].
+    UPCOMING_ASSESSMENT_LIST: AssessmentItem[];
     POST_JOB_LIST: {
         jobs: JobItem[];
         pagination: Pagination;
