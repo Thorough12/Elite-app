@@ -28,7 +28,7 @@ import { convertToScheduleDaysMap } from '../../../../Utils/utilsMethods';
 import { colorLog } from '../../../../Utils/colorLog';
 import { useTranslate } from '../../../../i18n/useTranslate';
 import { lngKey } from '../../../../i18n/lngKey';
-// import { Image } from 'react-native-reanimated/lib/typescript/Animated';
+import EmergencyScreenSkeleton from '../../../../Model/Skeleton/EmergencyScreenSkeleton';
 
 const CaregiverEmergencyScreen = () => {
   const { hp, wp } = useResponsive();
@@ -89,54 +89,58 @@ const CaregiverEmergencyScreen = () => {
       <BlankSpace height={hp(2)} />
 
       <View style={{ flex: 1, width: '100%', alignItems: 'center' }}>
-        <CustomPaginatedFlatList
-          data={emergencyAppointmentSchedule}
-          renderItem={({ item }: { item: ScheduleDetails }) => (
-            <View>
-              <EmergencyCard
-                isLoading={isAcceptingOrRejecting}
-                item={item}
-                onPress={() => {
-                  scheduleAcceptOrReject({
-                    scheduleId: item.id,
-                    body: {
-                      start_date: item?.start_date,
-                      end_date: item?.end_date,
-                      schedule_days: convertToScheduleDaysMap(
-                        item?.schedule_days,
-                      ),
-                      schedule_status: 'Accept',
-                      reason: '',
-                    },
-                  })
-                    .then(res => {
-                      colorLog.green(res);
-                      // navigation.goBack();
+        {isFetchingEmergencyAppointments && (emergencyAppointmentSchedule?.length ?? 0) === 0 ? (
+          <EmergencyScreenSkeleton />
+        ) : (
+          <CustomPaginatedFlatList
+            data={emergencyAppointmentSchedule}
+            renderItem={({ item }: { item: ScheduleDetails }) => (
+              <View>
+                <EmergencyCard
+                  isLoading={isAcceptingOrRejecting}
+                  item={item}
+                  onPress={() => {
+                    scheduleAcceptOrReject({
+                      scheduleId: item.id,
+                      body: {
+                        start_date: item?.start_date,
+                        end_date: item?.end_date,
+                        schedule_days: convertToScheduleDaysMap(
+                          item?.schedule_days,
+                        ),
+                        schedule_status: 'Accept',
+                        reason: '',
+                      },
                     })
-                    .catch(err => {
-                      colorLog.red(err);
-                    });
-                }}
-              />
-              <BlankSpace height={hp(1.5)} />
-            </View>
-          )}
-          contentContainerStyle={{
-            flexGrow: 1,
-            minWidth: '90%',
-          }}
-          isLoading={isFetchingEmergencyAppointments && emergencyAppointmentSchedule?.length === 0}
-          isPaginating={isFetchingEmergencyAppointments && (paginationForEmergencyAppointment?.page ?? 1) > 1}
-          isRefreshing={isRefreshing}
-          onRefresh={handelRefresh}
-          onEndReached={() => {
-            if (isFetchingEmergencyAppointments) return;
-            if (currentPage > paginationForEmergencyAppointment?.total_pages) {
-              return;
-            }
-            fetchEmergencyAppointments({ page: currentPage + 1, limit: 5 });
-          }}
-        />
+                      .then(res => {
+                        colorLog.green(res);
+                        // navigation.goBack();
+                      })
+                      .catch(err => {
+                        colorLog.red(err);
+                      });
+                  }}
+                />
+                <BlankSpace height={hp(1.5)} />
+              </View>
+            )}
+            contentContainerStyle={{
+              flexGrow: 1,
+              minWidth: '90%',
+            }}
+            isLoading={isFetchingEmergencyAppointments && emergencyAppointmentSchedule?.length === 0}
+            isPaginating={isFetchingEmergencyAppointments && (paginationForEmergencyAppointment?.page ?? 1) > 1}
+            isRefreshing={isRefreshing}
+            onRefresh={handelRefresh}
+            onEndReached={() => {
+              if (isFetchingEmergencyAppointments) return;
+              if (currentPage > paginationForEmergencyAppointment?.total_pages) {
+                return;
+              }
+              fetchEmergencyAppointments({ page: currentPage + 1, limit: 5 });
+            }}
+          />
+        )}
       </View>
     </Defaultbackground>
   );
