@@ -85,7 +85,8 @@ const downloadFile = async (
 
         // Extract filename from URL or generate one
         const filename = extractFilenameFromUrl(uri) || generateUniqueFilename(uri);
-        const filePath = `${fs.dirs.DownloadDir}/${filename}`;
+        let date = new Date();
+        const filePath = `${fs.dirs.LegacyDownloadDir}/${filename}`;
         const fileExtension = getFileExtension(filename);
 
         // Get Android version
@@ -98,7 +99,7 @@ const downloadFile = async (
                 path: filePath,
                 addAndroidDownloads: {
                     useDownloadManager: false, // Disable to avoid broadcast receiver issues
-                    notification: false, // Disable system notifications
+                    notification: true, // Disable system notifications
                     title: filename,
                     description: 'File downloaded successfully',
                     mime: getMimeType(fileExtension),
