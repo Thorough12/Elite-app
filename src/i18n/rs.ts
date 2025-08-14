@@ -288,6 +288,9 @@ export const rs = {
     SavingProgress: 'Сохранение прогресса',
     GeneratingCertificate: 'Создание сертификата',
     FailedToLoadCourseData: 'Не удалось загрузить данные курса',
-    LoadingCourseData: 'Загрузка данных курса'
+    LoadingCourseData: 'Загрузка данных курса',
+    PleaseEnterTitle: "Пожалуйста, введите заголовок",
+    PleaseExplainYourProblem: "Пожалуйста, объясните вашу проблему",
+    SuccessfullySubmittedHelp: "Ваш запрос в службу поддержки успешно отправлен!"
   },
 };

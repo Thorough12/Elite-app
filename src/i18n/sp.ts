@@ -289,6 +289,9 @@ export const sp = {
     SavingProgress: 'Guardando progreso',
     GeneratingCertificate: 'Generando certificado',
     FailedToLoadCourseData: 'No se pudieron cargar los datos del curso',
-    LoadingCourseData: 'Cargando datos del curso'
+    LoadingCourseData: 'Cargando datos del curso',
+    PleaseEnterTitle: "Por favor ingrese un título",
+    PleaseExplainYourProblem: "Por favor explique su problema",
+    SuccessfullySubmittedHelp: "¡Su solicitud de soporte se ha enviado con éxito!"
   },
 };

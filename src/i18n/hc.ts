@@ -287,6 +287,9 @@ export const hc = {
     SavingProgress: 'Ap sove pwogrè a',
     GeneratingCertificate: 'Ap kreye sètifika a',
     FailedToLoadCourseData: 'Echwe pou chaje done kou a',
-    LoadingCourseData: 'Ap chaje done kou a'
+    LoadingCourseData: 'Ap chaje done kou a',
+    PleaseEnterTitle: "Tanpri antre tit la",
+    PleaseExplainYourProblem: "Tanpri eksplike pwoblèm ou",
+    SuccessfullySubmittedHelp: "Demann sipò ou te soumèt avèk siksè!"
   },
 };

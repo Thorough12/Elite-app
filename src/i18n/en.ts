@@ -286,6 +286,9 @@ export const en = {
     SavingProgress:'Saving Progress',
     GeneratingCertificate:'Generating Certificate',
     FailedToLoadCourseData: 'Failed to load course data',
-    LoadingCourseData:'Loading course data'
+    LoadingCourseData:'Loading course data',
+    PleaseEnterTitle:'Please enter title',
+    PleaseExplainYourProblem:'Please explain your problem',
+    SuccessfullySubmittedHelp:'Your support request has been submitted successfully!'
   },
 };

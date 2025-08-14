@@ -1,5 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, {type PropsWithChildren} from 'react';
+import React, { type PropsWithChildren } from 'react';
 import {
   TouchableOpacity,
   Text,
@@ -8,13 +8,13 @@ import {
   Image,
   View,
 } from 'react-native';
-import {useColor} from '../../Model/Color/useColor';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
-import {ColorObject} from '../../Model/Color/ColorName';
-import {t} from 'i18next';
-import {FontsVariant} from '../../Utils/fontsVariant';
-import {images} from '../../Utils/ImagePath';
-import {useTranslation} from 'react-i18next';
+import { useColor } from '../../Model/Color/useColor';
+import { useResponsive } from '../../Controller/Styles/useResponsive';
+import { ColorObject } from '../../Model/Color/ColorName';
+import { t } from 'i18next';
+import { FontsVariant } from '../../Utils/fontsVariant';
+import { images } from '../../Utils/ImagePath';
+import { useTranslation } from 'react-i18next';
 
 export enum ButtonVariant {
   defaultBackground = 'defaultBackground',
@@ -44,6 +44,7 @@ type ButtonPropType = {
   isReload?: boolean;
   isSearch?: boolean;
   refreshButton?: boolean;
+  loaderColor?: string;
 };
 
 export const Button: React.FC<PropsWithChildren<ButtonPropType>> = ({
@@ -58,15 +59,18 @@ export const Button: React.FC<PropsWithChildren<ButtonPropType>> = ({
   height,
   isButtonDisabled = false,
   isButtonLoading,
-  
+  loaderColor
 }): JSX.Element => {
   const colors = useColor();
-  const {wp} = useResponsive();
-  const {t} = useTranslation();
+  const { wp } = useResponsive();
+  const { t } = useTranslation();
 
-  const {backgroundColor, color, fontFamily, borderColor, borderWidth} =
+  const { backgroundColor, color, fontFamily, borderColor, borderWidth } =
     getButtonVariantProperty(variant, colors, isButtonDisabled);
 
+  if (loaderColor === undefined || loaderColor === null) {
+    loaderColor = colors.default_001;
+  }
 
   return (
     <TouchableOpacity
@@ -88,7 +92,7 @@ export const Button: React.FC<PropsWithChildren<ButtonPropType>> = ({
       ]}
       onPress={onPress}>
       {isButtonLoading ? (
-        <ActivityIndicator color={colors.default_001} />
+        <ActivityIndicator color={loaderColor} />
       ) : (
         <>
           {icon && <View style={buttonStyle.iconContainer}>{icon}</View>}
@@ -133,13 +137,13 @@ const buttonStyle = StyleSheet.create({
 function getButtonVariantProperty(
   buttonVariant: ButtonVariant,
   colors: ColorObject,
-  isDisable:boolean
+  isDisable: boolean
 ) {
   switch (buttonVariant) {
     case ButtonVariant.defaultBackground:
       return {
         color: isDisable ? '#F0F0F0' : colors.secondary_001,
-        backgroundColor: isDisable ? '#B49AEC':colors.default_001 ,
+        backgroundColor: isDisable ? '#B49AEC' : colors.default_001,
         fontFamily: FontsVariant.FigtreeSemiBold,
       };
     case ButtonVariant.Transparent:

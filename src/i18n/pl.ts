@@ -289,6 +289,9 @@ export const pl = {
     SavingProgress: 'Zapisywanie postępu',
     GeneratingCertificate: 'Generowanie certyfikatu',
     FailedToLoadCourseData: 'Nie udało się załadować danych kursu',
-    LoadingCourseData: 'Ładowanie danych kursu'
+    LoadingCourseData: 'Ładowanie danych kursu',
+    PleaseEnterTitle: "Proszę wprowadzić tytuł",
+    PleaseExplainYourProblem: "Proszę wyjaśnić swój problem",
+    SuccessfullySubmittedHelp: "Twoje zgłoszenie do pomocy technicznej zostało pomyślnie wysłane!"
   },
 };

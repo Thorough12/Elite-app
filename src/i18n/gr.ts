@@ -291,6 +291,9 @@ export const gr = {
     SavingProgress: 'Fortschritt wird gespeichert',
     GeneratingCertificate: 'Zertifikat wird erstellt',
     FailedToLoadCourseData: 'Kursdaten konnten nicht geladen werden',
-    LoadingCourseData: 'Kursdaten werden geladen'
+    LoadingCourseData: 'Kursdaten werden geladen',
+    PleaseEnterTitle: "Bitte geben Sie einen Titel ein",
+    PleaseExplainYourProblem: "Bitte erklären Sie Ihr Problem",
+    SuccessfullySubmittedHelp: "Ihre Supportanfrage wurde erfolgreich eingereicht!"
   },
 };

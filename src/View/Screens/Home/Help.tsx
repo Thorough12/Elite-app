@@ -5,41 +5,103 @@ import {
   Platform,
   TouchableWithoutFeedback,
   Keyboard,
+  Alert,
 } from 'react-native';
-import React, {useState} from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
+import React, { useState } from 'react';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
 import Background from '../../Components/Background';
-import {CustomText} from '../../Components/CustomText';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {InputField, InputVariant} from '../../Components/InputField';
-import {produce} from 'immer';
-import {Button, ButtonVariant} from '../../Components/Button';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {lngKey} from '../../../i18n/lngKey';
+import { CustomText } from '../../Components/CustomText';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { InputField, InputVariant } from '../../Components/InputField';
+import { produce } from 'immer';
+import { Button, ButtonVariant } from '../../Components/Button';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
+import { useHelpSupport } from '../../../Utils/apiCommonMethods';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
 
 const Help = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {translate} = useTranslate();
-  const {getSize} = useSize();
+  const { translate } = useTranslate();
+  const { getSize } = useSize();
 
   const [showHelp, setShowHelp] = useState<{
+    title: string;
+    titleError: boolean;
     help: string;
+    helpError: boolean;
   }>({
+    title: '',
+    titleError: false,
     help: '',
+    helpError: false
   });
+
+  const accessToken = useAppSelector((state) => state.AuthSlice.TOKEN);
+  const { submitHelpSupport, isSubmittingSupport } = useHelpSupport(accessToken);
+
+  // Function to clear input fields
+  const clearInputFields = () => {
+    setShowHelp({
+      title: '',
+      titleError: false,
+      help: '',
+      helpError: false
+    });
+  };
+
+  const handleSubmit = async () => {
+    let errorCount = 0;
+
+    if (showHelp.title.trim().length === 0) {
+      errorCount++;
+      setShowHelp(
+        produce(draft => {
+          draft.titleError = true;
+        }),
+      )
+    }
+
+    if (showHelp.help.trim().length === 0) {
+      errorCount++;
+      setShowHelp(
+        produce(draft => {
+          draft.helpError = true;
+        }),
+      )
+    }
+
+    if (errorCount === 0) {
+      try {
+        await submitHelpSupport({
+          subject: showHelp.title,
+          description: showHelp.help
+        });
+
+        // Show success toast
+        ToastMessage.TOAST_SHORT_CENTER(translate(lngKey.SuccessfullySubmittedHelp))
+        // Clear input fields
+        clearInputFields();
+
+      } catch (error) {
+        // Show error toast
+      }
+    }
+  }
 
   return (
     <Background isFullWidthEnabled={true}>
       <CommonHeader title={'Help'} isBack={true} />
 
       <KeyboardAvoidingView
-        style={{flex: 1}}
+        style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={hp(5)}>
         <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
@@ -57,7 +119,7 @@ const Help = () => {
                 fontFamily={FontsVariant.FigtreeRegular}
                 fontSize={textSize.small_3x}
                 color={Colors.secondary_004}
-                style={{textAlign: 'center'}}
+                style={{ textAlign: 'center' }}
               />
               <BlankSpace height={hp(3)} />
               <InputField
@@ -69,14 +131,22 @@ const Help = () => {
                 label={translate(lngKey.Title)}
                 multiline={true}
                 leftIcon={true}
+                value={showHelp.title} // Add value prop
                 onChangeText={txt =>
                   setShowHelp(
                     produce(draft => {
-                      draft.help = txt;
+                      draft.title = txt;
+                      draft.titleError = false;
                     }),
                   )
                 }
               />
+              {showHelp.titleError && <CustomText
+                text={translate(lngKey.PleaseEnterTitle)}
+                fontSize={textSize.small_4x}
+                fontFamily={FontsVariant.FigtreeLight}
+                style={{ color: Colors.secondary_055 }}
+              />}
               <BlankSpace height={hp(2.5)} />
               <InputField
                 height={hp(16)}
@@ -87,27 +157,37 @@ const Help = () => {
                 keyboardType="default"
                 multiline={true}
                 textAlignVertical="top"
-                style={{paddingVertical: wp(4)}}
+                style={{ paddingVertical: wp(4) }}
                 borderRadius={wp(2.5)}
+                value={showHelp.help} // Add value prop
                 onChangeText={txt =>
                   setShowHelp(
                     produce(draft => {
                       draft.help = txt;
+                      draft.helpError = false;
                     }),
                   )
                 }
               />
+              {showHelp.helpError && <CustomText
+                text={translate(lngKey.PleaseExplainYourProblem)}
+                fontSize={textSize.small_4x}
+                fontFamily={FontsVariant.FigtreeLight}
+                style={{ color: Colors.secondary_055 }}
+              />}
             </View>
 
             {/* Footer Section */}
-            <View style={{alignItems: 'center', paddingBottom: hp(3)}}>
+            <View style={{ alignItems: 'center', paddingBottom: hp(3) }}>
               <Button
                 titleSize={getSize(SizeType.small_4x)}
                 height={hp(6.9)}
                 width={wp(90)}
                 title={translate(lngKey.Submit)}
-                onPress={() => console.log('testing')}
+                onPress={() => handleSubmit()}
                 variant={ButtonVariant.defaultBackground}
+                isButtonLoading={isSubmittingSupport}
+                loaderColor={Colors.secondary_001}
               />
               <BlankSpace height={hp(2)} />
               <CustomText
@@ -122,7 +202,7 @@ const Help = () => {
                 fontFamily={FontsVariant.FigtreeSemiBold}
                 fontSize={textSize.small_4x}
                 color={Colors.default_001}
-                style={{textAlign: 'center'}}
+                style={{ textAlign: 'center' }}
               />
             </View>
           </View>

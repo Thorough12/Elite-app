@@ -281,6 +281,9 @@ export const md = {
     SavingProgress: '正在保存进度',
     GeneratingCertificate: '正在生成证书',
     FailedToLoadCourseData: '无法加载课程数据',
-    LoadingCourseData: '正在加载课程数据'
+    LoadingCourseData: '正在加载课程数据',
+    PleaseEnterTitle: "请输入标题",
+    PleaseExplainYourProblem: "请说明您的问题",
+    SuccessfullySubmittedHelp: "您的支持请求已成功提交！"
   },
 };

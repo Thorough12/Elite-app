@@ -14,6 +14,7 @@ import { useRef } from 'react';
 import { setServices } from '../Model/MasterData/MasterDataSlice';
 import { addNotification, setNotification } from '../Model/Notification/notificationSlice';
 import { NotificationResponse } from '../Types/NotificationType';
+import { ToastMessage } from '../Adapter/Alert/ToastMessage';
 
 export const useFetchUserProfile = (
   onSuccessCallback?: (item: UserType) => void,
@@ -24,7 +25,7 @@ export const useFetchUserProfile = (
     mutationFn: async (
       token: string,
     ): Promise<SigninUserResponseType> => {
-      console.log('token',token)
+      console.log('token', token)
       return await apiServices.getCall(
         END_POINTS.GET_USER,
         {},
@@ -36,7 +37,7 @@ export const useFetchUserProfile = (
     onSuccess: (data: SigninUserResponseType) => {
       colorLog.green(data.data);
       dispatch(setUser(data.data));
-      
+
       onSuccessCallback?.(data.data);
     },
     onError: (error: any) => {
@@ -87,7 +88,7 @@ export const useFetchServices = () => {
   const mutation = useMutation({
     mutationKey: [END_POINTS.GET_SERVICES],
     mutationFn: async (): Promise<any> => {
-   
+
       return await apiServices.getCall(
         END_POINTS.GET_SERVICES,
         {},
@@ -151,4 +152,31 @@ export const useNotification = (accessToken: string) => {
   });
 
   return { fetchNotification, isFetchingNotification, currentPage: currentPage.current, };
+};
+
+
+export const useHelpSupport = (accessToken: string) => {
+  const {
+    mutateAsync: submitHelpSupport, // this returns a Promise
+    isPending: isSubmittingSupport,
+  } = useMutation({
+    mutationKey: [END_POINTS.HELP_SUPPORT],
+    mutationFn: async (payload: { subject: string; description: string }): Promise<any> => {
+      return await apiServices.postCall(
+        END_POINTS.HELP_SUPPORT,
+        payload,
+        {
+          Authorization: `Bearer ${accessToken}`,
+        }
+      );
+    },
+    onSuccess: (data: any) => {
+      colorLog.green('Help support request submitted successfully', data);
+    },
+    onError: (error: errorTypes) => {
+      console.error('Help support request failed', error);
+    },
+  });
+
+  return { submitHelpSupport, isSubmittingSupport };
 };

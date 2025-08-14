@@ -43,24 +43,36 @@ const downloadFileForIos = async (
     options: DownloadOptions = {}
 ): Promise<string> => {
     try {
+        // Validate URI
+        if (!uri || typeof uri !== 'string' || (!uri.startsWith('http://') && !uri.startsWith('https://'))) {
+            throw new Error('Invalid URI provided');
+        }
+
         const { fs } = ReactNativeBlobUtil;
         const dirToSave = fs.dirs.DocumentDir;
-
-        // Extract filename from URL or generate one
-        const filename = extractFilenameFromUrl(uri) || generateUniqueFilename(uri);
+        const filename = extractFilenameFromUrl(uri);
         const filePath = `${dirToSave}/${filename}`;
 
         const config = {
             fileCache: true,
             path: filePath,
             IOSBackgroundTask: true,
+            trusty: false, // Ignore SSL certificate issues
+            timeout: 30000, // 30 second timeout
         };
 
         const response = await ReactNativeBlobUtil
             .config(config)
-            .fetch('GET', uri);
+            .fetch('GET', uri, {
+                'User-Agent': 'ReactNativeBlobUtil',
+                'Accept': '*/*',
+            });
 
-        // For iOS, preview the document
+        // Verify the response
+        if (response.info().status !== 200) {
+            throw new Error(`HTTP ${response.info().status}: ${response.info().statusText || 'Request failed'}`);
+        }
+
         if (Platform.OS === 'ios') {
             ReactNativeBlobUtil.ios.previewDocument(filePath);
         }
@@ -83,23 +95,27 @@ const downloadFile = async (
     try {
         const { fs } = ReactNativeBlobUtil;
 
-        // Extract filename from URL or generate one
-        const filename = extractFilenameFromUrl(uri) || generateUniqueFilename(uri);
-        let date = new Date();
-        const filePath = `${fs.dirs.LegacyDownloadDir}/${filename}`;
-        const fileExtension = getFileExtension(filename);
+        let file_ext = getFileExtention(uri);
 
-        // Get Android version
+        if (!file_ext) {
+            throw new Error('Invalid file URL or no extension found');
+        }
+        
+        const filename = extractFilenameFromUrl(uri);
+        const filePath = `${fs.dirs.LegacyDownloadDir}/${filename}`;
+        const fileExtension = file_ext[file_ext.length - 1];
+
         const androidVersion = Platform.Version as number;
 
-        // For Android 14+ (API 34+), use simpler approach without DownloadManager
         if (androidVersion >= 34) {
             const config = {
                 fileCache: true,
                 path: filePath,
+                trusty: false, // Add SSL fix for Android too
+                timeout: 30000,
                 addAndroidDownloads: {
-                    useDownloadManager: false, // Disable to avoid broadcast receiver issues
-                    notification: true, // Disable system notifications
+                    useDownloadManager: false,
+                    notification: true,
                     title: filename,
                     description: 'File downloaded successfully',
                     mime: getMimeType(fileExtension),
@@ -107,16 +123,15 @@ const downloadFile = async (
                 }
             };
 
-            await ReactNativeBlobUtil.config(config).fetch('GET', uri);
-
-            // Show custom toast instead of system notification
+            await ReactNativeBlobUtil.config(config).fetch('GET', uri, {
+                'User-Agent': 'ReactNativeBlobUtil',
+                'Accept': '*/*',
+            });
             ToastMessage.TOAST_SHORT_CENTER('File Downloaded Successfully.');
 
         } else {
-            // For older Android versions, use full feature set
             let notificationEnabled = options.showNotification !== false;
 
-            // Request notification permission for Android 13+
             if (androidVersion >= 33 && notificationEnabled) {
                 try {
                     const granted = await PermissionsAndroid.request(
@@ -131,6 +146,8 @@ const downloadFile = async (
 
             const config = {
                 fileCache: true,
+                trusty: false, // Add SSL fix
+                timeout: 30000,
                 addAndroidDownloads: {
                     useDownloadManager: true,
                     notification: notificationEnabled,
@@ -141,14 +158,16 @@ const downloadFile = async (
                 }
             };
 
-            await ReactNativeBlobUtil.config(config).fetch('GET', uri);
+            await ReactNativeBlobUtil.config(config).fetch('GET', uri, {
+                'User-Agent': 'ReactNativeBlobUtil',
+                'Accept': '*/*',
+            });
 
             if (!notificationEnabled) {
                 ToastMessage.TOAST_SHORT_CENTER('File Downloaded Successfully.');
             }
         }
 
-        // Verify file exists
         const fileExists = await fs.exists(filePath);
         if (!fileExists) {
             throw new Error('File download completed but file not found');
@@ -164,20 +183,30 @@ const downloadFile = async (
     }
 };
 
-// Extract filename from URL path
 const extractFilenameFromUrl = (url: string): string | null => {
     try {
-        // Remove query parameters and fragments
         const cleanUrl = url.split('?')[0].split('#')[0];
 
-        // Extract filename from path
+        let file_ext = getFileExtention(cleanUrl);
+
+        if (!file_ext) {
+            throw new Error('Invalid file URL or no extension found');
+        }
+
         const urlPath = cleanUrl.split('/');
         const filename = urlPath[urlPath.length - 1];
 
-        // Check if it has a valid extension
         if (filename && filename.includes('.') && filename.length > 1) {
-            // Decode URL encoding
-            return decodeURIComponent(filename);
+            let date = new Date();
+            let fileNameArr = filename.split(".");
+            let finalFileName = fileNameArr.slice(0, -1).join("");
+            finalFileName += (Math.floor(date.getTime() + date.getSeconds() / 2)).toString();
+            finalFileName += "." + file_ext[file_ext.length - 1];
+            if (Platform.OS === "ios") {
+                return decodeURIComponent(finalFileName);
+            } else {
+                return finalFileName;
+            }
         }
 
         return null;
@@ -185,15 +214,6 @@ const extractFilenameFromUrl = (url: string): string | null => {
         console.warn('Error extracting filename from URL:', error);
         return null;
     }
-};
-
-const getFileExtension = (fileUrl: string): string | null => {
-    if (!fileUrl || typeof fileUrl !== 'string') {
-        return null;
-    }
-
-    const match = fileUrl.match(/\.([^.]+)$/);
-    return match ? match[1].toLowerCase() : null;
 };
 
 const getMimeType = (extension: string | null): string => {
@@ -220,38 +240,6 @@ const getMimeType = (extension: string | null): string => {
     return mimeTypes[extension.toLowerCase()] || 'application/octet-stream';
 };
 
-// const generateUniqueFilename = (originalUrl: string, prefix = 'file'): string => {
-//     const extension = getFileExtension(originalUrl);
-//     const timestamp = Date.now();
-//     const random = Math.floor(Math.random() * 1000);
-
-//     return `${prefix}_${timestamp}_${random}${extension ? `.${extension}` : ''}`;
-// };
-
-const generateUniqueFilename = async (originalUrl: string, prefix = 'file'): Promise<string> => {
-    const { fs } = ReactNativeBlobUtil;
-    const extension = getFileExtension(originalUrl);
-    const downloadDir = getDownloadDir();
-
-    let counter = 1;
-    let filename: string;
-
-    do {
-        const timestamp = Date.now();
-        filename = `${prefix}_${timestamp}_${counter}${extension ? `.${extension}` : ''}`;
-        const filePath = `${downloadDir}/${filename}`;
-
-        const exists = await fs.exists(filePath);
-        if (!exists) {
-            break;
-        }
-        counter++;
-    } while (counter < 1000); // Prevent infinite loop
-
-    return filename;
-};
-
-// Enhanced download function with retry logic
 export async function downloadDocumentWithRetry(
     documentPath: string,
     options: DownloadOptions = {}
@@ -271,8 +259,7 @@ export async function downloadDocumentWithRetry(
             console.warn(`Download attempt ${attempt} failed:`, lastError.message);
 
             if (attempt < maxRetries) {
-                // Wait before retrying (exponential backoff)
-                const delay = Math.min(Math.pow(2, attempt) * 1000, 10000); // Max 10 seconds
+                const delay = Math.min(Math.pow(2, attempt) * 1000, 10000);
                 await new Promise(resolve => setTimeout(resolve, delay));
             }
         }
@@ -284,7 +271,6 @@ export async function downloadDocumentWithRetry(
     };
 }
 
-// Utility functions
 export async function checkAvailableSpace(): Promise<number> {
     try {
         const { fs } = ReactNativeBlobUtil;
@@ -292,7 +278,7 @@ export async function checkAvailableSpace(): Promise<number> {
             const stat = await fs.df();
             return stat.free;
         }
-        return -1; // Not available on iOS through this library
+        return -1;
     } catch (error) {
         console.error('Error checking storage space:', error);
         return -1;
@@ -301,10 +287,9 @@ export async function checkAvailableSpace(): Promise<number> {
 
 export function getDownloadDir(): string {
     const { fs } = ReactNativeBlobUtil;
-    return Platform.OS === 'ios' ? fs.dirs.DocumentDir : fs.dirs.DownloadDir;
+    return Platform.OS === 'ios' ? fs.dirs.DocumentDir : fs.dirs.LegacyDownloadDir;
 }
 
-// Function to open downloaded file
 export async function openDownloadedFile(filePath: string): Promise<void> {
     try {
         const { fs } = ReactNativeBlobUtil;
@@ -317,10 +302,17 @@ export async function openDownloadedFile(filePath: string): Promise<void> {
         if (Platform.OS === 'ios') {
             ReactNativeBlobUtil.ios.previewDocument(filePath);
         } else {
-            ReactNativeBlobUtil.android.actionViewIntent(filePath, getMimeType(getFileExtension(filePath)));
+            const fileExt = getFileExtention(filePath);
+            const extension = fileExt ? fileExt[fileExt.length - 1] : null;
+            ReactNativeBlobUtil.android.actionViewIntent(filePath, getMimeType(extension));
         }
     } catch (error) {
         console.error('Error opening file:', error);
         throw error;
     }
 }
+
+const getFileExtention = (fileUrl: string) => {
+    return /[.]/.exec(fileUrl) ?
+        /[^.]+$/.exec(fileUrl) : undefined;
+};

@@ -107,7 +107,10 @@ export const END_POINTS = {
   TERMS_AND_CONDITION:'/core/terms-condition',
 
   //Privacy and policy
-  PRIVACY_POLICY:'/core/privacy-policy'
+  PRIVACY_POLICY:'/core/privacy-policy',
+
+  //Support
+  HELP_SUPPORT:'/core/support'
 };
 
 

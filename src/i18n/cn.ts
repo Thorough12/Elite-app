@@ -281,6 +281,9 @@ export const cn = {
     SavingProgress: '儲存進度中',
     GeneratingCertificate: '正在生成證書',
     FailedToLoadCourseData: '無法載入課程資料',
-    LoadingCourseData: '正在載入課程資料'
+    LoadingCourseData: '正在載入課程資料',
+    PleaseEnterTitle: "請輸入標題",
+    PleaseExplainYourProblem: "請解釋您的問題",
+    SuccessfullySubmittedHelp: "您的支援請求已成功提交！"
   },
 };

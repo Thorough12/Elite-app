@@ -294,6 +294,9 @@ export const tg = {
     SavingProgress: 'Sine-save ang progreso',
     GeneratingCertificate: 'Gumagawa ng sertipiko',
     FailedToLoadCourseData: 'Nabigong i-load ang data ng kurso',
-    LoadingCourseData: 'Naglo-load ng data ng kurso'
+    LoadingCourseData: 'Naglo-load ng data ng kurso',
+    PleaseEnterTitle: "Pakilagay ang pamagat",
+    PleaseExplainYourProblem: "Pakipaliwanag ang iyong problema",
+    SuccessfullySubmittedHelp: "Matagumpay na naisumite ang iyong kahilingan sa suporta!"
   },
 };
