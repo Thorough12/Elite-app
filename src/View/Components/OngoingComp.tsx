@@ -179,8 +179,7 @@ export const OngoingComp: React.FC<OngoingCompProps> = ({
           />
         </View>
       </View>
-
-      <View
+      {preSelectedTab && <View
         style={{
           marginTop: hp(2),
           paddingHorizontal: wp(3),
@@ -205,7 +204,7 @@ export const OngoingComp: React.FC<OngoingCompProps> = ({
             variant={ButtonVariant.Transparent}
           />
         )}
-      </View>
+      </View>}
     </View>
   );
 };
