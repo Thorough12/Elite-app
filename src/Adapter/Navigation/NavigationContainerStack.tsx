@@ -86,7 +86,7 @@ export const NavigationContainerStack = (): JSX.Element => {
     // Foreground
     const unsubscribeForeground = messaging().onMessage(async remoteMessage => {
       console.log('Foreground FCM message:', remoteMessage);
-      dispatch(changeNewNotificationStatus(true));
+      
 
       //added forground notification
       const title = remoteMessage?.notification?.title ?? 'Notification';
@@ -94,8 +94,10 @@ export const NavigationContainerStack = (): JSX.Element => {
 
       // mark chat flag for chat notifications
       const messageType = (remoteMessage?.data as any)?.type;
-      if (messageType === 'chat') {
+      if (messageType === 'Message') {
         dispatch(changeNewChatStatus(true));
+      }else{
+        dispatch(changeNewNotificationStatus(true));
       }
 
       successMsg({
@@ -111,10 +113,12 @@ export const NavigationContainerStack = (): JSX.Element => {
           'Notification caused app to open from background:',
           remoteMessage,
         );
-        dispatch(changeNewNotificationStatus(true));
+        // dispatch(changeNewNotificationStatus(true));
         const messageType = (remoteMessage?.data as any)?.type;
-        if (messageType === 'chat') {
+        if (messageType === 'Message') {
           dispatch(changeNewChatStatus(true));
+        }else{
+          dispatch(changeNewNotificationStatus(true));
         }
       },
     );
@@ -128,10 +132,12 @@ export const NavigationContainerStack = (): JSX.Element => {
             'Notification caused app to open from quit state:',
             remoteMessage,
           );
-          dispatch(changeNewNotificationStatus(true));
+          // dispatch(changeNewNotificationStatus(true));
           const messageType = (remoteMessage?.data as any)?.type;
-          if (messageType === 'chat') {
+          if (messageType === 'Message') {
             dispatch(changeNewChatStatus(true));
+          }else{
+            dispatch(changeNewNotificationStatus(true));
           }
         }
       });

@@ -23,9 +23,14 @@ export const ImageViewModal = ({ visible, imageUrl, onClose, donwloadFile }: {
   const [isDownloading, setIsDownloading] = useState<boolean>(false);
   const onDownload = async () => {
     if (donwloadFile) {
-      setIsDownloading(true);
-      await downloadDocument(donwloadFile);
-      setIsDownloading(false);
+      try {
+        setIsDownloading(true);
+        await downloadDocument(donwloadFile);
+        setIsDownloading(false);
+      } catch {
+        setIsDownloading(false);
+      }
+
     }
   }
   return (

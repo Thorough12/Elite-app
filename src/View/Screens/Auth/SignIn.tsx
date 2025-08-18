@@ -199,7 +199,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
     onSuccess: async (data: any) => {
       colorLog.green(data);
 
-      const { data: { email, id, apple_user_id, first_name, last_name,access_token,refresh_token }, is_account_exist } = data
+      const { data: { email, id, apple_user_id, first_name, last_name, access_token, refresh_token }, is_account_exist } = data
 
       if (!is_account_exist) {
 
@@ -240,7 +240,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
     },
   });
 
-//Api call for register user.
+  //Api call for register user.
   const { mutate: registerUser, isPending: isPendingRegister } = useMutation({
     mutationKey: [END_POINTS.LOGIN],
     mutationFn: async (body: registerAccountInformationTypes): Promise<any> => {
@@ -298,7 +298,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
       colorLog.green(values);
       Keyboard.dismiss();
       if (validateDateOfBirth(values.dob)) {
-        registerUser({ ...values,  dob: formatDateOfBirth(values.dob) });
+        registerUser({ ...values, dob: formatDateOfBirth(values.dob) });
       } else {
         ToastMessage.TOAST_LONG_BOTTOM(translate(lngKey.InvalidDateMsg));
       }
@@ -460,14 +460,26 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             .then((userInfo: any) => {
               console.log('user info from the google sign in', JSON.stringify(userInfo));
               // Prefill email and open modal if needed
-              const email = userInfo?.user?.email ?? '';
-              if (email) setFieldValueForRegister('email', email);
-              // checkUserExistMutate({
-              //   provider: 'google',
-              //   token: '',
-              //   email: email,
-              //   apple_id: '',
-              // });
+              // const email = userInfo?.data?.user?.email ?? '';
+              const user = userInfo?.data?.user ?? {
+                givenName: "",
+                familyName: "",
+                email: "",
+                name: "",
+                id: ""
+              }
+              if (user?.email) setFieldValueForRegister('email', user?.email);
+              if (user?.givenName) setFieldValueForRegister('first_name', user?.givenName);
+              if (user?.givenName) setFieldValueForRegister('last_name', user?.familyName);
+
+              checkUserExistMutate({
+                provider: 'google',
+                token: userInfo?.data?.idToken ?? '',
+                email: user?.email,
+                first_name: user?.givenName,
+                last_name: user?.familyName,
+                apple_user_id: ""
+              });
             })
             .catch(e => {
               console.log('ERROR IS: ' + JSON.stringify(e));
@@ -634,6 +646,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             error={(s.errors as any).email}
             isEnableError={!!((s.errors as any).email && (s.touched as any).email)}
             onChangeText={s.handleChange('email')}
+            editable={false}
           />
           <BlankSpace height={hp(2)} />
 
@@ -716,22 +729,26 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             />
           </View>
 
-          <BlankSpace height={hp(2)} />
-          <InputField
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.Enternumber)}
-            keyboardType="numeric"
-            label={translate(lngKey.SocialSecuritynumber)}
-            leftIcon={true}
-            leftImage={images.shieldcheck}
-            onBlur={s.handleBlur('social_security_no')}
-            value={s.values.social_security_no}
-            error={(s.errors as any).social_security_no}
-            isEnableError={!!((s.errors as any).social_security_no && (s.touched as any).social_security_no)}
-            onChangeText={s.handleChange('social_security_no')}
-          />
+          {
+            s.values.role === 'caregiver' && <>
+              <BlankSpace height={hp(2)} />
+              <InputField
+                inputTextFont={FontsVariant.FigtreeRegular}
+                inputTextSize={textSize.small_2xl}
+                variant={InputVariant.SECONDARY}
+                placeHolder={translate(lngKey.Enternumber)}
+                keyboardType="numeric"
+                label={translate(lngKey.SocialSecuritynumber)}
+                leftIcon={true}
+                leftImage={images.shieldcheck}
+                onBlur={s.handleBlur('social_security_no')}
+                value={s.values.social_security_no}
+                error={(s.errors as any).social_security_no}
+                isEnableError={!!((s.errors as any).social_security_no && (s.touched as any).social_security_no)}
+                onChangeText={s.handleChange('social_security_no')}
+              />
+            </>
+          }
 
           <BlankSpace height={hp(2)} />
           <InputField
@@ -776,17 +793,20 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             multiline
           />
 
-          <BlankSpace height={hp(2)} />
-          <CustomDropdown
-            dropdownPosition={'bottom'}
-            label={translate(lngKey.Services)}
-            data={service}
-            values={s.values.services}
-            onSelect={(value) => s.setFieldValue('services', value)}
-            placeholder={translate(lngKey.Selectyourservice)}
-            leftIcon={images.person}
-            multiSelector
-          />
+          {s.values.role === 'caregiver' && <>
+            <BlankSpace height={hp(2)} />
+            <CustomDropdown
+              dropdownPosition={'bottom'}
+              label={translate(lngKey.Services)}
+              data={service}
+              values={s.values.services}
+              onSelect={(value) => s.setFieldValue('services', value)}
+              placeholder={translate(lngKey.Selectyourservice)}
+              leftIcon={images.person}
+              multiSelector
+            />
+
+          </>}
 
           <BlankSpace height={hp(3)} />
           <Button
@@ -809,25 +829,29 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
     return (
       <>
         <View style={{ flexDirection: 'row', alignSelf: 'center' }}>
-          <TouchableOpacity
-            onPress={() => handleAppleLogin()}
-            style={{
-              borderRadius: wp(50),
-              borderWidth: wp(0.1),
-              borderColor: Colors.secondary_012,
-              height: wp(15),
-              width: wp(15),
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}>
-            <CustomImage
-              source={images.ioslogo}
-              resizeMode="contain"
-              height={wp(8)}
-              width={wp(8)}
-            />
-          </TouchableOpacity>
-          <BlankSpace width={wp(5)} />
+          {Platform.OS === 'ios' &&
+            <>
+              <TouchableOpacity
+                onPress={() => handleAppleLogin()}
+                style={{
+                  borderRadius: wp(50),
+                  borderWidth: wp(0.1),
+                  borderColor: Colors.secondary_012,
+                  height: wp(15),
+                  width: wp(15),
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}>
+                <CustomImage
+                  source={images.ioslogo}
+                  resizeMode="contain"
+                  height={wp(8)}
+                  width={wp(8)}
+                />
+              </TouchableOpacity>
+              <BlankSpace width={wp(5)} />
+            </>
+          }
           <TouchableOpacity
             style={{
               borderRadius: wp(50),

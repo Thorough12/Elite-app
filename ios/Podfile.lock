@@ -2676,6 +2676,8 @@ PODS:
     - Yoga
   - react-native-audio-session (0.0.6):
     - React-Core
+  - react-native-blob-util (0.22.2):
+    - React-Core
   - react-native-blur (4.4.1):
     - DoubleConversion
     - glog
@@ -3407,6 +3409,7 @@ DEPENDENCIES:
   - React-Mapbuffer (from `../node_modules/react-native/ReactCommon`)
   - React-microtasksnativemodule (from `../node_modules/react-native/ReactCommon/react/nativemodule/microtasks`)
   - react-native-audio-session (from `../node_modules/react-native-audio-session`)
+  - react-native-blob-util (from `../node_modules/react-native-blob-util`)
   - "react-native-blur (from `../node_modules/@react-native-community/blur`)"
   - react-native-create-thumbnail (from `../node_modules/react-native-create-thumbnail`)
   - "react-native-document-picker (from `../node_modules/@react-native-documents/picker`)"
@@ -3584,6 +3587,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/react/nativemodule/microtasks"
   react-native-audio-session:
     :path: "../node_modules/react-native-audio-session"
+  react-native-blob-util:
+    :path: "../node_modules/react-native-blob-util"
   react-native-blur:
     :path: "../node_modules/@react-native-community/blur"
   react-native-create-thumbnail:
@@ -3774,6 +3779,7 @@ SPEC CHECKSUMS:
   React-Mapbuffer: 4e75c08e9fa46f2cf19edf62dc3a660535efe7e8
   React-microtasksnativemodule: 561ec5488150ce6b021b2631c2bd0a897cec027b
   react-native-audio-session: 09b7928375f9e8a83563c634ca83f318685a6f18
+  react-native-blob-util: 55bf7c1c4c90d138e45ddfeddbec0ec91d8df8c8
   react-native-blur: aeda95624971b20d19c6c0fb291c411056e6d270
   react-native-create-thumbnail: 733160dca9a548262e1030e7fcdae90a93d203ca
   react-native-document-picker: 7608c398f720032be1db543dc3871f5ef8387028

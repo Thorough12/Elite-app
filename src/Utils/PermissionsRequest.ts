@@ -29,7 +29,8 @@ export async function getAllPermissionsForAccess(type: PermissionType): Promise<
           case "camera":
             return await getCameraPermission();
           case "storage":
-            let tempPermission = await getAccessReadMediaImagesPermission();
+            let tempPermission = true;
+            // await getAccessReadMediaImagesPermission();
             // tempPermission = await getAccessReadMediaVideoPermission();
             // tempPermission = await getAccessReadMediaAudioPermission();
             return tempPermission;

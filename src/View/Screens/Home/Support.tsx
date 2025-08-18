@@ -105,54 +105,7 @@ const Support = ({navigation}: Props): JSX.Element => {
           </TouchableOpacity>
         </View>
         <BlankSpace height={hp(2.5)} />
-        {/* <BlankSpace
-          height={wp(0.3)}
-          backgroundColor={Colors.secondary_018}
-          width={wp(90)}
-        /> */}
-        {/* <View
-          style={{
-            flexDirection: 'row',
-            paddingHorizontal: wp(5),
-            marginTop: hp(2),
-            alignItems: 'center',
-          }}>
-          <CustomImage
-            source={images.chat}
-            resizeMode="contain"
-            height={wp(8)}
-            width={wp(8)}
-          />
-          <BlankSpace width={wp(3)} />
-          <CustomText
-            text={translate(lngKey.Contactwithus)}
-            fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={textSize.small_4x}
-            color={Colors.secondary_003}
-          />
-          <TouchableOpacity
-            onPress={() => navigation.navigate(Screens.Chat)}
-            style={{
-              backgroundColor: Colors.secondary_007,
-              borderRadius: wp(50),
-              height: wp(10),
-              width: wp(10),
-              alignItems: 'center',
-              justifyContent: 'center',
-              position: 'absolute',
-              right: wp(4),
-              borderWidth: wp(0.2),
-              borderColor: Colors.default_001,
-            }}>
-            <CustomImage
-              source={images.sidearrow}
-              resizeMode="contain"
-              height={wp(4.5)}
-              width={wp(4.5)}
-            />
-          </TouchableOpacity>
-        </View>
-        <BlankSpace height={hp(2.5)} /> */}
+   
         <BlankSpace
           height={wp(0.3)}
           backgroundColor={Colors.secondary_018}

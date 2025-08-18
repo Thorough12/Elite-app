@@ -51,13 +51,18 @@ const downloadFileForIos = async (
         const { fs } = ReactNativeBlobUtil;
         const dirToSave = fs.dirs.DocumentDir;
         const filename = extractFilenameFromUrl(uri);
+        
+        if (!filename) {
+            throw new Error('Could not extract filename from URL');
+        }
+        
         const filePath = `${dirToSave}/${filename}`;
 
         const config = {
             fileCache: true,
             path: filePath,
             IOSBackgroundTask: true,
-            trusty: false, // Ignore SSL certificate issues
+            trusty: true, // Ignore SSL certificate issues
             timeout: 30000, // 30 second timeout
         };
 
@@ -67,14 +72,34 @@ const downloadFileForIos = async (
                 'User-Agent': 'ReactNativeBlobUtil',
                 'Accept': '*/*',
             });
-
+        
         // Verify the response
         if (response.info().status !== 200) {
             throw new Error(`HTTP ${response.info().status}: ${response.info().statusText || 'Request failed'}`);
         }
 
-        if (Platform.OS === 'ios') {
-            ReactNativeBlobUtil.ios.previewDocument(filePath);
+        // Check if file was actually saved
+        const fileExists = await fs.exists(filePath);
+        if (!fileExists) {
+            throw new Error('File download completed but file not found at path');
+        }
+
+        // Get file stats to verify it's not empty
+        const stat = await fs.stat(filePath);
+        if (stat.size === 0) {
+            throw new Error('Downloaded file is empty');
+        }
+
+        console.log(`File downloaded successfully. Size: ${stat.size} bytes`);
+
+        // Preview the document on iOS
+        try {
+            await ReactNativeBlobUtil.ios.previewDocument(filePath);
+            console.log('Document preview opened successfully');
+        } catch (previewError) {
+            console.error('Error opening document preview:', previewError);
+            // Still show success message even if preview fails
+            ToastMessage.TOAST_SHORT_CENTER('File Downloaded Successfully. Check Files app.');
         }
 
         ToastMessage.TOAST_SHORT_CENTER('File Downloaded Successfully.');
@@ -100,7 +125,7 @@ const downloadFile = async (
         if (!file_ext) {
             throw new Error('Invalid file URL or no extension found');
         }
-        
+
         const filename = extractFilenameFromUrl(uri);
         const filePath = `${fs.dirs.LegacyDownloadDir}/${filename}`;
         const fileExtension = file_ext[file_ext.length - 1];

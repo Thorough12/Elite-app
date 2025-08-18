@@ -13,7 +13,7 @@ type PolicyContentSkeletonProps = {
 const PolicyContentSkeleton = ({
   sectionCount = 3,
   linesPerSection = 6,
-  baseColor = '#E1E9EE',
+  baseColor = '#ffffff',
   highlightColor = '#F0E7FF',
 }: PolicyContentSkeletonProps) => {
   const { hp, wp } = useResponsive();
@@ -31,19 +31,22 @@ const PolicyContentSkeleton = ({
 
   return (
     <SkeletonPlaceholder backgroundColor={baseColor} highlightColor={highlightColor}>
-      <View style={styles.container}>
+      <SkeletonPlaceholder.Item paddingHorizontal={wp(4)} paddingBottom={hp(4)} width={'100%'}>
         {Array.from({ length: sectionCount }).map((_, sectionIndex) => (
-          <View key={`section-${sectionIndex}`} style={styles.section}>
-            <View style={[styles.heading, { width: headingWidthFor(sectionIndex) }]} />
+          <SkeletonPlaceholder.Item key={`section-${sectionIndex}`} marginBottom={hp(3)}>
+            <SkeletonPlaceholder.Item height={hp(3)} borderRadius={6} marginBottom={hp(1.5)} width={headingWidthFor(sectionIndex)} />
             {Array.from({ length: linesPerSection }).map((_, lineIndex) => (
-              <View
+              <SkeletonPlaceholder.Item
                 key={`section-${sectionIndex}-line-${lineIndex}`}
-                style={[styles.paragraphLine, { width: lineWidthFor(lineIndex) }]}
+                height={hp(1.6)}
+                borderRadius={4}
+                marginBottom={hp(1.2)}
+                width={lineWidthFor(lineIndex)}
               />
             ))}
-          </View>
+          </SkeletonPlaceholder.Item>
         ))}
-      </View>
+      </SkeletonPlaceholder.Item>
     </SkeletonPlaceholder>
   );
 };

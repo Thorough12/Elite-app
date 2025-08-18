@@ -6,6 +6,7 @@ import {
   TouchableWithoutFeedback,
   Keyboard,
   Alert,
+  ScrollView,
 } from 'react-native';
 import React, { useState } from 'react';
 import { useResponsive } from '../../../Controller/Styles/useResponsive';
@@ -97,21 +98,23 @@ const Help = () => {
   }
 
   return (
-    <Background isFullWidthEnabled={true}>
+    <Background isFullWidthEnabled={true} isFullHeightEnabled>
       <CommonHeader title={'Help'} isBack={true} />
 
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-        keyboardVerticalOffset={hp(5)}>
-        <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-          <View
-            style={{
-              flex: 1,
-              justifyContent: 'space-between',
-              paddingHorizontal: wp(5),
-              alignSelf: 'center',
-            }}>
+      <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
+        <View
+          style={{
+            flex: 1,
+            paddingHorizontal: wp(5),
+            alignSelf: 'center',
+          }}>
+          <ScrollView
+            style={{ flex: 1 }}
+            contentContainerStyle={{ flexGrow: 1, paddingBottom: hp(2) }}
+            keyboardShouldPersistTaps="handled"
+            bounces={false}
+            showsVerticalScrollIndicator={false}
+          >
             <View>
               <BlankSpace height={hp(7)} />
               <CustomText
@@ -122,25 +125,28 @@ const Help = () => {
                 style={{ textAlign: 'center' }}
               />
               <BlankSpace height={hp(3)} />
-              <InputField
-                inputTextFont={FontsVariant.FigtreeRegular}
-                inputTextSize={textSize.small_2xl}
-                variant={InputVariant.SECONDARY}
-                placeHolder={translate(lngKey.Enteryourtitlehere)}
-                keyboardType="default"
-                label={translate(lngKey.Title)}
-                multiline={true}
-                leftIcon={true}
-                value={showHelp.title} // Add value prop
-                onChangeText={txt =>
-                  setShowHelp(
-                    produce(draft => {
-                      draft.title = txt;
-                      draft.titleError = false;
-                    }),
-                  )
-                }
-              />
+              <View style={{ marginLeft: wp(2) }}>
+                <InputField
+                  width={wp(88)}
+                  inputTextFont={FontsVariant.FigtreeRegular}
+                  inputTextSize={textSize.small_2xl}
+                  variant={InputVariant.SECONDARY}
+                  placeHolder={translate(lngKey.Enteryourtitlehere)}
+                  keyboardType="default"
+                  label={translate(lngKey.Title)}
+                  multiline={true}
+                  leftIcon={true}
+                  value={showHelp.title} // Add value prop
+                  onChangeText={txt =>
+                    setShowHelp(
+                      produce(draft => {
+                        draft.title = txt;
+                        draft.titleError = false;
+                      }),
+                    )
+                  }
+                />
+              </View>
               {showHelp.titleError && <CustomText
                 text={translate(lngKey.PleaseEnterTitle)}
                 fontSize={textSize.small_4x}
@@ -148,27 +154,30 @@ const Help = () => {
                 style={{ color: Colors.secondary_055 }}
               />}
               <BlankSpace height={hp(2.5)} />
-              <InputField
-                height={hp(16)}
-                inputTextSize={textSize.small_3x}
-                variant={InputVariant.SECONDARY}
-                label={translate(lngKey.Explaintheproblem)}
-                placeHolder={translate(lngKey.Typeyourqueryhere)}
-                keyboardType="default"
-                multiline={true}
-                textAlignVertical="top"
-                style={{ paddingVertical: wp(4) }}
-                borderRadius={wp(2.5)}
-                value={showHelp.help} // Add value prop
-                onChangeText={txt =>
-                  setShowHelp(
-                    produce(draft => {
-                      draft.help = txt;
-                      draft.helpError = false;
-                    }),
-                  )
-                }
-              />
+              <View style={{ marginLeft: wp(2) }}>
+                <InputField
+                  width={wp(88)}
+                  height={hp(16)}
+                  inputTextSize={textSize.small_3x}
+                  variant={InputVariant.SECONDARY}
+                  label={translate(lngKey.Explaintheproblem)}
+                  placeHolder={translate(lngKey.Typeyourqueryhere)}
+                  keyboardType="default"
+                  multiline={true}
+                  textAlignVertical="top"
+                  style={{ paddingVertical: wp(4) }}
+                  borderRadius={wp(2.5)}
+                  value={showHelp.help} // Add value prop
+                  onChangeText={txt =>
+                    setShowHelp(
+                      produce(draft => {
+                        draft.help = txt;
+                        draft.helpError = false;
+                      }),
+                    )
+                  }
+                />
+              </View>
               {showHelp.helpError && <CustomText
                 text={translate(lngKey.PleaseExplainYourProblem)}
                 fontSize={textSize.small_4x}
@@ -176,8 +185,13 @@ const Help = () => {
                 style={{ color: Colors.secondary_055 }}
               />}
             </View>
+          </ScrollView>
 
-            {/* Footer Section */}
+          {/* Footer Section */}
+          <KeyboardAvoidingView
+            behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+            keyboardVerticalOffset={hp(5)}
+          >
             <View style={{ alignItems: 'center', paddingBottom: hp(3) }}>
               <Button
                 titleSize={getSize(SizeType.small_4x)}
@@ -205,9 +219,9 @@ const Help = () => {
                 style={{ textAlign: 'center' }}
               />
             </View>
-          </View>
-        </TouchableWithoutFeedback>
-      </KeyboardAvoidingView>
+          </KeyboardAvoidingView>
+        </View>
+      </TouchableWithoutFeedback>
     </Background>
   );
 };
