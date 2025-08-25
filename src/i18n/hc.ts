@@ -23,6 +23,7 @@ export const hc = {
     PhoneNumber: 'Nimewo telefòn',
     EnterAddress: 'Antre adrès la',
     Address: 'Adrès',
+    EmergencyRequestNotification: 'Reyon notifikasyon demann ijans',
     Location: 'Kote',
     DOB: 'Dat nesans',
     DD: 'JJ',
@@ -288,8 +289,8 @@ export const hc = {
     GeneratingCertificate: 'Ap kreye sètifika a',
     FailedToLoadCourseData: 'Echwe pou chaje done kou a',
     LoadingCourseData: 'Ap chaje done kou a',
-    PleaseEnterTitle: "Tanpri antre tit la",
-    PleaseExplainYourProblem: "Tanpri eksplike pwoblèm ou",
-    SuccessfullySubmittedHelp: "Demann sipò ou te soumèt avèk siksè!"
+    PleaseEnterTitle: 'Tanpri antre tit la',
+    PleaseExplainYourProblem: 'Tanpri eksplike pwoblèm ou',
+    SuccessfullySubmittedHelp: 'Demann sipò ou te soumèt avèk siksè!',
   },
 };

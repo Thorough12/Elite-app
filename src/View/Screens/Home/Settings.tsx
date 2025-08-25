@@ -1,18 +1,26 @@
-import { FlatList, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import React, { useEffect, useState } from 'react';
+/* eslint-disable react-native/no-inline-styles */
+import {
+  FlatList,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import React, {useEffect, useState} from 'react';
 import Background from '../../Components/Background';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../Model/Color/useColor';
-import { SizeType, useSize } from '../../../Utils/useSize';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../Model/Color/useColor';
+import {SizeType, useSize} from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
-import { BlankSpace } from '../../Components/BlankSpace';
-import { CustomImage } from '../../Components/CustomImage';
-import { images } from '../../../Utils/ImagePath';
-import { CustomText } from '../../Components/CustomText';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { textSize } from '../../../Utils/textSize';
-import { SettingsData } from '../../Components/Const';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import {BlankSpace} from '../../Components/BlankSpace';
+import {CustomImage} from '../../Components/CustomImage';
+import {images} from '../../../Utils/ImagePath';
+import {CustomText} from '../../Components/CustomText';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {textSize} from '../../../Utils/textSize';
+import {SettingsData} from '../../Components/Const';
+import {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
@@ -20,40 +28,44 @@ import {
 // import RBSheetWraper from '../../../Adapter/BottomSheet/RBSheetWraper';
 import ConfirmationSheet from '../../../Adapter/BottomSheet/RBSheetWraper';
 import RBSheetWrapper from '../../../Adapter/BottomSheet/RBSheetWraper';
-import { Button, ButtonVariant } from '../../Components/Button';
-import { useMutation } from '@tanstack/react-query';
-import { apiServices } from '../../../Adapter/Axios/axiosService';
-import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
-import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
-import { CommonActions } from '@react-navigation/native';
+import {Button, ButtonVariant} from '../../Components/Button';
+import {useMutation} from '@tanstack/react-query';
+import {apiServices} from '../../../Adapter/Axios/axiosService';
+import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import {CommonActions} from '@react-navigation/native';
 
-import { ErrorMethods } from '../../../Utils/ErrorHandler';
-import { DeviceInfoType, END_POINTS } from '../../../Utils/constants';
-import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
-import { logoutAuth, setUser } from '../../../Model/Auth/authSlice';
-import { AsyncStorageController } from '../../../Adapter/AsyncStorage/AsyncStorageController';
-import { getDeviceState, getLanguage, isCaregiver } from '../../../Utils/utilsMethods';
+import {ErrorMethods} from '../../../Utils/ErrorHandler';
+import {DeviceInfoType, END_POINTS} from '../../../Utils/constants';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {logoutAuth, setUser} from '../../../Model/Auth/authSlice';
+import {AsyncStorageController} from '../../../Adapter/AsyncStorage/AsyncStorageController';
+import {
+  getDeviceState,
+  getLanguage,
+  isCaregiver,
+} from '../../../Utils/utilsMethods';
 
 import LinearGradientWrapper from '../../../Utils/LinearGradientWrapper';
-import { ColorName } from '../../../Model/Color/ColorName';
-import { logoutDashboard } from '../../../Model/Client/dashboardSlice';
-import { logoutAppointment } from '../../../Model/Appointment/appointmentSlice';
-import { UserType } from '../../../Types/AuthTypes';
-import { errorTypes } from '../../../Types/types';
-import { useTranslate } from '../../../i18n/useTranslate';
-import { lngKey } from '../../../i18n/lngKey';
+import {ColorName} from '../../../Model/Color/ColorName';
+import {logoutDashboard} from '../../../Model/Client/dashboardSlice';
+import {logoutAppointment} from '../../../Model/Appointment/appointmentSlice';
+import {UserType} from '../../../Types/AuthTypes';
+import {errorTypes} from '../../../Types/types';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 import Slider from '@react-native-community/slider';
-import { useDebounce } from '../../../Utils/useDebouunc';
+import {useDebounce} from '../../../Utils/useDebouunc';
 // import LogoutSheet from '../../Components/LogoutSheet'; // ✅ Import the modal
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Settings>;
 
-const Settings = ({ navigation }: Props): JSX.Element => {
-  const { wp, hp } = useResponsive();
+const Settings = ({navigation}: Props): JSX.Element => {
+  const {wp, hp} = useResponsive();
   const Colors = useColor();
   const dispatch = useAppDispatch();
-  const { getSize } = useSize();
-  const { translate } = useTranslate();
+  const {getSize} = useSize();
+  const {translate} = useTranslate();
 
   //Redux
   const refreshToken = useAppSelector(state => state.AuthSlice.REF_TOKEN);
@@ -62,12 +74,10 @@ const Settings = ({ navigation }: Props): JSX.Element => {
 
   const [showLogoutModal, setShowLogoutModal] = useState<boolean>(false);
   const [selected, setSelectedItem] = useState(0);
-  const [radious, setRadious] = useState(userDetails?.radius || 1)
+  const [radious, setRadious] = useState(userDetails?.radius || 1);
   const [isLoading, setIsLoading] = useState(false);
 
-
-
-  console.log('radious', radious)
+  console.log('radious', radious);
 
   // Debounce the radius value with 500ms delay
   const debouncedRadius = useDebounce(radious, 1000);
@@ -82,21 +92,20 @@ const Settings = ({ navigation }: Props): JSX.Element => {
       const response: any = await apiServices.patchCall(
         END_POINTS.SET_RADIUS,
         {
-          radius: newRadius
+          radius: newRadius,
         },
         {},
         {
           Authorization: `Bearer ${access_token}`,
-        }
+        },
       );
 
-
-      const { data, message, sucess } = response
+      const {data, message, sucess} = response;
 
       if (sucess) {
         console.log('Radius updated successfully');
-        ToastMessage.TOAST_LONG_BOTTOM(message)
-        dispatch(setUser({ ...userDetails, radius: data?.radious }));
+        ToastMessage.TOAST_LONG_BOTTOM(message);
+        dispatch(setUser({...userDetails, radius: data?.radious}));
         // Handle success (show toast, update UI, etc.)
       }
     } catch (error) {
@@ -112,7 +121,11 @@ const Settings = ({ navigation }: Props): JSX.Element => {
   useEffect(() => {
     // Don't call API on initial render (when component mounts)
     // Only call when user actually changes the slider
-    if (userDetails?.radius && userDetails?.radius !== radious && isCaregiver(userDetails?.role)) {
+    if (
+      userDetails?.radius &&
+      userDetails?.radius !== radious &&
+      isCaregiver(userDetails?.role)
+    ) {
       updateRadiusOnServer(debouncedRadius);
     }
   }, [debouncedRadius]);
@@ -122,7 +135,6 @@ const Settings = ({ navigation }: Props): JSX.Element => {
     const roundedValue = Math.ceil(value);
     setRadious(roundedValue);
   };
-
 
   const styles = StyleSheet.create({
     mainContainer: {
@@ -154,7 +166,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
   });
 
   // ---------------invalid token comming--------------
-  const { mutate: mutateLogout, isPending: isPendingLogout } = useMutation({
+  const {mutate: mutateLogout, isPending: isPendingLogout} = useMutation({
     mutationKey: [END_POINTS.LOGOUT],
     mutationFn: async () => {
       return await apiServices.postCall(
@@ -183,7 +195,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
         navigation.dispatch(
           CommonActions.reset({
             index: 1,
-            routes: [{ name: Screens.SignIn }],
+            routes: [{name: Screens.SignIn}],
           }),
         );
       }, 200);
@@ -236,7 +248,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
             <CustomImage
               source={
                 userDetails?.profile_picture_url != ''
-                  ? { uri: userDetails?.profile_picture_url }
+                  ? {uri: userDetails?.profile_picture_url}
                   : images.emptyProfile
               }
               resizeMode="cover"
@@ -255,7 +267,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.medium_1x}
               color={Colors.secondary_001}
-              style={{ maxWidth: '100%' }}
+              style={{maxWidth: '100%'}}
             />
             <View
               style={{
@@ -281,8 +293,6 @@ const Settings = ({ navigation }: Props): JSX.Element => {
     );
   };
 
-
-
   const renderEmergencyNotificationRadious = () => {
     return (
       <View
@@ -296,47 +306,72 @@ const Settings = ({ navigation }: Props): JSX.Element => {
             padding: 15,
             // paddingHorizontal:20
           },
-        ]}
-      >
+        ]}>
         <CustomText
-          text={'Emergency Request Notification Radious'}
+          text={translate(lngKey.EmergencyRequestNotification)}
           fontFamily={FontsVariant.FigtreeSemiBold}
           fontSize={textSize.small_3x}
           color={Colors.secondary_006}
-          style={{ paddingHorizontal: 10 }}
+          style={{paddingHorizontal: 10}}
         />
         <BlankSpace height={hp(2)} />
         <Slider
           value={radious}
-          style={{ height: hp(2), width: '100%', }}
+          style={{height: hp(2), width: '100%'}}
           minimumValue={1}
           maximumValue={15}
           minimumTrackTintColor={Colors.default_001}
           maximumTrackTintColor="gray"
-          thumbTintColor='white'
-          onValueChange={(targetedAudience: any) => handleSliderChange(targetedAudience)}
-
+          thumbTintColor="white"
+          onValueChange={(targetedAudience: any) =>
+            handleSliderChange(targetedAudience)
+          }
         />
         <BlankSpace height={hp(1)} />
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: wp(2) }}>
-          <Text style={{ color: Colors.secondary_002, fontSize: textSize.small_4x, fontFamily: FontsVariant.FigtreeRegular }}>1</Text>
-          <Text style={{ color: Colors.secondary_002, fontSize: textSize.small_4x, fontFamily: FontsVariant.FigtreeRegular }}>{radious}</Text>
-          <Text style={{ color: Colors.secondary_002, fontSize: textSize.small_4x, fontFamily: FontsVariant.FigtreeRegular }}>15</Text>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            paddingHorizontal: wp(2),
+          }}>
+          <Text
+            style={{
+              color: Colors.secondary_002,
+              fontSize: textSize.small_4x,
+              fontFamily: FontsVariant.FigtreeRegular,
+            }}>
+            1
+          </Text>
+          <Text
+            style={{
+              color: Colors.secondary_002,
+              fontSize: textSize.small_4x,
+              fontFamily: FontsVariant.FigtreeRegular,
+            }}>
+            {radious}
+          </Text>
+          <Text
+            style={{
+              color: Colors.secondary_002,
+              fontSize: textSize.small_4x,
+              fontFamily: FontsVariant.FigtreeRegular,
+            }}>
+            15
+          </Text>
         </View>
-
       </View>
     );
   };
 
   const renderTabs = () => {
     return (
-      <View style={{ alignSelf: 'center', flex: 1, }}>
+      <View style={{alignSelf: 'center', flex: 1}}>
         <FlatList
           showsVerticalScrollIndicator={false}
           data={SettingsData}
           numColumns={2}
           keyExtractor={(item, index) => index.toString()}
-          renderItem={({ item }) => (
+          renderItem={({item}) => (
             <TouchableOpacity
               style={[
                 styles.mainContainer,
@@ -364,11 +399,11 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                   }
                 }, 200);
               }}>
-              <View style={{ flex: 1 }}>
+              <View style={{flex: 1}}>
                 <View
                   style={[
                     styles.iconCircle,
-                    { marginTop: wp(4), marginLeft: wp(4) },
+                    {marginTop: wp(4), marginLeft: wp(4)},
                   ]}>
                   <View
                     style={{
@@ -441,12 +476,12 @@ const Settings = ({ navigation }: Props): JSX.Element => {
       {renderHeader()}
       <BlankSpace height={hp(2)} />
       {renderProfileBar()}
-      {isCaregiver(userDetails?.role) &&
+      {isCaregiver(userDetails?.role) && (
         <>
           <BlankSpace height={hp(1.5)} />
-         { renderEmergencyNotificationRadious()}
+          {renderEmergencyNotificationRadious()}
         </>
-      }
+      )}
       <BlankSpace height={hp(1.5)} />
       {renderTabs()}
 
@@ -512,7 +547,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
             fontSize={textSize.medium_3x}
             color={'black'}
             fontFamily={FontsVariant.FigtreeSemiBold}
-            style={{ marginTop: hp(2), textAlign: 'center' }}
+            style={{marginTop: hp(2), textAlign: 'center'}}
           />
           <BlankSpace height={hp(1)} />
           <CustomText
@@ -520,7 +555,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
             fontSize={textSize.small_3x}
             color={Colors.secondary_004}
             fontFamily={FontsVariant.FigtreeRegular}
-            style={{ textAlign: 'center' }}
+            style={{textAlign: 'center'}}
           />
 
           <View

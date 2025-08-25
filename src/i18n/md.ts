@@ -21,6 +21,7 @@ export const md = {
     PhoneNumber: '电话号码',
     EnterAddress: '请输入地址',
     Address: '地址',
+    EmergencyRequestNotification: '紧急请求通知半径',
     Location: '位置',
     DOB: '出生日期',
     DD: '日',
@@ -282,8 +283,8 @@ export const md = {
     GeneratingCertificate: '正在生成证书',
     FailedToLoadCourseData: '无法加载课程数据',
     LoadingCourseData: '正在加载课程数据',
-    PleaseEnterTitle: "请输入标题",
-    PleaseExplainYourProblem: "请说明您的问题",
-    SuccessfullySubmittedHelp: "您的支持请求已成功提交！"
+    PleaseEnterTitle: '请输入标题',
+    PleaseExplainYourProblem: '请说明您的问题',
+    SuccessfullySubmittedHelp: '您的支持请求已成功提交！',
   },
 };

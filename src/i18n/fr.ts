@@ -22,6 +22,7 @@ export const fr = {
     PhoneNumber: 'Numéro de téléphone',
     EnterAddress: 'Entrez l’adresse',
     Address: 'Adresse',
+    EmergencyRequestNotification: 'Rayon de notification de demande d’urgence',
     Location: 'Emplacement',
     DOB: 'Date de naissance',
     DD: 'JJ',
@@ -292,8 +293,9 @@ export const fr = {
     GeneratingCertificate: 'Génération du certificat',
     FailedToLoadCourseData: 'Échec du chargement des données du cours',
     LoadingCourseData: 'Chargement des données du cours',
-    PleaseEnterTitle: "Veuillez entrer un titre",
-    PleaseExplainYourProblem: "Veuillez expliquer votre problème",
-    SuccessfullySubmittedHelp: "Votre demande d'assistance a été soumise avec succès !"
+    PleaseEnterTitle: 'Veuillez entrer un titre',
+    PleaseExplainYourProblem: 'Veuillez expliquer votre problème',
+    SuccessfullySubmittedHelp:
+      "Votre demande d'assistance a été soumise avec succès !",
   },
 };

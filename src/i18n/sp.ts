@@ -24,6 +24,8 @@ export const sp = {
     Address: 'Dirección',
     Location: 'Ubicación',
     DOB: 'Fecha de nacimiento',
+    EmergencyRequestNotification:
+      'Radio de notificación de solicitud de emergencia',
     DD: 'DD',
     MM: 'MM',
     YYYY: 'AAAA',
@@ -290,8 +292,9 @@ export const sp = {
     GeneratingCertificate: 'Generando certificado',
     FailedToLoadCourseData: 'No se pudieron cargar los datos del curso',
     LoadingCourseData: 'Cargando datos del curso',
-    PleaseEnterTitle: "Por favor ingrese un título",
-    PleaseExplainYourProblem: "Por favor explique su problema",
-    SuccessfullySubmittedHelp: "¡Su solicitud de soporte se ha enviado con éxito!"
+    PleaseEnterTitle: 'Por favor ingrese un título',
+    PleaseExplainYourProblem: 'Por favor explique su problema',
+    SuccessfullySubmittedHelp:
+      '¡Su solicitud de soporte se ha enviado con éxito!',
   },
 };

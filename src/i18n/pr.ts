@@ -18,6 +18,8 @@ export const pr = {
     Pleasesign: 'Por favor, crie sua conta para entrar.',
     Enterpassword: 'Digite a senha',
     Password: 'Senha',
+    EmergencyRequestNotification:
+      'Raio de notificação de solicitação de emergência',
     Enterphone: 'Digite o telefone',
     PhoneNumber: 'Telefone',
     EnterAddress: 'Digite o endereço',
@@ -290,8 +292,9 @@ export const pr = {
     GeneratingCertificate: 'Gerando certificado',
     FailedToLoadCourseData: 'Falha ao carregar os dados do curso',
     LoadingCourseData: 'Carregando dados do curso',
-    PleaseEnterTitle: "Por favor, insira o título",
-    PleaseExplainYourProblem: "Por favor, explique o seu problema",
-    SuccessfullySubmittedHelp: "Sua solicitação de suporte foi enviada com sucesso!"
+    PleaseEnterTitle: 'Por favor, insira o título',
+    PleaseExplainYourProblem: 'Por favor, explique o seu problema',
+    SuccessfullySubmittedHelp:
+      'Sua solicitação de suporte foi enviada com sucesso!',
   },
 };

@@ -23,6 +23,8 @@ export const gr = {
     PhoneNumber: 'Telefonnummer',
     EnterAddress: 'Adresse eingeben',
     Address: 'Adresse',
+    EmergencyRequestNotification:
+      'Radius der Benachrichtigung über Notfallanfrage',
     Location: 'Standort',
     DOB: 'Geburtsdatum',
     DD: 'TT',
@@ -292,8 +294,9 @@ export const gr = {
     GeneratingCertificate: 'Zertifikat wird erstellt',
     FailedToLoadCourseData: 'Kursdaten konnten nicht geladen werden',
     LoadingCourseData: 'Kursdaten werden geladen',
-    PleaseEnterTitle: "Bitte geben Sie einen Titel ein",
-    PleaseExplainYourProblem: "Bitte erklären Sie Ihr Problem",
-    SuccessfullySubmittedHelp: "Ihre Supportanfrage wurde erfolgreich eingereicht!"
+    PleaseEnterTitle: 'Bitte geben Sie einen Titel ein',
+    PleaseExplainYourProblem: 'Bitte erklären Sie Ihr Problem',
+    SuccessfullySubmittedHelp:
+      'Ihre Supportanfrage wurde erfolgreich eingereicht!',
   },
 };

@@ -83,7 +83,7 @@ export const SettingsData = [
     id: 2,
     icon: images.passlock,
     sidearrow: images.sidearrow,
-    title: 'Change\nPassword',
+    title: 'ChangePassword1',
   },
   {
     id: 3,

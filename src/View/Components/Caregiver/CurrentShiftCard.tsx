@@ -12,25 +12,38 @@ import {SizeType, useSize} from '../../../Utils/useSize';
 import {textSize} from '../../../Utils/textSize';
 import {FontsVariant} from '../../../Utils/fontsVariant';
 import {Button, ButtonVariant} from '../Button';
-import { Schedule } from '../../../Types/AppointmentSchedule';
-import { images } from '../../../Utils/ImagePath';
-import { formatDate, formatToAmPm } from '../../../Utils/utilsMethods';
+import {Schedule} from '../../../Types/AppointmentSchedule';
+import {images} from '../../../Utils/ImagePath';
+import {formatDate, formatToAmPm} from '../../../Utils/utilsMethods';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
-const CurrentShiftCard = ({item,onPress,mainContainerStyle}:{item: Schedule,onPress:()=>void,mainContainerStyle?:ViewStyle}) => {
+const CurrentShiftCard = ({
+  item,
+  onPress,
+  mainContainerStyle,
+}: {
+  item: Schedule;
+  onPress: () => void;
+  mainContainerStyle?: ViewStyle;
+}) => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
   const {getSize} = useSize();
+  const {translate} = useTranslate();
 
   return (
     <LinearGradient
       colors={[Colors.secondary_031, Colors.secondary_032]}
-      style={[styles.cardContainer,mainContainerStyle]}>
+      style={[styles.cardContainer, mainContainerStyle]}>
       <View style={styles.profileRow}>
         <CustomImage
-           source={ item?.client_photo != ''
-            ? { uri: item?.client_photo }
-            : images.emptyProfile}
+          source={
+            item?.client_photo != ''
+              ? {uri: item?.client_photo}
+              : images.emptyProfile
+          }
           height={wp(13.3)}
           width={wp(13.3)}
           resizeMode="cover"
@@ -65,7 +78,7 @@ const CurrentShiftCard = ({item,onPress,mainContainerStyle}:{item: Schedule,onPr
       <View style={styles.dateTimeContainer}>
         <View style={{flex: 1}}>
           <CustomText
-            text="Start Treatment"
+            text={translate(lngKey.StartTreatment)}
             fontSize={textSize.small_2x}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_001}
@@ -97,11 +110,11 @@ const CurrentShiftCard = ({item,onPress,mainContainerStyle}:{item: Schedule,onPr
             // marginTop: hp(2.5),
             // backgroundColor:'red'
           }}>
-          <View style={{backgroundColor: 'white', height: 1, width: 15,}} />
+          <View style={{backgroundColor: 'white', height: 1, width: 15}} />
         </View>
         <View style={{flex: 1}}>
           <CustomText
-            text="End Treatment"
+            text={translate(lngKey.EndTreatment)}
             fontSize={textSize.small_2x}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_001}
@@ -116,7 +129,7 @@ const CurrentShiftCard = ({item,onPress,mainContainerStyle}:{item: Schedule,onPr
             />
             <BlankSpace width={wp(2)} />
             <CustomText
-                text={formatDate(item?.end_date)}
+              text={formatDate(item?.end_date)}
               fontSize={textSize.small_4x}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_001}
@@ -131,7 +144,7 @@ const CurrentShiftCard = ({item,onPress,mainContainerStyle}:{item: Schedule,onPr
         titleSize={getSize(SizeType.small_4x)}
         height={hp(4.8)}
         width={'100%'}
-        title="View Details"
+        title={translate(lngKey.ViewDetails)}
         variant={ButtonVariant.whiteBackground}
         onPress={onPress}
       />
@@ -149,7 +162,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       // width: '100%',
       borderRadius: 25,
       padding: 18,
-      width:wp(85),
+      width: wp(85),
     },
 
     profileRow: {
@@ -171,7 +184,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       borderRadius: 12,
       flexDirection: 'row',
       padding: 10,
-      flex:1
+      flex: 1,
     },
     dateRow: {
       // flex: 1,

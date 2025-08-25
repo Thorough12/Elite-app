@@ -120,6 +120,7 @@ export const cn = {
     Gender: '性別',
     About: '關於',
     Language: '語言',
+    EmergencyRequestNotification: '緊急請求通知半徑',
     CertificationsQualifications: '證書與資格',
     Chat: '聊天',
     Caregiverlisting: '照顧者清單',
@@ -282,8 +283,8 @@ export const cn = {
     GeneratingCertificate: '正在生成證書',
     FailedToLoadCourseData: '無法載入課程資料',
     LoadingCourseData: '正在載入課程資料',
-    PleaseEnterTitle: "請輸入標題",
-    PleaseExplainYourProblem: "請解釋您的問題",
-    SuccessfullySubmittedHelp: "您的支援請求已成功提交！"
+    PleaseEnterTitle: '請輸入標題',
+    PleaseExplainYourProblem: '請解釋您的問題',
+    SuccessfullySubmittedHelp: '您的支援請求已成功提交！',
   },
 };

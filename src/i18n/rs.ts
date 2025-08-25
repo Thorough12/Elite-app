@@ -19,6 +19,7 @@ export const rs = {
     Pleasesign: 'Пожалуйста, зарегистрируйте аккаунт, чтобы войти.',
     Enterpassword: 'Введите пароль',
     Password: 'Пароль',
+    EmergencyRequestNotification: 'Радиус уведомления о чрезвычайном запросе',
     Enterphone: 'Введите номер телефона',
     PhoneNumber: 'Номер телефона',
     EnterAddress: 'Введите адрес',
@@ -289,8 +290,9 @@ export const rs = {
     GeneratingCertificate: 'Создание сертификата',
     FailedToLoadCourseData: 'Не удалось загрузить данные курса',
     LoadingCourseData: 'Загрузка данных курса',
-    PleaseEnterTitle: "Пожалуйста, введите заголовок",
-    PleaseExplainYourProblem: "Пожалуйста, объясните вашу проблему",
-    SuccessfullySubmittedHelp: "Ваш запрос в службу поддержки успешно отправлен!"
+    PleaseEnterTitle: 'Пожалуйста, введите заголовок',
+    PleaseExplainYourProblem: 'Пожалуйста, объясните вашу проблему',
+    SuccessfullySubmittedHelp:
+      'Ваш запрос в службу поддержки успешно отправлен!',
   },
 };

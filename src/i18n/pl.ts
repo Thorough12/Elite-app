@@ -22,6 +22,7 @@ export const pl = {
     PhoneNumber: 'Numer telefonu',
     EnterAddress: 'Wpisz adres',
     Address: 'Adres',
+    EmergencyRequestNotification: 'Promień powiadomienia o żądaniu awaryjnym',
     Location: 'Lokalizacja',
     DOB: 'Data urodzenia',
     DD: 'DD',
@@ -290,8 +291,9 @@ export const pl = {
     GeneratingCertificate: 'Generowanie certyfikatu',
     FailedToLoadCourseData: 'Nie udało się załadować danych kursu',
     LoadingCourseData: 'Ładowanie danych kursu',
-    PleaseEnterTitle: "Proszę wprowadzić tytuł",
-    PleaseExplainYourProblem: "Proszę wyjaśnić swój problem",
-    SuccessfullySubmittedHelp: "Twoje zgłoszenie do pomocy technicznej zostało pomyślnie wysłane!"
+    PleaseEnterTitle: 'Proszę wprowadzić tytuł',
+    PleaseExplainYourProblem: 'Proszę wyjaśnić swój problem',
+    SuccessfullySubmittedHelp:
+      'Twoje zgłoszenie do pomocy technicznej zostało pomyślnie wysłane!',
   },
 };

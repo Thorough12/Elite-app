@@ -23,6 +23,8 @@ export const tg = {
     PhoneNumber: 'Numero ng telepono',
     EnterAddress: 'Ilagay ang address',
     Address: 'Address',
+    EmergencyRequestNotification:
+      'Saklaw ng abiso ng kahilingan sa emerhensiya',
     Location: 'Lokasyon',
     DOB: 'Petsa ng Kapanganakan',
     DD: 'DD',
@@ -295,8 +297,9 @@ export const tg = {
     GeneratingCertificate: 'Gumagawa ng sertipiko',
     FailedToLoadCourseData: 'Nabigong i-load ang data ng kurso',
     LoadingCourseData: 'Naglo-load ng data ng kurso',
-    PleaseEnterTitle: "Pakilagay ang pamagat",
-    PleaseExplainYourProblem: "Pakipaliwanag ang iyong problema",
-    SuccessfullySubmittedHelp: "Matagumpay na naisumite ang iyong kahilingan sa suporta!"
+    PleaseEnterTitle: 'Pakilagay ang pamagat',
+    PleaseExplainYourProblem: 'Pakipaliwanag ang iyong problema',
+    SuccessfullySubmittedHelp:
+      'Matagumpay na naisumite ang iyong kahilingan sa suporta!',
   },
 };
