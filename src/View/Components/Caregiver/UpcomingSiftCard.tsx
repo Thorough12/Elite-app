@@ -1,48 +1,73 @@
-import { View, StyleSheet, TouchableOpacity, StyleProp, ViewStyle } from 'react-native';
+import {
+  View,
+  StyleSheet,
+  TouchableOpacity,
+  StyleProp,
+  ViewStyle,
+} from 'react-native';
 import React from 'react';
 
-import { ColorObject } from '../../../Model/Color/ColorName';
-import { CustomImage } from '../CustomImage';
-import { BlankSpace } from '../BlankSpace';
-import { CustomText } from '../CustomText';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../Model/Color/useColor';
-import { SizeType, useSize } from '../../../Utils/useSize';
-import { textSize } from '../../../Utils/textSize';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { Button, ButtonVariant } from '../Button';
-import { useNavigation } from '@react-navigation/native';
-import { NavigationProp } from '../../../Types/CommonTypes';
-import { Screens } from '../../../Adapter/Navigation/screenTypes';
-import { Schedule } from '../../../Types/AppointmentSchedule';
-import { convertToScheduleDaysMap, formatDate, formatToAmPm } from '../../../Utils/utilsMethods';
-import { RescheduleRequest } from '../../../Types/Schedule';
-import { images } from '../../../Utils/ImagePath';
+import {ColorObject} from '../../../Model/Color/ColorName';
+import {CustomImage} from '../CustomImage';
+import {BlankSpace} from '../BlankSpace';
+import {CustomText} from '../CustomText';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../Model/Color/useColor';
+import {SizeType, useSize} from '../../../Utils/useSize';
+import {textSize} from '../../../Utils/textSize';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {Button, ButtonVariant} from '../Button';
+import {useNavigation} from '@react-navigation/native';
+import {NavigationProp} from '../../../Types/CommonTypes';
+import {Screens} from '../../../Adapter/Navigation/screenTypes';
+import {Schedule} from '../../../Types/AppointmentSchedule';
+import {
+  convertToScheduleDaysMap,
+  formatDate,
+  formatToAmPm,
+} from '../../../Utils/utilsMethods';
+import {RescheduleRequest} from '../../../Types/Schedule';
+import {images} from '../../../Utils/ImagePath';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
 
 const UpcomingSiftCard = ({
-  cardWidth, item, mainContainerStyle, setShowCancelModal, onPress }:
-  {
-    cardWidth: number, item: Schedule,
-    mainContainerStyle?: StyleProp<ViewStyle>,
-    setShowCancelModal?: (val: { status: boolean, body: RescheduleRequest, schedule_id: string }) => void, onPress?: () => void
-  }) => {
-  const { wp, hp } = useResponsive();
+  cardWidth,
+  item,
+  mainContainerStyle,
+  setShowCancelModal,
+  onPress,
+}: {
+  cardWidth: number;
+  item: Schedule;
+  mainContainerStyle?: StyleProp<ViewStyle>;
+  setShowCancelModal?: (val: {
+    status: boolean;
+    body: RescheduleRequest;
+    schedule_id: string;
+  }) => void;
+  onPress?: () => void;
+}) => {
+  const {wp, hp} = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
-  const { getSize } = useSize();
+  const {translate} = useTranslate();
+  const {getSize} = useSize();
   const navigation = useNavigation<NavigationProp>();
   return (
     <TouchableOpacity
       activeOpacity={0.8}
       // onPress={() => { navigation.navigate(Screens.PatientDetails) }}
       onPress={() => onPress?.()}
-      style={[styles.cardContainer, { width: cardWidth }, mainContainerStyle]}>
+      style={[styles.cardContainer, {width: cardWidth}, mainContainerStyle]}>
       <View style={styles.profileSection}>
         <View style={styles.profileRow}>
           <CustomImage
-            source={item?.client_photo != '' && item?.client_photo != null
-              ? { uri: item?.client_photo }
-              : images.emptyProfile}
+            source={
+              item?.client_photo != '' && item?.client_photo != null
+                ? {uri: item?.client_photo}
+                : images.emptyProfile
+            }
             height={wp(13.3)}
             width={wp(13.3)}
             resizeMode="cover"
@@ -58,7 +83,7 @@ const UpcomingSiftCard = ({
         </View>
       </View>
 
-      {item?.schedule_days?.length > 0 ?
+      {item?.schedule_days?.length > 0 ? (
         <View style={styles.dateTimeContainer}>
           <View style={styles.dateRow}>
             <CustomImage
@@ -91,16 +116,18 @@ const UpcomingSiftCard = ({
               color={Colors.secondary_004}
             />
           </View>
-        </View> :
-        <View style={[styles.dateTimeContainer, { justifyContent: 'center' }]}>
+        </View>
+      ) : (
+        <View style={[styles.dateTimeContainer, {justifyContent: 'center'}]}>
           <CustomText
-            text="No schedule available"
+            text={translate(lngKey.Noscheduleavailable)}
             fontSize={textSize.small_3x}
             fontFamily={FontsVariant.FigtreeRegular}
             color={Colors.secondary_004}
-            style={{ alignSelf: 'center', }}
+            style={{alignSelf: 'center'}}
           />
-        </View>}
+        </View>
+      )}
 
       <View style={styles.locationRow}>
         <CustomImage
@@ -117,7 +144,7 @@ const UpcomingSiftCard = ({
           color={Colors.secondary_004}
           numberOfLines={1}
           ellipsizeMode="tail"
-          style={{ width: '90%' }}
+          style={{width: '90%'}}
         />
       </View>
 
@@ -130,17 +157,21 @@ const UpcomingSiftCard = ({
           titleSize={getSize(SizeType.small_4x)}
           height={hp(4.8)}
           width={'95%'}
-          title="Cancel"
+          title={translate(lngKey.Cancel)}
           isButtonDisabled={false}
           variant={ButtonVariant.defaultBackground}
-          onPress={() => setShowCancelModal?.({
-            status: true, body: {
-              start_date: item?.schedule_days[0]?.date,
-              end_date: item?.schedule_days[0]?.date,
-              schedule_days: convertToScheduleDaysMap(item?.schedule_days),
-              schedule_status: 'Reject',
-            }, schedule_id: item?.id
-          })}
+          onPress={() =>
+            setShowCancelModal?.({
+              status: true,
+              body: {
+                start_date: item?.schedule_days[0]?.date,
+                end_date: item?.schedule_days[0]?.date,
+                schedule_days: convertToScheduleDaysMap(item?.schedule_days),
+                schedule_status: 'Reject',
+              },
+              schedule_id: item?.id,
+            })
+          }
         />
       </View>
     </TouchableOpacity>

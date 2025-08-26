@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
 import { View, FlatList, TouchableOpacity, ActivityIndicator, Linking, Alert, Platform } from 'react-native';
 import VideoPlayer from '../../../Components/Caregiver/VideoPlayer';
@@ -370,7 +371,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
           onPress={stableFetchCourseDetails}
         >
           <CustomText
-            text="Retry"
+            text={translate(lngKey.Retry)}
             fontSize={textSize.small_4x}
             fontFamily={FontsVariant.FigtreeMedium}
             color="white"
@@ -444,14 +445,14 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
               />
               <BlankSpace height={hp(1)} />
               <CustomText
-                text="Video not available"
+                text={translate(lngKey.VideoNotAvailable)}
                 fontSize={textSize.small_4x}
                 fontFamily={FontsVariant.FigtreeMedium}
                 color="rgba(255, 255, 255, 0.7)"
                 style={{ textAlign: 'center' }}
               />
               <CustomText
-                text="Please select another video"
+                text={translate(lngKey.PleaseSelectAnotherVideo)}
                 fontSize={textSize.small_3x}
                 fontFamily={FontsVariant.FigtreeRegular}
                 color="rgba(255, 255, 255, 0.5)"

@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 import React from 'react';
 import {Pressable, View} from 'react-native';
 import {useResponsive} from '../../Controller/Styles/useResponsive';
@@ -14,7 +15,7 @@ import {UserType} from '../../Types/AuthTypes';
 import {useAppSelector} from '../../Adapter/Redux/Store/useAppSelector';
 import {isCaregiver} from '../../Utils/utilsMethods';
 import {useTranslate} from '../../i18n/useTranslate';
-import { lngKey } from '../../i18n/lngKey';
+import {lngKey} from '../../i18n/lngKey';
 
 type OngoingCompProps = {
   item: any;
@@ -127,13 +128,13 @@ export const OngoingComp: React.FC<OngoingCompProps> = ({
             alignItems: 'center',
           }}>
           <CustomText
-            text={`Start: ${item?.start_date}`}
+            text={`${translate('Start')}: ${item?.start_date}`}
             fontFamily={FontsVariant.FigtreeSemiBold}
             fontSize={textSize.small_2x}
             color={Colors.secondary_001}
           />
           <CustomText
-            text={`End: ${item?.end_date}`}
+            text={`${translate('End')}: ${item?.end_date}`}
             fontFamily={FontsVariant.FigtreeSemiBold}
             fontSize={textSize.small_2x}
             color={Colors.secondary_001}
@@ -179,32 +180,34 @@ export const OngoingComp: React.FC<OngoingCompProps> = ({
           />
         </View>
       </View>
-      {preSelectedTab && <View
-        style={{
-          marginTop: hp(2),
-          paddingHorizontal: wp(3),
-          flexDirection: 'row',
-          justifyContent: isLocation ? 'center' : 'space-between',
-        }}>
-        <Button
-          titleSize={getSize(SizeType.small_4x)}
-          height={hp(6)}
-          width={wp(isLocation ? 85 : 40)}
-          title={translate(lngKey.Cancel)}
-          onPress={() => onCancel && onCancel()}
-          variant={ButtonVariant.grayBackground}
-        />
-        {!isLocation && (
+      {preSelectedTab && (
+        <View
+          style={{
+            marginTop: hp(2),
+            paddingHorizontal: wp(3),
+            flexDirection: 'row',
+            justifyContent: isLocation ? 'center' : 'space-between',
+          }}>
           <Button
             titleSize={getSize(SizeType.small_4x)}
             height={hp(6)}
-            width={wp(40)}
-            title={translate(lngKey.Reschedule)}
-            onPress={() => onReschedule && onReschedule()}
-            variant={ButtonVariant.Transparent}
+            width={wp(isLocation ? 85 : 40)}
+            title={translate(lngKey.Cancel)}
+            onPress={() => onCancel && onCancel()}
+            variant={ButtonVariant.grayBackground}
           />
-        )}
-      </View>}
+          {!isLocation && (
+            <Button
+              titleSize={getSize(SizeType.small_4x)}
+              height={hp(6)}
+              width={wp(40)}
+              title={translate(lngKey.Reschedule)}
+              onPress={() => onReschedule && onReschedule()}
+              variant={ButtonVariant.Transparent}
+            />
+          )}
+        </View>
+      )}
     </View>
   );
 };

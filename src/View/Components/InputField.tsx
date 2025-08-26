@@ -1,10 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, {
-  forwardRef,
-  useEffect,
-  useState,
-  Ref,
-} from 'react';
+import React, {forwardRef, useEffect, useState, Ref} from 'react';
 import {
   Image,
   ImageSourcePropType,
@@ -50,182 +45,191 @@ type InputProp = TextInputProps & {
   isEnableError?: boolean;
   error?: string;
   showPasswordEye?: boolean;
-  borderRadius?:number;
-  paddingVertical?:number
+  borderRadius?: number;
+  paddingVertical?: number;
 };
 
-export const InputField = forwardRef<TextInput, InputProp>(({
-  leftIcon,
-  rightIcon,
-  width,
-  height,
-  value,
-  variant,
-  onChangeText,
-  secureTextEntry = false,
-  placeHolder,
-  keyboardType,
-  inputTextFont,
-  editable = true,
-  maxLength,
-  onFocus,
-  onBlur,
-  style,
-  multiline = false,
-  numberOfLines,
-  borderRadius,
-  textAlignVertical,
-  showPasswordEye ,
-  paddingVertical,
-  onEndEditing,
-  passMargin,
-  chooseLocation,
-  label,
-  isRequired,
-  isInfo,
-  leftImage,
-  error,
-  isEnableError,
-  inputTextSize,
-  ...rest
-}, ref) => {
-  const Colors = useColor();
-  const {wp, hp} = useResponsive();
-  const {t} = useTranslation();
+export const InputField = forwardRef<TextInput, InputProp>(
+  (
+    {
+      leftIcon,
+      rightIcon,
+      width,
+      height,
+      value,
+      variant,
+      onChangeText,
+      secureTextEntry = false,
+      placeHolder,
+      keyboardType,
+      inputTextFont,
+      editable = true,
+      maxLength,
+      onFocus,
+      onBlur,
+      style,
+      multiline = false,
+      numberOfLines,
+      borderRadius,
+      textAlignVertical,
+      showPasswordEye,
+      paddingVertical,
+      onEndEditing,
+      passMargin,
+      chooseLocation,
+      label,
+      isRequired,
+      isInfo,
+      leftImage,
+      error,
+      isEnableError,
+      inputTextSize,
+      ...rest
+    },
+    ref,
+  ) => {
+    const Colors = useColor();
+    const {wp, hp} = useResponsive();
+    const {t} = useTranslation();
 
-  const [isSecureTextEntryEnable, setIsSecureTextEntryEnable] =
-    useState<boolean>( secureTextEntry || false);
+    const [isSecureTextEntryEnable, setIsSecureTextEntryEnable] =
+      useState<boolean>(secureTextEntry || false);
 
-  useEffect(() => {
-    setIsSecureTextEntryEnable(secureTextEntry ?? false);
-  }, [secureTextEntry]);
+    useEffect(() => {
+      setIsSecureTextEntryEnable(secureTextEntry ?? false);
+    }, [secureTextEntry]);
 
-  const {backgroundColor, placeholderTextColor} = getInputVariantProperty(
-    variant,
-    Colors,
-  );
+    const {backgroundColor, placeholderTextColor} = getInputVariantProperty(
+      variant,
+      Colors,
+    );
 
-  return (
-    <>
-      {label && (
-        <View style={{flexDirection: 'row', alignItems: 'center'}}>
-          <CustomText
-            text={label}
-            fontSize={textSize.small_3xl}
-            fontFamily={FontsVariant.FigtreeSemiBold}
-            color={Colors.secondary_003}
-          />
-        </View>
-      )}
-      <BlankSpace height={hp(1)} />
-      <View style={{paddingHorizontal: 5}}>
-        <View
-          style={[
-            inputStyles.inputsContainer,
-            {
-              backgroundColor: backgroundColor,
-              paddingHorizontal: wp(5),
-              borderWidth: wp(0.2),
-              borderColor: isEnableError ? Colors.secondary_055 : Colors.secondary_005,
-              // paddingVertical: wp(5),
-              borderRadius: borderRadius ?? wp(14.5),
-              width: width ? width : wp(90),
-              minHeight: height ? height : hp(6.5),
-              right: wp(2),
-              justifyContent: 'space-between',
-            },
-          ]}>
-          <View
-            style={{
-              flexDirection: 'row',
-              // height: height ? height : hp(6.5),
-              alignItems: 'center',
-              // backgroundColor:'red'
-            }}>
-            {leftIcon && leftImage && (
-              <Image
-                source={leftImage}
-                style={{
-                  width: wp(5),
-                  height: wp(5),
-                  resizeMode: 'contain',
-                }}
-              />
-            )}
-
-            <TextInput
-              ref={ref}
-              style={[
-                {
-                  color: editable ? Colors.secondary_003 : Colors.secondary_002,
-                  // height: height ? height : hp(6.5),
-                  fontSize: textSize.small_4x,
-                  elevation: 9999,
-                  width: showPasswordEye
-                    ? wp(65)
-                    : chooseLocation
-                    ? wp(70)
-                    : rightIcon
-                    ? wp(65)
-                    : wp(75),
-                  fontFamily: inputTextFont ?? FontsVariant.FigtreeRegular,
-                  paddingVertical: paddingVertical ?? hp(0),
-                  marginVertical: wp(5),
-                  marginLeft: leftIcon ? wp(2) : 0,
-                  textAlignVertical: 'center',
-                },
-                style,
-              ]}
-              placeholder={t(placeHolder)}
-              autoCapitalize="none"
-              placeholderTextColor={placeholderTextColor}
-              value={value}
-              keyboardType={keyboardType}
-              secureTextEntry={isSecureTextEntryEnable}
-              onFocus={onFocus}
-              onBlur={onBlur}
-              editable={editable ?? true}
-              maxLength={maxLength}
-              multiline={multiline}
-              numberOfLines={numberOfLines}
-              textAlignVertical={textAlignVertical}
-              onEndEditing={onEndEditing}
-              onChangeText={onChangeText}
-              {...rest} // Spread extra TextInput props
+    return (
+      <>
+        {label && (
+          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+            <CustomText
+              text={label}
+              fontSize={textSize.small_3xl}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              color={Colors.secondary_003}
             />
           </View>
-          {rightIcon ? rightIcon : null}
-          {showPasswordEye && (
-            <TouchableOpacity
-              onPress={() => {
-                setIsSecureTextEntryEnable(!isSecureTextEntryEnable);
+        )}
+        <BlankSpace height={hp(1)} />
+        <View style={{paddingHorizontal: 5}}>
+          <View
+            style={[
+              inputStyles.inputsContainer,
+              {
+                backgroundColor: backgroundColor,
+                paddingHorizontal: wp(5),
+                borderWidth: wp(0.2),
+                borderColor: isEnableError
+                  ? Colors.secondary_055
+                  : Colors.secondary_005,
+                // paddingVertical: wp(5),
+                borderRadius: borderRadius ?? wp(14.5),
+                width: width ? width : wp(90),
+                minHeight: height ? height : hp(6.5),
+                right: wp(2),
+                justifyContent: 'space-between',
+              },
+            ]}>
+            <View
+              style={{
+                flexDirection: 'row',
+                // height: height ? height : hp(6.5),
+                alignItems: 'center',
+                // backgroundColor:'red'
               }}>
-              <Image
-                source={
-                  isSecureTextEntryEnable ? images.Hideicon  : images.ShowIcon
-                }
-                style={{
-                  width: wp(5),
-                  height: wp(5),
-                  resizeMode: 'contain',
-                }}
+              {leftIcon && leftImage && (
+                <Image
+                  source={leftImage}
+                  style={{
+                    width: wp(5),
+                    height: wp(5),
+                    resizeMode: 'contain',
+                  }}
+                />
+              )}
+
+              <TextInput
+                ref={ref}
+                style={[
+                  {
+                    color: editable
+                      ? Colors.secondary_003
+                      : Colors.secondary_002,
+                    // height: height ? height : hp(6.5),
+                    fontSize: textSize.small_4x,
+                    elevation: 9999,
+                    width: showPasswordEye
+                      ? wp(65)
+                      : chooseLocation
+                      ? wp(70)
+                      : rightIcon
+                      ? wp(65)
+                      : wp(75),
+                    fontFamily: inputTextFont ?? FontsVariant.FigtreeRegular,
+                    paddingVertical: paddingVertical ?? hp(0),
+                    marginVertical: wp(5),
+                    marginLeft: leftIcon ? wp(2) : 0,
+                    textAlignVertical: 'center',
+                  },
+                  style,
+                ]}
+                placeholder={t(placeHolder)}
+                autoCapitalize="none"
+                placeholderTextColor={placeholderTextColor}
+                value={value}
+                keyboardType={keyboardType}
+                secureTextEntry={isSecureTextEntryEnable}
+                onFocus={onFocus}
+                onBlur={onBlur}
+                editable={editable ?? true}
+                maxLength={maxLength}
+                multiline={multiline}
+                numberOfLines={numberOfLines}
+                textAlignVertical={textAlignVertical}
+                onEndEditing={onEndEditing}
+                onChangeText={onChangeText}
+                {...rest} // Spread extra TextInput props
               />
-            </TouchableOpacity>
+            </View>
+            {rightIcon ? rightIcon : null}
+            {showPasswordEye && (
+              <TouchableOpacity
+                onPress={() => {
+                  setIsSecureTextEntryEnable(!isSecureTextEntryEnable);
+                }}>
+                <Image
+                  source={
+                    isSecureTextEntryEnable ? images.Hideicon : images.ShowIcon
+                  }
+                  style={{
+                    width: wp(5),
+                    height: wp(5),
+                    resizeMode: 'contain',
+                  }}
+                />
+              </TouchableOpacity>
+            )}
+          </View>
+          {isEnableError && (
+            <CustomText
+              text={error || ''}
+              fontSize={textSize.small_2x}
+              fontFamily={FontsVariant.FigtreeRegular}
+              color={Colors.secondary_055}
+              style={{marginTop: 3}}
+            />
           )}
         </View>
-        {isEnableError && (
-          <CustomText
-            text={error || ''}
-            fontSize={textSize.small_2x}
-            fontFamily={FontsVariant.FigtreeRegular}
-            color={Colors.secondary_055}
-            style={{marginTop: 3}}
-          />
-        )}
-      </View>
-    </>
-  );
-});
+      </>
+    );
+  },
+);
 
 InputField.displayName = 'InputField';
 
