@@ -50,6 +50,7 @@ import DashboardScreenSkeleton from '../../../Model/Skeleton/DashboardScreenSkel
 import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
 import { changeNewNotificationStatus } from '../../../Model/Notification/notificationSlice';
+import WelcomeComponent from '../../Components/WelcomeComponent';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Dashboard>;
 const Dashboard = ({ navigation }: Props): JSX.Element => {
@@ -479,21 +480,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
 
   const renderWelcomeNote = () => {
     return (
-      <View
-        style={{
-          width: '100%',
-          flex: 0.8,
-          justifyContent: 'center',
-          alignItems: 'center',
-        }}>
-        <CustomImage
-          source={images.welcome_note}
-          resizeMode="contain"
-          height={wp(85)}
-          width={wp(85)}
-          style={{ alignSelf: 'center' }}
-        />
-      </View>
+      <WelcomeComponent/>
     );
   };
 

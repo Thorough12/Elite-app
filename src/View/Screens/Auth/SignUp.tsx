@@ -552,7 +552,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
         <KeyboardAvoidingView
           style={{flex: 1}}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}>
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}>
           <ScrollView
             style={{flex: 1}}
             keyboardShouldPersistTaps="handled"
@@ -595,11 +595,15 @@ const SignUp = ({navigation}: Props): JSX.Element => {
             <BlankSpace height={hp(3)} />
 
             {renderButton()}
-            <View
+            <BlankSpace height={hp(2)} />
+
+            <TouchableOpacity
+            activeOpacity={0.8}
+            onPress={() => navigation.navigate(Screens.SignIn)}
               style={{
                 flexDirection: 'row',
                 // position: 'absolute',
-                top: hp(3),
+                // top: hp(3),
                 alignSelf: 'center',
               }}>
               <CustomText
@@ -616,7 +620,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
                 fontSize={textSize.small_4x}
                 color={Colors.secondary_009}
               />
-            </View>
+            </TouchableOpacity>
             <BlankSpace height={hp(3)} />
           </ScrollView>
         </KeyboardAvoidingView>

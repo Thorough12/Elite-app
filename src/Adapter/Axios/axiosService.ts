@@ -26,6 +26,8 @@ class APIServices {
   ): Promise<T> => {
     try {
       console.log('endpoint', endpoint);
+      console.log('params',params);
+      console.log('header',headers);
       const response = await axiosInstance.get<T>(endpoint, {
         headers: {
           ...headers,

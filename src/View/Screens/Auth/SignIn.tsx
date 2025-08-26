@@ -220,12 +220,12 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
           refresh_token: refresh_token,
           access_token: access_token,
         });
-        if (rememberMe) {
+        // if (rememberMe) {
           AsyncStorageController.SET_DATA(
             PersistanceStorageKey.REMEMBER_ME,
             'true',
           );
-        }
+        // }
 
         //Set details to reducer
         dispatch(setToken(access_token));
@@ -259,12 +259,12 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
         refresh_token: refresh_token,
         access_token: access_token,
       });
-      if (rememberMe) {
+      // if (rememberMe) {
         AsyncStorageController.SET_DATA(
           PersistanceStorageKey.REMEMBER_ME,
           'true',
         );
-      }
+      // }
 
       //Set details to reducer
       dispatch(setToken(access_token));
@@ -888,7 +888,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
         <KeyboardAvoidingView
           style={{ flex: 1 }}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}>
+          keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}>
           <ScrollView
             style={{ flex: 1, padding: wp(5) }}
             keyboardShouldPersistTaps="handled"

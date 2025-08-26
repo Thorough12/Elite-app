@@ -19,7 +19,6 @@ import {CustomImage} from '../../../Components/CustomImage';
 import {images} from '../../../../Utils/ImagePath';
 import OpenShiftComp from '../../../Components/OpenShiftComp';
 import {CustomText} from '../../../Components/CustomText';
-import CareGiverAcceptComp from '../../../Components/CareGiverAcceptComp';
 import {useMutation} from '@tanstack/react-query';
 import {END_POINTS} from '../../../../Utils/constants';
 import {apiServices} from '../../../../Adapter/Axios/axiosService';

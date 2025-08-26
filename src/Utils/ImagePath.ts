@@ -160,5 +160,6 @@ export const images = {
   doubleCheck:
     require('../Assets/Images/double_check.png') as ImageRequireSource,
   groupPlaceHolder: require('../Assets/Images/group_default.png') as ImageRequireSource,
-  downloadImg: require('../Assets/Images/download.png') as ImageRequireSource
+  downloadImg: require('../Assets/Images/download.png') as ImageRequireSource,
+  thumbUp:require('../Assets/Images/thumb-up.png') as ImageRequireSource
 };

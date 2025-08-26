@@ -29,6 +29,7 @@ import { colorLog } from '../../../../Utils/colorLog';
 import { useTranslate } from '../../../../i18n/useTranslate';
 import { lngKey } from '../../../../i18n/lngKey';
 import EmergencyScreenSkeleton from '../../../../Model/Skeleton/EmergencyScreenSkeleton';
+import { UserType } from '../../../../Types/AuthTypes';
 
 const CaregiverEmergencyScreen = () => {
   const { hp, wp } = useResponsive();
@@ -42,7 +43,7 @@ const CaregiverEmergencyScreen = () => {
   const emergencyAppointment = useAppSelector(
     state => state.AppointmentSlice.EMERGENCY_APPOINTMENT,
   );
-
+  const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const {
     schedules: emergencyAppointmentSchedule,
     pagination: paginationForEmergencyAppointment,
@@ -54,13 +55,16 @@ const CaregiverEmergencyScreen = () => {
     isFetchingEmergencyAppointments,
     currentPage,
   } = useEmergencyAppointments(access_token);
+
   const { scheduleAcceptOrReject, isAcceptingOrRejecting } =
     useScheduleAcceptOrRejectAPI(access_token);
   //State
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   useEffect(() => {
-    fetchEmergencyAppointments({ page: 1, limit: 5 });
+    if (userDetails?.is_conn_to_agency) {
+      fetchEmergencyAppointments({ page: 1, limit: 5 });
+    }
   }, []);
 
   //Handel the refresh
@@ -137,7 +141,7 @@ const CaregiverEmergencyScreen = () => {
               if (currentPage > paginationForEmergencyAppointment?.total_pages) {
                 return;
               }
-              fetchEmergencyAppointments({ page: currentPage + 1, limit: 5 });
+              if (userDetails?.is_conn_to_agency) { fetchEmergencyAppointments({ page: currentPage + 1, limit: 5 }); }
             }}
           />
         )}

@@ -255,8 +255,6 @@ export const useEmergencyAppointments = (accessToken: string) => {
         is_emergency: true
       };
 
-      colorLog.green(queryParams);
-
       return await apiServices.getCall(
         END_POINTS.OPEN_SHIFT,
         queryParams,
@@ -266,7 +264,10 @@ export const useEmergencyAppointments = (accessToken: string) => {
       );
     },
     onSuccess: (data: ScheduleResponse) => {
+      colorLog.red(data);
       colorLog.green(data?.data);
+
+      if (Object.keys(data?.data).length === 0) return;
 
       if (data?.data?.pagination?.total_pages < currentPage.current) {
         return;

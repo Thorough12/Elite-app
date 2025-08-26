@@ -70,6 +70,7 @@ import { images } from '../../../../Utils/ImagePath';
 import { ImageViewModal } from '../../../Components/ImageViewModal';
 import React from 'react';
 import { changeNewNotificationStatus } from '../../../../Model/Notification/notificationSlice';
+import WelcomeComponent from '../../../Components/WelcomeComponent';
 
 export const HomeScreen = () => {
   const { wp, hp } = useResponsive();
@@ -234,21 +235,7 @@ export const HomeScreen = () => {
 
   const renderWelcomeNote = () => {
     return (
-      <View
-        style={{
-          width: '100%',
-          flex: 0.8,
-          justifyContent: 'center',
-          alignItems: 'center',
-        }}>
-        <CustomImage
-          source={images.welcome_note}
-          resizeMode="contain"
-          height={wp(85)}
-          width={wp(85)}
-          style={{ alignSelf: 'center' }}
-        />
-      </View>
+      <WelcomeComponent/>
     );
   };
 
