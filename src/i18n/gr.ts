@@ -115,6 +115,7 @@ export const gr = {
     Support1: 'Support',
     Verify: 'Überprüfen',
     modulesof: 'Module von',
+    Greattohaveyouhere: 'Schön, dass du hier bist! Deine Reise beginnt jetzt.',
     Alreadyhaveanaccount: 'Hast du schon ein Konto?',
     Retry: 'Erneut versuchen',
     VideoNotAvailable: 'Video nicht verfügbar',
@@ -314,5 +315,10 @@ export const gr = {
     PleaseExplainYourProblem: 'Bitte erklären Sie Ihr Problem',
     SuccessfullySubmittedHelp:
       'Ihre Supportanfrage wurde erfolgreich eingereicht!',
+
+    SelectPhoto: 'Foto auswählen',
+    ChooseOption: 'Wählen Sie eine Option, um Ihr Profilbild hinzuzufügen',
+    TakePhoto: 'Foto aufnehmen',
+    ChooseFromGallery: 'Aus Galerie auswählen',
   },
 };

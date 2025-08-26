@@ -105,7 +105,8 @@ export const rs = {
     Careplans: 'Планы ухода',
     Retry: 'Повторить',
     VideoNotAvailable: 'Видео недоступно',
-
+    Greattohaveyouhere:
+      'Здорово, что вы здесь! Ваше путешествие начинается сейчас.',
     EnterTheReasonForReschedule: 'Введите причину переноса',
     Reason: 'Причина',
     RequestType: 'Тип запроса',
@@ -311,5 +312,10 @@ export const rs = {
     PleaseExplainYourProblem: 'Пожалуйста, объясните вашу проблему',
     SuccessfullySubmittedHelp:
       'Ваш запрос в службу поддержки успешно отправлен!',
+
+    SelectPhoto: 'Выбрать фото',
+    ChooseOption: 'Выберите вариант, чтобы добавить фото профиля',
+    TakePhoto: 'Сделать фото',
+    ChooseFromGallery: 'Выбрать из галереи',
   },
 };

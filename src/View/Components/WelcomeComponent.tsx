@@ -1,3 +1,5 @@
+/* eslint-disable react-native/no-inline-styles */
+/* eslint-disable react/react-in-jsx-scope */
 import { View } from "react-native";
 import { CustomText } from "./CustomText";
 import { CustomImage } from "./CustomImage";
@@ -7,6 +9,7 @@ import { textSize } from "../../Utils/textSize";
 import { useResponsive } from "../../Controller/Styles/useResponsive";
 import { useColor } from "../../Model/Color/useColor";
 import { useTranslate } from "../../i18n/useTranslate";
+import { lngKey } from "../../i18n/lngKey";
 
 const WelcomeComponent = () => {
     const { wp, hp } = useResponsive();
@@ -52,7 +55,7 @@ const WelcomeComponent = () => {
                     </View>
                 </View>
                 <CustomText
-                    text={'Welcome to Elite'}
+                    text={translate(lngKey.WelcometoElite)}
                     fontFamily={FontsVariant.FigtreeSemiBold}
                     fontSize={textSize.medium_5x}
                     color={Colors.secondary_003}
@@ -60,7 +63,7 @@ const WelcomeComponent = () => {
                 />
 
                 <CustomText
-                    text={'Great to have you here! Your journey begins now.'}
+                    text={translate(lngKey.Greattohaveyouhere)}
                     fontFamily={FontsVariant.FigtreeSemiBold}
                     fontSize={textSize.small_3xl}
                     color={Colors.secondary_003}

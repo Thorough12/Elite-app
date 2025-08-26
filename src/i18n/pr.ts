@@ -137,7 +137,7 @@ export const pr = {
     EnterTheReasonForReschedule: 'Insira o motivo do reagendamento',
     Reason: 'Motivo',
     RequestType: 'Tipo de solicitação',
-
+    Greattohaveyouhere: 'É ótimo ter você aqui! Sua jornada começa agora.',
     ScheduleTime: 'Hora da Consulta:',
     Search: 'Pesquisar...',
     Waiting: 'Aguardando',
@@ -314,5 +314,10 @@ export const pr = {
     PleaseExplainYourProblem: 'Por favor, explique o seu problema',
     SuccessfullySubmittedHelp:
       'Sua solicitação de suporte foi enviada com sucesso!',
+
+    SelectPhoto: 'Selecionar foto',
+    ChooseOption: 'Escolha uma opção para adicionar sua foto de perfil',
+    TakePhoto: 'Tirar foto',
+    ChooseFromGallery: 'Escolher da galeria',
   },
 };

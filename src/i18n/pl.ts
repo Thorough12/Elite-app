@@ -217,6 +217,8 @@ export const pl = {
     Writeyournotes: 'Napisz swoje notatki',
     Accept: 'Akceptuj',
     Alreadyhaveanaccount: 'Masz już konto?',
+    Greattohaveyouhere:
+      'Świetnie, że jesteś tutaj! Twoja podróż zaczyna się teraz.',
     Verify: 'Zweryfikuj',
     PatientAge: 'Wiek pacjenta',
     EnterTheReasonForReschedule: 'Wprowadź powód zmiany terminu',
@@ -312,5 +314,10 @@ export const pl = {
     PleaseExplainYourProblem: 'Proszę wyjaśnić swój problem',
     SuccessfullySubmittedHelp:
       'Twoje zgłoszenie do pomocy technicznej zostało pomyślnie wysłane!',
+
+    SelectPhoto: 'Wybierz zdjęcie',
+    ChooseOption: 'Wybierz opcję, aby dodać swoje zdjęcie profilowe',
+    TakePhoto: 'Zrób zdjęcie',
+    ChooseFromGallery: 'Wybierz z galerii',
   },
 };

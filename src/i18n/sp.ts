@@ -109,6 +109,7 @@ export const sp = {
     LanguagenSetting: 'Configuración\nde idioma',
     History: 'Historial',
     NoDataFound: 'No se encontraron datos',
+    Greattohaveyouhere: '¡Qué bueno tenerte aquí! Tu viaje comienza ahora.',
     EnterTheReasonForReschedule: 'Ingrese el motivo de la reprogramación',
     Reason: 'Razón',
     RequestType: 'Tipo de solicitud',
@@ -312,5 +313,10 @@ export const sp = {
     PleaseExplainYourProblem: 'Por favor explique su problema',
     SuccessfullySubmittedHelp:
       '¡Su solicitud de soporte se ha enviado con éxito!',
+
+    SelectPhoto: 'Seleccionar foto',
+    ChooseOption: 'Elige una opción para añadir tu foto de perfil',
+    TakePhoto: 'Tomar foto',
+    ChooseFromGallery: 'Elegir de la galería',
   },
 };

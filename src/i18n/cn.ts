@@ -113,6 +113,7 @@ export const cn = {
     Experience: '經驗',
     Patients: '病人',
     Support1: '支援',
+    Greattohaveyouhere: '好高興你喺度！你嘅旅程而家開始啦。',
     Apply: '申請',
     Retry: '重試',
     VideoNotAvailable: '影片不可用',
@@ -303,5 +304,10 @@ export const cn = {
     PleaseEnterTitle: '請輸入標題',
     PleaseExplainYourProblem: '請解釋您的問題',
     SuccessfullySubmittedHelp: '您的支援請求已成功提交！',
+
+    SelectPhoto: '選擇相片',
+    ChooseOption: '揀一個選項嚟新增你嘅頭像相片',
+    TakePhoto: '拍照',
+    ChooseFromGallery: '從相簿揀選',
   },
 };

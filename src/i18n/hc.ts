@@ -279,6 +279,7 @@ export const hc = {
     SearchResultsfor: 'Rezilta rechèch pou',
     Nocoursesfoundfor: 'Pa jwenn kou pou',
     in: 'nan',
+    Greattohaveyouhere: 'Nou kontan ou la! Vwayaj ou kòmanse kounye a.',
     Retry: 'Reeseye',
     EnterTheReasonForReschedule: 'Antre rezon pou reprogramasyon an',
     Reason: 'Rezon',
@@ -308,5 +309,10 @@ export const hc = {
     PleaseEnterTitle: 'Tanpri antre tit la',
     PleaseExplainYourProblem: 'Tanpri eksplike pwoblèm ou',
     SuccessfullySubmittedHelp: 'Demann sipò ou te soumèt avèk siksè!',
+
+    SelectPhoto: 'Chwazi foto',
+    ChooseOption: 'Chwazi yon opsyon pou ajoute foto pwofil ou',
+    TakePhoto: 'Pran foto',
+    ChooseFromGallery: 'Chwazi nan galri',
   },
 };

@@ -1,32 +1,42 @@
-import { ActivityIndicator, Alert, TouchableOpacity, View } from 'react-native';
-import { useResponsive } from '../../Controller/Styles/useResponsive';
-import { useColor } from '../../Model/Color/useColor';
-import { CustomImage } from './CustomImage';
-import { images } from '../../Utils/ImagePath';
+/* eslint-disable react-native/no-inline-styles */
+import {
+  ActivityIndicator,
+  Alert,
+  Platform,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import {useResponsive} from '../../Controller/Styles/useResponsive';
+import {useColor} from '../../Model/Color/useColor';
+import {CustomImage} from './CustomImage';
+import {images} from '../../Utils/ImagePath';
 import {
   CameraOptions,
   ImageLibraryOptions,
   launchCamera,
   launchImageLibrary,
 } from 'react-native-image-picker';
-import { permission } from '../../Utils/Permissions';
-import { useCallback, useState } from 'react';
-import { colorLog } from '../../Utils/colorLog';
-import { errorTypes } from '../../Model/Types/types';
-import { ErrorMethods } from '../../Utils/ErrorHandler';
-import { useMutation } from '@tanstack/react-query';
-import { apiServices } from '../../Adapter/Axios/axiosService';
-import { END_POINTS } from '../../Utils/constants';
-import { useAppSelector } from '../../Adapter/Redux/Store/useAppSelector';
-import { UserType } from '../../Types/AuthTypes';
+import {permission} from '../../Utils/Permissions';
+import {useCallback, useState} from 'react';
+import {colorLog} from '../../Utils/colorLog';
+import {errorTypes} from '../../Model/Types/types';
+import {ErrorMethods} from '../../Utils/ErrorHandler';
+import {useMutation} from '@tanstack/react-query';
+import {apiServices} from '../../Adapter/Axios/axiosService';
+import {END_POINTS} from '../../Utils/constants';
+import {useAppSelector} from '../../Adapter/Redux/Store/useAppSelector';
+import {UserType} from '../../Types/AuthTypes';
+import {useTranslate} from '../../i18n/useTranslate';
+import {lngKey} from '../../i18n/lngKey';
 
 const ProfilePhotoUploader = ({
   returnUploadedURL,
 }: {
   returnUploadedURL: (url: string) => void;
 }) => {
-  const { wp, hp } = useResponsive();
+  const {wp, hp} = useResponsive();
   const Colors = useColor();
+  const {translate} = useTranslate();
 
   //Redux
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
@@ -34,33 +44,47 @@ const ProfilePhotoUploader = ({
 
   const [image, setImages] = useState<any>(
     userDetails?.profile_picture_url != ''
-      ? { uri: userDetails?.profile_picture_url }
+      ? {uri: userDetails?.profile_picture_url}
       : images.emptyProfile,
   );
 
   const openImagePicker = () => {
-    Alert.alert(
-      'Select Photo',
-      'Choose an option to add your profile photo',
-      [
+    const buttons = Platform.select({
+      ios: [
         {
-          text: 'Take Photo',
-          onPress: () => {
-            onCameraPress();
-          },
+          text: translate(lngKey.TakePhoto),
+          onPress: onCameraPress,
         },
         {
-          text: 'Choose from Gallery',
-          onPress: () => {
-            onImageGalleryClick();
-          },
+          text: translate(lngKey.ChooseFromGallery),
+          onPress: onImageGalleryClick,
         },
         {
-          text: 'Cancel',
+          text: translate(lngKey.Cancel),
           style: 'cancel',
         },
       ],
-      { cancelable: true }, // Allows dismissing the alert by tapping outside
+      android: [
+        {
+          text: translate(lngKey.Cancel),
+          style: 'cancel',
+        },
+        {
+          text: translate(lngKey.ChooseFromGallery),
+          onPress: onImageGalleryClick,
+        },
+        {
+          text: translate(lngKey.TakePhoto),
+          onPress: onCameraPress,
+        },
+      ],
+    });
+
+    Alert.alert(
+      translate(lngKey.SelectPhoto),
+      translate(lngKey.ChooseFromGallery),
+      buttons,
+      {cancelable: true},
     );
   };
 
@@ -68,8 +92,6 @@ const ProfilePhotoUploader = ({
     const isGalleryPermitted = await permission.getGalleryPermission();
 
     console.log('isGalleryPermitted', isGalleryPermitted);
-
-
 
     if (!isGalleryPermitted) return;
     setTimeout(() => {
@@ -137,10 +159,10 @@ const ProfilePhotoUploader = ({
       type: data.type,
     });
 
-    mutate({ body: formData, token: token });
+    mutate({body: formData, token: token});
   };
 
-  const { mutate, isPending } = useMutation({
+  const {mutate, isPending} = useMutation({
     mutationKey: [END_POINTS.FILE_UPLOAD],
     mutationFn: async ({
       body,
@@ -161,15 +183,13 @@ const ProfilePhotoUploader = ({
     },
     onSuccess: (data: any) => {
       colorLog.green(data.data);
-      setImages({ uri: data.data?.image_url });
+      setImages({uri: data.data?.image_url});
       returnUploadedURL(data.data?.image_url);
     },
     onError: (error: errorTypes) => {
       ErrorMethods.errorHandler(error);
     },
   });
-
-
 
   return (
     <View

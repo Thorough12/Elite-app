@@ -128,7 +128,8 @@ export const tg = {
     Retry: 'Subukang muli',
     VideoNotAvailable: 'Hindi available ang video',
     PleaseSelectAnotherVideo: 'Pumili ng ibang video',
-
+    Greattohaveyouhere:
+      'Ang saya na nandito ka! Nagsisimula na ang iyong paglalakbay.',
     About: 'Tungkol sa',
     Alreadyhaveanaccount: 'May account ka na ba?',
     ScheduleDate: 'Petsa ng Appointment:',
@@ -318,5 +319,11 @@ export const tg = {
     PleaseExplainYourProblem: 'Pakipaliwanag ang iyong problema',
     SuccessfullySubmittedHelp:
       'Matagumpay na naisumite ang iyong kahilingan sa suporta!',
+
+    SelectPhoto: 'Pumili ng larawan',
+    ChooseOption:
+      'Pumili ng opsyon upang magdagdag ng iyong larawan sa profile',
+    TakePhoto: 'Kunan ng larawan',
+    ChooseFromGallery: 'Pumili mula sa gallery',
   },
 };

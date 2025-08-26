@@ -92,9 +92,9 @@ export const en = {
     VoiceNotelisting: 'Voice Note listing',
     AddWrittenNote: 'Add Written Note',
     AddNote: 'Add Note',
-    EnterTheReasonForReschedule:'Enter the reason for reschedule',
-    Reason:'Reason',
-    RequestType:'Request Type',
+    EnterTheReasonForReschedule: 'Enter the reason for reschedule',
+    Reason: 'Reason',
+    RequestType: 'Request Type',
     WrittenNoteListing: 'Written Note Listing',
     Taptocollapse: 'Tap to collapse',
     Taptoexpand: 'Tap to expand',
@@ -269,6 +269,7 @@ export const en = {
     PatientInformation: 'Patient Information:',
     PayRate: 'Pay Rate',
     Cancel: 'Cancel',
+    Greattohaveyouhere: 'Great to have you here! Your journey begins now.',
     RejectShift: 'Reject Shift',
     Pleaseprovideareason: 'Please provide a reason for rejecting this shift.',
     IAgreeSign: 'I Agree & Sign',
@@ -311,5 +312,10 @@ export const en = {
     PleaseExplainYourProblem: 'Please explain your problem',
     SuccessfullySubmittedHelp:
       'Your support request has been submitted successfully!',
+
+    SelectPhoto: 'Select Photo',
+    ChooseOption: 'Choose an option to add your profile picture photo',
+    TakePhoto: 'Take Photo',
+    ChooseFromGallery: 'Choose from Gallery',
   },
 };

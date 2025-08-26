@@ -135,6 +135,8 @@ export const fr = {
     Waiting: 'En attente',
     Elite: 'Elite',
     Verify: 'Vérifier',
+    Greattohaveyouhere:
+      'Ravi de vous avoir ici ! Votre voyage commence maintenant.',
     Alreadyhaveanaccount: 'Vous avez déjà un compte ?',
     InvalidDateMsg:
       'Oups ! Cela ne semble pas être une date de naissance valide.',
@@ -314,5 +316,10 @@ export const fr = {
     PleaseExplainYourProblem: 'Veuillez expliquer votre problème',
     SuccessfullySubmittedHelp:
       "Votre demande d'assistance a été soumise avec succès !",
+
+    SelectPhoto: 'Sélectionner une photo',
+    ChooseOption: 'Choisissez une option pour ajouter votre photo de profil',
+    TakePhoto: 'Prendre une photo',
+    ChooseFromGallery: 'Choisir depuis la galerie',
   },
 };

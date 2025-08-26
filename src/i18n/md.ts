@@ -288,7 +288,7 @@ export const md = {
     EnterTheReasonForReschedule: '输入改期原因',
     Reason: '原因',
     RequestType: '请求类型',
-
+    Greattohaveyouhere: '很高興你在這裡！你的旅程現在開始。',
     VideoNotAvailable: '视频不可用',
     PleaseSelectAnotherVideo: '请选择另一个视频',
     InvalidDateMsg: '哎呀！這似乎不是一個有效的出生日期。',
@@ -303,5 +303,10 @@ export const md = {
     PleaseEnterTitle: '请输入标题',
     PleaseExplainYourProblem: '请说明您的问题',
     SuccessfullySubmittedHelp: '您的支持请求已成功提交！',
+
+    SelectPhoto: '選擇照片',
+    ChooseOption: '選擇一個選項來新增您的個人頭像',
+    TakePhoto: '拍照',
+    ChooseFromGallery: '從相簿中選擇',
   },
 };
