@@ -1,34 +1,47 @@
-import { StyleSheet, Text, View } from 'react-native';
+/* eslint-disable react-native/no-inline-styles */
+import {StyleSheet, Text, View} from 'react-native';
 import React from 'react';
-import { useResponsive } from '../../Controller/Styles/useResponsive';
-import { useColor } from '../../Model/Color/useColor';
-import { SizeType, useSize } from '../../Utils/useSize';
-import { useNavigation } from '@react-navigation/native';
-import { CustomText } from './CustomText';
-import { FontsVariant } from '../../Utils/fontsVariant';
-import { textSize } from '../../Utils/textSize';
-import { BlankSpace } from './BlankSpace';
-import { CustomImage } from './CustomImage';
-import { images } from '../../Utils/ImagePath';
-import { Button, ButtonVariant } from './Button';
-import { NavigationProp } from '../../Types/types';
-import { JobItem } from '../../Types/ComplainsFormType';
+import {useResponsive} from '../../Controller/Styles/useResponsive';
+import {useColor} from '../../Model/Color/useColor';
+import {SizeType, useSize} from '../../Utils/useSize';
+import {useNavigation} from '@react-navigation/native';
+import {CustomText} from './CustomText';
+import {FontsVariant} from '../../Utils/fontsVariant';
+import {textSize} from '../../Utils/textSize';
+import {BlankSpace} from './BlankSpace';
+import {CustomImage} from './CustomImage';
+import {images} from '../../Utils/ImagePath';
+import {Button, ButtonVariant} from './Button';
+import {NavigationProp} from '../../Types/types';
+import {JobItem} from '../../Types/ComplainsFormType';
 import moment from 'moment';
-import { useAppDispatch } from '../../Adapter/Redux/Store/useAppDispatch';
-import { applyPostJobFromList, deletePostJob } from '../../Model/Notification/notificationSlice';
-import { acceptPostJob } from '../../Utils/apiComplainsForm';
-import { useAppSelector } from '../../Adapter/Redux/Store/useAppSelector';
-import { colorLog } from '../../Utils/colorLog';
+import {useAppDispatch} from '../../Adapter/Redux/Store/useAppDispatch';
+import {
+  applyPostJobFromList,
+  deletePostJob,
+} from '../../Model/Notification/notificationSlice';
+import {acceptPostJob} from '../../Utils/apiComplainsForm';
+import {useAppSelector} from '../../Adapter/Redux/Store/useAppSelector';
+import {colorLog} from '../../Utils/colorLog';
+import {useTranslate} from '../../i18n/useTranslate';
+import { lngKey } from '../../i18n/lngKey';
 
-const CareGiverJobPostComp = ({ data, cardWidth }: { data: JobItem, cardWidth: number }) => {
-  const { wp, hp } = useResponsive();
+const CareGiverJobPostComp = ({
+  data,
+  cardWidth,
+}: {
+  data: JobItem;
+  cardWidth: number;
+}) => {
+  const {wp, hp} = useResponsive();
   const Colors = useColor();
-  const { getSize } = useSize();
+  const {translate} = useTranslate();
+  const {getSize} = useSize();
   const navigation = useNavigation<NavigationProp>();
   const styles = StyleSheet.create({});
   const dispatch = useAppDispatch();
-  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
-  const { applyPostJob, isFetching } = acceptPostJob(access_token);
+  const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
+  const {applyPostJob, isFetching} = acceptPostJob(access_token);
 
   const getRelativeTime = (date: string) => {
     return `Posted ${moment(date).fromNow()}`;
@@ -45,31 +58,34 @@ const CareGiverJobPostComp = ({ data, cardWidth }: { data: JobItem, cardWidth: n
     const getSuffix = (d: number) => {
       if (d > 3 && d < 21) return 'th';
       switch (d % 10) {
-        case 1: return 'st';
-        case 2: return 'nd';
-        case 3: return 'rd';
-        default: return 'th';
+        case 1:
+          return 'st';
+        case 2:
+          return 'nd';
+        case 3:
+          return 'rd';
+        default:
+          return 'th';
       }
     };
 
     return `${day}${getSuffix(day)} ${month}, ${year}`;
   };
 
-
   const onAccept = () => {
     applyPostJob(
-      { job_id: data.id },
+      {job_id: data.id},
       {
-        onSuccess: (res) => {
+        onSuccess: res => {
           colorLog.green(res);
           dispatch(applyPostJobFromList(data.id));
         },
-        onError: (err) => {
+        onError: err => {
           colorLog.red(err);
         },
-      }
+      },
     );
-  }
+  };
 
   return (
     <>
@@ -79,7 +95,7 @@ const CareGiverJobPostComp = ({ data, cardWidth }: { data: JobItem, cardWidth: n
           height: wp(45),
           elevation: 3,
           shadowColor: '#000',
-          shadowOffset: { width: 0, height: 2 },
+          shadowOffset: {width: 0, height: 2},
           shadowOpacity: 0.15,
           shadowRadius: 4,
           borderRadius: wp(5),
@@ -94,7 +110,7 @@ const CareGiverJobPostComp = ({ data, cardWidth }: { data: JobItem, cardWidth: n
             height: wp(28),
             borderRadius: wp(5),
           }}>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
             <View
               style={{
                 backgroundColor: Colors.secondary_001,
@@ -141,10 +157,10 @@ const CareGiverJobPostComp = ({ data, cardWidth }: { data: JobItem, cardWidth: n
             fontFamily={FontsVariant.FigtreeSemiBold}
             fontSize={textSize.small_4x}
             color={Colors.secondary_003}
-            style={{ paddingHorizontal: wp(3) }}
+            style={{paddingHorizontal: wp(3)}}
           />
           <BlankSpace height={hp(1)} />
-          <View style={{ flexDirection: 'row', paddingHorizontal: wp(2) }}>
+          <View style={{flexDirection: 'row', paddingHorizontal: wp(2)}}>
             <CustomImage
               source={images.marker}
               resizeMode="contain"
@@ -153,7 +169,9 @@ const CareGiverJobPostComp = ({ data, cardWidth }: { data: JobItem, cardWidth: n
             />
             <BlankSpace width={wp(1)} />
             <CustomText
-              text={data?.street_address + ", " + data?.city + ", " + data?.state}
+              text={
+                data?.street_address + ', ' + data?.city + ', ' + data?.state
+              }
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_2x}
               color={Colors.secondary_004}
@@ -161,31 +179,39 @@ const CareGiverJobPostComp = ({ data, cardWidth }: { data: JobItem, cardWidth: n
           </View>
         </View>
 
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: hp(1) }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            marginTop: hp(1),
+          }}>
           <CustomText
             text={getRelativeTime(data?.posted_at)}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_1x}
             color={Colors.secondary_004}
-            style={{ paddingHorizontal: wp(5), marginTop: hp(1) }}
+            style={{paddingHorizontal: wp(5), marginTop: hp(1)}}
           />
-          {data.is_interest ? <CustomText
-            text={"Applied"}
-            fontFamily={FontsVariant.FigtreeBold}
-            fontSize={textSize.small_3xl}
-            color={Colors.default_001}
-            style={{ paddingHorizontal: wp(5), marginTop: hp(1) }}
-          /> : <Button
-            titleSize={getSize(SizeType.small_4x)}
-            height={hp(3.8)}
-            width={'30%'}
-            title={"Apply"}
-            variant={ButtonVariant.grayBackground1}
-            onPress={() => onAccept()}
-            style={{ marginRight: wp(4) }}
-            isButtonLoading={isFetching}
-          />}
-
+          {data.is_interest ? (
+            <CustomText
+              text={translate(lngKey.Applied)}
+              fontFamily={FontsVariant.FigtreeBold}
+              fontSize={textSize.small_3xl}
+              color={Colors.default_001}
+              style={{paddingHorizontal: wp(5), marginTop: hp(1)}}
+            />
+          ) : (
+            <Button
+              titleSize={getSize(SizeType.small_4x)}
+              height={hp(3.8)}
+              width={'30%'}
+              title={translate(lngKey.Apply)}
+              variant={ButtonVariant.grayBackground1}
+              onPress={() => onAccept()}
+              style={{marginRight: wp(4)}}
+              isButtonLoading={isFetching}
+            />
+          )}
         </View>
       </View>
     </>

@@ -57,6 +57,10 @@ const ProfileDetails = () => {
   //Redux
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const token = useAppSelector(state => state.AuthSlice.TOKEN);
+  console.log(
+    'Type comming-----------------------------------------',
+    userDetails,
+  );
   console.log('userDetails.language:', userDetails?.language);
   console.log(
     'Matched language:',
@@ -198,36 +202,36 @@ const ProfileDetails = () => {
           />
 
           {/* {isCaregiver(userDetails?.role) && ( */}
-            <View>
-              <CustomText
-                text={translate(lngKey.Registerpin)}
-                fontFamily={FontsVariant.FigtreeSemiBold}
-                fontSize={textSize.small_1x}
-                color={Colors.secondary_001}
-                style={{textAlign: 'center', marginBottom: hp(0.5)}}
-              />
-              <View
-                style={{
-                  width: wp(20),
-                  backgroundColor: '#8157C3',
-                  height: wp(10),
-                  alignItems: 'center',
-                  justifyContent: 'center',
+          <View>
+            <CustomText
+              text={translate(lngKey.Registerpin)}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_1x}
+              color={Colors.secondary_001}
+              style={{textAlign: 'center', marginBottom: hp(0.5)}}
+            />
+            <View
+              style={{
+                width: wp(20),
+                backgroundColor: '#8157C3',
+                height: wp(10),
+                alignItems: 'center',
+                justifyContent: 'center',
 
-                  alignSelf: 'center',
-                  borderRadius: wp(3),
-                  borderWidth: wp(0.8),
-                  borderColor: '#BB92FBE5',
-                }}>
-                <CustomText
-                  text={userDetails?.unique_code.toString()}
-                  fontFamily={FontsVariant.FigtreeSemiBold}
-                  fontSize={textSize.small_3x}
-                  color={Colors.secondary_001}
-                />
-              </View>
-              <BlankSpace height={hp(2)} />
+                alignSelf: 'center',
+                borderRadius: wp(3),
+                borderWidth: wp(0.8),
+                borderColor: '#BB92FBE5',
+              }}>
+              <CustomText
+                text={userDetails?.unique_code.toString()}
+                fontFamily={FontsVariant.FigtreeSemiBold}
+                fontSize={textSize.small_3x}
+                color={Colors.secondary_001}
+              />
             </View>
+            <BlankSpace height={hp(2)} />
+          </View>
           {/* )} */}
 
           <View
@@ -379,14 +383,17 @@ const ProfileDetails = () => {
           />
 
           <ProfileDetailsListCard
-            heading={'Years of relevant experience'}
-            details={'5 Years'}
+            heading={translate(lngKey.Yearsofrelevantexperience)}
+            details={String(userDetails?.year_of_experience || '')}
           />
 
-          <ProfileDetailsListCard heading={'License Type'} details={'PCA'} />
           <ProfileDetailsListCard
-            heading={'License number'}
-            details={'5421#854'}
+            heading={translate(lngKey.LicenseType)}
+            details={userDetails?.licence_type || ''}
+          />
+          <ProfileDetailsListCard
+            heading={translate(lngKey.Licensenumber)}
+            details={userDetails?.licence_number || ''}
           />
           <ProfileDetailsListCard
             heading={translate(lngKey.EmployeeID)}

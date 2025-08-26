@@ -46,6 +46,8 @@ import { getOrCreateChatId, sendMessage as sendMessageHelper, markUnseenMessages
 import Icon from '@react-native-vector-icons/material-design-icons';
 import messaging from '@react-native-firebase/messaging';
 import { ImageViewModal } from '../../Components/ImageViewModal';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Chat>;
 
@@ -68,6 +70,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const route = useRoute<any>();
+  const {translate}=useTranslate();
   const { chatId: navChatId, otherUserId, otherUser, groupDetails, isGroup } = route.params || {};
 
 
@@ -607,7 +610,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                       paddingHorizontal: 16,
                     }}
                   >
-                    <Text style={{ color: '#333', fontWeight: '500' }}>Select Image</Text>
+                    <Text style={{ color: '#333', fontWeight: '500' }}>{translate(lngKey.SelectImage)}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     onPress={handleSelectFile}
@@ -623,7 +626,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                       paddingHorizontal: 16,
                     }}
                   >
-                    <Text style={{ color: '#333', fontWeight: '500' }}>Select File</Text>
+                    <Text style={{ color: '#333', fontWeight: '500' }}>{translate(lngKey.SelectFile)}</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -642,7 +645,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
               maxHeight: wp(25), // Add maxHeight to prevent excessive growth
             }}>
             <TextInput
-              placeholder="Type Your Message..."
+              placeholder={translate(lngKey.TypeYourMessage)}
               placeholderTextColor={'#ACACAC'}
               style={{
                 fontFamily: FontsVariant.FigtreeRegular,

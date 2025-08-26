@@ -129,9 +129,11 @@ const TrainingCard = ({
             </View>
             <BlankSpace height={hp(1)} />
             <CustomText
-              text={`Completed ${
+              text={`${translate('Completed')} ${
                 'watched_videos' in item ? item?.watched_videos : 0
-              } modules of ${'total_videos' in item ? item?.total_videos : 0}`}
+              } ${translate('modulesof')} ${
+                'total_videos' in item ? item?.total_videos : 0
+              }`}
               fontSize={textSize.small_2xl}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_004}

@@ -103,7 +103,7 @@ const Notification = () => {
             selectedTab === 'General' && styles.activeTabButton,
           ]}>
           <CustomText
-            text={'General'}
+            text={translate(lngKey.General)}
             fontSize={textSize.small_3x}
             style={[
               styles.tabText,

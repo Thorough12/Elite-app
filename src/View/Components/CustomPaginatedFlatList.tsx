@@ -1,6 +1,8 @@
 import React from 'react';
 import { FlatList, ActivityIndicator, View, RefreshControl, StyleSheet, Text } from 'react-native';
 import { useColor } from '../../Model/Color/useColor';
+import { useTranslate } from '../../i18n/useTranslate';
+import { lngKey } from '../../i18n/lngKey';
 
 interface CustomFlatListProps<T> {
   data: T[];
@@ -37,6 +39,7 @@ export function CustomPaginatedFlatList<T>({
 }: CustomFlatListProps<T>) {
 
   const colors = useColor()
+  const {translate}=useTranslate();
   const isInitialLoading = isLoading && data?.length === 0;
   // Fallback to old logic if isPaginating is not provided
   const showPaginating = typeof isPaginating === 'boolean'
@@ -85,7 +88,7 @@ export function CustomPaginatedFlatList<T>({
               <ActivityIndicator style={{ opacity: 0 }} />
               {/* To keep vertical centering if needed */}
               <View>
-                <Text style={styles.emptyText}>No data found</Text>
+                <Text style={styles.emptyText}>{translate(lngKey.NoDataFound)}</Text>
               </View>
             </View>
           )
