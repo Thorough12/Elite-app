@@ -317,5 +317,8 @@ export const rs = {
     ChooseOption: 'Выберите вариант, чтобы добавить фото профиля',
     TakePhoto: 'Сделать фото',
     ChooseFromGallery: 'Выбрать из галереи',
+
+    permission_needed: 'Требуется разрешение',
+    FeatureUnavailable: 'Функция недоступна',
   },
 };

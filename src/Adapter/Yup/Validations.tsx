@@ -40,6 +40,35 @@ export const Validations = {
       // Reject if all digits are the same
       return !/^(.)\1+$/.test(value);
     }),
+
+  // -----------previous validation--------------
+  // dob: object({
+  //   day: string()
+  //     .required('Day is required')
+  //     .test('day-valid', 'Enter valid day', value => {
+  //       if (value == null) return false;
+  //       if (!/^\d{1,2}$/.test(value)) return false;
+  //       const d = parseInt(value, 10);
+  //       return d >= 1 && d <= 31;
+  //     }),
+  //   month: string()
+  //     .required('Month is required')
+  //     .test('month-valid', 'Enter valid month', value => {
+  //       if (value == null) return false;
+  //       if (!/^\d{1,2}$/.test(value)) return false;
+  //       const m = parseInt(value, 10);
+  //       return m >= 1 && m <= 12;
+  //     }),
+  //   year: string()
+  //     .required('Year is required')
+  //     .matches(/^\d{4}$/, 'Enter valid year')
+  //     .test('min-year', 'Year must be greater than or equal to 1947', (value) => {
+  //     if (!value) return false;
+  //     const yearNum = parseInt(value, 10);
+  //     return yearNum >= 1947;
+  // }),
+
+  // -------------new validation code--------------
   dob: object({
     day: string()
       .required('Day is required')
@@ -49,6 +78,7 @@ export const Validations = {
         const d = parseInt(value, 10);
         return d >= 1 && d <= 31;
       }),
+
     month: string()
       .required('Month is required')
       .test('month-valid', 'Enter valid month', value => {
@@ -57,9 +87,20 @@ export const Validations = {
         const m = parseInt(value, 10);
         return m >= 1 && m <= 12;
       }),
+
     year: string()
       .required('Year is required')
-      .matches(/^\d{4}$/, 'Enter valid year'),
+      .matches(/^\d{4}$/, 'Enter valid year')
+      .test('min-year', 'should be greater 1947', value => {
+        if (!value) return false;
+        const yearNum = parseInt(value, 10);
+        return yearNum >= 1947;
+      })
+      .test('max-year', 'Year cannot be in the future', value => {
+        if (!value) return false;
+        const yearNum = parseInt(value, 10);
+        return yearNum <= new Date().getFullYear();
+      }),
   }),
 
   social_security_no: string(),

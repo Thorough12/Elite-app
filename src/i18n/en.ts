@@ -317,5 +317,8 @@ export const en = {
     ChooseOption: 'Choose an option to add your profile picture photo',
     TakePhoto: 'Take Photo',
     ChooseFromGallery: 'Choose from Gallery',
+
+    permission_needed: 'Permission needed',
+    FeatureUnavailable: 'Feature Unavailable',
   },
 };

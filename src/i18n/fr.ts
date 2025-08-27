@@ -321,5 +321,8 @@ export const fr = {
     ChooseOption: 'Choisissez une option pour ajouter votre photo de profil',
     TakePhoto: 'Prendre une photo',
     ChooseFromGallery: 'Choisir depuis la galerie',
+
+    permission_needed: 'Autorisation requise',
+    FeatureUnavailable: 'Fonction non disponible',
   },
 };

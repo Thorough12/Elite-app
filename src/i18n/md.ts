@@ -308,5 +308,8 @@ export const md = {
     ChooseOption: '選擇一個選項來新增您的個人頭像',
     TakePhoto: '拍照',
     ChooseFromGallery: '從相簿中選擇',
+
+    permission_needed: '需要权限',
+    FeatureUnavailable: '功能不可用',
   },
 };

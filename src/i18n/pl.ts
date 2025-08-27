@@ -319,5 +319,8 @@ export const pl = {
     ChooseOption: 'Wybierz opcję, aby dodać swoje zdjęcie profilowe',
     TakePhoto: 'Zrób zdjęcie',
     ChooseFromGallery: 'Wybierz z galerii',
+
+    permission_needed: 'Wymagane uprawnienie',
+    FeatureUnavailable: 'Funkcja niedostępna',
   },
 };

@@ -325,5 +325,8 @@ export const tg = {
       'Pumili ng opsyon upang magdagdag ng iyong larawan sa profile',
     TakePhoto: 'Kunan ng larawan',
     ChooseFromGallery: 'Pumili mula sa gallery',
+
+    permission_needed: 'Kailangan ng pahintulot',
+    FeatureUnavailable: 'Hindi magagamit ang tampok',
   },
 };

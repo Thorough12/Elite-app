@@ -309,5 +309,8 @@ export const cn = {
     ChooseOption: '揀一個選項嚟新增你嘅頭像相片',
     TakePhoto: '拍照',
     ChooseFromGallery: '從相簿揀選',
+
+    permission_needed: '需要權限',
+    FeatureUnavailable: '功能不可用',
   },
 };

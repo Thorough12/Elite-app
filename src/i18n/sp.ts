@@ -318,5 +318,8 @@ export const sp = {
     ChooseOption: 'Elige una opción para añadir tu foto de perfil',
     TakePhoto: 'Tomar foto',
     ChooseFromGallery: 'Elegir de la galería',
+
+    permission_needed: 'Permiso necesario',
+    FeatureUnavailable: 'Función no disponible',
   },
 };

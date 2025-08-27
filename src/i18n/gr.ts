@@ -320,5 +320,8 @@ export const gr = {
     ChooseOption: 'Wählen Sie eine Option, um Ihr Profilbild hinzuzufügen',
     TakePhoto: 'Foto aufnehmen',
     ChooseFromGallery: 'Aus Galerie auswählen',
+
+    permission_needed: 'Berechtigung erforderlich',
+    FeatureUnavailable: 'Funktion nicht verfügbar',
   },
 };

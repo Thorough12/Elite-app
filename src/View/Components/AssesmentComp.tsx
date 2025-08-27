@@ -1,5 +1,5 @@
 import React from 'react';
-import {StyleSheet, View} from 'react-native';
+import {ScrollView, StyleSheet, View} from 'react-native';
 import {useResponsive} from '../../Controller/Styles/useResponsive';
 import {useColor} from '../../Model/Color/useColor';
 import {SizeType, useSize} from '../../Utils/useSize';
@@ -70,6 +70,7 @@ const AssesmentComp: React.FC<AssesmentCompProp> = ({
           fontSize={textSize.small_4x}
           color={Colors.secondary_003}
         />
+        <BlankSpace width={wp(2)} />
         <CustomImage
           source={images.calender}
           resizeMode="contain"
@@ -104,6 +105,7 @@ const AssesmentComp: React.FC<AssesmentCompProp> = ({
           fontSize={textSize.small_4x}
           color={Colors.secondary_003}
         />
+        <BlankSpace width={wp(2)} />
         <CustomImage
           source={images.clock}
           resizeMode="contain"

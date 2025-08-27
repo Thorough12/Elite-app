@@ -314,5 +314,8 @@ export const hc = {
     ChooseOption: 'Chwazi yon opsyon pou ajoute foto pwofil ou',
     TakePhoto: 'Pran foto',
     ChooseFromGallery: 'Chwazi nan galri',
+
+    permission_needed: 'Otorizasyon nesesè',
+    FeatureUnavailable: 'Fonksyon pa disponib',
   },
 };
