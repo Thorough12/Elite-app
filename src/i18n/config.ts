@@ -30,8 +30,8 @@ i18n
       de: { translation: gr.translation },
       pl: { translation: pl.translation },
       tl: { translation: tg.translation },
-      'zh-Hans': { translation: md.translation },
-      'zh-Hant': { translation: cn.translation },
+      zh_HAns: { translation: md.translation },
+      zh_HAnt: { translation: cn.translation },
       ht: { translation: hc.translation },
 
     },

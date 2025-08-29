@@ -51,7 +51,7 @@ export const hc = {
     Chooselocation: 'Chwazi kote a',
     Services: 'Sèvis',
     Selectyourservice: 'Chwazi sèvis ou',
-    WelcometoElite: 'Byenveni nan\nElite',
+    WelcometoElite: 'Byenveni nan Elite',
     YourTrustedHomeCare: 'Konpayon konfyans ou pou swen lakay!',
     Pleasesigninyour: 'Tanpri ouvri sesyon pou kòmanse.',
     Email: 'Imèl',

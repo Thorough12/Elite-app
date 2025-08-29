@@ -51,7 +51,7 @@ export const rs = {
     Chooselocation: 'Выберите местоположение',
     Services: 'Сервисы',
     Selectyourservice: 'Выберите сервис',
-    WelcometoElite: 'Добро пожаловать в\nElite',
+    WelcometoElite: 'Добро пожаловать в Elite',
     YourTrustedHomeCare: 'Ваш надежный помощник по уходу на дому!',
     Pleasesigninyour: 'Пожалуйста, войдите в аккаунт, чтобы начать.',
     Email: 'Email',

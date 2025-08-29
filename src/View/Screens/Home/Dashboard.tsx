@@ -49,7 +49,7 @@ import LinearGradientWrapper from '../../../Utils/LinearGradientWrapper';
 import DashboardScreenSkeleton from '../../../Model/Skeleton/DashboardScreenSkeleton';
 import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
-import { changeNewNotificationStatus } from '../../../Model/Notification/notificationSlice';
+import { changeNewChatStatus, changeNewNotificationStatus } from '../../../Model/Notification/notificationSlice';
 import WelcomeComponent from '../../Components/WelcomeComponent';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Dashboard>;
@@ -137,7 +137,10 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
           userName={userDetails?.full_name || ''}
           isSearch={!isAllListsEmpty()}
           onIconPress={() => navigation.navigate(Screens.ProfileDetails)}
-          onChatPress={() => navigation.navigate(Screens.ChatList)}
+          onChatPress={() => {
+            dispatch(changeNewChatStatus(false))
+            navigation.navigate(Screens.ChatList)
+          }}
           onBellPress={() => {
             dispatch(changeNewNotificationStatus(false));
             navigation.navigate(Screens.Notification)

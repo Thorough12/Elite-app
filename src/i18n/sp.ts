@@ -51,7 +51,7 @@ export const sp = {
     Chooselocation: 'Elegir ubicación',
     Services: 'Servicios',
     Selectyourservice: 'Selecciona tu servicio',
-    WelcometoElite: 'Bienvenido a\nElite',
+    WelcometoElite: 'Bienvenido a Elite',
     YourTrustedHomeCare: 'Tu compañero de atención domiciliaria de confianza !',
     Pleasesigninyour: 'Por favor inicia sesión para comenzar.',
     Email: 'Correo electrónico',

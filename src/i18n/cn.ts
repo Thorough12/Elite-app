@@ -40,7 +40,7 @@ export const cn = {
     Chooselocation: '選擇地點',
     Services: '服務',
     Selectyourservice: '揀你嘅服務',
-    WelcometoElite: '歡迎嚟到\nElite',
+    WelcometoElite: '歡迎嚟到 Elite',
     YourTrustedHomeCare: '你可信賴嘅家庭護理夥伴！',
     Pleasesigninyour: '請登入你嘅帳戶以開始。',
     Email: '電郵',

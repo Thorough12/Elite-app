@@ -69,7 +69,7 @@ import { CustomImage } from '../../../Components/CustomImage';
 import { images } from '../../../../Utils/ImagePath';
 import { ImageViewModal } from '../../../Components/ImageViewModal';
 import React from 'react';
-import { changeNewNotificationStatus } from '../../../../Model/Notification/notificationSlice';
+import { changeNewChatStatus, changeNewNotificationStatus } from '../../../../Model/Notification/notificationSlice';
 import WelcomeComponent from '../../../Components/WelcomeComponent';
 
 export const HomeScreen = () => {
@@ -169,7 +169,10 @@ export const HomeScreen = () => {
         dispatch(changeNewNotificationStatus(false));
         navigation.navigate(Screens.Notification)
       }}
-      onChatPress={() => navigation.navigate(Screens.ChatList)}
+      onChatPress={() => {
+        dispatch(changeNewChatStatus(false))
+        navigation.navigate(Screens.ChatList)
+      }}
     />
   );
 
@@ -235,7 +238,7 @@ export const HomeScreen = () => {
 
   const renderWelcomeNote = () => {
     return (
-      <WelcomeComponent/>
+      <WelcomeComponent />
     );
   };
 

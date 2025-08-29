@@ -94,7 +94,7 @@ export const NavigationContainerStack = (): JSX.Element => {
 
       // mark chat flag for chat notifications
       const messageType = (remoteMessage?.data as any)?.type;
-      if (messageType === 'Message') {
+      if (title === 'Message') {
         dispatch(changeNewChatStatus(true));
       }else{
         dispatch(changeNewNotificationStatus(true));
@@ -114,12 +114,17 @@ export const NavigationContainerStack = (): JSX.Element => {
           remoteMessage,
         );
         // dispatch(changeNewNotificationStatus(true));
-        const messageType = (remoteMessage?.data as any)?.type;
-        if (messageType === 'Message') {
-          dispatch(changeNewChatStatus(true));
-        }else{
-          dispatch(changeNewNotificationStatus(true));
-        }
+         //added forground notification
+      const title = remoteMessage?.notification?.title ?? 'Notification';
+      const body = remoteMessage?.notification?.body ?? '';
+
+      // mark chat flag for chat notifications
+      const messageType = (remoteMessage?.data as any)?.type;
+      if (title === 'Message') {
+        dispatch(changeNewChatStatus(true));
+      }else{
+        dispatch(changeNewNotificationStatus(true));
+      }
       },
     );
 
@@ -133,12 +138,17 @@ export const NavigationContainerStack = (): JSX.Element => {
             remoteMessage,
           );
           // dispatch(changeNewNotificationStatus(true));
-          const messageType = (remoteMessage?.data as any)?.type;
-          if (messageType === 'Message') {
-            dispatch(changeNewChatStatus(true));
-          }else{
-            dispatch(changeNewNotificationStatus(true));
-          }
+        //added forground notification
+      const title = remoteMessage?.notification?.title ?? 'Notification';
+      const body = remoteMessage?.notification?.body ?? '';
+
+      // mark chat flag for chat notifications
+      const messageType = (remoteMessage?.data as any)?.type;
+      if (title === 'Message') {
+        dispatch(changeNewChatStatus(true));
+      }else{
+        dispatch(changeNewNotificationStatus(true));
+      }
         }
       });
 

@@ -55,14 +55,14 @@ export const LanguageSelectionData: LanguageType[] = [
     img: images.flag3,
     language: 'Mandarin',
     // value: 'zh-CN',
-    value: 'zh-Hans',
+    value: 'zh_HAns',
   },
   {
     id: 10,
     img: images.flag2,
     language: 'Cantonese',
     // value: 'zh-HK',
-    value: 'zh-Hant',
+    value: 'zh_HAnt',
   },
   {
     id: 11,

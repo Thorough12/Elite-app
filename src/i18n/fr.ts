@@ -55,7 +55,7 @@ export const fr = {
     Chooselocation: 'Choisissez un emplacement',
     Services: 'Services',
     Selectyourservice: 'Sélectionnez votre service',
-    WelcometoElite: 'Bienvenue chez\nElite',
+    WelcometoElite: 'Bienvenue chez Elite',
     YourTrustedHomeCare: 'Votre compagnon de soins à domicile de confiance !',
     Pleasesigninyour: 'Veuillez vous connecter à votre compte pour commencer.',
     Email: 'E‑mail',

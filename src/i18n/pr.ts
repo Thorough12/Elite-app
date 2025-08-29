@@ -56,7 +56,7 @@ export const pr = {
     Chooselocation: 'Escolher localização',
     Services: 'Serviços',
     Selectyourservice: 'Selecione seu serviço',
-    WelcometoElite: 'Bem‑vindo ao\nElite',
+    WelcometoElite: 'Bem‑vindo ao Elite',
     YourTrustedHomeCare: 'Seu confiável parceiro de cuidados em casa!',
     Pleasesigninyour: 'Por favor, entre na sua conta para começar.',
     Email: 'E‑mail',

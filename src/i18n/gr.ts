@@ -52,7 +52,7 @@ export const gr = {
     Chooselocation: 'Ort wählen',
     Services: 'Dienstleistungen',
     Selectyourservice: 'Dienst auswählen',
-    WelcometoElite: 'Willkommen bei\nElite',
+    WelcometoElite: 'Willkommen bei Elite',
     YourTrustedHomeCare: 'Ihr vertrauenswürdiger Partner für häusliche Pflege!',
     Pleasesigninyour: 'Bitte melden Sie sich an, um zu beginnen.',
     Email: 'E-Mail',

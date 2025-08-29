@@ -40,7 +40,7 @@ export const en = {
     Chooselocation: 'Choose location',
     Services: 'Services',
     Selectyourservice: 'Select your service',
-    WelcometoElite: 'Welcome to\nElite',
+    WelcometoElite: 'Welcome to Elite',
     YourTrustedHomeCare: 'Your Trusted Home Care Companion!',
     Pleasesigninyour: 'Please sign in your account to get started.',
     Email: 'Email',

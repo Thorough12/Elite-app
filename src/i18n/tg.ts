@@ -52,7 +52,7 @@ export const tg = {
     Chooselocation: 'Pumili ng lokasyon',
     Services: 'Serbisyo',
     Selectyourservice: 'Piliin ang iyong serbisyo',
-    WelcometoElite: 'Maligayang pagdating sa\nElite',
+    WelcometoElite: 'Maligayang pagdating sa Elite',
     YourTrustedHomeCare: 'Iyong pinagkakatiwalaang kasama sa Home Care!',
     Pleasesigninyour:
       'Mangyaring mag-sign in sa iyong account upang magsimula.',

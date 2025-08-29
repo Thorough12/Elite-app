@@ -49,7 +49,7 @@ export const md = {
     Chooselocation: '选择位置',
     Services: '服务',
     Selectyourservice: '选择您的服务',
-    WelcometoElite: '欢迎来到\nElite',
+    WelcometoElite: '欢迎来到 Elite',
     YourTrustedHomeCare: '您值得信赖的家庭护理伙伴！',
     Pleasesigninyour: '请登录账户以开始使用。',
     Email: '电子邮件',
