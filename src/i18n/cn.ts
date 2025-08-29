@@ -28,7 +28,7 @@ export const cn = {
     MM: '月',
     YYYY: '年',
     Enterbio: '輸入個人簡介',
-    Description: '描述',
+  Description: '描述',
     Role: '角色',
     Client: '客戶',
     Caregiver: '照顧者',
@@ -40,7 +40,7 @@ export const cn = {
     Chooselocation: '選擇地點',
     Services: '服務',
     Selectyourservice: '揀你嘅服務',
-    WelcometoElite: '歡迎嚟到 Elite',
+    WelcometoElite: '歡迎嚟到精英',
     YourTrustedHomeCare: '你可信賴嘅家庭護理夥伴！',
     Pleasesigninyour: '請登入你嘅帳戶以開始。',
     Email: '電郵',
@@ -312,5 +312,8 @@ export const cn = {
 
     permission_needed: '需要權限',
     FeatureUnavailable: '功能不可用',
+
+    NoInternetConnection: '冇網絡連接',
+    PleaseCheckInternetConnection: '請檢查你嘅網絡連接',
   },
 };

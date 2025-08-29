@@ -328,5 +328,8 @@ export const tg = {
 
     permission_needed: 'Kailangan ng pahintulot',
     FeatureUnavailable: 'Hindi magagamit ang tampok',
+
+    NoInternetConnection: 'Walang koneksyon sa internet',
+    PleaseCheckInternetConnection: 'Pakisuri ang iyong koneksyon sa internet',
   },
 };

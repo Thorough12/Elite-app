@@ -295,21 +295,24 @@ const ProfileDetails = () => {
             userDetails.gender?.length
               ? userDetails.gender.charAt(0).toUpperCase() +
                 userDetails.gender.slice(1)
-              : ''
+              : translate(lngKey.NoDataFound)
           }
         />
         <ProfileDetailsListCard
           heading={translate(lngKey.DOB)}
-          details={userDetails.dob || ''}
+          details={userDetails.dob || translate(lngKey.NoDataFound)}
         />
         <ProfileDetailsListCard
           heading={translate(lngKey.Location)}
-          details={userDetails?.street_address || ''}
+          details={userDetails?.street_address || translate(lngKey.NoDataFound)}
         />
 
         <ProfileDetailsListCard
           heading={translate(lngKey.PrimaryLanguage)}
-          details={returnTheLanguage(userDetails?.language) || ''}
+          details={
+            returnTheLanguage(userDetails?.language) ||
+            translate(lngKey.NoDataFound)
+          }
         />
 
         <ProfileDetailsListCard
@@ -325,7 +328,7 @@ const ProfileDetails = () => {
 
         <ProfileDetailsListCard
           heading={translate(lngKey.About)}
-          details={userDetails?.about || ''}
+          details={userDetails?.about || translate(lngKey.NoDataFound)}
         />
       </View>
     );
@@ -355,65 +358,79 @@ const ProfileDetails = () => {
 
           <ProfileDetailsListCard
             heading={lngKey.DOB}
-            details={userDetails.dob || ''}
+            details={userDetails.dob || translate(lngKey.NoDataFound)}
           />
           <ProfileDetailsListCard
             heading={translate(lngKey.Homeaddress)}
-            details={userDetails?.street_address || ''}
+            details={
+              userDetails?.street_address || translate(lngKey.NoDataFound)
+            }
           />
           {/* ---added primaryt language suggestion */}
           <ProfileDetailsListCard
             heading={translate(lngKey.PrimaryLanguage)}
-            details={userDetails?.language || ''}
+            details={userDetails?.language || translate(lngKey.NoDataFound)}
           />
 
           <ProfileDetailsListCard
             heading={translate(lngKey.Emmergencycontactname)}
-            details={'Mohny John'}
+            details={
+              userDetails.emergency_contact_name ||
+              translate(lngKey.NoDataFound)
+            }
           />
 
           <ProfileDetailsListCard
             heading={translate(lngKey.Emmergencyphoneno)}
-            details={userDetails.phone || ''}
+            details={userDetails.phone || translate(lngKey.NoDataFound)}
           />
 
           <ProfileDetailsListCard
             heading={translate(lngKey.EmploymentStatus)}
-            details={userDetails.employee_status || ''}
+            details={
+              userDetails.employee_status || translate(lngKey.NoDataFound)
+            }
           />
 
           <ProfileDetailsListCard
             heading={translate(lngKey.Yearsofrelevantexperience)}
-            details={String(userDetails?.year_of_experience || '')}
+            details={String(
+              userDetails?.year_of_experience || translate(lngKey.NoDataFound),
+            )}
           />
 
           <ProfileDetailsListCard
             heading={translate(lngKey.LicenseType)}
-            details={userDetails?.licence_type || ''}
+            details={userDetails?.licence_type || translate(lngKey.NoDataFound)}
           />
           <ProfileDetailsListCard
             heading={translate(lngKey.Licensenumber)}
-            details={userDetails?.licence_number || ''}
+            details={
+              userDetails?.licence_number || translate(lngKey.NoDataFound)
+            }
           />
           <ProfileDetailsListCard
             heading={translate(lngKey.EmployeeID)}
-            details={userDetails?.employee_id || ''}
+            details={userDetails?.employee_id || translate(lngKey.NoDataFound)}
           />
           <ProfileDetailsListCard
             heading={translate(lngKey.Role)}
-            details={userDetails?.role || ''}
+            details={userDetails?.role || translate(lngKey.NoDataFound)}
           />
           <ProfileDetailsListCard
             heading={translate(lngKey.SocialSecuritynumber)}
-            details={userDetails?.SSN || ''}
+            details={userDetails?.SSN || translate(lngKey.NoDataFound)}
           />
           <ProfileDetailsListCard
             heading={translate(lngKey.About)}
-            details={userDetails?.about || ''}
+            details={userDetails?.about || translate(lngKey.NoDataFound)}
           />
           <ProfileDetailsListCard
             heading={translate(lngKey.Services)}
-            details={extractNamesString(userDetails?.services) || ''}
+            details={
+              extractNamesString(userDetails?.services) ||
+              translate(lngKey.NoDataFound)
+            }
           />
         </View>
       </>

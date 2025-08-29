@@ -1,5 +1,5 @@
-import { ImageRequireSource } from 'react-native';
-import { Image } from 'react-native-reanimated/lib/typescript/Animated';
+import {ImageRequireSource} from 'react-native';
+import {Image} from 'react-native-reanimated/lib/typescript/Animated';
 export const images = {
   logo: require('../Assets/Images/logo.png') as ImageRequireSource,
   clap: require('../Assets/Images/clap.png') as ImageRequireSource,
@@ -13,6 +13,8 @@ export const images = {
   writenote: require('../Assets/Images/writenote.png') as ImageRequireSource,
   whitelocation:
     require('../Assets/Images/whitelocation.png') as ImageRequireSource,
+  nointernet: require('../Assets/Images/nointernet.png') as ImageRequireSource,
+  nowifi: require('../Assets/Images/nowifi.png') as ImageRequireSource,
   settingshistory:
     require('../Assets/Images/settingshistory.png') as ImageRequireSource,
   noteadd: require('../Assets/Images/noteadd.png') as ImageRequireSource,
@@ -159,7 +161,8 @@ export const images = {
     require('../Assets/Images/welcome_note.png') as ImageRequireSource,
   doubleCheck:
     require('../Assets/Images/double_check.png') as ImageRequireSource,
-  groupPlaceHolder: require('../Assets/Images/group_default.png') as ImageRequireSource,
+  groupPlaceHolder:
+    require('../Assets/Images/group_default.png') as ImageRequireSource,
   downloadImg: require('../Assets/Images/download.png') as ImageRequireSource,
-  thumbUp:require('../Assets/Images/thumb-up.png') as ImageRequireSource
+  thumbUp: require('../Assets/Images/thumb-up.png') as ImageRequireSource,
 };

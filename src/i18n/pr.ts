@@ -322,5 +322,9 @@ export const pr = {
 
     permission_needed: 'Permissão necessária',
     FeatureUnavailable: 'Recurso indisponível',
+
+    NoInternetConnection: 'Sem conexão com a Internet',
+    PleaseCheckInternetConnection:
+      'Por favor, verifique sua conexão com a Internet',
   },
 };

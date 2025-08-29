@@ -320,5 +320,9 @@ export const rs = {
 
     permission_needed: 'Требуется разрешение',
     FeatureUnavailable: 'Функция недоступна',
+
+    NoInternetConnection: 'Нет подключения к Интернету',
+    PleaseCheckInternetConnection:
+      'Пожалуйста, проверьте подключение к Интернету',
   },
 };

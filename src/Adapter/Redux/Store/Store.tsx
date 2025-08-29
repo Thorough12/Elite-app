@@ -1,14 +1,13 @@
-import { combineReducers, configureStore, Reducer } from '@reduxjs/toolkit';
+import {combineReducers, configureStore, Reducer} from '@reduxjs/toolkit';
 import themeReducer from '../../../Model/Theme/themeSlice';
 import logger from 'redux-logger';
 import AuthSlice from '../../../Model/Auth/authSlice';
 import AppointmentSlice from '../../../Model/Appointment/appointmentSlice';
 import TrainingSlice from '../../../Model/TrainingModule/trainingSlice';
-import  DashboardSlice  from '../../../Model/Client/dashboardSlice';
+import DashboardSlice from '../../../Model/Client/dashboardSlice';
 import MasterDataSlice from '../../../Model/MasterData/MasterDataSlice';
-import NotificationSlice  from '../../../Model/Notification/notificationSlice';
+import NotificationSlice from '../../../Model/Notification/notificationSlice';
 import UtilitySlice from '../../../Model/Utility/UtilitySlice';
-
 
 const appReducer: any = combineReducers({
   theme: themeReducer,
@@ -18,7 +17,8 @@ const appReducer: any = combineReducers({
   DashboardSlice,
   MasterDataSlice,
   NotificationSlice,
-  UtilitySlice
+  UtilitySlice,
+ 
 });
 
 const rootReducer: Reducer | any = (state: RootState, action: any) => {

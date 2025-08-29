@@ -1,3 +1,4 @@
+/* eslint-disable react/react-in-jsx-scope */
 import { View } from 'react-native';
 import { CustomText } from './CustomText';
 import { FontsVariant } from '../../Utils/fontsVariant';

@@ -323,5 +323,9 @@ export const gr = {
 
     permission_needed: 'Berechtigung erforderlich',
     FeatureUnavailable: 'Funktion nicht verfügbar',
+
+    NoInternetConnection: 'Keine Internetverbindung',
+    PleaseCheckInternetConnection:
+      'Bitte überprüfen Sie Ihre Internetverbindung',
   },
 };

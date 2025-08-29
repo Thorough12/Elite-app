@@ -321,5 +321,9 @@ export const sp = {
 
     permission_needed: 'Permiso necesario',
     FeatureUnavailable: 'Función no disponible',
+
+    NoInternetConnection: 'Sin conexión a Internet',
+    PleaseCheckInternetConnection:
+      'Por favor, verifique su conexión a Internet',
   },
 };

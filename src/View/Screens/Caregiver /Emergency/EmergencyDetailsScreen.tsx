@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 /* eslint-disable react/react-in-jsx-scope */
 import {Image, ScrollView, StatusBar, StyleSheet, View} from 'react-native';
 import {useResponsive} from '../../../../Controller/Styles/useResponsive';
@@ -98,7 +99,7 @@ export const EmergencyDetailsScreen = () => {
             <BlankSpace height={hp(5)} />
 
             <CustomText
-              text={schedule?.client_name || ''}
+              text={schedule?.client_name || translate(lngKey.NoDataFound)}
               fontSize={textSize.small_4x}
               fontFamily={FontsVariant.FigtreeBold}
               color={Colors.secondary_001}
@@ -115,7 +116,7 @@ export const EmergencyDetailsScreen = () => {
               />
               <BlankSpace width={wp(2)} />
               <CustomText
-                text={schedule?.service_type || ''}
+                text={schedule?.service_type || translate(lngKey.NoDataFound)}
                 fontSize={textSize.small_4x}
                 fontFamily={FontsVariant.FigtreeBold}
                 color={Colors.secondary_001}
@@ -222,27 +223,35 @@ export const EmergencyDetailsScreen = () => {
           }}>
           <ProfileDetailsListCard
             heading={translate(lngKey.Gender)}
-            details={capitalizeFirstLetter(schedule?.client_gender) || ''}
+            details={
+              capitalizeFirstLetter(schedule?.client_gender) ||
+              translate(lngKey.NoDataFound)
+            }
           />
           <ProfileDetailsListCard
             heading={translate(lngKey.PatientAge)}
-            details={getAgeFromDOB(schedule?.client_dob) || ''}
+            details={
+              getAgeFromDOB(schedule?.client_dob) ||
+              translate(lngKey.NoDataFound)
+            }
           />
           <ProfileDetailsListCard
             heading={translate(lngKey.Location)}
-            details={schedule?.address || ''}
+            details={schedule?.address || translate(lngKey.NoDataFound)}
           />
           <ProfileDetailsListCard
             heading={translate(lngKey.PhoneNo)}
-            details={schedule?.client_phone || ''}
+            details={schedule?.client_phone || translate(lngKey.NoDataFound)}
           />
           <ProfileDetailsListCard
             heading={translate(lngKey.Description)}
-            details={schedule?.client_description || ''}
+            details={
+              schedule?.client_description || translate(lngKey.NoDataFound)
+            }
           />
           <ProfileDetailsListCard
             heading={translate(lngKey.SpecialNote)}
-            details={schedule?.special_note || ''}
+            details={schedule?.special_note || translate(lngKey.NoDataFound)}
           />
         </View>
 

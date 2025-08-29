@@ -7,16 +7,18 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import React, { PropsWithChildren, useState } from 'react';
-import { useResponsive } from '../../Controller/Styles/useResponsive';
-import { useColor } from '../../Model/Color/useColor';
-import { CustomText } from './CustomText';
-import { textSize } from '../../Utils/textSize';
-import { FontsVariant } from '../../Utils/fontsVariant';
-import { CustomImage } from './CustomImage';
-import { images } from '../../Utils/ImagePath';
-import { useNavigation } from '@react-navigation/native';
-import { BlankSpace } from './BlankSpace';
+import React, {PropsWithChildren, useState} from 'react';
+import {useResponsive} from '../../Controller/Styles/useResponsive';
+import {useColor} from '../../Model/Color/useColor';
+import {CustomText} from './CustomText';
+import {textSize} from '../../Utils/textSize';
+import {FontsVariant} from '../../Utils/fontsVariant';
+import {CustomImage} from './CustomImage';
+import {images} from '../../Utils/ImagePath';
+import {useNavigation} from '@react-navigation/native';
+import {BlankSpace} from './BlankSpace';
+import {useTranslate} from '../../i18n/useTranslate';
+import {lngKey} from '../../i18n/lngKey';
 
 type CommonHeaderPropType = {
   title: string;
@@ -32,8 +34,8 @@ type CommonHeaderPropType = {
   isSearch?: boolean;
   mainContainerStyle?: ViewStyle;
   onEditPress?: () => void;
-  onChangeText?: (txt: string) => void
-  value?: string
+  onChangeText?: (txt: string) => void;
+  value?: string;
 };
 
 const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
@@ -46,10 +48,11 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
   onEditPress,
   mainContainerStyle,
   onChangeText,
-  value = ""
+  value = '',
 }) => {
-  const { hp, wp } = useResponsive();
+  const {hp, wp} = useResponsive();
   const Colors = useColor();
+  const {translate} = useTranslate();
 
   const navigation = useNavigation();
 
@@ -65,12 +68,11 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
             paddingHorizontal: wp(5),
             // top: hp(4),
             width: wp(100),
-
           },
           mainContainerStyle,
         ]}>
         {/* Left Section */}
-        <View style={{ width: wp(20), alignItems: 'flex-start' }}>
+        <View style={{width: wp(20), alignItems: 'flex-start'}}>
           {isBack ? (
             <Pressable
               style={{
@@ -95,13 +97,15 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
         </View>
 
         {/* Center Title */}
-        <View style={{ flex: 1, alignItems: 'center' }}>
+        <View style={{flex: 1, alignItems: 'center'}}>
           <CustomText
             text={title}
             fontSize={textSize.small_4x}
             fontFamily={FontsVariant.FigtreeSemiBold}
             style={{
-              color: isProfilePage ? Colors.secondary_001 : Colors.secondary_006,
+              color: isProfilePage
+                ? Colors.secondary_001
+                : Colors.secondary_006,
             }}
           />
         </View>
@@ -170,11 +174,11 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
             paddingHorizontal: 10,
             paddingVertical: 5,
             alignSelf: 'center', // Center horizontally
-            marginTop: hp(2),    // Space below header
+            marginTop: hp(2), // Space below header
           }}>
           <Image
             source={images.search}
-            style={{ width: 20, height: 20, margin: 10 }}
+            style={{width: 20, height: 20, margin: 10}}
           />
           <TextInput
             style={{
@@ -184,10 +188,10 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
               fontWeight: '500',
               fontFamily: FontsVariant.FigtreeMedium,
             }}
-            placeholder="Search"
+            placeholder={translate(lngKey.Search)}
             placeholderTextColor="#7C7C7C"
             value={value}
-            onChangeText={(txt) => onChangeText && onChangeText(txt)}
+            onChangeText={txt => onChangeText && onChangeText(txt)}
           />
         </View>
       ) : null}

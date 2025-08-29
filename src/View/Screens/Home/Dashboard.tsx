@@ -11,35 +11,35 @@ import {
   View,
   RefreshControl,
 } from 'react-native';
-import React, { useState, useRef, useEffect } from 'react';
+import React, {useState, useRef, useEffect} from 'react';
 import Defaultbackground from '../../Components/Defaultbackground';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
-import { useColor } from '../../../Model/Color/useColor';
-import { useSize } from '../../../Utils/useSize';
-import { NativeStackScreenProps } from '@react-navigation/native-stack';
+import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {useColor} from '../../../Model/Color/useColor';
+import {useSize} from '../../../Utils/useSize';
+import {NativeStackScreenProps} from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
 import DashboardHeader from '../../Components/DashboardHeader';
-import { BlankSpace } from '../../Components/BlankSpace';
-import { CustomText } from '../../Components/CustomText';
-import { FontsVariant } from '../../../Utils/fontsVariant';
-import { textSize } from '../../../Utils/textSize';
-import { images } from '../../../Utils/ImagePath';
-import { CustomImage } from '../../Components/CustomImage';
-import { AllServiceData, DashboardServiceData } from '../../Components/Const';
+import {BlankSpace} from '../../Components/BlankSpace';
+import {CustomText} from '../../Components/CustomText';
+import {FontsVariant} from '../../../Utils/fontsVariant';
+import {textSize} from '../../../Utils/textSize';
+import {images} from '../../../Utils/ImagePath';
+import {CustomImage} from '../../Components/CustomImage';
+import {AllServiceData, DashboardServiceData} from '../../Components/Const';
 import Dashboardlisting from '../../Components/Dashboardlisting';
-import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
-import { useGetServices } from '../../../Utils/ClientApi/Services';
+import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import {useGetServices} from '../../../Utils/ClientApi/Services';
 import DashboardSkeleton from '../../../Model/Skeleton/DashboardSkeleton';
 import {
   useGetCaregiver,
   useGetScheduleCaregiver,
 } from '../../../Utils/ClientApi/Caregiver';
-import { CaregiverCardForClient } from '../../Components/CaregiverCardForClient';
-import { CaregiverProfile } from '../../../Types/ClientTypes';
-import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import {CaregiverCardForClient} from '../../Components/CaregiverCardForClient';
+import {CaregiverProfile} from '../../../Types/ClientTypes';
+import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
 import {
   setCarePlanDetails,
   setTheCaregiverId,
@@ -47,16 +47,19 @@ import {
 import CaregiverCardSkeleton from '../../../Model/Skeleton/CaregiverCardSkeleton';
 import LinearGradientWrapper from '../../../Utils/LinearGradientWrapper';
 import DashboardScreenSkeleton from '../../../Model/Skeleton/DashboardScreenSkeleton';
-import { useTranslate } from '../../../i18n/useTranslate';
-import { lngKey } from '../../../i18n/lngKey';
-import { changeNewChatStatus, changeNewNotificationStatus } from '../../../Model/Notification/notificationSlice';
+import {useTranslate} from '../../../i18n/useTranslate';
+import {lngKey} from '../../../i18n/lngKey';
+import {
+  changeNewChatStatus,
+  changeNewNotificationStatus,
+} from '../../../Model/Notification/notificationSlice';
 import WelcomeComponent from '../../Components/WelcomeComponent';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Dashboard>;
-const Dashboard = ({ navigation }: Props): JSX.Element => {
-  const { wp, hp } = useResponsive();
+const Dashboard = ({navigation}: Props): JSX.Element => {
+  const {wp, hp} = useResponsive();
   const Colors = useColor();
-  const { translate } = useTranslate();
+  const {translate} = useTranslate();
   const dispatch = useAppDispatch();
   const userDetails = useAppSelector(state => state.AuthSlice.USER);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
@@ -69,9 +72,9 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
     state => state.DashboardSlice.SCHEDULE_CAREGIVER,
   );
 
-  const { caregivers: caregiversList, pagination: paginationOfCaregiver } =
+  const {caregivers: caregiversList, pagination: paginationOfCaregiver} =
     caregiverData;
-  const { careplans: careServiceList, pagination: paginationOfCareplan } =
+  const {careplans: careServiceList, pagination: paginationOfCareplan} =
     carePlans;
   const {
     caregivers: schedule_caregiver,
@@ -88,7 +91,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
     isFetchingCaregiver,
     currentPageNumber: currentPageOfTheCaregiver,
   } = useGetCaregiver(access_token);
-  const { fetchScheduleCaregiver, isFetchingScheduleCaregiver } =
+  const {fetchScheduleCaregiver, isFetchingScheduleCaregiver} =
     useGetScheduleCaregiver(access_token);
 
   // Centralized loading state
@@ -98,9 +101,9 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
   // Pull to refresh handler
   const handleRefresh = () => {
     setIsRefreshing(true);
-    fetchServices({ page: 1, limit: 10, service: '' });
-    fetchCaregiver({ page: 1, limit: 10, name: '', service_id: '' });
-    fetchScheduleCaregiver({ page: 1, limit: 10, schedule_status: '' });
+    fetchServices({page: 1, limit: 10, service: ''});
+    fetchCaregiver({page: 1, limit: 10, name: '', service_id: ''});
+    fetchScheduleCaregiver({page: 1, limit: 10, schedule_status: ''});
   };
 
   // Auto-stop refreshing if loading finishes
@@ -126,9 +129,9 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
   };
 
   useEffect(() => {
-    fetchServices({ page: 1, limit: 10, service: '' });
-    fetchCaregiver({ page: 1, limit: 10, name: '', service_id: '' });
-    fetchScheduleCaregiver({ page: 1, limit: 10, schedule_status: '' });
+    fetchServices({page: 1, limit: 10, service: ''});
+    fetchCaregiver({page: 1, limit: 10, name: '', service_id: ''});
+    fetchScheduleCaregiver({page: 1, limit: 10, schedule_status: ''});
   }, []);
   const renderHeader = () => {
     return (
@@ -138,12 +141,12 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
           isSearch={!isAllListsEmpty()}
           onIconPress={() => navigation.navigate(Screens.ProfileDetails)}
           onChatPress={() => {
-            dispatch(changeNewChatStatus(false))
-            navigation.navigate(Screens.ChatList)
+            dispatch(changeNewChatStatus(false));
+            navigation.navigate(Screens.ChatList);
           }}
           onBellPress={() => {
             dispatch(changeNewNotificationStatus(false));
-            navigation.navigate(Screens.Notification)
+            navigation.navigate(Screens.Notification);
           }}
         />
       </>
@@ -172,7 +175,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
               const index = Math.round(e.nativeEvent.contentOffset.x / wp(80));
               setCurrentIndex(index);
             }}
-            renderItem={({ item }) => (
+            renderItem={({item}) => (
               <LinearGradientWrapper
                 colors={['#8855D8', '#B78AFE']}
                 style={{
@@ -188,8 +191,18 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                     dispatch(setTheCaregiverId(item?.profile_id));
                     navigation.navigate(Screens.CaregiverAboutDetails);
                   }}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1, }}>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1, }}>
+                  <View
+                    style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      flex: 1,
+                    }}>
+                    <View
+                      style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        flex: 1,
+                      }}>
                       <View
                         style={{
                           backgroundColor: Colors.secondary_001,
@@ -202,7 +215,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                         <Image
                           source={
                             item.profile_picture && item.profile_picture !== ''
-                              ? { uri: item.profile_picture }
+                              ? {uri: item.profile_picture}
                               : images.defultPlaceholder
                           }
                           style={{
@@ -228,8 +241,8 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                           fontSize={textSize.small_2x}
                           color={Colors.secondary_001}
                           numberOfLines={1}
-                          ellipsizeMode='tail'
-                          style={{ width: '90%' }}
+                          ellipsizeMode="tail"
+                          style={{width: '90%'}}
                         />
                       </View>
                     </View>
@@ -303,7 +316,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                         resizeMode="contain"
                         height={wp(4.5)}
                         width={wp(4.5)}
-                        style={{ marginRight: wp(1) }}
+                        style={{marginRight: wp(1)}}
                       />
                     </View>
                     <BlankSpace width={wp(2)} />
@@ -357,7 +370,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
   const renderAllService = () => {
     return (
       <>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
           <CustomText
             text={translate(lngKey.Services)}
             fontFamily={FontsVariant.FigtreeSemiBold}
@@ -365,46 +378,49 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
             color={Colors.secondary_006}
           />
           {/* {careServiceList?.length > 8 &&  */}
-          <TouchableOpacity
-            onPress={() => {
-              dispatch(
-                setCarePlanDetails({
-                  id: '',
-                  care_plan_type: '',
-                  care_plan_duration: '',
-                  care_plan_frequency: '',
-                  care_plan_note: '',
-                  care_plan_status: '',
-                  is_monday: '',
-                  is_tuesday: '',
-                  is_wednesday: '',
-                  is_thursday: '',
-                  is_friday: '',
-                  is_saturday: '',
-                  is_sunday: '',
-                  service_id: '',
-                  service_name: '',
-                  service_logo: '',
-                  user: '',
-                }),
-              );
-              navigation.navigate(Screens.CategoryListing);
-            }}
-            style={{ flexDirection: 'row' }}>
-            <CustomText
-              text={translate(lngKey.Viewall)}
-              fontFamily={FontsVariant.FigtreeSemiBold}
-              fontSize={textSize.small_4x}
-              color={Colors.default_001}
-            />
-            <BlankSpace width={wp(0.5)} />
-            <CustomImage
-              source={images.sidearrow}
-              resizeMode="contain"
-              height={wp(5)}
-              width={wp(5)}
-            />
-          </TouchableOpacity>
+          {/* if there is no service data available then hide the view all */}
+          {careServiceList && careServiceList.length > 0 && (
+            <TouchableOpacity
+              onPress={() => {
+                dispatch(
+                  setCarePlanDetails({
+                    id: '',
+                    care_plan_type: '',
+                    care_plan_duration: '',
+                    care_plan_frequency: '',
+                    care_plan_note: '',
+                    care_plan_status: '',
+                    is_monday: '',
+                    is_tuesday: '',
+                    is_wednesday: '',
+                    is_thursday: '',
+                    is_friday: '',
+                    is_saturday: '',
+                    is_sunday: '',
+                    service_id: '',
+                    service_name: '',
+                    service_logo: '',
+                    user: '',
+                  }),
+                );
+                navigation.navigate(Screens.CategoryListing);
+              }}
+              style={{flexDirection: 'row'}}>
+              <CustomText
+                text={translate(lngKey.Viewall)}
+                fontFamily={FontsVariant.FigtreeSemiBold}
+                fontSize={textSize.small_4x}
+                color={Colors.default_001}
+              />
+              <BlankSpace width={wp(0.5)} />
+              <CustomImage
+                source={images.sidearrow}
+                resizeMode="contain"
+                height={wp(5)}
+                width={wp(5)}
+              />
+            </TouchableOpacity>
+          )}
           {/* } */}
         </View>
         <Dashboardlisting />
@@ -415,7 +431,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
   const renderCareGivers = () => {
     return (
       <>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
           <CustomText
             text={translate(lngKey.AllCaregivers)}
             fontFamily={FontsVariant.FigtreeSemiBold}
@@ -448,7 +464,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
               );
               navigation.navigate(Screens.CaregiverListing);
             }}
-            style={{ flexDirection: 'row' }}>
+            style={{flexDirection: 'row'}}>
             <CustomText
               text={translate(lngKey.Viewall)}
               fontFamily={FontsVariant.FigtreeSemiBold}
@@ -482,9 +498,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
   };
 
   const renderWelcomeNote = () => {
-    return (
-      <WelcomeComponent/>
-    );
+    return <WelcomeComponent />;
   };
 
   return (
@@ -532,7 +546,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
             alignItems: 'center',
             zIndex: 10,
             shadowColor: '#000',
-            shadowOffset: { width: 0, height: 2 },
+            shadowOffset: {width: 0, height: 2},
             shadowOpacity: 0.25,
             shadowRadius: 3.84,
             elevation: 5,

@@ -317,5 +317,8 @@ export const hc = {
 
     permission_needed: 'Otorizasyon nesesè',
     FeatureUnavailable: 'Fonksyon pa disponib',
+
+    NoInternetConnection: 'Pa gen koneksyon entènèt',
+    PleaseCheckInternetConnection: 'Tanpri tcheke koneksyon entènèt ou',
   },
 };

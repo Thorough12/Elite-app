@@ -320,5 +320,8 @@ export const en = {
 
     permission_needed: 'Permission needed',
     FeatureUnavailable: 'Feature Unavailable',
+
+    NoInternetConnection: 'No Internet Connection',
+    PleaseCheckInternetConnection: 'Please check your internet connection',
   },
 };

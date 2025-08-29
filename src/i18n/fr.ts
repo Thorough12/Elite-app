@@ -324,5 +324,8 @@ export const fr = {
 
     permission_needed: 'Autorisation requise',
     FeatureUnavailable: 'Fonction non disponible',
+
+    NoInternetConnection: 'Pas de connexion Internet',
+    PleaseCheckInternetConnection: 'Veuillez vérifier votre connexion Internet',
   },
 };

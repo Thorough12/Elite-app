@@ -322,5 +322,8 @@ export const pl = {
 
     permission_needed: 'Wymagane uprawnienie',
     FeatureUnavailable: 'Funkcja niedostępna',
+
+    NoInternetConnection: 'Brak połączenia z internetem',
+    PleaseCheckInternetConnection: 'Sprawdź swoje połączenie z internetem',
   },
 };

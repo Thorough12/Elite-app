@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 import {Image, StyleSheet, TouchableOpacity, View} from 'react-native';
 import React, {useEffect, useState, useRef} from 'react';
 import {useResponsive} from '../../../Controller/Styles/useResponsive';
