@@ -324,5 +324,21 @@ export const rs = {
     NoInternetConnection: 'Нет подключения к Интернету',
     PleaseCheckInternetConnection:
       'Пожалуйста, проверьте подключение к Интернету',
+
+    Error: 'Ошибка',
+    StoragePermissionNotGranted: 'Разрешение на хранение не предоставлено',
+    DownloadFailed: 'Ошибка загрузки:',
+    InvalidURI: 'Указан недействительный URI',
+    CouldNotExtract: 'Не удалось извлечь имя файла из URL',
+    RequestFailed: 'Запрос не выполнен',
+    FileNotFoundAtPath: 'Файл загружен, но не найден по пути',
+    FileEmpty: 'Загруженный файл пуст',
+    FileDownloadedCheck: 'Файл успешно загружен. Проверьте приложение Файлы.',
+    FileDownloaded: 'Файл успешно загружен.',
+    InvalidFileURLExt:
+      'Ошибка загрузки: недопустимый URL файла или не найдено расширение',
+    DownloadingFile: 'Загрузка файла...',
+    DownloadFailedRetry: 'Загрузка не удалась после всех попыток',
+    FileNotFound: 'Файл не найден',
   },
 };

@@ -314,5 +314,20 @@ export const md = {
 
     NoInternetConnection: '没有网络连接',
     PleaseCheckInternetConnection: '请检查您的网络连接',
+
+    Error: '错误',
+    StoragePermissionNotGranted: '未授予存储权限',
+    DownloadFailed: '下载失败：',
+    InvalidURI: '提供的 URI 无效',
+    CouldNotExtract: '无法从 URL 提取文件名',
+    RequestFailed: '请求失败',
+    FileNotFoundAtPath: '文件已下载，但在路径中未找到',
+    FileEmpty: '下载的文件为空',
+    FileDownloadedCheck: '文件下载成功。请在文件应用中查看。',
+    FileDownloaded: '文件下载成功。',
+    InvalidFileURLExt: '下载失败：无效的文件 URL 或未找到扩展名',
+    DownloadingFile: '正在下载文件...',
+    DownloadFailedRetry: '所有重试后下载失败',
+    FileNotFound: '未找到文件',
   },
 };

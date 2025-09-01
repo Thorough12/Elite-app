@@ -327,5 +327,22 @@ export const gr = {
     NoInternetConnection: 'Keine Internetverbindung',
     PleaseCheckInternetConnection:
       'Bitte überprüfen Sie Ihre Internetverbindung',
+
+    Error: 'Fehler',
+    StoragePermissionNotGranted: 'Speicherberechtigung nicht erteilt',
+    DownloadFailed: 'Download fehlgeschlagen:',
+    InvalidURI: 'Ungültige URI angegeben',
+    CouldNotExtract: 'Dateiname konnte nicht aus der URL extrahiert werden',
+    RequestFailed: 'Anfrage fehlgeschlagen',
+    FileNotFoundAtPath: 'Datei heruntergeladen, aber am Pfad nicht gefunden',
+    FileEmpty: 'Heruntergeladene Datei ist leer',
+    FileDownloadedCheck:
+      'Datei erfolgreich heruntergeladen. Überprüfen Sie die Dateien-App.',
+    FileDownloaded: 'Datei erfolgreich heruntergeladen.',
+    InvalidFileURLExt:
+      'Download fehlgeschlagen: Ungültige Datei-URL oder keine Erweiterung gefunden',
+    DownloadingFile: 'Datei wird heruntergeladen...',
+    DownloadFailedRetry: 'Download nach allen Versuchen fehlgeschlagen',
+    FileNotFound: 'Datei nicht gefunden',
   },
 };

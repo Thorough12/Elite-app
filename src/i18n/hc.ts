@@ -320,5 +320,22 @@ export const hc = {
 
     NoInternetConnection: 'Pa gen koneksyon entènèt',
     PleaseCheckInternetConnection: 'Tanpri tcheke koneksyon entènèt ou',
+
+    Error: 'Erè',
+    StoragePermissionNotGranted: 'Pèmisyon depo pa bay',
+    DownloadFailed: 'Telechajman echwe:',
+    InvalidURI: 'URI ki bay la pa valab',
+    CouldNotExtract: 'Pa t ka retire non fichye a nan URL',
+    RequestFailed: 'Demann echwe',
+    FileNotFoundAtPath: 'Fichye telechaje men pa jwenn nan chemen an',
+    FileEmpty: 'Fichye telechaje a vid',
+    FileDownloadedCheck:
+      'Fichye telechaje avèk siksè. Tcheke aplikasyon Fichye yo.',
+    FileDownloaded: 'Fichye telechaje avèk siksè.',
+    InvalidFileURLExt:
+      'Telechajman echwe: URL fichye pa valab oswa pa jwenn ekstansyon',
+    DownloadingFile: 'Ap telechaje fichye...',
+    DownloadFailedRetry: 'Telechajman echwe apre tout tantativ yo',
+    FileNotFound: 'Fichye pa jwenn',
   },
 };

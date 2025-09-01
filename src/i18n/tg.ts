@@ -331,5 +331,23 @@ export const tg = {
 
     NoInternetConnection: 'Walang koneksyon sa internet',
     PleaseCheckInternetConnection: 'Pakisuri ang iyong koneksyon sa internet',
+
+    Error: 'Error',
+    StoragePermissionNotGranted: 'Hindi naibigay ang pahintulot sa imbakan',
+    DownloadFailed: 'Nabigo ang pag-download:',
+    InvalidURI: 'Di-wastong URI ang ibinigay',
+    CouldNotExtract: 'Hindi makuha ang filename mula sa URL',
+    RequestFailed: 'Nabigo ang kahilingan',
+    FileNotFoundAtPath: 'Na-download ang file pero hindi nakita sa path',
+    FileEmpty: 'Walang laman ang na-download na file',
+    FileDownloadedCheck:
+      'Matagumpay na na-download ang file. Tingnan sa Files app.',
+    FileDownloaded: 'Matagumpay na na-download ang file.',
+    InvalidFileURLExt:
+      'Nabigo ang pag-download: Di-wastong file URL o walang extension',
+    DownloadingFile: 'Nagda-download ng file...',
+    DownloadFailedRetry:
+      'Nabigo ang pag-download pagkatapos ng lahat ng pagtatangka',
+    FileNotFound: 'Hindi nahanap ang file',
   },
 };

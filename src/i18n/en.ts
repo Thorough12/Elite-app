@@ -323,5 +323,22 @@ export const en = {
 
     NoInternetConnection: 'No Internet Connection',
     PleaseCheckInternetConnection: 'Please check your internet connection',
+
+    Error: 'Error',
+    StoragePermissionNotGranted: 'Storage Permission Not Granted',
+    DownloadFailed: 'Download failed:',
+    InvalidURI: 'Invalid URI provided',
+    CouldNotExtract: 'Could not extract filename from URL',
+    RequestFailed: 'Request failed',
+    FileNotFoundAtPath: 'File downloaded but not found at path',
+    FileEmpty: 'Downloaded file is empty',
+    FileDownloadedCheck:
+      'File downloaded successfully. Check Files app.',
+    FileDownloaded: 'File downloaded successfully.',
+    InvalidFileURLExt:
+      'Download failed: Invalid file URL or no extension found',
+    DownloadingFile: 'Downloading file...',
+    DownloadFailedRetry: 'Download failed after all retry attempts',
+    FileNotFound: 'File not found',
   },
 };

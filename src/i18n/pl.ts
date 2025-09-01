@@ -325,5 +325,21 @@ export const pl = {
 
     NoInternetConnection: 'Brak połączenia z internetem',
     PleaseCheckInternetConnection: 'Sprawdź swoje połączenie z internetem',
+
+    Error: 'Błąd',
+    StoragePermissionNotGranted: 'Brak udzielonego uprawnienia do pamięci',
+    DownloadFailed: 'Pobieranie nie powiodło się:',
+    InvalidURI: 'Podano nieprawidłowy URI',
+    CouldNotExtract: 'Nie można wyodrębnić nazwy pliku z URL',
+    RequestFailed: 'Żądanie nie powiodło się',
+    FileNotFoundAtPath: 'Plik pobrany, ale nie znaleziony w ścieżce',
+    FileEmpty: 'Pobrany plik jest pusty',
+    FileDownloadedCheck: 'Plik pobrano pomyślnie. Sprawdź w aplikacji Pliki.',
+    FileDownloaded: 'Plik pobrano pomyślnie.',
+    InvalidFileURLExt:
+      'Pobieranie nie powiodło się: Nieprawidłowy URL pliku lub brak rozszerzenia',
+    DownloadingFile: 'Pobieranie pliku...',
+    DownloadFailedRetry: 'Pobieranie nie powiodło się po wszystkich próbach',
+    FileNotFound: 'Nie znaleziono pliku',
   },
 };

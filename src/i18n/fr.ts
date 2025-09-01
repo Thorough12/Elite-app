@@ -327,5 +327,23 @@ export const fr = {
 
     NoInternetConnection: 'Pas de connexion Internet',
     PleaseCheckInternetConnection: 'Veuillez vérifier votre connexion Internet',
+
+    Error: 'Erreur',
+    StoragePermissionNotGranted: 'Autorisation de stockage non accordée',
+    DownloadFailed: 'Échec du téléchargement :',
+    InvalidURI: 'URI fourni invalide',
+    CouldNotExtract:
+      'Impossible d’extraire le nom du fichier à partir de l’URL',
+    RequestFailed: 'Échec de la requête',
+    FileNotFoundAtPath: 'Fichier téléchargé mais introuvable dans le chemin',
+    FileEmpty: 'Le fichier téléchargé est vide',
+    FileDownloadedCheck:
+      'Fichier téléchargé avec succès. Vérifiez dans l’application Fichiers.',
+    FileDownloaded: 'Fichier téléchargé avec succès.',
+    InvalidFileURLExt:
+      'Échec du téléchargement : URL de fichier invalide ou aucune extension trouvée',
+    DownloadingFile: 'Téléchargement du fichier...',
+    DownloadFailedRetry: 'Échec du téléchargement après toutes les tentatives',
+    FileNotFound: 'Fichier introuvable',
   },
 };

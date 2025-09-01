@@ -326,5 +326,22 @@ export const pr = {
     NoInternetConnection: 'Sem conexão com a Internet',
     PleaseCheckInternetConnection:
       'Por favor, verifique sua conexão com a Internet',
+
+    Error: 'Erro',
+    StoragePermissionNotGranted: 'Permissão de armazenamento não concedida',
+    DownloadFailed: 'Falha no download:',
+    InvalidURI: 'URI inválido fornecido',
+    CouldNotExtract: 'Não foi possível extrair o nome do arquivo da URL',
+    RequestFailed: 'Falha na solicitação',
+    FileNotFoundAtPath: 'Arquivo baixado, mas não encontrado no caminho',
+    FileEmpty: 'Arquivo baixado está vazio',
+    FileDownloadedCheck:
+      'Arquivo baixado com sucesso. Verifique no aplicativo Arquivos.',
+    FileDownloaded: 'Arquivo baixado com sucesso.',
+    InvalidFileURLExt:
+      'Falha no download: URL de arquivo inválida ou sem extensão',
+    DownloadingFile: 'Baixando arquivo...',
+    DownloadFailedRetry: 'Falha no download após todas as tentativas',
+    FileNotFound: 'Arquivo não encontrado',
   },
 };
