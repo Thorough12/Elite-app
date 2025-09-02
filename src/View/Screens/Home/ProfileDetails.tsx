@@ -191,7 +191,7 @@ const ProfileDetails = () => {
             paddingTop: hp(10),
           }}>
           <CustomText
-            text={userDetails.full_name}
+            text={userDetails.full_name || lngKey.NoDataFound}
             fontFamily={FontsVariant.FigtreeBold}
             fontSize={textSize.medium_3x}
             color={Colors.secondary_001}
@@ -224,7 +224,7 @@ const ProfileDetails = () => {
                 borderColor: '#BB92FBE5',
               }}>
               <CustomText
-                text={userDetails?.unique_code.toString()}
+                text={userDetails?.unique_code?.toString() || lngKey.NoDataFound}
                 fontFamily={FontsVariant.FigtreeSemiBold}
                 fontSize={textSize.small_3x}
                 color={Colors.secondary_001}
@@ -267,7 +267,7 @@ const ProfileDetails = () => {
             </View>
             <BlankSpace width={wp(2)} />
             <CustomText
-              text={userDetails.email}
+              text={userDetails.email || lngKey.NoDataFound}
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_4x}
               color={Colors.secondary_001}

@@ -69,6 +69,8 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
   } = useMutation({
     mutationKey: [END_POINTS.CHANGE_LANGUAGE],
     mutationFn: async ({body}: {body: {language: string}}): Promise<any> => {
+      console.log('Language in body:', body.language);
+      console.log('Request body:', body);
       return await apiServices.patchCall(
         END_POINTS.CHANGE_LANGUAGE,
         body,
