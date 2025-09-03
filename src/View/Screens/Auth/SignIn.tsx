@@ -439,6 +439,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
   };
 
   const loginWithGoogle = () => {
+    console.log('call the login with google function.')
     GoogleSignin.configure({
       scopes: [
         'profile',
@@ -447,7 +448,6 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
       ],
       webClientId:
         '740810938609-j4a7g9pqrqftphbm2rdraigk1565doia.apps.googleusercontent.com',
-
       offlineAccess: false,
       hostedDomain: '',
       accountName: '',

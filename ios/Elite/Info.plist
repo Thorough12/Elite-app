@@ -21,14 +21,22 @@
 	<key>CFBundleSignature</key>
 	<string>????</string>
 	<key>CFBundleURLTypes</key>
-	<array>
-		<dict>
-			<key>CFBundleURLSchemes</key>
-			<array>
-				<string>fb1195419995624928</string>
-			</array>
-		</dict>
-	</array>
+    <array>
+	<dict>
+		<key>CFBundleURLSchemes</key>
+		<array>
+			<string>fb1195419995624928</string>
+		</array>
+	</dict>
+	<dict>
+		<key>CFBundleURLName</key>
+		<string>googleSignIn</string>
+		<key>CFBundleURLSchemes</key>
+		<array>
+			<string>com.googleusercontent.apps.740810938609-vkpo92958s1r6r7atg1n0r4kgrdjt55m</string>
+		</array>
+	</dict>
+    </array>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>FacebookAppID</key>
