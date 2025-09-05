@@ -5,7 +5,7 @@ import {
 } from '@tanstack/react-query';
 import React, {useState, useEffect, useMemo, useRef} from 'react';
 import NetInfo from '@react-native-community/netinfo';
-import {View, Text, Modal, StyleSheet, Platform} from 'react-native';
+import {View, Text, Modal, StyleSheet, Platform, Image} from 'react-native';
 import {useTranslate} from '../../i18n/useTranslate';
 import {lngKey} from '../../i18n/lngKey';
 import {CustomImage} from '../../View/Components/CustomImage';
@@ -124,10 +124,12 @@ const QueryClientProviderWrapper = ({children}: Props): JSX.Element => {
         <View style={styles.modalBackdrop}>
           <View style={styles.modalContent}>
             <View style={{alignItems: 'center'}}>
-              <CustomImage
+              <Image
                 source={images.nowifi}
-                height={wp(15)}
-                width={wp(15)}
+                // height={wp(15)}
+                // width={wp(15)}
+                style={{height:wp(15), width:wp(15)}}
+                resizeMode='contain'
               />
             </View>
             <Text style={styles.title}>

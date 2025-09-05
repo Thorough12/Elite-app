@@ -126,7 +126,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
       .onSnapshot(snapshot => {
         const msgs: FirestoreMessage[] = snapshot.docs.map(doc => {
           const data = doc.data();
-          console.log('data from chat screen', data)
+          // console.log('data from chat screen', data)
           return {
             id: doc.id,
             senderId: data.senderId || '',

@@ -78,6 +78,7 @@ import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { TextInput } from 'react-native-gesture-handler';
 import { UserTypeButton } from '../../Components/UserSelectComponent';
 import { useSafeArea } from '../../../Adapter/SafeAreaView/useSafeArea';
+import { jwtDecode } from 'jwt-decode';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignIn>;
 const SignIn = ({ navigation }: Props): JSX.Element => {
@@ -221,10 +222,10 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
           access_token: access_token,
         });
         // if (rememberMe) {
-          AsyncStorageController.SET_DATA(
-            PersistanceStorageKey.REMEMBER_ME,
-            'true',
-          );
+        AsyncStorageController.SET_DATA(
+          PersistanceStorageKey.REMEMBER_ME,
+          'true',
+        );
         // }
 
         //Set details to reducer
@@ -260,10 +261,10 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
         access_token: access_token,
       });
       // if (rememberMe) {
-        AsyncStorageController.SET_DATA(
-          PersistanceStorageKey.REMEMBER_ME,
-          'true',
-        );
+      AsyncStorageController.SET_DATA(
+        PersistanceStorageKey.REMEMBER_ME,
+        'true',
+      );
       // }
 
       //Set details to reducer
@@ -304,6 +305,8 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
       }
     },
   });
+
+  // console.log('errorsForRegister',errorsForRegister)
 
   const handlePlaces = (item: any) => {
     setcleanSuggestion(true);
@@ -504,13 +507,19 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
     // get current authentication state for user
     // /!\\ This method must be tested on a real device. On the iOS simulator it always throws an error.
     const credentialState = await appleAuth.getCredentialStateForUser(appleAuthRequestResponse.user);
+
     console.log('user is authenticated ... 1', appleAuthRequestResponse, credentialState)
+
+    // const { email, email_verified, is_private_email, sub } = jwtDecode(appleAuthRequestResponse.identityToken)
+    // console.log('jwtDecode.......',jwtDecode(appleAuthRequestResponse.identityToken))
+
+    const {email} = jwtDecode(appleAuthRequestResponse.identityToken)
 
     // use credentialState response to ensure the user is authenticated
     if (credentialState === appleAuth.State.AUTHORIZED) {
       // user is authenticated
 
-      const email = appleAuthRequestResponse?.email ?? null;
+      const emailId = email ?? appleAuthRequestResponse?.email ??  null;
       const fastName = appleAuthRequestResponse?.fullName?.givenName ?? '';
       const lastName = appleAuthRequestResponse?.fullName?.familyName ?? '';
       const user = appleAuthRequestResponse?.user ?? ''
@@ -522,7 +531,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
       checkUserExistMutate({
         provider: 'apple',
         token: appleAuthRequestResponse?.identityToken ?? '',
-        email: email,
+        email: emailId,
         apple_user_id: appleAuthRequestResponse?.user ?? '',
         first_name: fastName,
         last_name: lastName
