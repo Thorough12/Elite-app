@@ -110,7 +110,10 @@ export const END_POINTS = {
   PRIVACY_POLICY:'/core/privacy-policy',
 
   //Support
-  HELP_SUPPORT:'/core/support'
+  HELP_SUPPORT:'/core/support',
+
+  //My Emergency List
+  MY_EMERGENCY:'/agency/view-emergency-schedule'
 };
 
 

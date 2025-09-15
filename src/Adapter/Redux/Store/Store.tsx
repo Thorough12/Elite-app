@@ -8,6 +8,7 @@ import DashboardSlice from '../../../Model/Client/dashboardSlice';
 import MasterDataSlice from '../../../Model/MasterData/MasterDataSlice';
 import NotificationSlice from '../../../Model/Notification/notificationSlice';
 import UtilitySlice from '../../../Model/Utility/UtilitySlice';
+import  EmergencySlice from '../../../Model/Client/emergencySlice';
 
 const appReducer: any = combineReducers({
   theme: themeReducer,
@@ -18,7 +19,7 @@ const appReducer: any = combineReducers({
   MasterDataSlice,
   NotificationSlice,
   UtilitySlice,
- 
+  EmergencySlice
 });
 
 const rootReducer: Reducer | any = (state: RootState, action: any) => {

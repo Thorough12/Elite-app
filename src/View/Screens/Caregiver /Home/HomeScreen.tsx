@@ -163,7 +163,7 @@ export const HomeScreen = () => {
   const renderHeader = () => (
     <DashboardHeader
       userName={userDetails?.full_name || ''}
-      isSearch
+      isSearch={false}
       onIconPress={() => navigation.navigate(Screens.ProfileDetails)}
       onBellPress={() => {
         dispatch(changeNewNotificationStatus(false));

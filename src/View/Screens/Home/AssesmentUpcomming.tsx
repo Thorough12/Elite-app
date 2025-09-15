@@ -41,7 +41,7 @@ const AssesmentUpcomming = () => {
   }, [isFetchingAssessmentList, isRefreshing]);
 
   return (
-    <View>
+    <View  style={{flex: 1, width: '100%', height: '100%'}}>
       <CustomPaginatedFlatList
         data={upcomingAppointment || []}
         contentContainerStyle={{paddingBottom: hp(45)}}

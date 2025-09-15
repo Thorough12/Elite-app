@@ -15,7 +15,7 @@ import { useColor } from '../../Model/Color/useColor';
 
 const { width: screenWidth } = Dimensions.get('window');
 
-const Carousel = ({ data, itemWidth, space, renderItem, containerStyle, loading }: any) => {
+const Carousel = ({ data, itemWidth , space, renderItem, containerStyle, loading }: any) => {
   const { hp, wp } = useResponsive();
   const Colors = useColor();
   const scrollX = useRef(new Animated.Value(0)).current;
@@ -60,52 +60,13 @@ const Carousel = ({ data, itemWidth, space, renderItem, containerStyle, loading 
         )}
         renderItem={renderItem}
         ListEmptyComponent={listEmptyComponent}
-      // ----------This code is require for the bottom dot indicator. -------
-      // getItemLayout={(_, index) => ({
-      //   length: itemWidth + space,
-      //   offset: (itemWidth + space) * index,
-      //   index,
-      // })}
-      // contentContainerStyle={{
-      //   paddingHorizontal: space / 2,
-      // }}
+        // snapToInterval={itemWidth + space}
+        scrollEventThrottle={16}
+        removeClippedSubviews={true}
+        maxToRenderPerBatch={5}
+        windowSize={5}
       />
 
-      {/* Dot Indicator */}
-      {/* <View style={{ flexDirection: 'row', justifyContent: 'center', marginTop: 10 }}>
-        {[...Array(totalPages).keys()].map((_, i) => {
-          const inputRange = [
-            (i - 1) * (itemWidth + space) * itemsPerPage,
-            i * (itemWidth + space) * itemsPerPage,
-            (i + 1) * (itemWidth + space) * itemsPerPage,
-          ];
-
-          const dotColor = scrollX.interpolate({
-            inputRange,
-            outputRange: ['#ccc', '#333', '#ccc'],
-            extrapolate: 'clamp',
-          });
-
-          const dotSize = scrollX.interpolate({
-            inputRange,
-            outputRange: [8, 12, 8],
-            extrapolate: 'clamp',
-          });
-
-          return (
-            <Animated.View
-              key={i}
-              style={{
-                width: dotSize,
-                height: 6,
-                backgroundColor: dotColor,
-                margin: 5,
-                borderRadius: 5,
-              }}
-            />
-          );
-        })}
-      </View> */}
     </View>
   );
 };

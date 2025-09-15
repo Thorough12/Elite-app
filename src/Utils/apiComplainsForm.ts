@@ -154,6 +154,7 @@ export const useUpcomingAssessmentList = (accessToken: string) => {
       );
     },
     onSuccess: (data: AssessmentResponse) => {
+      console.log('data',data)
       dispatch(setUpcommingAssessment(data?.data));
     },
     onError: (error: errorTypes) => {

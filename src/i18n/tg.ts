@@ -349,5 +349,11 @@ export const tg = {
     DownloadFailedRetry:
       'Nabigo ang pag-download pagkatapos ng lahat ng pagtatangka',
     FileNotFound: 'Hindi nahanap ang file',
+    Pleaseconnecttoagency: 'Pakikonekta sa ahensya.',
+    EmergencyCreatedAt: 'Nilikha ang Emergency Noong',
+    SeeLess: 'Tingnan ang Mas Kaunti',
+    SeeMore: 'Tingnan ang Higit Pa',
+    MyEmergencyList: 'Aking Listahan ng Emergency',
+    EmergencyList: 'Listahan ng Emergency'
   },
 };

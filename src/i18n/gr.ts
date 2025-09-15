@@ -344,5 +344,11 @@ export const gr = {
     DownloadingFile: 'Datei wird heruntergeladen...',
     DownloadFailedRetry: 'Download nach allen Versuchen fehlgeschlagen',
     FileNotFound: 'Datei nicht gefunden',
+    Pleaseconnecttoagency: 'Bitte verbinden Sie sich mit der Agentur',
+    EmergencyCreatedAt: 'Notfall Erstellt Am',
+    SeeLess: 'Weniger Anzeigen',
+    SeeMore: 'Mehr Anzeigen',
+    MyEmergencyList: 'Meine Notfallliste',
+    EmergencyList: 'Notfallliste'
   },
 };

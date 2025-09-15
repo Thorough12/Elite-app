@@ -35,6 +35,7 @@ const SnackbarComponent: React.FC = () => {
               source={images.bell}
               style={{height: wp(9), width: wp(9)}}
               resizeMode="contain"
+              tintColor={'white'}
             />
           </View>
         );
@@ -79,7 +80,7 @@ export default SnackbarComponent;
 
 const styles = StyleSheet.create({
   flashMsg: {
-    backgroundColor: '#293450',
+    backgroundColor: '#9667E0',
     width: '98%',
     marginHorizontal: 5,
     // elevation: 5,

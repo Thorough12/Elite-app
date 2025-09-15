@@ -3,6 +3,7 @@ import { FlatList, ActivityIndicator, View, RefreshControl, StyleSheet, Text } f
 import { useColor } from '../../Model/Color/useColor';
 import { useTranslate } from '../../i18n/useTranslate';
 import { lngKey } from '../../i18n/lngKey';
+import { useResponsive } from '../../Controller/Styles/useResponsive';
 
 interface CustomFlatListProps<T> {
   data: T[];
@@ -40,6 +41,8 @@ export function CustomPaginatedFlatList<T>({
 
   const colors = useColor()
   const {translate}=useTranslate();
+  const { wp, hp } = useResponsive();
+  const styles = makeStyles(hp, wp);
   const isInitialLoading = isLoading && data?.length === 0;
   // Fallback to old logic if isPaginating is not provided
   const showPaginating = typeof isPaginating === 'boolean'
@@ -98,11 +101,16 @@ export function CustomPaginatedFlatList<T>({
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (
+  hp: (i: number) => number,
+  wp: (i: number) => number,
+) =>
+  StyleSheet.create({
   loaderContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
+    minHeight:hp(10)
   },
   footerLoader: {
     paddingVertical: 16,

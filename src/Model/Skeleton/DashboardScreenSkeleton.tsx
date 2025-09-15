@@ -9,13 +9,13 @@ const DashboardScreenSkeleton = ({ wp, hp }: { wp: (v: number) => number, hp: (v
   >
     <SkeletonPlaceholder.Item>
       {/* Header */}
-      <SkeletonPlaceholder.Item flexDirection="row" alignItems="center"  marginLeft={wp(5)}>
+      <SkeletonPlaceholder.Item flexDirection="row" alignItems="center" >
         {/* <SkeletonPlaceholder.Item width={wp(12)} height={wp(12)} borderRadius={wp(6)} /> */}
-        <SkeletonPlaceholder.Item width={wp(40)} height={wp(6)} borderRadius={wp(3)} marginLeft={wp(3)} />
+        <SkeletonPlaceholder.Item width={wp(40)} height={wp(6)} borderRadius={wp(3)}  />
       </SkeletonPlaceholder.Item>
 
       {/* Horizontal Card List */}
-      <SkeletonPlaceholder.Item flexDirection="row" marginTop={hp(4)} marginLeft={wp(5)}>
+      <SkeletonPlaceholder.Item flexDirection="row" marginTop={hp(4)} >
         {[1, 2].map((_, idx) => (
           <SkeletonPlaceholder.Item
             key={idx}
@@ -28,10 +28,10 @@ const DashboardScreenSkeleton = ({ wp, hp }: { wp: (v: number) => number, hp: (v
       </SkeletonPlaceholder.Item>
 
       {/* Section Title */}
-      <SkeletonPlaceholder.Item width={wp(40)} height={wp(6)} borderRadius={wp(3)} marginTop={hp(4)} marginLeft={wp(5)} />
+      <SkeletonPlaceholder.Item width={wp(40)} height={wp(6)} borderRadius={wp(3)} marginTop={hp(4)}  />
 
       {/* Service List */}
-      <SkeletonPlaceholder.Item flexDirection="row" marginTop={hp(2)} marginLeft={wp(5)}>
+      <SkeletonPlaceholder.Item flexDirection="row" marginTop={hp(2)} >
         {[1, 2, 3].map((_, idx) => (
           <SkeletonPlaceholder.Item
             key={idx}
@@ -44,10 +44,10 @@ const DashboardScreenSkeleton = ({ wp, hp }: { wp: (v: number) => number, hp: (v
       </SkeletonPlaceholder.Item>
 
       {/* Section Title */}
-      <SkeletonPlaceholder.Item width={wp(40)} height={wp(6)} borderRadius={wp(3)} marginTop={hp(4)} marginLeft={wp(5)} />
+      <SkeletonPlaceholder.Item width={wp(40)} height={wp(6)} borderRadius={wp(3)} marginTop={hp(4)}  />
 
       {/* Caregiver List */}
-      <SkeletonPlaceholder.Item marginTop={hp(2)} marginLeft={wp(5)}>
+      <SkeletonPlaceholder.Item marginTop={hp(2)} >
         {[1, 2].map((_, idx) => (
           <SkeletonPlaceholder.Item
             key={idx}

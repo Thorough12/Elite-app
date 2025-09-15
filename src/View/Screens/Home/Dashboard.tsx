@@ -138,7 +138,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
       <>
         <DashboardHeader
           userName={userDetails?.full_name || ''}
-          isSearch={!isAllListsEmpty()}
+          isSearch={false}
           onIconPress={() => navigation.navigate(Screens.ProfileDetails)}
           onChatPress={() => {
             dispatch(changeNewChatStatus(false));
@@ -524,7 +524,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
           }>
           {schedule_caregiver?.length > 0 && renderCaregiver()}
           <BlankSpace height={hp(3)} />
-          {renderAllService()}
+          {careServiceList.length > 0 && renderAllService()}
           <BlankSpace height={hp(4)} />
           {renderCareGivers()}
           <BlankSpace height={hp(12)} />

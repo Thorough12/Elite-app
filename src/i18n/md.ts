@@ -329,5 +329,11 @@ export const md = {
     DownloadingFile: '正在下载文件...',
     DownloadFailedRetry: '所有重试后下载失败',
     FileNotFound: '未找到文件',
+    Pleaseconnecttoagency: '请连接到机构',
+    EmergencyCreatedAt: '紧急情况创建于',
+    SeeLess: '收起',
+    SeeMore: '查看更多',
+    MyEmergencyList: '我的紧急情况列表',
+    EmergencyList: '紧急情况列表'
   },
 };

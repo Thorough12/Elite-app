@@ -13,7 +13,7 @@ export const successMsg = (data: MessageData) => {
     showMessage({
       message: data.message,
       type: 'success',
-      animationDuration: data.animationDuration || 800,
+      animationDuration: data.animationDuration || 400,
       color: 'black',
       position: 'top',
       icon: 'success',

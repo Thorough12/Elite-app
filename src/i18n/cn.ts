@@ -330,5 +330,11 @@ export const cn = {
     DownloadingFile: '下載檔案中...',
     DownloadFailedRetry: '多次重試後下載失敗',
     FileNotFound: '搵唔到檔案',
+    Pleaseconnecttoagency: '請連接機構',
+    EmergencyCreatedAt: '緊急情況建立於',
+    SeeLess: '收起',
+    SeeMore: '查看更多',
+    MyEmergencyList: '我的緊急情況清單',
+    EmergencyList: '緊急情況清單'
   },
 };

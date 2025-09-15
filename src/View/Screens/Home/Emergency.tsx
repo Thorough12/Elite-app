@@ -8,48 +8,47 @@ import {
   TouchableOpacity,
   KeyboardAvoidingView,
   Platform,
+  Image,
 } from 'react-native';
-import React, {useState} from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
+import React, { useState } from 'react';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {CustomImage} from '../../Components/CustomImage';
-import {images} from '../../../Utils/ImagePath';
-import {CustomText} from '../../Components/CustomText';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {Button, ButtonVariant} from '../../Components/Button';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { CustomImage } from '../../Components/CustomImage';
+import { images } from '../../../Utils/ImagePath';
+import { CustomText } from '../../Components/CustomText';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { Button, ButtonVariant } from '../../Components/Button';
 import Background from '../../Components/Background';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
 import LinearGradientWrapper from '../../../Utils/LinearGradientWrapper';
-import NativeModal, {AnimationType} from '../../Components/NativeModal';
+import NativeModal, { AnimationType } from '../../Components/NativeModal';
 import CalendarView from '../../Components/CalenderView';
 import RoundCheckBox from '../../Components/RoundCheckBox';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import moment from 'moment';
 import {
-  getLocationAddress,
-  grantLocationPermission,
   handleGetLocation,
 } from '../../../Utils/utilsMethods';
-import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
-import {END_POINTS} from '../../../Utils/constants';
-import {useMutation} from '@tanstack/react-query';
-import {apiServices} from '../../../Adapter/Axios/axiosService';
-import {verifyUserBody} from '../../../Types/AuthTypes';
-import {errorTypes} from '../../../Types/types';
-import {colorLog} from '../../../Utils/colorLog';
-import {ErrorMethods} from '../../../Utils/ErrorHandler';
-import {InputField, InputVariant} from '../../Components/InputField';
+import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
+import { END_POINTS } from '../../../Utils/constants';
+import { useMutation } from '@tanstack/react-query';
+import { apiServices } from '../../../Adapter/Axios/axiosService';
+import { errorTypes } from '../../../Types/types';
+import { ErrorMethods } from '../../../Utils/ErrorHandler';
+import { InputField, InputVariant } from '../../Components/InputField';
 import RBSheetWrapper from '../../../Adapter/BottomSheet/RBSheetWraper';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {lngKey} from '../../../i18n/lngKey';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
+import { UserType } from '../../../Types/AuthTypes';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 
 const DAYS_OF_WEEK = [
   'Monday',
@@ -62,11 +61,11 @@ const DAYS_OF_WEEK = [
 ];
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Emergency>;
-const Emergency = ({navigation}: Props): JSX.Element => {
-  const {wp, hp} = useResponsive();
+const Emergency = ({ navigation }: Props): JSX.Element => {
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {translate} = useTranslate();
-  const {getSize} = useSize();
+  const { translate } = useTranslate();
+  const { getSize } = useSize();
 
   // Modal state
   const [modalVisible, setModalVisible] = React.useState(false);
@@ -95,13 +94,15 @@ const Emergency = ({navigation}: Props): JSX.Element => {
   } | null>(null);
   const [note, setNote] = useState<string>('');
 
+  const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
+
   React.useEffect(() => {
     const start = moment(startDate, 'YYYY-MM-DD');
     const end = moment(endDate, 'YYYY-MM-DD');
 
     if (!start.isValid() || !end.isValid() || end.isBefore(start)) {
       setEnabledDays([]);
-      setSelectedDays(prev => prev.map(d => ({...d, selected: false})));
+      setSelectedDays(prev => prev.map(d => ({ ...d, selected: false })));
       setActiveDay(null);
       return;
     }
@@ -120,7 +121,7 @@ const Emergency = ({navigation}: Props): JSX.Element => {
 
     const newSelectedDays = selectedDays.map(d => {
       if (!daysInRange.includes(d.day)) {
-        return {...d, selected: false, startTime: '00:00', endTime: '00:00'};
+        return { ...d, selected: false, startTime: '00:00', endTime: '00:00' };
       }
       return d;
     });
@@ -144,12 +145,12 @@ const Emergency = ({navigation}: Props): JSX.Element => {
   // Time picker handlers
   const handleTimeConfirm = (date: Date) => {
     if (timePickerState) {
-      const {day, type} = timePickerState;
+      const { day, type } = timePickerState;
       const timeStr = moment(date).format('hh:mm A');
       setSelectedDays(prev =>
         prev.map(d =>
           d.day === day
-            ? {...d, [type === 'start' ? 'startTime' : 'endTime']: timeStr}
+            ? { ...d, [type === 'start' ? 'startTime' : 'endTime']: timeStr }
             : d,
         ),
       );
@@ -159,7 +160,7 @@ const Emergency = ({navigation}: Props): JSX.Element => {
 
   const validateAndFormatDays = (
     daysArray: any[],
-  ): false | Record<string, {start_time: string; end_time: string}> => {
+  ): false | Record<string, { start_time: string; end_time: string }> => {
     // 1. Check if any day is selected
     const selectedDays = daysArray.filter(day => day.selected);
     if (selectedDays.length === 0) {
@@ -194,7 +195,7 @@ const Emergency = ({navigation}: Props): JSX.Element => {
     }
 
     // 3. Structure the data
-    const result: Record<string, {start_time: string; end_time: string}> = {};
+    const result: Record<string, { start_time: string; end_time: string }> = {};
     for (const day of selectedDays) {
       result[day.day.toLowerCase()] = {
         start_time: moment(day.startTime, ['HH:mm', 'hh:mm A']).format('HH:mm'),
@@ -205,7 +206,7 @@ const Emergency = ({navigation}: Props): JSX.Element => {
     return result;
   };
 
-  const {mutate, isPending} = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationKey: [END_POINTS.EMERGENCY_BOOKING],
     mutationFn: async (body: {
       start_date: string;
@@ -256,9 +257,9 @@ const Emergency = ({navigation}: Props): JSX.Element => {
     return (
       <LinearGradientWrapper
         colors={['#8855D8', '#B78AFE']}
-        style={{alignSelf: 'center', borderRadius: wp(5)}}>
-        <View style={{paddingVertical: wp(10), width: wp(90)}}>
-          <View style={{top: hp(16)}}>
+        style={{ alignSelf: 'center', borderRadius: wp(5) }}>
+        <View style={{ paddingVertical: wp(10), width: wp(90) }}>
+          <View style={{ top: hp(16) }}>
             <View
               style={{
                 borderRadius: wp(50),
@@ -271,7 +272,7 @@ const Emergency = ({navigation}: Props): JSX.Element => {
                 alignItems: 'center',
                 justifyContent: 'center',
               }}>
-              <View style={{alignSelf: 'center'}}>
+              <View style={{ alignSelf: 'center' }}>
                 <View
                   style={{
                     backgroundColor: Colors.secondary_001,
@@ -281,7 +282,7 @@ const Emergency = ({navigation}: Props): JSX.Element => {
                     alignItems: 'center',
                     justifyContent: 'center',
                     shadowColor: Colors.secondary_016,
-                    shadowOffset: {width: 0, height: 0},
+                    shadowOffset: { width: 0, height: 0 },
                     shadowOpacity: 0.5,
                     shadowRadius: 10,
                     elevation: 10,
@@ -296,22 +297,29 @@ const Emergency = ({navigation}: Props): JSX.Element => {
               </View>
             </View>
             <BlankSpace height={hp(3)} />
-            <View style={{alignSelf: 'center', bottom: hp(18)}}>
+            <View style={{ alignSelf: 'center', bottom: hp(18) }}>
               <CustomText
                 text={translate(lngKey.Clickbellowfornemergencybooking)}
                 fontFamily={FontsVariant.FigtreeSemiBold}
                 fontSize={textSize.medium_3x}
                 color={Colors.secondary_001}
-                style={{textAlign: 'center'}}
+                style={{ textAlign: 'center' }}
               />
-              <View style={{top: hp(3)}}>
+              <View style={{ top: hp(3) }}>
                 <Button
                   titleSize={getSize(SizeType.small_5x)}
                   height={hp(6.9)}
                   width={wp(85)}
                   isButtonDisabled={false}
                   title={translate(lngKey.EmergencyBook)}
-                  onPress={() => setModalVisible(true)}
+                  onPress={() => {
+                    if (userDetails?.is_conn_to_agency) {
+                      setModalVisible(true)
+                    } else {
+                      ToastMessage.TOAST_LONG_BOTTOM(translate(lngKey.Pleaseconnecttoagency))
+                    }
+
+                  }}
                   variant={ButtonVariant.grayBackground}
                 />
               </View>
@@ -321,6 +329,77 @@ const Emergency = ({navigation}: Props): JSX.Element => {
       </LinearGradientWrapper>
     );
   };
+
+  const renderGoEmergencyList = () => {
+    return (
+      <LinearGradientWrapper
+      colors={['#8855D8', '#B78AFE']}
+      style={{
+        width: wp(90),
+        height: hp(10),
+        alignSelf: 'center',
+        justifyContent: 'center',
+        borderRadius: wp(5),
+      }}>
+      <TouchableOpacity
+        activeOpacity={0.8}
+        onPress={() => navigation.navigate(Screens.MyEmergencyList)}
+        style={{
+          width: wp(90),
+          height: wp(20),
+          alignSelf: 'center',
+          borderRadius: wp(5),
+        }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            marginTop: hp(2),
+            alignItems: 'center',
+            paddingHorizontal: wp(4),
+          }}>
+          <Image
+            source={images.inactiveEmergency}
+            resizeMode="cover"
+            tintColor={'white'}
+            style={{
+              height:wp(10),
+              width:wp(10)
+            }}
+          />
+          <BlankSpace width={wp(3)} />
+          <CustomText
+            text={translate(lngKey.MyEmergencyList)}
+            ellipsizeMode="tail"
+            numberOfLines={1}
+            fontFamily={FontsVariant.FigtreeSemiBold}
+            fontSize={textSize.medium_1x}
+            color={Colors.secondary_001}
+            style={{maxWidth: '100%'}}
+          />
+          <View
+            style={{
+              backgroundColor: Colors.secondary_007,
+              borderRadius: wp(50),
+              height: wp(10),
+              width: wp(10),
+              alignItems: 'center',
+              justifyContent: 'center',
+              position: 'absolute',
+              right: wp(4),
+            }}>
+            <CustomImage
+              source={images.rightarrow}
+              resizeMode="contain"
+              height={wp(4.5)}
+              width={wp(4.5)}
+            />
+          </View>
+        </View>
+      </TouchableOpacity>
+    </LinearGradientWrapper>
+    );
+  };
+
 
   // Modal UI
   const renderModal = () => {
@@ -341,7 +420,7 @@ const Emergency = ({navigation}: Props): JSX.Element => {
         visible={modalVisible}
         onClose={() => setModalVisible(false)}>
         <ScrollView
-          style={{flexGrow: 1}}
+          style={{ flexGrow: 1 }}
           contentContainerStyle={{
             padding: wp(5),
             paddingBottom: hp(15), // extra space for keyboard
@@ -381,12 +460,12 @@ const Emergency = ({navigation}: Props): JSX.Element => {
             text={translate(lngKey.Days)}
             fontSize={textSize.small_4x}
             fontFamily={FontsVariant.FigtreeSemiBold}
-            style={{marginBottom: hp(1), color: Colors.secondary_014}}
+            style={{ marginBottom: hp(1), color: Colors.secondary_014 }}
           />
           <ScrollView
             horizontal
             showsHorizontalScrollIndicator={false}
-            style={{paddingBottom: hp(2)}}>
+            style={{ paddingBottom: hp(2) }}>
             {DAYS_OF_WEEK.map(day => {
               const dayData = selectedDays.find(d => d.day === day);
               const isSelected = dayData?.selected;
@@ -404,11 +483,11 @@ const Emergency = ({navigation}: Props): JSX.Element => {
                         prev.map(d =>
                           d.day === day
                             ? {
-                                ...d,
-                                selected: false,
-                                startTime: '',
-                                endTime: '',
-                              }
+                              ...d,
+                              selected: false,
+                              startTime: '',
+                              endTime: '',
+                            }
                             : d,
                         ),
                       );
@@ -421,7 +500,7 @@ const Emergency = ({navigation}: Props): JSX.Element => {
                         )?.selected;
                         if (isAlreadySelected) return prev;
                         return prev.map(d =>
-                          d.day === day ? {...d, selected: true} : d,
+                          d.day === day ? { ...d, selected: true } : d,
                         );
                       });
                     }
@@ -444,8 +523,8 @@ const Emergency = ({navigation}: Props): JSX.Element => {
                       isActive
                         ? '#fff'
                         : isEnabled
-                        ? Colors.secondary_004
-                        : '#C0C0C0'
+                          ? Colors.secondary_004
+                          : '#C0C0C0'
                     }
                   />
                   <BlankSpace height={hp(0.2)} />
@@ -484,10 +563,10 @@ const Emergency = ({navigation}: Props): JSX.Element => {
                 }}
               />
               <View
-                style={{flexDirection: 'row', justifyContent: 'space-around'}}>
+                style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
                 <TouchableOpacity
                   onPress={() =>
-                    setTimePickerState({day: activeDay, type: 'start'})
+                    setTimePickerState({ day: activeDay, type: 'start' })
                   }
                   style={{
                     backgroundColor: '#fff',
@@ -502,7 +581,7 @@ const Emergency = ({navigation}: Props): JSX.Element => {
                     source={images.clock}
                     height={wp(5)}
                     width={wp(5)}
-                    style={{marginRight: wp(2)}}
+                    style={{ marginRight: wp(2) }}
                   />
                   <View>
                     <CustomText
@@ -519,7 +598,7 @@ const Emergency = ({navigation}: Props): JSX.Element => {
                 </TouchableOpacity>
                 <TouchableOpacity
                   onPress={() =>
-                    setTimePickerState({day: activeDay, type: 'end'})
+                    setTimePickerState({ day: activeDay, type: 'end' })
                   }
                   style={{
                     backgroundColor: '#fff',
@@ -534,7 +613,7 @@ const Emergency = ({navigation}: Props): JSX.Element => {
                     source={images.clock}
                     height={wp(5)}
                     width={wp(5)}
-                    style={{marginRight: wp(2)}}
+                    style={{ marginRight: wp(2) }}
                   />
                   <View>
                     <CustomText
@@ -592,7 +671,7 @@ const Emergency = ({navigation}: Props): JSX.Element => {
               text={translate(lngKey.ServiceType)}
               fontSize={textSize.small_4x}
               color={Colors.secondary_014}
-              style={{marginRight: wp(1)}}
+              style={{ marginRight: wp(1) }}
             />
             <CustomText
               text={translate(lngKey.HomeCare)}
@@ -664,6 +743,8 @@ const Emergency = ({navigation}: Props): JSX.Element => {
       {renderHeader()}
       <BlankSpace height={hp(8)} />
       {renderBody()}
+      <BlankSpace height={hp(2)} />
+      {renderGoEmergencyList()}
       {renderModal()}
     </Background>
   );

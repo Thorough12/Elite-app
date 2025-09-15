@@ -45,18 +45,12 @@ const CustomTabBar = ({state, descriptors, navigation}: any) => {
           [Screens.Dashboard]: isFocused
             ? images.activeHome
             : images.inactiveHome,
-          //   [Screens.History]: isFocused
-          //     ? images.activeHistory
-          //     : images.inactiveHistory,
           [Screens.Emergency]: isFocused
             ? images.activeEmergency
             : images.inactiveEmergency,
           [Screens.EVV]: isFocused
             ? require('../../Assets/Images/clock_purple.png')
             : require('../../Assets/Images/clock_gray.png'),
-          //   [Screens.Assessment]: isFocused
-          //     ? require('../../Assets/../Assets/Images/assessment_purple.png')
-          //     : require('../../Assets/../Assets/Images/assessment_gray.png'),
           [Screens.Training]: isFocused
             ? require('../../Assets/../Assets/Images/training_purple.png')
             : require('../../Assets/../Assets/Images/training_gray.png'),

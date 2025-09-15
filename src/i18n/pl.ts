@@ -341,5 +341,11 @@ export const pl = {
     DownloadingFile: 'Pobieranie pliku...',
     DownloadFailedRetry: 'Pobieranie nie powiodło się po wszystkich próbach',
     FileNotFound: 'Nie znaleziono pliku',
+    Pleaseconnecttoagency: 'Proszę połączyć się z agencją',
+    EmergencyCreatedAt: 'Utworzono Nagły Wypadek',
+    SeeLess: 'Zobacz Mniej',
+    SeeMore: 'Zobacz Więcej',
+    MyEmergencyList: 'Moja Lista Awaryjna',
+    EmergencyList: 'Lista Awaryjna'
   },
 };

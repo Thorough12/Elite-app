@@ -340,5 +340,11 @@ export const en = {
     DownloadingFile: 'Downloading file...',
     DownloadFailedRetry: 'Download failed after all retry attempts',
     FileNotFound: 'File not found',
+    Pleaseconnecttoagency: 'Please connect to agency',
+    EmergencyCreatedAt:'Emergency Created At',
+    SeeLess:'See Less',
+    SeeMore:'See More',
+    MyEmergencyList:'My Emergency List',
+    EmergencyList:'Emergency List'
   },
 };

@@ -340,5 +340,11 @@ export const rs = {
     DownloadingFile: 'Загрузка файла...',
     DownloadFailedRetry: 'Загрузка не удалась после всех попыток',
     FileNotFound: 'Файл не найден',
+    Pleaseconnecttoagency: 'Пожалуйста, подключитесь к агентству',
+    EmergencyCreatedAt: 'Чрезвычайная ситуация создана',
+    SeeLess: 'Свернуть',
+    SeeMore: 'Развернуть',
+    MyEmergencyList: 'Мой список ЧС',
+    EmergencyList: 'Список ЧС'
   },
 };

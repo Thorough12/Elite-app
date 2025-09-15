@@ -343,5 +343,11 @@ export const pr = {
     DownloadingFile: 'Baixando arquivo...',
     DownloadFailedRetry: 'Falha no download após todas as tentativas',
     FileNotFound: 'Arquivo não encontrado',
+    Pleaseconnecttoagency: 'Por favor, conecte-se à agência',
+    EmergencyCreatedAt: 'Emergência Criada Em',
+    SeeLess: 'Ver Menos',
+    SeeMore: 'Ver Mais',
+    MyEmergencyList: 'Minha Lista de Emergências',
+    EmergencyList: 'Lista de Emergências'
   },
 };

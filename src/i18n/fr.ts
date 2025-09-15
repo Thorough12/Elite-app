@@ -345,5 +345,11 @@ export const fr = {
     DownloadingFile: 'Téléchargement du fichier...',
     DownloadFailedRetry: 'Échec du téléchargement après toutes les tentatives',
     FileNotFound: 'Fichier introuvable',
+    Pleaseconnecttoagency: 'Veuillez connecter à l’agence',
+    EmergencyCreatedAt: 'Urgence Créée À',
+    SeeLess: 'Voir Moins',
+    SeeMore: 'Voir Plus',
+    MyEmergencyList: 'Ma Liste d’Urgences',
+    EmergencyList: 'Liste d’Urgences'
   },
 };

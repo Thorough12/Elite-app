@@ -387,7 +387,7 @@ const PatientDetails = () => {
 
             <BlankSpace height={hp(1)} />
 
-            {appointmentDetails?.schedule?.status === ScheduleStatus?.ACCEPT &&
+            {isCaregiver(userDetails?.role) && appointmentDetails?.schedule?.status === ScheduleStatus?.ACCEPT &&
               appointmentDetails?.schedule?.is_schedule_today &&
               !userDetails?.attendance?.is_logged_in &&
               RESCHEDULE_STATUS[1].value ===
@@ -536,18 +536,32 @@ const PatientDetails = () => {
               width={'100%'}
               title={translate(lngKey.Chat)}
               variant={ButtonVariant.defaultBackground}
-              onPress={() =>
-                (navigation as any).navigate(Screens.ChatScreen, {
-                  roomId: '',
-                  otherUserId: appointmentDetails?.schedule.client_userid,
-                  otherUser: {
-                    id: appointmentDetails?.schedule.client_userid,
-                    name: appointmentDetails?.schedule.client_name,
-                    profilePhoto:
-                      appointmentDetails?.schedule?.client_photo || '',
-                  },
-                })
-              }
+              onPress={() =>{
+                if(isCaregiver(userDetails?.role)){
+                  (navigation as any).navigate(Screens.ChatScreen, {
+                    roomId: '',
+                    otherUserId: appointmentDetails?.schedule.client_userid,
+                    otherUser: {
+                      id: appointmentDetails?.schedule.client_userid,
+                      name: appointmentDetails?.schedule.client_name,
+                      profilePhoto:
+                        appointmentDetails?.schedule?.client_photo || '',
+                    },
+                  })
+                }else{
+                  (navigation as any).navigate(Screens.ChatScreen, {
+                    roomId: '',
+                    otherUserId: appointmentDetails?.schedule.caregiver_userid,
+                    otherUser: {
+                      id: appointmentDetails?.schedule.caregiver_userid,
+                      name: appointmentDetails?.schedule.caregiver_name,
+                      profilePhoto:
+                        appointmentDetails?.schedule?.caregiver_photo || '',
+                    },
+                  })
+                }
+               
+              }}
               isButtonDisabled={false}
               isButtonLoading={false}
             />

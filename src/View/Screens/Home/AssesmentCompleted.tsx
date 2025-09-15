@@ -71,7 +71,7 @@ const AssesmentCompleted = () => {
   };
 
   return (
-    <View>
+    <View  style={{flex: 1, width: '100%', height: '100%'}}>
       <CustomPaginatedFlatList
         data={(completedAppointmentSchedule || []).filter(
           (item: any) =>

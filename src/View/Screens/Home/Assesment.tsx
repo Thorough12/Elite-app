@@ -129,8 +129,8 @@ const Assesment = () => {
 
   const renderContent = () => {
     switch (selectedTab) {
-      case 'On going':
-        return <AssesmentOngoing />;
+      // case 'On going':
+      //   return <AssesmentOngoing />;
       case 'Upcomming':
         return <AssesmentUpcomming />;
       case 'Completed':

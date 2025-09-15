@@ -337,5 +337,11 @@ export const hc = {
     DownloadingFile: 'Ap telechaje fichye...',
     DownloadFailedRetry: 'Telechajman echwe apre tout tantativ yo',
     FileNotFound: 'Fichye pa jwenn',
+    Pleaseconnecttoagency: 'Tanpri konekte nan ajans',
+    EmergencyCreatedAt: 'Ijans Kreye Nan',
+    SeeLess: 'Wè Mwens',
+    SeeMore: 'Wè Plis',
+    MyEmergencyList: 'Lis Ijans Mwen',
+    EmergencyList: 'Lis Ijans'
   },
 };
