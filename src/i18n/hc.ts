@@ -342,6 +342,10 @@ export const hc = {
     SeeLess: 'Wè Mwens',
     SeeMore: 'Wè Plis',
     MyEmergencyList: 'Lis Ijans Mwen',
-    EmergencyList: 'Lis Ijans'
+    EmergencyList: 'Lis Ijans',
+    YouClockFirst: 'Ou dwe anrejistre an premye',
+    ClockInStart: 'Kòmanse anrejistreman',
+    ClockOut: 'Soti anrejistre',
+    ClockInTime: 'Lè antre'
   },
 };

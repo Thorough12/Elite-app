@@ -350,6 +350,10 @@ export const fr = {
     SeeLess: 'Voir Moins',
     SeeMore: 'Voir Plus',
     MyEmergencyList: 'Ma Liste d’Urgences',
-    EmergencyList: 'Liste d’Urgences'
+    EmergencyList: 'Liste d’Urgences',
+    YouClockFirst: 'Vous devez pointer d’abord',
+    ClockInStart: 'Début du pointage',
+    ClockOut: 'Pointer la sortie',
+    ClockInTime: 'Heure de pointage'
   },
 };

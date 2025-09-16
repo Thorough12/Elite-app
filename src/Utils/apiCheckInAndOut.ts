@@ -11,10 +11,12 @@ import { ToastMessage } from "../Adapter/Alert/ToastMessage";
 import { ErrorMethods } from "./ErrorHandler";
 import { EvvResponse } from "../Types/AppointmentSchedule";
 import { setEvv } from "../Model/Appointment/appointmentSlice";
+import { useTranslate } from "../i18n/useTranslate";
+import { lngKey } from "../i18n/lngKey";
 
 export const useToClockIn = (accessToken: string) => {
     const dispatch = useDispatch();
-  
+    const { translate } = useTranslate();
     const {
         mutateAsync: doCheckIn,
         isPending: isDoCheckIn,
@@ -32,7 +34,7 @@ export const useToClockIn = (accessToken: string) => {
         },
         onSuccess: (data: FormResponse) => {
           colorLog.green(data?.data);
-          ToastMessage.TOAST_LONG_BOTTOM('Clock in start')
+          ToastMessage.TOAST_LONG_BOTTOM(translate(lngKey.ClockInStart))
         },
         onError: (error: errorTypes) => {
           console.error('Upcoming appointment fetch failed', error);
@@ -45,6 +47,7 @@ export const useToClockIn = (accessToken: string) => {
 
 
   export const useToClockOut = (accessToken: string,attendenceId:string) => {
+    const { translate } = useTranslate();
     const {
         mutateAsync: doCheckOut,
         isPending: isDoCheckOut,
@@ -62,7 +65,7 @@ export const useToClockIn = (accessToken: string) => {
         },
         onSuccess: (data: FormResponse) => {
           colorLog.green(data?.data);
-          ToastMessage.TOAST_LONG_BOTTOM('Clock Out')
+          ToastMessage.TOAST_LONG_BOTTOM(translate(lngKey.ClockOut))
         },
         onError: (error: errorTypes) => {
           console.error('Clock out failed', error);

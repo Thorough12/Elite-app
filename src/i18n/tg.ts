@@ -354,6 +354,10 @@ export const tg = {
     SeeLess: 'Tingnan ang Mas Kaunti',
     SeeMore: 'Tingnan ang Higit Pa',
     MyEmergencyList: 'Aking Listahan ng Emergency',
-    EmergencyList: 'Listahan ng Emergency'
+    EmergencyList: 'Listahan ng Emergency',
+    YouClockFirst: 'Kailangan mo munang mag-time in',
+  ClockInStart: 'Simula ng time in',
+  ClockOut: 'Mag-time out',
+  ClockInTime: 'Oras ng pag-time in'
   },
 };

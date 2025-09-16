@@ -349,6 +349,10 @@ export const gr = {
     SeeLess: 'Weniger Anzeigen',
     SeeMore: 'Mehr Anzeigen',
     MyEmergencyList: 'Meine Notfallliste',
-    EmergencyList: 'Notfallliste'
+    EmergencyList: 'Notfallliste',
+    YouClockFirst: 'Sie müssen sich zuerst einstempeln',
+    ClockInStart: 'Arbeitsbeginn einstempeln',
+    ClockOut: 'Ausstempeln',
+    ClockInTime: 'Einstempelzeit'
   },
 };

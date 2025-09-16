@@ -475,7 +475,7 @@ const PatientDetails = () => {
             {appointmentDetails?.schedule?.schedule_careplan?.length > 0 && (
               <CarePlans
                 disable={true}
-                plans={appointmentDetails?.schedule?.schedule_careplan}
+                plans={appointmentDetails?.care_plan}
               />
             )}
             <BlankSpace height={hp(2)} />

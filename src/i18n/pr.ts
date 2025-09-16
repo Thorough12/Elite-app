@@ -348,6 +348,10 @@ export const pr = {
     SeeLess: 'Ver Menos',
     SeeMore: 'Ver Mais',
     MyEmergencyList: 'Minha Lista de Emergências',
-    EmergencyList: 'Lista de Emergências'
+    EmergencyList: 'Lista de Emergências',
+    YouClockFirst: 'Você deve bater o ponto primeiro',
+    ClockInStart: 'Início do ponto',
+    ClockOut: 'Bater ponto de saída',
+    ClockInTime: 'Hora de entrada'
   },
 };

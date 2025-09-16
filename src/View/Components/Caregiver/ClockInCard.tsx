@@ -15,6 +15,8 @@ import { produce } from 'immer';
 import { useApiCheckinTimer } from '../../../Utils/useCheckInOutTimer';
 import { handleGetLocation } from '../../../Utils/utilsMethods';
 import moment from 'moment';
+import { lngKey } from '../../../i18n/lngKey';
+import { useTranslate } from '../../../i18n/useTranslate';
 
 type ClockInCardProps = {
   showClockModal: boolean;
@@ -31,7 +33,7 @@ const ClockInCard = ({ showClockModal, setShowClockModal, item }: ClockInCardPro
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const { getSize } = useSize();
-
+  const { translate } = useTranslate();
 
   const [loader, setLoader] = useState(false)
 
@@ -44,8 +46,6 @@ const ClockInCard = ({ showClockModal, setShowClockModal, item }: ClockInCardPro
     isRunning               // true/false
   } = useApiCheckinTimer(item);
 
-
-  console.log('.... timer ....', formattedTime, localCheckinTime, timezoneInfo, elapsedTime, isRunning)
 
 
 
@@ -60,7 +60,7 @@ const ClockInCard = ({ showClockModal, setShowClockModal, item }: ClockInCardPro
         colors={[Colors.secondary_033, Colors.secondary_034]}
         style={styles.topGradient}>
         <CustomText
-          text="Clock in time:"
+          text={translate(lngKey.ClockInTime)}
           fontSize={textSize.small_4x}
           fontFamily={FontsVariant.FigtreeMedium}
           color={Colors.secondary_001}
@@ -127,13 +127,12 @@ const ClockInCard = ({ showClockModal, setShowClockModal, item }: ClockInCardPro
           titleSize={getSize(SizeType.small_5x)}
           height={hp(6.7)}
           width={'100%'}
-          title={'Clock Out'}
+          title={translate(lngKey.ClockOut)}
           variant={ButtonVariant.whiteBackground}
           onPress={async () => {
             setLoader(true)
             const location = await handleGetLocation();
             if (location) {
-              console.log('Sending request with location:', location);
 
               const body = {
                 lat: location.lat,

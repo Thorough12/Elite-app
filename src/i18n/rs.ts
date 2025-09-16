@@ -345,6 +345,10 @@ export const rs = {
     SeeLess: 'Свернуть',
     SeeMore: 'Развернуть',
     MyEmergencyList: 'Мой список ЧС',
-    EmergencyList: 'Список ЧС'
+    EmergencyList: 'Список ЧС',
+    YouClockFirst: 'Сначала нужно отметить приход',
+    ClockInStart: 'Начало отметки',
+    ClockOut: 'Отметить уход',
+    ClockInTime: 'Время прихода'
   },
 };

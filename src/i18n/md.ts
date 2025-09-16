@@ -334,6 +334,10 @@ export const md = {
     SeeLess: '收起',
     SeeMore: '查看更多',
     MyEmergencyList: '我的紧急情况列表',
-    EmergencyList: '紧急情况列表'
+    EmergencyList: '紧急情况列表',
+    YouClockFirst: '您必须先打卡',
+    ClockInStart: '开始打卡',
+    ClockOut: '打卡下班',
+    ClockInTime: '打卡时间'
   },
 };

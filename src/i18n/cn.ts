@@ -335,6 +335,10 @@ export const cn = {
     SeeLess: '收起',
     SeeMore: '查看更多',
     MyEmergencyList: '我的緊急情況清單',
-    EmergencyList: '緊急情況清單'
+    EmergencyList: '緊急情況清單',
+    YouClockFirst: '您必須先打卡',
+    ClockInStart: '開始打卡',
+    ClockOut: '打卡下班',
+    ClockInTime: '打卡時間'
   },
 };

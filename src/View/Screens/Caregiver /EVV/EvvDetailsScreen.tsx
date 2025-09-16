@@ -454,6 +454,7 @@ const EvvDetailsScreen = () => {
           <CustomPaginatedFlatList
             data={selectedItem?.careplan || []}
             numColumns={2}
+            
             isLoading={false}
             onRefresh={() => {}}
             contentContainerStyle={styles.modalListContainer}
@@ -658,7 +659,7 @@ const makeStyles = (
     },
     serviceItemContainer: {
       flex: 0.48,
-      borderWidth: 1,
+      borderWidth: 0.6,
       padding: hp(1.5),
       backgroundColor: Colors.secondary_051,
       borderColor: Colors.default_001,
@@ -666,5 +667,7 @@ const makeStyles = (
       alignItems: 'center',
       justifyContent: 'center',
       minHeight: hp(5),
+      marginRight:2
+    
     },
   });

@@ -345,6 +345,10 @@ export const en = {
     SeeLess:'See Less',
     SeeMore:'See More',
     MyEmergencyList:'My Emergency List',
-    EmergencyList:'Emergency List'
+    EmergencyList:'Emergency List',
+    YouClockFirst:'You must clock in first',
+    ClockInStart:'Clock in start',
+    ClockOut:'Clock Out',
+    ClockInTime:'Clock in time'
   },
 };

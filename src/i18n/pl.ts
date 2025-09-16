@@ -346,6 +346,10 @@ export const pl = {
     SeeLess: 'Zobacz Mniej',
     SeeMore: 'Zobacz Więcej',
     MyEmergencyList: 'Moja Lista Awaryjna',
-    EmergencyList: 'Lista Awaryjna'
+    EmergencyList: 'Lista Awaryjna',
+    YouClockFirst: 'Najpierw musisz się odbić',
+    ClockInStart: 'Rozpoczęcie odbicia',
+    ClockOut: 'Odbicie wyjścia',
+    ClockInTime: 'Godzina wejścia'
   },
 };

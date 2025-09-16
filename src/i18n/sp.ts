@@ -347,6 +347,10 @@ export const sp = {
     SeeLess: 'Ver Menos',
     SeeMore: 'Ver Más',
     MyEmergencyList: 'Mi Lista de Emergencias',
-    EmergencyList: 'Lista de Emergencias'
+    EmergencyList: 'Lista de Emergencias',
+    YouClockFirst: 'Debe fichar primero',
+    ClockInStart: 'Inicio de fichaje',
+    ClockOut: 'Fichar salida',
+    ClockInTime: 'Hora de entrada'
   },
 };

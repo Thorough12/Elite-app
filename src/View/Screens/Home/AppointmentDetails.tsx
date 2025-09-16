@@ -438,7 +438,7 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
         <BlankSpace height={hp(2)} />
         {schedule?.schedule_careplan?.length > 0 && (
           <View style={{width: wp(90), alignSelf: 'center'}}>
-            <CarePlans disable={false} plans={schedule?.schedule_careplan} />
+            <CarePlans disable={false} plans={schedule?.schedule_careplan} isChekIn={userDetails?.attendance?.is_logged_in && (userDetails?.attendance?.schedule_id === appointmentId) } />
           </View>
         )}
         {renderTopTab()}
