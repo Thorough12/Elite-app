@@ -32,7 +32,7 @@ const ClockOutModal: React.FC<ClockOutModalProps> = ({
   const {translate} = useTranslate();
 
   return (
-    <RBSheetWrapper height={hp(35)} visible={visible} onClose={onClose}>
+    <RBSheetWrapper height={hp(40)} visible={visible} onClose={onClose}>
       <View>
         <TouchableOpacity
           onPress={onClose}
@@ -76,7 +76,7 @@ const ClockOutModal: React.FC<ClockOutModalProps> = ({
               justifyContent: 'center',
             }}>
             <CustomImage
-              source={images.clap}
+              source={images.privacyshield}
               resizeMode="contain"
               height={wp(10)}
               width={wp(10)}
@@ -93,7 +93,7 @@ const ClockOutModal: React.FC<ClockOutModalProps> = ({
         />
         <BlankSpace height={hp(0.5)} />
         <CustomText
-          text={translate(lngKey.Areyousureyouwanttoclockout)}
+          text={translate(lngKey.Pleasecompletethecareplan)}
           fontFamily={FontsVariant.FigtreeRegular}
           fontSize={textSize.small_3x}
           color={Colors.secondary_004}

@@ -279,6 +279,7 @@ export const sp = {
     Dateofagreement: 'Fecha del acuerdo',
     ddmmyyyy: 'dd/mm/aaaa',
     SubmitSignature: 'Enviar firma',
+    Pleasecompletethecareplan:'Por favor complete el plan de cuidado programado para hoy antes de salir!!',
     Homehealthservicesofcare: 'Servicios de cuidado domiciliario',
     NA: 'N/A',
     AcceptAgrement: 'Aceptar el acuerdo:',

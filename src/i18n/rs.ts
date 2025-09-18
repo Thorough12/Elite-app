@@ -277,6 +277,7 @@ export const rs = {
     Drawyoursignature: 'Подпишите свою подпись:',
     Dateofagreement: 'Дата соглашения',
     ddmmyyyy: 'дд/мм/гггг',
+    Pleasecompletethecareplan:'Пожалуйста, завершите план ухода, запланированный на сегодня, перед уходом с работы!!',
     SubmitSignature: 'Отправить подпись',
     Homehealthservicesofcare: 'Услуги по уходу на дому',
     NA: 'Н/Д',

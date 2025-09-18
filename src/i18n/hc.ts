@@ -271,6 +271,7 @@ export const hc = {
     Nocoursesavailable: 'Pa gen kou disponib',
     OngoingCourses: 'Kou ap kontinye',
     Loadingongoingcourses: 'Chaje kou ap kontinye…',
+    Pleasecompletethecareplan:'Tanpri fini plan swen ki pwograme pou jodi a anvan ou fè sòti!!',
     Noongoingcoursesavailable: 'Pa gen kou kontinyèl ki disponib',
     PopularCourses: 'Kou popilè',
     Nomorecoursestoload: 'Pa gen plis kou pou chaje',

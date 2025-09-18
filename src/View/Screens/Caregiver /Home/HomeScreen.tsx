@@ -79,6 +79,12 @@ export const HomeScreen = () => {
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
 
+  //added this  for clock-in
+  const refreshCurrentShiftData = () => {
+    console.log("Data comming>>>>>>>>>>>>>>>>>")
+  fetchOngoingAppointments({ page: 1, limit: 5 });
+};
+
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
   const pendingAppointment = useAppSelector(
@@ -266,6 +272,10 @@ export const HomeScreen = () => {
                 item={userDetails?.attendance}
                 showClockModal={modalVisible.status}
                 setShowClockModal={setModalVisible}
+
+                //added this  for refresh data after clockin
+                onClockInSuccess={refreshCurrentShiftData}
+                
               />
             )}
 
@@ -530,7 +540,9 @@ export const HomeScreen = () => {
                     },
                   }),
                 );
-
+                  //added for after succesfull api call refreshes this -for clockout
+              fetchOngoingAppointments({ page: 1, limit: 5 });
+           
                 setModalVisible({
                   status: false,
                   body: {

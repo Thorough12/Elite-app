@@ -266,6 +266,7 @@ export const cn = {
     Cancel: '取消',
     RejectShift: '拒絕班次',
     Pleaseprovideareason: '請提供拒絕理由',
+    Pleasecompletethecareplan:'請喺收工之前完成今日安排嘅護理計劃！！',
     IAgreeSign: '我同意並簽署',
     Drawyoursignature: '簽你嘅名：',
     Dateofagreement: '協議日期',

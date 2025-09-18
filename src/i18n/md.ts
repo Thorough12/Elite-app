@@ -267,6 +267,7 @@ export const md = {
     SearchResultsfor: '搜索结果：',
     Nocoursesfoundfor: '未找到对应课程于',
     in: '在',
+    Pleasecompletethecareplan:'请在下班前完成今天安排的护理计划！！',
     Videos: '视频',
     MedicalTrainingModules: '医学培训模块',
     Topics: '主题',

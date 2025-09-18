@@ -232,6 +232,7 @@ export const tg = {
     Support: 'Suporta',
     Helpwithqueries: 'Tulong sa mga katanungan',
     TermsConditions: 'Mga Tuntunin at Kundisyon',
+    Pleasecompletethecareplan:'Pakitapusin ang nakatakdang care plan para ngayong araw bago mag-clock out!!',
     Pleaseaddthenote: 'Pakidagdag ang tala',
     Contactwithus: 'Makipag-ugnayan sa amin',
     Entertitle: 'Ilagay ang pamagat',

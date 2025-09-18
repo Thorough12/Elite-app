@@ -250,6 +250,7 @@ export const en = {
     Servicesofcareplans: 'Services of care plans',
     ConfirmClockOut: 'Confirm Clock Out',
     Areyousureyouwanttoclockout: 'Are you sure you want to clock out schedule?',
+    Pleasecompletethecareplan:'Please complete the care plan scheduled for today before clocking out!!',
     YesClockOut: 'Yes, Clock Out',
     ConfirmShiftAcceptance: 'Confirm Shift Acceptance',
     Areyousureyouwanttoacceptthisshift:

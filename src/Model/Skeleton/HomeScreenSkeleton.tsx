@@ -53,7 +53,7 @@ const HomeScreenSkeleton = () => {
   const renderHeaderSkeleton = () => (
     <DashboardHeader
       userName=""
-      isSearch
+      // isSearch
       onIconPress={() => {}}
       onBellPress={() => {}}
       onChatPress={() => {}}
