@@ -646,3 +646,34 @@ export const downloadFile = async (certificateUrl: string) => {
     Alert.alert('Download Failed', 'An error occurred while downloading.');
   }
 };
+
+
+
+export const convertUTCToLocal = (timeString: string, date: string) => {
+  // More concise null/undefined/empty check
+  if (!timeString || timeString.trim() === '') {
+    return '--:--';
+  }
+  
+  try {
+    // Remove milliseconds if present
+    const cleanTime = timeString.split('.')[0];
+    
+    // Create UTC date object
+    const utcDateTime = new Date(`${date}T${cleanTime}Z`);
+    
+    // Check if the date is valid
+    if (isNaN(utcDateTime.getTime())) {
+      return '--:--';
+    }
+    
+    // Convert to local time and format as HH:MM
+    const hours = utcDateTime.getHours().toString().padStart(2, '0');
+    const minutes = utcDateTime.getMinutes().toString().padStart(2, '0');
+    
+    return `${hours}:${minutes}`;
+  } catch (error) {
+    console.warn('Error converting time:', error);
+    return '--:--';
+  }
+};

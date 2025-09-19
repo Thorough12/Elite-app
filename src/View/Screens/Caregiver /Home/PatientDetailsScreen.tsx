@@ -62,7 +62,7 @@ import {images} from '../../../../Utils/ImagePath';
 import PatientDetailsSkeleton from '../../../../Model/Skeleton/PatientDetailsSkeleton';
 import {ToastMessage} from '../../../../Adapter/Alert/ToastMessage';
 import RejectScheduleModal from './RejectScheduleModal';
-import {useScheduleAcceptOrRejectAPI} from '../../../../Utils/apiAppointmentsMethods';
+import {useOngoingAppointments, useScheduleAcceptOrRejectAPI} from '../../../../Utils/apiAppointmentsMethods';
 import {RescheduleRequest} from '../../../../Types/Schedule';
 import {Screens} from '../../../../Adapter/Navigation/screenTypes';
 import {useToClockIn} from '../../../../Utils/apiCheckInAndOut';
@@ -72,6 +72,7 @@ import {useTranslate} from '../../../../i18n/useTranslate';
 import {lngKey} from '../../../../i18n/lngKey';
 
 const PatientDetails = () => {
+
   const {hp, wp} = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
@@ -80,6 +81,8 @@ const PatientDetails = () => {
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
 
+
+  //Redux
   const appointmentDetails = useAppSelector(
     state => state.AppointmentSlice.APPOINTMENT_DETAILS,
   );
@@ -89,10 +92,14 @@ const PatientDetails = () => {
   const access_token = useAppSelector(state => state.AuthSlice.access_token);
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
 
+  //Api hookes
   const {scheduleAcceptOrReject, isAcceptingOrRejecting} =
     useScheduleAcceptOrRejectAPI(access_token);
   const {doCheckIn, isDoCheckIn} = useToClockIn(access_token);
+  const { fetchOngoingAppointments, isFetchingOngoingAppointments } =
+  useOngoingAppointments(access_token);
 
+  //States
   const [showRejectModal, setShowRejectModal] = useState<{
     status: boolean;
     body: RescheduleRequest;
@@ -418,6 +425,7 @@ const PatientDetails = () => {
                               appointmentDetails?.schedule?.id,
                             ),
                           );
+                          fetchOngoingAppointments({ page: 1, limit: 5 });
                           dispatch(
                             updateUserDetails({
                               attendance: {
@@ -428,6 +436,7 @@ const PatientDetails = () => {
                               },
                             }),
                           );
+
                           navigation.goBack();
                         })
                         .catch(e => {});

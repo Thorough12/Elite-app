@@ -31,6 +31,7 @@ import EvvDetailsSkeleton from '../../../../Model/Skeleton/EvvDetailsSkeleton';
 import {useTranslate} from '../../../../i18n/useTranslate';
 import {lngKey} from '../../../../i18n/lngKey';
 import Background from '../../../Components/Background';
+import { convertUTCToLocal } from '../../../../Utils/utilsMethods';
 
 const handleDate = (date: Date) => {
   const formattedDate = moment(date).format('YYYY-MM-DD');
@@ -49,6 +50,7 @@ const EvvDetailsScreen = () => {
   const [modalVisible, setModalVisible] = useState(false);
   const [selectedItem, setSelectedItem] = useState<any>(null);
   const [evvData, setEvvData] = useState<any>([]);
+
 
   // Redux selectors
   const {
@@ -239,6 +241,7 @@ const EvvDetailsScreen = () => {
 
   // Render item for FlatList
   const renderEvvItem = ({item}) => (
+    
     <View style={styles.dayRow}>
       <View style={styles.dayInfo}>
         <CustomText
@@ -267,7 +270,7 @@ const EvvDetailsScreen = () => {
         <View style={styles.detailsContainer}>
           <View style={styles.timeRangeCard}>
             <View style={styles.timeBlock}>
-              <Text style={styles.timeText}>{item.startTime || '--:--'}</Text>
+              <Text style={styles.timeText}>{item?.checkin ? convertUTCToLocal(item.checkin, item.rawDate) : '--:--'}</Text>
               <BlankSpace height={hp(0.5)} />
               <Text style={styles.timeTextInd}>{translate(lngKey.Start)}</Text>
             </View>
@@ -275,7 +278,7 @@ const EvvDetailsScreen = () => {
               <View style={styles.dash} />
             </View>
             <View style={styles.timeBlock}>
-              <Text style={styles.timeText}>{item.endTime || '--:--'}</Text>
+              <Text style={styles.timeText}>{item?.checkout ? convertUTCToLocal(item.checkout, item.rawDate) : '--:--'}</Text>
               <BlankSpace height={hp(0.5)} />
               <Text style={styles.timeTextInd}>{translate(lngKey.End)}</Text>
             </View>

@@ -20,7 +20,6 @@ import { useTranslate } from '../../../i18n/useTranslate';
 
 type ClockInCardProps = {
   showClockModal: boolean;
- onClockInSuccess?: () => void;
   setShowClockModal: (val: any) => void;
   item: {
     checkin: string
