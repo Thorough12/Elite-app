@@ -100,3 +100,23 @@ export enum GeolocationErrorCode {
 
 
 
+// Interface for coordinates response
+export interface CoordinatesData {
+  lat: number;
+  lon: number;
+}
+
+export interface CoordinatesSuccessResponse {
+  success: true;
+  coordinates: CoordinatesData;
+}
+
+export interface CoordinatesErrorResponse {
+  success: false;
+  error_code: LocationErrorCode;
+  message: string;
+}
+
+export type CoordinatesResponse = CoordinatesSuccessResponse | CoordinatesErrorResponse;
+
+

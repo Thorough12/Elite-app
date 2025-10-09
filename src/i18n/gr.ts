@@ -283,7 +283,7 @@ export const gr = {
     SubmitSignature: 'Unterschrift absenden',
     Homehealthservicesofcare: 'Hauspflegeleistungen',
     NA: 'N/A',
-    Pleasecompletethecareplan:'Bitte schließen Sie den für heute geplanten Pflegeplan ab, bevor Sie ausstempeln!!',
+    Pleasecompletethecareplan: 'Bitte schließen Sie den für heute geplanten Pflegeplan ab, bevor Sie ausstempeln!!',
     AcceptAgrement: 'Vereinbarung akzeptieren:',
     View: 'Ansehen',
     ScheduleRequest: 'Anfrage zur Zeitplanung',
@@ -354,6 +354,8 @@ export const gr = {
     YouClockFirst: 'Sie müssen sich zuerst einstempeln',
     ClockInStart: 'Arbeitsbeginn einstempeln',
     ClockOut: 'Ausstempeln',
-    ClockInTime: 'Einstempelzeit'
+    ClockInTime: 'Einstempelzeit',
+    Tasks: 'Aufgaben',
+    AllTasks: 'Alle Aufgaben'
   },
 };

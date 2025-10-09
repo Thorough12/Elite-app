@@ -40,6 +40,7 @@ import {ErrorMethods} from '../../../Utils/ErrorHandler';
 import {
   formatDate,
   formatToAmPm,
+  handleGetCoordinates,
   handleGetLocation,
 } from '../../../Utils/utilsMethods';
 import AppointmentDetailsSkeleton from '../../../Model/Skeleton/AppointmentDetailsSkeleton';
@@ -456,7 +457,7 @@ const AppointmentDetails = ({isShowTab}: VoiceAndNotePropTypes) => {
               style={{alignSelf: 'center'}}
               variant={ButtonVariant.defaultBackground}
               onPress={async () => {
-                const location = await handleGetLocation();
+                const location = await handleGetCoordinates();
                 if (location) {
                   console.log('Sending request with location:', location);
 

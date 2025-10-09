@@ -62,7 +62,7 @@ const Dashboardlisting = () => {
                   source={
                     item?.service_logo && item?.service_logo !== ''
                       ? { uri: item?.service_logo }
-                      : images.defultPlaceholder
+                      : images.defautService
                   }
                   height={wp(8)}
                   width={wp(8)}

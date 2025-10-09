@@ -282,7 +282,7 @@ export const pr = {
     SubmitSignature: 'Enviar assinatura',
     Homehealthservicesofcare: 'Serviços de cuidado domiciliar',
     NA: 'N/A',
-    Pleasecompletethecareplan:'Por favor, complete o plano de cuidados agendado para hoje antes de sair!!',
+    Pleasecompletethecareplan: 'Por favor, complete o plano de cuidados agendado para hoje antes de sair!!',
     AcceptAgrement: 'Aceitar o acordo:',
     View: 'Ver',
     ScheduleRequest: 'Solicitação de cronograma',
@@ -353,6 +353,8 @@ export const pr = {
     YouClockFirst: 'Você deve bater o ponto primeiro',
     ClockInStart: 'Início do ponto',
     ClockOut: 'Bater ponto de saída',
-    ClockInTime: 'Hora de entrada'
+    ClockInTime: 'Hora de entrada',
+    Tasks: 'Tarefas',
+    AllTasks: 'Todas as tarefas'
   },
 };

@@ -232,7 +232,7 @@ export const tg = {
     Support: 'Suporta',
     Helpwithqueries: 'Tulong sa mga katanungan',
     TermsConditions: 'Mga Tuntunin at Kundisyon',
-    Pleasecompletethecareplan:'Pakitapusin ang nakatakdang care plan para ngayong araw bago mag-clock out!!',
+    Pleasecompletethecareplan: 'Pakitapusin ang nakatakdang care plan para ngayong araw bago mag-clock out!!',
     Pleaseaddthenote: 'Pakidagdag ang tala',
     Contactwithus: 'Makipag-ugnayan sa amin',
     Entertitle: 'Ilagay ang pamagat',
@@ -357,8 +357,10 @@ export const tg = {
     MyEmergencyList: 'Aking Listahan ng Emergency',
     EmergencyList: 'Listahan ng Emergency',
     YouClockFirst: 'Kailangan mo munang mag-time in',
-  ClockInStart: 'Simula ng time in',
-  ClockOut: 'Mag-time out',
-  ClockInTime: 'Oras ng pag-time in'
+    ClockInStart: 'Simula ng time in',
+    ClockOut: 'Mag-time out',
+    ClockInTime: 'Oras ng pag-time in',
+    Tasks: 'Mga Gawain',
+    AllTasks: 'Lahat ng Gawain'
   },
 };

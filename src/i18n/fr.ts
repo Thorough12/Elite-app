@@ -287,7 +287,7 @@ export const fr = {
     AcceptAgrement: 'Accepter l’accord :',
     View: 'Voir',
     ScheduleRequest: 'Demande de planning',
-    Pleasecompletethecareplan:'Veuillez compléter le plan de soins prévu pour aujourd’hui avant de pointer votre sortie !!',
+    Pleasecompletethecareplan: 'Veuillez compléter le plan de soins prévu pour aujourd’hui avant de pointer votre sortie !!',
     AllCourses: 'Tous les cours',
     Nocoursesavailable: 'Aucun cours disponible',
     OngoingCourses: 'Cours en cours',
@@ -355,6 +355,8 @@ export const fr = {
     YouClockFirst: 'Vous devez pointer d’abord',
     ClockInStart: 'Début du pointage',
     ClockOut: 'Pointer la sortie',
-    ClockInTime: 'Heure de pointage'
+    ClockInTime: 'Heure de pointage',
+    Tasks: 'Tâches',
+    AllTasks: 'Toutes les tâches'
   },
 };

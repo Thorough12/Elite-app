@@ -350,6 +350,8 @@ export const pl = {
     YouClockFirst: 'Najpierw musisz się odbić',
     ClockInStart: 'Rozpoczęcie odbicia',
     ClockOut: 'Odbicie wyjścia',
-    ClockInTime: 'Godzina wejścia'
+    ClockInTime: 'Godzina wejścia',
+    Tasks: 'Zadania',
+    AllTasks: 'Wszystkie zadania'
   },
 };

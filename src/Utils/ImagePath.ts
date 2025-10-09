@@ -165,4 +165,5 @@ export const images = {
     require('../Assets/Images/group_default.png') as ImageRequireSource,
   downloadImg: require('../Assets/Images/download.png') as ImageRequireSource,
   thumbUp: require('../Assets/Images/thumb-up.png') as ImageRequireSource,
+  defautService:require('../Assets/Images/default_service.png') as ImageRequireSource,
 };

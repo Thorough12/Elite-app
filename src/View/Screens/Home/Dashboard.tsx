@@ -372,7 +372,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
       <>
         <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
           <CustomText
-            text={translate(lngKey.Services)}
+            text={translate(lngKey.Tasks)}
             fontFamily={FontsVariant.FigtreeSemiBold}
             fontSize={textSize.small_5x}
             color={Colors.secondary_006}

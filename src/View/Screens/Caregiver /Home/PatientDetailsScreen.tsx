@@ -54,6 +54,7 @@ import {
   convertToScheduleDaysMap,
   formatDate,
   formatToAmPm,
+  handleGetCoordinates,
   handleGetLocation,
   isCaregiver,
 } from '../../../../Utils/utilsMethods';
@@ -406,7 +407,7 @@ const PatientDetails = () => {
                   title={translate(lngKey.ClockIn)}
                   variant={ButtonVariant.defaultBackground}
                   onPress={async () => {
-                    const location = await handleGetLocation();
+                    const location = await handleGetCoordinates();
                     if (location) {
                       console.log('Sending request with location:', location);
 

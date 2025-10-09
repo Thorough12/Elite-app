@@ -279,7 +279,7 @@ export const sp = {
     Dateofagreement: 'Fecha del acuerdo',
     ddmmyyyy: 'dd/mm/aaaa',
     SubmitSignature: 'Enviar firma',
-    Pleasecompletethecareplan:'Por favor complete el plan de cuidado programado para hoy antes de salir!!',
+    Pleasecompletethecareplan: 'Por favor complete el plan de cuidado programado para hoy antes de salir!!',
     Homehealthservicesofcare: 'Servicios de cuidado domiciliario',
     NA: 'N/A',
     AcceptAgrement: 'Aceptar el acuerdo:',
@@ -352,6 +352,8 @@ export const sp = {
     YouClockFirst: 'Debe fichar primero',
     ClockInStart: 'Inicio de fichaje',
     ClockOut: 'Fichar salida',
-    ClockInTime: 'Hora de entrada'
+    ClockInTime: 'Hora de entrada',
+    Tasks: 'Tareas',
+    AllTasks: 'Todas las tareas'
   },
 };

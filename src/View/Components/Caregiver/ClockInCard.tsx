@@ -13,7 +13,7 @@ import { ColorObject } from '../../../Model/Color/ColorName';
 import RBSheetWrapper from '../../../Adapter/BottomSheet/RBSheetWraper';
 import { produce } from 'immer';
 import { useApiCheckinTimer } from '../../../Utils/useCheckInOutTimer';
-import { handleGetLocation } from '../../../Utils/utilsMethods';
+import { handleGetCoordinates, handleGetLocation } from '../../../Utils/utilsMethods';
 import moment from 'moment';
 import { lngKey } from '../../../i18n/lngKey';
 import { useTranslate } from '../../../i18n/useTranslate';
@@ -131,7 +131,7 @@ const ClockInCard = ({ showClockModal, setShowClockModal, item }: ClockInCardPro
           variant={ButtonVariant.whiteBackground}
           onPress={async () => {
             setLoader(true)
-            const location = await handleGetLocation();
+            const location = await handleGetCoordinates();
             if (location) {
 
               const body = {

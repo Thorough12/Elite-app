@@ -277,7 +277,7 @@ export const rs = {
     Drawyoursignature: 'Подпишите свою подпись:',
     Dateofagreement: 'Дата соглашения',
     ddmmyyyy: 'дд/мм/гггг',
-    Pleasecompletethecareplan:'Пожалуйста, завершите план ухода, запланированный на сегодня, перед уходом с работы!!',
+    Pleasecompletethecareplan: 'Пожалуйста, завершите план ухода, запланированный на сегодня, перед уходом с работы!!',
     SubmitSignature: 'Отправить подпись',
     Homehealthservicesofcare: 'Услуги по уходу на дому',
     NA: 'Н/Д',
@@ -350,6 +350,8 @@ export const rs = {
     YouClockFirst: 'Сначала нужно отметить приход',
     ClockInStart: 'Начало отметки',
     ClockOut: 'Отметить уход',
-    ClockInTime: 'Время прихода'
+    ClockInTime: 'Время прихода',
+    Tasks: 'Задачи',
+    AllTasks: 'Все задачи'
   },
 };

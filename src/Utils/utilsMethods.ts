@@ -6,7 +6,7 @@ import { store } from '../Adapter/Redux/Store/Store';
 import { AuthSlice } from '../Model/Auth/authSlice';
 import { UtilitySlice } from '../Model/Utility/UtilitySlice';
 import { SetTokenType } from '../Types/AuthTypes';
-import { AddressComponent, ExtractedAddress, GeocodeResponse, GeocodeResult, GeolocationErrorCode, LanguageType, LocationData, LocationErrorCode, LocationResponse, PermissionResult } from '../Types/types';
+import { AddressComponent, CoordinatesResponse, ExtractedAddress, GeocodeResponse, GeocodeResult, GeolocationErrorCode, LanguageType, LocationData, LocationErrorCode, LocationResponse, PermissionResult } from '../Types/types';
 import { LanguageSelectionData } from '../View/Components/Const';
 import moment from 'moment';
 import { ScheduleDaysMap } from '../Types/Schedule';
@@ -491,6 +491,29 @@ export const handleGetLocation = async (): Promise<LocationData | null> => {
   return null;
 };
 
+// Main coordinates handler function
+export const handleGetCoordinates = async (): Promise<{ lat: number; lon: number } | null> => {
+  const permission: PermissionResult = await grantLocationPermission();
+
+  if (permission === true) {
+    console.log('permission', permission);
+    const result: CoordinatesResponse = await getCurrentCoordinates();
+    console.log('result', result);
+
+    if (result.success) {
+      console.log('Coordinates fetched:', result, result.coordinates);
+      return result.coordinates;
+    } else {
+      // Handle different error scenarios with user-friendly messages
+      handleLocationError(result.error_code, result.message);
+    }
+  } else if (permission === 'blocked') {
+    ToastMessage.TOAST_LONG_BOTTOM('Please enable location services from app settings.');
+  }
+
+  return null;
+};
+
 // Helper function to handle location errors with user-friendly messages
 const handleLocationError = (errorCode: LocationErrorCode, message: string): void => {
   const userMessage: string = getLocationErrorMessage(errorCode);
@@ -557,6 +580,54 @@ export const getLocationAddress = async (): Promise<LocationResponse> => {
               message: 'Network is unavailable. Please check your internet connection.',
             });
           });
+      },
+      (error: any) => {
+        // Map geolocation error codes to our custom error codes
+        let errorCode: LocationErrorCode = 'UNKNOWN_ERROR';
+
+        switch (error.code) {
+          case GeolocationErrorCode.PERMISSION_DENIED:
+            errorCode = 'PERMISSION_DENIED';
+            break;
+          case GeolocationErrorCode.POSITION_UNAVAILABLE:
+            errorCode = 'POSITION_UNAVAILABLE';
+            break;
+          case GeolocationErrorCode.TIMEOUT:
+            errorCode = 'TIMEOUT';
+            break;
+          default:
+            errorCode = 'UNKNOWN_ERROR';
+        }
+
+        resolve({
+          success: false,
+          error_code: errorCode,
+          message: error.message,
+        });
+      },
+      { enableHighAccuracy: false, timeout: 5000, maximumAge: 10000 }
+    );
+  });
+};
+
+
+/**
+ * Get current device coordinates without making API calls
+ * @returns Promise<CoordinatesResponse> - Returns coordinates or error
+ */
+export const getCurrentCoordinates = async (): Promise<CoordinatesResponse> => {
+  return new Promise<CoordinatesResponse>((resolve) => {
+    Geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        
+        resolve({
+          success: true,
+          coordinates: {
+            lat: latitude,
+            lon: longitude,
+          },
+        });
       },
       (error: any) => {
         // Map geolocation error codes to our custom error codes

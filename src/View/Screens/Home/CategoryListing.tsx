@@ -95,7 +95,7 @@ const CategoryListing = ({navigation}: Props): JSX.Element => {
   const renderHeader = () => {
     return (
       <CommonHeader
-        title={translate(lngKey.AllServices)}
+        title={translate(lngKey.AllTasks)}
         isBack={true}
         isSearch={true}
         onChangeText={setSearchText}
@@ -174,6 +174,7 @@ const CategoryListing = ({navigation}: Props): JSX.Element => {
             const isSelected = item?.service_id == carePlansDetails?.service_id;
             return (
               <TouchableOpacity
+              activeOpacity={0.8}
                 onPress={() => {
                   dispatch(setCarePlanDetails(item));
                 }}
@@ -193,17 +194,19 @@ const CategoryListing = ({navigation}: Props): JSX.Element => {
                         },
                         isSelected && styles.selectedItem,
                       ]}>
+                        <View >
                       <Image
                         source={
                           item?.service_logo && item?.service_logo !== ''
                             ? {uri: item?.service_logo}
-                            : images.defultPlaceholder
+                            : images.defautService
                         }
-                        height={wp(8)}
-                        width={wp(8)}
+                        style={{height:wp(10),width:wp(10), }}
+                      
                         resizeMode="contain"
-                        tintColor={isSelected ? Colors.secondary_001 : ''}
+                        tintColor={isSelected ? Colors.secondary_001 :Colors.default_001}
                       />
+                      </View>
                       <BlankSpace height={hp(1)} />
                       <CustomText
                         text={item.service_name}

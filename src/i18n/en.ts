@@ -350,6 +350,8 @@ export const en = {
     YouClockFirst:'You must clock in first',
     ClockInStart:'Clock in start',
     ClockOut:'Clock Out',
-    ClockInTime:'Clock in time'
+    ClockInTime:'Clock in time',
+    Tasks:'Tasks',
+    AllTasks: 'All Tasks',
   },
 };
