@@ -1,6 +1,9 @@
+import { Platform } from "react-native";
+
 export const BASE_URL = 'https://api-elite.weavers-web.com/api/v1';
 export const AxiosTimeout = 5000;
-export const google_key ='AIzaSyDnXnqtHLzVHjev9Vs4MHtSa4LZlU8Vqds'
+export const google_key = Platform.OS == 'ios' ? 'AIzaSyD1fVHnIcf56pDeVkFcgWcri1_nFxvZZf0' :'AIzaSyA7vlk2KUAjUt_COwxINOxqnddCc0CNdjo'
+
 export const END_POINTS = {
   REGISTER: '/auth/register',
   VERIFY_USER: '/auth/verify-user',

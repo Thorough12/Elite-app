@@ -34,19 +34,23 @@ import {RescheduleRequest} from '../../../../Types/Schedule';
 import {
   filterNewAppointment,
   rejectNewAppointment,
+  setAppointmentId,
 } from '../../../../Model/Appointment/appointmentSlice';
 import {colorLog} from '../../../../Utils/colorLog';
 import {useAppDispatch} from '../../../../Adapter/Redux/Store/useAppDispatch';
 import RejectScheduleModal from './RejectScheduleModal';
 import {useTranslate} from '../../../../i18n/useTranslate';
 import {lngKey} from '../../../../i18n/lngKey';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../../Types/CommonTypes';
+import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 
 const NewAssignedShiftScreen = () => {
   const {wp, hp} = useResponsive();
   const {getSize} = useSize();
   const dispatch = useAppDispatch();
   const {translate} = useTranslate();
-
+  const navigation = useNavigation<NavigationProp>();
   //Redux State
   const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
   const pendingAppointment = useAppSelector(
@@ -112,6 +116,10 @@ const NewAssignedShiftScreen = () => {
             renderItem={({item}: {item: Schedule}) => (
               <View style={{alignItems: 'center', width: '100%'}}>
                 <AppointmentCard
+                onPress={() => {
+                  dispatch(setAppointmentId(item.id));
+                  navigation.navigate(Screens.PatientDetails);
+                }}
                   item={item}
                   cardWidth={wp(90)}
                   setShowConfirmModal={val => setModalVisible(val)}
