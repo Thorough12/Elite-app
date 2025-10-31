@@ -10,7 +10,7 @@ import {
   View,
 } from 'react-native';
 import React, { useState, useRef } from 'react';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../Utils/useSize';
 import Background from '../../Components/Background';
@@ -82,14 +82,13 @@ import { jwtDecode } from 'jwt-decode';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignIn>;
 const SignIn = ({ navigation }: Props): JSX.Element => {
-  const { wp, hp } = useResponsive();
+  const { wp, hp , isPortrait , isTablet} = useResponsive();
   const Colors = useColor();
   const { getSize } = useSize();
   const dispatch = useAppDispatch();
   const { translate } = useTranslate();
   const { hasNotch } = useSafeArea();
   const [rememberMe, setRememberMe] = useState(false);
-
   // Services master data
   const service = useAppSelector((state: any) => state.MasterDataSlice?.SERVICE);
 
@@ -329,13 +328,13 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
 
   const renderTitle = () => {
     return (
-      <View style={{ padding: wp(5) }}>
+      <View style={{ padding: getResponsiveValue(wp(5),hp(5),wp(2.5),wp(2.5)) }}>
         <BlankSpace height={hp(0.5)} />
         <View>
           <CustomText
             text={translate(lngKey.SignIn)}
             fontFamily={FontsVariant.FigtreeBold}
-            fontSize={textSize.extraLarge_1x}
+            fontSize={isTablet ? textSize.large_2x : textSize.extraLarge_1x}
             color={Colors.secondary_006}
           />
           <BlankSpace height={hp(1)} />
