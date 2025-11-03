@@ -44,7 +44,7 @@
 // };
 
 import {useEffect, useState} from 'react';
-import {Dimensions, PixelRatio, ScaledSize} from 'react-native';
+import {Dimensions, PixelRatio, ScaledSize, useWindowDimensions} from 'react-native';
 
 export interface ResponsiveData {
   wp: (width: number) => number;
@@ -55,51 +55,11 @@ export interface ResponsiveData {
   isTablet: boolean;
 }
 
-export type OrientationChangeCallback = (dimensions: ResponsiveData) => void;
+export const useResponsive = () => {
+  const { width: screenWidth, height: screenHeight } = useWindowDimensions();
 
-export const useResponsive = (onOrientationChange?: OrientationChangeCallback) => {
-  const [screenWidth, setScreenWidth] = useState<number>(
-    Dimensions.get('window').width,
-  );
-  const [screenHeight, setScreenHeight] = useState<number>(
-    Dimensions.get('window').height,
-  );
-  const [isPortrait, setIsPortrait] = useState<boolean>(
-    Dimensions.get('window').height >= Dimensions.get('window').width,
-  );
-  const [isTablet, setIsTablet] = useState<boolean>(
-    Math.min(Dimensions.get('window').width, Dimensions.get('window').height) >= 600,
-  );
-
-  useEffect(() => {
-    const event_listener = Dimensions.addEventListener(
-      'change',
-      ({window}: {window: ScaledSize}) => {
-        const curr_screen_width = window.width;
-        const curr_screen_height = window.height;
-        const curr_isPortrait = curr_screen_height >= curr_screen_width;
-        const curr_isTablet = Math.min(window.width, window.height) >= 600;
-
-        setScreenWidth(curr_screen_width);
-        setScreenHeight(curr_screen_height);
-        setIsPortrait(curr_isPortrait);
-        setIsTablet(curr_isTablet);
-
-        if (onOrientationChange) {
-          onOrientationChange({
-            wp,
-            hp,
-            isPortrait: curr_isPortrait,
-            screenWidth: curr_screen_width,
-            screenHeight: curr_screen_height,
-            isTablet: curr_isTablet,
-          });
-        }
-      },
-    );
-
-    return () => event_listener.remove();
-  }, [onOrientationChange]);
+  const isTablet = Math.min(screenWidth, screenHeight) >= 600;
+  const isPortrait = screenHeight >= screenWidth;
 
   const wp = (width: number) =>
     PixelRatio.roundToNearestPixel((screenWidth * width) / 100);
@@ -107,7 +67,7 @@ export const useResponsive = (onOrientationChange?: OrientationChangeCallback) =
   const hp = (height: number) =>
     PixelRatio.roundToNearestPixel((screenHeight * height) / 100);
 
-  return {wp, hp, isPortrait, screenWidth, screenHeight, isTablet};
+  return { wp, hp, isPortrait, screenWidth, screenHeight, isTablet };
 };
 
 export const getDeviceType = (): 'small' | 'medium' | 'large' => {

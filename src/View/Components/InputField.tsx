@@ -13,7 +13,7 @@ import {
 import {useTranslation} from 'react-i18next';
 import {FontsVariant} from '../../Utils/fontsVariant';
 import {useColor} from '../../Model/Color/useColor';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
+import {getResponsiveValue, useResponsive} from '../../Controller/Styles/useResponsive';
 import {ColorObject} from '../../Model/Color/ColorName';
 import {textSize} from '../../Utils/textSize';
 import {CustomText} from './CustomText';
@@ -110,7 +110,7 @@ export const InputField = forwardRef<TextInput, InputProp>(
           <View style={{flexDirection: 'row', alignItems: 'center'}}>
             <CustomText
               text={label}
-              fontSize={textSize.small_3xl}
+              fontSize={getResponsiveValue(textSize.small_3xl,textSize.small_2x,textSize.small_4x,textSize.small_2xl)}
               fontFamily={FontsVariant.FigtreeSemiBold}
               color={Colors.secondary_003}
             />
@@ -123,16 +123,18 @@ export const InputField = forwardRef<TextInput, InputProp>(
               inputStyles.inputsContainer,
               {
                 backgroundColor: backgroundColor,
-                paddingHorizontal: wp(5),
+                // backgroundColor : 'red',
+                // paddingHorizontal: wp(5),
+                paddingHorizontal : getResponsiveValue(wp(5),hp(5),wp(2.5),hp(2.5)),
                 borderWidth: wp(0.2),
                 borderColor: isEnableError
                   ? Colors.secondary_055
                   : Colors.secondary_005,
-                // paddingVertical: wp(5),
+                paddingVertical: getResponsiveValue(hp(1.5),wp(1.5),hp(1.5),wp(1.5)),
                 borderRadius: borderRadius ?? wp(14.5),
-                width: width ? width : wp(90),
-                minHeight: height ? height : hp(6.5),
-                right: wp(2),
+                // width: width ? width : wp(90),
+                // minHeight: height ? height : undefined,
+                // right: wp(2),
                 justifyContent: 'space-between',
               },
             ]}>
@@ -147,8 +149,8 @@ export const InputField = forwardRef<TextInput, InputProp>(
                 <Image
                   source={leftImage}
                   style={{
-                    width: wp(5),
-                    height: wp(5),
+                    width: getResponsiveValue(wp(5),hp(5),wp(7.5),hp(7.5)),
+                    height:  getResponsiveValue(wp(5),hp(5),wp(7.5),hp(7.5)),
                     resizeMode: 'contain',
                   }}
                 />
@@ -173,7 +175,7 @@ export const InputField = forwardRef<TextInput, InputProp>(
                       : wp(75),
                     fontFamily: inputTextFont ?? FontsVariant.FigtreeRegular,
                     paddingVertical: paddingVertical ?? hp(0),
-                    marginVertical: wp(5),
+                    // marginVertical: wp(5),
                     marginLeft: leftIcon ? wp(2) : 0,
                     textAlignVertical: 'center',
                   },
@@ -208,8 +210,8 @@ export const InputField = forwardRef<TextInput, InputProp>(
                     isSecureTextEntryEnable ? images.Hideicon : images.ShowIcon
                   }
                   style={{
-                    width: wp(5),
-                    height: wp(5),
+                    width: getResponsiveValue(wp(5),hp(5),wp(7.5),hp(7.5)),
+                    height:  getResponsiveValue(wp(5),hp(5),wp(7.5),hp(7.5)),
                     resizeMode: 'contain',
                   }}
                 />
@@ -219,7 +221,7 @@ export const InputField = forwardRef<TextInput, InputProp>(
           {isEnableError && (
             <CustomText
               text={error || ''}
-              fontSize={textSize.small_2x}
+              fontSize={getResponsiveValue(textSize.small_2x,textSize.small_1x,textSize.small_2xl,textSize.small_1xl)}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_055}
               style={{marginTop: 3}}

@@ -82,7 +82,10 @@ import { jwtDecode } from 'jwt-decode';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignIn>;
 const SignIn = ({ navigation }: Props): JSX.Element => {
-  const { wp, hp , isPortrait , isTablet} = useResponsive();
+  const { wp, hp , isPortrait , isTablet , screenHeight , screenWidth} = useResponsive();
+
+  console.log('sd',wp(1));
+
   const Colors = useColor();
   const { getSize } = useSize();
   const dispatch = useAppDispatch();
@@ -329,12 +332,12 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
   const renderTitle = () => {
     return (
       <View style={{ padding: getResponsiveValue(wp(5),hp(5),wp(2.5),wp(2.5)) }}>
-        <BlankSpace height={hp(0.5)} />
+        <BlankSpace height={getResponsiveValue(hp(0.5),wp(0.5))} />
         <View>
           <CustomText
             text={translate(lngKey.SignIn)}
             fontFamily={FontsVariant.FigtreeBold}
-            fontSize={isTablet ? textSize.large_2x : textSize.extraLarge_1x}
+            fontSize={getResponsiveValue(textSize.large_2x,textSize.small_2x,textSize.large_1x,textSize.small_1xl)}
             color={Colors.secondary_006}
           />
           <BlankSpace height={hp(1)} />
@@ -393,7 +396,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'center',
-            paddingHorizontal: wp(2), // optional padding
+            paddingHorizontal: getResponsiveValue(wp(2),undefined,wp(3),undefined),
           }}>
           {/* Left side: Checkbox + Remember Me */}
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -405,7 +408,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             <CustomText
               text={translate(lngKey.RememberMe)}
               fontFamily={FontsVariant.FigtreeRegular}
-              fontSize={textSize.small_4x}
+              fontSize={getResponsiveValue(textSize.small_4x,textSize.small_1xl,textSize.small_4x,textSize.small_3x)}
               color={Colors.secondary_003}
             />
           </View>
@@ -415,7 +418,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             onPress={() => navigation.navigate(Screens.ForgotPassword)}
             text={translate(lngKey.ForgotPassword)}
             fontFamily={FontsVariant.FigtreeMedium}
-            fontSize={textSize.small_4x}
+            fontSize={getResponsiveValue(textSize.small_4x,textSize.small_1xl,textSize.small_4x,textSize.small_3x)}
             color={Colors.secondary_009}
           />
         </View>
@@ -430,8 +433,8 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
           isButtonDisabled={isPending || isFetchingUser}
           isButtonLoading={isPending || isFetchingUser}
           titleSize={getSize(SizeType.small_5x)}
-          height={hp(6.9)}
-          width={wp(90)}
+          height={getResponsiveValue(hp(6.9),wp(6.9),hp(8.4),wp(8.4))}
+          width={getResponsiveValue(wp(90),hp(210),wp(90),hp(90))}
           title={translate(lngKey.SignIn)}
           onPress={() => handleSubmit()}
           variant={ButtonVariant.defaultBackground}
@@ -898,7 +901,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}>
           <ScrollView
-            style={{ flex: 1, padding: wp(5) }}
+            style={{ flex: 1, padding: getResponsiveValue(wp(5),hp(5),wp(2.5),hp(2.5)) }}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}>
             <>

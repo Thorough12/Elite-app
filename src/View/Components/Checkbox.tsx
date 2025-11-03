@@ -1,7 +1,7 @@
 /* eslint-disable react-native/no-inline-styles */
 import {Pressable, StyleSheet, View} from 'react-native';
 import React, {useState} from 'react';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
+import {getResponsiveValue, useResponsive} from '../../Controller/Styles/useResponsive';
 import {useColor} from '../../Model/Color/useColor';
 
 import {images} from '../../Utils/ImagePath';
@@ -18,7 +18,7 @@ type Props = {
 };
 
 const Checkbox = ({initialChecked = false, onChange, disabled = false}: Props) => {
-  const {wp} = useResponsive();
+  const {wp, hp} = useResponsive();
   const [checked, setChecked] = useState(initialChecked);
   const Colors = useColor();
 
@@ -30,8 +30,8 @@ const Checkbox = ({initialChecked = false, onChange, disabled = false}: Props) =
   };
   const styles = StyleSheet.create({
     checkbox: {
-      width: wp(6),
-      height: wp(6),
+      width: getResponsiveValue(wp(6),hp(10),wp(8),hp(8)),
+      height:getResponsiveValue(wp(6),hp(10),wp(8),hp(8)),
       backgroundColor: checked ? Colors.default_001 : 'transparent',
       borderRadius: wp(1.5),
       borderWidth: wp(0.3),
@@ -48,14 +48,14 @@ const Checkbox = ({initialChecked = false, onChange, disabled = false}: Props) =
             style={{
               alignItems: 'center',
               justifyContent: 'center',
-              width: wp(5.6),
-              height: wp(5.6),
+              width: getResponsiveValue(wp(5.6), hp(9.6), wp(8), hp(8)),
+              height: getResponsiveValue(wp(5.6), hp(9.2), wp(8), hp(8)),
               flex: 1,
             }}>
             <CustomImage
               source={images.check}
-              height={wp(4)}
-              width={wp(4)}
+              height={getResponsiveValue(wp(4),hp(4),wp(6),hp(6))}
+              width={getResponsiveValue(wp(4),hp(4),wp(6),hp(6))}
               resizeMode="contain"
             />
           </View>
