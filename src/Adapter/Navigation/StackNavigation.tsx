@@ -56,7 +56,7 @@ export const StackNavigation = (): JSX.Element => {
   // const isAuth: boolean = useAppSelector(state => selectAuthentication(state));
   return (
     <Stack.Navigator
-      initialRouteName={Screens.Splash}
+      initialRouteName={Screens.Verification}
       screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
       {/* -------------AUth----------------- */}
       <Stack.Screen name={Screens.Splash} component={Splash} />
@@ -111,7 +111,7 @@ export const StackNavigation = (): JSX.Element => {
       />
       {/* --------------------Screen For Caregiver-------------------------- */}
       <Stack.Screen name={Screens.HomeScreen} component={HomeScreen} />
-     
+
       <Stack.Screen
         name={Screens.CaregiverBottomTab}
         component={CaregiverBottomTab}
@@ -133,7 +133,7 @@ export const StackNavigation = (): JSX.Element => {
         name={Screens.EvvDetailsScreen}
         component={EvvDetailsScreen}
       />
-    
+
       {/* --------------------------------CaregiverNotification--------------------- */}
       <Stack.Screen
         name={Screens.CareGiverOpenShiftListing}

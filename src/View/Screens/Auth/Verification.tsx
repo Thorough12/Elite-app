@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import React, {createRef, useState} from 'react';
 import Background from '../../Components/Background';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {getResponsiveValue, useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
 import {SizeType, useSize} from '../../../Utils/useSize';
 import {CustomText} from '../../Components/CustomText';
@@ -57,10 +57,13 @@ import {
 import {useFetchUserProfile} from '../../../Utils/apiCommonMethods';
 import {useTranslate} from '../../../i18n/useTranslate';
 import {lngKey} from '../../../i18n/lngKey';
+import { ScrollView } from 'react-native-gesture-handler';
+import { useDimensions } from '../../../Hooks/responsive';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Verification>;
 const Verification = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
+  const { isPortrait, scaleHeight, scaleWidth } = useDimensions();
   const Colors = useColor();
   const {getSize} = useSize();
   const {translate} = useTranslate();
@@ -75,16 +78,28 @@ const Verification = ({navigation}: Props): JSX.Element => {
       <>
         <View>
           <CustomText
-            text={translate(lngKey.Enternverificationcode)}
+            text={isPortrait ? translate(lngKey.Enternverificationcode) : translate(lngKey.EnternverificationcodeOneline)}
             fontFamily={FontsVariant.FigtreeBold}
-            fontSize={textSize.extraLarge_1x}
+            fontSize={getResponsiveValue(
+              textSize.extraLarge_1x, // 📱 phone portrait
+              textSize.large_2x,      // 📱 phone landscape
+              textSize.large_5x, // 💻 tablet portrait
+              textSize.large_3x  // 💻 tablet landscape
+            )}
             color={Colors.secondary_006}
           />
+
           <BlankSpace height={hp(1)} />
+
           <CustomText
             text={translate(lngKey.Noworrieswellsend)}
             fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={textSize.small_3x}
+            fontSize={getResponsiveValue(
+              textSize.small_3x,   // 📱 phone portrait
+              textSize.small_2x,   // 📱 phone landscape
+              textSize.small_1x,  // 💻 tablet portrait
+              textSize.small_1xl   // 💻 tablet landscape
+            )}
             color={Colors.secondary_003}
           />
         </View>
@@ -95,11 +110,11 @@ const Verification = ({navigation}: Props): JSX.Element => {
   const renderButton = () => {
     return (
       <Button
-        isButtonDisabled={isPending || isFetchingUser}
-        isButtonLoading={isPending || isFetchingUser}
-        titleSize={getSize(SizeType.small_5x)}
-        height={hp(6.9)}
-        width={wp(90)}
+        isButtonDisabled={isPending}
+        isButtonLoading={isPending}
+        titleSize={SizeType.small_5x}
+        height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
+        width={scaleWidth(90)}
         title={translate(lngKey.Verify)}
         onPress={() => {
           Keyboard.dismiss();
@@ -162,44 +177,53 @@ const Verification = ({navigation}: Props): JSX.Element => {
 
   return (
     <Background>
-      <BlankSpace height={hp(8)} />
-      {renderTitle()}
-      <BlankSpace height={hp(5)} />
-      <CustomText
-        text={translate(lngKey.Verificationcode)}
-        fontSize={textSize.small_4x}
-        fontFamily={FontsVariant.FigtreeSemiBold}
-        color={Colors.secondary_003}
-      />
-      <BlankSpace height={hp(1)} />
-      {/* {renderTPINInput(false)} */}
-      <TPinInput
-        inputCount={6}
-        disabled={false}
-        onChange={pin => {
-          console.log('TPIN:', pin.join(''));
-          setPin(pin.join(''));
-        }}
-      />
-      <BlankSpace height={hp(3)} />
-      {renderButton()}
-      <BlankSpace height={hp(5)} />
-      <TouchableOpacity style={{flexDirection: 'row', alignSelf: 'center'}}>
-        <CustomImage
-          source={images.backicon}
-          resizeMode="contain"
-          height={wp(5)}
-          width={wp(5)}
-        />
-        <BlankSpace width={wp(2)} />
+      <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
+        <BlankSpace height={hp(8)} />
+        {renderTitle()}
+        <BlankSpace height={hp(5)} />
         <CustomText
-          onPress={() => navigation.replace(Screens.SignIn)}
-          text={translate(lngKey.Backtosignin)}
-          fontFamily={FontsVariant.FigtreeRegular}
+          text={translate(lngKey.Verificationcode)}
+          fontSize={getResponsiveValue(
+            textSize.small_4x,   // phone portrait
+            textSize.small_3x,   // phone landscape
+            textSize.small_2x,  // tablet portrait
+            textSize.small_1xl,  // tablet landscape
+          )}
+          fontFamily={FontsVariant.FigtreeSemiBold}
           color={Colors.secondary_003}
-          fontSize={textSize.small_4x}
         />
-      </TouchableOpacity>
+        <BlankSpace height={hp(1)} />
+        {/* {renderTPINInput(false)} */}
+        <TPinInput
+          inputCount={6}
+          disabled={false}
+          onChange={pin => {
+            console.log('TPIN:', pin.join(''));
+            setPin(pin.join(''));
+          }}
+        />
+        <BlankSpace height={hp(3)} />
+        {renderButton()}
+        <BlankSpace height={hp(5)} />
+        <TouchableOpacity style={{ flexDirection: 'row', alignSelf: 'center' , justifyContent : 'center'}}>
+          <View>
+            <CustomImage
+              source={images.backicon}
+              resizeMode="contain"
+              height={getResponsiveValue(wp(5), hp(5), wp(5), hp(5))}
+              width={getResponsiveValue(wp(5), hp(5), wp(5), hp(5))}
+            />
+          </View>
+          <BlankSpace width={wp(2)} />
+          <CustomText
+            onPress={() => navigation.replace(Screens.SignIn)}
+            text={translate(lngKey.Backtosignin)}
+            fontFamily={FontsVariant.FigtreeRegular}
+            color={Colors.secondary_003}
+            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_3x, textSize.small_3xl, textSize.small_2xl)}
+          />
+        </TouchableOpacity>
+      </ScrollView>
     </Background>
   );
 };

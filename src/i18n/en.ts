@@ -65,6 +65,7 @@ export const en = {
     Backtosignin: 'Back to sign in',
     Resetyournpassword: 'Reset your \npassword',
     Enternverificationcode: 'Enter \nverification code',
+    EnternverificationcodeOneline :  'Enter verification code',
     Verificationcode: 'Verification code',
     Enterconfirmpassword: 'Enter confirm password',
     Confirmpassword: 'Confirm password',
