@@ -1,41 +1,32 @@
-import { Dimensions } from 'react-native';
+import { useWindowDimensions , Platform} from "react-native";
 
-const { width, height } = Dimensions.get('window');
+export const useDimensions = () => {
+  const { width, height, fontScale } = useWindowDimensions();
+  const BASE_WIDTH = Platform.OS === 'android' ? 375 : 393;
+  const BASE_HEIGHT = Platform.OS === 'android' ? 812 : 852;
 
-const BASE_WIDTH = 375;
-const BASE_HEIGHT = 812;
+  return {
+    // Screen type detection
+    isSmallPhone: width < 375,
+    isPhone: width < 768,
+    isTablet: width >= 768 && width < 1024,
+    isLarge: width >= 1024,
+    isPortrait: height > width,
+    isLandscape: width > height,
 
-const scaleSize = (size: number): number => (width / BASE_WIDTH) * size;
+    // Scaling functions
+    scaleSize: (size: number) => (width / BASE_WIDTH) * size,
+    scaleVerticalSize: (size: number) => (height / BASE_HEIGHT) * size,
+    scaleFont: (size: number) => size * fontScale,
+    scaleWidth: (percent: number) => (width * percent) / 100,
+    scaleHeight: (percent: number) => (height * percent) / 100,
 
-const verticalScaleSize = (size: number): number => (height / BASE_HEIGHT) * size;
-
-const responsiveFontSize = (size: number): number => {
-  const scaleFactor = Math.min(width / BASE_WIDTH, height / BASE_HEIGHT);
-  return Math.round(size * scaleFactor);
+    // Export the useWindowDimension Return Values
+    screenWidth: width,
+    screenHeight: height,
+    fontScale,
+  };
 };
-
-interface Responsive {
-  width: (size: number) => number;
-  height: (size: number) => number;
-  fontSize: (size: number) => number;
-  margin: (size: number) => number;
-  padding: (size: number) => number;
-  borderRadius: (size: number) => number;
-}
-
-const responsive: Responsive = {
-  width: scaleSize,
-  height: verticalScaleSize,
-  fontSize: responsiveFontSize,
-  margin: scaleSize,
-  padding: scaleSize,
-  borderRadius: scaleSize,
-};
-
-export default responsive;
-
-
-
 
 
 // ------------usage-----------
