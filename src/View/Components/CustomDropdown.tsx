@@ -13,6 +13,7 @@ import { t } from 'i18next';
 import { CustomImage } from './CustomImage';
 import { images } from '../../Utils/ImagePath';
 import { boolean } from 'yup';
+import { useDimensions } from '../../Hooks/responsive';
 
 type DropDownProp = {
   label: string;
@@ -47,26 +48,28 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
 }) => {
   const { wp, hp } = useResponsive();
   const { getSize } = useSize();
+  const {isPortrait,isTablet}=useDimensions();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
   const Colors = useColor();
 
   const styles = StyleSheet.create({
     dropdown: {
-      height: hp(6.5),
+      height: isPortrait?hp(6.5):hp(6.5),
       backgroundColor: Colors.secondary_001,
       borderRadius: wp(8),
       borderColor: isEnableError ? Colors.secondary_055 : Colors.secondary_005,
       borderWidth: wp(0.2),
       paddingHorizontal: wp(5),
       width: wp(90),
+      // backgroundColor:'red'
     },
     icon: {
       marginRight: wp(1),
     },
 
     placeholderStyle: {
-      fontSize: textSize.small_4x,
+      fontSize: isPortrait?textSize.small_4x:textSize.small_3x,
       color: '#A1A1A1',
       fontFamily: FontsVariant.FigtreeRegular,
       paddingLeft: wp(2),
@@ -90,7 +93,7 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
       <View style={{ flexDirection: 'row' }}>
         <CustomText
           text={label}
-          fontSize={textSize.small_4x}
+          fontSize={isPortrait?textSize.small_4x:textSize.small_1xl}
           fontFamily={FontsVariant.FigtreeSemiBold}
           color={Colors.secondary_003}
         />
@@ -128,8 +131,8 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
             leftIcon ? (
               <CustomImage
                 source={leftIcon}
-                height={wp(5)}
-                width={wp(5)}
+                height={isPortrait?wp(5):hp(4.5)}
+                width={isPortrait?wp(5):wp(3)}
                 resizeMode="contain"
                 style={{ marginRight: wp(2) }}
               />
@@ -138,8 +141,8 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
           renderRightIcon={() => (
             <CustomImage
               source={isDropdownOpen ? images.uparrow : images.downarrow}
-              height={wp(3)}
-              width={wp(3)}
+                height={isPortrait?wp(5):hp(2)}
+                width={isPortrait?wp(5):wp(2)}
               resizeMode="contain"
               style={{
                 marginRight: wp(0.1),
@@ -167,8 +170,8 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
             leftIcon ? (
               <CustomImage
                 source={leftIcon}
-                height={wp(5)}
-                width={wp(5)}
+                height={isPortrait?wp(5):hp(4.5)}
+                width={isPortrait?wp(5):wp(3)}
                 resizeMode="contain"
                 style={{ marginRight: wp(2) }}
               />
@@ -177,8 +180,8 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
           renderRightIcon={() => (
             <CustomImage
               source={isDropdownOpen ? images.uparrow : images.downarrow}
-              height={wp(3)}
-              width={wp(3)}
+              height={isPortrait?wp(5):hp(4.5)}
+                width={isPortrait?wp(5):wp(3)}
               resizeMode="contain"
               style={{
                 marginRight: wp(0.1),
@@ -190,7 +193,7 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
       {isEnableError && (
         <CustomText
           text={error || ''}
-          fontSize={textSize.small_2x}
+          fontSize={isPortrait?textSize.small_2x:textSize.small_1xl}
           fontFamily={FontsVariant.FigtreeRegular}
           color={Colors.secondary_055}
           style={{ marginTop: 3, marginLeft: 5 }}

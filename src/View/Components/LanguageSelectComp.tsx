@@ -10,7 +10,7 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import {getResponsiveValue, useResponsive} from '../../Controller/Styles/useResponsive';
+import {getOrientationValue, getResponsiveValue, useResponsive} from '../../Controller/Styles/useResponsive';
 import {useColor} from '../../Model/Color/useColor';
 import Background from './Background';
 import {LanguageSelectionData} from './Const';
@@ -21,6 +21,7 @@ import {textSize} from '../../Utils/textSize';
 import {FontsVariant} from '../../Utils/fontsVariant';
 import {LanguageType} from '../../Types/types';
 import {useAppSelector} from '../../Adapter/Redux/Store/useAppSelector';
+import { useDimensions } from '../../Hooks/responsive';
 
 interface LanguageSelectCompProps {
   onPress: (item: LanguageType) => void;
@@ -34,6 +35,7 @@ const LanguageSelectComp: React.FC<LanguageSelectCompProps> = ({onPress}) => {
   );
   const {wp, hp} = useResponsive();
   const Colors = useColor();
+  const{isPortrait,isTablet}=useDimensions();
 
   const isSelected = (item: LanguageType): boolean => {
     return selectedLanguage?.value === item.value;
@@ -51,10 +53,10 @@ const LanguageSelectComp: React.FC<LanguageSelectCompProps> = ({onPress}) => {
       <TouchableOpacity
         onPress={() => handlePress(item)}
         style={styles.itemContainer(wp, hp) as ViewStyle}>
-        <View style={styles.imageContainer(wp, Colors, selected) as ViewStyle}>
+        <View style={styles.imageContainer(wp, Colors, selected,hp) as ViewStyle}>
           <View
             style={{
-              height: getResponsiveValue(wp(8),wp(11),wp(8),wp(11)),
+              height: getOrientationValue(wp(8),wp(11)),
               width: wp(11),
               alignItems: 'center',
               justifyContent: 'center',
@@ -103,7 +105,7 @@ const LanguageSelectComp: React.FC<LanguageSelectCompProps> = ({onPress}) => {
           <BlankSpace height={hp(0.5)} />
           <CustomText
             text={item.language}
-            fontSize={textSize.small_4x}
+            fontSize={ isPortrait ? textSize.small_4x : textSize.small_1xl}
             fontFamily={FontsVariant.FigtreeSemiBold}
             color={selected ? Colors.secondary_001 : Colors.secondary_014}
           />
@@ -139,8 +141,8 @@ const styles = {
     Colors: ReturnType<typeof useColor>,
     isSelected: boolean,
   ) => ({
-    width: getResponsiveValue(wp(25),wp(20),wp(25),wp(20)),
-    height:  getResponsiveValue(wp(25),wp(20),wp(25),wp(20)),
+    width: getOrientationValue(wp(25),wp(20)),
+    height:  getOrientationValue(wp(25),wp(25)),
     borderRadius: wp(8),
     borderWidth: wp(0.2),
     backgroundColor: isSelected

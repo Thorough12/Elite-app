@@ -1,5 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
-import React, {forwardRef, useEffect, useState, Ref} from 'react';
+import React, { forwardRef, useEffect, useState, Ref } from 'react';
 import {
   Image,
   ImageSourcePropType,
@@ -10,15 +10,15 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import {useTranslation} from 'react-i18next';
-import {FontsVariant} from '../../Utils/fontsVariant';
-import {useColor} from '../../Model/Color/useColor';
-import {getResponsiveValue, useResponsive} from '../../Controller/Styles/useResponsive';
-import {ColorObject} from '../../Model/Color/ColorName';
-import {textSize} from '../../Utils/textSize';
-import {CustomText} from './CustomText';
-import {BlankSpace} from './BlankSpace';
-import {images} from '../../Utils/ImagePath';
+import { useTranslation } from 'react-i18next';
+import { FontsVariant } from '../../Utils/fontsVariant';
+import { useColor } from '../../Model/Color/useColor';
+import { getResponsiveValue, useResponsive } from '../../Controller/Styles/useResponsive';
+import { ColorObject } from '../../Model/Color/ColorName';
+import { textSize } from '../../Utils/textSize';
+import { CustomText } from './CustomText';
+import { BlankSpace } from './BlankSpace';
+import { images } from '../../Utils/ImagePath';
 import { useDimensions } from '../../Hooks/responsive';
 
 export enum InputVariant {
@@ -90,7 +90,10 @@ export const InputField = forwardRef<TextInput, InputProp>(
     ref,
   ) => {
     const Colors = useColor();
-    const {wp, hp} = useResponsive();
+    const { wp, hp } = useResponsive();
+    const { isPortrait,
+      isTablet
+    } = useDimensions();
     const {
       scaleSize,
       scaleVerticalSize,
@@ -98,7 +101,7 @@ export const InputField = forwardRef<TextInput, InputProp>(
       scaleWidth,
       scaleHeight,
     } = useDimensions();
-    const {t} = useTranslation();
+    const { t } = useTranslation();
 
     const [isSecureTextEntryEnable, setIsSecureTextEntryEnable] =
       useState<boolean>(secureTextEntry || false);
@@ -107,7 +110,7 @@ export const InputField = forwardRef<TextInput, InputProp>(
       setIsSecureTextEntryEnable(secureTextEntry ?? false);
     }, [secureTextEntry]);
 
-    const {backgroundColor, placeholderTextColor} = getInputVariantProperty(
+    const { backgroundColor, placeholderTextColor } = getInputVariantProperty(
       variant,
       Colors,
     );
@@ -237,12 +240,12 @@ export const InputField = forwardRef<TextInput, InputProp>(
       //     )}
       //   </View>
       // </>
-          <>
+      <>
         {label && (
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <CustomText
               text={label}
-              fontSize={getResponsiveValue(textSize.small_2xl,textSize.small_2x,textSize.small_2x,textSize.small_1x)}
+              fontSize={getResponsiveValue(textSize.small_2xl, textSize.small_2x, textSize.small_2x, textSize.small_1x)}
               fontFamily={FontsVariant.FigtreeSemiBold}
               color={Colors.secondary_003}
             />
@@ -281,8 +284,8 @@ export const InputField = forwardRef<TextInput, InputProp>(
                   <Image
                     source={leftImage}
                     style={{
-                      width: scaleSize(20),
-                      height: scaleSize(20),
+                      width: isPortrait ? wp(5) : wp(10),
+                      height: isPortrait ? hp(3) : hp(5),
                       resizeMode: 'contain',
                     }}
                   />
@@ -305,7 +308,7 @@ export const InputField = forwardRef<TextInput, InputProp>(
                     color: editable
                       ? Colors.secondary_003
                       : Colors.secondary_002,
-                    fontSize: scaleFont(textSize.small_4x),
+                    fontSize: isPortrait?textSize.small_4x:textSize.medium_5x,
                     fontFamily: inputTextFont ?? FontsVariant.FigtreeRegular,
                     paddingVertical: paddingVertical ?? scaleHeight(0),
                     textAlignVertical: 'center',
@@ -359,8 +362,8 @@ export const InputField = forwardRef<TextInput, InputProp>(
                         isSecureTextEntryEnable ? images.Hideicon : images.ShowIcon
                       }
                       style={{
-                        width: scaleSize(20),
-                        height: scaleSize(20),
+                        width: isPortrait ? wp(5) : wp(10),
+                        height: isPortrait ? hp(3) : hp(5),
                         resizeMode: 'contain',
                       }}
                     />
