@@ -1,3 +1,5 @@
+/* eslint-disable react/react-in-jsx-scope */
+/* eslint-disable react-native/no-inline-styles */
 import { memo } from "react";
 import { useColor } from "../../Model/Color/useColor";
 import { TouchableOpacity } from "react-native";
@@ -5,6 +7,7 @@ import { CustomText } from "./CustomText";
 import { FontsVariant } from "../../Utils/fontsVariant";
 import { textSize } from "../../Utils/textSize";
 import { getOrientationValue } from "../../Controller/Styles/useResponsive";
+import { useDimensions } from "../../Hooks/responsive";
 
 export const UserTypeButton = memo(
     ({
@@ -18,12 +21,14 @@ export const UserTypeButton = memo(
     }: {
       item: {label: string; value: string};
       isSelected: boolean;
+     
       onPress: () => void;
       Colors: ReturnType<typeof useColor>;
       translate: (key: string) => string;
       wp: (percentage: number) => number;
       hp: (percentage: number) => number;
     }) => {
+       const {isPortrait,isTablet}=useDimensions();
       return (
         <TouchableOpacity
           onPress={onPress}
@@ -43,7 +48,7 @@ export const UserTypeButton = memo(
           <CustomText
             text={translate(item.label)}
             fontFamily={FontsVariant.FigtreeMedium}
-            fontSize={textSize.small_3x}
+            fontSize={isPortrait?textSize.small_3x:textSize.small_1x}
             color={isSelected ? Colors.secondary_001 : Colors.default_001}
           />
         </TouchableOpacity>

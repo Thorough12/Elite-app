@@ -1,9 +1,11 @@
 import { useWindowDimensions , Platform} from "react-native";
 
 export const useDimensions = () => {
-  const { width, height, fontScale } = useWindowDimensions();
+  const { width, height, fontScale ,scale} = useWindowDimensions();
   const BASE_WIDTH = Platform.OS === 'android' ? 375 : 393;
   const BASE_HEIGHT = Platform.OS === 'android' ? 812 : 852;
+
+  console.log('sca',scale);
 
   return {
     // Screen type detection
@@ -17,7 +19,10 @@ export const useDimensions = () => {
     // Scaling functions
     scaleSize: (size: number) => (width / BASE_WIDTH) * size,
     scaleVerticalSize: (size: number) => (height / BASE_HEIGHT) * size,
-    scaleFont: (size: number) => size * fontScale,
+    scaleFont: (size: number) => {
+      const scaleFactor = Math.min(width / BASE_WIDTH, height / BASE_HEIGHT);
+      return Math.round(size * scaleFactor);
+    },
     scaleWidth: (percent: number) => (width * percent) / 100,
     scaleHeight: (percent: number) => (height * percent) / 100,
 

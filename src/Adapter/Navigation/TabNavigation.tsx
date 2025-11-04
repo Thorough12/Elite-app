@@ -8,8 +8,8 @@ import {
   StatusBar,
 } from 'react-native';
 import React from 'react';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
+import {BottomTabBarProps, createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import {getOrientationValue, useResponsive} from '../../Controller/Styles/useResponsive';
 import {Screens} from './screenTypes';
 import {images} from '../../Utils/ImagePath';
 import {useColor} from '../../Model/Color/useColor';
@@ -23,11 +23,11 @@ import { useTranslation } from 'react-i18next';
 const Bottom = createBottomTabNavigator();
 
 // Custom TabBar component
-const CustomTabBar = ({state, descriptors, navigation}: any) => {
+const CustomTabBar = ({state, descriptors, navigation}: BottomTabBarProps) => {
   const {wp, hp} = useResponsive();
   const Colors = useColor();
   const {t} = useTranslation();
-  
+
   return (
     <View
       style={[
@@ -84,9 +84,8 @@ const CustomTabBar = ({state, descriptors, navigation}: any) => {
             <Image
               source={source}
               style={{
-                width: 24 * wp(0.25), // Adjusted for responsiveness
-                height: 24 * wp(0.25),
-
+                width: getOrientationValue(30,40), // Adjusted for responsiveness
+                height:  getOrientationValue(30,40),
                 resizeMode: 'contain',
                 alignSelf: 'center',
               }}
@@ -154,13 +153,13 @@ const styles = StyleSheet.create({
 
 const TabNavigation = () => {
   const Colors = useColor();
-  
+
   return (
     <>
       <StatusBar
         backgroundColor={Colors.secondary_001}
         barStyle="dark-content"
-      
+
       />
 
       <Bottom.Navigator
@@ -169,7 +168,7 @@ const TabNavigation = () => {
           headerShown: false,
           tabBarHideOnKeyboard: true,
           tabBarShowLabel: true,
-        
+
         }}>
         <Bottom.Screen name={Screens.Dashboard} component={Dashboard} />
         {/* <Bottom.Screen name={Screens.History} component={History} /> */}

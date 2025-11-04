@@ -65,12 +65,14 @@ export const StackNavigation = (): JSX.Element => {
       <Stack.Screen name={Screens.ForgotPassword} component={ForgotPassword} />
       <Stack.Screen name={Screens.Verification} component={Verification} />
       <Stack.Screen name={Screens.EditProfile} component={EditProfile} />
+      {/* This is Bhuya */}
       <Stack.Screen
         name={Screens.ForgetPassVerification}
         component={ForgetPassVerification}
       />
       <Stack.Screen name={Screens.ResetPassword} component={ResetPassword} />
       <Stack.Screen name={Screens.SignUp} component={SignUp} />
+      {/* This is Bhuya */}
       <Stack.Screen name={Screens.TwoFactorAuth} component={TwoFactorAuth} />
       <Stack.Screen
         name={Screens.LanguageSelection}

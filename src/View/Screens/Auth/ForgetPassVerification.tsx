@@ -139,7 +139,7 @@ const ForgetPassVerification = () => {
         <BlankSpace height={hp(3)} />
         {renderButton()}
         <BlankSpace height={hp(5)} />
-        <TouchableOpacity 
+        <TouchableOpacity
         onPress={() => navigation.goBack()}
         style={{ flexDirection: 'row', alignSelf: 'center' }}>
           <CustomImage

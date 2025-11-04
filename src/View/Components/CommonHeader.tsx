@@ -8,7 +8,7 @@ import {
   ViewStyle,
 } from 'react-native';
 import React, {PropsWithChildren, useState} from 'react';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
+import {getOrientationValue, getResponsiveValue, useResponsive} from '../../Controller/Styles/useResponsive';
 import {useColor} from '../../Model/Color/useColor';
 import {CustomText} from './CustomText';
 import {textSize} from '../../Utils/textSize';
@@ -58,28 +58,28 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
 
   return (
     <>
-      <BlankSpace height={hp(3)} />
+      <BlankSpace height={getOrientationValue(hp(3),wp(3))} />
       <View
         style={[
           {
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'space-between',
-            paddingHorizontal: wp(5),
+            paddingHorizontal: getOrientationValue(wp(5),hp(5)),
             // top: hp(4),
             width: wp(100),
           },
           mainContainerStyle,
         ]}>
         {/* Left Section */}
-        <View style={{width: wp(20), alignItems: 'flex-start'}}>
+        <View style={{width: getOrientationValue(wp(20),hp(20)), alignItems: 'flex-start'}}>
           {isBack ? (
             <Pressable
               style={{
-                borderRadius: wp(50),
-                borderWidth: wp(0.4),
-                height: wp(11),
-                width: wp(11),
+                borderRadius: getOrientationValue(wp(50),hp(50)),
+                borderWidth: getOrientationValue(wp(0.4),hp(0.4)),
+                height: getOrientationValue(wp(11),hp(11)),
+                width: getOrientationValue(wp(11),hp(11)),
                 alignItems: 'center',
                 justifyContent: 'center',
                 borderColor: Colors.secondary_015,
@@ -88,8 +88,8 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
               onPress={() => navigation.goBack()}>
               <CustomImage
                 source={images.backarrow}
-                height={wp(5)}
-                width={wp(5)}
+                height={getOrientationValue(wp(5),hp(5))}
+                width={getOrientationValue(wp(5),hp(5))}
                 resizeMode="contain"
               />
             </Pressable>
@@ -100,7 +100,7 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
         <View style={{flex: 1, alignItems: 'center'}}>
           <CustomText
             text={title}
-            fontSize={textSize.small_4x}
+            fontSize={getResponsiveValue(textSize.small_4x,textSize.small_3x,textSize.small_3xl,textSize.small_2x)}
             fontFamily={FontsVariant.FigtreeSemiBold}
             style={{
               color: isProfilePage

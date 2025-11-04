@@ -10,7 +10,7 @@ import {
   View,
 } from 'react-native';
 import React, {useState} from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {getDeviceValue, getOrientationValue, getResponsiveValue, useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
 import {SizeType, useSize} from '../../../Utils/useSize';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
@@ -42,15 +42,17 @@ import {apiServices} from '../../../Adapter/Axios/axiosService';
 import {colorLog} from '../../../Utils/colorLog';
 import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
 import {setSessionId} from '../../../Model/Auth/authSlice';
-import {errorTypes} from '../../../Model/Types/types';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
 import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
 import {useTranslate} from '../../../i18n/useTranslate';
 import {lngKey} from '../../../i18n/lngKey';
+import { useDimensions } from '../../../Hooks/responsive';
+import { errorTypes } from '../../../Types/types';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.ResetPassword>;
 const ResetPassword = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
+  const { scaleSize , scaleFont ,scaleWidth ,scaleHeight } = useDimensions();
   const [showResetModal, setShowresetModal] = useState<boolean>(false);
   const Colors = useColor();
   const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
@@ -75,20 +77,21 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
     });
 
   const renderTitle = () => {
+
     return (
       <>
-        <View style={{padding: wp(5)}}>
+        <View style={{ padding: getOrientationValue(wp(5),hp(5)) }}>
           <CustomText
-            text={translate(lngKey.Resetyournpassword)}
+            text={getDeviceValue(translate(lngKey.Resetyournpassword),translate(lngKey.ResetyourpasswordOneLine))}
             fontFamily={FontsVariant.FigtreeBold}
-            fontSize={textSize.extraLarge_1x}
+            fontSize={getResponsiveValue(textSize.extraLarge_1x,textSize.large_2x,textSize.large_4x,textSize.large_1x)}
             color={Colors.secondary_006}
           />
           <BlankSpace height={hp(1)} />
           <CustomText
-            text={translate(lngKey.Yournewpasswordmust)}
+            text={getDeviceValue(translate(lngKey.Yournewpasswordmust),translate(lngKey.YournewpasswordmustOneLine))}
             fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={textSize.small_3x}
+            fontSize={getResponsiveValue(textSize.small_3x,textSize.small_2x,textSize.small_2xl,textSize.small_1xl)}
             color={Colors.secondary_003}
           />
         </View>
@@ -116,7 +119,7 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
           error={errors.new_password}
         />
 
-        <BlankSpace height={hp(3)} />
+        <BlankSpace height={getOrientationValue(hp(3),wp(3))} />
         <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
@@ -145,9 +148,9 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
         <Button
           isButtonDisabled={isPending}
           isButtonLoading={isPending}
-          titleSize={getSize(SizeType.small_5x)}
-          height={hp(6.9)}
-          width={wp(90)}
+          titleSize={SizeType.small_5x}
+          height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
+          width={getOrientationValue('100%','100%')}
           title={translate(lngKey.ResetPassword)}
           onPress={handleSubmit}
           variant={ButtonVariant.defaultBackground}
@@ -175,34 +178,37 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
   return (
     <>
       <Background isFullWidthEnabled>
-        <BlankSpace height={hp(8)} />
+        <BlankSpace height={getOrientationValue(hp(8),wp(2))} />
         {renderTitle()}
-        <BlankSpace height={hp(2)} />
+        <BlankSpace height={getOrientationValue(hp(2),wp(2))} />
 
         <ScrollView
-          style={{flex: 1, padding: wp(5)}}
+          style={{flex: 1, padding: getOrientationValue(wp(5),hp(5))}}
+          contentContainerStyle={{paddingBottom  : getOrientationValue(hp(12),wp(12))}}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}>
           {renderInputFields()}
-          <BlankSpace height={hp(3)} />
+          <BlankSpace height={getOrientationValue(hp(3),wp(3))} />
           {renderButton()}
-          <BlankSpace height={hp(5)} />
-          <TouchableOpacity style={{flexDirection: 'row', alignSelf: 'center'}}>
-            <CustomImage
-              source={images.backicon}
-              resizeMode="contain"
-              height={wp(5)}
-              width={wp(5)}
-            />
-            <BlankSpace width={wp(2)} />
-            <CustomText
-              onPress={() => navigation.goBack()}
-              text={translate(lngKey.Backtosignin)}
-              fontFamily={FontsVariant.FigtreeRegular}
-              color={Colors.secondary_003}
-              fontSize={textSize.small_4x}
-            />
-          </TouchableOpacity>
+          <BlankSpace height={getOrientationValue(hp(5),wp(5))} />
+          <View style={{flex : 1, justifyContent : 'center' , alignItems :  'center'}}>
+            <TouchableOpacity style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <CustomImage
+                source={images.backicon}
+                resizeMode="contain"
+                height={getOrientationValue(wp(5),hp(5))}
+                width={getOrientationValue(wp(5),hp(5))}
+              />
+              <BlankSpace width={wp(2)} />
+              <CustomText
+                onPress={() => navigation.goBack()}
+                text={translate(lngKey.Backtosignin)}
+                fontFamily={FontsVariant.FigtreeRegular}
+                color={Colors.secondary_003}
+                fontSize={getResponsiveValue(textSize.small_4x,textSize.small_2xl,textSize.small_4x,textSize.small_2xl)}
+              />
+            </TouchableOpacity>
+          </View>
         </ScrollView>
       </Background>
       {/* <RBSheetWrapper
