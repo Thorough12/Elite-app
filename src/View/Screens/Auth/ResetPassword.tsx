@@ -80,16 +80,18 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
 
     return (
       <>
-        <View style={{ padding: getOrientationValue(wp(5),hp(5)) }}>
+        <View style={{
+          // padding: getOrientationValue(wp(5),hp(5))
+          }}>
           <CustomText
-            text={getDeviceValue(translate(lngKey.Resetyournpassword),translate(lngKey.ResetyourpasswordOneLine))}
+            text={getOrientationValue(translate(lngKey.Resetyournpassword),translate(lngKey.ResetyourpasswordOneLine))}
             fontFamily={FontsVariant.FigtreeBold}
             fontSize={getResponsiveValue(textSize.extraLarge_1x,textSize.large_2x,textSize.large_4x,textSize.large_1x)}
             color={Colors.secondary_006}
           />
           <BlankSpace height={hp(1)} />
           <CustomText
-            text={getDeviceValue(translate(lngKey.Yournewpasswordmust),translate(lngKey.YournewpasswordmustOneLine))}
+            text={getOrientationValue(translate(lngKey.Yournewpasswordmust),translate(lngKey.YournewpasswordmustOneLine))}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={getResponsiveValue(textSize.small_3x,textSize.small_2x,textSize.small_2xl,textSize.small_1xl)}
             color={Colors.secondary_003}
@@ -178,15 +180,14 @@ const ResetPassword = ({navigation}: Props): JSX.Element => {
   return (
     <>
       <Background isFullWidthEnabled>
-        <BlankSpace height={getOrientationValue(hp(8),wp(2))} />
-        {renderTitle()}
-        <BlankSpace height={getOrientationValue(hp(2),wp(2))} />
-
         <ScrollView
           style={{flex: 1, padding: getOrientationValue(wp(5),hp(5))}}
           contentContainerStyle={{paddingBottom  : getOrientationValue(hp(12),wp(12))}}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}>
+          <BlankSpace height={getOrientationValue(hp(8), wp(2))} />
+          {renderTitle()}
+          <BlankSpace height={getOrientationValue(hp(4), wp(4))} />
           {renderInputFields()}
           <BlankSpace height={getOrientationValue(hp(3),wp(3))} />
           {renderButton()}

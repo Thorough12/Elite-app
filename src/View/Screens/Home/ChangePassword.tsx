@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native';
 import React from 'react';
-import {getResponsiveValue, useResponsive} from '../../../Controller/Styles/useResponsive';
+import {getOrientationValue, getResponsiveValue, useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
 import {SizeType, useSize} from '../../../Utils/useSize';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
@@ -102,7 +102,7 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
   const renderInputFields = () => {
     return (
       <>
-        <View style={{paddingHorizontal: wp(5)}}>
+        <View style={{paddingHorizontal: getOrientationValue(wp(5),hp(5))}}>
           <InputField
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
@@ -168,13 +168,13 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
   const renderButton = () => {
     return (
       <>
-        <View style={{alignSelf: 'center'}}>
+        <View style={{ paddingHorizontal : getOrientationValue(wp(5),hp(5))}}>
           <Button
             isButtonDisabled={isPending}
             isButtonLoading={isPending}
             titleSize={SizeType.small_5x}
             height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
-            width={scaleWidth(90)}
+            // width={scaleWidth(90)}
             title={translate(lngKey.Save)}
             onPress={() => handleSubmit()}
             variant={ButtonVariant.defaultBackground}

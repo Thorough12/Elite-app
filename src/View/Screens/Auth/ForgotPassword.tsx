@@ -123,7 +123,7 @@ const ForgotPassword = () => {
       isButtonLoading={isPending}
       titleSize={SizeType.small_5x}
       height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
-      width={scaleWidth(90)}
+      // width={scaleWidth(90)}
       title={translate(lngKey.ResetPassword)}
       onPress={() => formik.handleSubmit()}
       variant={ButtonVariant.defaultBackground}
@@ -132,7 +132,10 @@ const ForgotPassword = () => {
 
   return (
     <Background>
-      <ScrollView style={{flex : 1 , paddingBottom : scaleVerticalSize(45)}} showsVerticalScrollIndicator={false} >
+      <ScrollView
+      style={{flex : 1 ,padding: getOrientationValue(wp(4), hp(4)),}}
+      contentContainerStyle={{paddingBottom : scaleVerticalSize(45)}}
+      showsVerticalScrollIndicator={false} >
         <BlankSpace height={hp(9)} />
         {renderTitle()}
         <BlankSpace height={hp(3)} />
