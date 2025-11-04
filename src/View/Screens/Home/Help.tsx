@@ -9,7 +9,7 @@ import {
   ScrollView,
 } from 'react-native';
 import React, { useState } from 'react';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
@@ -26,9 +26,11 @@ import { lngKey } from '../../../i18n/lngKey';
 import { useHelpSupport } from '../../../Utils/apiCommonMethods';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
+import { useDimensions } from '../../../Hooks/responsive';
 
 const Help = () => {
   const { wp, hp } = useResponsive();
+  const { scaleSize, scaleVerticalSize , scaleWidth , scaleHeight} = useDimensions();
   const Colors = useColor();
   const { translate } = useTranslate();
   const { getSize } = useSize();
@@ -98,17 +100,125 @@ const Help = () => {
   }
 
   return (
-    <Background isFullWidthEnabled={true} isFullHeightEnabled>
+    <Background isFullWidthEnabled={true} isFullHeightEnabled disableFlexMode={false}>
       <CommonHeader title={'Help'} isBack={true} />
 
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
-        <View
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          contentContainerStyle={{paddingBottom : hp(2)}}
           style={{
             flex: 1,
-            paddingHorizontal: wp(5),
-            alignSelf: 'center',
+            paddingHorizontal: scaleSize(25),
           }}>
           <ScrollView
+            style={{
+              flex: 1,
+              padding: getOrientationValue(wp(2), hp(2)),
+            }}
+            contentContainerStyle={{
+              gap : getOrientationValue(hp(2),wp(2)),
+              paddingBottom : getOrientationValue(hp(8),wp(8))
+            }}
+            showsVerticalScrollIndicator={false}>
+            <CustomText
+              text={translate(lngKey.Ifyouareexperiencinganyissues)}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_3x}
+              color={Colors.secondary_004}
+              style={{ textAlign: 'center' }}
+            />
+            <View style={{ flex: 1, flexDirection: 'column' , gap : getOrientationValue(wp(2),hp(2))}}>
+              <View>
+                <InputField
+                  width={wp(88)}
+                  inputTextFont={FontsVariant.FigtreeRegular}
+                  inputTextSize={textSize.small_2xl}
+                  variant={InputVariant.SECONDARY}
+                  placeHolder={translate(lngKey.Enteryourtitlehere)}
+                  keyboardType="default"
+                  // label={translate(lngKey.Title)}
+                  label='Title:'
+                  multiline={true}
+                  leftIcon={true}
+                  value={showHelp.title} // Add value prop
+                  onChangeText={txt =>
+                    setShowHelp(
+                      produce(draft => {
+                        draft.title = txt;
+                        draft.titleError = false;
+                      }),
+                    )
+                  }
+                />
+                {showHelp.titleError && <CustomText
+                  text={translate(lngKey.PleaseEnterTitle)}
+                  fontSize={textSize.small_4x}
+                  fontFamily={FontsVariant.FigtreeLight}
+                  style={{ color: Colors.secondary_055 }}
+                />}
+              </View>
+              <View>
+                <InputField
+                  width={wp(88)}
+                  height={hp(16)}
+                  inputTextSize={textSize.small_3x}
+                  variant={InputVariant.SECONDARY}
+                  label={translate(lngKey.Explaintheproblem)}
+                  placeHolder={translate(lngKey.Typeyourqueryhere)}
+                  keyboardType="default"
+                  multiline={true}
+                  textAlignVertical="top"
+                  style={{ paddingVertical: wp(4) }}
+                  borderRadius={wp(2.5)}
+                  value={showHelp.help} // Add value prop
+                  onChangeText={txt =>
+                    setShowHelp(
+                      produce(draft => {
+                        draft.help = txt;
+                        draft.helpError = false;
+                      }),
+                    )
+                  }
+                />
+                {showHelp.helpError && <CustomText
+                  text={translate(lngKey.PleaseExplainYourProblem)}
+                  fontSize={textSize.small_4x}
+                  fontFamily={FontsVariant.FigtreeLight}
+                  style={{ color: Colors.secondary_055 }}
+                />}
+              </View>
+            </View>
+            <View style={{ flex : 1 ,flexDirection : 'column', justifyContent : 'center', alignItems : 'center' , gap : getOrientationValue(wp(3.5),hp(3.5))}}>
+              <Button
+                titleSize={SizeType.small_5x}
+                height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
+                width={getOrientationValue('100%', '100%')}
+                title={translate(lngKey.Submit)}
+                onPress={() => handleSubmit()}
+                variant={ButtonVariant.defaultBackground}
+                isButtonLoading={isSubmittingSupport}
+                loaderColor={Colors.secondary_001}
+              />
+              <View style={{flexDirection : 'column', gap : getOrientationValue(wp(2),hp(2))}}>
+                <CustomText
+                  text={translate(lngKey.Youcancontactusonhisnumber)}
+                  fontFamily={FontsVariant.FigtreeRegular}
+                  fontSize={textSize.small_2xl}
+                  color={Colors.secondary_003}
+                />
+                <CustomText
+                  text={'5485421365'}
+                  fontFamily={FontsVariant.FigtreeSemiBold}
+                  fontSize={textSize.small_4x}
+                  color={Colors.default_001}
+                  style={{ textAlign: 'center' }}
+                />
+              </View>
+            </View>
+          </ScrollView>
+
+          {/* <ScrollView
             style={{ flex: 1 }}
             contentContainerStyle={{ flexGrow: 1, paddingBottom: hp(2) }}
             keyboardShouldPersistTaps="handled"
@@ -185,10 +295,10 @@ const Help = () => {
                 style={{ color: Colors.secondary_055 }}
               />}
             </View>
-          </ScrollView>
+          </ScrollView> */}
 
           {/* Footer Section */}
-          <KeyboardAvoidingView
+          {/* <KeyboardAvoidingView
             behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             keyboardVerticalOffset={hp(5)}
           >
@@ -219,8 +329,8 @@ const Help = () => {
                 style={{ textAlign: 'center' }}
               />
             </View>
-          </KeyboardAvoidingView>
-        </View>
+          </KeyboardAvoidingView> */}
+        </KeyboardAvoidingView>
       </TouchableWithoutFeedback>
     </Background>
   );

@@ -46,19 +46,21 @@ const Background: React.FC<PropsWithChildren<BackgroundProp>> = ({
       ]}>
       <ImageBackground
         source={images.Background}
-        style={[
-          disableFlexMode ? styles.disableMode1 : styles.disableMode2,
-          {
-            width: wp(100),
-            paddingHorizontal: isFullWidthEnabled ? undefined : wp(5),
-          },
-          { paddingVertical: Platform.OS === 'ios' ? hp(0) : hp(0) },
-          removeBottomGap ? styles.paddingBottom : null,
-          removeTopGap ? styles.paddingTop : null,
-          { justifyContent: 'flex-start', alignItems: 'flex-start' },
-          styleFrmProp,
-          {paddingTop: hasNotch() ? insets.top / 2 : 0},
-        ]}>
+        style={{flex : 1}}
+        // style={[
+        //   disableFlexMode ? styles.disableMode1 : styles.disableMode2,
+        //   {
+        //     width: wp(100),
+        //     paddingHorizontal: isFullWidthEnabled ? undefined : wp(5),
+        //   },
+        //   { paddingVertical: Platform.OS === 'ios' ? hp(0) : hp(0) },
+        //   removeBottomGap ? styles.paddingBottom : null,
+        //   removeTopGap ? styles.paddingTop : null,
+        //   { justifyContent: 'flex-start', alignItems: 'flex-start' },
+        //   styleFrmProp,
+        //   {paddingTop: hasNotch() ? insets.top / 2 : 0},
+        // ]}
+        >
         {children}
       </ImageBackground>
     </View>

@@ -113,7 +113,7 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
         {/* Right Section */}
         <View
           style={{
-            width: wp(20),
+            width: getOrientationValue(wp(20),hp(20)),
             flexDirection: 'row',
             justifyContent: 'flex-end',
             alignItems: 'center',
