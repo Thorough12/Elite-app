@@ -59,7 +59,7 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
           }}
           showsVerticalScrollIndicator={false}
         >
-          <BlankSpace height={hp(5)} />
+          <BlankSpace height={getResponsiveValue(wp(5), wp(0), wp(5), wp(5))} />
           <CustomImage
             source={images.splashLogo}
             height={getResponsiveValue(wp(20), wp(15), wp(20), wp(15))}
@@ -67,29 +67,28 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
             resizeMode="contain"
             style={{ marginLeft: wp(8) }}
           />
-          <BlankSpace height={getResponsiveValue(wp(5), wp(5), wp(1), wp(0))} />
+          <BlankSpace height={getResponsiveValue(wp(5), wp(0), wp(1), wp(0))} />
           <CustomImage
             source={images.logo}
-            height={getResponsiveValue(wp(55), wp(50), wp(55), wp(30))}
-            width={getResponsiveValue(wp(55), wp(50), wp(55), wp(30))}
+            height={getResponsiveValue(wp(55), wp(30), wp(55), wp(30))}
+            width={getResponsiveValue(wp(55), wp(30), wp(55), wp(30))}
             resizeMode="contain"
             style={{
               // position: 'absolute',
-              top: getResponsiveValue(hp(10), hp(10), hp(10), hp(0)),
-              left: getResponsiveValue(wp(24.5), wp(24.5), wp(24.5), wp(37.5)),
+              top: getResponsiveValue(hp(10), hp(0), hp(10), hp(0)),
+              left: getResponsiveValue(wp(24.5), wp(37.5), wp(24.5), wp(37.5)),
             }}
           />
-          <BlankSpace height={getResponsiveValue(wp(6), wp(6), wp(6), wp(0))} />
+          <BlankSpace height={getResponsiveValue(wp(6), wp(0), wp(6), wp(0))} />
           <View
             style={{
               // position: 'absolute',
               // top: hp(60),
               top: getResponsiveValue(
                 hp(30),
-                hp(30),
+                hp(0),
                 hp(10),
                 hp(0)
-                // hp(69)
               ),
               paddingHorizontal: wp(5)
             }}>
@@ -99,7 +98,7 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
               fontSize={
                 getResponsiveValue(
                   textSize.extraLarge_3x,
-                  textSize.extraLarge_3x,
+                  textSize.medium_1x,
                   textSize.extraLarge_1x,
                   textSize.medium_2x
                 )
@@ -109,11 +108,11 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
                 color: Colors.secondary_001,
               }}
             />
-            <BlankSpace height={getResponsiveValue(wp(2), wp(2), wp(2), wp(0))} />
+            <BlankSpace height={getResponsiveValue(wp(2), wp(1), wp(2), wp(0))} />
             <CustomText
               text={splashSubText}
               fontSize={
-                getResponsiveValue(textSize.small_5x, textSize.small_5x, textSize.small_3xl, textSize.small_1x)
+                getResponsiveValue(textSize.small_5x, textSize.small_1xl, textSize.small_3xl, textSize.small_1x)
               }
               style={{
                 fontFamily: FontsVariant.FigtreeRegular,
@@ -129,13 +128,14 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
               flexDirection: 'row',
               // position: 'absolute',
               // top: hp(85),
-              top: getResponsiveValue(hp(37), hp(37), hp(18), hp(0)),
+              marginBottom: getResponsiveValue(0, wp(2), 0, hp(0)),
+              top: getResponsiveValue(hp(37), hp(5), hp(18), hp(0)),
               justifyContent: 'space-between',
               alignSelf: 'center',
             }}>
             <Button
               titleSize={getResponsiveValue(SizeType.small_4x, SizeType.small_4x, SizeType.medium_3x, SizeType.medium_3x)}
-              height={getResponsiveValue(hp(6.9), hp(6.9), hp(6.9), hp(9))}
+              height={getResponsiveValue(hp(6.9), hp(15), hp(6.9), hp(9))}
               width={wp(45)}
               title={translate(lngKey.SignIn)}
               onPress={() => navigation.navigate(Screens.SignIn)}
@@ -144,7 +144,7 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
             <BlankSpace width={wp(3)} />
             <Button
               titleSize={getResponsiveValue(SizeType.small_4x, SizeType.small_4x, SizeType.medium_3x, SizeType.medium_3x)}
-              height={getResponsiveValue(hp(6.9), hp(6.9), hp(6.9), hp(9))}
+              height={getResponsiveValue(hp(6.9), hp(15), hp(6.9), hp(9))}
               width={wp(45)}
               title={translate(lngKey.signUp)}
               onPress={() => navigation.navigate(Screens.LanguageSelection)}
