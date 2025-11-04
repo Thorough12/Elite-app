@@ -35,12 +35,14 @@ import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
 import {colorLog} from '../../../Utils/colorLog';
 import {t} from 'i18next';
+import { useDimensions } from '../../../Hooks/responsive';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.LanguageSelection>;
 const LanguageSelection = ({navigation}: Props): JSX.Element => {
   const {translate, changeLanguage} = useTranslate();
   const {wp, hp} = useResponsive();
   const Colors = useColor();
+  const {isTablet,isPortrait}=useDimensions();
   const {getSize} = useSize();
   const styles = StyleSheet.create({});
   const dispatch = useAppDispatch();
@@ -127,7 +129,7 @@ const LanguageSelection = ({navigation}: Props): JSX.Element => {
         <Button
           isButtonDisabled={language.value == '' && language.language == ''}
           titleSize={getSize(SizeType.small_5x)}
-          height={hp(6.9)}
+          height={isTablet ? hp(10) : hp(6.9)}
           width={wp(90)}
           title={translate(lngKey.Continue)}
           onPress={async () => {

@@ -15,11 +15,11 @@ export const useDimensions = () => {
     isLandscape: width > height,
 
     // Scaling functions
-    scaleSize: (size: number) => (width / BASE_WIDTH) * size,
-    scaleVerticalSize: (size: number) => (height / BASE_HEIGHT) * size,
+    scaleSize: (size: number) => (width / BASE_WIDTH) * size, //padding,margin(horizontal),borderRadius(horizontal)
+    scaleVerticalSize: (size: number) => (height / BASE_HEIGHT) * size, //padding,margin(vertical),borderRadius(vertical)
     scaleFont: (size: number) => size * fontScale,
-    scaleWidth: (percent: number) => (width * percent) / 100,
-    scaleHeight: (percent: number) => (height * percent) / 100,
+    scaleWidth: (percent: number) => (width * percent) / 100, //height ,width
+    scaleHeight: (percent: number) => (height * percent) / 100, //height ,width 
 
     // Export the useWindowDimension Return Values
     screenWidth: width,

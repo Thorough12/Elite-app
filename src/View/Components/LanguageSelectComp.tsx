@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 // LanguageSelectComp.tsx
 import React, {useState} from 'react';
 import {
@@ -9,7 +10,7 @@ import {
   ViewStyle,
 } from 'react-native';
 
-import {useResponsive} from '../../Controller/Styles/useResponsive';
+import {getResponsiveValue, useResponsive} from '../../Controller/Styles/useResponsive';
 import {useColor} from '../../Model/Color/useColor';
 import Background from './Background';
 import {LanguageSelectionData} from './Const';
@@ -53,7 +54,7 @@ const LanguageSelectComp: React.FC<LanguageSelectCompProps> = ({onPress}) => {
         <View style={styles.imageContainer(wp, Colors, selected) as ViewStyle}>
           <View
             style={{
-              height: wp(11),
+              height: getResponsiveValue(wp(8),wp(11),wp(8),wp(11)),
               width: wp(11),
               alignItems: 'center',
               justifyContent: 'center',
@@ -138,8 +139,8 @@ const styles = {
     Colors: ReturnType<typeof useColor>,
     isSelected: boolean,
   ) => ({
-    width: wp(25),
-    height: wp(27),
+    width: getResponsiveValue(wp(25),wp(20),wp(25),wp(20)),
+    height:  getResponsiveValue(wp(25),wp(20),wp(25),wp(20)),
     borderRadius: wp(8),
     borderWidth: wp(0.2),
     backgroundColor: isSelected
