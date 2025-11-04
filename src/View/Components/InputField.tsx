@@ -19,6 +19,7 @@ import {textSize} from '../../Utils/textSize';
 import {CustomText} from './CustomText';
 import {BlankSpace} from './BlankSpace';
 import {images} from '../../Utils/ImagePath';
+import { useDimensions } from '../../Hooks/responsive';
 
 export enum InputVariant {
   SECONDARY = 'SECONDARY',
@@ -90,6 +91,13 @@ export const InputField = forwardRef<TextInput, InputProp>(
   ) => {
     const Colors = useColor();
     const {wp, hp} = useResponsive();
+    const {
+      scaleSize,
+      scaleVerticalSize,
+      scaleFont,
+      scaleWidth,
+      scaleHeight,
+    } = useDimensions();
     const {t} = useTranslation();
 
     const [isSecureTextEntryEnable, setIsSecureTextEntryEnable] =
@@ -105,78 +113,201 @@ export const InputField = forwardRef<TextInput, InputProp>(
     );
 
     return (
-      <>
+      // <>
+      //   {label && (
+      //     <View style={{flexDirection: 'row', alignItems: 'center'}}>
+      //       <CustomText
+      //         text={label}
+      //         fontSize={getResponsiveValue(textSize.small_3xl,textSize.small_2x,textSize.small_4x,textSize.small_2xl)}
+      //         fontFamily={FontsVariant.FigtreeSemiBold}
+      //         color={Colors.secondary_003}
+      //       />
+      //     </View>
+      //   )}
+      //   <BlankSpace height={hp(1)} />
+      //   <View style={{paddingHorizontal: 5}}>
+      //     <View
+      //       style={[
+      //         inputStyles.inputsContainer,
+      //         {
+      //           backgroundColor: backgroundColor,
+      //           // backgroundColor : 'red',
+      //           // paddingHorizontal : getResponsiveValue(wp(5),hp(5),wp(2.5),hp(2.5)),
+      //           borderWidth: wp(0.2),
+      //           borderColor: isEnableError
+      //             ? Colors.secondary_055
+      //             : Colors.secondary_005,
+      //           paddingVertical: scaleVerticalSize(15),
+      //           borderRadius: borderRadius ?? wp(14.5),
+      //           // width: width ? width : wp(90),
+      //           // minHeight: height ? height : undefined,
+      //           // right: wp(2),
+      //           justifyContent: 'space-between',
+      //         },
+      //       ]}>
+      //       <View
+      //         style={{
+      //           flexDirection: 'row',
+      //           // height: height ? height : hp(6.5),
+      //           alignItems: 'center',
+      //           // backgroundColor:'red'
+      //         }}>
+      //         {leftIcon && leftImage && (
+      //           <Image
+      //             source={leftImage}
+      //             style={{
+      //               width: getResponsiveValue(wp(5), hp(5), wp(7.5), hp(7.5)),
+      //               height: getResponsiveValue(wp(5), hp(5), wp(7.5), hp(7.5)),
+      //               resizeMode: 'contain',
+      //             }}
+      //           />
+      //         )}
+
+      //         <TextInput
+      //           ref={ref}
+      //           style={[
+      //             {
+      //               color: editable
+      //                 ? Colors.secondary_003
+      //                 : Colors.secondary_002,
+      //               // height: height ? height : hp(6.5),
+      //               fontSize: textSize.small_4x,
+      //               elevation: 9999,
+      //               width: showPasswordEye
+      //                 ? wp(65)
+      //                 : chooseLocation
+      //                   ? wp(70)
+      //                   : rightIcon
+      //                     ? wp(65)
+      //                     : wp(75),
+      //               fontFamily: inputTextFont ?? FontsVariant.FigtreeRegular,
+      //               paddingVertical: paddingVertical ?? hp(0),
+      //               // marginVertical: wp(5),
+      //               marginLeft: leftIcon ? wp(2) : 0,
+      //               textAlignVertical: 'center',
+      //             },
+      //             style,
+      //           ]}
+      //           placeholder={t(placeHolder)}
+      //           autoCapitalize="none"
+      //           placeholderTextColor={placeholderTextColor}
+      //           value={value}
+      //           keyboardType={keyboardType}
+      //           secureTextEntry={isSecureTextEntryEnable}
+      //           onFocus={onFocus}
+      //           onBlur={onBlur}
+      //           editable={editable ?? true}
+      //           maxLength={maxLength}
+      //           multiline={multiline}
+      //           numberOfLines={numberOfLines}
+      //           textAlignVertical={textAlignVertical}
+      //           onEndEditing={onEndEditing}
+      //           onChangeText={onChangeText}
+      //           {...rest} // Spread extra TextInput props
+      //         />
+      //         {rightIcon ? rightIcon : null}
+      //         {showPasswordEye && (
+      //           <TouchableOpacity
+      //             onPress={() => {
+      //               setIsSecureTextEntryEnable(!isSecureTextEntryEnable);
+      //             }}>
+      //             <Image
+      //               source={
+      //                 isSecureTextEntryEnable ? images.Hideicon : images.ShowIcon
+      //               }
+      //               style={{
+      //                 width: getResponsiveValue(wp(5), hp(5), wp(7.5), hp(7.5)),
+      //                 height: getResponsiveValue(wp(5), hp(5), wp(7.5), hp(7.5)),
+      //                 resizeMode: 'contain',
+      //               }}
+      //             />
+      //           </TouchableOpacity>
+      //         )}
+      //       </View>
+
+      //     </View>
+      //     {isEnableError && (
+      //       <CustomText
+      //         text={error || ''}
+      //         fontSize={getResponsiveValue(textSize.small_2x,textSize.small_1x,textSize.small_2xl,textSize.small_1xl)}
+      //         fontFamily={FontsVariant.FigtreeRegular}
+      //         color={Colors.secondary_055}
+      //         style={{marginTop: 3}}
+      //       />
+      //     )}
+      //   </View>
+      // </>
+          <>
         {label && (
-          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <CustomText
               text={label}
-              fontSize={getResponsiveValue(textSize.small_3xl,textSize.small_2x,textSize.small_4x,textSize.small_2xl)}
+              fontSize={getResponsiveValue(textSize.small_2xl,textSize.small_2x,textSize.small_2x,textSize.small_1x)}
               fontFamily={FontsVariant.FigtreeSemiBold}
               color={Colors.secondary_003}
             />
           </View>
         )}
-        <BlankSpace height={hp(1)} />
-        <View style={{paddingHorizontal: 5}}>
+        <BlankSpace height={scaleHeight(1)} />
+        <View style={{ paddingHorizontal: 5 }}>
           <View
             style={[
               inputStyles.inputsContainer,
               {
                 backgroundColor: backgroundColor,
-                // backgroundColor : 'red',
-                // paddingHorizontal: wp(5),
-                paddingHorizontal : getResponsiveValue(wp(5),hp(5),wp(2.5),hp(2.5)),
-                borderWidth: wp(0.2),
+                borderWidth: scaleWidth(0.2),
                 borderColor: isEnableError
                   ? Colors.secondary_055
                   : Colors.secondary_005,
-                paddingVertical: getResponsiveValue(hp(1.5),wp(1.5),hp(1.5),wp(1.5)),
-                borderRadius: borderRadius ?? wp(14.5),
-                // width: width ? width : wp(90),
-                // minHeight: height ? height : undefined,
-                // right: wp(2),
+                paddingVertical: scaleVerticalSize(15),
+                // paddingHorizontal : scaleSize(15),
+                borderRadius: borderRadius ?? scaleWidth(14.5),
                 justifyContent: 'space-between',
               },
             ]}>
             <View
               style={{
                 flexDirection: 'row',
-                // height: height ? height : hp(6.5),
                 alignItems: 'center',
-                // backgroundColor:'red'
               }}>
-              {leftIcon && leftImage && (
-                <Image
-                  source={leftImage}
+              {/* Left Icon Container - Fixed Width */}
+              {leftIcon && leftImage ? (
+                <View
                   style={{
-                    width: getResponsiveValue(wp(5),hp(5),wp(7.5),hp(7.5)),
-                    height:  getResponsiveValue(wp(5),hp(5),wp(7.5),hp(7.5)),
-                    resizeMode: 'contain',
-                  }}
-                />
+                    width: scaleSize(40), // Fixed width for left icon space
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}>
+                  <Image
+                    source={leftImage}
+                    style={{
+                      width: scaleSize(20),
+                      height: scaleSize(20),
+                      resizeMode: 'contain',
+                    }}
+                  />
+                </View>
+              ) : (
+                <View
+                  style={{
+                    width: scaleSize(40), // Fixed width for left icon space
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }} />
               )}
 
+              {/* TextInput - Flex to take remaining space */}
               <TextInput
                 ref={ref}
                 style={[
                   {
+                    flex: 1, // Takes up remaining space
                     color: editable
                       ? Colors.secondary_003
                       : Colors.secondary_002,
-                    // height: height ? height : hp(6.5),
-                    fontSize: textSize.small_4x,
-                    elevation: 9999,
-                    width: showPasswordEye
-                      ? wp(65)
-                      : chooseLocation
-                      ? wp(70)
-                      : rightIcon
-                      ? wp(65)
-                      : wp(75),
+                    fontSize: scaleFont(textSize.small_4x),
                     fontFamily: inputTextFont ?? FontsVariant.FigtreeRegular,
-                    paddingVertical: paddingVertical ?? hp(0),
-                    // marginVertical: wp(5),
-                    marginLeft: leftIcon ? wp(2) : 0,
+                    paddingVertical: paddingVertical ?? scaleHeight(0),
                     textAlignVertical: 'center',
                   },
                   style,
@@ -196,35 +327,55 @@ export const InputField = forwardRef<TextInput, InputProp>(
                 textAlignVertical={textAlignVertical}
                 onEndEditing={onEndEditing}
                 onChangeText={onChangeText}
-                {...rest} // Spread extra TextInput props
+                {...rest}
               />
-            </View>
-            {rightIcon ? rightIcon : null}
-            {showPasswordEye && (
-              <TouchableOpacity
-                onPress={() => {
-                  setIsSecureTextEntryEnable(!isSecureTextEntryEnable);
-                }}>
-                <Image
-                  source={
-                    isSecureTextEntryEnable ? images.Hideicon : images.ShowIcon
-                  }
+
+              {/* Right Icon - Fixed Width (if exists) */}
+              {rightIcon && (
+                <View
                   style={{
-                    width: getResponsiveValue(wp(5),hp(5),wp(7.5),hp(7.5)),
-                    height:  getResponsiveValue(wp(5),hp(5),wp(7.5),hp(7.5)),
-                    resizeMode: 'contain',
-                  }}
-                />
-              </TouchableOpacity>
-            )}
+                    width: scaleSize(40), // Fixed width for right icon space
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}>
+                  {rightIcon}
+                </View>
+              )}
+
+              {/* Password Eye Icon - Fixed Width */}
+              {showPasswordEye && (
+                <View
+                  style={{
+                    width: scaleSize(40), // Fixed width for password icon space
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}>
+                  <TouchableOpacity
+                    onPress={() => {
+                      setIsSecureTextEntryEnable(!isSecureTextEntryEnable);
+                    }}>
+                    <Image
+                      source={
+                        isSecureTextEntryEnable ? images.Hideicon : images.ShowIcon
+                      }
+                      style={{
+                        width: scaleSize(20),
+                        height: scaleSize(20),
+                        resizeMode: 'contain',
+                      }}
+                    />
+                  </TouchableOpacity>
+                </View>
+              )}
+            </View>
           </View>
           {isEnableError && (
             <CustomText
               text={error || ''}
-              fontSize={getResponsiveValue(textSize.small_2x,textSize.small_1x,textSize.small_2xl,textSize.small_1xl)}
+              fontSize={scaleFont(12)}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_055}
-              style={{marginTop: 3}}
+              style={{ marginTop: 3 }}
             />
           )}
         </View>

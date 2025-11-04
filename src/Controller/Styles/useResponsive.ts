@@ -44,7 +44,7 @@
 // };
 
 import {useEffect, useState} from 'react';
-import {Dimensions, PixelRatio, ScaledSize, useWindowDimensions} from 'react-native';
+import {Dimensions, PixelRatio, useWindowDimensions} from 'react-native';
 
 export interface ResponsiveData {
   wp: (width: number) => number;
@@ -77,41 +77,36 @@ export const getDeviceType = (): 'small' | 'medium' | 'large' => {
   return 'large';
 };
 
+
+export const getOrientationValue = <T,>(portraitValue: T, landscapeValue: T): T => {
+  const {height, width} = Dimensions.get('window');
+  return height >= width ? portraitValue : landscapeValue;
+};
+
 /**
- * Get responsive value based on device type and orientation
- * @param phonePortrait - Value for phone in portrait
- * @param phoneLandscape - Value for phone in landscape OR tablet value (if only 2 params)
- * @param tabletPortrait - Value for tablet in portrait (optional)
- * @param tabletLandscape - Value for tablet in landscape (optional)
- *
- * @example
- * // Simple: Device type only (2 params)
- * const fontSize = getResponsiveValue(14, 18);
- *
- * @example
- * // Full: Device + Orientation (4 params)
- * const fontSize = getResponsiveValue(14, 16, 18, 20);
+ * Get value based on device type only (ignores orientation)
+ */
+export const getDeviceValue = <T,>(phoneValue: T, tabletValue: T): T => {
+  const {width, height} = Dimensions.get('window');
+  const tablet = Math.min(width, height) >= 600;
+  return tablet ? tabletValue : phoneValue;
+};
+
+/**
+ * Get responsive value with full control (device + orientation)
  */
 export const getResponsiveValue = <T,>(
   phonePortrait: T,
   phoneLandscape: T,
-  tabletPortrait?: T,
-  tabletLandscape?: T
+  tabletPortrait: T,
+  tabletLandscape: T
 ): T => {
   const {width, height} = Dimensions.get('window');
   const tablet = Math.min(width, height) >= 600;
   const portrait = height >= width;
 
-  // If only 2 parameters provided, use old behavior (device type only)
-  if (tabletPortrait === undefined && tabletLandscape === undefined) {
-    return tablet ? phoneLandscape : phonePortrait;
-  }
-
-  // Full 4-parameter behavior (device + orientation)
   if (tablet) {
-    return portrait
-      ? (tabletPortrait ?? phoneLandscape)
-      : (tabletLandscape ?? phoneLandscape);
+    return portrait ? tabletPortrait : tabletLandscape;
   } else {
     return portrait ? phonePortrait : phoneLandscape;
   }

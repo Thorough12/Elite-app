@@ -14,7 +14,7 @@ import {
   View,
 } from 'react-native';
 import React, {memo, useEffect, useRef, useState} from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {getOrientationValue, getResponsiveValue, useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
 import {SizeType, useSize} from '../../../Utils/useSize';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
@@ -59,10 +59,12 @@ import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
 import {setSessionId} from '../../../Model/Auth/authSlice';
 import {errorTypes} from '../../../Types/types';
 import { UserTypeButton } from '../../Components/UserSelectComponent';
+import { useDimensions } from '../../../Hooks/responsive';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignUp>;
 const SignUp = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
+  const {scaleHeight,scaleWidth,scaleSize,scaleVerticalSize,scaleFont} = useDimensions();
 
   // used memo to avoid unecessary re renders
 
@@ -103,33 +105,53 @@ const SignUp = ({navigation}: Props): JSX.Element => {
 
   const renderTitle = () => {
     return (
-      <>
-        <View style={{paddingHorizontal: wp(5)}}>
+      // <>
+      //   <View style={{paddingHorizontal: wp(5)}}>
+      //     <CustomText
+      //       text={translate(lngKey.signUp)}
+      //       fontFamily={FontsVariant.FigtreeBold}
+      //       fontSize={textSize.extraLarge_1x}
+      //       color={Colors.secondary_006}
+      //     />
+      //     <BlankSpace height={hp(1)} />
+      //     <CustomText
+      //       text={translate(lngKey.Pleasesign)}
+      //       fontFamily={FontsVariant.FigtreeRegular}
+      //       fontSize={textSize.small_3x}
+      //       color={Colors.secondary_003}
+      //     />
+      //   </View>
+      // </>
+      <View style={{
+        paddingHorizontal: scaleSize(20),
+      }}>
           <CustomText
             text={translate(lngKey.signUp)}
             fontFamily={FontsVariant.FigtreeBold}
-            fontSize={textSize.extraLarge_1x}
+            fontSize={getResponsiveValue(textSize.large_2x, textSize.small_2x, textSize.large_1x, textSize.small_1xl)}
             color={Colors.secondary_006}
           />
-          <BlankSpace height={hp(1)} />
+          <BlankSpace height={scaleHeight(1)} />
           <CustomText
             text={translate(lngKey.Pleasesign)}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_3x}
             color={Colors.secondary_003}
           />
-        </View>
-      </>
+      </View>
     );
   };
 
   const renderUserSelection = () => {
     return (
-      <View style={{height: hp(6)}}>
+      <View style={{
+        height : getOrientationValue(scaleHeight(6),scaleWidth(6)),
+        paddingHorizontal: scaleSize(20),
+      }}>
         <FlatList
           data={USER_TYPE}
           horizontal
-          contentContainerStyle={{paddingHorizontal: wp(5)}}
+          contentContainerStyle={{}}
           keyExtractor={item => item.value}
           ItemSeparatorComponent={() => <BlankSpace width={wp(3)} />}
           renderItem={({item}) => {
@@ -198,10 +220,10 @@ const SignUp = ({navigation}: Props): JSX.Element => {
 
   const renderInputFields = () => {
     return (
-      <View style={{paddingHorizontal: wp(5)}}>
+      <View style={{paddingHorizontal: scaleSize(20), paddingVertical : scaleVerticalSize(15)}}>
         <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
-          inputTextSize={textSize.small_2xl}
+          inputTextSize={getResponsiveValue(textSize.small_2xl,textSize.small_2x,textSize.small_2x,textSize.small_1xl)}
           variant={InputVariant.SECONDARY}
           placeHolder={translate(lngKey.enterFirstName)}
           keyboardType="default"
@@ -320,64 +342,65 @@ const SignUp = ({navigation}: Props): JSX.Element => {
         <CustomText
           text={translate(lngKey.DOB)}
           fontFamily={FontsVariant.FigtreeSemiBold}
-          fontSize={textSize.small_4x}
+          fontSize={getResponsiveValue(textSize.small_2xl,textSize.small_2x,textSize.small_2x,textSize.small_1x)}
           color={Colors.secondary_003}
         />
         <BlankSpace height={hp(1)} />
-        <View style={{flexDirection: 'row'}}>
-          <InputField
-            ref={dayRef}
-            maxLength={2}
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.DD)}
-            keyboardType="numeric"
-            width={wp(20)}
-            onChangeText={text => {
-              setFieldValue('dob.day', text);
-              if (text.length === 2) monthRef.current?.focus();
-            }}
-            onBlur={handleBlur('dob.day')}
-            error={errors.dob?.day}
-            isEnableError={!!(errors.dob?.day && touched.dob?.day)}
-          />
-          <BlankSpace width={wp(1)} />
-          <InputField
-            ref={monthRef}
-            maxLength={2}
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.MM)}
-            keyboardType="numeric"
-            width={wp(20)}
-            onChangeText={text => {
-              setFieldValue('dob.month', text);
-              if (text.length === 2) yearRef.current?.focus();
-            }}
-            onBlur={handleBlur('dob.month')}
-            error={errors.dob?.month}
-            isEnableError={!!(errors.dob?.month && touched.dob?.month)}
-          />
-          <BlankSpace width={wp(1)} />
-          <InputField
-            ref={yearRef}
-            maxLength={4}
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.YYYY)}
-            keyboardType="numeric"
-            onChangeText={text => {
-              setFieldValue('dob.year', text);
-              //  if (text.length === 4) Keyboard.dismiss();
-            }}
-            onBlur={handleBlur('dob.year')}
-            error={errors.dob?.year}
-            isEnableError={!!(errors.dob?.year && touched.dob?.year)}
-            width={wp(20)}
-          />
+        <View style={{ flex: 1, flexDirection: 'row', gap: getOrientationValue(scaleSize(2), scaleVerticalSize(2)) }}>
+          <View style={{ flex: 1 }}>
+            <InputField
+              ref={dayRef}
+              maxLength={2}
+              inputTextFont={FontsVariant.FigtreeRegular}
+              inputTextSize={textSize.small_2xl}
+              variant={InputVariant.SECONDARY}
+              placeHolder={translate(lngKey.DD)}
+              keyboardType="numeric"
+              onChangeText={text => {
+                setFieldValue('dob.day', text);
+                if (text.length === 2) monthRef.current?.focus();
+              }}
+              onBlur={handleBlur('dob.day')}
+              error={errors.dob?.day}
+              isEnableError={!!(errors.dob?.day && touched.dob?.day)}
+            />
+          </View>
+          <View style={{ flex: 1 }}>
+            <InputField
+              ref={monthRef}
+              maxLength={2}
+              inputTextFont={FontsVariant.FigtreeRegular}
+              inputTextSize={textSize.small_2xl}
+              variant={InputVariant.SECONDARY}
+              placeHolder={translate(lngKey.MM)}
+              keyboardType="numeric"
+              onChangeText={text => {
+                setFieldValue('dob.month', text);
+                if (text.length === 2) yearRef.current?.focus();
+              }}
+              onBlur={handleBlur('dob.month')}
+              error={errors.dob?.month}
+              isEnableError={!!(errors.dob?.month && touched.dob?.month)}
+            />
+          </View>
+          <View style={{ flex: 1 }}>
+            <InputField
+              ref={yearRef}
+              maxLength={4}
+              inputTextFont={FontsVariant.FigtreeRegular}
+              inputTextSize={textSize.small_2xl}
+              variant={InputVariant.SECONDARY}
+              placeHolder={translate(lngKey.YYYY)}
+              keyboardType="numeric"
+              onChangeText={text => {
+                setFieldValue('dob.year', text);
+                //  if (text.length === 4) Keyboard.dismiss();
+              }}
+              onBlur={handleBlur('dob.year')}
+              error={errors.dob?.year}
+              isEnableError={!!(errors.dob?.year && touched.dob?.year)}
+            />
+          </View>
         </View>
         <BlankSpace height={hp(2)} />
         <InputField
@@ -500,14 +523,12 @@ const SignUp = ({navigation}: Props): JSX.Element => {
         <Button
           isButtonDisabled={isPending}
           isButtonLoading={isPending}
-          titleSize={getSize(SizeType.small_5x)}
-          height={hp(6.9)}
-          width={wp(90)}
+          titleSize={SizeType.small_5x}
+          height={getResponsiveValue(scaleHeight(6.5),scaleWidth(6.5),scaleHeight(6.5),scaleWidth(6.5))}
+          width={scaleWidth(90)}
           title={translate(lngKey.signUp)}
           onPress={() => {
             handleSubmit();
-
-            // navigation.navigate(Screens.Verification)
           }}
           variant={ButtonVariant.defaultBackground}
         />
@@ -545,9 +566,9 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           backgroundColor={Colors.secondary_001}
           barStyle="dark-content"
         />
-        <BlankSpace height={hp(8)} />
+        <BlankSpace height={getOrientationValue(scaleHeight(6),scaleWidth(6))} />
         {renderTitle()}
-        <BlankSpace height={hp(3)} />
+        <BlankSpace height={getOrientationValue(scaleHeight(3),scaleWidth(3))} />
         {renderUserSelection()}
         <KeyboardAvoidingView
           style={{flex: 1}}

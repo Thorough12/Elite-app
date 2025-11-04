@@ -10,7 +10,7 @@ import {
   View,
 } from 'react-native';
 import React, { useState, useRef } from 'react';
-import { getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
+import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../Utils/useSize';
 import Background from '../../Components/Background';
@@ -80,6 +80,7 @@ import { UserTypeButton } from '../../Components/UserSelectComponent';
 import { useSafeArea } from '../../../Adapter/SafeAreaView/useSafeArea';
 import { jwtDecode } from 'jwt-decode';
 import { useDimensions } from '../../../Hooks/responsive';
+import { red } from 'react-native-reanimated/lib/typescript/Colors';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignIn>;
 const SignIn = ({ navigation }: Props): JSX.Element => {
@@ -336,11 +337,10 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
   const renderTitle = () => {
     return (
       <View style={{
-        // padding: getResponsiveValue(wp(5),hp(5),wp(2.5),wp(2.5))
-        paddingHorizontal: scaleSize(wp(2)),
+        paddingHorizontal: scaleSize(20),
         paddingVertical: scaleVerticalSize(20)
       }}>
-        <BlankSpace height={getResponsiveValue(hp(0.5), wp(0.5))} />
+        <BlankSpace height={scaleHeight(1)} />
         <View>
           <CustomText
             text={translate(lngKey.SignIn)}
@@ -348,7 +348,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             fontSize={getResponsiveValue(textSize.large_2x, textSize.small_2x, textSize.large_1x, textSize.small_1xl)}
             color={Colors.secondary_006}
           />
-          <BlankSpace height={hp(1)} />
+          <BlankSpace height={scaleHeight(1)} />
           <CustomText
             text={translate(lngKey.Pleasesigninyour)}
             fontFamily={FontsVariant.FigtreeRegular}
@@ -379,7 +379,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             leftIcon={true}
             leftImage={images.email1}
           />
-          <BlankSpace height={hp(2)} />
+          <BlankSpace height={scaleVerticalSize(16)} />
           <InputField
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
@@ -398,7 +398,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             secureTextEntry={true}
           />
         </View>
-        <BlankSpace height={hp(2)} />
+        <BlankSpace height={scaleVerticalSize(16)} />
         <View
           style={{
             flexDirection: 'row',
@@ -440,8 +440,8 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
         <Button
           isButtonDisabled={isPending || isFetchingUser}
           isButtonLoading={isPending || isFetchingUser}
-          titleSize={getSize(SizeType.small_5x)}
-          height={scaleHeight(6.5)}
+          titleSize={SizeType.small_5x}
+          height={getResponsiveValue(scaleHeight(6.5),scaleWidth(6.5),scaleHeight(6.5),scaleWidth(6.5))}
           width={scaleWidth(90)}
           title={translate(lngKey.SignIn)}
           onPress={() => handleSubmit()}
@@ -876,8 +876,8 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
               borderRadius: wp(50),
               borderWidth: wp(0.1),
               borderColor: Colors.secondary_012,
-              height: wp(15),
-              width: wp(15),
+              height: getResponsiveValue(scaleHeight(7.5),scaleWidth(7.5),scaleHeight(7.5),scaleWidth(7.5)),
+              width: getResponsiveValue(scaleHeight(7.5),scaleWidth(7.5),scaleHeight(7.5),scaleWidth(7.5)),
               alignItems: 'center',
               justifyContent: 'center',
             }}>
@@ -885,8 +885,8 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
               onPress={() => loginWithGoogle()}
               source={images.googlelogo}
               resizeMode="contain"
-              height={wp(8)}
-              width={wp(8)}
+              height={getResponsiveValue(scaleHeight(5),scaleWidth(5),scaleHeight(5),scaleWidth(5))}
+              width={getResponsiveValue(scaleHeight(5),scaleWidth(5),scaleHeight(5),scaleWidth(5))}
             />
           </TouchableOpacity>
         </View>
@@ -911,9 +911,9 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
           <ScrollView
             style={{
               flex: 1,
-              // padding: getResponsiveValue(wp(5),hp(5),wp(2.5),hp(2.5))
               paddingHorizontal: scaleSize(20),
-              paddingVertical: scaleVerticalSize(20)
+              paddingTop: scaleVerticalSize(20),
+              paddingBottom : scaleVerticalSize(100)
             }}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}>
@@ -946,18 +946,18 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
               <CustomText
                 text={translate(lngKey.Youcanloginvia)}
                 fontFamily={FontsVariant.FigtreeRegular}
-                fontSize={textSize.small_3x}
+                fontSize={getOrientationValue(scaleFont(textSize.small_3x),scaleFont(textSize.small_2x))}
                 color={Colors.secondary_003}
                 style={{ alignSelf: 'center' }}
               />
               <BlankSpace height={hp(2)} />
               {renderSocialIcons()}
+              <BlankSpace height={hp(2)} />
               <View
                 style={{
                   flexDirection: 'row',
-                  // position: 'absolute',
-                  top: hp(7),
-                  alignSelf: 'center',
+                  alignItems : 'center',
+                  justifyContent : 'center'
                 }}>
                 <CustomText
                   text={translate(lngKey.Donthaveanaccount)}
@@ -974,6 +974,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
                   color={Colors.secondary_009}
                 />
               </View>
+              <BlankSpace height={hp(5)} />
             </>
           </ScrollView>
         </KeyboardAvoidingView>

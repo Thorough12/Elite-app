@@ -1,7 +1,7 @@
 import {Keyboard, StyleSheet, TouchableOpacity, View} from 'react-native';
 import React from 'react';
 import Background from '../../Components/Background';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {getDeviceValue, getOrientationValue, getResponsiveValue, useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
 import {SizeType, useSize} from '../../../Utils/useSize';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
@@ -33,9 +33,12 @@ import {NavigationProp} from '../../../Model/Types/CommonTypes';
 import {useNavigation} from '@react-navigation/native';
 import {useTranslate} from '../../../i18n/useTranslate';
 import {lngKey} from '../../../i18n/lngKey';
+import { useDimensions } from '../../../Hooks/responsive';
+import { ScrollView } from 'react-native-gesture-handler';
 
 const ForgotPassword = () => {
   const {wp, hp} = useResponsive();
+  const { scaleWidth , scaleHeight, scaleVerticalSize} = useDimensions()
   const Colors = useColor();
   const {getSize} = useSize();
   const dispatch = useAppDispatch();
@@ -83,7 +86,7 @@ const ForgotPassword = () => {
       <CustomText
         text={translate(lngKey.ForgotPassword)}
         fontFamily={FontsVariant.FigtreeBold}
-        fontSize={textSize.extraLarge_1x}
+        fontSize={getOrientationValue(textSize.extraLarge_1x,textSize.small_5x)}
         color={Colors.secondary_006}
       />
       <BlankSpace height={hp(1)} />
@@ -116,11 +119,11 @@ const ForgotPassword = () => {
 
   const renderButton = () => (
     <Button
-      titleSize={getSize(SizeType.small_5x)}
-      height={hp(6.9)}
-      width={wp(90)}
-      isButtonLoading={isPending}
       isButtonDisabled={isPending}
+      isButtonLoading={isPending}
+      titleSize={SizeType.small_5x}
+      height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
+      width={scaleWidth(90)}
       title={translate(lngKey.ResetPassword)}
       onPress={() => formik.handleSubmit()}
       variant={ButtonVariant.defaultBackground}
@@ -129,29 +132,33 @@ const ForgotPassword = () => {
 
   return (
     <Background>
-      <BlankSpace height={hp(9)} />
-      {renderTitle()}
-      <BlankSpace height={hp(3)} />
-      {renderButton()}
-      <BlankSpace height={hp(5)} />
-      <TouchableOpacity
-        onPress={() => navigation.goBack()}
-        style={{flexDirection: 'row', alignSelf: 'center'}}>
-        <CustomImage
-          source={images.backicon}
-          resizeMode="contain"
-          height={wp(5)}
-          width={wp(5)}
-        />
-        <BlankSpace width={wp(2)} />
-        <CustomText
-          onPress={() => navigation.goBack()}
-          text={translate(lngKey.Backtosignin)}
-          fontFamily={FontsVariant.FigtreeRegular}
-          color={Colors.secondary_003}
-          fontSize={textSize.small_4x}
-        />
-      </TouchableOpacity>
+      <ScrollView style={{flex : 1 , paddingBottom : scaleVerticalSize(45)}} showsVerticalScrollIndicator={false} >
+        <BlankSpace height={hp(9)} />
+        {renderTitle()}
+        <BlankSpace height={hp(3)} />
+        {renderButton()}
+        <BlankSpace height={hp(5)} />
+        <View style={{ alignSelf: 'center' }}>
+          <TouchableOpacity
+            onPress={() => navigation.goBack()}
+            style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
+            <CustomImage
+              source={images.backicon}
+              resizeMode="contain"
+              height={getResponsiveValue(wp(5), hp(5), wp(5), hp(5))}
+              width={getResponsiveValue(wp(5), hp(5), wp(5), hp(5))}
+            />
+            <BlankSpace width={wp(2)} />
+            <CustomText
+              onPress={() => navigation.goBack()}
+              text={translate(lngKey.Backtosignin)}
+              fontFamily={FontsVariant.FigtreeRegular}
+              color={Colors.secondary_003}
+              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_3x, textSize.small_3xl, textSize.small_2xl)}
+            />
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
     </Background>
   );
 };
