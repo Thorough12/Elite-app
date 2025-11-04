@@ -372,7 +372,7 @@ export const InputField = forwardRef<TextInput, InputProp>(
           {isEnableError && (
             <CustomText
               text={error || ''}
-              fontSize={scaleFont(12)}
+              fontSize={getResponsiveValue(textSize.small_2x,textSize.small_1xl,textSize.small_1xl,textSize.small_1x)}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_055}
               style={{ marginTop: 3 }}

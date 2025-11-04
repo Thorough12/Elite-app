@@ -7,7 +7,7 @@ import {
   View,
 } from 'react-native';
 import React from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {getResponsiveValue, useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
 import {SizeType, useSize} from '../../../Utils/useSize';
 import {NativeStackScreenProps} from '@react-navigation/native-stack';
@@ -36,16 +36,18 @@ import {END_POINTS} from '../../../Utils/constants';
 import {apiServices} from '../../../Adapter/Axios/axiosService';
 import {colorLog} from '../../../Utils/colorLog';
 import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
-import {errorTypes} from '../../../Model/Types/types';
 import {ErrorMethods} from '../../../Utils/ErrorHandler';
 import {setSessionId} from '../../../Model/Auth/authSlice';
 import {CustomText} from '../../Components/CustomText';
 import {useTranslate} from '../../../i18n/useTranslate';
 import {lngKey} from '../../../i18n/lngKey';
+import { useDimensions } from '../../../Hooks/responsive';
+import { errorTypes } from '../../../Types/types';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.ChangePassword>;
 const ChangePassword = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
+  const { scaleHeight ,scaleWidth } = useDimensions();
   const Colors = useColor();
   const {translate} = useTranslate();
   const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
@@ -170,9 +172,9 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
           <Button
             isButtonDisabled={isPending}
             isButtonLoading={isPending}
-            titleSize={getSize(SizeType.small_4x)}
-            height={hp(6.9)}
-            width={wp(90)}
+            titleSize={SizeType.small_5x}
+            height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
+            width={scaleWidth(90)}
             title={translate(lngKey.Save)}
             onPress={() => handleSubmit()}
             variant={ButtonVariant.defaultBackground}
