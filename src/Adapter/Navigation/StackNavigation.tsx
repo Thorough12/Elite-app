@@ -56,7 +56,7 @@ export const StackNavigation = (): JSX.Element => {
   // const isAuth: boolean = useAppSelector(state => selectAuthentication(state));
   return (
     <Stack.Navigator
-      initialRouteName={Screens.Verification}
+      initialRouteName={Screens.Splash}
       screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
       {/* -------------AUth----------------- */}
       <Stack.Screen name={Screens.Splash} component={Splash} />
@@ -152,13 +152,13 @@ export const StackNavigation = (): JSX.Element => {
       <Stack.Screen name={Screens.PopularCourses} component={PopularCourses} />
       <Stack.Screen name={Screens.SearchResults} component={SearchResults} />
 
-      <Stack.Screen name={Screens.ChatList} component={ChatList}/>
-      <Stack.Screen name={Screens.ChatScreen} component={ChatScreen}/>
+      <Stack.Screen name={Screens.ChatList} component={ChatList} />
+      <Stack.Screen name={Screens.ChatScreen} component={ChatScreen} />
 
-      <Stack.Screen name={Screens.ComplianceFormDetails} component={ComplianceFormDetails}/>
-      <Stack.Screen name={Screens.EmergencyDetailsScreen} component={EmergencyDetailsScreen}/>
-      <Stack.Screen name={Screens.OpenShiftScreen} component={OpenShiftScreen}/>
-      <Stack.Screen name={Screens.MyEmergencyList} component={MyEmergencyList}/>
+      <Stack.Screen name={Screens.ComplianceFormDetails} component={ComplianceFormDetails} />
+      <Stack.Screen name={Screens.EmergencyDetailsScreen} component={EmergencyDetailsScreen} />
+      <Stack.Screen name={Screens.OpenShiftScreen} component={OpenShiftScreen} />
+      <Stack.Screen name={Screens.MyEmergencyList} component={MyEmergencyList} />
     </Stack.Navigator>
   );
 };
