@@ -345,7 +345,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
           <CustomText
             text={translate(lngKey.SignIn)}
             fontFamily={FontsVariant.FigtreeBold}
-            fontSize={getResponsiveValue(textSize.large_2x, textSize.small_2x, textSize.large_1x, textSize.small_1xl)}
+            fontSize={getResponsiveValue(textSize.large_2x, textSize.small_2x, textSize.large_1x, textSize.medium_3x)}
             color={Colors.secondary_006}
           />
           <BlankSpace height={scaleHeight(1)} />
@@ -416,7 +416,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             <CustomText
               text={translate(lngKey.RememberMe)}
               fontFamily={FontsVariant.FigtreeRegular}
-              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1xl, textSize.small_4x, textSize.small_3x)}
+              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1xl, textSize.small_4x, textSize.small_1x)}
               color={Colors.secondary_003}
             />
           </View>
@@ -426,7 +426,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             onPress={() => navigation.navigate(Screens.ForgotPassword)}
             text={translate(lngKey.ForgotPassword)}
             fontFamily={FontsVariant.FigtreeMedium}
-            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1xl, textSize.small_4x, textSize.small_3x)}
+            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1xl, textSize.small_4x, textSize.small_1x)}
             color={Colors.secondary_009}
           />
         </View>
@@ -440,7 +440,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
         <Button
           isButtonDisabled={isPending || isFetchingUser}
           isButtonLoading={isPending || isFetchingUser}
-          titleSize={SizeType.small_5x}
+          titleSize={isPortrait?SizeType.small_5x:SizeType.medium_4x}
           height={getResponsiveValue(scaleHeight(6.5),scaleWidth(6.5),scaleHeight(6.5),scaleWidth(6.5))}
           width={scaleWidth(90)}
           title={translate(lngKey.SignIn)}
@@ -932,7 +932,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
                 <CustomText
                   text={translate(lngKey.OR)}
                   fontFamily={FontsVariant.FigtreeMedium}
-                  fontSize={textSize.small_2x}
+                  fontSize={isPortrait?textSize.small_2x:textSize.small_1xl}
                   color={Colors.secondary_010}
                 />
                 <BlankSpace width={wp(3)} />
@@ -946,7 +946,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
               <CustomText
                 text={translate(lngKey.Youcanloginvia)}
                 fontFamily={FontsVariant.FigtreeRegular}
-                fontSize={getOrientationValue(scaleFont(textSize.small_3x),scaleFont(textSize.small_2x))}
+                fontSize={getOrientationValue(scaleFont(textSize.small_3x),scaleFont(textSize.small_1x))}
                 color={Colors.secondary_003}
                 style={{ alignSelf: 'center' }}
               />
@@ -962,7 +962,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
                 <CustomText
                   text={translate(lngKey.Donthaveanaccount)}
                   fontFamily={FontsVariant.FigtreeRegular}
-                  fontSize={textSize.small_4x}
+                  fontSize={isPortrait?textSize.small_4x:textSize.small_1xl}
                   color={Colors.secondary_003}
                 />
                 <BlankSpace width={wp(1)} />
@@ -970,7 +970,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
                   onPress={() => navigation.navigate(Screens.LanguageSelection)}
                   text={translate(lngKey.signUp)}
                   fontFamily={FontsVariant.FigtreeSemiBold}
-                  fontSize={textSize.small_4x}
+                  fontSize={isPortrait?textSize.small_4x:textSize.small_1xl}
                   color={Colors.secondary_009}
                 />
               </View>

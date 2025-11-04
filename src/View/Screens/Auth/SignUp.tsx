@@ -64,6 +64,7 @@ import { useDimensions } from '../../../Hooks/responsive';
 type Props = NativeStackScreenProps<ScreenParamList, Screens.SignUp>;
 const SignUp = ({navigation}: Props): JSX.Element => {
   const {wp, hp} = useResponsive();
+  const {isPortrait,isTablet} = useDimensions();
   const {scaleHeight,scaleWidth,scaleSize,scaleVerticalSize,scaleFont} = useDimensions();
 
   // used memo to avoid unecessary re renders
@@ -128,14 +129,14 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           <CustomText
             text={translate(lngKey.signUp)}
             fontFamily={FontsVariant.FigtreeBold}
-            fontSize={getResponsiveValue(textSize.large_2x, textSize.small_2x, textSize.large_1x, textSize.small_1xl)}
+            fontSize={getResponsiveValue(textSize.large_2x, textSize.small_2x, textSize.large_1x, textSize.medium_4x)}
             color={Colors.secondary_006}
           />
           <BlankSpace height={scaleHeight(1)} />
           <CustomText
             text={translate(lngKey.Pleasesign)}
             fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={textSize.small_3x}
+            fontSize={isPortrait?textSize.small_3x:textSize.small_2x}
             color={Colors.secondary_003}
           />
       </View>
@@ -523,7 +524,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
         <Button
           isButtonDisabled={isPending}
           isButtonLoading={isPending}
-          titleSize={SizeType.small_5x}
+          titleSize={isPortrait?SizeType.small_5x:SizeType.medium_4x}
           height={getResponsiveValue(scaleHeight(6.5),scaleWidth(6.5),scaleHeight(6.5),scaleWidth(6.5))}
           width={scaleWidth(90)}
           title={translate(lngKey.signUp)}
@@ -630,7 +631,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
               <CustomText
                 text={translate(lngKey.Alreadyhaveanaccount)}
                 fontFamily={FontsVariant.FigtreeRegular}
-                fontSize={textSize.small_4x}
+                fontSize={isPortrait?textSize.small_4x:textSize.small_1xl}
                 color={Colors.secondary_003}
               />
               <BlankSpace width={wp(1)} />
@@ -638,7 +639,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
                 onPress={() => navigation.navigate(Screens.SignIn)}
                 text={translate(lngKey.SignIn)}
                 fontFamily={FontsVariant.FigtreeSemiBold}
-                fontSize={textSize.small_4x}
+                fontSize={isPortrait?textSize.small_4x:textSize.small_1xl}
                 color={Colors.secondary_009}
               />
             </TouchableOpacity>
