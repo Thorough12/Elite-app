@@ -64,6 +64,7 @@ export const en = {
     ResetPassword: 'Reset Password',
     Backtosignin: 'Back to sign in',
     Resetyournpassword: 'Reset your \npassword',
+    ResetyourpasswordOneLine : 'Reset your password',
     Enternverificationcode: 'Enter \nverification code',
     EnternverificationcodeOneline :  'Enter verification code',
     Verificationcode: 'Verification code',
@@ -231,6 +232,7 @@ export const en = {
     Help: 'Help',
     Yournewpasswordmust:
       'Your new password must be different to \npreviously used password.',
+    YournewpasswordmustOneLine : 'Your new password must be different to previously used password.',
     WriteaNote: 'Write a Note',
     Writeyournotes: 'Write your notes',
     Accept: 'Accept',
