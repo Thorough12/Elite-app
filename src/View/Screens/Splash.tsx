@@ -130,9 +130,7 @@ const Splash = ({ navigation }: Props): JSX.Element => {
           width={getResponsiveValue(wp(60), hp(60), wp(60), hp(100))}
           resizeMode="contain"
           style={{
-            // position: 'absolute',
             top: getResponsiveValue(hp(42), hp(35), hp(35), hp(35)),
-            // backgroundColor: 'lightblue',
             left: getResponsiveValue(wp(20), wp(35), wp(20), wp(20)),
           }}
         // tintColor={'transparent'}

@@ -26,15 +26,13 @@ import { Button, ButtonVariant } from '../../Components/Button';
 import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
 import { useDimensions } from '../../../Hooks/responsive';
-import { get } from 'lodash';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Welcome>;
 const Welcome = ({ navigation }: Props): JSX.Element => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const { getSize } = useSize();
   const { translate } = useTranslate();
-  const { isTablet, isPortrait } = useDimensions();
+  const { isPortrait } = useDimensions();
 
   const splashText = lngKey.WelcometoElite;
   const splashSubText = lngKey.YourTrustedHomeCare;
@@ -74,7 +72,7 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
             width={getResponsiveValue(wp(55), wp(30), wp(55), wp(30))}
             resizeMode="contain"
             style={{
-              // position: 'absolute',
+
               top: getResponsiveValue(hp(10), hp(0), hp(10), hp(0)),
               left: getResponsiveValue(wp(24.5), wp(37.5), wp(24.5), wp(37.5)),
             }}
@@ -82,8 +80,6 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
           <BlankSpace height={getResponsiveValue(wp(6), wp(0), wp(6), wp(0))} />
           <View
             style={{
-              // position: 'absolute',
-              // top: hp(60),
               top: getResponsiveValue(
                 hp(30),
                 hp(0),
@@ -126,8 +122,6 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
           <View
             style={{
               flexDirection: 'row',
-              // position: 'absolute',
-              // top: hp(85),
               marginBottom: getResponsiveValue(0, wp(2), 0, hp(0)),
               top: getResponsiveValue(hp(37), hp(5), hp(18), hp(0)),
               justifyContent: 'space-between',
