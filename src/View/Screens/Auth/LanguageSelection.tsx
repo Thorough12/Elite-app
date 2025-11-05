@@ -105,7 +105,7 @@ const LanguageSelection = ({ navigation }: Props): JSX.Element => {
       <>
         <View style={{
           paddingHorizontal: wp(5),
-          paddingTop: hp(1)
+          paddingTop: getResponsiveValue(hp(1), hp(4), hp(2), hp(2))
         }}>
           <CustomText
             text={translate(lngKey.selectLanguage)}
@@ -118,7 +118,7 @@ const LanguageSelection = ({ navigation }: Props): JSX.Element => {
           <CustomText
             text={translate(lngKey.pleaseChooseYourPreferred)}
             fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={getResponsiveValue(textSize.small_5xl, textSize.small_1xl, textSize.large_3x, textSize.medium_2x)}
+            fontSize={getResponsiveValue(textSize.small_5xl, textSize.small_1xl, textSize.small_4x, textSize.small_1xl)}
             // fontSize={isPortrait ? textSize.small_3x : textSize.small_4x}
             color={Colors.secondary_003}
           />
@@ -133,9 +133,13 @@ const LanguageSelection = ({ navigation }: Props): JSX.Element => {
       <View style={{ paddingHorizontal: wp(5) }}>
         <Button
           isButtonDisabled={language.value == '' && language.language == ''}
-          titleSize={isPortrait ? getSize(SizeType.small_5x) : getSize(SizeType.medium_2x)}
-          // height={isPortrait ? hp(6.9) : hp(10)}
-          height={getResponsiveValue(hp(6.9), hp(10), hp(6.9), hp(10))}
+          titleSize={getResponsiveValue(
+            SizeType.small_5x,
+            SizeType.medium_2x,
+            SizeType.medium_4x,
+            SizeType.medium_5x
+          )}
+          height={getResponsiveValue(hp(6.9), hp(13), hp(6.9), hp(10))}
           width={wp(90)}
           title={translate(lngKey.Continue)}
           onPress={async () => {
