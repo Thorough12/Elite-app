@@ -1,6 +1,6 @@
 import { Platform } from "react-native";
 
-export const BASE_URL = 'https://api-elite.weavers-web.com/api/v1';
+export const BASE_URL = 'https://api.eliteinhome.com/api/v1';
 export const AxiosTimeout = 5000;
 export const google_key = Platform.OS == 'ios' ? 'AIzaSyD1fVHnIcf56pDeVkFcgWcri1_nFxvZZf0' :'AIzaSyA7vlk2KUAjUt_COwxINOxqnddCc0CNdjo'
 
@@ -11,7 +11,7 @@ export const END_POINTS = {
   LOGIN_SOCIAL: '/auth/login/social',
   LOGOUT: '/auth/logout',
   FORGOT_PASSWORD: '/auth/forget-password',
-  GET_PROFILE: '/profile/view-profile',
+GET_PROFILE: '/profile/view-profile',
   VERIFY_OTP: '/auth/verify-otp',
   RESET_PASS: '/auth/resetpassword',
   CHANGE_PASSWORD: '/profile/change-password',
