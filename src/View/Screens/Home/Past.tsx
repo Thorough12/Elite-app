@@ -242,7 +242,7 @@ const Past = () => {
         onRefresh={handleRefresh}
         onEndReached={() => {
           if (isFetchingCompleteAppointments) return;
-          if (currentPage > paginationForCompletedAppointment.total_pages) {
+          if (currentPage > paginationForCompletedAppointment?.total_pages) {
             return;
           }
           fetchCompleteAppointments({page: currentPage + 1, limit: 5});
