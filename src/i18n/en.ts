@@ -6,6 +6,8 @@ export const en = {
     selectLanguage: 'Select language',
     pleaseChooseYourPreferred:
       'Please choose your preferred language for\na personalized experience.',
+    pleaseChooseYourPreferredOneLine:
+      'Please choose your preferred language for a personalized experience.',
     firstName: 'First Name',
     enterFirstName: 'Enter first name',
     lastName: 'Last Name',
