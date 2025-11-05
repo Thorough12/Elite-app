@@ -1,7 +1,7 @@
 import { ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import React, { useState } from 'react';
 import Background from '../../Components/Background';
-import { getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
+import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../Utils/useSize';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -116,7 +116,7 @@ const LanguageSelection = ({ navigation }: Props): JSX.Element => {
           />
           <BlankSpace height={hp(1)} />
           <CustomText
-            text={translate(lngKey.pleaseChooseYourPreferred)}
+            text={getOrientationValue(translate(lngKey.pleaseChooseYourPreferred),translate(lngKey.pleaseChooseYourPreferredOneLine))}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={getResponsiveValue(textSize.small_5xl, textSize.small_1xl, textSize.large_3x, textSize.medium_2x)}
             // fontSize={isPortrait ? textSize.small_3x : textSize.small_4x}
