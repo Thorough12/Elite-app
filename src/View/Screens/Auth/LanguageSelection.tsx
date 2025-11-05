@@ -1,7 +1,7 @@
 import { ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
 import React, { useState } from 'react';
 import Background from '../../Components/Background';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../Utils/useSize';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
@@ -103,18 +103,23 @@ const LanguageSelection = ({ navigation }: Props): JSX.Element => {
   const renderTitle = () => {
     return (
       <>
-        <View style={{ paddingHorizontal: wp(5) }}>
+        <View style={{
+          paddingHorizontal: wp(5),
+          paddingTop: hp(1)
+        }}>
           <CustomText
             text={translate(lngKey.selectLanguage)}
             fontFamily={FontsVariant.FigtreeBold}
-            fontSize={isPortrait ? textSize.extraLarge_1x : textSize.medium_4x}
+            fontSize={getResponsiveValue(textSize.extraLarge_1x, textSize.small_5x, textSize.large_3x, textSize.medium_2x)}
             color={Colors.secondary_006}
+
           />
           <BlankSpace height={hp(1)} />
           <CustomText
             text={translate(lngKey.pleaseChooseYourPreferred)}
             fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={isPortrait ? textSize.small_3x : textSize.small_4x}
+            fontSize={getResponsiveValue(textSize.small_5xl, textSize.small_1xl, textSize.large_3x, textSize.medium_2x)}
+            // fontSize={isPortrait ? textSize.small_3x : textSize.small_4x}
             color={Colors.secondary_003}
           />
           <BlankSpace height={hp(1)} />
@@ -129,7 +134,8 @@ const LanguageSelection = ({ navigation }: Props): JSX.Element => {
         <Button
           isButtonDisabled={language.value == '' && language.language == ''}
           titleSize={isPortrait ? getSize(SizeType.small_5x) : getSize(SizeType.medium_2x)}
-          height={isPortrait ? hp(6.9) : hp(10)}
+          // height={isPortrait ? hp(6.9) : hp(10)}
+          height={getResponsiveValue(hp(6.9), hp(10), hp(6.9), hp(10))}
           width={wp(90)}
           title={translate(lngKey.Continue)}
           onPress={async () => {
