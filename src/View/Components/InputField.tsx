@@ -297,8 +297,6 @@ export const InputField = forwardRef<TextInput, InputProp>(
                   <Image
                     source={leftImage}
                     style={{
-                      // width: isPortrait ? wp(5) : wp(10),
-                      // height: isPortrait ? hp(3) : hp(5),
                       width: getResponsiveValue(wp(5.3), wp(10), wp(4), wp(2.7)),
                       height: getResponsiveValue(wp(5.3), wp(3), wp(4), wp(2.7)),
                       resizeMode: 'contain',
