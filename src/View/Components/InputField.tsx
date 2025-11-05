@@ -245,14 +245,21 @@ export const InputField = forwardRef<TextInput, InputProp>(
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <CustomText
               text={label}
-              fontSize={getResponsiveValue(textSize.small_2xl, textSize.small_2x, textSize.small_2x, textSize.small_1x)}
+              fontSize={getResponsiveValue(
+                textSize.small_2xl,
+                textSize.small_2x,
+                textSize.small_2x,
+                textSize.small_1x
+              )}
               fontFamily={FontsVariant.FigtreeSemiBold}
               color={Colors.secondary_003}
             />
           </View>
         )}
         <BlankSpace height={scaleHeight(1)} />
-        <View style={{ paddingHorizontal: 5 }}>
+        <View style={{
+          paddingHorizontal: 5
+        }}>
           <View
             style={[
               inputStyles.inputsContainer,
@@ -262,7 +269,12 @@ export const InputField = forwardRef<TextInput, InputProp>(
                 borderColor: isEnableError
                   ? Colors.secondary_055
                   : Colors.secondary_005,
-                paddingVertical: scaleVerticalSize(15),
+                paddingVertical: getResponsiveValue(
+                  scaleVerticalSize(15),
+                  scaleVerticalSize(23),
+                  scaleVerticalSize(15),
+                  scaleVerticalSize(15)
+                ),
                 // paddingHorizontal : scaleSize(15),
                 borderRadius: borderRadius ?? scaleWidth(14.5),
                 justifyContent: 'space-between',
@@ -280,12 +292,15 @@ export const InputField = forwardRef<TextInput, InputProp>(
                     width: scaleSize(40), // Fixed width for left icon space
                     alignItems: 'center',
                     justifyContent: 'center',
+                    marginLeft: getResponsiveValue(wp(1.5), hp(0), wp(0), hp(0)),
                   }}>
                   <Image
                     source={leftImage}
                     style={{
-                      width: isPortrait ? wp(5) : wp(10),
-                      height: isPortrait ? hp(3) : hp(5),
+                      // width: isPortrait ? wp(5) : wp(10),
+                      // height: isPortrait ? hp(3) : hp(5),
+                      width: getResponsiveValue(wp(5.3), wp(10), wp(4), wp(2.7)),
+                      height: getResponsiveValue(wp(5.3), wp(3), wp(4), wp(2.7)),
                       resizeMode: 'contain',
                     }}
                   />
@@ -308,7 +323,12 @@ export const InputField = forwardRef<TextInput, InputProp>(
                     color: editable
                       ? Colors.secondary_003
                       : Colors.secondary_002,
-                    fontSize: isPortrait?textSize.small_4x:textSize.medium_5x,
+                    fontSize: getResponsiveValue(
+                      textSize.small_4x,
+                      textSize.small_5xl,
+                      textSize.medium_4x,
+                      textSize.medium_3x
+                    ),
                     fontFamily: inputTextFont ?? FontsVariant.FigtreeRegular,
                     paddingVertical: paddingVertical ?? scaleHeight(0),
                     textAlignVertical: 'center',
@@ -352,6 +372,7 @@ export const InputField = forwardRef<TextInput, InputProp>(
                     width: scaleSize(40), // Fixed width for password icon space
                     alignItems: 'center',
                     justifyContent: 'center',
+                    marginRight: getResponsiveValue(wp(2), hp(0), wp(0), hp(0)),
                   }}>
                   <TouchableOpacity
                     onPress={() => {
@@ -375,7 +396,7 @@ export const InputField = forwardRef<TextInput, InputProp>(
           {isEnableError && (
             <CustomText
               text={error || ''}
-              fontSize={getResponsiveValue(textSize.small_2x,textSize.small_1xl,textSize.small_1xl,textSize.small_1x)}
+              fontSize={getResponsiveValue(textSize.small_2x, textSize.small_1xl, textSize.small_1xl, textSize.small_1x)}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_055}
               style={{ marginTop: 3 }}

@@ -345,14 +345,14 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
           <CustomText
             text={translate(lngKey.SignIn)}
             fontFamily={FontsVariant.FigtreeBold}
-            fontSize={getResponsiveValue(textSize.large_2x, textSize.small_2x, textSize.large_1x, textSize.medium_3x)}
+            fontSize={getResponsiveValue(textSize.large_2x, textSize.small_3xl, textSize.large_1x, textSize.small_5x)}
             color={Colors.secondary_006}
           />
           <BlankSpace height={scaleHeight(1)} />
           <CustomText
             text={translate(lngKey.Pleasesigninyour)}
             fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={textSize.small_3x}
+            fontSize={getResponsiveValue(textSize.small_3x, textSize.small_1x, textSize.small_3x, textSize.small_1xl)}
             color={Colors.secondary_003}
           />
         </View>
@@ -398,13 +398,13 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             secureTextEntry={true}
           />
         </View>
-        <BlankSpace height={scaleVerticalSize(16)} />
+        <BlankSpace height={getResponsiveValue(scaleVerticalSize(16), scaleVerticalSize(45), scaleVerticalSize(16), scaleVerticalSize(30))} />
         <View
           style={{
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'center',
-            paddingHorizontal: getResponsiveValue(wp(2), undefined, wp(3), undefined),
+            // paddingHorizontal: getResponsiveValue(wp(2), undefined, wp(3), undefined),
           }}>
           {/* Left side: Checkbox + Remember Me */}
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -416,7 +416,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             <CustomText
               text={translate(lngKey.RememberMe)}
               fontFamily={FontsVariant.FigtreeRegular}
-              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1xl, textSize.small_4x, textSize.small_1x)}
+              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1xl, textSize.small_3x, textSize.small_1x)}
               color={Colors.secondary_003}
             />
           </View>
@@ -426,7 +426,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             onPress={() => navigation.navigate(Screens.ForgotPassword)}
             text={translate(lngKey.ForgotPassword)}
             fontFamily={FontsVariant.FigtreeMedium}
-            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1xl, textSize.small_4x, textSize.small_1x)}
+            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1xl, textSize.small_3x, textSize.small_1x)}
             color={Colors.secondary_009}
           />
         </View>
@@ -440,8 +440,13 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
         <Button
           isButtonDisabled={isPending || isFetchingUser}
           isButtonLoading={isPending || isFetchingUser}
-          titleSize={isPortrait?SizeType.small_5x:SizeType.medium_4x}
-          height={getResponsiveValue(scaleHeight(6.5),scaleWidth(6.5),scaleHeight(6.5),scaleWidth(6.5))}
+          // titleSize={isPortrait ? SizeType.small_5x : SizeType.medium_4x}
+          titleSize={getResponsiveValue(
+            textSize.small_5x,
+            textSize.small_5x,
+            textSize.large_1x,
+            textSize.large_1x)}
+          height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
           width={scaleWidth(90)}
           title={translate(lngKey.SignIn)}
           onPress={() => handleSubmit()}
@@ -874,10 +879,10 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
           <TouchableOpacity
             style={{
               borderRadius: wp(50),
-              borderWidth: wp(0.1),
+              borderWidth: getResponsiveValue(wp(0.3), wp(0.1), wp(0.1), wp(0.1)),
               borderColor: Colors.secondary_012,
-              height: getResponsiveValue(scaleHeight(7.5),scaleWidth(7.5),scaleHeight(7.5),scaleWidth(7.5)),
-              width: getResponsiveValue(scaleHeight(7.5),scaleWidth(7.5),scaleHeight(7.5),scaleWidth(7.5)),
+              height: getResponsiveValue(scaleHeight(7), scaleWidth(7), scaleHeight(7), scaleWidth(7)),
+              width: getResponsiveValue(scaleHeight(7), scaleWidth(7), scaleHeight(7), scaleWidth(7)),
               alignItems: 'center',
               justifyContent: 'center',
             }}>
@@ -885,8 +890,8 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
               onPress={() => loginWithGoogle()}
               source={images.googlelogo}
               resizeMode="contain"
-              height={getResponsiveValue(scaleHeight(5),scaleWidth(5),scaleHeight(5),scaleWidth(5))}
-              width={getResponsiveValue(scaleHeight(5),scaleWidth(5),scaleHeight(5),scaleWidth(5))}
+              height={getResponsiveValue(scaleHeight(4), scaleWidth(4), scaleHeight(4), scaleWidth(4))}
+              width={getResponsiveValue(scaleHeight(4), scaleWidth(4), scaleHeight(4), scaleWidth(4))}
             />
           </TouchableOpacity>
         </View>
@@ -913,7 +918,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
               flex: 1,
               paddingHorizontal: scaleSize(20),
               paddingTop: scaleVerticalSize(20),
-              paddingBottom : scaleVerticalSize(100)
+              paddingBottom: scaleVerticalSize(100)
             }}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}>
@@ -921,7 +926,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
               {renderInputFields()}
               <BlankSpace height={hp(4)} />
               {renderButton()}
-              <BlankSpace height={hp(3.5)} />
+              <BlankSpace height={getResponsiveValue(hp(3.5), hp(8), hp(3.5), hp(9))} />
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <BlankSpace
                   height={wp(0.3)}
@@ -932,7 +937,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
                 <CustomText
                   text={translate(lngKey.OR)}
                   fontFamily={FontsVariant.FigtreeMedium}
-                  fontSize={isPortrait?textSize.small_2x:textSize.small_1xl}
+                  fontSize={getResponsiveValue(textSize.small_3xl, textSize.small_1x, textSize.small_2x, textSize.small_1x)}
                   color={Colors.secondary_010}
                 />
                 <BlankSpace width={wp(3)} />
@@ -942,27 +947,31 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
                   width={wp(40)}
                 />
               </View>
-              <BlankSpace height={hp(2)} />
+              <BlankSpace height={getResponsiveValue(hp(2), hp(5), hp(2), hp(4))} />
               <CustomText
                 text={translate(lngKey.Youcanloginvia)}
                 fontFamily={FontsVariant.FigtreeRegular}
-                fontSize={getOrientationValue(scaleFont(textSize.small_3x),scaleFont(textSize.small_1x))}
+                fontSize={getResponsiveValue(
+                  textSize.small_3x,
+                  textSize.small_1x,
+                  textSize.small_3x,
+                  textSize.small_1x)}
                 color={Colors.secondary_003}
                 style={{ alignSelf: 'center' }}
               />
-              <BlankSpace height={hp(2)} />
+              <BlankSpace height={getResponsiveValue(hp(2), hp(5), hp(2), hp(5.1))} />
               {renderSocialIcons()}
               <BlankSpace height={hp(2)} />
               <View
                 style={{
                   flexDirection: 'row',
-                  alignItems : 'center',
-                  justifyContent : 'center'
+                  alignItems: 'center',
+                  justifyContent: 'center'
                 }}>
                 <CustomText
                   text={translate(lngKey.Donthaveanaccount)}
                   fontFamily={FontsVariant.FigtreeRegular}
-                  fontSize={isPortrait?textSize.small_4x:textSize.small_1xl}
+                  fontSize={getResponsiveValue(textSize.small_3xl, textSize.small_1x, textSize.small_2xl, textSize.small_1x)}
                   color={Colors.secondary_003}
                 />
                 <BlankSpace width={wp(1)} />
@@ -970,7 +979,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
                   onPress={() => navigation.navigate(Screens.LanguageSelection)}
                   text={translate(lngKey.signUp)}
                   fontFamily={FontsVariant.FigtreeSemiBold}
-                  fontSize={isPortrait?textSize.small_4x:textSize.small_1xl}
+                  fontSize={isPortrait ? textSize.small_4x : textSize.small_1xl}
                   color={Colors.secondary_009}
                 />
               </View>
