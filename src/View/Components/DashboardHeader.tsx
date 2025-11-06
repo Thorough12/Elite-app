@@ -6,19 +6,19 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useState} from 'react';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
-import {useColor} from '../../Model/Color/useColor';
-import {CustomText} from './CustomText';
-import {textSize} from '../../Utils/textSize';
-import {FontsVariant} from '../../Utils/fontsVariant';
-import {CustomImage} from './CustomImage';
-import {images} from '../../Utils/ImagePath';
-import {useNavigation} from '@react-navigation/native';
-import {BlankSpace} from './BlankSpace';
-import {UserType} from '../../Types/AuthTypes';
-import {useAppSelector} from '../../Adapter/Redux/Store/useAppSelector';
-import {useTranslate} from '../../i18n/useTranslate';
+import React, { useState } from 'react';
+import { getResponsiveValue, useResponsive } from '../../Controller/Styles/useResponsive';
+import { useColor } from '../../Model/Color/useColor';
+import { CustomText } from './CustomText';
+import { textSize } from '../../Utils/textSize';
+import { FontsVariant } from '../../Utils/fontsVariant';
+import { CustomImage } from './CustomImage';
+import { images } from '../../Utils/ImagePath';
+import { useNavigation } from '@react-navigation/native';
+import { BlankSpace } from './BlankSpace';
+import { UserType } from '../../Types/AuthTypes';
+import { useAppSelector } from '../../Adapter/Redux/Store/useAppSelector';
+import { useTranslate } from '../../i18n/useTranslate';
 import { lngKey } from '../../i18n/lngKey';
 
 type CommonHeaderPropType = {
@@ -41,11 +41,11 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
   image,
   hideChatIcon = false,
 }) => {
-  const {hp, wp} = useResponsive();
+  const { hp, wp } = useResponsive();
   const Colors = useColor();
   const [searchText, setSearchText] = useState('');
   const navigation = useNavigation();
-  const {translate} = useTranslate();
+  const { translate } = useTranslate();
 
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const newNotification: boolean = useAppSelector(
@@ -56,7 +56,7 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
   );
 
   return (
-    <View style={{paddingTop: hp(4), width: wp(90)}}>
+    <View style={{ paddingTop: hp(4), width: wp(90) }}>
       {/* Top Section */}
       <View
         style={{
@@ -68,35 +68,35 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
         <View>
           <CustomText
             text={translate(lngKey.hello)}
-            fontSize={textSize.small_5x}
+            fontSize={getResponsiveValue(textSize.small_5x, textSize.small_5x, textSize.small_5x, textSize.small_2xl)}
             fontFamily={FontsVariant.FigtreeMedium}
-            style={{color: Colors.secondary_006}}
+            style={{ color: Colors.secondary_006 }}
           />
           <CustomText
             text={userName}
-            fontSize={textSize.medium_3x}
+            fontSize={getResponsiveValue(textSize.medium_3x, textSize.medium_3x, textSize.medium_3x, textSize.small_5xl)}
             fontFamily={FontsVariant.FigtreeExtraBold}
-            style={{color: Colors.default_001}}
+            style={{ color: Colors.default_001 }}
           />
         </View>
 
         {/* Icons and Profile Image */}
-
         <View
           style={{
             flexDirection: 'row',
             alignItems: 'center',
             backgroundColor: 'white',
             borderRadius: wp(7),
-            height: wp(14),
-            paddingLeft: wp(4),
+            height: getResponsiveValue(wp(14), wp(14), wp(9), wp(6)),
+            paddingLeft: getResponsiveValue(wp(4), wp(4), wp(4), wp(2.5)),
             justifyContent: 'space-between',
+            paddingRight: getResponsiveValue(wp(0), wp(0), wp(1), wp(1)),
           }}>
           <View
             style={{
               flexDirection: 'row',
               alignItems: 'center',
-              gap: wp(4),
+              gap: getResponsiveValue(wp(4), wp(4), wp(3.3), wp(3)),
             }}>
             {/* Chat Icon */}
 
@@ -105,8 +105,8 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                 <View>
                   <CustomImage
                     source={images.chaton}
-                    height={wp(7)}
-                    width={wp(7)}
+                    height={getResponsiveValue(wp(7), wp(7), wp(5), wp(3))}
+                    width={getResponsiveValue(wp(7), wp(7), wp(5), wp(3))}
                     resizeMode="contain"
                   />
                   {/* Purple dot */}
@@ -116,8 +116,8 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                         position: 'absolute',
                         top: -1,
                         right: 2,
-                        height: wp(2.8),
-                        width: wp(2.8),
+                        height: getResponsiveValue(wp(2.8), wp(2.8), wp(2), wp(1)),
+                        width: getResponsiveValue(wp(2.8), wp(2.8), wp(2), wp(1)),
                         borderRadius: wp(2.8) / 2,
                         backgroundColor: Colors.default_001,
                         borderWidth: 0.5,
@@ -134,8 +134,8 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
               <View>
                 <CustomImage
                   source={images.notificationbell}
-                  height={wp(7)}
-                  width={wp(7)}
+                  height={getResponsiveValue(wp(7), wp(7), wp(5), wp(3))}
+                  width={getResponsiveValue(wp(7), wp(7), wp(5), wp(3))}
                   resizeMode="contain"
                 />
                 {/* Purple dot */}
@@ -145,8 +145,8 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                       position: 'absolute',
                       top: -1,
                       right: 2,
-                      height: wp(2.8),
-                      width: wp(2.8),
+                      height: getResponsiveValue(wp(2.8), wp(2.8), wp(2), wp(1)),
+                      width: getResponsiveValue(wp(2.8), wp(2.8), wp(2), wp(1)),
                       borderRadius: wp(2.8) / 2,
                       backgroundColor: Colors.default_001,
                       borderWidth: 0.5,
@@ -161,12 +161,12 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
               <CustomImage
                 source={
                   userDetails?.profile_picture_url != ''
-                    ? {uri: userDetails?.profile_picture_url}
+                    ? { uri: userDetails?.profile_picture_url }
                     : images.emptyProfile
                 }
                 resizeMode="cover"
-                height={hp(7.5)}
-                width={hp(7.5)}
+                height={getResponsiveValue(wp(7.5), wp(7.5), wp(7), wp(7.5))}
+                width={getResponsiveValue(wp(7.5), wp(7.5), wp(7), wp(7.5))}
                 style={{
                   borderRadius: hp(7.5) / 2,
                   borderWidth: 2,
@@ -195,7 +195,7 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
           }}>
           <Image
             source={images.search}
-            style={{width: 20, height: 20, marginRight: 10}}
+            style={{ width: 20, height: 20, marginRight: 10 }}
           />
           <TextInput
             style={{
