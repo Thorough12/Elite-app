@@ -90,7 +90,6 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
             height: getResponsiveValue(wp(14), wp(14), wp(9), wp(6)),
             paddingLeft: getResponsiveValue(wp(4), wp(4), wp(4), wp(2.5)),
             justifyContent: 'space-between',
-            paddingRight: getResponsiveValue(wp(0), wp(0), wp(1), wp(1)),
           }}>
           <View
             style={{
@@ -165,12 +164,12 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                     : images.emptyProfile
                 }
                 resizeMode="cover"
-                height={getResponsiveValue(wp(7.5), wp(7.5), wp(7), wp(7.5))}
-                width={getResponsiveValue(wp(7.5), wp(7.5), wp(7), wp(7.5))}
+                height={getResponsiveValue(wp(7.5), wp(7.5), wp(10.5), wp(7.5))}
+                width={getResponsiveValue(wp(7.5), wp(7.5), wp(10.5), wp(7.5))}
                 style={{
                   borderRadius: hp(7.5) / 2,
-                  borderWidth: 2,
-                  borderColor: Colors.secondary_001,
+                  // borderWidth: 2,
+                  // borderColor: Colors.secondary_001,
                 }}
               />
             </TouchableOpacity>
