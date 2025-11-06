@@ -1,3 +1,4 @@
+/* eslint-disable react/react-in-jsx-scope */
 /* eslint-disable react-native/no-inline-styles */
 import {
   ActivityIndicator,
@@ -28,6 +29,7 @@ import {useAppSelector} from '../../Adapter/Redux/Store/useAppSelector';
 import {UserType} from '../../Types/AuthTypes';
 import {useTranslate} from '../../i18n/useTranslate';
 import {lngKey} from '../../i18n/lngKey';
+import { getResponsiveValue } from '../../Controller/Styles/useResponsive';
 
 const ProfilePhotoUploader = ({
   returnUploadedURL,
@@ -195,20 +197,20 @@ const ProfilePhotoUploader = ({
     <View
       style={{
         backgroundColor: Colors.secondary_001,
-        borderRadius: wp(50),
-        height: wp(35),
-        width: wp(35),
+        borderRadius: getResponsiveValue(wp(50),wp(50),wp(50),wp(50)),
+        height: getResponsiveValue(wp(35),wp(35),wp(35),wp(21)),
+        width: getResponsiveValue(wp(35),wp(35),wp(35),wp(21)),
 
         alignSelf: 'center',
-        borderWidth: wp(0.2),
+        borderWidth: getResponsiveValue(wp(0.2),wp(0.2),wp(0.2),wp(0.2)),
         borderColor: Colors.default_001,
         justifyContent: 'center',
         alignItems: 'center',
       }}>
       <CustomImage
         source={image}
-        height={wp(32)}
-        width={wp(32)}
+        height={getResponsiveValue(wp(32),wp(32),wp(32),wp(20))}
+        width={getResponsiveValue(wp(32),wp(32),wp(32),wp(20))}
         style={{
           borderRadius: wp(50),
           resizeMode: 'contain',
@@ -234,9 +236,9 @@ const ProfilePhotoUploader = ({
         style={{
           backgroundColor: Colors.default_001,
           borderRadius: wp(50),
-          height: wp(10),
-          width: wp(10),
-          borderWidth: wp(0.5),
+          height: getResponsiveValue(wp(10),wp(10),wp(10),wp(5)),
+          width: getResponsiveValue(wp(10),wp(10),wp(10),wp(5)),
+          borderWidth: getResponsiveValue(wp(0.5),wp(0.5),wp(0.5),wp(0.4)),
           borderColor: Colors.secondary_001,
           justifyContent: 'center',
           alignItems: 'center',
@@ -245,7 +247,9 @@ const ProfilePhotoUploader = ({
           right: 0,
         }}
         onPress={openImagePicker}>
-        <CustomImage source={images.camera} height={wp(5)} width={wp(5)} />
+        <CustomImage source={images.camera} 
+        height={getResponsiveValue(wp(5),wp(5),wp(5),wp(2.5))}
+         width={getResponsiveValue(wp(5),wp(5),wp(5),wp(2.5))} />
       </TouchableOpacity>
     </View>
   );

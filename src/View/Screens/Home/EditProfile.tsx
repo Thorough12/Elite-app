@@ -38,6 +38,7 @@ import {
   parseDateString,
   validateDateOfBirth,
 } from '../../../Utils/utilsMethods';
+import { getResponsiveValue } from '../../../Controller/Styles/useResponsive';
 import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
 import {useMutation} from '@tanstack/react-query';
 import {END_POINTS} from '../../../Utils/constants';
@@ -267,11 +268,11 @@ const EditProfile = () => {
         <CustomText
           text={translate(lngKey.DOB)}
           fontFamily={FontsVariant.FigtreeSemiBold}
-          fontSize={textSize.small_4x}
+          fontSize={getResponsiveValue(textSize.small_4x,textSize.small_3x,textSize.small_3xl,textSize.small_1x)}
           color={Colors.secondary_003}
         />
         <BlankSpace height={hp(1)} />
-        <View style={{flexDirection: 'row'}}>
+        <View style={{flexDirection:'row',width:wp(29.5)}}>
           <InputField
             ref={dayRef}
             maxLength={2}
@@ -425,9 +426,9 @@ const EditProfile = () => {
     return (
       <View style={{paddingHorizontal: wp(5)}}>
         <Button
-          titleSize={getSize(SizeType.small_5x)}
-          height={hp(6.9)}
-          width={wp(90)}
+          titleSize={getResponsiveValue(getSize(SizeType.small_5x),getSize(SizeType.small_5x),getSize(SizeType.small_5x),getSize(SizeType.medium_3x))}
+          height={getResponsiveValue(hp(6.9),hp(6.9),hp(6.9),hp(8))}
+          width={getResponsiveValue(wp(90),wp(90),wp(90),wp(90))}
           title={translate(lngKey.Save)}
           onPress={() => handleSubmit()}
           variant={ButtonVariant.defaultBackground}

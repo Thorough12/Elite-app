@@ -12,7 +12,7 @@ import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import { getResponsiveValue, useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
 import {SizeType, useSize} from '../../../Utils/useSize';
 import Background from '../../Components/Background';
@@ -159,16 +159,16 @@ const ProfileDetails = () => {
 
   const renderProfileBodySection = () => {
     return (
-      <View style={{paddingTop: hp(10), width: '100%'}}>
-        <View style={{position: 'absolute', alignSelf: 'center', zIndex: 90}}>
+      <View style={{paddingTop: hp(10), width: '100%',}}>
+        <View style={{position: 'absolute', alignSelf: 'center', zIndex: 90,}}>
           <CustomImage
             source={
               userDetails?.profile_picture_url != ''
                 ? {uri: userDetails?.profile_picture_url}
                 : images.emptyProfile
             }
-            height={wp(32)}
-            width={wp(32)}
+            height={getResponsiveValue(wp(32),wp(32),wp(32),wp(15))}
+            width={getResponsiveValue(wp(32),wp(32),wp(32),wp(15))}
             style={styles.img}
           />
           {/* <TouchableOpacity
@@ -185,15 +185,15 @@ const ProfileDetails = () => {
           colors={['#8855D8', '#B78AFE']}
           style={{
             borderRadius: wp(5),
-            width: '90%',
+            width: getResponsiveValue( '90%', '90%', '90%', '85%'),
             alignSelf: 'center',
-            padding: wp(10),
-            paddingTop: hp(10),
+            padding: getResponsiveValue(wp(10),wp(10),wp(10),wp(5)),
+            paddingTop: getResponsiveValue(hp(10),hp(10),hp(12),hp(15)),
           }}>
           <CustomText
             text={userDetails.full_name || lngKey.NoDataFound}
             fontFamily={FontsVariant.FigtreeBold}
-            fontSize={textSize.medium_3x}
+            fontSize={getResponsiveValue(textSize.medium_3x,textSize.medium_3x,textSize.small_4x,textSize.small_4x)}
             color={Colors.secondary_001}
             style={{
               textAlign: 'center',
@@ -212,21 +212,20 @@ const ProfileDetails = () => {
             />
             <View
               style={{
-                width: wp(20),
+                width: getResponsiveValue(wp(20),wp(20),wp(20),wp(15)),
                 backgroundColor: '#8157C3',
-                height: wp(10),
+                height: getResponsiveValue(wp(10),wp(10),wp(10),wp(6)),
                 alignItems: 'center',
                 justifyContent: 'center',
-
                 alignSelf: 'center',
-                borderRadius: wp(3),
-                borderWidth: wp(0.8),
+                borderRadius: getResponsiveValue(wp(3),wp(3),wp(3),wp(2)),
+                borderWidth: getResponsiveValue(wp(0.8),wp(0.8),wp(0.8),wp(0.6)),
                 borderColor: '#BB92FBE5',
               }}>
               <CustomText
                 text={userDetails?.unique_code?.toString() || lngKey.NoDataFound}
                 fontFamily={FontsVariant.FigtreeSemiBold}
-                fontSize={textSize.small_3x}
+                fontSize={getResponsiveValue(textSize.small_3x,textSize.small_3x,textSize.small_3x,textSize.small_1xl)}
                 color={Colors.secondary_001}
               />
             </View>
@@ -239,7 +238,7 @@ const ProfileDetails = () => {
               borderColor: Colors.secondary_020,
               borderWidth: wp(0.3),
               backgroundColor: Colors.secondary_019,
-              height: wp(12),
+              height: getResponsiveValue(wp(12),wp(12),wp(12),wp(8)),
               // width: wp(60),
               borderRadius: wp(8),
               alignSelf: 'center',
@@ -249,10 +248,10 @@ const ProfileDetails = () => {
             }}>
             <View
               style={{
-                borderRadius: wp(50),
+                borderRadius: getResponsiveValue(wp(50),wp(50),wp(50),wp(50)),
                 backgroundColor: Colors.secondary_021,
-                height: wp(10),
-                width: wp(10),
+                height: getResponsiveValue(wp(10),wp(10),wp(10),wp(6)),
+                width: getResponsiveValue(wp(10),wp(10),wp(10),wp(6)),
                 alignItems: 'center',
                 justifyContent: 'center',
                 // top: hp(0.3),
@@ -261,15 +260,15 @@ const ProfileDetails = () => {
               <CustomImage
                 source={images.email}
                 resizeMode="contain"
-                height={wp(5)}
-                width={wp(5)}
+                height={getResponsiveValue(wp(5),wp(5),wp(5),wp(3.5))}
+                width={getResponsiveValue(wp(5),wp(5),wp(5),wp(3.5))}
               />
             </View>
             <BlankSpace width={wp(2)} />
             <CustomText
               text={userDetails.email || lngKey.NoDataFound}
               fontFamily={FontsVariant.FigtreeSemiBold}
-              fontSize={textSize.small_4x}
+              fontSize={getResponsiveValue(textSize.small_4x,textSize.small_4x,textSize.small_4x,textSize.small_2xl)}
               color={Colors.secondary_001}
             />
             <BlankSpace width={wp(2)} />
@@ -283,7 +282,7 @@ const ProfileDetails = () => {
       <View
         style={{
           backgroundColor: Colors.secondary_060,
-          width: wp(90),
+          width: getResponsiveValue(wp(90),wp(90),wp(90),wp(85)),
           borderRadius: wp(5),
           borderWidth: wp(0.3),
           borderColor: Colors.secondary_022,
@@ -339,8 +338,10 @@ const ProfileDetails = () => {
       <>
         <View
           style={{
+            // backgroundColor:'red',
             backgroundColor: Colors.secondary_060,
-            width: wp(90),
+            width: getResponsiveValue(wp(90),wp(90),wp(90),wp(85)),
+            // height: getResponsiveValue(wp(50),wp(50),wp(50),wp(50)),
             // height: wp(230),
             borderRadius: wp(5),
             borderWidth: wp(0.3),
@@ -351,7 +352,7 @@ const ProfileDetails = () => {
             <CustomText
               text={translate(lngKey.PersonalInformation)}
               fontFamily={FontsVariant.FigtreeSemiBold}
-              fontSize={textSize.small_3x}
+              fontSize={getResponsiveValue(textSize.small_3x,textSize.small_3x,textSize.small_3x,textSize.small_1x)}
               color={Colors.secondary_003}
             />
           </View>
@@ -443,9 +444,9 @@ const ProfileDetails = () => {
         <View
           style={{position: 'absolute', bottom: hp(1), alignSelf: 'center'}}>
           <Button
-            titleSize={getSize(SizeType.small_4x)}
-            height={hp(6.9)}
-            width={wp(90)}
+            titleSize={getResponsiveValue(getSize(SizeType.small_4x),getSize(SizeType.small_4x),getSize(SizeType.small_4x),getSize(SizeType.small_5xl))}
+            height={getResponsiveValue(hp(6.9),hp(6.9),hp(6.9),hp(8))}
+            width={getResponsiveValue(wp(90),wp(90),wp(90),wp(85))}
             title={translate(lngKey.DeleteAccount)}
             onPress={() => setShowProfileDelete(true)}
             variant={ButtonVariant.defaultBackground}
