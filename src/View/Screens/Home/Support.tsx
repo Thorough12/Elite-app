@@ -1,35 +1,35 @@
 /* eslint-disable react-native/no-inline-styles */
-import {FlatList, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import React, {useState} from 'react';
+import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useState } from 'react';
 import Background from '../../Components/Background';
-import {getOrientationValue, getResponsiveValue, useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {useSize} from '../../../Utils/useSize';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { useSize } from '../../../Utils/useSize';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
 import CommonHeader from '../../Components/CommonHeader';
-import {CustomText} from '../../Components/CustomText';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {SupportData} from '../../Components/Const';
-import {CustomImage} from '../../Components/CustomImage';
-import {images} from '../../../Utils/ImagePath';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {lngKey} from '../../../i18n/lngKey';
+import { CustomText } from '../../Components/CustomText';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { SupportData } from '../../Components/Const';
+import { CustomImage } from '../../Components/CustomImage';
+import { images } from '../../../Utils/ImagePath';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
 import { useDimensions } from '../../../Hooks/responsive';
 import { ScrollView } from 'react-native-gesture-handler';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Support>;
-const Support = ({navigation}: Props): JSX.Element => {
-  const {wp, hp} = useResponsive();
+const Support = ({ navigation }: Props): JSX.Element => {
+  const { wp, hp } = useResponsive();
   const { scaleSize, scaleVerticalSize, scaleFont, scaleWidth } = useDimensions();
   const Colors = useColor();
-  const {translate} = useTranslate();
-  const {getSize} = useSize();
+  const { translate } = useTranslate();
+  const { getSize } = useSize();
   const styles = StyleSheet.create({});
 
   const renderHeader = () => {
@@ -37,11 +37,11 @@ const Support = ({navigation}: Props): JSX.Element => {
   };
   const renderTitle = () => {
     return (
-      <View style={{paddingHorizontal: wp(5)}}>
+      <View style={{ paddingHorizontal: wp(5) }}>
         <CustomText
           text={translate(lngKey.Helpwithqueries)}
           fontFamily={FontsVariant.FigtreeSemiBold}
-          fontSize={textSize.small_4x}
+          fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_2xl)}
           color={Colors.secondary_003}
         />
       </View>
@@ -221,7 +221,8 @@ const Support = ({navigation}: Props): JSX.Element => {
       scaleSize(20),  // phone portrait
       scaleSize(18),  // phone landscape
       scaleSize(24),  // tablet portrait
-      scaleSize(22)   // tablet landscape
+      // scaleSize(22)   // tablet landscape
+      scaleSize(12)   // tablet landscape
     );
 
     const containerBorderWidth = getOrientationValue(
@@ -236,7 +237,8 @@ const Support = ({navigation}: Props): JSX.Element => {
       scaleSize(20),  // phone portrait
       scaleSize(24),  // phone landscape
       scaleSize(28),  // tablet portrait
-      scaleSize(32)   // tablet landscape
+      // scaleSize(32)   // tablet landscape
+      scaleSize(20)   // tablet landscape
     );
 
     const itemMarginTop = getOrientationValue(
@@ -248,7 +250,8 @@ const Support = ({navigation}: Props): JSX.Element => {
       scaleSize(32),  // phone portrait
       scaleSize(36),  // phone landscape
       scaleSize(40),  // tablet portrait
-      scaleSize(44)   // tablet landscape
+      // scaleSize(44)   // tablet landscape
+      scaleSize(20)
     );
 
     const iconSpacing = getResponsiveValue(
@@ -270,7 +273,8 @@ const Support = ({navigation}: Props): JSX.Element => {
       scaleSize(40),  // phone portrait
       scaleSize(25),  // phone landscape
       scaleSize(40),  // tablet portrait
-      scaleSize(25)   // tablet landscape
+      scaleSize(18)   // tablet landscape
+      // scaleSize(25)   // tablet landscape
     );
 
     const buttonBorderRadius = getResponsiveValue(
@@ -405,7 +409,7 @@ const Support = ({navigation}: Props): JSX.Element => {
 
   return (
     <Background isFullWidthEnabled={true}>
-      <ScrollView style={{flex : 1}} contentContainerStyle={{paddingBottom : getOrientationValue(hp(8),wp(8))}}>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: getOrientationValue(hp(8), wp(8)) }}>
         {renderHeader()}
         <BlankSpace height={hp(4)} />
         {renderTitle()}

@@ -27,10 +27,11 @@ import { useHelpSupport } from '../../../Utils/apiCommonMethods';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
 import { useDimensions } from '../../../Hooks/responsive';
+import { get } from 'lodash';
 
 const Help = () => {
   const { wp, hp } = useResponsive();
-  const { scaleSize, scaleVerticalSize , scaleWidth , scaleHeight} = useDimensions();
+  const { scaleSize, scaleVerticalSize, scaleWidth, scaleHeight } = useDimensions();
   const Colors = useColor();
   const { translate } = useTranslate();
   const { getSize } = useSize();
@@ -106,7 +107,7 @@ const Help = () => {
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-          contentContainerStyle={{paddingBottom : hp(2)}}
+          contentContainerStyle={{ paddingBottom: hp(2) }}
           style={{
             flex: 1,
             paddingHorizontal: scaleSize(25),
@@ -117,8 +118,8 @@ const Help = () => {
               padding: getOrientationValue(wp(2), hp(2)),
             }}
             contentContainerStyle={{
-              gap : getOrientationValue(hp(2),wp(2)),
-              paddingBottom : getOrientationValue(hp(8),wp(8))
+              gap: getOrientationValue(hp(2), wp(2)),
+              paddingBottom: getOrientationValue(hp(8), wp(8))
             }}
             showsVerticalScrollIndicator={false}>
             <CustomText
@@ -128,10 +129,17 @@ const Help = () => {
               color={Colors.secondary_004}
               style={{ textAlign: 'center' }}
             />
-            <View style={{ flex: 1, flexDirection: 'column' , gap : getOrientationValue(wp(2),hp(2))}}>
+            <View style={{
+              flex: 1,
+              flexDirection: 'column',
+              gap: getOrientationValue(wp(2), hp(4))
+            }}>
               <View>
                 <InputField
                   width={wp(88)}
+                  style={{
+                    paddingVertical: getResponsiveValue(wp(0), wp(1), wp(1), wp(1)),
+                  }}
                   inputTextFont={FontsVariant.FigtreeRegular}
                   inputTextSize={textSize.small_2xl}
                   variant={InputVariant.SECONDARY}
@@ -141,6 +149,7 @@ const Help = () => {
                   label='Title:'
                   multiline={true}
                   leftIcon={true}
+                  borderRadius={getResponsiveValue(wp(2.5), wp(2.5), wp(2.5), wp(2.2))}
                   value={showHelp.title} // Add value prop
                   onChangeText={txt =>
                     setShowHelp(
@@ -169,7 +178,10 @@ const Help = () => {
                   keyboardType="default"
                   multiline={true}
                   textAlignVertical="top"
-                  style={{ paddingVertical: wp(4) }}
+                  style={{
+                    paddingVertical: wp(4),
+                    paddingHorizontal: wp(0)
+                  }}
                   borderRadius={wp(2.5)}
                   value={showHelp.help} // Add value prop
                   onChangeText={txt =>
@@ -189,9 +201,9 @@ const Help = () => {
                 />}
               </View>
             </View>
-            <View style={{ flex : 1 ,flexDirection : 'column', justifyContent : 'center', alignItems : 'center' , gap : getOrientationValue(wp(3.5),hp(3.5))}}>
+            <View style={{ flex: 1, flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: getOrientationValue(wp(3.5), hp(3.5)) }}>
               <Button
-                titleSize={SizeType.small_5x}
+                titleSize={getResponsiveValue(SizeType.small_5x, SizeType.small_5x, SizeType.medium_3x, SizeType.medium_5x)}
                 height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
                 width={getOrientationValue('100%', '100%')}
                 title={translate(lngKey.Submit)}
@@ -200,11 +212,11 @@ const Help = () => {
                 isButtonLoading={isSubmittingSupport}
                 loaderColor={Colors.secondary_001}
               />
-              <View style={{flexDirection : 'column', gap : getOrientationValue(wp(2),hp(2))}}>
+              <View style={{ flexDirection: 'column', gap: getOrientationValue(wp(2), hp(2)) }}>
                 <CustomText
                   text={translate(lngKey.Youcancontactusonhisnumber)}
                   fontFamily={FontsVariant.FigtreeRegular}
-                  fontSize={textSize.small_2xl}
+                  fontSize={getResponsiveValue(textSize.small_2xl, textSize.small_2xl, textSize.small_2xl, textSize.small_1x)}
                   color={Colors.secondary_003}
                 />
                 <CustomText

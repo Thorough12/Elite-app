@@ -177,6 +177,7 @@ export const en = {
     Starttimemustbe: 'Start time must be before end time for',
     Yourrequesthasbeensent: 'Your request has been sent successfully',
     Clickbellowfornemergencybooking: 'Click bellow for\nemergency booking',
+    Clickbellowfornemergencybookingland: 'Click bellow for emergency booking',
     EmergencyBook: 'Emergency Book',
     StartDate: 'Start Date',
     EndDate: 'End Date',
@@ -191,7 +192,7 @@ export const en = {
     SendRequest: 'Send Request',
     StartTime: 'Start Time',
     Ifyouareexperiencinganyissues:
-      'If you are experiencing any issues,please let us know. We will try to solve them as soon as possible.',
+      'If you are experiencing any issues, please let us know. We will try to solve them as soon as possible.',
     Enteryourtitlehere: 'Enter your title here',
     Explaintheproblem: 'Explain the problem',
     Typeyourqueryhere: 'Type your query here',

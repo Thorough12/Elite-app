@@ -11,7 +11,7 @@ import {
   Image,
 } from 'react-native';
 import React, { useState } from 'react';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
@@ -257,28 +257,37 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
     return (
       <LinearGradientWrapper
         colors={['#8855D8', '#B78AFE']}
-        style={{ alignSelf: 'center', borderRadius: wp(5) }}>
-        <View style={{ paddingVertical: wp(10), width: wp(90) }}>
-          <View style={{ top: hp(16) }}>
+        style={{
+          alignSelf: 'center',
+          borderRadius: wp(5)
+        }}>
+        <View style={{
+          paddingVertical: wp(10),
+          width: getResponsiveValue(wp(90), wp(90), wp(90), wp(80)),
+        }}>
+          <View style={{
+            top: hp(16),
+          }}>
             <View
               style={{
                 borderRadius: wp(50),
-                height: wp(30),
-                width: wp(30),
-                borderWidth: wp(0.7),
+                height: getResponsiveValue(wp(30), wp(30), wp(30), wp(20)),
+                width: getResponsiveValue(wp(30), wp(30), wp(30), wp(20)),
+                borderWidth: getResponsiveValue(wp(0.7), wp(0.7), wp(0.7), wp(0.5)),
                 borderColor: '#FFFFFF17',
                 bottom: hp(18),
                 alignSelf: 'center',
                 alignItems: 'center',
                 justifyContent: 'center',
+                // backgroundColor: 'red'
               }}>
               <View style={{ alignSelf: 'center' }}>
                 <View
                   style={{
                     backgroundColor: Colors.secondary_001,
                     borderRadius: wp(50),
-                    height: wp(18),
-                    width: wp(18),
+                    height: getResponsiveValue(wp(18), wp(18), wp(18), wp(12)),
+                    width: getResponsiveValue(wp(18), wp(18), wp(18), wp(12)),
                     alignItems: 'center',
                     justifyContent: 'center',
                     shadowColor: Colors.secondary_016,
@@ -289,8 +298,8 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                   }}>
                   <CustomImage
                     source={images.siren}
-                    height={wp(8)}
-                    width={wp(8)}
+                    height={getResponsiveValue(wp(8), wp(8), wp(8), wp(5.5))}
+                    width={getResponsiveValue(wp(8), wp(8), wp(8), wp(5.5))}
                     resizeMode="contain"
                   />
                 </View>
@@ -299,17 +308,17 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
             <BlankSpace height={hp(3)} />
             <View style={{ alignSelf: 'center', bottom: hp(18) }}>
               <CustomText
-                text={translate(lngKey.Clickbellowfornemergencybooking)}
+                text={getOrientationValue(translate(lngKey.Clickbellowfornemergencybooking), translate(lngKey.Clickbellowfornemergencybookingland), translate(lngKey.Clickbellowfornemergencybookingland), translate(lngKey.Clickbellowfornemergencybookingland))}
                 fontFamily={FontsVariant.FigtreeSemiBold}
-                fontSize={textSize.medium_3x}
+                fontSize={getResponsiveValue(textSize.medium_3x, textSize.medium_3x, textSize.medium_3x, textSize.small_3x)}
                 color={Colors.secondary_001}
                 style={{ textAlign: 'center' }}
               />
               <View style={{ top: hp(3) }}>
                 <Button
-                  titleSize={getSize(SizeType.small_5x)}
-                  height={hp(6.9)}
-                  width={wp(85)}
+                  titleSize={getResponsiveValue(getSize(SizeType.small_5x), getSize(SizeType.small_5x), getSize(SizeType.small_3xl), getSize(SizeType.medium_3x))}
+                  height={getResponsiveValue(hp(6.9), wp(6.9), wp(7.8), wp(7))}
+                  width={getResponsiveValue(wp(85), wp(85), wp(85), wp(65))}
                   isButtonDisabled={false}
                   title={translate(lngKey.EmergencyBook)}
                   onPress={() => {
@@ -333,73 +342,75 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
   const renderGoEmergencyList = () => {
     return (
       <LinearGradientWrapper
-      colors={['#8855D8', '#B78AFE']}
-      style={{
-        width: wp(90),
-        height: hp(10),
-        alignSelf: 'center',
-        justifyContent: 'center',
-        borderRadius: wp(5),
-      }}>
-      <TouchableOpacity
-        activeOpacity={0.8}
-        onPress={() => navigation.navigate(Screens.MyEmergencyList)}
+        colors={['#8855D8', '#B78AFE']}
         style={{
-          width: wp(90),
-          height: wp(20),
+          width: getResponsiveValue(wp(90), wp(90), wp(90), wp(80)),
+          height: getResponsiveValue(hp(10), wp(10), wp(15), wp(10)),
           alignSelf: 'center',
-          borderRadius: wp(5),
+          justifyContent: 'center',
+          borderRadius: getResponsiveValue(wp(5), wp(5), wp(5), wp(3)),
+
         }}>
-        <View
+        <TouchableOpacity
+          activeOpacity={0.8}
+          onPress={() => navigation.navigate(Screens.MyEmergencyList)}
           style={{
-            flexDirection: 'row',
-            marginTop: hp(2),
-            alignItems: 'center',
-            paddingHorizontal: wp(4),
+            width: getResponsiveValue(wp(90), wp(90), wp(90), wp(80)),
+            height: getResponsiveValue(wp(20), wp(20), wp(20), wp(9)),
+            alignSelf: 'center',
+            paddingVertical: hp(1),
+            borderRadius: wp(5),
+            // backgroundColor: 'red'
           }}>
-          <Image
-            source={images.inactiveEmergency}
-            resizeMode="cover"
-            tintColor={'white'}
-            style={{
-              height:wp(10),
-              width:wp(10)
-            }}
-          />
-          <BlankSpace width={wp(3)} />
-          <CustomText
-            text={translate(lngKey.MyEmergencyList)}
-            ellipsizeMode="tail"
-            numberOfLines={1}
-            fontFamily={FontsVariant.FigtreeSemiBold}
-            fontSize={textSize.medium_1x}
-            color={Colors.secondary_001}
-            style={{maxWidth: '100%'}}
-          />
           <View
             style={{
-              backgroundColor: Colors.secondary_007,
-              borderRadius: wp(50),
-              height: wp(10),
-              width: wp(10),
+              flexDirection: 'row',
+              marginTop: getResponsiveValue(hp(2), hp(2), hp(2.8), hp(2)),
               alignItems: 'center',
-              justifyContent: 'center',
-              position: 'absolute',
-              right: wp(4),
+              paddingHorizontal: wp(4),
             }}>
-            <CustomImage
-              source={images.rightarrow}
-              resizeMode="contain"
-              height={wp(4.5)}
-              width={wp(4.5)}
+            <Image
+              source={images.inactiveEmergency}
+              resizeMode="cover"
+              tintColor={'white'}
+              style={{
+                height: getResponsiveValue(wp(10), wp(10), wp(8), wp(5)),
+                width: getResponsiveValue(wp(10), wp(10), wp(8), wp(5)),
+              }}
             />
+            <BlankSpace width={wp(3)} />
+            <CustomText
+              text={translate(lngKey.MyEmergencyList)}
+              ellipsizeMode="tail"
+              numberOfLines={1}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={getResponsiveValue(textSize.medium_1x, textSize.medium_1x, textSize.medium_1x, textSize.small_3x)}
+              color={Colors.secondary_001}
+              style={{ maxWidth: '100%' }}
+            />
+            <View
+              style={{
+                backgroundColor: Colors.secondary_007,
+                borderRadius: wp(50),
+                height: getResponsiveValue(wp(10), wp(10), wp(8), wp(6)),
+                width: getResponsiveValue(wp(10), wp(10), wp(8), wp(6)),
+                alignItems: 'center',
+                justifyContent: 'center',
+                position: 'absolute',
+                right: wp(4),
+              }}>
+              <CustomImage
+                source={images.rightarrow}
+                resizeMode="contain"
+                height={getResponsiveValue(wp(4.5), wp(4.5), wp(4.5), wp(3.5))}
+                width={getResponsiveValue(wp(4.5), wp(4.5), wp(4.5), wp(3.5))}
+              />
+            </View>
           </View>
-        </View>
-      </TouchableOpacity>
-    </LinearGradientWrapper>
+        </TouchableOpacity>
+      </LinearGradientWrapper>
     );
   };
-
 
   // Modal UI
   const renderModal = () => {
@@ -739,14 +750,21 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
   };
 
   return (
-    <Background isFullWidthEnabled={true}>
-      {renderHeader()}
-      <BlankSpace height={hp(8)} />
-      {renderBody()}
-      <BlankSpace height={hp(2)} />
-      {renderGoEmergencyList()}
-      {renderModal()}
-    </Background>
+    <ScrollView
+      style={{ flex: 1, backgroundColor: Colors.secondary_001 }}
+      contentContainerStyle={{ flexGrow: 1 }}
+      showsVerticalScrollIndicator={false}
+    >
+      <Background isFullWidthEnabled={true}>
+        {renderHeader()}
+        <BlankSpace height={hp(8)} />
+        {renderBody()}
+        <BlankSpace height={hp(2)} />
+        {renderGoEmergencyList()}
+        <BlankSpace height={hp(2)} />
+        {renderModal()}
+      </Background>
+    </ScrollView>
   );
 };
 
