@@ -7,55 +7,55 @@ import {
   View,
 } from 'react-native';
 import React from 'react';
-import {getOrientationValue, getResponsiveValue, useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
 import Background from '../../Components/Background';
 import CommonHeader from '../../Components/CommonHeader';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {InputField, InputVariant} from '../../Components/InputField';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {images} from '../../../Utils/ImagePath';
-import {Button, ButtonVariant} from '../../Components/Button';
-import {useFormik} from 'formik';
-import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { InputField, InputVariant } from '../../Components/InputField';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { images } from '../../../Utils/ImagePath';
+import { Button, ButtonVariant } from '../../Components/Button';
+import { useFormik } from 'formik';
+import { initialFormValues, Schemas } from '../../../Adapter/Yup/Schemas';
 import {
   ChangePasswordResponse,
   ChangePasswordTypes,
 } from '../../../Types/AuthTypes';
-import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
-import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
-import {useMutation} from '@tanstack/react-query';
-import {END_POINTS} from '../../../Utils/constants';
-import {apiServices} from '../../../Adapter/Axios/axiosService';
-import {colorLog} from '../../../Utils/colorLog';
-import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
-import {ErrorMethods} from '../../../Utils/ErrorHandler';
-import {setSessionId} from '../../../Model/Auth/authSlice';
-import {CustomText} from '../../Components/CustomText';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {lngKey} from '../../../i18n/lngKey';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import { useMutation } from '@tanstack/react-query';
+import { END_POINTS } from '../../../Utils/constants';
+import { apiServices } from '../../../Adapter/Axios/axiosService';
+import { colorLog } from '../../../Utils/colorLog';
+import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
+import { ErrorMethods } from '../../../Utils/ErrorHandler';
+import { setSessionId } from '../../../Model/Auth/authSlice';
+import { CustomText } from '../../Components/CustomText';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
 import { useDimensions } from '../../../Hooks/responsive';
 import { errorTypes } from '../../../Types/types';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.ChangePassword>;
-const ChangePassword = ({navigation}: Props): JSX.Element => {
-  const {wp, hp} = useResponsive();
-  const { scaleHeight ,scaleWidth } = useDimensions();
+const ChangePassword = ({ navigation }: Props): JSX.Element => {
+  const { wp, hp } = useResponsive();
+  const { scaleHeight, scaleWidth } = useDimensions();
   const Colors = useColor();
-  const {translate} = useTranslate();
+  const { translate } = useTranslate();
   const sessionId = useAppSelector(state => state.AuthSlice.SESSION_ID);
   const dispatch = useAppDispatch();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   const styles = StyleSheet.create({});
 
-  const {values, handleSubmit, handleBlur, errors, touched, handleChange} =
+  const { values, handleSubmit, handleBlur, errors, touched, handleChange } =
     useFormik({
       initialValues: initialFormValues.changePasswordInitialValues,
       validationSchema: Schemas.changePasswordSchema,
@@ -73,7 +73,7 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
 
   // -----------API CALL FOR CHANGE PASSWORD------------
 
-  const {mutate, isPending} = useMutation<
+  const { mutate, isPending } = useMutation<
     ChangePasswordResponse,
     errorTypes,
     ChangePasswordTypes
@@ -102,7 +102,7 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
   const renderInputFields = () => {
     return (
       <>
-        <View style={{paddingHorizontal: getOrientationValue(wp(5),hp(5))}}>
+        <View style={{ paddingHorizontal: getOrientationValue(wp(5), hp(5)) }}>
           <InputField
             inputTextFont={FontsVariant.FigtreeRegular}
             inputTextSize={textSize.small_2xl}
@@ -168,11 +168,11 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
   const renderButton = () => {
     return (
       <>
-        <View style={{ paddingHorizontal : getOrientationValue(wp(5),hp(5))}}>
+        <View style={{ paddingHorizontal: getOrientationValue(wp(5), hp(5)) }}>
           <Button
             isButtonDisabled={isPending}
             isButtonLoading={isPending}
-            titleSize={SizeType.small_5x}
+            titleSize={getResponsiveValue(SizeType.small_5x, SizeType.small_5x, SizeType.medium_4x, SizeType.medium_5x)}
             height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
             // width={scaleWidth(90)}
             title={translate(lngKey.Save)}
@@ -189,13 +189,13 @@ const ChangePassword = ({navigation}: Props): JSX.Element => {
       {renderHeader()}
       <BlankSpace height={hp(2)} />
       <KeyboardAvoidingView
-        style={{flex: 1}}
+        style={{ flex: 1 }}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 60 : 0}>
         <ScrollView
-          style={{flex: 1}}
+          style={{ flex: 1 }}
           keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{paddingBottom: hp(3)}}
+          contentContainerStyle={{ paddingBottom: hp(3) }}
           showsVerticalScrollIndicator={false}>
           {renderInputFields()}
           <BlankSpace height={hp(4)} />
