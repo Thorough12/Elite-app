@@ -524,7 +524,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
         <Button
           isButtonDisabled={isPending}
           isButtonLoading={isPending}
-          titleSize={isPortrait?SizeType.small_5x:SizeType.medium_4x}
+          titleSize={isPortrait?SizeType.small_5x:SizeType.large_2x}
           height={getResponsiveValue(scaleHeight(6.5),scaleWidth(6.5),scaleHeight(6.5),scaleWidth(6.5))}
           width={scaleWidth(90)}
           title={translate(lngKey.signUp)}
