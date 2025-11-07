@@ -326,13 +326,13 @@ const Settings = ({ navigation }: Props): JSX.Element => {
         <Slider
           value={radious}
           style={{
-            height: getResponsiveValue(hp(2), hp(2), hp(2), hp(4)),
-            width: '100%'
+            width: '100%',
+            transform: [{ scaleY: 2 }]
           }}
           minimumValue={1}
           maximumValue={15}
           minimumTrackTintColor={Colors.default_001}
-          maximumTrackTintColor="gray"
+          maximumTrackTintColor={Colors.default_001}
           thumbTintColor="white"
           onValueChange={(targetedAudience: any) =>
             handleSliderChange(targetedAudience)
@@ -348,7 +348,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
           <Text
             style={{
               color: Colors.secondary_002,
-              fontSize: textSize.small_4x,
+              fontSize: getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.medium_4x, textSize.medium_5x),
               fontFamily: FontsVariant.FigtreeRegular,
             }}>
             1
@@ -356,7 +356,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
           <Text
             style={{
               color: Colors.secondary_002,
-              fontSize: textSize.small_4x,
+              fontSize: getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.medium_4x, textSize.medium_5x),
               fontFamily: FontsVariant.FigtreeRegular,
             }}>
             {radious}
@@ -364,7 +364,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
           <Text
             style={{
               color: Colors.secondary_002,
-              fontSize: textSize.small_4x,
+              fontSize: getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.medium_4x, textSize.medium_5x),
               fontFamily: FontsVariant.FigtreeRegular,
             }}>
             15
@@ -386,6 +386,16 @@ const Settings = ({ navigation }: Props): JSX.Element => {
     return (
       <View style={{ alignSelf: 'center', flex: 1 }}>
         <FlatList
+          ListHeaderComponent={<>
+            {renderProfileBar()}
+            {isCaregiver(userDetails?.role) && (
+              <>
+                <BlankSpace height={hp(1.5)} />
+                {renderEmergencyNotificationRadious()}
+              </>
+            )}
+            <BlankSpace height={hp(1.5)} />
+          </>}
           showsVerticalScrollIndicator={false}
           data={SettingsData}
           numColumns={getNumColumns()}
@@ -494,14 +504,14 @@ const Settings = ({ navigation }: Props): JSX.Element => {
     <Background isFullWidthEnabled={true}>
       {renderHeader()}
       <BlankSpace height={hp(2)} />
-      {renderProfileBar()}
+      {/* {renderProfileBar()}
       {isCaregiver(userDetails?.role) && (
         <>
           <BlankSpace height={hp(1.5)} />
           {renderEmergencyNotificationRadious()}
         </>
       )}
-      <BlankSpace height={hp(1.5)} />
+      <BlankSpace height={hp(1.5)} /> */}
       {renderTabs()}
 
       <RBSheetWrapper
