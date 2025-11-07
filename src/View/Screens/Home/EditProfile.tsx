@@ -423,6 +423,7 @@ const EditProfile = () => {
   };
 
   const renderButton = () => {
+    //added changes here
     return (
       <View style={{paddingHorizontal: wp(5)}}>
         <Button
