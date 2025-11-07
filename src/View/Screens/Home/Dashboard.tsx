@@ -54,6 +54,7 @@ import {
   changeNewNotificationStatus,
 } from '../../../Model/Notification/notificationSlice';
 import WelcomeComponent from '../../Components/WelcomeComponent';
+import { getResponsiveValue } from '../../../Controller/Styles/useResponsive';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Dashboard>;
 const Dashboard = ({navigation}: Props): JSX.Element => {
@@ -128,6 +129,10 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
     );
   };
 
+  console.log('====================================');
+  console.log(isAllListsEmpty());
+  console.log('====================================');
+
   useEffect(() => {
     fetchServices({page: 1, limit: 10, service: ''});
     fetchCaregiver({page: 1, limit: 10, name: '', service_id: ''});
@@ -164,7 +169,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
         />
 
         <BlankSpace height={hp(3)} />
-        <View>
+        <View >
           <FlatList
             data={schedule_caregiver}
             keyExtractor={(_, index) => index.toString()}
@@ -379,47 +384,48 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
           />
           {/* {careServiceList?.length > 8 &&  */}
           {/* if there is no service data available then hide the view all */}
-          {careServiceList && careServiceList.length > 0 && (
-            <TouchableOpacity
-              onPress={() => {
-                dispatch(
-                  setCarePlanDetails({
-                    id: '',
-                    care_plan_type: '',
-                    care_plan_duration: '',
-                    care_plan_frequency: '',
-                    care_plan_note: '',
-                    care_plan_status: '',
-                    is_monday: '',
-                    is_tuesday: '',
-                    is_wednesday: '',
-                    is_thursday: '',
-                    is_friday: '',
-                    is_saturday: '',
-                    is_sunday: '',
-                    service_id: '',
-                    service_name: '',
-                    service_logo: '',
-                    user: '',
-                  }),
-                );
-                navigation.navigate(Screens.CategoryListing);
-              }}
-              style={{flexDirection: 'row'}}>
-              <CustomText
-                text={translate(lngKey.Viewall)}
-                fontFamily={FontsVariant.FigtreeSemiBold}
-                fontSize={textSize.small_4x}
-                color={Colors.default_001}
-              />
-              <BlankSpace width={wp(0.5)} />
-              <CustomImage
-                source={images.sidearrow}
-                resizeMode="contain"
-                height={wp(5)}
-                width={wp(5)}
-              />
-            </TouchableOpacity>
+          {careServiceList && careServiceList.length > 1 && (
+            <></>
+            // <TouchableOpacity
+            //   onPress={() => {
+            //     dispatch(
+            //       setCarePlanDetails({
+            //         id: '',
+            //         care_plan_type: '',
+            //         care_plan_duration: '',
+            //         care_plan_frequency: '',
+            //         care_plan_note: '',
+            //         care_plan_status: '',
+            //         is_monday: '',
+            //         is_tuesday: '',
+            //         is_wednesday: '',
+            //         is_thursday: '',
+            //         is_friday: '',
+            //         is_saturday: '',
+            //         is_sunday: '',
+            //         service_id: '',
+            //         service_name: '',
+            //         service_logo: '',
+            //         user: '',
+            //       }),
+            //     );
+            //     navigation.navigate(Screens.CategoryListing);
+            //   }}
+            //   style={{flexDirection: 'row'}}>
+            //   <CustomText
+            //     text={translate(lngKey.Viewall)}
+            //     fontFamily={FontsVariant.FigtreeSemiBold}
+            //     fontSize={textSize.small_4x}
+            //     color={Colors.default_001}
+            //   />
+            //   <BlankSpace width={wp(0.5)} />
+            //   <CustomImage
+            //     source={images.sidearrow}
+            //     resizeMode="contain"
+            //     height={wp(5)}
+            //     width={wp(5)}
+            //   />
+            // </TouchableOpacity>
           )}
           {/* } */}
         </View>
@@ -438,8 +444,9 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
             fontSize={textSize.small_5x}
             color={Colors.secondary_006}
           />
-          {/* {caregiversList?.length > 3 &&  */}
-          <TouchableOpacity
+          {caregiversList?.length > 1 && (
+                      <TouchableOpacity
+                      
             onPress={() => {
               dispatch(
                 setCarePlanDetails({
@@ -479,9 +486,10 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
               width={wp(5)}
             />
           </TouchableOpacity>
-          {/* } */}
+          )
+ }
         </View>
-        <BlankSpace height={hp(3)} />
+        <BlankSpace height={getResponsiveValue(hp(3),hp(1),hp(3),hp(1))} />
 
         {caregiversList?.slice(0, 3)?.map((item: CaregiverProfile) => (
           <CaregiverCardForClient
@@ -505,7 +513,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
     <Defaultbackground>
       {/* <View style={{paddingHorizontal:wp(5)}}> */}
       {renderHeader()}
-      <BlankSpace height={hp(3.5)} />
+      <BlankSpace height={getResponsiveValue(hp(3.5),hp(3.5),hp(0.1),hp(2))} />
 
       {isLoading ? (
         <DashboardScreenSkeleton wp={wp} hp={hp} />
@@ -524,7 +532,7 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
           }>
           {schedule_caregiver?.length > 0 && renderCaregiver()}
           <BlankSpace height={hp(3)} />
-          {careServiceList.length > 0 && renderAllService()}
+          {careServiceList.length > 1 && renderAllService()}
           <BlankSpace height={hp(4)} />
           {renderCareGivers()}
           <BlankSpace height={hp(12)} />
@@ -536,11 +544,11 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
           onPress={() => navigation.navigate(Screens.Emergency)}
           style={{
             position: 'absolute',
-            bottom: wp(5),
+            bottom: getResponsiveValue(wp(5), wp(5), wp(5), wp(2)),
             backgroundColor: '#D62E2E',
             paddingVertical: hp(1.5),
-            paddingHorizontal: wp(5),
-            borderRadius: wp(10),
+            paddingHorizontal: getResponsiveValue(wp(5), wp(5), wp(5), wp(3)),
+            borderRadius: getResponsiveValue(wp(10), wp(10), wp(10), wp(5)),
             flexDirection: 'row',
             alignSelf: 'center',
             alignItems: 'center',
@@ -554,14 +562,14 @@ const Dashboard = ({navigation}: Props): JSX.Element => {
           <CustomImage
             source={images.whitealert}
             resizeMode="contain"
-            height={wp(7)}
-            width={wp(7)}
+            height={getResponsiveValue(wp(7), wp(7), wp(7), wp(4))}
+            width={getResponsiveValue(wp(7), wp(7), wp(7), wp(4))}
           />
           <BlankSpace width={wp(2)} />
           <CustomText
             text={translate(lngKey.Emergency)}
             fontFamily={FontsVariant.FigtreeSemiBold}
-            fontSize={textSize.small_5x}
+            fontSize={getResponsiveValue(textSize.small_5x, textSize.small_5x, textSize.small_5x, textSize.small_2x)}
             color={Colors.secondary_001}
           />
         </TouchableOpacity>
