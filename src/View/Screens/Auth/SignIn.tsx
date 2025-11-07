@@ -337,7 +337,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
   const renderTitle = () => {
     return (
       <View style={{
-        paddingHorizontal: scaleSize(20),
+        // paddingHorizontal: scaleSize(20),
         paddingVertical: scaleVerticalSize(20)
       }}>
         <BlankSpace height={scaleHeight(1)} />
@@ -906,9 +906,6 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
           backgroundColor={Colors.secondary_001}
           barStyle="dark-content"
         />
-        <BlankSpace height={hp(7)} />
-        {renderTitle()}
-        <BlankSpace height={hp(1)} />
         <KeyboardAvoidingView
           style={{ flex: 1 }}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -922,6 +919,9 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             }}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}>
+            <BlankSpace height={hp(7)} />
+            {renderTitle()}
+            <BlankSpace height={hp(1)} />
             <>
               {renderInputFields()}
               <BlankSpace height={hp(4)} />
