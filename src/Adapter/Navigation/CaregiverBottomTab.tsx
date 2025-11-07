@@ -8,36 +8,40 @@ import {
   StatusBar,
 } from 'react-native';
 import React from 'react';
-import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
-import {Screens} from './screenTypes';
-import {images} from '../../Utils/ImagePath';
-import {useColor} from '../../Model/Color/useColor';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { getResponsiveValue, useResponsive } from '../../Controller/Styles/useResponsive';
+import { Screens } from './screenTypes';
+import { images } from '../../Utils/ImagePath';
+import { useColor } from '../../Model/Color/useColor';
 
-import {FontsVariant} from '../../Utils/fontsVariant';
-import {HomeScreen} from '../../View/Screens/Caregiver /Home/HomeScreen';
+import { FontsVariant } from '../../Utils/fontsVariant';
+import { HomeScreen } from '../../View/Screens/Caregiver /Home/HomeScreen';
 import CaregiverEmergencyScreen from '../../View/Screens/Caregiver /Emergency/CaregiverEmergencyScreen';
 import Settings from '../../View/Screens/Home/Settings';
 import EvvDetailsScreen from '../../View/Screens/Caregiver /EVV/EvvDetailsScreen';
 import TrainingScreen from '../../View/Screens/Caregiver /Training/TrainingScreen';
-import {useTranslate} from '../../i18n/useTranslate';
+import { useTranslate } from '../../i18n/useTranslate';
 
 const Bottom = createBottomTabNavigator();
 
 // Custom TabBar component
-const CustomTabBar = ({state, descriptors, navigation}: any) => {
-  const {wp, hp} = useResponsive();
-  const {translate} = useTranslate();
+const CustomTabBar = ({ state, descriptors, navigation }: any) => {
+  const { wp, hp } = useResponsive();
+  const { translate } = useTranslate();
   const Colors = useColor();
   console.log(wp(5.3));
   return (
     <View
       style={[
         styles.tabBar,
-        {backgroundColor: Colors.secondary_001, height: hp(9)},
+        {
+          backgroundColor: Colors.secondary_001,
+          // backgroundColor: 'red',
+          height: getResponsiveValue(hp(9), wp(9), hp(7), hp(11)),
+        },
       ]}>
       {state.routes.map((route: any, index: number) => {
-        const {options} = descriptors[route.key];
+        const { options } = descriptors[route.key];
         const label = options.tabBarLabel || route.name;
         const isFocused = state.index === index;
 
@@ -81,9 +85,8 @@ const CustomTabBar = ({state, descriptors, navigation}: any) => {
             <Image
               source={source}
               style={{
-                width: wp(5.3),
-                height: wp(5.3),
-
+                width: getResponsiveValue(wp(5.3), hp(5.3), hp(3.3), wp(3.3)),
+                height: getResponsiveValue(wp(5.3), hp(5.3), hp(3.3), wp(3.3)),
                 resizeMode: 'contain',
                 alignSelf: 'center',
               }}
@@ -113,7 +116,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-around',
     alignItems: 'center',
     shadowColor: 'gray',
-    shadowOffset: {width: 0, height: 1},
+    shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.13,
     shadowRadius: 8,
     elevation: 10,
@@ -135,7 +138,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   label: {
-    fontSize: 11,
+    fontSize: getResponsiveValue(11, 11, 16, 16),
     fontWeight: '500',
     fontFamily: FontsVariant.FigtreeRegular,
     marginTop: 6,
