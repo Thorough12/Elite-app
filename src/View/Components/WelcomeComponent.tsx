@@ -27,7 +27,7 @@ const WelcomeComponent = () => {
             <View style={{
                 alignItems: 'center',
                 backgroundColor: '#FFFFFF05',
-                height: getResponsiveValue(hp(30), hp(30), hp(30), hp(50)),
+                height: getResponsiveValue(hp(30), hp(49), hp(30), hp(50)),
                 width: '100%',
                 borderWidth: 1,
                 borderBottomWidth: 3,
@@ -56,8 +56,8 @@ const WelcomeComponent = () => {
                         <CustomImage
                             source={images.thumbUp}
                             resizeMode="contain"
-                            height={getResponsiveValue(wp(6), wp(6), wp(5.5), wp(3.6))}
-                            width={getResponsiveValue(wp(6), wp(6), wp(5.5), wp(3.6))}
+                            height={getResponsiveValue(wp(6), wp(3.6), wp(5.5), wp(3.6))}
+                            width={getResponsiveValue(wp(6), wp(3.6), wp(5.5), wp(3.6))}
                             style={{ alignSelf: 'center' }}
                         />
                     </View>
@@ -65,7 +65,7 @@ const WelcomeComponent = () => {
                 <CustomText
                     text={translate(lngKey.WelcometoElite)}
                     fontFamily={FontsVariant.FigtreeSemiBold}
-                    fontSize={getResponsiveValue(textSize.medium_5x, textSize.medium_5x, textSize.medium_5x, textSize.medium_3x)}
+                    fontSize={getResponsiveValue(textSize.medium_5x, textSize.small_5x, textSize.medium_5x, textSize.medium_3x)}
                     color={Colors.secondary_003}
                     style={{ marginTop: hp(2), }}
                 />
@@ -73,7 +73,7 @@ const WelcomeComponent = () => {
                 <CustomText
                     text={translate(lngKey.Greattohaveyouhere)}
                     fontFamily={FontsVariant.FigtreeSemiBold}
-                    fontSize={getResponsiveValue(textSize.small_3xl, textSize.small_3xl, textSize.small_3xl, textSize.small_2xl)}
+                    fontSize={getResponsiveValue(textSize.small_3xl, textSize.small_1xl, textSize.small_3xl, textSize.small_2xl)}
                     color={Colors.secondary_003}
                     style={{ marginTop: hp(2) }}
                 />

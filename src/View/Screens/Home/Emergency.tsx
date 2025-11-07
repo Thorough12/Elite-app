@@ -316,9 +316,9 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               />
               <View style={{ top: hp(3) }}>
                 <Button
-                  titleSize={getResponsiveValue(getSize(SizeType.small_5x), getSize(SizeType.small_5x), getSize(SizeType.small_3xl), getSize(SizeType.medium_3x))}
+                  titleSize={getResponsiveValue(getSize(SizeType.small_5x), getSize(SizeType.large_2x), getSize(SizeType.small_3xl), getSize(SizeType.medium_3x))}
                   height={getResponsiveValue(hp(6.9), wp(6.9), wp(7.8), wp(7))}
-                  width={getResponsiveValue(wp(85), wp(85), wp(85), wp(65))}
+                  width={getResponsiveValue(wp(80), wp(85), wp(85), wp(65))}
                   isButtonDisabled={false}
                   title={translate(lngKey.EmergencyBook)}
                   onPress={() => {
@@ -345,10 +345,10 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
         colors={['#8855D8', '#B78AFE']}
         style={{
           width: getResponsiveValue(wp(90), wp(90), wp(90), wp(80)),
-          height: getResponsiveValue(hp(10), wp(10), wp(15), wp(10)),
+          height: getResponsiveValue(hp(10), wp(11), wp(15), wp(10)),
           alignSelf: 'center',
-          justifyContent: 'center',
-          borderRadius: getResponsiveValue(wp(5), wp(5), wp(5), wp(3)),
+          // justifyContent: 'center',
+          borderRadius: getResponsiveValue(wp(5), wp(4), wp(5), wp(3)),
 
         }}>
         <TouchableOpacity
@@ -360,12 +360,11 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
             alignSelf: 'center',
             paddingVertical: hp(1),
             borderRadius: wp(5),
-            // backgroundColor: 'red'
           }}>
           <View
             style={{
               flexDirection: 'row',
-              marginTop: getResponsiveValue(hp(2), hp(2), hp(2.8), hp(2)),
+              marginTop: getResponsiveValue(hp(1.2), hp(3.5), hp(1.2), hp(2)),
               alignItems: 'center',
               paddingHorizontal: wp(4),
             }}>
@@ -374,8 +373,8 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               resizeMode="cover"
               tintColor={'white'}
               style={{
-                height: getResponsiveValue(wp(10), wp(10), wp(8), wp(5)),
-                width: getResponsiveValue(wp(10), wp(10), wp(8), wp(5)),
+                height: getResponsiveValue(wp(10), wp(6), wp(8), wp(5)),
+                width: getResponsiveValue(wp(10), wp(6), wp(8), wp(5)),
               }}
             />
             <BlankSpace width={wp(3)} />
@@ -392,8 +391,8 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               style={{
                 backgroundColor: Colors.secondary_007,
                 borderRadius: wp(50),
-                height: getResponsiveValue(wp(10), wp(10), wp(8), wp(6)),
-                width: getResponsiveValue(wp(10), wp(10), wp(8), wp(6)),
+                height: getResponsiveValue(wp(10), wp(6), wp(8), wp(6)),
+                width: getResponsiveValue(wp(10), wp(6), wp(8), wp(6)),
                 alignItems: 'center',
                 justifyContent: 'center',
                 position: 'absolute',
@@ -402,8 +401,8 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               <CustomImage
                 source={images.rightarrow}
                 resizeMode="contain"
-                height={getResponsiveValue(wp(4.5), wp(4.5), wp(4.5), wp(3.5))}
-                width={getResponsiveValue(wp(4.5), wp(4.5), wp(4.5), wp(3.5))}
+                height={getResponsiveValue(wp(4.5), wp(3), wp(4.5), wp(3.5))}
+                width={getResponsiveValue(wp(4.5), wp(3), wp(4.5), wp(3.5))}
               />
             </View>
           </View>

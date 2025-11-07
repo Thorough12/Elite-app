@@ -87,15 +87,15 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
             alignItems: 'center',
             backgroundColor: 'white',
             borderRadius: wp(7),
-            height: getResponsiveValue(wp(14), wp(14), wp(9), wp(6)),
-            paddingLeft: getResponsiveValue(wp(4), wp(4), wp(4), wp(2.5)),
+            height: getResponsiveValue(wp(11), wp(6.7), wp(9), wp(6)),
+            paddingLeft: getResponsiveValue(wp(4), wp(2.5), wp(4), wp(2.5)),
             justifyContent: 'space-between',
           }}>
           <View
             style={{
               flexDirection: 'row',
               alignItems: 'center',
-              gap: getResponsiveValue(wp(4), wp(4), wp(3.3), wp(3)),
+              gap: getResponsiveValue(wp(4), wp(2), wp(3.3), wp(3)),
             }}>
             {/* Chat Icon */}
 
@@ -104,8 +104,8 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                 <View>
                   <CustomImage
                     source={images.chaton}
-                    height={getResponsiveValue(wp(7), wp(7), wp(5), wp(3))}
-                    width={getResponsiveValue(wp(7), wp(7), wp(5), wp(3))}
+                    height={getResponsiveValue(wp(7), wp(4), wp(5), wp(3))}
+                    width={getResponsiveValue(wp(7), wp(4), wp(5), wp(3))}
                     resizeMode="contain"
                   />
                   {/* Purple dot */}
@@ -115,8 +115,8 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                         position: 'absolute',
                         top: -1,
                         right: 2,
-                        height: getResponsiveValue(wp(2.8), wp(2.8), wp(2), wp(1)),
-                        width: getResponsiveValue(wp(2.8), wp(2.8), wp(2), wp(1)),
+                        height: getResponsiveValue(wp(2.8), wp(1.5), wp(2), wp(1)),
+                        width: getResponsiveValue(wp(2.8), wp(1.5), wp(2), wp(1)),
                         borderRadius: wp(2.8) / 2,
                         backgroundColor: Colors.default_001,
                         borderWidth: 0.5,
@@ -133,8 +133,8 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
               <View>
                 <CustomImage
                   source={images.notificationbell}
-                  height={getResponsiveValue(wp(7), wp(7), wp(5), wp(3))}
-                  width={getResponsiveValue(wp(7), wp(7), wp(5), wp(3))}
+                  height={getResponsiveValue(wp(7), wp(4), wp(5), wp(3))}
+                  width={getResponsiveValue(wp(7), wp(4), wp(5), wp(3))}
                   resizeMode="contain"
                 />
                 {/* Purple dot */}
@@ -144,8 +144,8 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                       position: 'absolute',
                       top: -1,
                       right: 2,
-                      height: getResponsiveValue(wp(2.8), wp(2.8), wp(2), wp(1)),
-                      width: getResponsiveValue(wp(2.8), wp(2.8), wp(2), wp(1)),
+                      height: getResponsiveValue(wp(2.8), wp(1.5), wp(2), wp(1)),
+                      width: getResponsiveValue(wp(2.8), wp(1.5), wp(2), wp(1)),
                       borderRadius: wp(2.8) / 2,
                       backgroundColor: Colors.default_001,
                       borderWidth: 0.5,
@@ -164,8 +164,8 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
                     : images.emptyProfile
                 }
                 resizeMode="cover"
-                height={getResponsiveValue(wp(7.5), wp(7.5), wp(10.5), wp(7.5))}
-                width={getResponsiveValue(wp(7.5), wp(7.5), wp(10.5), wp(7.5))}
+                height={getResponsiveValue(wp(12.5), wp(7.5), wp(10.5), wp(7.5))}
+                width={getResponsiveValue(wp(12.5), wp(7.5), wp(10.5), wp(7.5))}
                 style={{
                   borderRadius: hp(7.5) / 2,
                   // borderWidth: 2,

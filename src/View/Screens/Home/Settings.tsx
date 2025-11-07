@@ -142,6 +142,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
   const styles = StyleSheet.create({
     mainContainer: {
       backgroundColor: Colors.secondary_057,
+      // backgroundColor: 'lightgreen', //FIXME: Remove after testing
       width: getResponsiveValue(wp(44), wp(44), wp(44), wp(29)),
       height: getResponsiveValue(wp(35), wp(35), wp(35), wp(26)),
       borderRadius: getResponsiveValue(wp(8), wp(8), wp(8), wp(5)),
@@ -304,25 +305,30 @@ const Settings = ({ navigation }: Props): JSX.Element => {
         style={[
           styles.mainContainer,
           {
-            width: '90%',
-            height: wp(27),
+            // width: getResponsiveValue('90%', ),
+            width: getResponsiveValue(wp(90), wp(90), wp(90), wp(93)),
+            height: getResponsiveValue(wp(27), wp(27), wp(27), wp(17)),
             alignSelf: 'center',
-            borderRadius: wp(5),
+            borderRadius: getResponsiveValue(wp(5), wp(5), wp(5), wp(3.5)),
+            gap: getResponsiveValue(wp(0), wp(0), wp(1.5), wp(1)),
             padding: 15,
-            // paddingHorizontal:20
+            // paddingHorizontal: 20
           },
         ]}>
         <CustomText
           text={translate(lngKey.EmergencyRequestNotification)}
           fontFamily={FontsVariant.FigtreeSemiBold}
-          fontSize={textSize.small_3x}
+          fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
           color={Colors.secondary_006}
           style={{ paddingHorizontal: 10 }}
         />
         <BlankSpace height={hp(2)} />
         <Slider
           value={radious}
-          style={{ height: hp(2), width: '100%' }}
+          style={{
+            height: getResponsiveValue(hp(2), hp(2), hp(2), hp(4)),
+            width: '100%'
+          }}
           minimumValue={1}
           maximumValue={15}
           minimumTrackTintColor={Colors.default_001}
