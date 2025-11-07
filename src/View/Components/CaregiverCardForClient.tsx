@@ -1,3 +1,4 @@
+/* eslint-disable react/react-in-jsx-scope */
 import { TouchableOpacity, View } from "react-native"
 import { images } from "../../Utils/ImagePath"
 import { useResponsive } from "../../Controller/Styles/useResponsive";
@@ -9,18 +10,21 @@ import { CaregiverProfile } from "../../Types/ClientTypes";
 import { FontsVariant } from "../../Utils/fontsVariant";
 import { textSize } from "../../Utils/textSize";
 import { BlankSpace } from "./BlankSpace";
+import { getResponsiveValue } from "../../Controller/Styles/useResponsive";
 
 export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfile, onPress: () => void }) => {
     const { wp, hp } = useResponsive();
     const Colors = useColor();
     const { getSize } = useSize();
+
     return (
         <TouchableOpacity
             onPress={onPress}
+            // eslint-disable-next-line react-native/no-inline-styles
             style={{
                 backgroundColor: Colors.secondary_007,
-                width: wp(88),
-                height: hp(16),
+                width: getResponsiveValue(wp(88), wp(88), wp(90), wp(90)),
+                height: getResponsiveValue(hp(16), hp(16), hp(16), hp(30)),
                 borderRadius: wp(5),
                 marginTop: hp(2),
                 borderWidth: wp(0.1),
@@ -30,7 +34,8 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
             }}>
             <View style={{ flexDirection: 'row' }}>
 
-                <View style={{ flex: 0.7, alignItems: 'center', justifyContent: 'center', height: hp(16), }}>
+                <View style={{ flex: getResponsiveValue(0.7, 0.7, 0.5, 0.3), alignItems: 'center', justifyContent: 'center',
+                     height: getResponsiveValue(hp(16), hp(16), hp(16), hp(30)), }}>
                     <CustomImage
                         source={
                             item?.profile_picture && item?.profile_picture !== ''
@@ -38,8 +43,8 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
                                 : images.defultPlaceholder
                         }
                         resizeMode="cover"
-                        height={wp(30)}
-                        width={wp(30)}
+                        height={getResponsiveValue(wp(30), wp(30), wp(22), wp(15))}
+                        width={getResponsiveValue(wp(30), wp(30), wp(22), wp(15))}
                         style={{ alignSelf: 'center', borderRadius: 25, backgroundColor: 'white' }}
                     />
                 </View>
@@ -47,7 +52,7 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
                     <CustomText
                         text={item.name}
                         fontFamily={FontsVariant.FigtreeSemiBold}
-                        fontSize={textSize.small_5x}
+                        fontSize={getResponsiveValue(textSize.small_5x, textSize.small_5x, textSize.small_5x, textSize.small_2x)}
                         color={Colors.secondary_003}
                         style={{ marginTop: hp(2) }}
                     />
@@ -68,7 +73,7 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
                             <CustomText
                                 text="No service available"
                                 fontFamily={FontsVariant.FigtreeRegular}
-                                fontSize={textSize.small_2x}
+                                fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.small_1x)}
                                 color={Colors.default_001}
                                 style={{ textAlign: 'center' }}
                             />
@@ -97,7 +102,7 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
                                     <CustomText
                                         text={service?.name || ''}
                                         fontFamily={FontsVariant.FigtreeRegular}
-                                        fontSize={textSize.small_2x}
+                                        fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.small_1x)}
                                         color={Colors.default_001}
                                         style={{ textAlign: 'center' }}
                                     />
@@ -118,7 +123,7 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
                                         <CustomText
                                             text={`+${item?.services?.length - 1}`}
                                             fontFamily={FontsVariant.FigtreeMedium}
-                                            fontSize={textSize.small_2x}
+                                            fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.small_1x)}
                                             color={Colors.default_001}
                                         />
                                     </View>
@@ -128,13 +133,14 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
                     )}
 
                     <BlankSpace height={hp(1.5)} />
-                    <CustomText
-                        text={'Home Health Aide'}
+                    {/* { This is comming static } */}
+                    {/* <CustomText
+                        text={'Home Health Aidedds'}
                         fontFamily={FontsVariant.FigtreeRegular}
                         fontSize={textSize.small_2xl}
                         color={Colors.secondary_003}
 
-                    />
+                    /> */}
                 </View>
             </View>
         </TouchableOpacity>
