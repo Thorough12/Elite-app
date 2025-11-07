@@ -529,8 +529,8 @@ export const HomeScreen = () => {
                     },
                   }),
                 );
-                  //added for after succesfull api call refreshes this -for clockout
-              fetchOngoingAppointments({ page: 1, limit: 5 });
+                //added for after succesfull api call refreshes this -for clockout
+                fetchOngoingAppointments({ page: 1, limit: 5 });
 
                 setModalVisible({
                   status: false,

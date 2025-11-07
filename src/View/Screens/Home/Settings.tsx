@@ -7,20 +7,20 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import Background from '../../Components/Background';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
+import { getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {CustomImage} from '../../Components/CustomImage';
-import {images} from '../../../Utils/ImagePath';
-import {CustomText} from '../../Components/CustomText';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {SettingsData} from '../../Components/Const';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { CustomImage } from '../../Components/CustomImage';
+import { images } from '../../../Utils/ImagePath';
+import { CustomText } from '../../Components/CustomText';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { SettingsData } from '../../Components/Const';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
@@ -28,18 +28,18 @@ import {
 // import RBSheetWraper from '../../../Adapter/BottomSheet/RBSheetWraper';
 import ConfirmationSheet from '../../../Adapter/BottomSheet/RBSheetWraper';
 import RBSheetWrapper from '../../../Adapter/BottomSheet/RBSheetWraper';
-import {Button, ButtonVariant} from '../../Components/Button';
-import {useMutation} from '@tanstack/react-query';
-import {apiServices} from '../../../Adapter/Axios/axiosService';
-import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
-import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
-import {CommonActions} from '@react-navigation/native';
+import { Button, ButtonVariant } from '../../Components/Button';
+import { useMutation } from '@tanstack/react-query';
+import { apiServices } from '../../../Adapter/Axios/axiosService';
+import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
+import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import { CommonActions } from '@react-navigation/native';
 
-import {ErrorMethods} from '../../../Utils/ErrorHandler';
-import {DeviceInfoType, END_POINTS} from '../../../Utils/constants';
-import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
-import {logoutAuth, setUser} from '../../../Model/Auth/authSlice';
-import {AsyncStorageController} from '../../../Adapter/AsyncStorage/AsyncStorageController';
+import { ErrorMethods } from '../../../Utils/ErrorHandler';
+import { DeviceInfoType, END_POINTS } from '../../../Utils/constants';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { logoutAuth, setUser } from '../../../Model/Auth/authSlice';
+import { AsyncStorageController } from '../../../Adapter/AsyncStorage/AsyncStorageController';
 import {
   getDeviceState,
   getLanguage,
@@ -47,25 +47,28 @@ import {
 } from '../../../Utils/utilsMethods';
 
 import LinearGradientWrapper from '../../../Utils/LinearGradientWrapper';
-import {ColorName} from '../../../Model/Color/ColorName';
-import {logoutDashboard} from '../../../Model/Client/dashboardSlice';
-import {logoutAppointment} from '../../../Model/Appointment/appointmentSlice';
-import {UserType} from '../../../Types/AuthTypes';
-import {errorTypes} from '../../../Types/types';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {lngKey} from '../../../i18n/lngKey';
+import { ColorName } from '../../../Model/Color/ColorName';
+import { logoutDashboard } from '../../../Model/Client/dashboardSlice';
+import { logoutAppointment } from '../../../Model/Appointment/appointmentSlice';
+import { UserType } from '../../../Types/AuthTypes';
+import { errorTypes } from '../../../Types/types';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
 import Slider from '@react-native-community/slider';
-import {useDebounce} from '../../../Utils/useDebouunc';
+import { useDebounce } from '../../../Utils/useDebouunc';
+import { useDimensions } from '../../../Hooks/responsive';
 // import LogoutSheet from '../../Components/LogoutSheet'; // ✅ Import the modal
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Settings>;
 
-const Settings = ({navigation}: Props): JSX.Element => {
-  const {wp, hp} = useResponsive();
+const Settings = ({ navigation }: Props): JSX.Element => {
+  const { wp, hp } = useResponsive();
+  const { isPortrait, isTablet, screenWidth } = useDimensions();
   const Colors = useColor();
   const dispatch = useAppDispatch();
-  const {getSize} = useSize();
-  const {translate} = useTranslate();
+  const { getSize } = useSize();
+  const { translate } = useTranslate();
+
 
   //Redux
   const refreshToken = useAppSelector(state => state.AuthSlice.REF_TOKEN);
@@ -100,12 +103,12 @@ const Settings = ({navigation}: Props): JSX.Element => {
         },
       );
 
-      const {data, message, sucess} = response;
+      const { data, message, sucess } = response;
 
       if (sucess) {
         console.log('Radius updated successfully');
         ToastMessage.TOAST_LONG_BOTTOM(message);
-        dispatch(setUser({...userDetails, radius: data?.radious}));
+        dispatch(setUser({ ...userDetails, radius: data?.radious }));
         // Handle success (show toast, update UI, etc.)
       }
     } catch (error) {
@@ -139,9 +142,9 @@ const Settings = ({navigation}: Props): JSX.Element => {
   const styles = StyleSheet.create({
     mainContainer: {
       backgroundColor: Colors.secondary_057,
-      width: wp(44),
-      height: wp(35),
-      borderRadius: wp(8),
+      width: getResponsiveValue(wp(44), wp(44), wp(44), wp(29)),
+      height: getResponsiveValue(wp(35), wp(35), wp(35), wp(26)),
+      borderRadius: getResponsiveValue(wp(8), wp(8), wp(8), wp(5)),
       borderWidth: wp(0.2),
       borderColor: Colors.secondary_058,
       borderBottomWidth: wp(0.7),
@@ -151,8 +154,8 @@ const Settings = ({navigation}: Props): JSX.Element => {
     iconCircle: {
       backgroundColor: '#F0E7FF',
       borderRadius: wp(50),
-      width: wp(13),
-      height: wp(13),
+      width: getResponsiveValue(wp(13), wp(13), wp(13), wp(8)),
+      height: getResponsiveValue(wp(13), wp(13), wp(13), wp(8)),
 
       justifyContent: 'center',
       alignItems: 'center',
@@ -166,7 +169,7 @@ const Settings = ({navigation}: Props): JSX.Element => {
   });
 
   // ---------------invalid token comming--------------
-  const {mutate: mutateLogout, isPending: isPendingLogout} = useMutation({
+  const { mutate: mutateLogout, isPending: isPendingLogout } = useMutation({
     mutationKey: [END_POINTS.LOGOUT],
     mutationFn: async () => {
       return await apiServices.postCall(
@@ -195,7 +198,7 @@ const Settings = ({navigation}: Props): JSX.Element => {
         navigation.dispatch(
           CommonActions.reset({
             index: 1,
-            routes: [{name: Screens.SignIn}],
+            routes: [{ name: Screens.SignIn }],
           }),
         );
       }, 200);
@@ -217,43 +220,45 @@ const Settings = ({navigation}: Props): JSX.Element => {
     return name.substring(0, maxLen) + '...';
   };
 
+
+
   const renderProfileBar = () => {
     return (
       <LinearGradientWrapper
         colors={['#8855D8', '#B78AFE']}
         style={{
-          width: wp(90),
-          height: hp(10),
+          width: getResponsiveValue(wp(90), wp(90), wp(90), wp(93)),
+          height: getResponsiveValue(hp(10), wp(10), wp(20), wp(12)),
           alignSelf: 'center',
           justifyContent: 'center',
-          borderRadius: wp(5),
+          borderRadius: getResponsiveValue(wp(5), wp(5), wp(5), wp(3.5)),
         }}>
         <TouchableOpacity
           activeOpacity={0.8}
           onPress={() => navigation.navigate(Screens.ProfileDetails)}
           style={{
-            // backgroundColor: Colors.default_001,
             width: wp(90),
-            height: wp(20),
+            height: getResponsiveValue(hp(20), wp(20), wp(20), wp(12)),
             alignSelf: 'center',
+            justifyContent: 'center',
             borderRadius: wp(5),
           }}>
           <View
             style={{
               flexDirection: 'row',
-              marginTop: hp(2),
+              // marginTop: hp(2),
               alignItems: 'center',
               paddingHorizontal: wp(4),
             }}>
             <CustomImage
               source={
                 userDetails?.profile_picture_url != ''
-                  ? {uri: userDetails?.profile_picture_url}
+                  ? { uri: userDetails?.profile_picture_url }
                   : images.emptyProfile
               }
               resizeMode="cover"
-              height={wp(13)}
-              width={wp(13)}
+              height={getResponsiveValue(wp(13), wp(13), wp(13), wp(7))}
+              width={getResponsiveValue(wp(13), wp(13), wp(13), wp(7))}
               style={{
                 borderRadius: wp(13) / 2,
                 backgroundColor: Colors.secondary_001,
@@ -267,14 +272,14 @@ const Settings = ({navigation}: Props): JSX.Element => {
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.medium_1x}
               color={Colors.secondary_001}
-              style={{maxWidth: '100%'}}
+              style={{ maxWidth: '100%' }}
             />
             <View
               style={{
                 backgroundColor: Colors.secondary_007,
                 borderRadius: wp(50),
-                height: wp(10),
-                width: wp(10),
+                height: getResponsiveValue(wp(10), wp(10), wp(10), wp(6)),
+                width: getResponsiveValue(wp(10), wp(10), wp(10), wp(6)),
                 alignItems: 'center',
                 justifyContent: 'center',
                 position: 'absolute',
@@ -283,8 +288,8 @@ const Settings = ({navigation}: Props): JSX.Element => {
               <CustomImage
                 source={images.rightarrow}
                 resizeMode="contain"
-                height={wp(4.5)}
-                width={wp(4.5)}
+                height={getResponsiveValue(wp(4.5), wp(4.5), wp(4.5), wp(3.8))}
+                width={getResponsiveValue(wp(4.5), wp(4.5), wp(4.5), wp(3.8))}
               />
             </View>
           </View>
@@ -312,12 +317,12 @@ const Settings = ({navigation}: Props): JSX.Element => {
           fontFamily={FontsVariant.FigtreeSemiBold}
           fontSize={textSize.small_3x}
           color={Colors.secondary_006}
-          style={{paddingHorizontal: 10}}
+          style={{ paddingHorizontal: 10 }}
         />
         <BlankSpace height={hp(2)} />
         <Slider
           value={radious}
-          style={{height: hp(2), width: '100%'}}
+          style={{ height: hp(2), width: '100%' }}
           minimumValue={1}
           maximumValue={15}
           minimumTrackTintColor={Colors.default_001}
@@ -363,15 +368,24 @@ const Settings = ({navigation}: Props): JSX.Element => {
     );
   };
 
+
+  const getNumColumns = () => {
+    if (isTablet) {
+      return isPortrait ? 2 : 3; // adjust columns as you like
+    }
+    return 2;
+  };
+
   const renderTabs = () => {
     return (
-      <View style={{alignSelf: 'center', flex: 1}}>
+      <View style={{ alignSelf: 'center', flex: 1 }}>
         <FlatList
           showsVerticalScrollIndicator={false}
           data={SettingsData}
-          numColumns={2}
+          numColumns={getNumColumns()}
+          key={getNumColumns().toString()}
           keyExtractor={(item, index) => index.toString()}
-          renderItem={({item}) => (
+          renderItem={({ item }) => (
             <TouchableOpacity
               style={[
                 styles.mainContainer,
@@ -399,11 +413,11 @@ const Settings = ({navigation}: Props): JSX.Element => {
                   }
                 }, 200);
               }}>
-              <View style={{flex: 1}}>
+              <View style={{ flex: 1 }}>
                 <View
                   style={[
                     styles.iconCircle,
-                    {marginTop: wp(4), marginLeft: wp(4)},
+                    { marginTop: wp(4), marginLeft: wp(4) },
                   ]}>
                   <View
                     style={{
@@ -424,8 +438,8 @@ const Settings = ({navigation}: Props): JSX.Element => {
                     <CustomImage
                       source={item.icon}
                       resizeMode="contain"
-                      height={wp(6)}
-                      width={wp(6)}
+                      height={getResponsiveValue(wp(6), wp(6), wp(6), wp(4))}
+                      width={getResponsiveValue(wp(6), wp(6), wp(6), wp(4))}
                     />
                   </View>
                 </View>
@@ -440,26 +454,25 @@ const Settings = ({navigation}: Props): JSX.Element => {
                   <CustomText
                     text={translate(item.title)}
                     fontFamily={FontsVariant.FigtreeSemiBold}
-                    fontSize={textSize.small_3x}
+                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_2x)}
                     color={Colors.secondary_006}
                   />
                   <View
                     style={{
                       borderRadius: wp(50),
                       borderWidth: wp(0.4),
-                      height: wp(9.5),
-                      width: wp(9.5),
+                      height: getResponsiveValue(wp(9.5), wp(9.5), wp(9.5), wp(6)),
+                      width: getResponsiveValue(wp(9.5), wp(9.5), wp(9.5), wp(6)),
                       alignContent: 'center',
                       justifyContent: 'center',
                       borderColor: Colors.secondary_015,
-
                       alignItems: 'center',
                     }}>
                     <CustomImage
                       source={images.sidearrow}
                       resizeMode="contain"
-                      height={wp(4)}
-                      width={wp(4)}
+                      height={getResponsiveValue(wp(4), wp(4), wp(4), wp(2.8))}
+                      width={getResponsiveValue(wp(4), wp(4), wp(4), wp(2.8))}
                     />
                   </View>
                 </View>
@@ -547,7 +560,7 @@ const Settings = ({navigation}: Props): JSX.Element => {
             fontSize={textSize.medium_3x}
             color={'black'}
             fontFamily={FontsVariant.FigtreeSemiBold}
-            style={{marginTop: hp(2), textAlign: 'center'}}
+            style={{ marginTop: hp(2), textAlign: 'center' }}
           />
           <BlankSpace height={hp(1)} />
           <CustomText
@@ -555,7 +568,7 @@ const Settings = ({navigation}: Props): JSX.Element => {
             fontSize={textSize.small_3x}
             color={Colors.secondary_004}
             fontFamily={FontsVariant.FigtreeRegular}
-            style={{textAlign: 'center'}}
+            style={{ textAlign: 'center' }}
           />
 
           <View
