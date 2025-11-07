@@ -7,25 +7,25 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useRef, useState} from 'react';
+import React, { useRef, useState } from 'react';
 import Background from '../../Components/Background';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {InputField, InputVariant} from '../../Components/InputField';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {images} from '../../../Utils/ImagePath';
-import {CustomDropdown} from '../../Components/CustomDropdown';
-import {Dropdowndata, GenderList} from '../../Components/Const';
-import {CustomText} from '../../Components/CustomText';
-import {Button, ButtonVariant} from '../../Components/Button';
-import {CustomImage} from '../../Components/CustomImage';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { InputField, InputVariant } from '../../Components/InputField';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { images } from '../../../Utils/ImagePath';
+import { CustomDropdown } from '../../Components/CustomDropdown';
+import { Dropdowndata, GenderList } from '../../Components/Const';
+import { CustomText } from '../../Components/CustomText';
+import { Button, ButtonVariant } from '../../Components/Button';
+import { CustomImage } from '../../Components/CustomImage';
 import ProfilePhotoUploader from '../../Components/ProfilePhotoUploader';
-import {isEmptyArray, useFormik} from 'formik';
-import {initialFormValues, Schemas} from '../../../Adapter/Yup/Schemas';
+import { isEmptyArray, useFormik } from 'formik';
+import { initialFormValues, Schemas } from '../../../Adapter/Yup/Schemas';
 import {
   createAccountInformationTypes,
   EditProfileType,
@@ -39,32 +39,32 @@ import {
   validateDateOfBirth,
 } from '../../../Utils/utilsMethods';
 import { getResponsiveValue } from '../../../Controller/Styles/useResponsive';
-import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
-import {useMutation} from '@tanstack/react-query';
-import {END_POINTS} from '../../../Utils/constants';
-import {apiServices} from '../../../Adapter/Axios/axiosService';
-import {colorLog} from '../../../Utils/colorLog';
-import {ErrorMethods} from '../../../Utils/ErrorHandler';
-import {errorTypes, NavigationProp} from '../../../Model/Types/types';
-import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
-import {CustomGoogleAutoComplete} from '../../Components/CustomGoogleAutoComplete';
-import {useFetchUserProfile} from '../../../Utils/apiCommonMethods';
-import {useNavigation} from '@react-navigation/native';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {lngKey} from '../../../i18n/lngKey';
+import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
+import { useMutation } from '@tanstack/react-query';
+import { END_POINTS } from '../../../Utils/constants';
+import { apiServices } from '../../../Adapter/Axios/axiosService';
+import { colorLog } from '../../../Utils/colorLog';
+import { ErrorMethods } from '../../../Utils/ErrorHandler';
+import { errorTypes, NavigationProp } from '../../../Model/Types/types';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { CustomGoogleAutoComplete } from '../../Components/CustomGoogleAutoComplete';
+import { useFetchUserProfile } from '../../../Utils/apiCommonMethods';
+import { useNavigation } from '@react-navigation/native';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
 
 const EditProfile = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {translate} = useTranslate();
-  const {getSize} = useSize();
+  const { translate } = useTranslate();
+  const { getSize } = useSize();
   const styles = StyleSheet.create({});
   const navigation = useNavigation<NavigationProp>();
 
   const dayRef = useRef<TextInput>(null);
   const monthRef = useRef<TextInput>(null);
   const yearRef = useRef<TextInput>(null);
-   const [cleanSuggestion, setcleanSuggestion] = useState<any>(true);
+  const [cleanSuggestion, setcleanSuggestion] = useState<any>(true);
 
   //Redux
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
@@ -120,7 +120,7 @@ const EditProfile = () => {
       Keyboard.dismiss();
       if (validateDateOfBirth(values.dob)) {
         mutateUserEdit({
-          body: {...values, dob: formatDateOfBirth(values.dob)},
+          body: { ...values, dob: formatDateOfBirth(values.dob) },
           token: token,
         });
       } else {
@@ -130,7 +130,7 @@ const EditProfile = () => {
   });
 
   //Edit user API.
-  const {mutate: mutateUserEdit, isPending: isPendingUserEdit} = useMutation({
+  const { mutate: mutateUserEdit, isPending: isPendingUserEdit } = useMutation({
     mutationKey: [END_POINTS.PROFILE_EDIT],
     mutationFn: async ({
       body,
@@ -152,14 +152,14 @@ const EditProfile = () => {
   });
 
   //Get user.
-  const {mutate: fetchUserProfile, isPending: isFetchingUser} =
+  const { mutate: fetchUserProfile, isPending: isFetchingUser } =
     useFetchUserProfile(async (userDetails: UserType) => {
       navigation.goBack();
     });
 
   //Handling date selection.
   const handelPlaces = (item: any) => {
-      setcleanSuggestion(true)
+    setcleanSuggestion(true)
     const city =
       item.addressComponents.find(comp => comp.types?.includes('locality'))
         ?.longText || '';
@@ -196,7 +196,7 @@ const EditProfile = () => {
 
   const renderInputFields = () => {
     return (
-      <View style={{width: '90%', marginLeft: wp(5), marginRight: wp(2.5)}}>
+      <View style={{ width: '90%', marginLeft: wp(5), marginRight: wp(2.5) }}>
         <ProfilePhotoUploader
           returnUploadedURL={(item: string) => {
             setFieldValue('profile_picture_url', item);
@@ -268,11 +268,11 @@ const EditProfile = () => {
         <CustomText
           text={translate(lngKey.DOB)}
           fontFamily={FontsVariant.FigtreeSemiBold}
-          fontSize={getResponsiveValue(textSize.small_4x,textSize.small_3x,textSize.small_3xl,textSize.small_1x)}
+          fontSize={getResponsiveValue(textSize.small_4x, textSize.small_3x, textSize.small_3xl, textSize.small_1x)}
           color={Colors.secondary_003}
         />
         <BlankSpace height={hp(1)} />
-        <View style={{flexDirection:'row',width:wp(29.5)}}>
+        <View style={{ flexDirection: 'row', width: wp(29.5) }}>
           <InputField
             ref={dayRef}
             maxLength={2}
@@ -425,11 +425,11 @@ const EditProfile = () => {
   const renderButton = () => {
     //added changes here
     return (
-      <View style={{paddingHorizontal: wp(5)}}>
+      <View style={{ paddingHorizontal: wp(5) }}>
         <Button
-          titleSize={getResponsiveValue(getSize(SizeType.small_5x),getSize(SizeType.small_5x),getSize(SizeType.small_5x),getSize(SizeType.medium_3x))}
-          height={getResponsiveValue(hp(6.9),hp(6.9),hp(6.9),hp(8))}
-          width={getResponsiveValue(wp(90),wp(90),wp(90),wp(90))}
+          titleSize={getResponsiveValue(getSize(SizeType.small_5x), getSize(SizeType.small_5x), getSize(SizeType.small_5x), getSize(SizeType.medium_3x))}
+          height={getResponsiveValue(hp(6.9), hp(6.9), hp(6.9), hp(8))}
+          width={getResponsiveValue(wp(90), wp(90), wp(90), wp(90))}
           title={translate(lngKey.Save)}
           onPress={() => handleSubmit()}
           variant={ButtonVariant.defaultBackground}
@@ -444,7 +444,7 @@ const EditProfile = () => {
       {renderHeader()}
       <BlankSpace height={hp(1)} />
       <ScrollView
-        contentContainerStyle={{paddingBottom: hp(2)}}
+        contentContainerStyle={{ paddingBottom: hp(2) }}
         showsVerticalScrollIndicator={false}>
         {renderInputFields()}
         <BlankSpace height={hp(4)} />
