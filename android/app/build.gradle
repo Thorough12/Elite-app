@@ -92,7 +92,7 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
-         release {
+        release {
             storeFile file('./elite.keystore')
             storePassword 'Weavers@123'
             keyAlias 'elite'
