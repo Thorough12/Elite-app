@@ -8,13 +8,13 @@ import {
   StatusBar,
 } from 'react-native';
 import React from 'react';
-import {BottomTabBarProps, createBottomTabNavigator} from '@react-navigation/bottom-tabs';
-import {getOrientationValue, useResponsive} from '../../Controller/Styles/useResponsive';
-import {Screens} from './screenTypes';
-import {images} from '../../Utils/ImagePath';
-import {useColor} from '../../Model/Color/useColor';
+import { BottomTabBarProps, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { getOrientationValue, getResponsiveValue, useResponsive } from '../../Controller/Styles/useResponsive';
+import { Screens } from './screenTypes';
+import { images } from '../../Utils/ImagePath';
+import { useColor } from '../../Model/Color/useColor';
 
-import {FontsVariant} from '../../Utils/fontsVariant';
+import { FontsVariant } from '../../Utils/fontsVariant';
 import Dashboard from '../../View/Screens/Home/Dashboard';
 import Emergency from '../../View/Screens/Home/Emergency';
 import Settings from '../../View/Screens/Home/Settings';
@@ -23,19 +23,22 @@ import { useTranslation } from 'react-i18next';
 const Bottom = createBottomTabNavigator();
 
 // Custom TabBar component
-const CustomTabBar = ({state, descriptors, navigation}: BottomTabBarProps) => {
-  const {wp, hp} = useResponsive();
+const CustomTabBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {t} = useTranslation();
+  const { t } = useTranslation();
 
   return (
     <View
       style={[
         styles.tabBar,
-        {backgroundColor: Colors.secondary_001, height: hp(8)},
+        {
+          backgroundColor: Colors.secondary_001,
+          height: getResponsiveValue(hp(9), hp(10), hp(7), hp(11)),
+        },
       ]}>
       {state.routes.map((route: any, index: number) => {
-        const {options} = descriptors[route.key];
+        const { options } = descriptors[route.key];
         const label = options.tabBarLabel || route.name;
         const isFocused = state.index === index;
 
@@ -84,8 +87,8 @@ const CustomTabBar = ({state, descriptors, navigation}: BottomTabBarProps) => {
             <Image
               source={source}
               style={{
-                width: getOrientationValue(30,40), // Adjusted for responsiveness
-                height:  getOrientationValue(30,40),
+                width: getResponsiveValue(wp(5.3), hp(5.3), hp(3.3), wp(3.3)),
+                height: getResponsiveValue(wp(5.3), hp(5.3), hp(3.3), wp(3.3)),
                 resizeMode: 'contain',
                 alignSelf: 'center',
               }}
@@ -143,7 +146,7 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
   },
   label: {
-    fontSize: 12,
+    fontSize: getResponsiveValue(12, 12, 16, 16),
     fontWeight: '500',
     fontFamily: FontsVariant.FigtreeMedium,
     marginTop: 3,
