@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { StyleSheet, View, Text, ImageSourcePropType } from 'react-native';
 import { Dropdown, MultiSelect } from 'react-native-element-dropdown';
-import { useResponsive } from '../../Controller/Styles/useResponsive';
+import { getResponsiveValue, useResponsive } from '../../Controller/Styles/useResponsive';
 import { useSize } from '../../Utils/useSize';
 import { useColor } from '../../Model/Color/useColor';
 import { textSize } from '../../Utils/textSize';
@@ -69,7 +69,7 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
     },
 
     placeholderStyle: {
-      fontSize: isPortrait?textSize.small_4x:textSize.small_3x,
+      fontSize: getResponsiveValue(textSize.small_4x,textSize.small_3x,textSize.small_3xl,textSize.small_5x),
       color: '#A1A1A1',
       fontFamily: FontsVariant.FigtreeRegular,
       paddingLeft: wp(2),
@@ -131,8 +131,8 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
             leftIcon ? (
               <CustomImage
                 source={leftIcon}
-                height={isPortrait?wp(5):hp(4.5)}
-                width={isPortrait?wp(5):wp(3)}
+                height={getResponsiveValue(wp(5),wp(5),wp(5),wp(2))}
+                width={getResponsiveValue(wp(5),wp(5),wp(5),wp(2))}
                 resizeMode="contain"
                 style={{ marginRight: wp(2) }}
               />
@@ -141,8 +141,8 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
           renderRightIcon={() => (
             <CustomImage
               source={isDropdownOpen ? images.uparrow : images.downarrow}
-                height={isPortrait?wp(5):hp(2)}
-                width={isPortrait?wp(5):wp(2)}
+                height={getResponsiveValue(wp(5),wp(5),wp(5),wp(2))}
+                width={getResponsiveValue(wp(5),wp(5),wp(5),wp(2))}
               resizeMode="contain"
               style={{
                 marginRight: wp(0.1),
@@ -170,8 +170,8 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
             leftIcon ? (
               <CustomImage
                 source={leftIcon}
-                height={isPortrait?wp(5):hp(4.5)}
-                width={isPortrait?wp(5):wp(3)}
+                height={getResponsiveValue(wp(5),wp(5),wp(5),wp(2))}
+                width={getResponsiveValue(wp(5),wp(5),wp(5),wp(2))}
                 resizeMode="contain"
                 style={{ marginRight: wp(2) }}
               />
@@ -179,9 +179,9 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
           }
           renderRightIcon={() => (
             <CustomImage
-              source={isDropdownOpen ? images.uparrow : images.downarrow}
-              height={isPortrait?wp(5):hp(4.5)}
-                width={isPortrait?wp(5):wp(3)}
+              source={getResponsiveValue(textSize.small_4x,textSize.small_3x,textSize.small_3xl,textSize.small_1x)}
+              height={getResponsiveValue(wp(5),wp(5),wp(5),wp(2))}
+                width={getResponsiveValue(wp(5),wp(5),wp(5),wp(2))}
               resizeMode="contain"
               style={{
                 marginRight: wp(0.1),

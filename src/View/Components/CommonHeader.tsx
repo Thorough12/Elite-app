@@ -123,10 +123,10 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
               onPress={onEditPress}
               style={{
                 borderColor: Colors.default_001,
-                borderRadius: wp(50),
-                borderWidth: wp(0.3),
-                width: wp(9.5),
-                height: wp(9.5),
+                 borderRadius: getOrientationValue(wp(50),hp(50)),
+                borderWidth: getOrientationValue(wp(0.4),hp(0.4)),
+                height: getOrientationValue(wp(11),hp(11)),
+                width: getOrientationValue(wp(11),hp(11)),
                 alignItems: 'center',
                 justifyContent: 'center',
                 marginRight: wp(2),
@@ -134,8 +134,8 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
               <CustomImage
                 source={images.editpen}
                 resizeMode="contain"
-                height={wp(5)}
-                width={wp(5)}
+                 height={getOrientationValue(wp(5),hp(5))}
+                width={getOrientationValue(wp(5),hp(5))}
               />
             </TouchableOpacity>
           ) : null}

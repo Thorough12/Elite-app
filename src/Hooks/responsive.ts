@@ -11,8 +11,7 @@ export const useDimensions = () => {
     // Screen type detection
     isSmallPhone: width < 375,
     isPhone: width < 768,
-    isTablet: width >= 768 && width < 1024,
-    isLarge: width >= 1024,
+    isTablet: width >= 768,
     isPortrait: height > width,
     isLandscape: width > height,
 

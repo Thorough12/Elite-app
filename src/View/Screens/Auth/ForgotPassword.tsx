@@ -41,6 +41,7 @@ const ForgotPassword = () => {
   const { scaleWidth , scaleHeight, scaleVerticalSize} = useDimensions()
   const Colors = useColor();
   const {getSize} = useSize();
+  const{isPortrait,isTablet}=useDimensions();
   const dispatch = useAppDispatch();
   const {translate} = useTranslate();
   const navigation = useNavigation<NavigationProp>();
@@ -121,7 +122,8 @@ const ForgotPassword = () => {
     <Button
       isButtonDisabled={isPending}
       isButtonLoading={isPending}
-      titleSize={SizeType.small_5x}
+      // titleSize={SizeType.small_5x}
+      titleSize={getResponsiveValue(scaleHeight(2),scaleWidth(2),scaleHeight(2),scaleWidth(2))}
       height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
       // width={scaleWidth(90)}
       title={translate(lngKey.ResetPassword)}

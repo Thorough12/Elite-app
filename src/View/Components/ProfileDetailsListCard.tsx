@@ -6,6 +6,7 @@ import { textSize } from '../../Utils/textSize';
 import { BlankSpace } from './BlankSpace';
 import { useResponsive } from '../../Controller/Styles/useResponsive';
 import { useColor } from '../../Model/Color/useColor';
+import { getResponsiveValue } from '../../Controller/Styles/useResponsive';
 
 export const ProfileDetailsListCard = ({
   heading, details,
@@ -18,14 +19,14 @@ export const ProfileDetailsListCard = ({
         <CustomText
           text={heading}
           fontFamily={FontsVariant.FigtreeRegular}
-          fontSize={textSize.small_3x}
+          fontSize={getResponsiveValue(textSize.small_4x,textSize.small_3x,textSize.small_3xl,textSize.small_1x)}
           color={Colors.secondary_004}
         />
         <BlankSpace height={hp(1.5)} />
         <CustomText
           text={details}
           fontFamily={FontsVariant.FigtreeSemiBold}
-          fontSize={textSize.small_4x}
+          fontSize={getResponsiveValue(textSize.small_4x,textSize.small_3x,textSize.small_3xl,textSize.small_1x)}
           color={Colors.secondary_003}
         />
       </View>
