@@ -9,7 +9,7 @@ import {
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import Background from '../../Components/Background';
-import { getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
+import { getDeviceValue, getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
@@ -514,8 +514,8 @@ const Settings = ({ navigation }: Props): JSX.Element => {
       <BlankSpace height={hp(1.5)} /> */}
       {renderTabs()}
 
-      <RBSheetWrapper
-        height={hp(30)}
+      {/* <RBSheetWrapper
+        height={500}
         visible={showLogoutModal}
         onClose={() => setShowLogoutModal(false)}>
         <View>
@@ -618,6 +618,230 @@ const Settings = ({ navigation }: Props): JSX.Element => {
               titleSize={getSize(SizeType.small_4x)}
               isButtonDisabled={false}
             />
+          </View>
+        </View>
+      </RBSheetWrapper> */}
+      <RBSheetWrapper
+        height={getResponsiveValue(
+          hp(40),  // Phone Portrait
+          hp(55),  // Phone Landscape
+          hp(35),  // Tablet Portrait
+          hp(60)   // Tablet Landscape
+        )}
+        visible={showLogoutModal}
+        onClose={() => setShowLogoutModal(false)}
+      >
+        <View style={{ flex: 1 }}>
+          {/* Close Button - Smaller in Tablet Landscape */}
+          <TouchableOpacity
+            onPress={() => setShowLogoutModal(false)}
+            style={{
+              backgroundColor: '#F4EEFD',
+              height: getResponsiveValue(
+                wp(10),  // Phone Portrait
+                wp(10),  // Phone Landscape
+                wp(8),   // Tablet Portrait
+                wp(6)    // Tablet Landscape (smaller)
+              ),
+              width: getResponsiveValue(
+                wp(10),  // Phone Portrait
+                wp(10),  // Phone Landscape
+                wp(8),   // Tablet Portrait
+                wp(6)    // Tablet Landscape (smaller)
+              ),
+              position: 'absolute',
+              top: hp(2),
+              right: wp(5),
+              zIndex: 1,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: getResponsiveValue(
+                wp(50),
+                wp(50),
+                wp(40),
+                wp(30)   // Smaller radius for tablet landscape
+              ),
+            }}
+          >
+            <CustomImage
+              source={images.cross}
+              resizeMode="contain"
+              height={getResponsiveValue(
+                wp(3.5),  // Phone Portrait
+                wp(3.5),  // Phone Landscape
+                wp(2.5),  // Tablet Portrait
+                wp(2)     // Tablet Landscape (smaller)
+              )}
+              width={getResponsiveValue(
+                wp(3.5),
+                wp(3.5),
+                wp(2.5),
+                wp(2)
+              )}
+            />
+          </TouchableOpacity>
+
+          {/* Icon Outer Container - Smaller in Tablet Landscape */}
+          <View style={{ flex: 1, justifyContent: 'flex-end', paddingBottom: hp(5) }}>
+            <View
+              style={{
+                backgroundColor: '#F4EEFD',
+                height: getResponsiveValue(
+                  wp(20),  // Phone Portrait
+                  wp(20),  // Phone Landscape
+                  wp(15),  // Tablet Portrait
+                  wp(12)   // Tablet Landscape (smaller)
+                ),
+                width: getResponsiveValue(
+                  wp(20),
+                  wp(20),
+                  wp(15),
+                  wp(12)
+                ),
+                alignSelf: 'center',
+                marginTop: hp(2),
+                borderRadius: getResponsiveValue(
+                  wp(50),
+                  wp(50),
+                  wp(40),
+                  wp(30)
+                ),
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              {/* Icon Inner Container - Smaller in Tablet Landscape */}
+              <View
+                style={{
+                  width: getResponsiveValue(
+                    wp(15),  // Phone Portrait
+                    wp(15),  // Phone Landscape
+                    wp(11),  // Tablet Portrait
+                    wp(9)    // Tablet Landscape (smaller)
+                  ),
+                  height: getResponsiveValue(
+                    wp(15),
+                    wp(15),
+                    wp(11),
+                    wp(9)
+                  ),
+                  borderRadius: getResponsiveValue(
+                    wp(9),
+                    wp(9),
+                    wp(7),
+                    wp(5.5)  // Tablet Landscape (smaller)
+                  ),
+                  backgroundColor: Colors.default_001,
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  marginTop: hp(2),
+                  bottom: hp(1),
+                }}
+              >
+                <CustomImage
+                  source={images.whitelogout}
+                  resizeMode="contain"
+                  width={getResponsiveValue(
+                    wp(8),   // Phone Portrait
+                    wp(8),   // Phone Landscape
+                    wp(6),   // Tablet Portrait
+                    wp(5)    // Tablet Landscape (smaller)
+                  )}
+                  height={getResponsiveValue(
+                    wp(8),
+                    wp(8),
+                    wp(6),
+                    wp(5)
+                  )}
+                />
+              </View>
+            </View>
+
+            {/* Title */}
+            <CustomText
+              text={translate(lngKey.Logout)}
+              fontSize={getResponsiveValue(
+                textSize.medium_3x,  // Phone Portrait
+                textSize.medium_2x,  // Phone Landscape
+                textSize.medium_3x,  // Tablet Portrait
+                textSize.small_4x    // Tablet Landscape
+              )}
+              color="black"
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              style={{ marginTop: hp(2), textAlign: 'center' }}
+            />
+
+            <BlankSpace height={hp(1)} />
+
+            {/* Description */}
+            <CustomText
+              text={translate(lngKey.Doyouwanttologout)}
+              fontSize={getResponsiveValue(
+                textSize.small_3x,   // Phone Portrait
+                textSize.small_3x,   // Phone Landscape
+                textSize.small_3x,   // Tablet Portrait
+                textSize.small_2x    // Tablet Landscape
+              )}
+              color={Colors.secondary_004}
+              fontFamily={FontsVariant.FigtreeRegular}
+              style={{ textAlign: 'center' }}
+            />
+
+            {/* Button Container */}
+            <View
+              style={{
+                flexDirection: 'row',
+                alignSelf: 'center',
+                gap: wp(3),
+                marginTop: getResponsiveValue(
+                  hp(3),  // Phone Portrait
+                  hp(2),  // Phone Landscape
+                  hp(3),  // Tablet Portrait
+                  hp(2)   // Tablet Landscape
+                ),
+                paddingHorizontal: wp(5),
+              }}
+            >
+              <Button
+                title={translate(lngKey.Yes)}
+                isButtonDisabled={isPendingLogout}
+                isButtonLoading={isPendingLogout}
+                width={getResponsiveValue(
+                  wp(35),  // Phone Portrait
+                  wp(35),  // Phone Landscape
+                  wp(25),  // Tablet Portrait
+                  wp(22)   // Tablet Landscape (smaller)
+                )}
+                height={getResponsiveValue(
+                  hp(6),   // Phone Portrait
+                  hp(8),   // Phone Landscape
+                  hp(6),   // Tablet Portrait
+                  hp(10)    // Tablet Landscape
+                )}
+                variant={ButtonVariant.defaultBackground}
+                onPress={() => mutateLogout()}
+                titleSize={getSize(SizeType.small_4x)}
+              />
+              <Button
+                title={translate(lngKey.No)}
+                width={getResponsiveValue(
+                  wp(35),
+                  wp(35),
+                  wp(25),
+                  wp(22)
+                )}
+                height={getResponsiveValue(
+                  hp(6),
+                  hp(8),
+                  hp(6),
+                  hp(10)
+                )}
+                variant={ButtonVariant.blueTransparent}
+                onPress={() => setShowLogoutModal(false)}
+                titleSize={getSize(SizeType.small_4x)}
+                isButtonDisabled={false}
+              />
+            </View>
           </View>
         </View>
       </RBSheetWrapper>
