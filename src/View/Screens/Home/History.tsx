@@ -1,6 +1,6 @@
 import {Keyboard, StyleSheet, TouchableOpacity, View} from 'react-native';
 import React, {useState} from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {getOrientationValue, useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
 import {useSize} from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
@@ -59,15 +59,16 @@ const History = () => {
       borderColor: Colors.secondary_043,
       borderRadius: wp(8),
       paddingVertical: hp(0.8),
-      alignSelf: 'center',
-      width: wp(90),
+      // alignSelf: 'center',
+      // width: wp(90),
+      marginHorizontal : wp(4),
       borderWidth: wp(0.4),
       elevation: 5,
       //   shadowColor: Colors.default_001,
     },
     tabButton: {
       flex: 1,
-      paddingVertical: wp(3.5),
+      paddingVertical: getOrientationValue(wp(3.5),hp(3.5)),
       borderRadius: wp(7),
       alignItems: 'center',
       justifyContent: 'center',
@@ -75,10 +76,11 @@ const History = () => {
     activeTabButton: {
       backgroundColor: '#a879ee',
       width: wp(20),
-      marginLeft: wp(2),
-      marginRight: wp(2),
-      borderRadius: wp(7),
-      alignSelf: 'center',
+      // marginLeft: wp(2),
+      // marginRight: wp(2),
+      marginHorizontal : getOrientationValue(wp(2),hp(2)),
+      borderRadius: getOrientationValue(wp(7),hp(7)),
+      // alignSelf: 'center',
     },
     tabText: {
       color: Colors.default_001,
@@ -117,7 +119,6 @@ const History = () => {
             ]}
           />
         </TouchableOpacity>
-
         <TouchableOpacity
           onPress={() => handleTabPress('Past')}
           style={[
