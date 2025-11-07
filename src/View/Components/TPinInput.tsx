@@ -146,7 +146,7 @@ export const TPinInput = ({
   );
 
   const borderRadius = useMemo(
-    () => getResponsiveValue(wp(5), wp(2.5), wp(5), hp(2.5)),
+    () => getResponsiveValue(wp(5), wp(2.5), wp(3), hp(2.5)),
     [wp, hp, isPortrait],
   );
 

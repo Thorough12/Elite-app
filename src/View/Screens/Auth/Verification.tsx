@@ -6,45 +6,45 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {createRef, useState} from 'react';
+import React, { createRef, useState } from 'react';
 import Background from '../../Components/Background';
-import {getResponsiveValue, useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
-import {CustomText} from '../../Components/CustomText';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import { getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
+import { CustomText } from '../../Components/CustomText';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
-import {produce} from 'immer';
-import {Button, ButtonVariant} from '../../Components/Button';
-import {CustomImage} from '../../Components/CustomImage';
-import {images} from '../../../Utils/ImagePath';
-import {END_POINTS} from '../../../Utils/constants';
-import {apiServices} from '../../../Adapter/Axios/axiosService';
-import {useMutation} from '@tanstack/react-query';
-import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
-import {colorLog} from '../../../Utils/colorLog';
-import {ErrorMethods} from '../../../Utils/ErrorHandler';
-import {errorTypes} from '../../../Types/types';
+import { produce } from 'immer';
+import { Button, ButtonVariant } from '../../Components/Button';
+import { CustomImage } from '../../Components/CustomImage';
+import { images } from '../../../Utils/ImagePath';
+import { END_POINTS } from '../../../Utils/constants';
+import { apiServices } from '../../../Adapter/Axios/axiosService';
+import { useMutation } from '@tanstack/react-query';
+import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
+import { colorLog } from '../../../Utils/colorLog';
+import { ErrorMethods } from '../../../Utils/ErrorHandler';
+import { errorTypes } from '../../../Types/types';
 import {
   SigninUserResponseType,
   UserType,
   verifyUserBody,
 } from '../../../Types/AuthTypes';
-import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import {
   AuthSlice,
   setRefreshToken,
   setToken,
   setUser,
 } from '../../../Model/Auth/authSlice';
-import {TPinInput} from '../../Components/TPinInput';
-import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
+import { TPinInput } from '../../Components/TPinInput';
+import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
 import {
   AsyncStorageController,
   PersistanceStorageKey,
@@ -54,19 +54,19 @@ import {
   isCaregiver,
   setTokenLocalStorage,
 } from '../../../Utils/utilsMethods';
-import {useFetchUserProfile} from '../../../Utils/apiCommonMethods';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {lngKey} from '../../../i18n/lngKey';
+import { useFetchUserProfile } from '../../../Utils/apiCommonMethods';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useDimensions } from '../../../Hooks/responsive';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Verification>;
-const Verification = ({navigation}: Props): JSX.Element => {
-  const {wp, hp} = useResponsive();
+const Verification = ({ navigation }: Props): JSX.Element => {
+  const { wp, hp } = useResponsive();
   const { isPortrait, scaleHeight, scaleWidth } = useDimensions();
   const Colors = useColor();
-  const {getSize} = useSize();
-  const {translate} = useTranslate();
+  const { getSize } = useSize();
+  const { translate } = useTranslate();
 
   const dispatch = useAppDispatch();
 
@@ -128,7 +128,7 @@ const Verification = ({navigation}: Props): JSX.Element => {
     );
   };
 
-  const {mutate, isPending} = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationKey: [END_POINTS.VERIFY_USER],
     mutationFn: async (body: verifyUserBody): Promise<any> => {
       return await apiServices.postCall(END_POINTS.VERIFY_USER, body);
@@ -136,7 +136,7 @@ const Verification = ({navigation}: Props): JSX.Element => {
     onSuccess: async (data: SigninUserResponseType) => {
       ToastMessage.TOAST_LONG_BOTTOM(data?.message);
       colorLog.green(data.data);
-      const {refresh_token, access_token} = data.data;
+      const { refresh_token, access_token } = data.data;
 
       AsyncStorageController.SET_DATA(
         PersistanceStorageKey.REMEMBER_ME,
@@ -162,17 +162,17 @@ const Verification = ({navigation}: Props): JSX.Element => {
     },
   });
 
-  const {mutate: fetchUserProfile, isPending: isFetchingUser} =
+  const { mutate: fetchUserProfile, isPending: isFetchingUser } =
     useFetchUserProfile(async (userDetails: UserType) => {
       isCaregiver(userDetails?.role)
         ? navigation.reset({
-            index: 0,
-            routes: [{name: Screens.CaregiverBottomTab}],
-          })
+          index: 0,
+          routes: [{ name: Screens.CaregiverBottomTab }],
+        })
         : navigation.reset({
-            index: 0,
-            routes: [{name: Screens.TabScreen}],
-          });
+          index: 0,
+          routes: [{ name: Screens.TabScreen }],
+        });
     });
 
   return (
@@ -205,7 +205,7 @@ const Verification = ({navigation}: Props): JSX.Element => {
         <BlankSpace height={hp(3)} />
         {renderButton()}
         <BlankSpace height={hp(5)} />
-        <TouchableOpacity style={{ flexDirection: 'row', alignSelf: 'center' , justifyContent : 'center'}}>
+        <TouchableOpacity style={{ flexDirection: 'row', alignSelf: 'center', justifyContent: 'center' }}>
           <View>
             <CustomImage
               source={images.backicon}
