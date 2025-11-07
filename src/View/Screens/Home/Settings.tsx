@@ -327,13 +327,13 @@ const Settings = ({ navigation }: Props): JSX.Element => {
           value={radious}
           style={{
             width: '100%',
-            transform: [{ scaleY: 2 }]
+            // transform: [{ scaleY: 2 }]
           }}
           minimumValue={1}
           maximumValue={15}
           minimumTrackTintColor={Colors.default_001}
-          maximumTrackTintColor={Colors.default_001}
-          thumbTintColor="white"
+          maximumTrackTintColor={Colors.secondary_001}
+          thumbTintColor={Colors.default_001}
           onValueChange={(targetedAudience: any) =>
             handleSliderChange(targetedAudience)
           }
