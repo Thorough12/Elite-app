@@ -307,7 +307,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
           {
             // width: getResponsiveValue('90%', ),
             width: getResponsiveValue(wp(90), wp(90), wp(90), wp(93)),
-            height: getResponsiveValue(wp(27), wp(27), wp(27), wp(17)),
+            minHeight: getResponsiveValue(wp(27), wp(27), wp(27), wp(17)),
             alignSelf: 'center',
             borderRadius: getResponsiveValue(wp(5), wp(5), wp(5), wp(3.5)),
             gap: getResponsiveValue(wp(0), wp(0), wp(1.5), wp(1)),
@@ -327,13 +327,13 @@ const Settings = ({ navigation }: Props): JSX.Element => {
           value={radious}
           style={{
             width: '100%',
-            transform: [{ scaleY: 2 }]
+            // transform: [{ scaleY: 2 }]
           }}
           minimumValue={1}
           maximumValue={15}
           minimumTrackTintColor={Colors.default_001}
-          maximumTrackTintColor={Colors.default_001}
-          thumbTintColor="white"
+          maximumTrackTintColor={Colors.secondary_001}
+          thumbTintColor={Colors.default_001}
           onValueChange={(targetedAudience: any) =>
             handleSliderChange(targetedAudience)
           }
