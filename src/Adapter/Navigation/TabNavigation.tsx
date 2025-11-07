@@ -127,8 +127,6 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    // backgroundColor: 'red',
-    borderTopWidth: 0.3,
     height: 60,
     // elevation:0.1,
     // elevation:2,
