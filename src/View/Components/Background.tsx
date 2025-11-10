@@ -46,8 +46,9 @@ const Background: React.FC<PropsWithChildren<BackgroundProp>> = ({
       ]}>
       <ImageBackground
         source={images.Background}
-        style={{flex : 1}}
-        // style={[
+        // style={{flex : 1}}
+        style={[
+          
         //   disableFlexMode ? styles.disableMode1 : styles.disableMode2,
         //   {
         //     width: wp(100),
@@ -58,8 +59,9 @@ const Background: React.FC<PropsWithChildren<BackgroundProp>> = ({
         //   removeTopGap ? styles.paddingTop : null,
         //   { justifyContent: 'flex-start', alignItems: 'flex-start' },
         //   styleFrmProp,
-        //   {paddingTop: hasNotch() ? insets.top / 2 : 0},
-        // ]}
+          {flex : 1,
+            paddingTop: hasNotch() ? insets.top / 2 : 0},
+         ]}
         >
         {children}
       </ImageBackground>

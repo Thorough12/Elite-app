@@ -337,7 +337,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
   const renderTitle = () => {
     return (
       <View style={{
-        paddingHorizontal: scaleSize(20),
+        // paddingHorizontal: scaleSize(20),
         paddingVertical: scaleVerticalSize(20)
       }}>
         <BlankSpace height={scaleHeight(1)} />
@@ -859,18 +859,18 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
                 onPress={() => handleAppleLogin()}
                 style={{
                   borderRadius: wp(50),
-                  borderWidth: wp(0.1),
-                  borderColor: Colors.secondary_012,
-                  height: wp(15),
-                  width: wp(15),
+                  borderWidth: getResponsiveValue(wp(0.3), wp(0.1), wp(0.1), wp(0.1)),
+              borderColor: Colors.secondary_012,
+              height: getResponsiveValue(scaleHeight(7), scaleWidth(7), scaleHeight(7), scaleWidth(7)),
+              width: getResponsiveValue(scaleHeight(7), scaleWidth(7), scaleHeight(7), scaleWidth(7)),
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}>
                 <CustomImage
                   source={images.ioslogo}
                   resizeMode="contain"
-                  height={wp(8)}
-                  width={wp(8)}
+                  height={getResponsiveValue(scaleHeight(4), scaleWidth(4), scaleHeight(4), scaleWidth(4))}
+                  width={getResponsiveValue(scaleHeight(4), scaleWidth(4), scaleHeight(4), scaleWidth(4))}
                 />
               </TouchableOpacity>
               <BlankSpace width={wp(5)} />
@@ -906,9 +906,6 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
           backgroundColor={Colors.secondary_001}
           barStyle="dark-content"
         />
-        <BlankSpace height={hp(7)} />
-        {renderTitle()}
-        <BlankSpace height={hp(1)} />
         <KeyboardAvoidingView
           style={{ flex: 1 }}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -922,6 +919,9 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             }}
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}>
+            <BlankSpace height={hp(7)} />
+            {renderTitle()}
+            <BlankSpace height={hp(1)} />
             <>
               {renderInputFields()}
               <BlankSpace height={hp(4)} />

@@ -520,12 +520,12 @@ const SignUp = ({navigation}: Props): JSX.Element => {
 
   const renderButton = () => {
     return (
-      <View style={{paddingHorizontal: wp(5)}}>
+      <View style={{ paddingHorizontal: wp(5) }}>
         <Button
           isButtonDisabled={isPending}
           isButtonLoading={isPending}
-          titleSize={isPortrait?SizeType.small_5x:SizeType.large_2x}
-          height={getResponsiveValue(scaleHeight(6.5),scaleWidth(6.5),scaleHeight(6.5),scaleWidth(6.5))}
+          titleSize={isPortrait ? SizeType.small_5x : SizeType.large_2x}
+          height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
           width={scaleWidth(90)}
           title={translate(lngKey.signUp)}
           onPress={() => {
@@ -537,7 +537,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
     );
   };
 
-  const {mutate, isPending} = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationKey: [END_POINTS.REGISTER],
     mutationFn: async (body: createAccountInformationTypes): Promise<any> => {
       return await apiServices.postCall(
@@ -567,22 +567,22 @@ const SignUp = ({navigation}: Props): JSX.Element => {
           backgroundColor={Colors.secondary_001}
           barStyle="dark-content"
         />
-        <BlankSpace height={getOrientationValue(scaleHeight(6),scaleWidth(6))} />
-        {renderTitle()}
-        <BlankSpace height={getOrientationValue(scaleHeight(3),scaleWidth(3))} />
-        {renderUserSelection()}
         <KeyboardAvoidingView
-          style={{flex: 1}}
+          style={{ flex: 1 }}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}>
           <ScrollView
-            style={{flex: 1}}
+            style={{ flex: 1 }}
             keyboardShouldPersistTaps="handled"
-            contentContainerStyle={{paddingBottom: hp(3)}} // Adjusted padding here
+            contentContainerStyle={{ paddingBottom: hp(3) }} // Adjusted padding here
             showsVerticalScrollIndicator={false}>
+            <BlankSpace height={getOrientationValue(scaleHeight(6), scaleWidth(6))} />
+            {renderTitle()}
+            <BlankSpace height={getOrientationValue(scaleHeight(3), scaleWidth(3))} />
+            {renderUserSelection()}
             {renderInputFields()}
             {values.role === 'caregiver' && (
-              <View style={{paddingHorizontal: wp(5)}}>
+              <View style={{ paddingHorizontal: wp(5) }}>
                 <BlankSpace height={hp(1.5)} />
                 <InputField
                   inputTextFont={FontsVariant.FigtreeRegular}
@@ -620,8 +620,8 @@ const SignUp = ({navigation}: Props): JSX.Element => {
             <BlankSpace height={hp(2)} />
 
             <TouchableOpacity
-            activeOpacity={0.8}
-            onPress={() => navigation.navigate(Screens.SignIn)}
+              activeOpacity={0.8}
+              onPress={() => navigation.navigate(Screens.SignIn)}
               style={{
                 flexDirection: 'row',
                 // position: 'absolute',
@@ -631,7 +631,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
               <CustomText
                 text={translate(lngKey.Alreadyhaveanaccount)}
                 fontFamily={FontsVariant.FigtreeRegular}
-                fontSize={isPortrait?textSize.small_4x:textSize.small_1xl}
+                fontSize={isPortrait ? textSize.small_4x : textSize.small_1xl}
                 color={Colors.secondary_003}
               />
               <BlankSpace width={wp(1)} />
@@ -639,7 +639,7 @@ const SignUp = ({navigation}: Props): JSX.Element => {
                 onPress={() => navigation.navigate(Screens.SignIn)}
                 text={translate(lngKey.SignIn)}
                 fontFamily={FontsVariant.FigtreeSemiBold}
-                fontSize={isPortrait?textSize.small_4x:textSize.small_1xl}
+                fontSize={isPortrait ? textSize.small_4x : textSize.small_1xl}
                 color={Colors.secondary_009}
               />
             </TouchableOpacity>
