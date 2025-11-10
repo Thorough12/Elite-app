@@ -53,7 +53,11 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
                         resizeMode="cover"
                         height={getResponsiveValue(wp(26), wp(30), wp(22), wp(13))}
                         width={getResponsiveValue(wp(26), wp(30), wp(22), wp(13))}
-                        style={{ alignSelf: 'center', borderRadius: 25, backgroundColor: 'white' }}
+                        style={{
+                            alignSelf: 'center',
+                            borderRadius: getResponsiveValue(15, 25, 25, 25),
+                            backgroundColor: 'white'
+                        }}
                     />
                 </View>
                 <View style={{ flex: 1, height: hp(16), }}>
