@@ -133,6 +133,7 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
               width={wp(45)}
               title={translate(lngKey.SignIn)}
               onPress={() => navigation.navigate(Screens.SignIn)}
+              // onPress={() => navigation.navigate(Screens.SignInV2)}
               variant={ButtonVariant.grayBackground}
             />
             <BlankSpace width={wp(3)} />

@@ -8,6 +8,7 @@ export enum Screens {
 
   // ----------------Auth-------------
   SignIn = 'SignIn',
+  SignInV2 = 'SignInV2',
   ForgotPassword = 'ForgotPassword',
   Verification = 'Verification',
   ResetPassword = 'ResetPassword',
@@ -65,13 +66,13 @@ export enum Screens {
   PopularCourses = 'PopularCourses',
   SearchResults = 'SearchResults',
 
-  ChatList='ChatList',
-  ChatScreen='ChatScreen',
-  ComplianceFormDetails='ComplianceFormDetails',
-  EmergencyDetailsScreen='EmergencyDetailsScreen',
-  OpenShiftScreen='OpenShiftScreen',
+  ChatList = 'ChatList',
+  ChatScreen = 'ChatScreen',
+  ComplianceFormDetails = 'ComplianceFormDetails',
+  EmergencyDetailsScreen = 'EmergencyDetailsScreen',
+  OpenShiftScreen = 'OpenShiftScreen',
 
-  MyEmergencyList='MyEmergencyList'
+  MyEmergencyList = 'MyEmergencyList'
 }
 
 export type ScreenParamList = {
@@ -81,6 +82,7 @@ export type ScreenParamList = {
   // [Screens.Main]: undefined;
   // ---------------Auth----------------.
   [Screens.SignIn]: undefined;
+  [Screens.SignInV2]: undefined;
   [Screens.ForgotPassword]: undefined;
   [Screens.Verification]: undefined;
   [Screens.ResetPassword]: undefined;
@@ -138,10 +140,10 @@ export type ScreenParamList = {
   [Screens.PopularCourses]: undefined;
   [Screens.SearchResults]: { searchText: string; selectedCategory: string };
 
-  [Screens.ChatList]:undefined;
-  [Screens.ChatScreen]:undefined;
-  [Screens.ComplianceFormDetails]:undefined;
-  [Screens.EmergencyDetailsScreen]:undefined;
-  [Screens.OpenShiftScreen]:undefined;
-  [Screens.MyEmergencyList]:undefined;
+  [Screens.ChatList]: undefined;
+  [Screens.ChatScreen]: undefined;
+  [Screens.ComplianceFormDetails]: undefined;
+  [Screens.EmergencyDetailsScreen]: undefined;
+  [Screens.OpenShiftScreen]: undefined;
+  [Screens.MyEmergencyList]: undefined;
 };

@@ -352,7 +352,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
           <CustomText
             text={translate(lngKey.Pleasesigninyour)}
             fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={getResponsiveValue(textSize.small_3x, textSize.small_1x, textSize.small_3x, textSize.small_1xl)}
+            fontSize={getResponsiveValue(textSize.small_3x, textSize.extraSmall_4x, textSize.small_1xl, textSize.extraSmall_4x)}
             color={Colors.secondary_003}
           />
         </View>
