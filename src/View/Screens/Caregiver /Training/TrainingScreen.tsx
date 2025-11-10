@@ -13,7 +13,7 @@ import React, {
   ActivityIndicator,
 } from 'react-native';
 import { BlankSpace } from '../../../Components/BlankSpace';
-import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { getResponsiveValue, useResponsive } from '../../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../../Model/Color/useColor';
 import { ColorObject } from '../../../../Model/Color/ColorName';
 import { CustomText } from '../../../Components/CustomText';
@@ -196,7 +196,7 @@ const TrainingScreen = () => {
         <View style={{ paddingHorizontal: wp(4) }}>
           <CustomText
             text={translate(lngKey.MedicalTrainingModules)}
-            fontSize={textSize.medium_3x}
+            fontSize={getResponsiveValue(textSize.medium_3x, textSize.small_3xl, textSize.medium_1x, textSize.small_4x)}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_014}
           />
@@ -214,12 +214,16 @@ const TrainingScreen = () => {
             }}>
             <Image
               source={require('../../../../Assets/Images/search.png')}
-              style={{ width: 20, height: 20, margin: 10 }}
+              style={{
+                width: getResponsiveValue(20, 25, 30, 33),
+                height: getResponsiveValue(20, 25, 30, 33),
+                margin: 10
+              }}
             />
             <TextInput
               style={{
                 flex: 1,
-                fontSize: 16,
+                fontSize: getResponsiveValue(16, 20, 21, 21),
                 color: Colors.secondary_003,
                 fontWeight: '500',
                 fontFamily: FontsVariant.FigtreeMedium,
@@ -262,13 +266,18 @@ const TrainingScreen = () => {
               <View>
                 <CustomText
                   text={translate(lngKey.Topics)}
-                  fontSize={textSize.small_5x}
+                  fontSize={getResponsiveValue(textSize.small_5x, textSize.small_1x, textSize.small_3x, textSize.small_1xl)}
                   fontFamily={FontsVariant.FigtreeMedium}
                   color={Colors.secondary_014}
                 />
                 <FlatList
                   showsHorizontalScrollIndicator={false}
                   data={courseCategories.length > 0 ? courseCategories : []}
+                  ListHeaderComponent={
+                    <>
+
+                    </>
+                  }
                   horizontal
                   contentContainerStyle={{
                     paddingTop: hp(1.5),
@@ -295,7 +304,7 @@ const TrainingScreen = () => {
                         }
                         style={{
                           borderWidth: isSelected ? 0 : 1,
-                          borderRadius: 15,
+                          borderRadius: getResponsiveValue(8, 20, 15, 20),
                           paddingHorizontal: wp(3),
                           paddingVertical: hp(1),
                           borderColor: 'rgba(150, 103, 224, 0.39)',
@@ -305,6 +314,7 @@ const TrainingScreen = () => {
                           flexDirection: 'row',
                           alignItems: 'center',
                         }}>
+
                         <CustomText
                           text={
                             typeof item === 'string'
@@ -323,7 +333,10 @@ const TrainingScreen = () => {
                           <ActivityIndicator
                             size="small"
                             color={Colors.secondary_001}
-                            style={{ marginLeft: wp(2) }}
+                            style={{
+                              marginLeft: wp(2),
+
+                            }}
                           />
                         )}
                       </TouchableOpacity>
@@ -352,67 +365,70 @@ const TrainingScreen = () => {
             >
               {isCurrentlySearching || isSelctAnyTopic ? (
                 // Show search results
-                <> 
-                {searchCoursesPending ?
-                  <TrainingScreenSkeleton
-                    type='item'
-                  /> :
-                  <View style={{ paddingHorizontal: wp(4) }}>
-                    <BlankSpace height={hp(2)} />
-                    <CustomText
-                      text={`${translate(lngKey.SearchResultsfor)} "${searchText || selectTopic
-                        }"`}
-                      fontSize={textSize.medium_2x}
-                      fontFamily={FontsVariant.FigtreeMedium}
-                      color={Colors.secondary_014}
-                    />
-                    <BlankSpace height={hp(2)} />
-                    {isSearching ? (
-                      <View
-                        style={{ alignItems: 'center', paddingVertical: hp(10) }}>
-                        <ActivityIndicator
-                          size="large"
-                          color={Colors.default_001}
-                        />
-                        <BlankSpace height={hp(2)} />
-                        <CustomText
-                          text={translate(lngKey.Searching)}
-                          fontSize={textSize.small_4x}
-                          fontFamily={FontsVariant.FigtreeMedium}
-                          color={Colors.secondary_004}
-                        />
-                      </View>
-                    ) : searchResults.length > 0 ? (
-                      <FlatList
-                        data={searchResults}
-                        renderItem={({ item }) => (
-                          <AllCourseCard
-                            item={item}
-                            onPress={() =>
-                              navigation.navigate(Screens.TrainingDetailsScreen, {
-                                courseId: item.course_id,
-                              })
-                            }
-                            containerStyle={{ marginBottom: wp(4) }}
-                          />
-                        )}
-                        keyExtractor={item => item.course_id}
-                        scrollEnabled={false}
+                <>
+                  {searchCoursesPending ?
+                    <TrainingScreenSkeleton
+                      type='item'
+                    /> :
+                    <View style={{ paddingHorizontal: wp(4) }}>
+                      <BlankSpace height={hp(2)} />
+                      <CustomText
+                        text={`${translate(lngKey.SearchResultsfor)} "${searchText || selectTopic
+                          }"`}
+                        fontSize={textSize.medium_2x}
+                        fontFamily={FontsVariant.FigtreeMedium}
+                        color={Colors.secondary_014}
                       />
-                    ) : (
-                      <View
-                        style={{ alignItems: 'center', paddingVertical: hp(10) }}>
-                        <CustomText
-                          text={`${translate(lngKey.Nocoursesfoundfor)} "${searchText || selectTopic
-                            }"`}
-                          fontSize={textSize.small_4x}
-                          fontFamily={FontsVariant.FigtreeMedium}
-                          color={Colors.secondary_004}
+                      <BlankSpace height={hp(2)} />
+                      {isSearching ? (
+                        <View
+                          style={{
+                            alignItems: 'center',
+                            paddingVertical: hp(10)
+                          }}>
+                          <ActivityIndicator
+                            size="large"
+                            color={Colors.default_001}
+                          />
+                          <BlankSpace height={hp(2)} />
+                          <CustomText
+                            text={translate(lngKey.Searching)}
+                            fontSize={textSize.small_4x}
+                            fontFamily={FontsVariant.FigtreeMedium}
+                            color={Colors.secondary_004}
+                          />
+                        </View>
+                      ) : searchResults.length > 0 ? (
+                        <FlatList
+                          data={searchResults}
+                          renderItem={({ item }) => (
+                            <AllCourseCard
+                              item={item}
+                              onPress={() =>
+                                navigation.navigate(Screens.TrainingDetailsScreen, {
+                                  courseId: item.course_id,
+                                })
+                              }
+                              containerStyle={{ marginBottom: wp(4) }}
+                            />
+                          )}
+                          keyExtractor={item => item.course_id}
+                          scrollEnabled={false}
                         />
-                      </View>
-                    )}
-                  </View>
-                }
+                      ) : (
+                        <View
+                          style={{ alignItems: 'center', paddingVertical: hp(10) }}>
+                          <CustomText
+                            text={`${translate(lngKey.Nocoursesfoundfor)} "${searchText || selectTopic
+                              }"`}
+                            fontSize={textSize.small_4x}
+                            fontFamily={FontsVariant.FigtreeMedium}
+                            color={Colors.secondary_004}
+                          />
+                        </View>
+                      )}
+                    </View>
+                  }
                 </>
               ) : (
                 // Show regular content

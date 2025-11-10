@@ -1,12 +1,12 @@
-import {TouchableOpacity, View, ViewStyle} from 'react-native';
-import {CustomText} from './CustomText';
-import {textSize} from '../../Utils/textSize';
-import {FontsVariant} from '../../Utils/fontsVariant';
-import {useColor} from '../../Model/Color/useColor';
-import {BlankSpace} from './BlankSpace';
-import {CustomImage} from './CustomImage';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
-import {useTranslate} from '../../i18n/useTranslate';
+import { TouchableOpacity, View, ViewStyle } from 'react-native';
+import { CustomText } from './CustomText';
+import { textSize } from '../../Utils/textSize';
+import { FontsVariant } from '../../Utils/fontsVariant';
+import { useColor } from '../../Model/Color/useColor';
+import { BlankSpace } from './BlankSpace';
+import { CustomImage } from './CustomImage';
+import { getResponsiveValue, useResponsive } from '../../Controller/Styles/useResponsive';
+import { useTranslate } from '../../i18n/useTranslate';
 import { lngKey } from '../../i18n/lngKey';
 
 const CategoryHeader = ({
@@ -23,8 +23,8 @@ const CategoryHeader = ({
   topContainerStyle?: ViewStyle;
 }) => {
   const Colors = useColor();
-  const {translate} = useTranslate();
-  const {wp, hp} = useResponsive();
+  const { translate } = useTranslate();
+  const { wp, hp } = useResponsive();
   return (
     <View>
       <View
@@ -38,14 +38,14 @@ const CategoryHeader = ({
         ]}>
         <CustomText
           text={headText}
-          fontSize={textSize.small_5x}
+          fontSize={getResponsiveValue(textSize.small_5x, textSize.small_1xl, textSize.small_4x, textSize.small_1xl)}
           fontFamily={FontsVariant.FigtreeMedium}
           color={Colors.secondary_014}
         />
         {!hideViewAllBtn && (
           <TouchableOpacity
             onPress={() => onPressViewAll && onPressViewAll()}
-            style={{flexDirection: 'row', alignItems: 'center'}}>
+            style={{ flexDirection: 'row', alignItems: 'center' }}>
             <CustomText
               text={translate(lngKey.Viewall)}
               fontSize={textSize.small_4x}
@@ -58,7 +58,7 @@ const CategoryHeader = ({
               height={wp(4)}
               width={wp(4)}
               resizeMode="contain"
-              //   style={{borderRadius: wp(50)}}
+            //   style={{borderRadius: wp(50)}}
             />
           </TouchableOpacity>
         )}

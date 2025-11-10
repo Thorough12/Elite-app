@@ -24,18 +24,26 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
             style={{
                 backgroundColor: Colors.secondary_007,
                 width: getResponsiveValue(wp(88), wp(88), wp(90), wp(90)),
-                height: getResponsiveValue(hp(16), hp(16), hp(16), hp(30)),
-                borderRadius: wp(5),
+                height: getResponsiveValue(hp(16), hp(16), hp(18), hp(30)),
+                borderRadius: getResponsiveValue(wp(5), wp(5), wp(4), wp(3)),
                 marginTop: hp(2),
                 borderWidth: wp(0.1),
                 borderColor: Colors.default_001,
                 elevation: 5,
                 shadowColor: Colors.default_001,
             }}>
-            <View style={{ flexDirection: 'row' }}>
+            <View style={{
+                flexDirection: 'row',
+                padding: getResponsiveValue(wp(1.5), wp(1.5), wp(1.5), wp(1)),
+            }}>
 
-                <View style={{ flex: getResponsiveValue(0.7, 0.7, 0.5, 0.3), alignItems: 'center', justifyContent: 'center',
-                     height: getResponsiveValue(hp(16), hp(16), hp(16), hp(30)), }}>
+                <View style={{
+                    flex: getResponsiveValue(0.7, 0.7, 0.5, 0.25),
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    height: getResponsiveValue(hp(14.5), hp(16), hp(16), hp(27)),
+                    // backgroundColor: 'red'
+                }}>
                     <CustomImage
                         source={
                             item?.profile_picture && item?.profile_picture !== ''
@@ -43,8 +51,8 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
                                 : images.defultPlaceholder
                         }
                         resizeMode="cover"
-                        height={getResponsiveValue(wp(30), wp(30), wp(22), wp(15))}
-                        width={getResponsiveValue(wp(30), wp(30), wp(22), wp(15))}
+                        height={getResponsiveValue(wp(26), wp(30), wp(22), wp(13))}
+                        width={getResponsiveValue(wp(26), wp(30), wp(22), wp(13))}
                         style={{ alignSelf: 'center', borderRadius: 25, backgroundColor: 'white' }}
                     />
                 </View>

@@ -142,10 +142,10 @@ const Settings = ({ navigation }: Props): JSX.Element => {
   const styles = StyleSheet.create({
     mainContainer: {
       backgroundColor: Colors.secondary_057,
-      // backgroundColor: 'lightgreen', //FIXME: Remove after testing
-      width: getResponsiveValue(wp(44), wp(44), wp(44), wp(29)),
-      height: getResponsiveValue(wp(35), wp(35), wp(35), wp(26)),
-      borderRadius: getResponsiveValue(wp(8), wp(8), wp(8), wp(5)),
+      // backgroundColor: 'lightgreen', 
+      width: getResponsiveValue(wp(44), wp(28), wp(44), wp(29)),
+      height: getResponsiveValue(wp(35), wp(28), wp(35), wp(26)),
+      borderRadius: getResponsiveValue(wp(8), wp(3), wp(8), wp(5)),
       borderWidth: wp(0.2),
       borderColor: Colors.secondary_058,
       borderBottomWidth: wp(0.7),
@@ -155,8 +155,8 @@ const Settings = ({ navigation }: Props): JSX.Element => {
     iconCircle: {
       backgroundColor: '#F0E7FF',
       borderRadius: wp(50),
-      width: getResponsiveValue(wp(13), wp(13), wp(13), wp(8)),
-      height: getResponsiveValue(wp(13), wp(13), wp(13), wp(8)),
+      width: getResponsiveValue(wp(13), wp(8), wp(13), wp(8)),
+      height: getResponsiveValue(wp(13), wp(8), wp(13), wp(8)),
 
       justifyContent: 'center',
       alignItems: 'center',
@@ -232,14 +232,14 @@ const Settings = ({ navigation }: Props): JSX.Element => {
           height: getResponsiveValue(hp(10), wp(10), wp(20), wp(12)),
           alignSelf: 'center',
           justifyContent: 'center',
-          borderRadius: getResponsiveValue(wp(5), wp(5), wp(5), wp(3.5)),
+          borderRadius: getResponsiveValue(wp(5), wp(2), wp(5), wp(3.5)),
         }}>
         <TouchableOpacity
           activeOpacity={0.8}
           onPress={() => navigation.navigate(Screens.ProfileDetails)}
           style={{
             width: wp(90),
-            height: getResponsiveValue(hp(20), wp(20), wp(20), wp(12)),
+            height: getResponsiveValue(hp(20), wp(10), wp(20), wp(12)),
             alignSelf: 'center',
             justifyContent: 'center',
             borderRadius: wp(5),
@@ -258,8 +258,8 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                   : images.emptyProfile
               }
               resizeMode="cover"
-              height={getResponsiveValue(wp(13), wp(13), wp(13), wp(7))}
-              width={getResponsiveValue(wp(13), wp(13), wp(13), wp(7))}
+              height={getResponsiveValue(wp(13), wp(7), wp(13), wp(7))}
+              width={getResponsiveValue(wp(13), wp(7), wp(13), wp(7))}
               style={{
                 borderRadius: wp(13) / 2,
                 backgroundColor: Colors.secondary_001,
@@ -271,7 +271,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
               ellipsizeMode="tail"
               numberOfLines={1}
               fontFamily={FontsVariant.FigtreeSemiBold}
-              fontSize={textSize.medium_1x}
+              fontSize={getResponsiveValue(textSize.medium_1x, textSize.small_3x, textSize.medium_1x, textSize.medium_1x)}
               color={Colors.secondary_001}
               style={{ maxWidth: '100%' }}
             />
@@ -279,8 +279,8 @@ const Settings = ({ navigation }: Props): JSX.Element => {
               style={{
                 backgroundColor: Colors.secondary_007,
                 borderRadius: wp(50),
-                height: getResponsiveValue(wp(10), wp(10), wp(10), wp(6)),
-                width: getResponsiveValue(wp(10), wp(10), wp(10), wp(6)),
+                height: getResponsiveValue(wp(10), wp(5), wp(10), wp(6)),
+                width: getResponsiveValue(wp(10), wp(5), wp(10), wp(6)),
                 alignItems: 'center',
                 justifyContent: 'center',
                 position: 'absolute',
@@ -289,8 +289,8 @@ const Settings = ({ navigation }: Props): JSX.Element => {
               <CustomImage
                 source={images.rightarrow}
                 resizeMode="contain"
-                height={getResponsiveValue(wp(4.5), wp(4.5), wp(4.5), wp(3.8))}
-                width={getResponsiveValue(wp(4.5), wp(4.5), wp(4.5), wp(3.8))}
+                height={getResponsiveValue(wp(4.5), wp(2.5), wp(4.5), wp(3))}
+                width={getResponsiveValue(wp(4.5), wp(2.5), wp(4.5), wp(3))}
               />
             </View>
           </View>
@@ -307,10 +307,10 @@ const Settings = ({ navigation }: Props): JSX.Element => {
           {
             // width: getResponsiveValue('90%', ),
             width: getResponsiveValue(wp(90), wp(90), wp(90), wp(93)),
-            minHeight: getResponsiveValue(wp(27), wp(27), wp(27), wp(17)),
+            height: getResponsiveValue(wp(27), wp(20), wp(27), wp(17)),
             alignSelf: 'center',
-            borderRadius: getResponsiveValue(wp(5), wp(5), wp(5), wp(3.5)),
-            gap: getResponsiveValue(wp(0), wp(0), wp(1.5), wp(1)),
+            borderRadius: getResponsiveValue(wp(5), wp(2), wp(5), wp(3.5)),
+            gap: getResponsiveValue(wp(0), wp(1.5), wp(1.5), wp(1)),
             padding: 15,
             // paddingHorizontal: 20
           },
@@ -318,7 +318,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
         <CustomText
           text={translate(lngKey.EmergencyRequestNotification)}
           fontFamily={FontsVariant.FigtreeSemiBold}
-          fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
+          fontSize={getResponsiveValue(textSize.small_3x, textSize.small_1xl, textSize.small_3x, textSize.small_1x)}
           color={Colors.secondary_006}
           style={{ paddingHorizontal: 10 }}
         />
@@ -429,18 +429,25 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                   }
                 }, 200);
               }}>
-              <View style={{ flex: 1 }}>
+              <View style={{
+                flex: 1,
+                gap: getResponsiveValue(hp(0), hp(4), hp(0), hp(0))
+              }}>
                 <View
                   style={[
                     styles.iconCircle,
-                    { marginTop: wp(4), marginLeft: wp(4) },
+                    {
+                      marginTop: wp(4),
+                      marginLeft: wp(4)
+                    },
+
                   ]}>
                   <View
                     style={{
                       backgroundColor: '#9667E01A',
                       borderRadius: wp(50),
-                      width: wp(10),
-                      height: wp(10),
+                      width: wp(11),
+                      height: wp(11),
                       justifyContent: 'center',
                       alignItems: 'center',
 
@@ -454,8 +461,8 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                     <CustomImage
                       source={item.icon}
                       resizeMode="contain"
-                      height={getResponsiveValue(wp(6), wp(6), wp(6), wp(4))}
-                      width={getResponsiveValue(wp(6), wp(6), wp(6), wp(4))}
+                      height={getResponsiveValue(wp(6), wp(4), wp(6), wp(4))}
+                      width={getResponsiveValue(wp(6), wp(4), wp(6), wp(4))}
                     />
                   </View>
                 </View>
@@ -464,21 +471,21 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                   style={{
                     flexDirection: 'row',
                     alignItems: 'center',
-                    marginHorizontal: wp(4),
+                    marginHorizontal: getResponsiveValue(wp(4), wp(3), wp(4), wp(4)),
                     justifyContent: 'space-between',
                   }}>
                   <CustomText
                     text={translate(item.title)}
                     fontFamily={FontsVariant.FigtreeSemiBold}
-                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_2x)}
+                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_1x, textSize.small_3x, textSize.small_2x)}
                     color={Colors.secondary_006}
                   />
                   <View
                     style={{
                       borderRadius: wp(50),
                       borderWidth: wp(0.4),
-                      height: getResponsiveValue(wp(9.5), wp(9.5), wp(9.5), wp(6)),
-                      width: getResponsiveValue(wp(9.5), wp(9.5), wp(9.5), wp(6)),
+                      height: getResponsiveValue(wp(9.5), wp(6), wp(9.5), wp(6)),
+                      width: getResponsiveValue(wp(9.5), wp(6), wp(9.5), wp(6)),
                       alignContent: 'center',
                       justifyContent: 'center',
                       borderColor: Colors.secondary_015,
@@ -487,8 +494,8 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                     <CustomImage
                       source={images.sidearrow}
                       resizeMode="contain"
-                      height={getResponsiveValue(wp(4), wp(4), wp(4), wp(2.8))}
-                      width={getResponsiveValue(wp(4), wp(4), wp(4), wp(2.8))}
+                      height={getResponsiveValue(wp(4), wp(2.5), wp(4), wp(2.8))}
+                      width={getResponsiveValue(wp(4), wp(2.5), wp(4), wp(2.8))}
                     />
                   </View>
                 </View>

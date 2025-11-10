@@ -6,50 +6,50 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import {useResponsive} from '../../../../Controller/Styles/useResponsive';
-import {BlankSpace} from '../../../Components/BlankSpace';
+import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { BlankSpace } from '../../../Components/BlankSpace';
 import AppointmentCard from '../../../Components/Caregiver/AssignshiftCard';
 import CommonHeader from '../../../Components/CommonHeader';
 import Defaultbackground from '../../../Components/Defaultbackground';
 import RBSheetWrapper from '../../../../Adapter/BottomSheet/RBSheetWraper';
-import {useEffect, useState} from 'react';
-import {CustomImage} from '../../../Components/CustomImage';
-import {images} from '../../../../Utils/ImagePath';
-import {CustomText} from '../../../Components/CustomText';
-import {FontsVariant} from '../../../../Utils/fontsVariant';
-import {textSize} from '../../../../Utils/textSize';
-import {Colors} from 'react-native/Libraries/NewAppScreen';
-import {Button, ButtonVariant} from '../../../Components/Button';
-import {SizeType, useSize} from '../../../../Utils/useSize';
-import {CustomPaginatedFlatList} from '../../../Components/CustomPaginatedFlatList';
-import {useAppSelector} from '../../../../Adapter/Redux/Store/useAppSelector';
+import { useEffect, useState } from 'react';
+import { CustomImage } from '../../../Components/CustomImage';
+import { images } from '../../../../Utils/ImagePath';
+import { CustomText } from '../../../Components/CustomText';
+import { FontsVariant } from '../../../../Utils/fontsVariant';
+import { textSize } from '../../../../Utils/textSize';
+import { Colors } from 'react-native/Libraries/NewAppScreen';
+import { Button, ButtonVariant } from '../../../Components/Button';
+import { SizeType, useSize } from '../../../../Utils/useSize';
+import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
+import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
 import {
   usePendingAppointments,
   useScheduleAcceptOrRejectAPI,
 } from '../../../../Utils/apiAppointmentsMethods';
 import React from 'react';
-import {Schedule} from '../../../../Types/AppointmentSchedule';
+import { Schedule } from '../../../../Types/AppointmentSchedule';
 import ConfirmScheduleModal from './ConfirmScheduleModal';
-import {RescheduleRequest} from '../../../../Types/Schedule';
+import { RescheduleRequest } from '../../../../Types/Schedule';
 import {
   filterNewAppointment,
   rejectNewAppointment,
   setAppointmentId,
 } from '../../../../Model/Appointment/appointmentSlice';
-import {colorLog} from '../../../../Utils/colorLog';
-import {useAppDispatch} from '../../../../Adapter/Redux/Store/useAppDispatch';
+import { colorLog } from '../../../../Utils/colorLog';
+import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import RejectScheduleModal from './RejectScheduleModal';
-import {useTranslate} from '../../../../i18n/useTranslate';
-import {lngKey} from '../../../../i18n/lngKey';
+import { useTranslate } from '../../../../i18n/useTranslate';
+import { lngKey } from '../../../../i18n/lngKey';
 import { useNavigation } from '@react-navigation/native';
 import { NavigationProp } from '../../../../Types/CommonTypes';
 import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 
 const NewAssignedShiftScreen = () => {
-  const {wp, hp} = useResponsive();
-  const {getSize} = useSize();
+  const { wp, hp } = useResponsive();
+  const { getSize } = useSize();
   const dispatch = useAppDispatch();
-  const {translate} = useTranslate();
+  const { translate } = useTranslate();
   const navigation = useNavigation<NavigationProp>();
   //Redux State
   const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
@@ -63,9 +63,9 @@ const NewAssignedShiftScreen = () => {
   } = pendingAppointment;
 
   //API Call hooks
-  const {fetchPendingAppointments, isFetchingPendingAppointments, currentPage} =
+  const { fetchPendingAppointments, isFetchingPendingAppointments, currentPage } =
     usePendingAppointments(access_token);
-  const {scheduleAcceptOrReject, isAcceptingOrRejecting} =
+  const { scheduleAcceptOrReject, isAcceptingOrRejecting } =
     useScheduleAcceptOrRejectAPI(access_token);
 
   //UseState
@@ -80,17 +80,17 @@ const NewAssignedShiftScreen = () => {
     status: boolean;
     body: RescheduleRequest;
     schedule_id: string;
-  } | null>({status: false, body: defaultRescheduleRequest, schedule_id: ''});
+  } | null>({ status: false, body: defaultRescheduleRequest, schedule_id: '' });
   const [modalVisible, setModalVisible] = useState<{
     status: boolean;
     body: RescheduleRequest;
     schedule_id: string;
-  } | null>({status: false, body: defaultRescheduleRequest, schedule_id: ''});
+  } | null>({ status: false, body: defaultRescheduleRequest, schedule_id: '' });
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   const handelRefresh = () => {
     setIsRefreshing(true);
-    fetchPendingAppointments({page: 1, limit: 5});
+    fetchPendingAppointments({ page: 1, limit: 5 });
   };
 
   useEffect(() => {
@@ -107,19 +107,19 @@ const NewAssignedShiftScreen = () => {
         <CommonHeader
           title={translate(lngKey.NewAssignedShiftListing)}
           isBack
-          mainContainerStyle={{top: 0}}
+          mainContainerStyle={{ top: 0 }}
         />
         <BlankSpace height={hp(2)} />
-        <View style={{flex: 1, width: '100%'}}>
+        <View style={{ flex: 1, width: '100%' }}>
           <CustomPaginatedFlatList
             data={pendingAppointmentSchedule}
-            renderItem={({item}: {item: Schedule}) => (
-              <View style={{alignItems: 'center', width: '100%'}}>
+            renderItem={({ item }: { item: Schedule }) => (
+              <View style={{ alignItems: 'center', width: '100%' }}>
                 <AppointmentCard
-                onPress={() => {
-                  dispatch(setAppointmentId(item.id));
-                  navigation.navigate(Screens.PatientDetails);
-                }}
+                  onPress={() => {
+                    dispatch(setAppointmentId(item.id));
+                    navigation.navigate(Screens.PatientDetails);
+                  }}
                   item={item}
                   cardWidth={wp(90)}
                   setShowConfirmModal={val => setModalVisible(val)}
@@ -136,7 +136,7 @@ const NewAssignedShiftScreen = () => {
               if (currentPage > paginationForPendingAppointment.total_pages) {
                 return;
               }
-              fetchPendingAppointments({page: currentPage + 1, limit: 5});
+              fetchPendingAppointments({ page: currentPage + 1, limit: 5 });
             }}
           />
         </View>
@@ -192,7 +192,7 @@ const NewAssignedShiftScreen = () => {
           ) {
             scheduleAcceptOrReject({
               scheduleId: showRejectModal.schedule_id,
-              body: {...showRejectModal.body, reason: reason},
+              body: { ...showRejectModal.body, reason: reason },
             })
               .then(res => {
                 colorLog.green(res);
