@@ -383,7 +383,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               ellipsizeMode="tail"
               numberOfLines={1}
               fontFamily={FontsVariant.FigtreeSemiBold}
-              fontSize={getResponsiveValue(textSize.medium_1x, textSize.medium_1x, textSize.medium_1x, textSize.small_3x)}
+              fontSize={getResponsiveValue(textSize.medium_1x, textSize.small_4x, textSize.medium_1x, textSize.small_3x)}
               color={Colors.secondary_001}
               style={{ maxWidth: '100%' }}
             />
@@ -401,8 +401,8 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               <CustomImage
                 source={images.rightarrow}
                 resizeMode="contain"
-                height={getResponsiveValue(wp(4.5), wp(3), wp(4.5), wp(3.5))}
-                width={getResponsiveValue(wp(4.5), wp(3), wp(4.5), wp(3.5))}
+                height={getResponsiveValue(wp(4.5), wp(3), wp(4), wp(3.5))}
+                width={getResponsiveValue(wp(4.5), wp(3), wp(4), wp(3.5))}
               />
             </View>
           </View>
@@ -426,7 +426,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
       // >
 
       <RBSheetWrapper
-        height={hp(70)}
+        height={getResponsiveValue(hp(70), hp(79), hp(70), hp(75))}
         visible={modalVisible}
         onClose={() => setModalVisible(false)}>
         <ScrollView
@@ -468,7 +468,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
 
           <CustomText
             text={translate(lngKey.Days)}
-            fontSize={textSize.small_4x}
+            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1x, textSize.small_4x, textSize.small_1x)}
             fontFamily={FontsVariant.FigtreeSemiBold}
             style={{ marginBottom: hp(1), color: Colors.secondary_014 }}
           />
@@ -521,13 +521,13 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                     marginRight: wp(2),
                     alignItems: 'center',
                     justifyContent: 'center',
-                    height: hp(7),
-                    width: wp(14),
+                    height: getResponsiveValue(hp(7), hp(11), hp(7), hp(7.5)),
+                    width: getResponsiveValue(wp(14), wp(12), wp(14), wp(10)),
                     opacity: isEnabled ? 1 : 0.4,
                   }}>
                   <CustomText
                     fontFamily={FontsVariant.FigtreeSemiBold}
-                    fontSize={textSize.small_4x}
+                    fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1x, textSize.small_4x, textSize.extraSmall_4x)}
                     text={day.slice(0, 3)}
                     color={
                       isActive
@@ -541,8 +541,8 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                   {isSelected && (
                     <View
                       style={{
-                        height: wp(1.5),
-                        width: wp(1.5),
+                        height: getResponsiveValue(wp(1.5), wp(1.2), wp(1.5), wp(1.1)),
+                        width: getResponsiveValue(wp(1.5), wp(1.2), wp(1.5), wp(1.1)),
                         borderRadius: wp(1),
                         backgroundColor: isActive ? '#fff' : Colors.default_001,
                         marginTop: hp(0.5),
@@ -564,7 +564,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               }}>
               <CustomText
                 text={`${translate(lngKey.Settimefor)} ${activeDay}`}
-                fontSize={textSize.small_4x}
+                fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1x, textSize.small_4x, textSize.small_1x)}
                 fontFamily={FontsVariant.FigtreeSemiBold}
                 style={{
                   marginBottom: hp(2),
@@ -592,12 +592,13 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                     height={wp(5)}
                     width={wp(5)}
                     style={{ marginRight: wp(2) }}
+                    resizeMode='contain'
                   />
                   <View>
                     <CustomText
                       text={translate(lngKey.StartTime)}
                       color={Colors.secondary_004}
-                      fontSize={textSize.small_2x}
+                      fontSize={getResponsiveValue(textSize.small_2x, textSize.small_1x, textSize.small_2x, textSize.small_1x)}
                     />
                     <CustomText
                       text={activeDayData.startTime || '00:00'}
@@ -623,13 +624,14 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                     source={images.clock}
                     height={wp(5)}
                     width={wp(5)}
+                    resizeMode='contain'
                     style={{ marginRight: wp(2) }}
                   />
                   <View>
                     <CustomText
                       text={translate(lngKey.EndTime)}
                       color={Colors.secondary_004}
-                      fontSize={textSize.small_2x}
+                      fontSize={getResponsiveValue(textSize.small_2x, textSize.small_1x, textSize.small_2x, textSize.small_1x)}
                     />
                     <CustomText
                       text={activeDayData.endTime || '00:00'}
@@ -671,21 +673,21 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
             }}>
             <Text
               style={{
-                fontSize: textSize.small_5xl,
+                fontSize: getResponsiveValue(textSize.small_5xl, textSize.medium_5x, textSize.small_5xl, textSize.medium_5x),
                 color: Colors.secondary_014,
-                marginRight: wp(2),
+                marginRight: getResponsiveValue(wp(2), wp(1), wp(2), wp(1)),
               }}>
               •
             </Text>
             <CustomText
               text={translate(lngKey.ServiceType)}
-              fontSize={textSize.small_4x}
+              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1x, textSize.small_4x, textSize.small_1x)}
               color={Colors.secondary_014}
               style={{ marginRight: wp(1) }}
             />
             <CustomText
               text={translate(lngKey.HomeCare)}
-              fontSize={textSize.small_4x}
+              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1x, textSize.small_4x, textSize.small_1x)}
               color={Colors.default_001}
               fontFamily={FontsVariant.FigtreeSemiBold}
             />
@@ -702,7 +704,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               isButtonDisabled={isPending}
               title={translate(lngKey.SendRequest)}
               width={wp(90)}
-              height={hp(6)}
+              height={getResponsiveValue(hp(6), hp(12), hp(6), hp(8))}
               variant={ButtonVariant.defaultBackground}
               onPress={async () => {
                 const location = await handleGetLocation();
@@ -723,7 +725,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                   mutate(body);
                 }
               }}
-              titleSize={getSize(SizeType.small_4x)}
+              titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.large_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
             />
           </View>
         </ScrollView>

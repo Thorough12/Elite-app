@@ -1,6 +1,6 @@
-import {DimensionValue, StyleProp, TouchableOpacity, View, ViewStyle} from 'react-native';
+import { DimensionValue, StyleProp, TouchableOpacity, View, ViewStyle } from 'react-native';
 import React from 'react';
-import FastImage, {FastImageProps} from 'react-native-fast-image';
+import FastImage, { FastImageProps } from 'react-native-fast-image';
 export interface CustomImagePropType extends FastImageProps {
   width: DimensionValue;
   height: DimensionValue;
@@ -25,7 +25,7 @@ export const CustomImage: React.FC<CustomImagePropType> = props => {
   const imageJSX = (
     <FastImage
       {...props}
-      style={[{width: props.width, height: props.height}, props.style]}
+      style={[{ width: props.width, height: props.height }, props.style]}
     />
   );
 
