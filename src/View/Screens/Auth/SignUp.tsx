@@ -343,7 +343,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
         <CustomText
           text={translate(lngKey.DOB)}
           fontFamily={FontsVariant.FigtreeSemiBold}
-          fontSize={getResponsiveValue(textSize.small_2xl, textSize.small_2x, textSize.small_2x, textSize.small_1x)}
+          fontSize={getResponsiveValue(textSize.small_2xl, textSize.small_2x, textSize.small_1x, textSize.small_1x)}
           color={Colors.secondary_003}
         />
         <BlankSpace height={hp(1)} />
@@ -406,12 +406,13 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
         <BlankSpace height={hp(2)} />
         <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
-          inputTextSize={textSize.small_2xl}
+          inputTextSize={getResponsiveValue(textSize.small_2xl, textSize.small_2x, textSize.small_2x, textSize.small_2xl)}
           variant={InputVariant.SECONDARY}
           placeHolder={translate(lngKey.Enterbio)}
           keyboardType="default"
           label={translate(lngKey.Description)}
           leftIcon={true}
+
           leftImage={images.inactiveassesment}
           onBlur={handleBlur('user_description')}
           value={values.user_description}
@@ -603,7 +604,8 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
                 />
                 <BlankSpace height={hp(2)} />
                 <CustomDropdown
-                  dropdownPosition={'bottom'}
+                  // dropdownPosition={'bottom'}
+                  dropdownPosition={'top'}
                   label={translate(lngKey.Services)}
                   data={service}
                   values={values?.services || []} // Formik current value

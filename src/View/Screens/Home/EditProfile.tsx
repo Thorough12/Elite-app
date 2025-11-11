@@ -268,7 +268,7 @@ const EditProfile = () => {
         <CustomText
           text={translate(lngKey.DOB)}
           fontFamily={FontsVariant.FigtreeSemiBold}
-          fontSize={getResponsiveValue(textSize.small_4x, textSize.small_3x, textSize.small_3xl, textSize.small_1x)}
+          fontSize={getResponsiveValue(textSize.small_4x, textSize.small_3x, textSize.small_2x, textSize.small_1x)}
           color={Colors.secondary_003}
         />
         <BlankSpace height={hp(1)} />
