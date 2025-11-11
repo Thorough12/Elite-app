@@ -118,7 +118,7 @@ const CaregiverAboutDetails = () => {
         backgroundColor="transparent"
         barStyle="dark-content"
       />
-      <View style={{ height: hp(60), position: 'relative' }}>
+      <View style={{ height: hp(60), position: 'relative'}}>
         <Image
           source={
             user?.profile_picture && user?.profile_picture !== ''
@@ -138,16 +138,17 @@ const CaregiverAboutDetails = () => {
           <View
             style={{
               width: '100%',
-              height: hp(20),
+              height: getOrientationValue(hp(20),wp(20)),
               backgroundColor: 'transparent',
               justifyContent: 'center',
               alignItems: 'center',
+              paddingTop : getOrientationValue(undefined,hp(20))
             }}>
             <View
               style={{
-                backgroundColor: 'rgba(255, 255, 255, 0.95)',
+                backgroundColor: 'rgb(255, 255, 255)',
                 width: wp(90),
-                height: wp(20),
+                height: hp(20),
                 borderRadius: wp(4),
                 shadowColor: '#000',
                 shadowOffset: {
@@ -280,7 +281,7 @@ const CaregiverAboutDetails = () => {
             />
           </TouchableOpacity>
 
-          <View style={{ paddingTop: hp(5) }}>
+          <View style={{ paddingTop: getOrientationValue(hp(5),wp(1)) }}>
             <View
               style={{
                 // marginLeft: wp(9),
@@ -315,7 +316,7 @@ const CaregiverAboutDetails = () => {
             <BlankSpace height={hp(0.5)} />
             <CustomText
               text={user?.full_name}
-              fontSize={textSize.medium_3x}
+              fontSize={getResponsiveValue(textSize.medium_3x,textSize.medium_1x,textSize.medium_2x,textSize.small_5x)}
               fontFamily={FontsVariant.FigtreeBold}
               color={Colors.secondary_006}
             />
@@ -336,7 +337,7 @@ const CaregiverAboutDetails = () => {
                     }}>
                     <CustomText
                       text={service?.name || ''}
-                      fontSize={textSize.small_3x}
+                      fontSize={getResponsiveValue(textSize.small_3x,textSize.small_1xl,textSize.small_2x,textSize.small_1x)}
                       fontFamily={FontsVariant.FigtreeRegular}
                       color={Colors.secondary_006}
                     />
@@ -372,7 +373,7 @@ const CaregiverAboutDetails = () => {
           flex: 1,
           borderTopLeftRadius: wp(6),
           borderTopRightRadius: wp(6),
-          marginTop: -hp(3),
+          marginTop: hp(3),
           overflow: 'hidden',
         }}>
         <View style={{ padding: 20 }}>
@@ -496,7 +497,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
     },
     blurContainer: {
       width: '100%',
-      height: hp(20),
+      height: getOrientationValue(hp(20),wp(20)),
       backgroundColor: 'rgba(32, 31, 33, 0.01)',
     },
     infoBox: {

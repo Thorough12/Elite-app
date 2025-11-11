@@ -13,7 +13,7 @@ import React, {
   ActivityIndicator,
 } from 'react-native';
 import { BlankSpace } from '../../../Components/BlankSpace';
-import { getResponsiveValue, useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../../Model/Color/useColor';
 import { ColorObject } from '../../../../Model/Color/ColorName';
 import { CustomText } from '../../../Components/CustomText';
@@ -174,7 +174,7 @@ const TrainingScreen = () => {
   // Updated interpolation with smoother ranges to prevent blinking
   const topicHeight = scrollY.interpolate({
     inputRange: [0, 30, 80, 120],
-    outputRange: [hp(11), hp(9), hp(3), 2], // Never goes to 0 to prevent layout jumps
+    outputRange: [getOrientationValue(hp(11),wp(11)), getOrientationValue(hp(9),wp(9)),getOrientationValue(hp(3),wp(3)), 2], // Never goes to 0 to prevent layout jumps
     extrapolate: 'clamp',
   });
 
@@ -250,7 +250,7 @@ const TrainingScreen = () => {
           courseCategoriesPending ? (
           <TrainingScreenSkeleton />
         ) : (
-          <>
+          <View>
             <Animated.View
               style={{
                 height: topicHeight,
@@ -262,8 +262,8 @@ const TrainingScreen = () => {
               renderToHardwareTextureAndroid={true}
               pointerEvents="box-none"
             >
-              <BlankSpace height={hp(2)} />
-              <View>
+              <BlankSpace height={wp(2)} />
+              <View style={{}}>
                 <CustomText
                   text={translate(lngKey.Topics)}
                   fontSize={getResponsiveValue(textSize.small_5x, textSize.small_1x, textSize.small_3x, textSize.small_1xl)}
@@ -273,11 +273,6 @@ const TrainingScreen = () => {
                 <FlatList
                   showsHorizontalScrollIndicator={false}
                   data={courseCategories.length > 0 ? courseCategories : []}
-                  ListHeaderComponent={
-                    <>
-
-                    </>
-                  }
                   horizontal
                   contentContainerStyle={{
                     paddingTop: hp(1.5),
@@ -347,6 +342,7 @@ const TrainingScreen = () => {
             </Animated.View>
             <BlankSpace height={hp(2)} />
             <Animated.ScrollView
+              contentContainerStyle={{paddingBottom : getOrientationValue(hp(12),wp(12))}}
               showsVerticalScrollIndicator={false}
               scrollEventThrottle={8} // Reduced for smoother animation
               bounces={false} // Prevents overscroll interference
@@ -375,7 +371,7 @@ const TrainingScreen = () => {
                       <CustomText
                         text={`${translate(lngKey.SearchResultsfor)} "${searchText || selectTopic
                           }"`}
-                        fontSize={textSize.medium_2x}
+                        fontSize={getResponsiveValue(textSize.medium_2x,textSize.medium_1x,textSize.small_5xl,textSize.small_3x)}
                         fontFamily={FontsVariant.FigtreeMedium}
                         color={Colors.secondary_014}
                       />
@@ -393,7 +389,7 @@ const TrainingScreen = () => {
                           <BlankSpace height={hp(2)} />
                           <CustomText
                             text={translate(lngKey.Searching)}
-                            fontSize={textSize.small_4x}
+                            fontSize={getResponsiveValue(textSize.small_4x,textSize.small_3x,textSize.small_2xl,textSize.small_2x)}
                             fontFamily={FontsVariant.FigtreeMedium}
                             color={Colors.secondary_004}
                           />
@@ -421,7 +417,7 @@ const TrainingScreen = () => {
                           <CustomText
                             text={`${translate(lngKey.Nocoursesfoundfor)} "${searchText || selectTopic
                               }"`}
-                            fontSize={textSize.small_4x}
+                            fontSize={getResponsiveValue(textSize.small_4x,textSize.small_3x,textSize.small_2xl,textSize.small_2x)}
                             fontFamily={FontsVariant.FigtreeMedium}
                             color={Colors.secondary_004}
                           />
@@ -445,7 +441,7 @@ const TrainingScreen = () => {
                         containerStyle={{ paddingLeft: wp(4) }}
                         data={ongoingCourses?.courses}
                         renderItem={({ item }: { item: OngoingCourseDetails }) => (
-                          <TrainingCard itemWidth={wp(78)} item={item} />
+                          <TrainingCard itemWidth={getResponsiveValue(wp(78),hp(78),wp(72),hp(72))} item={item} />
                         )}
                         itemWidth={wp(78)}
                       />
@@ -465,7 +461,7 @@ const TrainingScreen = () => {
                         renderItem={({ item }: { item: Course }) => (
                           <TrainingCard
                             hideProgressBar
-                            itemWidth={wp(78)}
+                            itemWidth={getResponsiveValue(wp(78),hp(78),wp(72),hp(72))}
                             item={item}
                           />
                         )}
@@ -507,7 +503,7 @@ const TrainingScreen = () => {
                 </>
               )}
             </Animated.ScrollView>
-          </>
+          </View>
         )}
       </View>
     </View>

@@ -4,7 +4,7 @@ import { CustomText } from '../CustomText';
 import { BlankSpace } from '../BlankSpace';
 import { textSize } from '../../../Utils/textSize';
 import { FontsVariant } from '../../../Utils/fontsVariant';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { ColorObject } from '../../../Model/Color/ColorName';
 import { Video, VideoStatus } from '../../../Types/TrainingType';
@@ -29,13 +29,13 @@ const ContentPlayCard = ({
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
   const currentVideo = useAppSelector((state) => state.TrainingSlice.currentVideo);
-  
+
   // Add state for image loading error handling
   const [imageError, setImageError] = useState(false);
-  
+
   // Extract thumbnail from video URL
   const { thumbnail, loading, error } = useVideoThumbnail(item?.video_url);
- 
+
   // Check if this is the current video
   const isCurrentVideo = currentVideo?.id === item?.id;
 
@@ -83,21 +83,21 @@ const ContentPlayCard = ({
     if (imageError) {
       return require('../../../Assets/Images/training_image.png');
     }
-    
+
     // If still loading, show default image
     if (loading) {
       return require('../../../Assets/Images/training_image.png');
     }
-    
+
     // If thumbnail exists and no extraction error, try to use it
     if (thumbnail && !error && thumbnail.path) {
       // Ensure the path is valid
-      const thumbnailUri = thumbnail.path.startsWith('file://') 
-        ? thumbnail.path 
+      const thumbnailUri = thumbnail.path.startsWith('file://')
+        ? thumbnail.path
         : `file://${thumbnail.path}`;
       return { uri: thumbnailUri };
     }
-    
+
     // Fallback to default image
     return require('../../../Assets/Images/training_image.png');
   };
@@ -134,7 +134,7 @@ const ContentPlayCard = ({
             <View style={styles.infoContainer}>
               <CustomText
                 text={item?.title}
-                fontSize={textSize.small_4x}
+                fontSize={getResponsiveValue(textSize.small_4x,textSize.small_3x,textSize.small_3xl,textSize.small_2xl)}
                 fontFamily={FontsVariant.FigtreeMedium}
                 color={Colors.secondary_003}
               />
@@ -142,8 +142,8 @@ const ContentPlayCard = ({
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <CustomImage
                   source={images.clock_gray}
-                  height={wp(2.5)}
-                  width={wp(2.5)}
+                  height={getOrientationValue(wp(2.5),hp(2.5))}
+                  width={getOrientationValue(wp(2.5),hp(2.5))}
                   resizeMode="contain"
                 />
                 <BlankSpace width={wp(1)} />
@@ -181,7 +181,7 @@ const ContentPlayCard = ({
             <View style={styles.infoContainer}>
               <CustomText
                 text={item?.title}
-                fontSize={textSize.small_4x}
+                fontSize={getResponsiveValue(textSize.small_4x,textSize.small_3x,textSize.small_3xl,textSize.small_2xl)}
                 fontFamily={FontsVariant.FigtreeMedium}
                 color={Colors.secondary_003}
               />
@@ -189,8 +189,8 @@ const ContentPlayCard = ({
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <CustomImage
                   source={images.clock_gray}
-                  height={wp(2.5)}
-                  width={wp(2.5)}
+                  height={getOrientationValue(wp(2.5),hp(2.5))}
+                  width={getOrientationValue(wp(2.5),hp(2.5))}
                   resizeMode="contain"
                 />
                 <BlankSpace width={wp(1)} />
@@ -250,9 +250,9 @@ const makeStyles = (
       justifyContent: 'center',
     },
     rightIconContainer: {
-      width: hp(3.5),
-      height: hp(3.5),
-      borderRadius: hp(3.5) / 2,
+      width: getOrientationValue(hp(3.5),wp(3.5)),
+      height: getOrientationValue(hp(3.5),wp(3.5)),
+      borderRadius: getOrientationValue(hp(3.5) / 2,wp(3.5) /2),
       alignItems: 'center',
       justifyContent: 'center',
       marginLeft: wp(2),

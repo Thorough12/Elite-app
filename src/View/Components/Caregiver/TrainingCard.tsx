@@ -1,6 +1,6 @@
 import React from 'react';
 import {View, StyleSheet, Image, TouchableOpacity} from 'react-native';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {getResponsiveValue, useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
 import {CustomText} from '../CustomText';
 import {textSize} from '../../../Utils/textSize';
@@ -73,15 +73,15 @@ const TrainingCard = ({
         <View style={styles.headerRow}>
           <CustomText
             text={courseData?.course_name}
-            fontSize={textSize.small_4x}
+            fontSize={getResponsiveValue(textSize.small_4x,textSize.small_2xl,textSize.small_3xl,textSize.small_2x)}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_003}
           />
 
           <Button
             titleSize={getSize(SizeType.small_4x)}
-            height={hp(3.6)}
-            width={wp(20)}
+            height={getResponsiveValue(hp(3.6),wp(3.6),hp(4),wp(4))}
+            width={getResponsiveValue(wp(20),hp(20),wp(18),hp(18))}
             title={translate(lngKey.View)}
             isButtonDisabled={false}
             onPress={() =>
@@ -95,7 +95,7 @@ const TrainingCard = ({
         <BlankSpace height={hp(1)} />
         <CustomText
           text={courseData?.course_description}
-          fontSize={textSize.small_3x}
+          fontSize={getResponsiveValue(textSize.small_3x,textSize.small_1xl,textSize.small_2x,textSize.small_1x)}
           numberOfLines={2}
           ellipsizeMode="tail"
           fontFamily={FontsVariant.FigtreeRegular}
@@ -134,7 +134,7 @@ const TrainingCard = ({
               } ${translate('modulesof')} ${
                 'total_videos' in item ? item?.total_videos : 0
               }`}
-              fontSize={textSize.small_2xl}
+              fontSize={getResponsiveValue(textSize.small_2xl,textSize.small_1xl,textSize.small_2x,textSize.small_1x)}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_004}
               style={{alignSelf: 'center'}}

@@ -1,13 +1,13 @@
 /* eslint-disable react-native/no-inline-styles */
 import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
-import { View, FlatList, TouchableOpacity, ActivityIndicator, Linking, Alert, Platform } from 'react-native';
+import { View, FlatList, TouchableOpacity, ActivityIndicator, Linking, Alert, Platform, ScrollView } from 'react-native';
 import VideoPlayer from '../../../Components/Caregiver/VideoPlayer';
 import { CustomText } from '../../../Components/CustomText';
 import { textSize } from '../../../../Utils/textSize';
 import { FontsVariant } from '../../../../Utils/fontsVariant';
 import { useColor } from '../../../../Model/Color/useColor';
 import { CustomImage } from '../../../Components/CustomImage';
-import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../../Controller/Styles/useResponsive';
 import { BlankSpace } from '../../../Components/BlankSpace';
 import ContentPlayCard from '../../../Components/Caregiver/ContentPlayCard';
 import CategoryHeader from '../../../Components/CategoryHeader';
@@ -382,7 +382,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
   }
 
   return (
-    <View style={{ flex: 1, backgroundColor: 'white' }}>
+    <ScrollView style={{ flex: 1, backgroundColor: 'white' }}>
       <ImageViewModal visible={modalVisibleForImg} donwloadFile={courseDetails?.course?.certificate} imageUrl={courseDetails?.course?.certificate_url_image} onClose={() => {
         setModalVisibleForImg(false);
       }} />
@@ -390,13 +390,13 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
       <TouchableOpacity
         style={{
           borderRadius: wp(11) / 2,
-          height: wp(11),
-          width: wp(11),
+          height: getOrientationValue(wp(11),hp(11)),
+          width: getOrientationValue(wp(11),hp(11)),
           alignItems: 'center',
           justifyContent: 'center',
           position: 'absolute',
-          top: hp(6),
-          left: wp(4),
+          top: getOrientationValue(hp(6),wp(6)),
+          left: getOrientationValue(wp(4),hp(4)),
           backgroundColor: 'rgba(255, 255, 255, 0.5)',
           zIndex: 10,
           borderWidth: 1,
@@ -406,8 +406,8 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
         onPress={handleGoBack}>
         <CustomImage
           source={require('../../../../Assets/Images/backarrow.png')}
-          height={wp(5)}
-          width={wp(5)}
+          height={getOrientationValue(wp(5),hp(5))}
+          width={getOrientationValue(wp(5),hp(5))}
           resizeMode="contain"
         />
       </TouchableOpacity>
@@ -487,7 +487,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
             <View style={{ flex: 3 }}>
               <CustomText
                 text={courseDetails.course?.course_name || 'Course Name'}
-                fontSize={textSize.small_2xl}
+                fontSize={getResponsiveValue(textSize.small_2xl,textSize.small_2x,textSize.small_2x,textSize.small_1xl)}
                 fontFamily={FontsVariant.FigtreeMedium}
                 color={Colors.default_001}
               />
@@ -498,7 +498,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
 
           <CustomText
             text={courseDetails.course?.course_description || 'Course description'}
-            fontSize={textSize.small_5x}
+            fontSize={getResponsiveValue(textSize.small_5x,textSize.small_4x,textSize.small_3xl,textSize.small_3x)}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_006}
           />
@@ -508,28 +508,28 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <CustomImage
               source={require('../../../../Assets/Images/clock_gray.png')}
-              height={wp(2.5)}
-              width={wp(2.5)}
+              height={getOrientationValue(wp(2.5),hp(2.5))}
+              width={getOrientationValue(wp(2.5),hp(2.5))}
               resizeMode="contain"
             />
             <BlankSpace width={wp(1)} />
             <CustomText
               text={courseDetails.course?.total_duration || '0 min'}
-              fontSize={textSize.small_2x}
+              fontSize={getResponsiveValue(textSize.small_2x,textSize.small_1xl,textSize.small_1xl,textSize.small_1x)}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_054}
             />
             <BlankSpace width={wp(5)} />
             <CustomImage
               source={require('../../../../Assets/Images/youtube.png')}
-              height={wp(3)}
-              width={wp(3)}
+              height={getOrientationValue(wp(3),hp(3))}
+              width={getOrientationValue(wp(3),hp(3))}
               resizeMode="contain"
             />
             <BlankSpace width={wp(1)} />
             <CustomText
               text={`${courseDetails.course?.total_videos || 0} Videos`}
-              fontSize={textSize.small_2x}
+              fontSize={getResponsiveValue(textSize.small_2x,textSize.small_1xl,textSize.small_1xl,textSize.small_1x)}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_054}
             />
@@ -553,6 +553,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
               initialNumToRender={5}
               getItemLayout={getItemLayout}
               contentContainerStyle={{
+                paddingHorizontal : getOrientationValue(undefined,wp(2)),
                 paddingBottom: hp(20),
               }}
             />
@@ -655,7 +656,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
           />
         </TouchableOpacity>
       )}
-    </View>
+    </ScrollView>
   );
 };
 

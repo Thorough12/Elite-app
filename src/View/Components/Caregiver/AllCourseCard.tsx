@@ -3,7 +3,7 @@ import { CustomText } from '../CustomText';
 import { BlankSpace } from '../BlankSpace';
 import { textSize } from '../../../Utils/textSize';
 import { FontsVariant } from '../../../Utils/fontsVariant';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { ColorObject } from '../../../Model/Color/ColorName';
 import { Course } from '../../../Types/TrainingType';
@@ -21,7 +21,7 @@ const AllCourseCard = ({ containerStyle, onPress, item }: { containerStyle: View
         flex: 1,
         alignItems: 'center',
         padding: 15,
-        height: hp(13),
+        minHeight: getResponsiveValue(hp(13),wp(13),hp(21),wp(21)),
         backgroundColor: Colors.secondary_001,
         borderWidth: 1,
         borderColor: 'rgba(150, 103, 224, 0.15)',
@@ -35,8 +35,8 @@ const AllCourseCard = ({ containerStyle, onPress, item }: { containerStyle: View
         /> */}
 
         <CustomImage
-          width={wp(26)}
-          height={hp(8)}
+          width={'100%'}
+          height={'100%'}
           source={item?.banner_url ? { uri: item?.banner_url } : require('../../../Assets/Images/training_image.png')}
           style={{ borderRadius: 10 }}
           resizeMode="cover"
@@ -46,7 +46,7 @@ const AllCourseCard = ({ containerStyle, onPress, item }: { containerStyle: View
         <View style={styles.headerRow}>
           <CustomText
             text={item?.course_name}
-            fontSize={textSize.small_4x}
+            fontSize={getResponsiveValue(textSize.small_4x,textSize.small_3x,textSize.small_3xl,textSize.small_2xl)}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_003}
           />
@@ -72,7 +72,7 @@ const AllCourseCard = ({ containerStyle, onPress, item }: { containerStyle: View
         <CustomText
           text={item?.course_description}
           numberOfLines={2}
-          fontSize={textSize.small_3x}
+          fontSize={getResponsiveValue(textSize.small_3x,textSize.small_2x,textSize.small_2xl,textSize.small_1xl)}
           fontFamily={FontsVariant.FigtreeRegular}
           color={Colors.secondary_004}
         />

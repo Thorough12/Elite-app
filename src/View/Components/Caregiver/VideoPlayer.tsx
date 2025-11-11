@@ -12,13 +12,13 @@ import {
 } from 'react-native';
 import Video, { OnPlaybackStateChangedData } from 'react-native-video';
 import { CustomImage } from '../CustomImage';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useVideoThumbnail } from '../../../Utils/imageExtraction';
 
-const { width } = Dimensions.get('window');
 
 const VideoPlayer = ({ source, paused = true, onEnd, reset = false, onGetPlaybackState }: { source: any, paused?: boolean, onEnd?: () => void, reset?: boolean, onGetPlaybackState?: (state: OnPlaybackStateChangedData) => void, }) => {
-  const { wp, hp } = useResponsive();
+  const { wp, hp , screenWidth : width} = useResponsive();
+
 
   const playerRef = useRef<any>(null);
   const [duration, setDuration] = useState(0);
@@ -100,7 +100,10 @@ const VideoPlayer = ({ source, paused = true, onEnd, reset = false, onGetPlaybac
   }, [onGetPlaybackState]);
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, {
+      width: width,
+      height: getResponsiveValue(width * 0.9,width * 0.5,width * 0.8,width * 0.75),
+    }]}>
       <StatusBar
         translucent
         backgroundColor="transparent"
@@ -197,8 +200,6 @@ export default VideoPlayer;
 
 const styles = StyleSheet.create({
   container: {
-    width: width,
-    height: width * 0.9,
     backgroundColor: '#000',
   },
   video: {
