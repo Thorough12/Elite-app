@@ -24,9 +24,10 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
             style={{
                 backgroundColor: Colors.secondary_007,
                 width: getResponsiveValue(wp(88), wp(88), wp(90), wp(90)),
-                height: getResponsiveValue(hp(16), hp(16), hp(18), hp(30)),
-                borderRadius: getResponsiveValue(wp(5), wp(5), wp(4), wp(3)),
-                marginTop: hp(2),
+                height: getResponsiveValue(hp(16), hp(50), hp(18), hp(30)),
+                borderRadius: getResponsiveValue(wp(5), wp(3), wp(4), wp(3)),
+                // marginTop: hp(2),
+
                 borderWidth: wp(0.1),
                 borderColor: Colors.default_001,
                 elevation: 5,
@@ -38,10 +39,12 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
             }}>
 
                 <View style={{
-                    flex: getResponsiveValue(0.7, 0.7, 0.5, 0.25),
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    flex: getResponsiveValue(0.7, 0.3, 0.5, 0.25),
+                    alignItems: getResponsiveValue('center', 'flex-start', 'center', 'center'),
+                    justifyContent: getResponsiveValue('center', 'flex-start', 'center', 'center'),
                     height: getResponsiveValue(hp(14.5), hp(16), hp(16), hp(27)),
+                    paddingHorizontal: getResponsiveValue(wp(0), wp(2), wp(0), wp(0)),
+                    paddingVertical: getResponsiveValue(wp(0), wp(2), wp(0), wp(0)),
                     // backgroundColor: 'red'
                 }}>
                     <CustomImage
@@ -51,11 +54,11 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
                                 : images.defultPlaceholder
                         }
                         resizeMode="cover"
-                        height={getResponsiveValue(wp(26), wp(30), wp(22), wp(13))}
-                        width={getResponsiveValue(wp(26), wp(30), wp(22), wp(13))}
+                        height={getResponsiveValue(wp(26), wp(15), wp(22), wp(13))}
+                        width={getResponsiveValue(wp(26), wp(15), wp(22), wp(13))}
                         style={{
                             alignSelf: 'center',
-                            borderRadius: getResponsiveValue(15, 25, 25, 25),
+                            borderRadius: getResponsiveValue(15, 18, 25, 25),
                             backgroundColor: 'white'
                         }}
                     />
@@ -64,7 +67,7 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
                     <CustomText
                         text={item.name}
                         fontFamily={FontsVariant.FigtreeSemiBold}
-                        fontSize={getResponsiveValue(textSize.small_5x, textSize.small_5x, textSize.small_5x, textSize.small_2x)}
+                        fontSize={getResponsiveValue(textSize.small_5x, textSize.small_3x, textSize.small_5x, textSize.small_2x)}
                         color={Colors.secondary_003}
                         style={{ marginTop: hp(2) }}
                     />

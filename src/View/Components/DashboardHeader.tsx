@@ -56,7 +56,10 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
   );
 
   return (
-    <View style={{ paddingTop: hp(4), width: wp(90) }}>
+    <View style={{
+      paddingTop: hp(4),
+      width: wp(90)
+    }}>
       {/* Top Section */}
       <View
         style={{
@@ -68,13 +71,13 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
         <View>
           <CustomText
             text={translate(lngKey.hello)}
-            fontSize={getResponsiveValue(textSize.small_5x, textSize.small_5x, textSize.small_5x, textSize.small_2xl)}
+            fontSize={getResponsiveValue(textSize.small_5x, textSize.small_3x, textSize.small_5x, textSize.small_2xl)}
             fontFamily={FontsVariant.FigtreeMedium}
             style={{ color: Colors.secondary_006 }}
           />
           <CustomText
             text={userName}
-            fontSize={getResponsiveValue(textSize.medium_3x, textSize.medium_3x, textSize.medium_3x, textSize.small_5xl)}
+            fontSize={getResponsiveValue(textSize.medium_3x, textSize.small_5x, textSize.medium_3x, textSize.small_5xl)}
             fontFamily={FontsVariant.FigtreeExtraBold}
             style={{ color: Colors.default_001 }}
           />
