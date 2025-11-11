@@ -7,49 +7,49 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useState} from 'react';
+import React, { useState } from 'react';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
-import { getResponsiveValue, useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
+import { getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
 import Background from '../../Components/Background';
 import CommonHeader from '../../Components/CommonHeader';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {CustomText} from '../../Components/CustomText';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {CustomImage} from '../../Components/CustomImage';
-import {images} from '../../../Utils/ImagePath';
-import {Button, ButtonVariant} from '../../Components/Button';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { CustomText } from '../../Components/CustomText';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { CustomImage } from '../../Components/CustomImage';
+import { images } from '../../../Utils/ImagePath';
+import { Button, ButtonVariant } from '../../Components/Button';
 import RBSheetWraper from '../../../Adapter/BottomSheet/RBSheetWraper';
-import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
-import {useMutation} from '@tanstack/react-query';
-import {END_POINTS} from '../../../Utils/constants';
-import {apiServices} from '../../../Adapter/Axios/axiosService';
-import {ToastMessage} from '../../../Adapter/Alert/ToastMessage';
-import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
-import {logoutAuth} from '../../../Model/Auth/authSlice';
-import {CommonActions, useNavigation} from '@react-navigation/native';
-import {errorTypes, NavigationProp} from '../../../Types/types';
-import {ErrorMethods} from '../../../Utils/ErrorHandler';
-import {UserType} from '../../../Types/AuthTypes';
-import {isCaregiver, returnTheLanguage} from '../../../Utils/utilsMethods';
-import {AsyncStorageController} from '../../../Adapter/AsyncStorage/AsyncStorageController';
-import {ProfileDetailsListCard} from '../../Components/ProfileDetailsListCard';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { useMutation } from '@tanstack/react-query';
+import { END_POINTS } from '../../../Utils/constants';
+import { apiServices } from '../../../Adapter/Axios/axiosService';
+import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
+import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import { logoutAuth } from '../../../Model/Auth/authSlice';
+import { CommonActions, useNavigation } from '@react-navigation/native';
+import { errorTypes, NavigationProp } from '../../../Types/types';
+import { ErrorMethods } from '../../../Utils/ErrorHandler';
+import { UserType } from '../../../Types/AuthTypes';
+import { isCaregiver, returnTheLanguage } from '../../../Utils/utilsMethods';
+import { AsyncStorageController } from '../../../Adapter/AsyncStorage/AsyncStorageController';
+import { ProfileDetailsListCard } from '../../Components/ProfileDetailsListCard';
 import LinearGradientWrapper from '../../../Utils/LinearGradientWrapper';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {lngKey} from '../../../i18n/lngKey';
-import {LanguageSelectionData} from '../../Components/Const';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
+import { LanguageSelectionData } from '../../Components/Const';
 
 const ProfileDetails = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {translate} = useTranslate();
+  const { translate } = useTranslate();
   const dispatch = useAppDispatch();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   const navigation = useNavigation<NavigationProp>();
 
   const [showProfileDelete, setShowProfileDelete] = useState<boolean>(false);
@@ -108,7 +108,7 @@ const ProfileDetails = () => {
     mutateDelete();
   };
 
-  const {mutate: mutateDelete, isPending: isPendingDelete} = useMutation({
+  const { mutate: mutateDelete, isPending: isPendingDelete } = useMutation({
     mutationKey: [END_POINTS.DELETE_ACCOUNT],
     mutationFn: async () => {
       return await apiServices.deleteCall(
@@ -131,7 +131,7 @@ const ProfileDetails = () => {
         navigation.dispatch(
           CommonActions.reset({
             index: 0,
-            routes: [{name: Screens.LanguageSelection}],
+            routes: [{ name: Screens.LanguageSelection }],
           }),
         );
       }, 200);
@@ -159,16 +159,16 @@ const ProfileDetails = () => {
 
   const renderProfileBodySection = () => {
     return (
-      <View style={{paddingTop: hp(10), width: '100%',}}>
-        <View style={{position: 'absolute', alignSelf: 'center', zIndex: 90,}}>
+      <View style={{ paddingTop: hp(10), width: '100%', }}>
+        <View style={{ position: 'absolute', alignSelf: 'center', zIndex: 90, }}>
           <CustomImage
             source={
               userDetails?.profile_picture_url != ''
-                ? {uri: userDetails?.profile_picture_url}
+                ? { uri: userDetails?.profile_picture_url }
                 : images.emptyProfile
             }
-            height={getResponsiveValue(wp(32),wp(32),wp(32),wp(15))}
-            width={getResponsiveValue(wp(32),wp(32),wp(32),wp(15))}
+            height={getResponsiveValue(wp(32), wp(32), wp(32), wp(15))}
+            width={getResponsiveValue(wp(32), wp(32), wp(32), wp(15))}
             style={styles.img}
           />
           {/* <TouchableOpacity
@@ -185,15 +185,15 @@ const ProfileDetails = () => {
           colors={['#8855D8', '#B78AFE']}
           style={{
             borderRadius: wp(5),
-            width: getResponsiveValue( '90%', '90%', '90%', '85%'),
+            width: getResponsiveValue('90%', '90%', '90%', '85%'),
             alignSelf: 'center',
-            padding: getResponsiveValue(wp(10),wp(10),wp(10),wp(5)),
-            paddingTop: getResponsiveValue(hp(10),hp(10),hp(12),hp(15)),
+            padding: getResponsiveValue(wp(10), wp(10), wp(10), wp(4)),
+            paddingTop: getResponsiveValue(hp(10), hp(10), hp(12), hp(17)),
           }}>
           <CustomText
             text={userDetails.full_name || lngKey.NoDataFound}
             fontFamily={FontsVariant.FigtreeBold}
-            fontSize={getResponsiveValue(textSize.medium_3x,textSize.medium_3x,textSize.small_4x,textSize.small_4x)}
+            fontSize={getResponsiveValue(textSize.medium_3x, textSize.medium_3x, textSize.small_4x, textSize.small_4x)}
             color={Colors.secondary_001}
             style={{
               textAlign: 'center',
@@ -208,24 +208,24 @@ const ProfileDetails = () => {
               fontFamily={FontsVariant.FigtreeSemiBold}
               fontSize={textSize.small_1x}
               color={Colors.secondary_001}
-              style={{textAlign: 'center', marginBottom: hp(0.5)}}
+              style={{ textAlign: 'center', marginBottom: hp(0.5) }}
             />
             <View
               style={{
-                width: getResponsiveValue(wp(20),wp(20),wp(20),wp(15)),
+                width: getResponsiveValue(wp(20), wp(20), wp(20), wp(15)),
                 backgroundColor: '#8157C3',
-                height: getResponsiveValue(wp(10),wp(10),wp(10),wp(6)),
+                height: getResponsiveValue(wp(10), wp(10), wp(10), wp(6)),
                 alignItems: 'center',
                 justifyContent: 'center',
                 alignSelf: 'center',
-                borderRadius: getResponsiveValue(wp(3),wp(3),wp(3),wp(2)),
-                borderWidth: getResponsiveValue(wp(0.8),wp(0.8),wp(0.8),wp(0.6)),
+                borderRadius: getResponsiveValue(wp(3), wp(3), wp(3), wp(2)),
+                borderWidth: getResponsiveValue(wp(0.8), wp(0.8), wp(0.8), wp(0.6)),
                 borderColor: '#BB92FBE5',
               }}>
               <CustomText
                 text={userDetails?.unique_code?.toString() || lngKey.NoDataFound}
                 fontFamily={FontsVariant.FigtreeSemiBold}
-                fontSize={getResponsiveValue(textSize.small_3x,textSize.small_3x,textSize.small_3x,textSize.small_1xl)}
+                fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1xl)}
                 color={Colors.secondary_001}
               />
             </View>
@@ -238,7 +238,7 @@ const ProfileDetails = () => {
               borderColor: Colors.secondary_020,
               borderWidth: wp(0.3),
               backgroundColor: Colors.secondary_019,
-              height: getResponsiveValue(wp(12),wp(12),wp(12),wp(8)),
+              height: getResponsiveValue(wp(12), wp(12), wp(12), wp(8)),
               // width: wp(60),
               borderRadius: wp(8),
               alignSelf: 'center',
@@ -248,10 +248,10 @@ const ProfileDetails = () => {
             }}>
             <View
               style={{
-                borderRadius: getResponsiveValue(wp(50),wp(50),wp(50),wp(50)),
+                borderRadius: getResponsiveValue(wp(50), wp(50), wp(50), wp(50)),
                 backgroundColor: Colors.secondary_021,
-                height: getResponsiveValue(wp(10),wp(10),wp(10),wp(6)),
-                width: getResponsiveValue(wp(10),wp(10),wp(10),wp(6)),
+                height: getResponsiveValue(wp(10), wp(10), wp(10), wp(6)),
+                width: getResponsiveValue(wp(10), wp(10), wp(10), wp(6)),
                 alignItems: 'center',
                 justifyContent: 'center',
                 // top: hp(0.3),
@@ -260,15 +260,15 @@ const ProfileDetails = () => {
               <CustomImage
                 source={images.email}
                 resizeMode="contain"
-                height={getResponsiveValue(wp(5),wp(5),wp(5),wp(3.5))}
-                width={getResponsiveValue(wp(5),wp(5),wp(5),wp(3.5))}
+                height={getResponsiveValue(wp(5), wp(5), wp(5), wp(3.5))}
+                width={getResponsiveValue(wp(5), wp(5), wp(5), wp(3.5))}
               />
             </View>
             <BlankSpace width={wp(2)} />
             <CustomText
               text={userDetails.email || lngKey.NoDataFound}
               fontFamily={FontsVariant.FigtreeSemiBold}
-              fontSize={getResponsiveValue(textSize.small_4x,textSize.small_4x,textSize.small_4x,textSize.small_2xl)}
+              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_2xl)}
               color={Colors.secondary_001}
             />
             <BlankSpace width={wp(2)} />
@@ -282,7 +282,7 @@ const ProfileDetails = () => {
       <View
         style={{
           backgroundColor: Colors.secondary_060,
-          width: getResponsiveValue(wp(90),wp(90),wp(90),wp(85)),
+          width: getResponsiveValue(wp(90), wp(90), wp(90), wp(85)),
           borderRadius: wp(5),
           borderWidth: wp(0.3),
           borderColor: Colors.secondary_022,
@@ -293,7 +293,7 @@ const ProfileDetails = () => {
           details={
             userDetails.gender?.length
               ? userDetails.gender.charAt(0).toUpperCase() +
-                userDetails.gender.slice(1)
+              userDetails.gender.slice(1)
               : translate(lngKey.NoDataFound)
           }
         />
@@ -340,7 +340,7 @@ const ProfileDetails = () => {
           style={{
             // backgroundColor:'red',
             backgroundColor: Colors.secondary_060,
-            width: getResponsiveValue(wp(90),wp(90),wp(90),wp(85)),
+            width: getResponsiveValue(wp(90), wp(90), wp(90), wp(85)),
             // height: getResponsiveValue(wp(50),wp(50),wp(50),wp(50)),
             // height: wp(230),
             borderRadius: wp(5),
@@ -348,11 +348,11 @@ const ProfileDetails = () => {
             borderColor: Colors.secondary_022,
             alignSelf: 'center',
           }}>
-          <View style={{paddingHorizontal: wp(5), marginTop: hp(1.5)}}>
+          <View style={{ paddingHorizontal: wp(5), marginTop: hp(1.5) }}>
             <CustomText
               text={translate(lngKey.PersonalInformation)}
               fontFamily={FontsVariant.FigtreeSemiBold}
-              fontSize={getResponsiveValue(textSize.small_3x,textSize.small_3x,textSize.small_3x,textSize.small_1x)}
+              fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
               color={Colors.secondary_003}
             />
           </View>
@@ -442,11 +442,11 @@ const ProfileDetails = () => {
     return (
       <>
         <View
-          style={{position: 'absolute', bottom: hp(1), alignSelf: 'center'}}>
+          style={{ position: 'absolute', bottom: hp(1), alignSelf: 'center' }}>
           <Button
-            titleSize={getResponsiveValue(getSize(SizeType.small_4x),getSize(SizeType.small_4x),getSize(SizeType.small_4x),getSize(SizeType.small_5xl))}
-            height={getResponsiveValue(hp(6.9),hp(6.9),hp(6.9),hp(8))}
-            width={getResponsiveValue(wp(90),wp(90),wp(90),wp(85))}
+            titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_5xl))}
+            height={getResponsiveValue(hp(6.9), hp(6.9), hp(6.9), hp(8))}
+            width={getResponsiveValue(wp(90), wp(90), wp(90), wp(85))}
             title={translate(lngKey.DeleteAccount)}
             onPress={() => setShowProfileDelete(true)}
             variant={ButtonVariant.defaultBackground}
@@ -461,7 +461,7 @@ const ProfileDetails = () => {
     <Background isFullWidthEnabled={true}>
       {renderHeader()}
       <ScrollView
-        contentContainerStyle={{width: wp(100), alignItems: 'center'}}
+        contentContainerStyle={{ width: wp(100), alignItems: 'center' }}
         showsVerticalScrollIndicator={false}>
         {renderProfileBodySection()}
         <BlankSpace height={hp(2.5)} />
@@ -535,7 +535,7 @@ const ProfileDetails = () => {
             fontSize={textSize.medium_3x}
             color={'black'}
             fontFamily={FontsVariant.FigtreeSemiBold}
-            style={{marginTop: hp(2), textAlign: 'center'}}
+            style={{ marginTop: hp(2), textAlign: 'center' }}
           />
           <BlankSpace height={hp(1)} />
           <CustomText
@@ -543,7 +543,7 @@ const ProfileDetails = () => {
             fontSize={textSize.small_3x}
             color={Colors.secondary_004}
             fontFamily={FontsVariant.FigtreeRegular}
-            style={{textAlign: 'center'}}
+            style={{ textAlign: 'center' }}
           />
 
           <View
