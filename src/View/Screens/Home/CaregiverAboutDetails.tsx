@@ -10,7 +10,7 @@ import {
   FlatList,
   TouchableOpacity,
 } from 'react-native';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { CustomText } from '../../Components/CustomText';
 import { textSize } from '../../../Utils/textSize';
@@ -256,24 +256,24 @@ const CaregiverAboutDetails = () => {
         <View
           style={{
             position: 'absolute',
-            top: hp(6), // adjust for status bar
-            left: wp(4),
+            top: getResponsiveValue(hp(6),wp(6),hp(3),wp(3)), // adjust for status bar
+            left: getResponsiveValue(wp(4),hp(4),wp(2),hp(2)),
             zIndex: 10, // ensures it's above the image
           }}>
           <TouchableOpacity
             onPress={() => navigation.goBack()}
             style={{
               borderRadius: wp(11) / 2,
-              height: wp(11),
-              width: wp(11),
+              height: getOrientationValue(wp(11),hp(11)),
+              width: getOrientationValue(wp(11),hp(11)),
               alignItems: 'center',
               justifyContent: 'center',
               backgroundColor: 'white',
             }}>
             <CustomImage
               source={require('../../../Assets/Images/backarrow.png')}
-              height={wp(5)}
-              width={wp(5)}
+              height={getOrientationValue(wp(5),hp(5))}
+              width={getOrientationValue(wp(5),hp(5))}
               resizeMode="contain"
               onPress={() => navigation.goBack()}
               style={{ alignSelf: 'center' }}
@@ -286,8 +286,8 @@ const CaregiverAboutDetails = () => {
                 // marginLeft: wp(9),
                 backgroundColor: Colors.secondary_001,
                 borderRadius: wp(4),
-                width: wp(13),
-                height: wp(8),
+                width: getOrientationValue(wp(13),hp(13)),
+                height: getOrientationValue(wp(8),hp(8)),
                 // paddingHorizontal: wp(2),
                 flexDirection: 'row',
                 alignItems: 'center',
@@ -297,9 +297,9 @@ const CaregiverAboutDetails = () => {
               <Image
                 source={images.ratestar}
                 style={{
-                  width: wp(3.5),
-                  height: wp(3.5),
-                  marginRight: wp(1),
+                  width: getOrientationValue(wp(3.5),hp(3.5)),
+                  height: getOrientationValue(wp(3.5),hp(3.5)),
+                  marginRight: getOrientationValue(wp(1),hp(1)),
                 }}
                 resizeMode="contain"
               />
