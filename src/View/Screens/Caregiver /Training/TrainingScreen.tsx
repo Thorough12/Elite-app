@@ -273,11 +273,6 @@ const TrainingScreen = () => {
                 <FlatList
                   showsHorizontalScrollIndicator={false}
                   data={courseCategories.length > 0 ? courseCategories : []}
-                  ListHeaderComponent={
-                    <>
-
-                    </>
-                  }
                   horizontal
                   contentContainerStyle={{
                     paddingTop: hp(1.5),
