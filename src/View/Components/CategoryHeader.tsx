@@ -5,7 +5,7 @@ import { FontsVariant } from '../../Utils/fontsVariant';
 import { useColor } from '../../Model/Color/useColor';
 import { BlankSpace } from './BlankSpace';
 import { CustomImage } from './CustomImage';
-import { getResponsiveValue, useResponsive } from '../../Controller/Styles/useResponsive';
+import { getOrientationValue, getResponsiveValue, useResponsive } from '../../Controller/Styles/useResponsive';
 import { useTranslate } from '../../i18n/useTranslate';
 import { lngKey } from '../../i18n/lngKey';
 
@@ -48,15 +48,15 @@ const CategoryHeader = ({
             style={{ flexDirection: 'row', alignItems: 'center' }}>
             <CustomText
               text={translate(lngKey.Viewall)}
-              fontSize={textSize.small_4x}
+              fontSize={getResponsiveValue(textSize.small_4x,textSize.small_3x,textSize.small_2xl,textSize.small_1x)}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.default_001}
             />
-            <BlankSpace width={wp(3)} />
+            <BlankSpace width={getOrientationValue(wp(3),hp(3))} />
             <CustomImage
               source={require('../../Assets/Images/sidearrow.png')}
-              height={wp(4)}
-              width={wp(4)}
+              height={getResponsiveValue(wp(4),hp(4),wp(3),hp(3))}
+              width={getResponsiveValue(wp(4),hp(4),wp(3),hp(3))}
               resizeMode="contain"
             //   style={{borderRadius: wp(50)}}
             />
