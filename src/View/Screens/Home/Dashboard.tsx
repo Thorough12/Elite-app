@@ -445,7 +445,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
           <CustomText
             text={translate(lngKey.AllCaregivers)}
             fontFamily={FontsVariant.FigtreeSemiBold}
-            fontSize={getResponsiveValue(textSize.small_5x, textSize.small_5x, textSize.small_5x, textSize.small_2x)}
+            fontSize={getResponsiveValue(textSize.small_5x, textSize.small_2x, textSize.small_5x, textSize.small_2x)}
             color={Colors.secondary_006}
           />
           {caregiversList?.length > 1 && (
@@ -548,11 +548,11 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
           onPress={() => navigation.navigate(Screens.Emergency)}
           style={{
             position: 'absolute',
-            bottom: getResponsiveValue(wp(5), wp(5), wp(5), wp(2)),
+            bottom: getResponsiveValue(wp(5), wp(0.9), wp(5), wp(2)),
             backgroundColor: '#D62E2E',
-            paddingVertical: hp(1.5),
-            paddingHorizontal: getResponsiveValue(wp(5), wp(5), wp(5), wp(3)),
-            borderRadius: getResponsiveValue(wp(10), wp(10), wp(10), wp(5)),
+            paddingVertical: getResponsiveValue(hp(1.5), hp(2), hp(1.5), hp(1.5)),
+            paddingHorizontal: getResponsiveValue(wp(5), wp(3.5), wp(5), wp(3)),
+            borderRadius: getResponsiveValue(wp(10), wp(8), wp(10), wp(5)),
             flexDirection: 'row',
             alignSelf: 'center',
             alignItems: 'center',
@@ -566,14 +566,14 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
           <CustomImage
             source={images.whitealert}
             resizeMode="contain"
-            height={getResponsiveValue(wp(7), wp(7), wp(7), wp(4))}
-            width={getResponsiveValue(wp(7), wp(7), wp(7), wp(4))}
+            height={getResponsiveValue(wp(7), wp(4), wp(7), wp(4))}
+            width={getResponsiveValue(wp(7), wp(4), wp(7), wp(4))}
           />
           <BlankSpace width={wp(2)} />
           <CustomText
             text={translate(lngKey.Emergency)}
             fontFamily={FontsVariant.FigtreeSemiBold}
-            fontSize={getResponsiveValue(textSize.small_5x, textSize.small_5x, textSize.small_5x, textSize.small_2x)}
+            fontSize={getResponsiveValue(textSize.small_5x, textSize.small_3x, textSize.small_5x, textSize.small_2x)}
             color={Colors.secondary_001}
           />
         </TouchableOpacity>
