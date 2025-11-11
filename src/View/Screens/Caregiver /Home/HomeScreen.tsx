@@ -10,7 +10,7 @@ import {
 import Defaultbackground from '../../../Components/Defaultbackground';
 import { BlankSpace } from '../../../Components/BlankSpace';
 import DashboardHeader from '../../../Components/DashboardHeader';
-import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { getResponsiveValue, useResponsive } from '../../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../../Model/Color/useColor';
 import { CustomText } from '../../../Components/CustomText';
 import { textSize } from '../../../../Utils/textSize';
@@ -420,7 +420,10 @@ export const HomeScreen = () => {
                               setCertificateUrl(item?.certificate_url_pdf)
                             }}
                           >
-                            <CertificateCard cardWidth={wp(34)} item={item} />
+                            <CertificateCard 
+                            cardWidth={getResponsiveValue(wp(34), wp(34), wp(30), wp(30))}
+                            cardHeight={getResponsiveValue(wp(34), wp(34), hp(15), hp(35))}
+                             item={item}  />
                           </TouchableOpacity>
                         )}
                       />
@@ -428,7 +431,7 @@ export const HomeScreen = () => {
                   />
                 </View>
               )}
-              <BlankSpace height={hp(2)} />
+              <BlankSpace height={getResponsiveValue(hp(2), hp(2), hp(2), hp(5))} />
             </View>
           </ScrollView>}
 

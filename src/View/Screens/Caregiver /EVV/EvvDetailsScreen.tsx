@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import Defaultbackground from '../../../Components/Defaultbackground';
 import {BlankSpace} from '../../../Components/BlankSpace';
-import {useResponsive} from '../../../../Controller/Styles/useResponsive';
+import {getResponsiveValue, useResponsive} from '../../../../Controller/Styles/useResponsive';
 import CommonHeader from '../../../Components/CommonHeader';
 import {CustomImage} from '../../../Components/CustomImage';
 import {useColor} from '../../../../Model/Color/useColor';
@@ -246,22 +246,23 @@ const EvvDetailsScreen = () => {
       <View style={styles.dayInfo}>
         <CustomText
           text={item.day}
-          fontSize={textSize.small_4x}
+          fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.extraSmall_4x)}
           fontFamily={FontsVariant.FigtreeMedium}
           color={Colors.secondary_006}
         />
         <CustomText
           text={item.dateName}
-          fontSize={textSize.small_4x}
+          fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.extraSmall_4x)}
           fontFamily={FontsVariant.FigtreeMedium}
           color={Colors.secondary_006}
         />
       </View>
       {!item.is_present ? (
-        <View style={styles.offCard}>
+        <View style={
+          [styles.offCard]}>
           <CustomText
             text={translate(lngKey.Off)}
-            fontSize={textSize.small_4x}
+            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.extraSmall_4x)}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_006}
           />
@@ -344,8 +345,8 @@ const EvvDetailsScreen = () => {
               <CustomImage
                 source={require('../../../../Assets/Images/backarrow.png')}
                 resizeMode="contain"
-                height={wp(5)}
-                width={wp(5)}
+                height={getResponsiveValue(hp(5), hp(5), hp(5), hp(5))}
+                width={getResponsiveValue(wp(5), wp(5), wp(5), wp(5))}
               />
             </TouchableOpacity>
             <BlankSpace width={wp(2)} />
@@ -353,8 +354,8 @@ const EvvDetailsScreen = () => {
               <CustomImage
                 source={require('../../../../Assets/Images/calender.png')}
                 resizeMode="contain"
-                height={wp(5)}
-                width={wp(5)}
+                height={getResponsiveValue(hp(5), hp(5), hp(5), hp(7))}
+                width={getResponsiveValue(wp(5), wp(5), wp(5), wp(5))}
               />
             </View>
             <BlankSpace width={wp(2)} />
@@ -362,15 +363,15 @@ const EvvDetailsScreen = () => {
               <CustomImage
                 source={require('../../../../Assets/Images/rightarrow.png')}
                 resizeMode="contain"
-                height={wp(5)}
-                width={wp(5)}
+                 height={getResponsiveValue(hp(5), hp(5), hp(5), hp(5))}
+                width={getResponsiveValue(wp(5), wp(5), wp(5), wp(5))}
               />
             </TouchableOpacity>
           </View>
           <View style={styles.dateRangeWrapper}>
             <CustomText
               text={formatDateRange(currentStartDate, currentEndDate)}
-              fontSize={textSize.small_4x}
+              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_3x)}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_006}
             />
@@ -415,10 +416,10 @@ const EvvDetailsScreen = () => {
                   fontFamily={FontsVariant.FigtreeMedium}
                   color={Colors.secondary_001}
                 />
-                <BlankSpace height={hp(0.5)} />
+                <BlankSpace height={getResponsiveValue(hp(0.5), hp(0.5), hp(0.5), hp(0))} />
                 <CustomText
                   text={`${calculateTotalHours()} Hrs`}
-                  fontSize={textSize.small_2x}
+                  fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.small_1x)}
                   fontFamily={FontsVariant.FigtreeMedium}
                   color={Colors.secondary_001}
                 />
@@ -503,8 +504,8 @@ const makeStyles = (
       paddingTop: hp(10),
     },
     dateCard: {
-      height: hp(8),
-      width: '100%',
+      height: getResponsiveValue(hp(8), hp(8), hp(8), hp(10)),
+      width: getResponsiveValue(wp(100), wp(100), wp(90), wp(90)),
       borderRadius: 15,
       borderWidth: 1,
       borderColor: Colors.secondary_040,
@@ -532,6 +533,7 @@ const makeStyles = (
     dayRow: {
       height: hp(6.3),
       width: '100%',
+      
       flexDirection: 'row',
       alignItems: 'center',
       marginBottom: hp(1.5),
@@ -546,7 +548,7 @@ const makeStyles = (
       borderWidth: 1,
       borderColor: Colors.secondary_040,
       backgroundColor: Colors.secondary_050,
-      height: hp(6.3),
+      height: getResponsiveValue(hp(6.3), hp(6.3), hp(6.3), hp(7)),
       justifyContent: 'center',
       alignItems: 'center',
     },
@@ -630,6 +632,7 @@ const makeStyles = (
     card: {
       width: '100%',
       borderRadius: 10,
+      height: getResponsiveValue(hp(6.3), hp(6.3), hp(6.3), hp(10)),
       padding: hp(1.5),
       alignItems: 'center',
     },
