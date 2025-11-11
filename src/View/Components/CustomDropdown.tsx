@@ -90,7 +90,7 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
     itemtextstyle: {
       fontFamily: FontsVariant.FigtreeRegular,
       color: Colors.secondary_003,
-      fontSize: wp(4),
+      fontSize: isPortrait ? wp(4) : wp(2.5),
     },
   });
 
@@ -142,8 +142,8 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
             leftIcon ? (
               <CustomImage
                 source={leftIcon}
-                height={getResponsiveValue(wp(5), wp(5), wp(5), wp(2))}
-                width={getResponsiveValue(wp(5), wp(5), wp(5), wp(2))}
+                height={getResponsiveValue(wp(5), wp(5), wp(5), wp(2.5))}
+                width={getResponsiveValue(wp(5), wp(5), wp(5), wp(2.5))}
                 resizeMode="contain"
                 style={{ marginRight: wp(2) }}
               />
