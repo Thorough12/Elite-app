@@ -56,20 +56,21 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
   const styles = StyleSheet.create({
     dropdown: {
       height: isPortrait ? hp(6.5) : hp(6.5),
-      backgroundColor: Colors.secondary_001,
+      // backgroundColor: Colors/.secondary_001,
+      // backgroundColor: 'red',
       borderRadius: wp(8),
       borderColor: isEnableError ? Colors.secondary_055 : Colors.secondary_005,
       borderWidth: wp(0.2),
       paddingHorizontal: wp(5),
+      paddingVertical: isPortrait ? hp(0) : hp(2),
       width: wp(90),
-      // backgroundColor:'red'
     },
     icon: {
       marginRight: wp(1),
     },
 
     placeholderStyle: {
-      fontSize: getResponsiveValue(textSize.small_4x, textSize.small_3x, textSize.medium_3x, textSize.medium_5x),
+      fontSize: getResponsiveValue(textSize.small_4x, textSize.small_3x, textSize.medium_3x, textSize.medium_4x),
       color: '#A1A1A1',
       fontFamily: FontsVariant.FigtreeRegular,
       paddingLeft: wp(2),
@@ -79,7 +80,7 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
         textSize.small_4x,
         textSize.small_3x,
         textSize.medium_3x,
-        textSize.medium_5x
+        textSize.medium_4x
       ),
       color: Colors.secondary_003,
       fontFamily: FontsVariant.FigtreeRegular,
