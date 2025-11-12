@@ -547,6 +547,9 @@ export const getLocationAddress = async (): Promise<LocationResponse> => {
         fetch(url)
           .then((res: Response) => res.json())
           .then((resJson: GeocodeResponse) => {
+            console.log('====================================');
+            console.log('resJson', resJson);
+            console.log('====================================');
             if (resJson?.status === 'OK' && resJson.results[0]) {
               const result: GeocodeResult = resJson.results[0];
               const { street_address, city, state, zipcode, country }: ExtractedAddress =

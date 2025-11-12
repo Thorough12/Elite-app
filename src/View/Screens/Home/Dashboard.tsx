@@ -246,8 +246,8 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                           fontSize={textSize.small_2x}
                           color={Colors.secondary_001}
                           numberOfLines={1}
-                          ellipsizeMode="tail"
-                          style={{ width: '90%' }}
+                          // ellipsizeMode="tail"
+                          // style={{ width: '90%' }}
                         />
                       </View>
                     </View>

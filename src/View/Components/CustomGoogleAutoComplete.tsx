@@ -55,7 +55,7 @@ export const CustomGoogleAutoComplete: React.FC<Props> = ({
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'X-Goog-Api-Key': google_key,
+        'X-Goog-Api-Key': 'AIzaSyA7vlk2KUAjUt_COwxINOxqnddCc0CNdjo',
         'X-Goog-FieldMask': '*',
       },
       body: JSON.stringify({
