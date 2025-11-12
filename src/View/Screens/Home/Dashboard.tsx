@@ -164,11 +164,11 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
         <CustomText
           text={translate(lngKey.Currentpastcaregivers)}
           fontFamily={FontsVariant.FigtreeSemiBold}
-          fontSize={textSize.small_5x}
+          fontSize={getResponsiveValue(textSize.small_5x, textSize.small_2x, textSize.small_5x, textSize.small_2x)}
           color={Colors.secondary_003}
         />
 
-        <BlankSpace height={hp(3)} />
+        <BlankSpace height={getResponsiveValue(hp(3), hp(4), hp(3), hp(3))} />
         <View >
           <FlatList
             data={schedule_caregiver}
@@ -186,7 +186,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                 style={{
                   width: wp(80),
                   marginHorizontal: wp(2),
-                  borderRadius: wp(7),
+                  borderRadius: getResponsiveValue(wp(7), wp(3), wp(4), wp(3)),
                   padding: wp(4),
                   // height: hp(22),
                 }}>
@@ -212,8 +212,8 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                         style={{
                           backgroundColor: Colors.secondary_001,
                           borderRadius: wp(13) / 2,
-                          height: wp(13),
-                          width: wp(13),
+                          height: getResponsiveValue(wp(13), wp(9), wp(10), wp(9)),
+                          width: getResponsiveValue(wp(13), wp(9), wp(10), wp(9)),
                           alignItems: 'center',
                           justifyContent: 'center',
                         }}>
@@ -224,26 +224,26 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                               : images.defultPlaceholder
                           }
                           style={{
-                            width: wp(12),
-                            height: wp(12),
+                            width: getResponsiveValue(wp(12), wp(6), wp(7.5), wp(6)),
+                            height: getResponsiveValue(wp(12), wp(6), wp(7.5), wp(6)),
                             resizeMode: 'contain',
                             borderRadius: wp(12) / 2,
                           }}
                         />
                       </View>
                       <BlankSpace width={wp(2)} />
-                      <View>
+                      <View style={{ width: wp(41) }}>
                         <CustomText
                           text={item?.name ?? ''}
                           fontFamily={FontsVariant.FigtreeSemiBold}
-                          fontSize={textSize.small_4x}
+                          fontSize={getResponsiveValue(textSize.small_4x, textSize.small_2x, textSize.small_4x, textSize.small_3x)}
                           color={Colors.secondary_001}
                         />
                         <BlankSpace height={hp(0.5)} />
                         <CustomText
                           text={translate(lngKey.PalliativHospiceCare)}
                           fontFamily={FontsVariant.FigtreeRegular}
-                          fontSize={textSize.small_2x}
+                          fontSize={getResponsiveValue(textSize.small_2x, textSize.extraSmall_4x, textSize.small_1x, textSize.extraSmall_4x)}
                           color={Colors.secondary_001}
                           numberOfLines={1}
                           ellipsizeMode="tail"
@@ -256,8 +256,8 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                         marginLeft: wp(9),
                         backgroundColor: Colors.secondary_001,
                         borderRadius: wp(4),
-                        width: wp(15),
-                        height: wp(8),
+                        width: getResponsiveValue(wp(15), wp(10), wp(12), wp(9)),
+                        height: getResponsiveValue(wp(8), wp(6), wp(7), wp(5)),
                         // paddingHorizontal: wp(2),
                         flexDirection: 'row',
                         alignItems: 'center',
@@ -267,8 +267,8 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                       <Image
                         source={images.ratestar}
                         style={{
-                          width: wp(3.5),
-                          height: wp(3.5),
+                          width: getResponsiveValue(wp(3.5), wp(2.5), wp(3), wp(2)),
+                          height: getResponsiveValue(wp(3.5), wp(2.5), wp(3), wp(2)),
                           marginRight: wp(1),
                         }}
                         resizeMode="contain"
@@ -277,7 +277,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                         style={{
                           color: Colors.secondary_006,
                           fontFamily: FontsVariant.FigtreeRegular,
-                          fontSize: textSize.small_2x,
+                          fontSize: getResponsiveValue(textSize.small_2x, textSize.medium_3x, textSize.medium_4x, textSize.medium_5x),
                         }}>
                         {item.rating}
                       </Text>
@@ -286,10 +286,10 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                   <BlankSpace height={hp(1.5)} />
                   <Text
                     style={{
-                      maxWidth: wp(50),
+                      maxWidth: getResponsiveValue(wp(50), wp(62), wp(60), wp(62)),
                       // marginTop: hp(1),
                       color: Colors.secondary_001,
-                      fontSize: textSize.small_2x,
+                      fontSize: getResponsiveValue(textSize.small_2x, textSize.small_4x, textSize.small_4x, textSize.medium_1x),
                       fontFamily: FontsVariant.FigtreeRegular,
                     }}>
                     {translate(lngKey.Withtheonlinetextgenerator)}
@@ -301,8 +301,8 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                       backgroundColor: 'rgba(255,255,255,0.2)',
                       // padding: wp(2),
                       width: wp(70),
-                      height: wp(12),
-                      borderRadius: wp(6),
+                      height: getResponsiveValue(wp(12), wp(8), wp(9), wp(7.5)),
+                      borderRadius: getResponsiveValue(wp(6), wp(4), wp(5), wp(4)),
                       flexDirection: 'row',
                       alignItems: 'center',
                     }}>
@@ -311,17 +311,17 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                       style={{
                         backgroundColor: Colors.secondary_021,
                         borderRadius: wp(50),
-                        height: wp(9),
-                        width: wp(9),
+                        height: getResponsiveValue(wp(9), wp(6), wp(7), wp(6)),
+                        width: getResponsiveValue(wp(9), wp(6), wp(7), wp(6)),
                         alignItems: 'center',
                         justifyContent: 'center',
                       }}>
                       <CustomImage
                         source={images.badge}
                         resizeMode="contain"
-                        height={wp(4.5)}
-                        width={wp(4.5)}
-                        style={{ marginRight: wp(1) }}
+                        height={getResponsiveValue(wp(4.5), wp(3.5), wp(4), wp(3))}
+                        width={getResponsiveValue(wp(4.5), wp(3.5), wp(4), wp(3))}
+                        style={{ marginRight: getResponsiveValue(wp(1), wp(0.2), wp(0.5), wp(0.5)) }}
                       />
                     </View>
                     <BlankSpace width={wp(2)} />
@@ -329,13 +329,13 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                       style={{
                         color: Colors.secondary_001,
                         fontFamily: FontsVariant.FigtreeSemiBold,
-                        fontSize: textSize.small_3x,
+                        fontSize: getResponsiveValue(textSize.small_3x, textSize.small_5x, textSize.small_5x, textSize.medium_3x),
                       }}>
                       {translate(lngKey.Experience)}:{'   '}
                       <Text
                         style={{
                           fontFamily: FontsVariant.FigtreeBold,
-                          fontSize: textSize.small_3x,
+                          fontSize: getResponsiveValue(textSize.small_3x, textSize.small_5x, textSize.small_5x, textSize.medium_3x),
                           color: Colors.secondary_001,
                         }}>
                         {`${item.experience} years`}

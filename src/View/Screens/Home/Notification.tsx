@@ -1,35 +1,35 @@
-import {Platform, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import React, {useState} from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {useSize} from '../../../Utils/useSize';
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useState } from 'react';
+import { getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { useSize } from '../../../Utils/useSize';
 import Defaultbackground from '../../Components/Defaultbackground';
 import CommonHeader from '../../Components/CommonHeader';
-import {CustomText} from '../../Components/CustomText';
-import {textSize} from '../../../Utils/textSize';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {BlankSpace} from '../../Components/BlankSpace';
+import { CustomText } from '../../Components/CustomText';
+import { textSize } from '../../../Utils/textSize';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { BlankSpace } from '../../Components/BlankSpace';
 import ComplianceForm from '../Caregiver /Notification/ComplianceForm';
-import {useSafeArea} from '../../../Adapter/SafeAreaView/useSafeArea';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import { useSafeArea } from '../../../Adapter/SafeAreaView/useSafeArea';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import General from '../Caregiver /Notification/General';
 import JobPost from '../Caregiver /Notification/JobPost';
-import {isCaregiver} from '../../../Utils/utilsMethods';
-import {UserType} from '../../../Types/AuthTypes';
-import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {lngKey} from '../../../i18n/lngKey';
+import { isCaregiver } from '../../../Utils/utilsMethods';
+import { UserType } from '../../../Types/AuthTypes';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
 
 const Notification = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {translate} = useTranslate();
-  const {getSize} = useSize();
+  const { translate } = useTranslate();
+  const { getSize } = useSize();
   const [selectedTab, setselectedTab] = useState<
     'General' | 'Complaince Form' | 'Job Post'
   >('General');
 
-  const {hasNotch} = useSafeArea();
+  const { hasNotch } = useSafeArea();
   const insets = useSafeAreaInsets();
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
 
@@ -40,7 +40,7 @@ const Notification = () => {
       backgroundColor: '#F4EEFD',
       borderColor: Colors.secondary_043,
       borderRadius: wp(8),
-      paddingVertical: hp(0.8),
+      paddingVertical: getResponsiveValue(hp(0.8), hp(1.2), hp(0.6), hp(1.2)),
       alignSelf: 'center',
       width: wp(95),
       borderWidth: wp(0.4),
@@ -50,7 +50,7 @@ const Notification = () => {
     },
     tabButton: {
       flex: 1,
-      paddingVertical: wp(3.5),
+      paddingVertical: getResponsiveValue(wp(3.5), wp(2.4), wp(2.4), wp(1.8)),
       borderRadius: wp(7),
       alignItems: 'center',
       justifyContent: 'center',
@@ -59,21 +59,21 @@ const Notification = () => {
       backgroundColor: '#a879ee',
       //  if doesn't work replace the styles
       width: wp(20),
-      marginLeft: wp(2),
-      marginRight: wp(2),
+      marginLeft: getResponsiveValue(wp(2), wp(1), wp(1.1), wp(0.8)),
+      marginRight: getResponsiveValue(wp(2), wp(1), wp(1.1), wp(0.8)),
       borderRadius: wp(7),
       alignSelf: 'center',
     },
     tabText: {
       color: Colors.default_001,
-      fontSize: textSize.small_3x,
+      fontSize: getResponsiveValue(textSize.small_3x, textSize.small_5x, textSize.medium_1x, textSize.medium_2x),
       fontFamily: FontsVariant.FigtreeSemiBold,
     },
     activeTabText: {
       color: 'white',
     },
     contentContainer: {
-     
+
       flex: 1,
       //   marginTop: hp(5),
     },
@@ -136,7 +136,7 @@ const Notification = () => {
               selectedTab === 'Job Post' && styles.activeTabButton,
             ]}>
             <CustomText
-              text={translate(lngKey.JobPost  )}
+              text={translate(lngKey.JobPost)}
               fontSize={textSize.small_3x}
               style={[
                 styles.tabText,
