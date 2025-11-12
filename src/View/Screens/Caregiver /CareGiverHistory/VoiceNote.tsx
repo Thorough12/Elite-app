@@ -12,7 +12,7 @@ import {
   NativeModules,
 } from 'react-native';
 import AudioRecord from 'react-native-audio-record';
-import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { getResponsiveValue, useResponsive } from '../../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../../Model/Color/useColor';
 import { useSize } from '../../../../Utils/useSize';
 import CommonHeader from '../../../Components/CommonHeader';
@@ -76,24 +76,24 @@ const VoiceNote = () => {
   const resetAudioSessionForPlayback = () => {
     if (Platform.OS === 'ios') {
       console.log('Resetting audio session for playback...');
-      
+
       // Method 1: Using NativeModules (if available)
       // const { AudioSession } = NativeModules;
       if (AudioSession && AudioSession.setCategory) {
         AudioSession.setCategory('Playback')
-        .then(() => AudioSession.setActive(true))
-        .catch(error => console.log('Error:', error));
+          .then(() => AudioSession.setActive(true))
+          .catch(error => console.log('Error:', error));
       } else {
         // Method 2: Alternative approach
         console.log('AudioSession NativeModule not available, using alternative method');
-        
+
         // Clear any existing audio record instance
         try {
           AudioRecord.stop();
         } catch (e) {
           // Ignore error, just ensuring cleanup
         }
-        
+
         // Re-initialize with fresh settings after delay
         setTimeout(() => {
           try {
@@ -105,7 +105,7 @@ const VoiceNote = () => {
               wavFile: 'temp_playback.wav',
             };
             AudioRecord.init(playbackOptions);
-            
+
             // Immediately stop to reset session
             setTimeout(() => {
               try {
@@ -153,7 +153,7 @@ const VoiceNote = () => {
       if (recordingTimer.current) {
         clearInterval(recordingTimer.current);
       }
-      
+
       // Reset audio session on unmount
       resetAudioSessionForPlayback();
     };
@@ -299,7 +299,7 @@ const VoiceNote = () => {
       setRecordingUri(audioFile);
       setTotalRecordingTime(recordingTime);
       stopRecordingAnimations();
-      
+
       // Reset audio session after recording stops
       setTimeout(() => {
         resetAudioSessionForPlayback();
@@ -403,9 +403,9 @@ const VoiceNote = () => {
         setTotalRecordingTime(recordingTime);
         stopRecordingAnimations();
         uriToUpload = result;
-        
+
         // Reset audio session after stopping recording for save
-        
+
       } catch (e) {
         console.log('Error stopping recording for save:', e);
         Alert.alert('Error', 'Failed to save recording');
@@ -449,7 +449,7 @@ const VoiceNote = () => {
     // Reset all animations
     progressAnim.setValue(0);
     svgProgressAnim.setValue(0);
-    
+
     // Reset audio session when resetting
     setTimeout(() => {
       resetAudioSessionForPlayback();
@@ -468,20 +468,21 @@ const VoiceNote = () => {
   // Generic Animated SVG Progress Circle Component
   const AnimatedProgressCircle = ({
     progress,
-    size = wp(40),
+    size,
     strokeWidth = 5,
     backgroundColor = "#E0E0E0",
     progressColor,
     children
   }) => {
+    const sizeValue = size;
     const radius = (size - strokeWidth) / 2;
     const circumference = 2 * Math.PI * radius;
     const strokeDashoffset = circumference - (circumference * progress);
     const center = size / 2;
 
     return (
-      <View style={{ width: size, height: size, justifyContent: 'center', alignItems: 'center' }}>
-        <Svg width={size} height={size} style={{ position: 'absolute' }}>
+      <View style={{ width: sizeValue, height: sizeValue, justifyContent: 'center', alignItems: 'center', }}>
+        <Svg width={sizeValue} height={sizeValue} style={{ position: 'absolute' }}>
           {/* Background circle */}
           <Circle
             cx={center}
@@ -529,8 +530,8 @@ const VoiceNote = () => {
           {/* Generic Animated Progress Circle */}
           <AnimatedProgressCircle
             progress={svgProgress}
-            size={wp(40)}
-            strokeWidth={5}
+            size={getResponsiveValue(wp(40), hp(40), wp(40), wp(18))}
+            strokeWidth={getResponsiveValue(5, 3, 3, 2)}
             backgroundColor="#E0E0E0"
             progressColor={Colors.default_001}
           >
@@ -539,10 +540,10 @@ const VoiceNote = () => {
               disabled={isUploading || isRecording}
               onPress={() => handleMicPress()}
               style={{
-                width: wp(30),
-                height: wp(30),
+                width: getResponsiveValue(wp(30), hp(28), wp(30), wp(14)),
+                height: getResponsiveValue(wp(30), hp(28), wp(30), wp(14)),
                 borderRadius: wp(15),
-                backgroundColor:  Colors.default_001,
+                backgroundColor: Colors.default_001,
                 justifyContent: 'center',
                 alignItems: 'center',
                 opacity: (isUploading || isRecording) ? 0.7 : 1,
@@ -550,10 +551,10 @@ const VoiceNote = () => {
             >
               <CustomImage
                 source={images.microphone}
-                height={wp(10)}
-                width={wp(10)}
+                height={getResponsiveValue(wp(10), wp(5), wp(10), wp(5))}
+                width={getResponsiveValue(wp(10), wp(5), wp(10), wp(5))}
                 resizeMode="contain"
-               
+
               />
             </TouchableOpacity>
           </AnimatedProgressCircle>
@@ -564,8 +565,8 @@ const VoiceNote = () => {
               <Animated.View
                 style={{
                   position: 'absolute',
-                  width: wp(45),
-                  height: wp(45),
+                  width: getResponsiveValue(wp(45), hp(45), wp(45), wp(20)),
+                  height: getResponsiveValue(wp(45), hp(45), wp(45), wp(20)),
                   borderRadius: wp(22.5),
                   backgroundColor: Colors.default_001 + '20',
                   transform: [
@@ -585,8 +586,8 @@ const VoiceNote = () => {
               <Animated.View
                 style={{
                   position: 'absolute',
-                  width: wp(50),
-                  height: wp(50),
+                  width: getResponsiveValue(wp(50), hp(50), wp(50), wp(25)),
+                  height: getResponsiveValue(wp(50), hp(50), wp(50), wp(25)),
                   borderRadius: wp(25),
                   backgroundColor: Colors.default_001 + '15',
                   transform: [
@@ -606,8 +607,8 @@ const VoiceNote = () => {
               <Animated.View
                 style={{
                   position: 'absolute',
-                  width: wp(55),
-                  height: wp(55),
+                  width: getResponsiveValue(wp(55), hp(55), wp(55), wp(30)),
+                  height: getResponsiveValue(wp(55), hp(55), wp(55), wp(30)),
                   borderRadius: wp(27.5),
                   backgroundColor: Colors.default_001 + '10',
                   transform: [
@@ -627,7 +628,7 @@ const VoiceNote = () => {
             </>
           )}
         </View>
-      </View>
+      </View >
     );
   };
 
@@ -639,6 +640,7 @@ const VoiceNote = () => {
           style={{
             position: 'absolute',
             bottom: hp(4),
+            // bottom: getResponsiveValue(hp(4), hp(6), hp(4), hp(2)),
             width: '100%',
             alignItems: 'center',
             justifyContent: 'center',
@@ -678,8 +680,8 @@ const VoiceNote = () => {
           <TouchableOpacity
             onPress={handleReset}
             style={{
-              width: wp(15),
-              height: wp(15),
+              width: getResponsiveValue(wp(15), wp(10), wp(15), wp(7)),
+              height: getResponsiveValue(wp(15), wp(10), wp(15), wp(7)),
               borderRadius: wp(50),
               backgroundColor: '#F1E9FF',
               justifyContent: 'center',
@@ -688,8 +690,8 @@ const VoiceNote = () => {
           >
             <CustomImage
               source={images.cross}
-              height={wp(5)}
-              width={wp(5)}
+              height={getResponsiveValue(wp(5), wp(3.5), wp(5), wp(2.5))}
+              width={getResponsiveValue(wp(5), wp(3.5), wp(5), wp(2.5))}
               resizeMode="contain"
             />
           </TouchableOpacity>
@@ -708,8 +710,8 @@ const VoiceNote = () => {
             onPress={handleSave}
             disabled={!canSave}
             style={{
-              width: wp(15),
-              height: wp(15),
+              width: getResponsiveValue(wp(15), wp(9), wp(15), wp(7)),
+              height: getResponsiveValue(wp(15), wp(9), wp(15), wp(7)),
               borderRadius: wp(50),
               backgroundColor: canSave ? '#F1E9FF' : '#F0F0F0',
               justifyContent: 'center',
@@ -718,8 +720,8 @@ const VoiceNote = () => {
           >
             <CustomImage
               source={images.tick}
-              height={wp(8)}
-              width={wp(8)}
+              height={getResponsiveValue(wp(8), wp(5), wp(8), wp(3.5))}
+              width={getResponsiveValue(wp(8), wp(5), wp(8), wp(3.5))}
               resizeMode="contain"
             />
           </TouchableOpacity>
@@ -727,7 +729,7 @@ const VoiceNote = () => {
           <CustomText
             text={translate(lngKey.Save)}
             fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={textSize.small_1xl}
+            fontSize={getResponsiveValue(textSize.small_1xl, textSize.small_2x, textSize.small_1xl, textSize.small_1x)}
             color={canSave ? Colors.secondary_006 : '#B0B0B0'}
           />
         </View>

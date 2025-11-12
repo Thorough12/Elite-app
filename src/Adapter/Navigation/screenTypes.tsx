@@ -8,7 +8,6 @@ export enum Screens {
 
   // ----------------Auth-------------
   SignIn = 'SignIn',
-  SignInV2 = 'SignInV2',
   ForgotPassword = 'ForgotPassword',
   Verification = 'Verification',
   ResetPassword = 'ResetPassword',
@@ -82,7 +81,6 @@ export type ScreenParamList = {
   // [Screens.Main]: undefined;
   // ---------------Auth----------------.
   [Screens.SignIn]: undefined;
-  [Screens.SignInV2]: undefined;
   [Screens.ForgotPassword]: undefined;
   [Screens.Verification]: undefined;
   [Screens.ResetPassword]: undefined;

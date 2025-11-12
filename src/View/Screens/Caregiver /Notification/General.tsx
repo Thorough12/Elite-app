@@ -7,44 +7,44 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useEffect, useState} from 'react';
-import {useResponsive} from '../../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../../Utils/useSize';
+import React, { useEffect, useState } from 'react';
+import { getResponsiveValue, useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../../Utils/useSize';
 import EmergencyCard from '../../../Components/Caregiver/EmergencyCard';
-import {BlankSpace} from '../../../Components/BlankSpace';
+import { BlankSpace } from '../../../Components/BlankSpace';
 import EmergencyCardNotification from '../../../Components/EmergencyCardNotification';
-import {textSize} from '../../../../Utils/textSize';
-import {FontsVariant} from '../../../../Utils/fontsVariant';
-import {CustomImage} from '../../../Components/CustomImage';
-import {images} from '../../../../Utils/ImagePath';
+import { textSize } from '../../../../Utils/textSize';
+import { FontsVariant } from '../../../../Utils/fontsVariant';
+import { CustomImage } from '../../../Components/CustomImage';
+import { images } from '../../../../Utils/ImagePath';
 import OpenShiftComp from '../../../Components/OpenShiftComp';
-import {CustomText} from '../../../Components/CustomText';
-import {useMutation} from '@tanstack/react-query';
-import {END_POINTS} from '../../../../Utils/constants';
-import {apiServices} from '../../../../Adapter/Axios/axiosService';
-import {useAppSelector} from '../../../../Adapter/Redux/Store/useAppSelector';
-import {colorLog} from '../../../../Utils/colorLog';
-import {errorTypes} from '../../../../Types/types';
-import {Button, ButtonVariant} from '../../../Components/Button';
-import {UserType} from '../../../../Types/AuthTypes';
-import {useNotification} from '../../../../Utils/apiCommonMethods';
-import {CustomPaginatedFlatList} from '../../../Components/CustomPaginatedFlatList';
+import { CustomText } from '../../../Components/CustomText';
+import { useMutation } from '@tanstack/react-query';
+import { END_POINTS } from '../../../../Utils/constants';
+import { apiServices } from '../../../../Adapter/Axios/axiosService';
+import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
+import { colorLog } from '../../../../Utils/colorLog';
+import { errorTypes } from '../../../../Types/types';
+import { Button, ButtonVariant } from '../../../Components/Button';
+import { UserType } from '../../../../Types/AuthTypes';
+import { useNotification } from '../../../../Utils/apiCommonMethods';
+import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
 import {
   NofificationDetails,
   Notification,
 } from '../../../../Types/NotificationType';
-import {isCaregiver} from '../../../../Utils/utilsMethods';
+import { isCaregiver } from '../../../../Utils/utilsMethods';
 import NotificationScreenSkeleton from '../../../../Model/Skeleton/NotificationScreenSkeleton';
-import {useTranslate} from '../../../../i18n/useTranslate';
-import {lngKey} from '../../../../i18n/lngKey';
+import { useTranslate } from '../../../../i18n/useTranslate';
+import { lngKey } from '../../../../i18n/lngKey';
 
 const General = () => {
-  const {wp, hp} = useResponsive();
-  const {translate} = useTranslate();
+  const { wp, hp } = useResponsive();
+  const { translate } = useTranslate();
   const Colors = useColor();
   const [showOpenShift, setShowOpenShift] = useState<boolean>(false);
-  const {getSize} = useSize();
+  const { getSize } = useSize();
 
   const [isRefreshing, setIsRefreshing] = useState(false);
 
@@ -54,41 +54,41 @@ const General = () => {
     state => state.NotificationSlice.NOTIFICATION,
   );
 
-  const {fetchNotification, isFetchingNotification, currentPage} =
+  const { fetchNotification, isFetchingNotification, currentPage } =
     useNotification(token);
-  const {notifications, pagination} = notification;
+  const { notifications, pagination } = notification;
   const styles = StyleSheet.create({
     itemContainer: {
       backgroundColor: Colors.secondary_001,
-      paddingVertical: hp(2),
+      paddingVertical: getResponsiveValue(hp(2), hp(1.7), hp(1), hp(1.5)),
       paddingHorizontal: wp(5),
       // marginHorizontal: wp(3),
-      marginBottom: hp(1.5),
-      borderWidth: wp(0.1),
+      marginBottom: getResponsiveValue(hp(1.5), hp(2.2), hp(1), hp(1.4)),
+      borderWidth: getResponsiveValue(wp(0.1), wp(0.05), wp(0.06), wp(0.05)),
       borderColor: Colors.default_001,
-      borderRadius: wp(5),
+      borderRadius: getResponsiveValue(wp(5), wp(2), wp(3), wp(2)),
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
     },
-    leftContent: {flexDirection: 'row', alignItems: 'center', flex: 1},
+    leftContent: { flexDirection: 'row', alignItems: 'center', flex: 1 },
     iconContainer: {
-      width: wp(12),
-      height: wp(12),
+      width: getResponsiveValue(wp(12), wp(6.8), wp(9), wp(6)),
+      height: getResponsiveValue(wp(12), wp(6.8), wp(9), wp(6)),
       borderRadius: wp(50),
       backgroundColor: Colors.default_001,
       justifyContent: 'center',
       alignItems: 'center',
       marginRight: wp(3),
     },
-    textContainer: {flex: 1},
+    textContainer: { flex: 1 },
     title: {
-      fontSize: textSize.small_3x,
+      fontSize: getResponsiveValue(textSize.small_3x, textSize.small_5xl, textSize.medium_1x, textSize.medium_4x),
       fontFamily: FontsVariant.FigtreeSemiBold,
       color: Colors.secondary_006,
     },
     description: {
-      fontSize: textSize.small_3x,
+      fontSize: getResponsiveValue(textSize.small_3x, textSize.small_4x, textSize.small_4x, textSize.medium_1x),
       fontFamily: FontsVariant.FigtreeRegular,
       color: Colors.secondary_004,
       marginTop: hp(0.5),
@@ -104,7 +104,7 @@ const General = () => {
       fontSize: textSize.small_4x,
       color: '#A879EE',
     },
-    optionsIcon: {fontSize: textSize.small_5x, color: Colors.default_001},
+    optionsIcon: { fontSize: textSize.small_5x, color: Colors.default_001 },
   });
 
   console.log(
@@ -119,24 +119,24 @@ const General = () => {
 
   //GET NOTIFICATION
   useEffect(() => {
-    fetchNotification({page: 1, limit: 5});
+    fetchNotification({ page: 1, limit: 5 });
   }, []);
 
   const handelRefresh = () => {
     setIsRefreshing(true);
-    fetchNotification({page: 1, limit: 5});
+    fetchNotification({ page: 1, limit: 5 });
   };
 
-  const renderItem = ({item}: {item: Notification}) => (
+  const renderItem = ({ item }: { item: Notification }) => (
     <View style={styles.itemContainer}>
       <View style={styles.leftContent}>
         <View style={styles.iconContainer}>
           <CustomImage
             source={images.alarm}
             resizeMode="contain"
-            height={wp(6)}
-            width={wp(6)}
-            // style={styles.icon}
+            height={getResponsiveValue(wp(6), wp(3.8), wp(4.5), wp(3))}
+            width={getResponsiveValue(wp(6), wp(3.8), wp(4.5), wp(3))}
+          // style={styles.icon}
           />
         </View>
         <View style={styles.textContainer}>
@@ -175,8 +175,8 @@ const General = () => {
             borderLeftWidth: wp(1.5),
             borderLeftColor: Colors.default_001,
           }}>
-          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-            <View style={{flexDirection: 'row'}}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+            <View style={{ flexDirection: 'row' }}>
               <View
                 style={{
                   borderRadius: wp(50),
@@ -194,7 +194,7 @@ const General = () => {
                   resizeMode="contain"
                   height={wp(8)}
                   width={wp(8)}
-                  style={{borderRadius: wp(50)}}
+                  style={{ borderRadius: wp(50) }}
                 />
               </View>
               <BlankSpace width={wp(2)} />
@@ -203,7 +203,7 @@ const General = () => {
                 fontFamily={FontsVariant.FigtreeSemiBold}
                 fontSize={textSize.small_4x}
                 color={Colors.secondary_003}
-                style={{marginTop: hp(2)}}
+                style={{ marginTop: hp(2) }}
               />
             </View>
             <TouchableOpacity
@@ -232,9 +232,9 @@ const General = () => {
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_2xl}
             color={Colors.default_001}
-            style={{bottom: hp(2.1), marginLeft: wp(17)}}
+            style={{ bottom: hp(2.1), marginLeft: wp(17) }}
           />
-          <View style={{flexDirection: 'row', paddingHorizontal: wp(5)}}>
+          <View style={{ flexDirection: 'row', paddingHorizontal: wp(5) }}>
             <CustomImage
               source={images.calender}
               resizeMode="contain"
@@ -247,7 +247,7 @@ const General = () => {
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_3x}
               color={Colors.secondary_004}
-              style={{marginTop: hp(0.5)}}
+              style={{ marginTop: hp(0.5) }}
             />
             <BlankSpace width={wp(4)} />
             <View
@@ -271,12 +271,12 @@ const General = () => {
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_3x}
               color={Colors.secondary_004}
-              style={{marginTop: hp(0.5)}}
+              style={{ marginTop: hp(0.5) }}
             />
           </View>
           <BlankSpace height={hp(2)} />
 
-          <View style={{flexDirection: 'row', paddingHorizontal: wp(5)}}>
+          <View style={{ flexDirection: 'row', paddingHorizontal: wp(5) }}>
             <CustomImage
               source={images.clock}
               resizeMode="contain"
@@ -289,7 +289,7 @@ const General = () => {
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_3x}
               color={Colors.secondary_004}
-              style={{marginTop: hp(0.5)}}
+              style={{ marginTop: hp(0.5) }}
             />
             <BlankSpace width={wp(4)} />
             <View
@@ -313,7 +313,7 @@ const General = () => {
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_3x}
               color={Colors.secondary_004}
-              style={{marginTop: hp(0.5)}}
+              style={{ marginTop: hp(0.5) }}
             />
           </View>
           <BlankSpace height={hp(2)} />
@@ -321,7 +321,7 @@ const General = () => {
             width={wp(80)}
             backgroundColor={Colors.secondary_002}
             height={hp(0.1)}
-            style={{marginLeft: wp(5)}}
+            style={{ marginLeft: wp(5) }}
           />
           <BlankSpace height={hp(2)} />
 
@@ -358,9 +358,9 @@ const General = () => {
   };
 
   return (
-    <View style={{flex: 1, paddingHorizontal: wp(5),}}>
+    <View style={{ flex: 1, paddingHorizontal: wp(5), }}>
       {isFetchingNotification &&
-      (!notifications || notifications?.length === 0) ? (
+        (!notifications || notifications?.length === 0) ? (
         <NotificationScreenSkeleton />
       ) : (
         <CustomPaginatedFlatList
@@ -376,7 +376,7 @@ const General = () => {
             if (currentPage > pagination.total_pages) {
               return;
             }
-            fetchNotification({page: currentPage + 1, limit: 5});
+            fetchNotification({ page: currentPage + 1, limit: 5 });
           }}
         />
       )}

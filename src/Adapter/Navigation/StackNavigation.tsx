@@ -50,19 +50,17 @@ import { ComplianceFormDetails } from '../../View/Screens/Caregiver /Notificatio
 import { EmergencyDetailsScreen } from '../../View/Screens/Caregiver /Emergency/EmergencyDetailsScreen';
 import { OpenShiftScreen } from '../../View/Screens/Caregiver /Home/OpenShiftScreen';
 import MyEmergencyList from '../../View/Screens/Home/MyEmergencyList';
-import SignInV2 from '../../View/Screens/Auth/SignInV2';
 const Stack = createNativeStackNavigator<ScreenParamList>();
 
 export const StackNavigation = (): JSX.Element => {
   // const isAuth: boolean = useAppSelector(state => selectAuthentication(state));
   return (
     <Stack.Navigator
-      initialRouteName={Screens.Splash}
+      initialRouteName={Screens.VoiceNote}
       screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
       {/* -------------AUth----------------- */}
       <Stack.Screen name={Screens.Splash} component={Splash} />
       <Stack.Screen name={Screens.SignIn} component={SignIn} />
-      <Stack.Screen name={Screens.SignInV2} component={SignInV2} />
       <Stack.Screen name={Screens.Welcome} component={Welcome} />
       <Stack.Screen name={Screens.ForgotPassword} component={ForgotPassword} />
       <Stack.Screen name={Screens.Verification} component={Verification} />
