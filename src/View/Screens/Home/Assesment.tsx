@@ -15,6 +15,7 @@ import {useSafeAreaInsets} from 'react-native-safe-area-context';
 import {ColorName} from '../../../Model/Color/ColorName';
 import {useTranslate} from '../../../i18n/useTranslate';
 import {lngKey} from '../../../i18n/lngKey';
+import { getResponsiveValue } from '../../../Controller/Styles/useResponsive';
 
 const Assesment = () => {
   const {wp, hp} = useResponsive();
@@ -57,7 +58,7 @@ const Assesment = () => {
     },
     tabText: {
       color: Colors.default_001,
-      fontSize: textSize.small_3x,
+      fontSize: getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.medium_5x),
       fontFamily: FontsVariant.FigtreeSemiBold,
     },
     activeTabText: {
