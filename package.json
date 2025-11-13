@@ -9,7 +9,7 @@
     "start": "react-native start --reset-cache",
     "test": "jest",
     "apk": "cd android && ./gradlew assembleRelease",
-    "aab": "cd android && ./gradlew bundleRelease && cd ..",
+    "aab": "cd android && ./gradlew clean && ./gradlew bundleRelease && cd ..",
     "start-debug":"yarn react-native start --experimental-debugger"
   },
   "dependencies": {

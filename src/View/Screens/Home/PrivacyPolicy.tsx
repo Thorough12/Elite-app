@@ -63,7 +63,7 @@ const PrivacyPolicy = ({navigation}: Props): JSX.Element => {
     const isEmptyHtml = !htmlContent || htmlContent.trim().length === 0;
     return (
       <>
-        {showSkeleton || isEmptyHtml || isFetchingPrivacyPolicy ? (
+        {showSkeleton  || isFetchingPrivacyPolicy ? (
           <ScrollView
             contentContainerStyle={{paddingHorizontal: wp(4), paddingBottom: hp(4)}}
             showsVerticalScrollIndicator={false}
