@@ -390,12 +390,12 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
       <TouchableOpacity
         style={{
           borderRadius: wp(11) / 2,
-          height: getOrientationValue(wp(11),hp(11)),
-          width: getOrientationValue(wp(11),hp(11)),
+          height: getOrientationValue(wp(8),hp(8)),
+          width: getOrientationValue(wp(8),hp(8)),
           alignItems: 'center',
           justifyContent: 'center',
           position: 'absolute',
-          top: getOrientationValue(hp(6),wp(6)),
+          top: getOrientationValue(hp(2),wp(2)),
           left: getOrientationValue(wp(4),hp(4)),
           backgroundColor: 'rgba(255, 255, 255, 0.5)',
           zIndex: 10,

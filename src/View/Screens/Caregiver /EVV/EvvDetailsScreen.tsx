@@ -371,7 +371,7 @@ const EvvDetailsScreen = () => {
           <View style={styles.dateRangeWrapper}>
             <CustomText
               text={formatDateRange(currentStartDate, currentEndDate)}
-              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_3x)}
+              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_2x, textSize.small_2x)}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_006}
             />

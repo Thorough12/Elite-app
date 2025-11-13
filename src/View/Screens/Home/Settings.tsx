@@ -827,7 +827,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                 )}
                 variant={ButtonVariant.defaultBackground}
                 onPress={() => mutateLogout()}
-                titleSize={getSize(SizeType.small_4x)}
+                titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.medium_5x))}
               />
               <Button
                 title={translate(lngKey.No)}
@@ -845,7 +845,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                 )}
                 variant={ButtonVariant.blueTransparent}
                 onPress={() => setShowLogoutModal(false)}
-                titleSize={getSize(SizeType.small_4x)}
+                titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.medium_5x))}
                 isButtonDisabled={false}
               />
             </View>

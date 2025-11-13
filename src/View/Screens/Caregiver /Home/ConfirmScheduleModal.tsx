@@ -1,5 +1,5 @@
 import React from 'react';
-import {View, TouchableOpacity} from 'react-native';
+import {View, TouchableOpacity, ScrollView} from 'react-native';
 import RBSheetWrapper from '../../../../Adapter/BottomSheet/RBSheetWraper';
 import {CustomImage} from '../../../Components/CustomImage';
 import {images} from '../../../../Utils/ImagePath';
@@ -10,7 +10,7 @@ import {textSize} from '../../../../Utils/textSize';
 import {Colors} from 'react-native/Libraries/NewAppScreen';
 import {Button, ButtonVariant} from '../../../Components/Button';
 import {SizeType, useSize} from '../../../../Utils/useSize';
-import {useResponsive} from '../../../../Controller/Styles/useResponsive';
+import {getResponsiveValue, useResponsive} from '../../../../Controller/Styles/useResponsive';
 import {useTranslate} from '../../../../i18n/useTranslate';
 import {lngKey} from '../../../../i18n/lngKey';
 
@@ -31,14 +31,14 @@ const ConfirmScheduleModal: React.FC<ConfirmScheduleModalProps> = ({
   const {getSize} = useSize();
   const {translate} = useTranslate();
   return (
-    <RBSheetWrapper height={hp(35)} visible={visible} onClose={onClose}>
-      <View>
+    <RBSheetWrapper height={getResponsiveValue(hp(30), wp(30), hp(50), wp(50))} visible={visible} onClose={onClose}>
+      <ScrollView style={{flex: 1 , paddingBottom : hp(8),top: getResponsiveValue(hp(2), hp(2), hp(0), hp(0))}}>
         <TouchableOpacity
           onPress={onClose}
           style={{
             backgroundColor: '#F4EEFD',
-            height: wp(10),
-            width: wp(10),
+            height: getResponsiveValue(wp(10), wp(10), wp(10), wp(5)),
+            width: getResponsiveValue(wp(10), wp(10), wp(10), wp(5)),
             position: 'absolute',
             top: hp(2),
             right: wp(5),
@@ -50,16 +50,16 @@ const ConfirmScheduleModal: React.FC<ConfirmScheduleModalProps> = ({
           <CustomImage
             source={images.cross}
             resizeMode="contain"
-            height={wp(3.5)}
-            width={wp(3.5)}
+            height={getResponsiveValue(hp(3.5), hp(3.5), hp(3.5), hp(3))}
+            width={getResponsiveValue(wp(3.5), wp(3.5), wp(3.5), wp(3))}
           />
         </TouchableOpacity>
         <View
           style={{
             backgroundColor: '#9667E01A',
             borderRadius: wp(50),
-            height: wp(25),
-            width: wp(25),
+            height: getResponsiveValue(wp(25), wp(25), wp(15), wp(15)),
+            width: getResponsiveValue(wp(25), wp(25), wp(15), wp(15)),
             alignItems: 'center',
             justifyContent: 'center',
             alignSelf: 'center',
@@ -69,16 +69,16 @@ const ConfirmScheduleModal: React.FC<ConfirmScheduleModalProps> = ({
             style={{
               backgroundColor: 'rgba(236,226,248,255)',
               borderRadius: wp(50),
-              height: wp(18),
-              width: wp(18),
+              height: getResponsiveValue(wp(18), wp(18), wp(18), wp(12)),
+              width: getResponsiveValue(wp(18), wp(18), wp(18), wp(12)),
               alignItems: 'center',
               justifyContent: 'center',
             }}>
             <CustomImage
               source={images.clap}
               resizeMode="contain"
-              height={wp(10)}
-              width={wp(10)}
+              height={getResponsiveValue(wp(8), wp(8), wp(8), wp(5.5))}
+              width={getResponsiveValue(wp(8), wp(8), wp(8), wp(5.5))}
             />
           </View>
         </View>
@@ -86,7 +86,7 @@ const ConfirmScheduleModal: React.FC<ConfirmScheduleModalProps> = ({
         <CustomText
           text={translate(lngKey.ConfirmShiftAcceptance)}
           fontFamily={FontsVariant.FigtreeSemiBold}
-          fontSize={textSize.medium_3x}
+          fontSize={getResponsiveValue(textSize.medium_3x, textSize.medium_3x, textSize.medium_3x, textSize.small_4x)}
           color={'black'}
           style={{textAlign: 'center'}}
         />
@@ -94,7 +94,7 @@ const ConfirmScheduleModal: React.FC<ConfirmScheduleModalProps> = ({
         <CustomText
           text={translate(lngKey.Areyousureyouwanttoacceptthisshift)}
           fontFamily={FontsVariant.FigtreeRegular}
-          fontSize={textSize.small_3x}
+          fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
           color={Colors.secondary_004}
           style={{textAlign: 'center'}}
         />
@@ -102,23 +102,24 @@ const ConfirmScheduleModal: React.FC<ConfirmScheduleModalProps> = ({
         <CustomText
           text={translate(lngKey.Pleasefindthecertificate)}
           fontFamily={FontsVariant.FigtreeSemiBold}
-          fontSize={textSize.small_3x}
+          fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
           color={'black'}
           style={{textAlign: 'center'}}
         />
         <BlankSpace height={hp(2)} />
+        <BlankSpace height={getResponsiveValue(hp(2), hp(2), hp(2), hp(10))} />
         <Button
           title={translate(lngKey.YesAcceptShift)}
           width={wp(90)}
-          height={hp(6.9)}
+          height={getResponsiveValue(hp(6.9), hp(6.9), hp(6.9), hp(10))}
           variant={ButtonVariant.defaultBackground}
           onPress={onConfirm || onClose}
-          titleSize={getSize(SizeType.small_4x)}
+          titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.medium_5x))}
           style={{alignSelf: 'center'}}
           isButtonDisabled={isLoading}
           isButtonLoading={isLoading}
         />
-      </View>
+      </ScrollView>
       <BlankSpace height={hp(2)} />
     </RBSheetWrapper>
   );

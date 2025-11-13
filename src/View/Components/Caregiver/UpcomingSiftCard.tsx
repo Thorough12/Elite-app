@@ -7,29 +7,30 @@ import {
 } from 'react-native';
 import React from 'react';
 
-import {ColorObject} from '../../../Model/Color/ColorName';
-import {CustomImage} from '../CustomImage';
-import {BlankSpace} from '../BlankSpace';
-import {CustomText} from '../CustomText';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../Utils/useSize';
-import {textSize} from '../../../Utils/textSize';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {Button, ButtonVariant} from '../Button';
-import {useNavigation} from '@react-navigation/native';
-import {NavigationProp} from '../../../Types/CommonTypes';
-import {Screens} from '../../../Adapter/Navigation/screenTypes';
-import {Schedule} from '../../../Types/AppointmentSchedule';
+import { ColorObject } from '../../../Model/Color/ColorName';
+import { CustomImage } from '../CustomImage';
+import { BlankSpace } from '../BlankSpace';
+import { CustomText } from '../CustomText';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../Utils/useSize';
+import { textSize } from '../../../Utils/textSize';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { Button, ButtonVariant } from '../Button';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../Types/CommonTypes';
+import { Screens } from '../../../Adapter/Navigation/screenTypes';
+import { Schedule } from '../../../Types/AppointmentSchedule';
 import {
   convertToScheduleDaysMap,
   formatDate,
   formatToAmPm,
 } from '../../../Utils/utilsMethods';
-import {RescheduleRequest} from '../../../Types/Schedule';
-import {images} from '../../../Utils/ImagePath';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {lngKey} from '../../../i18n/lngKey';
+import { RescheduleRequest } from '../../../Types/Schedule';
+import { images } from '../../../Utils/ImagePath';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
+import { getResponsiveValue } from '../../../Controller/Styles/useResponsive';
 
 const UpcomingSiftCard = ({
   cardWidth,
@@ -37,8 +38,10 @@ const UpcomingSiftCard = ({
   mainContainerStyle,
   setShowCancelModal,
   onPress,
+  cardHeight,
 }: {
   cardWidth: number;
+  cardHeight: number;
   item: Schedule;
   mainContainerStyle?: StyleProp<ViewStyle>;
   setShowCancelModal?: (val: {
@@ -48,35 +51,35 @@ const UpcomingSiftCard = ({
   }) => void;
   onPress?: () => void;
 }) => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
-  const {translate} = useTranslate();
-  const {getSize} = useSize();
+  const { translate } = useTranslate();
+  const { getSize } = useSize();
   const navigation = useNavigation<NavigationProp>();
   return (
     <TouchableOpacity
       activeOpacity={0.8}
       // onPress={() => { navigation.navigate(Screens.PatientDetails) }}
       onPress={() => onPress?.()}
-      style={[styles.cardContainer, {width: cardWidth}, mainContainerStyle]}>
+      style={[styles.cardContainer, { width: cardWidth, height: cardHeight }, mainContainerStyle]}>
       <View style={styles.profileSection}>
         <View style={styles.profileRow}>
           <CustomImage
             source={
               item?.client_photo != '' && item?.client_photo != null
-                ? {uri: item?.client_photo}
+                ? { uri: item?.client_photo }
                 : images.emptyProfile
             }
-            height={wp(13.3)}
-            width={wp(13.3)}
+            height={getResponsiveValue(wp(13.3), wp(9.3), wp(13.3), wp(10.3))}
+            width={getResponsiveValue(wp(13.3), wp(9.3), wp(13.3), wp(10.3))}
             resizeMode="cover"
             style={styles.profileImage}
           />
           <BlankSpace width={wp(4)} />
           <CustomText
             text={item?.client_name}
-            fontSize={textSize.small_4x}
+            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_2x, textSize.small_4x, textSize.small_2x)}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_003}
           />
@@ -88,14 +91,14 @@ const UpcomingSiftCard = ({
           <View style={styles.dateRow}>
             <CustomImage
               source={require('../../../Assets/Images/calender.png')}
-              height={wp(5.5)}
-              width={wp(5.5)}
+              height={getResponsiveValue(wp(5.5), wp(3), wp(5.5), wp(3))}
+              width={getResponsiveValue(wp(5.5), wp(3), wp(5.5), wp(3))}
               resizeMode="contain"
             />
             <BlankSpace width={wp(2)} />
             <CustomText
               text={formatDate(item?.schedule_days[0]?.date)}
-              fontSize={textSize.small_3x}
+              fontSize={getResponsiveValue(textSize.small_3x, textSize.extraSmall_4x, textSize.small_3x, textSize.extraSmall_4x)}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_004}
             />
@@ -104,27 +107,27 @@ const UpcomingSiftCard = ({
           <View style={styles.timeRow}>
             <CustomImage
               source={require('../../../Assets/Images/clock.png')}
-              height={wp(5.5)}
-              width={wp(5.5)}
+              height={getResponsiveValue(wp(5.5), wp(3), wp(5.5), wp(3))}
+              width={getResponsiveValue(wp(5.5), wp(3), wp(5.5), wp(3))}
               resizeMode="contain"
             />
             <BlankSpace width={wp(2)} />
             <CustomText
               text={formatToAmPm(item?.schedule_days[0]?.start_time)}
-              fontSize={textSize.small_3x}
+              fontSize={getResponsiveValue(textSize.small_3x, textSize.extraSmall_4x, textSize.small_3x, textSize.extraSmall_4x)}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_004}
             />
           </View>
         </View>
       ) : (
-        <View style={[styles.dateTimeContainer, {justifyContent: 'center'}]}>
+        <View style={[styles.dateTimeContainer, { justifyContent: 'center' }]}>
           <CustomText
             text={translate(lngKey.Noscheduleavailable)}
             fontSize={textSize.small_3x}
             fontFamily={FontsVariant.FigtreeRegular}
             color={Colors.secondary_004}
-            style={{alignSelf: 'center'}}
+            style={{ alignSelf: 'center' }}
           />
         </View>
       )}
@@ -132,19 +135,19 @@ const UpcomingSiftCard = ({
       <View style={styles.locationRow}>
         <CustomImage
           source={require('../../../Assets/Images/map-pin-fill.png')}
-          height={wp(5)}
-          width={wp(5)}
+          height={getResponsiveValue(wp(5.5), wp(3), wp(5.5), wp(3))}
+          width={getResponsiveValue(wp(5.5), wp(3), wp(5.5), wp(3))}
           resizeMode="contain"
         />
         <BlankSpace width={wp(2)} />
         <CustomText
           text={item?.address ?? ''}
-          fontSize={textSize.small_3x}
+          fontSize={getResponsiveValue(textSize.small_3x, textSize.extraSmall_4x, textSize.small_3x, textSize.extraSmall_4x)}
           fontFamily={FontsVariant.FigtreeRegular}
           color={Colors.secondary_004}
           numberOfLines={1}
           ellipsizeMode="tail"
-          style={{width: '90%'}}
+          style={{ width: '90%' }}
         />
       </View>
 
@@ -154,8 +157,8 @@ const UpcomingSiftCard = ({
 
       <View style={styles.buttonRow}>
         <Button
-          titleSize={getSize(SizeType.small_4x)}
-          height={hp(4.8)}
+          titleSize={getResponsiveValue(SizeType.small_4x, SizeType.medium_1x, SizeType.small_4x, SizeType.medium_3x)}
+          height={getResponsiveValue(hp(4.8), hp(10), hp(4.8), hp(8))}
           width={'95%'}
           title={translate(lngKey.Cancel)}
           isButtonDisabled={false}
@@ -203,17 +206,18 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
     },
     profileRow: {
       flexDirection: 'row',
+      // backgroundColor:'red',
       alignItems: 'center',
       padding: 15,
     },
     profileImage: {
-      borderRadius: wp(13.3) / 2,
+     borderRadius: wp(13.3) / 2,
       borderWidth: 1,
       borderColor: Colors.default_001,
     },
 
     dateTimeContainer: {
-      height: hp(5.3),
+      height: getResponsiveValue(wp(13.3), wp(9.3), hp(8), hp(8)),
       backgroundColor: Colors.secondary_030,
       marginHorizontal: 15,
       borderRadius: 12,

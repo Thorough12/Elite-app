@@ -388,6 +388,7 @@ export const HomeScreen = () => {
                             mainContainerStyle={{ marginRight: 15 }}
                             item={item}
                             cardWidth={wp(80)}
+                            cardHeight={getResponsiveValue(hp(30), hp(70), hp(30), hp(50))}
                             setShowCancelModal={val => setShowRejectModal(val)}
                           />
                         )}
