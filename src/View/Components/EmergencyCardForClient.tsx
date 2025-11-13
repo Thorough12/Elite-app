@@ -22,6 +22,7 @@ import { CustomImage } from './CustomImage';
 import { Button, ButtonVariant } from './Button';
 import { formatDate, formatToAmPm } from '../../Utils/utilsMethods';
 import { MyEmergencyContent, MyEmergencyDetails } from '../../Types/MyEmergencyType';
+import { getResponsiveValue } from '../../Controller/Styles/useResponsive';
 
 const EmergencyCardForClient = ({
     item,
@@ -46,14 +47,14 @@ const EmergencyCardForClient = ({
             <View style={styles.dateRow}>
                 <CustomImage
                     source={require('../../Assets/Images/calender.png')}
-                    height={wp(5.5)}
-                    width={wp(5.5)}
+                    height={getResponsiveValue(wp(5.5), wp(5.5), hp(5.5), hp(5.5))}
+                    width={getResponsiveValue(wp(5.5), wp(5.5), wp(5.5), wp(5.5))}
                     resizeMode="contain"
                 />
-                <BlankSpace width={wp(2)} />
+                <BlankSpace width={getResponsiveValue(wp(2), wp(2), wp(2), wp(2))} />
                 <CustomText
                     text={formatDate(scheduleItem?.date)}
-                    fontSize={textSize.small_3x}
+                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
                     fontFamily={FontsVariant.FigtreeRegular}
                     color={Colors.secondary_004}
                 />
@@ -62,14 +63,14 @@ const EmergencyCardForClient = ({
             <View style={styles.timeRow}>
                 <CustomImage
                     source={require('../../Assets/Images/clock.png')}
-                    height={wp(5.5)}
-                    width={wp(5.5)}
+                    height={getResponsiveValue(wp(5.5), wp(5.5), hp(5.5), hp(5.5))}
+                    width={getResponsiveValue(wp(5.5), wp(5.5), wp(5.5), wp(5.5))}
                     resizeMode="contain"
                 />
                 <BlankSpace width={wp(2)} />
                 <CustomText
                     text={formatToAmPm(scheduleItem?.start_time)}
-                    fontSize={textSize.small_3x}
+                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
                     fontFamily={FontsVariant.FigtreeRegular}
                     color={Colors.secondary_004}
                 />
@@ -78,14 +79,14 @@ const EmergencyCardForClient = ({
             <View style={styles.timeRow}>
                 <CustomImage
                     source={require('../../Assets/Images/clock.png')}
-                    height={wp(5.5)}
-                    width={wp(5.5)}
+                    height={getResponsiveValue(wp(5.5), wp(5.5), hp(5.5), hp(5.5))}
+                    width={getResponsiveValue(wp(5.5), wp(5.5), wp(5.5), wp(5.5))}
                     resizeMode="contain"
                 />
                 <BlankSpace width={wp(2)} />
                 <CustomText
                     text={formatToAmPm(scheduleItem?.end_time)}
-                    fontSize={textSize.small_3x}
+                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
                     fontFamily={FontsVariant.FigtreeRegular}
                     color={Colors.secondary_004}
                 />
@@ -102,15 +103,15 @@ const EmergencyCardForClient = ({
             <View style={styles.locationRow}>
                 <CustomImage
                     source={require('../../Assets/Images/map-pin-fill.png')}
-                    height={wp(5)}
-                    width={wp(5)}
+                    height={getResponsiveValue(wp(5), wp(5), wp(5), hp(6))}
+                    width={getResponsiveValue(wp(5), wp(5), wp(5), wp(5))}
                     resizeMode="contain"
                 />
                 <BlankSpace width={wp(2)} />
                 <CustomText
                     numberOfLines={2}
                     text={item?.address || ''}
-                    fontSize={textSize.small_3x}
+                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
                     fontFamily={FontsVariant.FigtreeRegular}
                     color={Colors.secondary_004}
                     style={{ width: '90%' }}
@@ -124,7 +125,7 @@ const EmergencyCardForClient = ({
                 <View style={{flex:1.1}}>
                 <CustomText
                     text={`${translate(lngKey.EmergencyCreatedAt)}:`}
-                    fontSize={textSize.small_4x}
+                    fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_1x)}
                     fontFamily={FontsVariant.FigtreeRegular}
                     color={Colors.secondary_004}
                 />
@@ -134,7 +135,7 @@ const EmergencyCardForClient = ({
                 <CustomText
                     numberOfLines={2}
                     text={formatDate(item?.created_at)}
-                    fontSize={textSize.small_3x}
+                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
                     fontFamily={FontsVariant.FigtreeRegular}
                     color={Colors.secondary_004}
                     style={{ width: '90%' }}
@@ -145,7 +146,7 @@ const EmergencyCardForClient = ({
             <BlankSpace height={hp(2)} />
 
             {scheduleItems.length > 0 ? (
-                <View style={{ width: wp(88) }}>
+                <View style={{ width: getResponsiveValue(wp(88), wp(88), wp(88), wp(90)) }}>
                     {displayItems.map((scheduleItem: ScheduleDay, index: number) =>
                         renderScheduleItem(scheduleItem, index)
                     )}
@@ -162,7 +163,7 @@ const EmergencyCardForClient = ({
                                         ? translate(lngKey.SeeLess)
                                         : `${translate(lngKey.SeeMore)} (${scheduleItems.length - 2})`
                                     }
-                                    fontSize={textSize.small_3x}
+                                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
                                     fontFamily={FontsVariant.FigtreeMedium}
                                     color={Colors.secondary_004}
                                 />
@@ -175,7 +176,7 @@ const EmergencyCardForClient = ({
                 <View style={[styles.dateTimeContainer, { justifyContent: 'center' }]}>
                     <CustomText
                         text={translate(lngKey.Noscheduleavailable)}
-                        fontSize={textSize.small_3x}
+                        fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
                         fontFamily={FontsVariant.FigtreeRegular}
                         color={Colors.secondary_004}
                         style={{ alignSelf: 'center' }}
@@ -198,7 +199,7 @@ const makeStyles = (
 ) =>
     StyleSheet.create({
         dateTimeContainer: {
-            height: hp(5.3),
+            height: getResponsiveValue(hp(5.3), hp(5.3), hp(5.3), hp(10)),
             backgroundColor: Colors.secondary_030,
             borderRadius: 12,
             flexDirection: 'row',

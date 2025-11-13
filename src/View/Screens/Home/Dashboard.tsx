@@ -246,8 +246,8 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                           fontSize={getResponsiveValue(textSize.small_2x, textSize.extraSmall_4x, textSize.small_1x, textSize.extraSmall_4x)}
                           color={Colors.secondary_001}
                           numberOfLines={1}
-                          ellipsizeMode="tail"
-                          style={{ width: '90%' }}
+                          // ellipsizeMode="tail"
+                          // style={{ width: '90%' }}
                         />
                       </View>
                     </View>
