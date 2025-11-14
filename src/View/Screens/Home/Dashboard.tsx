@@ -188,7 +188,6 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                   marginHorizontal: wp(2),
                   borderRadius: getResponsiveValue(wp(7), wp(3), wp(4), wp(3)),
                   padding: wp(4),
-                  // height: hp(22),
                 }}>
                 <TouchableOpacity
                   activeOpacity={0.8}
@@ -244,7 +243,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                           text={translate(lngKey.PalliativHospiceCare)}
                           fontFamily={FontsVariant.FigtreeRegular}
                           fontSize={getResponsiveValue(textSize.small_2x,
-                             textSize.extraSmall_4x, textSize.small_1x, textSize.extraSmall_4x)}
+                            textSize.extraSmall_4x, textSize.small_1x, textSize.extraSmall_4x)}
                           color={Colors.secondary_001}
                           numberOfLines={1}
                         // ellipsizeMode="tail"

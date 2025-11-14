@@ -9,14 +9,14 @@ import { Certificate } from '../../../Types/CaregiverType';
 import { getResponsiveValue } from '../../../Controller/Styles/useResponsive';
 
 
-const CertificateCard = ({ cardWidth, item ,cardHeight ,}: { cardWidth: number, item: Certificate, cardHeight: number }) => {
+const CertificateCard = ({ cardWidth, item, cardHeight, }: { cardWidth: number, item: Certificate, cardHeight: number }) => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
   const { getSize } = useSize();
 
   return (
-    <View style={[styles.cardContainer, { width: cardWidth ,height: cardHeight }]}>
+    <View style={[styles.cardContainer, { width: cardWidth, height: cardHeight }]}>
       <FastImage
         source={item.certificate_url_image ? { uri: item.certificate_url_image } : require('../../../Assets/Images/training_image.png')}
         resizeMode="contain"
@@ -44,6 +44,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
     cardContainer: {
       backgroundColor: Colors.secondary_001,
       height: hp(13),
+      // height: getResponsiveValue(hp(13), hp(13), hp(13), hp(13)),
       borderRadius: 15,
       borderWidth: 0.5,
       borderColor: 'rgba(150, 103, 224, 0.15)',
