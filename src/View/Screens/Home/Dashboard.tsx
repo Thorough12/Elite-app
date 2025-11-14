@@ -244,7 +244,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                           text={translate(lngKey.PalliativHospiceCare)}
                           fontFamily={FontsVariant.FigtreeRegular}
                           fontSize={getResponsiveValue(textSize.small_2x,
-                             textSize.extraSmall_4x, textSize.small_1x, textSize.extraSmall_4x)}
+                            textSize.extraSmall_4x, textSize.small_1x, textSize.extraSmall_4x)}
                           color={Colors.secondary_001}
                           numberOfLines={1}
                         // ellipsizeMode="tail"
