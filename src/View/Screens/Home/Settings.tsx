@@ -631,7 +631,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
       <RBSheetWrapper
         height={getResponsiveValue(
           hp(40),  // Phone Portrait
-          hp(55),  // Phone Landscape
+          hp(70),  // Phone Landscape
           hp(35),  // Tablet Portrait
           hp(60)   // Tablet Landscape
         )}
@@ -646,19 +646,19 @@ const Settings = ({ navigation }: Props): JSX.Element => {
               backgroundColor: '#F4EEFD',
               height: getResponsiveValue(
                 wp(10),  // Phone Portrait
-                wp(10),  // Phone Landscape
+                wp(6),  // Phone Landscape
                 wp(8),   // Tablet Portrait
                 wp(6)    // Tablet Landscape (smaller)
               ),
               width: getResponsiveValue(
                 wp(10),  // Phone Portrait
-                wp(10),  // Phone Landscape
+                wp(6),  // Phone Landscape
                 wp(8),   // Tablet Portrait
                 wp(6)    // Tablet Landscape (smaller)
               ),
               position: 'absolute',
-              top: hp(2),
-              right: wp(5),
+              top: getResponsiveValue(hp(2), hp(5), hp(2), hp(2)),
+              right: getResponsiveValue(wp(5), wp(2.5), wp(5), wp(5)),
               zIndex: 1,
               alignItems: 'center',
               justifyContent: 'center',
@@ -675,13 +675,13 @@ const Settings = ({ navigation }: Props): JSX.Element => {
               resizeMode="contain"
               height={getResponsiveValue(
                 wp(3.5),  // Phone Portrait
-                wp(3.5),  // Phone Landscape
+                wp(2),  // Phone Landscape
                 wp(2.5),  // Tablet Portrait
                 wp(2)     // Tablet Landscape (smaller)
               )}
               width={getResponsiveValue(
                 wp(3.5),
-                wp(3.5),
+                wp(2),
                 wp(2.5),
                 wp(2)
               )}
@@ -695,13 +695,13 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                 backgroundColor: '#F4EEFD',
                 height: getResponsiveValue(
                   wp(20),  // Phone Portrait
-                  wp(20),  // Phone Landscape
+                  wp(11),  // Phone Landscape
                   wp(15),  // Tablet Portrait
                   wp(12)   // Tablet Landscape (smaller)
                 ),
                 width: getResponsiveValue(
                   wp(20),
-                  wp(20),
+                  wp(11),
                   wp(15),
                   wp(12)
                 ),
@@ -722,13 +722,13 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                 style={{
                   width: getResponsiveValue(
                     wp(15),  // Phone Portrait
-                    wp(15),  // Phone Landscape
+                    wp(7.5),  // Phone Landscape
                     wp(11),  // Tablet Portrait
                     wp(9)    // Tablet Landscape (smaller)
                   ),
                   height: getResponsiveValue(
                     wp(15),
-                    wp(15),
+                    wp(7.5),
                     wp(11),
                     wp(9)
                   ),
@@ -750,13 +750,13 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                   resizeMode="contain"
                   width={getResponsiveValue(
                     wp(8),   // Phone Portrait
-                    wp(8),   // Phone Landscape
+                    wp(4),   // Phone Landscape
                     wp(6),   // Tablet Portrait
                     wp(5)    // Tablet Landscape (smaller)
                   )}
                   height={getResponsiveValue(
                     wp(8),
-                    wp(8),
+                    wp(4),
                     wp(6),
                     wp(5)
                   )}
@@ -769,7 +769,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
               text={translate(lngKey.Logout)}
               fontSize={getResponsiveValue(
                 textSize.medium_3x,  // Phone Portrait
-                textSize.medium_2x,  // Phone Landscape
+                textSize.small_4x,  // Phone Landscape
                 textSize.medium_3x,  // Tablet Portrait
                 textSize.small_4x    // Tablet Landscape
               )}
@@ -785,9 +785,9 @@ const Settings = ({ navigation }: Props): JSX.Element => {
               text={translate(lngKey.Doyouwanttologout)}
               fontSize={getResponsiveValue(
                 textSize.small_3x,   // Phone Portrait
-                textSize.small_3x,   // Phone Landscape
+                textSize.small_1x,   // Phone Landscape
                 textSize.small_3x,   // Tablet Portrait
-                textSize.small_2x    // Tablet Landscape
+                textSize.small_1x    // Tablet Landscape
               )}
               color={Colors.secondary_004}
               fontFamily={FontsVariant.FigtreeRegular}
@@ -821,7 +821,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                 )}
                 height={getResponsiveValue(
                   hp(6),   // Phone Portrait
-                  hp(8),   // Phone Landscape
+                  hp(10),   // Phone Landscape
                   hp(6),   // Tablet Portrait
                   hp(10)    // Tablet Landscape
                 )}
@@ -839,13 +839,14 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                 )}
                 height={getResponsiveValue(
                   hp(6),
-                  hp(8),
+                  hp(10),
                   hp(6),
                   hp(10)
                 )}
                 variant={ButtonVariant.blueTransparent}
                 onPress={() => setShowLogoutModal(false)}
-                titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.medium_5x))}
+                titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x), 
+                  getSize(SizeType.medium_5x))}
                 isButtonDisabled={false}
               />
             </View>
