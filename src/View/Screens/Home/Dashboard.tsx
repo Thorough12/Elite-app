@@ -188,7 +188,6 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                   marginHorizontal: wp(2),
                   borderRadius: getResponsiveValue(wp(7), wp(3), wp(4), wp(3)),
                   padding: wp(4),
-                  // height: hp(22),
                 }}>
                 <TouchableOpacity
                   activeOpacity={0.8}
