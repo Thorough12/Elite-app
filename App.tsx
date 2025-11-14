@@ -4,7 +4,7 @@ import { NavigationContainers } from './src/Adapter/Navigation/NavigationContain
 import QueryClientProviderWrapper from './src/Adapter/TanstackQuery/QueryClientProviderWrapper';
 
 
-function App(): JSX.Element {
+function App(){
   return (
     <GestureHandlerRootView style={{flex: 1}}>
       <QueryClientProviderWrapper> 

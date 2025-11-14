@@ -1,18 +1,18 @@
 import React from 'react';
-import {View, TouchableOpacity} from 'react-native';
+import { View, TouchableOpacity } from 'react-native';
 import RBSheetWrapper from '../../../../Adapter/BottomSheet/RBSheetWraper';
-import {CustomImage} from '../../../Components/CustomImage';
-import {images} from '../../../../Utils/ImagePath';
-import {BlankSpace} from '../../../Components/BlankSpace';
-import {CustomText} from '../../../Components/CustomText';
-import {FontsVariant} from '../../../../Utils/fontsVariant';
-import {textSize} from '../../../../Utils/textSize';
-import {Colors} from 'react-native/Libraries/NewAppScreen';
-import {Button, ButtonVariant} from '../../../Components/Button';
-import {SizeType, useSize} from '../../../../Utils/useSize';
-import {useResponsive} from '../../../../Controller/Styles/useResponsive';
-import {useTranslate} from '../../../../i18n/useTranslate';
-import {lngKey} from '../../../../i18n/lngKey';
+import { CustomImage } from '../../../Components/CustomImage';
+import { images } from '../../../../Utils/ImagePath';
+import { BlankSpace } from '../../../Components/BlankSpace';
+import { CustomText } from '../../../Components/CustomText';
+import { FontsVariant } from '../../../../Utils/fontsVariant';
+import { textSize } from '../../../../Utils/textSize';
+import { Button, ButtonVariant } from '../../../Components/Button';
+import { SizeType, useSize } from '../../../../Utils/useSize';
+import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { useTranslate } from '../../../../i18n/useTranslate';
+import { lngKey } from '../../../../i18n/lngKey';
+import { useColor } from '../../../../Model/Color/useColor';
 
 interface ClockOutModalProps {
   visible: boolean;
@@ -27,9 +27,10 @@ const ClockOutModal: React.FC<ClockOutModalProps> = ({
   onConfirm,
   isLoading = false,
 }) => {
-  const {wp, hp} = useResponsive();
-  const {getSize} = useSize();
-  const {translate} = useTranslate();
+  const { wp, hp } = useResponsive();
+  const { getSize } = useSize();
+  const { translate } = useTranslate();
+  const Colors = useColor();
 
   return (
     <RBSheetWrapper height={hp(40)} visible={visible} onClose={onClose}>
@@ -89,7 +90,7 @@ const ClockOutModal: React.FC<ClockOutModalProps> = ({
           fontFamily={FontsVariant.FigtreeSemiBold}
           fontSize={textSize.medium_3x}
           color={'black'}
-          style={{textAlign: 'center'}}
+          style={{ textAlign: 'center' }}
         />
         <BlankSpace height={hp(0.5)} />
         <CustomText
@@ -97,7 +98,7 @@ const ClockOutModal: React.FC<ClockOutModalProps> = ({
           fontFamily={FontsVariant.FigtreeRegular}
           fontSize={textSize.small_3x}
           color={Colors.secondary_004}
-          style={{textAlign: 'center'}}
+          style={{ textAlign: 'center' }}
         />
         <BlankSpace height={hp(2)} />
 
@@ -109,7 +110,7 @@ const ClockOutModal: React.FC<ClockOutModalProps> = ({
           variant={ButtonVariant.defaultBackground}
           onPress={onConfirm || onClose}
           titleSize={getSize(SizeType.small_4x)}
-          style={{alignSelf: 'center'}}
+          style={{ alignSelf: 'center' }}
           isButtonDisabled={isLoading}
           isButtonLoading={isLoading}
         />

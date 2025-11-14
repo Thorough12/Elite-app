@@ -18,7 +18,6 @@ import { images } from '../../../../Utils/ImagePath';
 import { CustomText } from '../../../Components/CustomText';
 import { FontsVariant } from '../../../../Utils/fontsVariant';
 import { textSize } from '../../../../Utils/textSize';
-import { Colors } from 'react-native/Libraries/NewAppScreen';
 import { Button, ButtonVariant } from '../../../Components/Button';
 import { SizeType, useSize } from '../../../../Utils/useSize';
 import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
