@@ -516,6 +516,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
       <View
         style={{
           backgroundColor: '#fff',
+          // backgroundColor: 'yellow', // For testing
           width: wp(100),
           minHeight: hp(10), // Use minHeight instead of fixed height
           shadowColor: 'gray',
@@ -530,14 +531,15 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
         <View
           style={{
             flexDirection: 'row',
-            alignItems: 'flex-end', // Changed from 'center' to 'flex-end'
+            alignItems: 'center', // Changed from 'center' to 'flex-end'
             marginHorizontal: getResponsiveValue(wp(5), wp(5), wp(2), wp(2)),
             // marginBottom: hp(2),
             borderRadius: wp(10),
             paddingHorizontal: getResponsiveValue(wp(2), wp(2), wp(2), wp(2)),
-            backgroundColor: Colors.secondary_001,
+            // paddingVertical: getResponsiveValue(undefined, hp(1), undefined, hp(1)),
+            // backgroundColor: Colors.secondary_001,
             borderWidth: wp(0.3),
-            minHeight: getResponsiveValue(wp(13), wp(13), wp(6), wp(2)), // Use minHeight for dynamic height
+            minHeight: getResponsiveValue(wp(13), hp(13), wp(13), hp(13)), // Use minHeight for dynamic height
             marginTop: hp(1.5),
             borderColor: Colors.secondary_002,
           }}>
@@ -545,7 +547,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
           {/* Plus Button */}
           <View style={{
             position: 'relative',
-            marginBottom: wp(1.5), // Add margin to align with text input
+            // marginBottom: wp(1.5), // Add margin to align with text input
           }}>
             <TouchableOpacity
               style={{
@@ -641,11 +643,12 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
             style={{
               flex: 1,
               backgroundColor: '#FFFFFF',
+              // backgroundColor: 'red',
               borderRadius: wp(10),
               paddingHorizontal: getResponsiveValue(wp(3), wp(3), wp(3), wp(0)),
-              paddingVertical: getResponsiveValue(wp(2), wp(2), wp(2), wp(0.3)), // Reduced padding
+              // paddingVertical: getResponsiveValue(wp(2), wp(2), wp(2), wp(0.3)), // Reduced padding
               marginHorizontal: getResponsiveValue(wp(2), wp(2), wp(0), wp(2)),
-              maxHeight: wp(25), // Add maxHeight to prevent excessive growth
+              height: getResponsiveValue(hp(5), wp(5), hp(5), wp(5)), // Add maxHeight to prevent excessive growth
             }}>
             <TextInput
               placeholder={translate(lngKey.TypeYourMessage)}
@@ -654,11 +657,11 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                 fontFamily: FontsVariant.FigtreeRegular,
                 fontSize: getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.medium_3x, textSize.medium_3x),
                 color: Colors.secondary_006,
-                paddingVertical: wp(1),
+                // paddingVertical: wp(1),
                 paddingHorizontal: 0,
                 textAlignVertical: 'center', // For Android
-                minHeight: wp(8), // Minimum height for text input
-                maxHeight: wp(20), // Maximum height before scrolling
+                // minHeight: wp(8), // Minimum height for text input
+                // maxHeight: wp(20), // Maximum height before scrolling
               }}
               multiline={true}
               value={input}
@@ -676,7 +679,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
               backgroundColor: Colors.default_001,
               justifyContent: 'center',
               alignItems: 'center',
-              marginBottom: wp(1.5), // Add margin to align with text input
+              // marginBottom: wp(1.5), // Add margin to align with text input
             }}
             onPress={() => {
               isGroup ? handleSendGroupMessage() : handleSendMessage()
@@ -695,7 +698,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
             )}
           </TouchableOpacity>
         </View>
-      </View>
+      </View >
     );
   };
 
