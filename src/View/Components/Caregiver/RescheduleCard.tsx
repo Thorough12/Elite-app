@@ -7,7 +7,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {getResponsiveValue, useResponsive} from '../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../Model/Color/useColor';
 import {SizeType, useSize} from '../../../Utils/useSize';
 import {CustomImage} from '../CustomImage';
@@ -417,14 +417,14 @@ export const RescheduleCard: React.FC<RescheduleCardProps> = ({
         {/* Days Selection */}
         <CustomText
           text={translate(lngKey.Days)}
-          fontSize={textSize.small_4x}
+          fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_2x)}
           fontFamily={FontsVariant.FigtreeSemiBold}
           style={{marginBottom: hp(1), color: Colors.secondary_014}}
         />
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          style={{paddingBottom: hp(2)}}>
+          style={{paddingBottom: hp(2) }}>
           {DAYS_OF_WEEK.map(day => {
             const dayData = selectedDays.find(d => d.day === day);
             const isSelected = dayData?.selected || false;
@@ -553,7 +553,7 @@ export const RescheduleCard: React.FC<RescheduleCardProps> = ({
           }}>
           <Text
             style={{
-              fontSize: textSize.small_5xl,
+              fontSize: getResponsiveValue(textSize.small_5xl, textSize.small_5xl, textSize.small_5xl, textSize.large_5x),
               color: Colors.secondary_014,
               marginRight: wp(2),
             }}>
@@ -561,13 +561,13 @@ export const RescheduleCard: React.FC<RescheduleCardProps> = ({
           </Text>
           <CustomText
             text={translate(lngKey.RequestType)}
-            fontSize={textSize.small_4x}
+            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_2x)}
             color={Colors.secondary_014}
             style={{marginRight: wp(1)}}
           />
           <CustomText
             text={translate(lngKey.Reschedule)}
-            fontSize={textSize.small_4x}
+            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_2x)}
             color={Colors.default_001}
             fontFamily={FontsVariant.FigtreeSemiBold}
           />
@@ -587,10 +587,10 @@ export const RescheduleCard: React.FC<RescheduleCardProps> = ({
             isButtonDisabled={isAcceptingOrRejecting}
             title={translate(lngKey.SendRequest)}
             width={wp(90)}
-            height={hp(6)}
+            height={getResponsiveValue(hp(6), hp(6), hp(6), hp(10))}
             variant={ButtonVariant.defaultBackground}
             onPress={handleSubmit}
-            titleSize={getSize(SizeType.small_4x)}
+            titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.medium_5x))}
           />
         </View>
       </ScrollView>

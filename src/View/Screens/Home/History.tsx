@@ -28,6 +28,7 @@ import {convertToScheduleDaysMap} from '../../../Utils/utilsMethods';
 import {RescheduleCard} from '../../Components/Caregiver/RescheduleCard';
 import {useTranslate} from '../../../i18n/useTranslate';
 import {lngKey} from '../../../i18n/lngKey';
+import { getResponsiveValue } from '../../../Controller/Styles/useResponsive';
 
 const History = () => {
   const {wp, hp} = useResponsive();
@@ -84,7 +85,7 @@ const History = () => {
     },
     tabText: {
       color: Colors.default_001,
-      fontSize: textSize.small_4x,
+      fontSize: getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.medium_5x, textSize.medium_5x),
       fontFamily: FontsVariant.FigtreeSemiBold,
     },
     activeTabText: {
