@@ -381,7 +381,7 @@ const CaregiverAboutDetails = () => {
           flex: 1,
           borderTopLeftRadius: getResponsiveValue(wp(6), wp(3), wp(6), wp(4)),
           borderTopRightRadius: getResponsiveValue(wp(6), wp(3), wp(6), wp(4)),
-          marginTop: hp(3),
+          marginTop: getResponsiveValue(hp(3), wp(3), hp(0), wp(3)),
           overflow: 'hidden',
         }}>
         <View style={{ padding: 20 }}>

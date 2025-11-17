@@ -52,6 +52,8 @@ import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
 import { UserType } from '../../../Types/AuthTypes';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { useBehavior } from '../../../Hooks/useBehavior';
+import { set } from 'lodash';
 
 const DAYS_OF_WEEK = [
   'Monday',
@@ -69,6 +71,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
   const Colors = useColor();
   const { translate } = useTranslate();
   const { getSize } = useSize();
+  const behavior = useBehavior();
 
   // Modal state
   const [modalVisible, setModalVisible] = React.useState(false);
@@ -101,6 +104,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
 
   useEffect(() => {
     const handleOrientationChange = () => {
+      setModalVisible(false);
       Keyboard.dismiss();
     };
 
@@ -442,18 +446,17 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
       // >
 
       <RBSheetWrapper
-        height={getResponsiveValue(hp(70), hp(79), hp(70), hp(75))}
+        height={getResponsiveValue(hp(70), wp(70), hp(70), hp(70))}
         visible={modalVisible}
         onClose={() => setModalVisible(false)}>
-        <TouchableWithoutFeedback onPress={() => {
-
-          Keyboard.dismiss();
-        }}>
+        <KeyboardAvoidingView
+          behavior={behavior}
+          style={{ flex: 1 }}>
           <ScrollView
             style={{ flexGrow: 1 }}
             contentContainerStyle={{
               padding: wp(5),
-              paddingBottom: hp(15), // extra space for keyboard
+              paddingBottom: getResponsiveValue(hp(15), wp(15), hp(12), wp(12)), // extra space for keyboard
               width: wp(100),
               backgroundColor: '#fff',
               borderTopLeftRadius: wp(7),
@@ -752,25 +755,25 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               />
             </View>
           </ScrollView>
-        </TouchableWithoutFeedback>
 
-        {/* Date & Time Picker Modals */}
-        <DateTimePickerModal
-          isVisible={!!datePickerState}
-          mode="date"
-          onConfirm={handleDateConfirm}
-          onCancel={() => setDatePickerState(null)}
-          display="spinner"
-          minimumDate={new Date()}
-        />
-        <DateTimePickerModal
-          isVisible={!!timePickerState}
-          mode="time"
-          onConfirm={handleTimeConfirm}
-          onCancel={() => setTimePickerState(null)}
-          display="spinner"
-        />
-      </RBSheetWrapper>
+          {/* Date & Time Picker Modals */}
+          <DateTimePickerModal
+            isVisible={!!datePickerState}
+            mode="date"
+            onConfirm={handleDateConfirm}
+            onCancel={() => setDatePickerState(null)}
+            display="spinner"
+            minimumDate={new Date()}
+          />
+          <DateTimePickerModal
+            isVisible={!!timePickerState}
+            mode="time"
+            onConfirm={handleTimeConfirm}
+            onCancel={() => setTimePickerState(null)}
+            display="spinner"
+          />
+        </KeyboardAvoidingView>
+      </RBSheetWrapper >
     );
   };
 

@@ -1,8 +1,8 @@
-import React, {useEffect, useRef} from 'react';
-import {Dimensions, View, StyleSheet, ViewStyle} from 'react-native';
+import React, { useEffect, useRef } from 'react';
+import { Dimensions, View, StyleSheet, ViewStyle } from 'react-native';
 import RBSheet from 'react-native-raw-bottom-sheet';
 import BlurWrapper from '../Blur/BlurWrapper';
-import {useColor} from '../../Model/Color/useColor';
+import { useColor } from '../../Model/Color/useColor';
 import { useResponsive } from '../../Controller/Styles/useResponsive';
 
 interface RBSheetWrapperProps {
@@ -36,7 +36,7 @@ const RBSheetWrapper: React.FC<RBSheetWrapperProps> = ({
           containerStyle={[StyleSheet.absoluteFill]}
           blurStyle={[
             StyleSheet.absoluteFill,
-            {backgroundColor: Colors.secondary_053},
+            { backgroundColor: Colors.secondary_053 },
           ]}
           blurType="light"
           blurAmount={20}
@@ -59,7 +59,7 @@ const RBSheetWrapper: React.FC<RBSheetWrapperProps> = ({
           } as ViewStyle,
         }}
         onClose={onClose}>
-        <View style={{flex: 1}}>{children}</View>
+        <View style={{ flex: 1 }}>{children}</View>
       </RBSheet>
     </>
   );
