@@ -217,7 +217,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
     },
 
     dateTimeContainer: {
-      height: getResponsiveValue(wp(13.3), wp(9.3), hp(8), hp(8)),
+      height: getResponsiveValue(wp(13.3), wp(9.3), hp(5), hp(8)),
       backgroundColor: Colors.secondary_030,
       marginHorizontal: 15,
       borderRadius: 12,
@@ -233,6 +233,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       flex: 0.9,
       flexDirection: 'row',
       alignItems: 'center',
+      // backgroundColor:'red'
     },
     locationRow: {
       flexDirection: 'row',
