@@ -16,6 +16,7 @@ import {useAppSelector} from '../../Adapter/Redux/Store/useAppSelector';
 import {isCaregiver} from '../../Utils/utilsMethods';
 import {useTranslate} from '../../i18n/useTranslate';
 import {lngKey} from '../../i18n/lngKey';
+import { getResponsiveValue } from '../../Controller/Styles/useResponsive';
 
 type OngoingCompProps = {
   item: any;
@@ -53,8 +54,8 @@ export const OngoingComp: React.FC<OngoingCompProps> = ({
             style={{
               borderRadius: wp(50),
               backgroundColor: Colors.secondary_001,
-              height: wp(10),
-              width: wp(10),
+              height: getResponsiveValue(wp(10), wp(10), wp(10), wp(8)),
+              width: getResponsiveValue(wp(10), wp(10), wp(10), wp(8)),
               marginLeft: wp(5),
               alignItems: 'center',
               justifyContent: 'center',
@@ -76,14 +77,14 @@ export const OngoingComp: React.FC<OngoingCompProps> = ({
             <CustomText
               text={preSelectedTab ? item?.client_name : item?.caregiver_name}
               fontFamily={FontsVariant.FigtreeSemiBold}
-              fontSize={textSize.small_4x}
+              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_4x)}
               color={Colors.secondary_001}
             />
 
             <CustomText
               text={item.service_type}
               fontFamily={FontsVariant.FigtreeRegular}
-              fontSize={textSize.small_2xl}
+              fontSize={getResponsiveValue(textSize.small_2xl, textSize.small_2xl, textSize.small_3x, textSize.small_3x)}
               color={Colors.secondary_001}
               style={{marginTop: hp(0.5)}}
             />
@@ -93,8 +94,8 @@ export const OngoingComp: React.FC<OngoingCompProps> = ({
         <Pressable
           style={{
             borderRadius: wp(50),
-            height: wp(9),
-            width: wp(9),
+            height: getResponsiveValue(wp(9), wp(9), wp(7), wp(6)),
+            width: getResponsiveValue(wp(9), wp(9), wp(7), wp(6)),
             backgroundColor: '#fff',
             borderWidth: wp(0.2),
             borderColor: Colors.secondary_043,
@@ -106,8 +107,8 @@ export const OngoingComp: React.FC<OngoingCompProps> = ({
           <CustomImage
             source={images.rightarrow1}
             resizeMode="contain"
-            height={wp(5)}
-            width={wp(5)}
+            height={getResponsiveValue(wp(5), wp(5), wp(4.5), wp(3))}
+            width={getResponsiveValue(wp(5), wp(5), wp(4.5), wp(3))}
           />
         </Pressable>
       </View>
@@ -169,13 +170,13 @@ export const OngoingComp: React.FC<OngoingCompProps> = ({
           <CustomText
             text={translate(lngKey.ServiceType)}
             fontFamily={FontsVariant.FigtreeRegular}
-            fontSize={textSize.small_4x}
+            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_2x)}
             color={Colors.secondary_001}
           />
           <CustomText
             text={item.service_type}
             fontFamily={FontsVariant.FigtreeSemiBold}
-            fontSize={textSize.small_4x}
+            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_2x)}
             color={Colors.secondary_001}
           />
         </View>
@@ -189,8 +190,8 @@ export const OngoingComp: React.FC<OngoingCompProps> = ({
             justifyContent: isLocation ? 'center' : 'space-between',
           }}>
           <Button
-            titleSize={getSize(SizeType.small_4x)}
-            height={hp(6)}
+            titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.medium_5x))}
+            height={getResponsiveValue(hp(6), hp(6), hp(6), hp(8))}
             width={wp(isLocation ? 85 : 40)}
             title={translate(lngKey.Cancel)}
             onPress={() => onCancel && onCancel()}
@@ -198,8 +199,8 @@ export const OngoingComp: React.FC<OngoingCompProps> = ({
           />
           {!isLocation && (
             <Button
-              titleSize={getSize(SizeType.small_4x)}
-              height={hp(6)}
+              titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.medium_5x))}
+              height={getResponsiveValue(hp(6), hp(6), hp(6), hp(8))}
               width={wp(40)}
               title={translate(lngKey.Reschedule)}
               onPress={() => onReschedule && onReschedule()}

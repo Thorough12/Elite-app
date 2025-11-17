@@ -116,7 +116,7 @@ const RejectScheduleModal: React.FC<RejectScheduleModalProps> = ({
             padding: 10,
             minHeight: 60,
             marginHorizontal: wp(5),
-            fontSize: textSize.small_3x,
+            fontSize: getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.medium_1x),
             backgroundColor: '#fff',
             textAlignVertical: 'top',
           }}
@@ -133,7 +133,7 @@ const RejectScheduleModal: React.FC<RejectScheduleModalProps> = ({
            height={getResponsiveValue(hp(6.9), hp(6.9), hp(6.9), hp(10))}
           variant={ButtonVariant.defaultBackground}
           onPress={() => onReject(reason)}
-          titleSize={getSize(SizeType.small_4x)}
+          titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.medium_5x))}
           style={{ alignSelf: 'center' }}
         />
       </ScrollView>
