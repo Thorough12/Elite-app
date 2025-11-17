@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { View, TouchableOpacity, TextInput, ScrollView } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, TouchableOpacity, TextInput, ScrollView, Dimensions, Keyboard } from 'react-native';
 import RBSheetWrapper from '../../../../Adapter/BottomSheet/RBSheetWraper';
 import { CustomImage } from '../../../Components/CustomImage';
 import { images } from '../../../../Utils/ImagePath';
@@ -32,6 +32,19 @@ const RejectScheduleModal: React.FC<RejectScheduleModalProps> = ({
   const { getSize } = useSize();
   const { translate } = useTranslate();
   const [reason, setReason] = useState('');
+
+  useEffect(() => {
+    const handleOrientationChange = () => {
+      onClose();
+      Keyboard.dismiss();
+    };
+
+    const subscription = Dimensions.addEventListener('change', handleOrientationChange);
+
+    return () => {
+      subscription?.remove?.();
+    };
+  }, []);
 
   return (
     <RBSheetWrapper height={getResponsiveValue(hp(30), wp(30), hp(50), wp(50))}
@@ -130,7 +143,7 @@ const RejectScheduleModal: React.FC<RejectScheduleModalProps> = ({
           isButtonDisabled={isLoading || reason.trim().length === 0}
           title={translate(lngKey.RejectShift)}
           width={wp(90)}
-           height={getResponsiveValue(hp(6.9), hp(6.9), hp(6.9), hp(10))}
+          height={getResponsiveValue(hp(6.9), hp(6.9), hp(6.9), hp(10))}
           variant={ButtonVariant.defaultBackground}
           onPress={() => onReject(reason)}
           titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.medium_5x))}
