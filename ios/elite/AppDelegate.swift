@@ -3,7 +3,7 @@ import React
 import React_RCTAppDelegate
 import ReactAppDependencyProvider
 import FirebaseCore
-import Firebase
+import AVFoundation
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -16,6 +16,14 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
   ) -> Bool {
+
+    // ⭐ Firebase Init
+    FirebaseApp.configure()
+
+    // ⭐ Configure audio session (your migrated Objective-C code)
+    configureAudioSession()
+
+    // React Native setup
     let delegate = ReactNativeDelegate()
     let factory = RCTReactNativeFactory(delegate: delegate)
     delegate.dependencyProvider = RCTAppDependencyProvider()
@@ -26,25 +34,53 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     window = UIWindow(frame: UIScreen.main.bounds)
 
     factory.startReactNative(
-      withModuleName: "elite",
+      withModuleName: "Elite",   // ← Matches your previous moduleName
       in: window,
       launchOptions: launchOptions
     )
-    FirebaseApp.configure()
+
     return true
+  }
+
+  // MARK: - Audio Session Migration (from your .mm file)
+  private func configureAudioSession() {
+    let audioSession = AVAudioSession.sharedInstance()
+
+    do {
+      try audioSession.setCategory(.playAndRecord,
+                                   options: [.defaultToSpeaker, .allowBluetooth])
+
+      try audioSession.setMode(.default)
+
+      try audioSession.setActive(true)
+
+      print("Audio session configured successfully")
+    } catch {
+      print("Audio session error:", error.localizedDescription)
+    }
+  }
+
+  func applicationWillResignActive(_ application: UIApplication) {
+    // Keep session active; let interruptions occur naturally (same as old ObjC)
+  }
+
+  func applicationDidBecomeActive(_ application: UIApplication) {
+    configureAudioSession()  // Ensure audio session re-activates
   }
 }
 
+
 class ReactNativeDelegate: RCTDefaultReactNativeFactoryDelegate {
+
   override func sourceURL(for bridge: RCTBridge) -> URL? {
-    self.bundleURL()
+    bundleURL()
   }
 
   override func bundleURL() -> URL? {
 #if DEBUG
-    RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
+    return RCTBundleURLProvider.sharedSettings().jsBundleURL(forBundleRoot: "index")
 #else
-    Bundle.main.url(forResource: "main", withExtension: "jsbundle")
+    return Bundle.main.url(forResource: "main", withExtension: "jsbundle")
 #endif
   }
 }
