@@ -10,37 +10,37 @@ import {
   ActivityIndicator,
 } from 'react-native';
 import React from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {useSize} from '../../../Utils/useSize';
+import { getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { useSize } from '../../../Utils/useSize';
 import Defaultbackground from '../../Components/Defaultbackground';
 import CommonHeader from '../../Components/CommonHeader';
-import {CustomText} from '../../Components/CustomText';
-import {textSize} from '../../../Utils/textSize';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {useSafeArea} from '../../../Adapter/SafeAreaView/useSafeArea';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import { CustomText } from '../../Components/CustomText';
+import { textSize } from '../../../Utils/textSize';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { useSafeArea } from '../../../Adapter/SafeAreaView/useSafeArea';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import General from '../Caregiver /Notification/General';
 import JobPost from '../Caregiver /Notification/JobPost';
-import {isCaregiver} from '../../../Utils/utilsMethods';
-import {UserType} from '../../../Types/AuthTypes';
-import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
-import {CustomPaginatedFlatList} from '../../Components/CustomPaginatedFlatList';
-import {useNavigation} from '@react-navigation/native';
-import {useChatList} from '../../../Utils/firebaseChatHelpers';
-import {images} from '../../../Utils/ImagePath';
-import {CustomImage} from '../../Components/CustomImage';
+import { isCaregiver } from '../../../Utils/utilsMethods';
+import { UserType } from '../../../Types/AuthTypes';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { CustomPaginatedFlatList } from '../../Components/CustomPaginatedFlatList';
+import { useNavigation } from '@react-navigation/native';
+import { useChatList } from '../../../Utils/firebaseChatHelpers';
+import { images } from '../../../Utils/ImagePath';
+import { CustomImage } from '../../Components/CustomImage';
 import ChatListSkeleton from '../../../Model/Skeleton/ChatListSkeleton';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {lngKey} from '../../../i18n/lngKey';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
 
 const ChatList = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {hasNotch} = useSafeArea();
+  const { hasNotch } = useSafeArea();
   const insets = useSafeAreaInsets();
-  const {translate} = useTranslate();
+  const { translate } = useTranslate();
 
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
 
@@ -74,7 +74,7 @@ const ChatList = () => {
     ) {
       return 'Yesterday';
     } else if (diffDays < 7) {
-      return date.toLocaleDateString([], {weekday: 'long'});
+      return date.toLocaleDateString([], { weekday: 'long' });
     } else {
       return date.toLocaleDateString([], {
         day: '2-digit',
@@ -142,7 +142,7 @@ const ChatList = () => {
       <CustomPaginatedFlatList
         data={chatRooms || []}
         isLoading={loading}
-        renderItem={({item}) => {
+        renderItem={({ item }) => {
           let groupDetails = null;
           let otherUser = null;
 
@@ -179,7 +179,7 @@ const ChatList = () => {
               profilePhoto !== null &&
               profilePhoto !== undefined
             ) {
-              return {uri: profilePhoto};
+              return { uri: profilePhoto };
             } else {
               // Use group placeholder for group chats, default placeholder for individual chats
               return isGroup
@@ -196,6 +196,8 @@ const ChatList = () => {
                 alignItems: 'center',
                 paddingVertical: hp(1.5),
                 borderBottomWidth: 1,
+                gap: getResponsiveValue(1, 2, 3, 6),
+                paddingHorizontal: wp(2),
                 borderColor: '#eee',
               }}
               onPress={() =>
@@ -210,36 +212,37 @@ const ChatList = () => {
               <CustomImage
                 source={getImageSource()}
                 style={{
-                  // width: 40,
-                  // height: 40,
+                  // width: getResponsiveValue(hp(4), hp(4), hp(4), hp(4)),
+                  // height: getResponsiveValue(hp(4), hp(4), hp(4), hp(4)),
                   borderRadius: 20,
                   backgroundColor: Colors.secondary_065,
-                  // marginRight: wp(3),
+                  // backgroundColor: 'red',
+                  // marginLeft: wp(1),
                 }}
                 resizeMode="cover"
-                width={40}
-                height={40}
+                width={getResponsiveValue(hp(4), wp(4.5), hp(4), wp(4))}
+                height={getResponsiveValue(hp(4), wp(4.5), hp(4), wp(4))}
               />
               <BlankSpace width={10} />
-              <View style={{flex: 1}}>
+              <View style={{ flex: 1 }}>
                 <CustomText
                   text={name || 'User'}
-                  fontSize={textSize.small_3x}
+                  fontSize={getResponsiveValue(textSize.small_5x, textSize.small_2xl, textSize.small_4x, textSize.small_2x)}
                   fontFamily={FontsVariant.FigtreeSemiBold}
                 />
                 {item.lastMessageData?.text === '' &&
-                item.lastMessageData?.fileUrl !== '' ? (
+                  item.lastMessageData?.fileUrl !== '' ? (
                   item.lastMessageData?.type === 'image' ? (
                     <CustomText
                       text={translate(lngKey.Image)}
-                      fontSize={textSize.small_2x}
+                      fontSize={getResponsiveValue(textSize.small_2x, textSize.small_1x, textSize.small_2x, textSize.extraSmall_4x)}
                       color={'#888'}
                       numberOfLines={1}
                     />
                   ) : (
                     <CustomText
                       text={translate(lngKey.File)}
-                      fontSize={textSize.small_2x}
+                      fontSize={getResponsiveValue(textSize.small_2x, textSize.small_1x, textSize.small_2x, textSize.extraSmall_4x)}
                       color={'#888'}
                       numberOfLines={1}
                     />
@@ -247,16 +250,16 @@ const ChatList = () => {
                 ) : (
                   <CustomText
                     text={item.lastMessageData?.text || ''}
-                    fontSize={textSize.small_2x}
+                    fontSize={getResponsiveValue(textSize.small_2x, textSize.extraSmall_4x, textSize.small_1x, textSize.extraSmall_4x)}
                     color={'#888'}
                     numberOfLines={1}
                   />
                 )}
               </View>
-              <View style={{marginLeft: wp(2), alignItems: 'flex-end'}}>
+              <View style={{ marginLeft: wp(2), alignItems: 'flex-end' }}>
                 <CustomText
                   text={formatMessageTime(item.lastMessageData?.timestamp)}
-                  fontSize={textSize.small_2x}
+                  fontSize={getResponsiveValue(textSize.small_2x, textSize.extraSmall_4x, textSize.small_1x, textSize.extraSmall_4x)}
                   color={'#aaa'}
                 />
                 {unreadCount > 0 ? (
@@ -286,7 +289,7 @@ const ChatList = () => {
             </TouchableOpacity>
           );
         }}
-        // keyExtractor={item => item.chat.id}
+      // keyExtractor={item => item.chat.id}
       />
     );
   };

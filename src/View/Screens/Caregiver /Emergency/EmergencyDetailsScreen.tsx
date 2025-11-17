@@ -31,6 +31,7 @@ import {useNavigation} from '@react-navigation/native';
 import {NavigationProp} from '../../../../Types/types';
 import {useTranslate} from '../../../../i18n/useTranslate';
 import {lngKey} from '../../../../i18n/lngKey';
+import { getResponsiveValue } from '../../../../Controller/Styles/useResponsive';
 
 export const EmergencyDetailsScreen = () => {
   const {hp, wp} = useResponsive();
@@ -178,8 +179,8 @@ export const EmergencyDetailsScreen = () => {
             <Button
               isButtonLoading={isAcceptingOrRejecting}
               isButtonDisabled={isAcceptingOrRejecting}
-              titleSize={getSize(SizeType.small_4x)}
-              height={hp(6.2)}
+              titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.medium_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
+              height={getResponsiveValue(hp(6.2), hp(10), hp(6.2), hp(8))}
               width={wp(82)}
               title={translate(lngKey.Accept)}
               variant={ButtonVariant.whiteBackground}

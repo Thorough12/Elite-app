@@ -123,7 +123,7 @@ const OngoingCourses = () => {
         <FlatList
           data={ongoingCourses}
           renderItem={({item}: {item: OngoingCourseDetails}) => (
-            <TrainingCard itemWidth={wp(95)} item={item} />
+            <TrainingCard item={item} />
           )}
           keyExtractor={item => item.course.course_id}
           onEndReached={loadMoreData}

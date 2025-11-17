@@ -1,5 +1,5 @@
-import {BlurView} from '@react-native-community/blur';
-import React, {useEffect, useState} from 'react';
+import { BlurView } from '@react-native-community/blur';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -12,32 +12,32 @@ import {
   ActivityIndicator,
   Keyboard,
 } from 'react-native';
-import {useResponsive} from '../../../../Controller/Styles/useResponsive';
-import {CustomText} from '../../../Components/CustomText';
-import {textSize} from '../../../../Utils/textSize';
-import {FontsVariant} from '../../../../Utils/fontsVariant';
-import {useColor} from '../../../../Model/Color/useColor';
-import {CustomImage} from '../../../Components/CustomImage';
-import {BlankSpace} from '../../../Components/BlankSpace';
-import {ColorObject} from '../../../../Model/Color/ColorName';
+import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { CustomText } from '../../../Components/CustomText';
+import { textSize } from '../../../../Utils/textSize';
+import { FontsVariant } from '../../../../Utils/fontsVariant';
+import { useColor } from '../../../../Model/Color/useColor';
+import { CustomImage } from '../../../Components/CustomImage';
+import { BlankSpace } from '../../../Components/BlankSpace';
+import { ColorObject } from '../../../../Model/Color/ColorName';
 import Background from '../../../Components/Background';
 import RoundCheckBox from '../../../Components/RoundCheckBox';
 import CarePlans from '../../../Components/Caregiver/CarePlanes';
-import {Button, ButtonVariant} from '../../../Components/Button';
-import {SizeType, useSize} from '../../../../Utils/useSize';
-import {useNavigation} from '@react-navigation/native';
-import {NavigationProp} from '../../../../Types/CommonTypes';
+import { Button, ButtonVariant } from '../../../Components/Button';
+import { SizeType, useSize } from '../../../../Utils/useSize';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../../Types/CommonTypes';
 import BlurWrapper from '../../../../Adapter/Blur/BlurWrapper';
-import {useAppSelector} from '../../../../Adapter/Redux/Store/useAppSelector';
-import {useMutation} from '@tanstack/react-query';
+import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
+import { useMutation } from '@tanstack/react-query';
 import {
   END_POINTS,
   RESCHEDULE_STATUS,
   ScheduleStatus,
 } from '../../../../Utils/constants';
-import {apiServices} from '../../../../Adapter/Axios/axiosService';
-import {colorLog} from '../../../../Utils/colorLog';
-import {ErrorMethods} from '../../../../Utils/ErrorHandler';
+import { apiServices } from '../../../../Adapter/Axios/axiosService';
+import { colorLog } from '../../../../Utils/colorLog';
+import { ErrorMethods } from '../../../../Utils/ErrorHandler';
 import {
   ScheduleDay,
   ScheduleDetailsResponse,
@@ -48,7 +48,7 @@ import {
   rejectUpcomingAppointment,
   setAppointmentDetails,
 } from '../../../../Model/Appointment/appointmentSlice';
-import {useAppDispatch} from '../../../../Adapter/Redux/Store/useAppDispatch';
+import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import CustomLoader from '../../../Components/CustomLoader';
 import {
   convertToScheduleDaysMap,
@@ -58,27 +58,28 @@ import {
   handleGetLocation,
   isCaregiver,
 } from '../../../../Utils/utilsMethods';
-import {ProfileDetailsListCard} from '../../../Components/ProfileDetailsListCard';
-import {images} from '../../../../Utils/ImagePath';
+import { ProfileDetailsListCard } from '../../../Components/ProfileDetailsListCard';
+import { images } from '../../../../Utils/ImagePath';
 import PatientDetailsSkeleton from '../../../../Model/Skeleton/PatientDetailsSkeleton';
-import {ToastMessage} from '../../../../Adapter/Alert/ToastMessage';
+import { ToastMessage } from '../../../../Adapter/Alert/ToastMessage';
 import RejectScheduleModal from './RejectScheduleModal';
-import {useOngoingAppointments, useScheduleAcceptOrRejectAPI} from '../../../../Utils/apiAppointmentsMethods';
-import {RescheduleRequest} from '../../../../Types/Schedule';
-import {Screens} from '../../../../Adapter/Navigation/screenTypes';
-import {useToClockIn} from '../../../../Utils/apiCheckInAndOut';
-import {updateUserDetails} from '../../../../Model/Auth/authSlice';
-import {UserType} from '../../../../Types/AuthTypes';
-import {useTranslate} from '../../../../i18n/useTranslate';
-import {lngKey} from '../../../../i18n/lngKey';
+import { useOngoingAppointments, useScheduleAcceptOrRejectAPI } from '../../../../Utils/apiAppointmentsMethods';
+import { RescheduleRequest } from '../../../../Types/Schedule';
+import { Screens } from '../../../../Adapter/Navigation/screenTypes';
+import { useToClockIn } from '../../../../Utils/apiCheckInAndOut';
+import { updateUserDetails } from '../../../../Model/Auth/authSlice';
+import { UserType } from '../../../../Types/AuthTypes';
+import { useTranslate } from '../../../../i18n/useTranslate';
+import { lngKey } from '../../../../i18n/lngKey';
+import { getResponsiveValue } from '../../../../Controller/Styles/useResponsive';
 
 const PatientDetails = () => {
 
-  const {hp, wp} = useResponsive();
+  const { hp, wp } = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
-  const {getSize} = useSize();
-  const {translate} = useTranslate();
+  const { getSize } = useSize();
+  const { translate } = useTranslate();
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
 
@@ -94,18 +95,18 @@ const PatientDetails = () => {
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
 
   //Api hookes
-  const {scheduleAcceptOrReject, isAcceptingOrRejecting} =
+  const { scheduleAcceptOrReject, isAcceptingOrRejecting } =
     useScheduleAcceptOrRejectAPI(access_token);
-  const {doCheckIn, isDoCheckIn} = useToClockIn(access_token);
+  const { doCheckIn, isDoCheckIn } = useToClockIn(access_token);
   const { fetchOngoingAppointments, isFetchingOngoingAppointments } =
-  useOngoingAppointments(access_token);
+    useOngoingAppointments(access_token);
 
   //States
   const [showRejectModal, setShowRejectModal] = useState<{
     status: boolean;
     body: RescheduleRequest;
     schedule_id: string;
-  } | null>({status: false, body: {}, schedule_id: ''});
+  } | null>({ status: false, body: {}, schedule_id: '' });
 
   console.log(
     'appointmentDetails',
@@ -114,7 +115,7 @@ const PatientDetails = () => {
     appointmentDetails.schedule?.status,
   );
 
-  const {mutate: fetchUser, isPending} = useMutation({
+  const { mutate: fetchUser, isPending } = useMutation({
     mutationKey: [END_POINTS.APPOINTMENT_DETAILS],
     mutationFn: async ({
       appointmentId,
@@ -177,7 +178,7 @@ const PatientDetails = () => {
             ...appointmentDetails?.schedule,
             residence_status:
               RESCHEDULE_STATUS[0].value ===
-              appointmentDetails?.schedule?.residence_status
+                appointmentDetails?.schedule?.residence_status
                 ? RESCHEDULE_STATUS[1].value
                 : RESCHEDULE_STATUS[0].value,
           },
@@ -191,7 +192,7 @@ const PatientDetails = () => {
 
   useEffect(() => {
     if (appointmentId) {
-      fetchUser({appointmentId, token: access_token});
+      fetchUser({ appointmentId, token: access_token });
     }
   }, [appointmentId]);
 
@@ -204,7 +205,7 @@ const PatientDetails = () => {
     <>
       <ScrollView
         showsVerticalScrollIndicator={false}
-        contentContainerStyle={{flexGrow: 1}}>
+        contentContainerStyle={{ flexGrow: 1 }}>
         <StatusBar
           translucent
           backgroundColor="transparent"
@@ -216,12 +217,12 @@ const PatientDetails = () => {
               isCaregiver(userDetails?.role)
                 ? appointmentDetails?.schedule?.client_photo != '' &&
                   appointmentDetails?.schedule?.client_photo != null
-                  ? {uri: appointmentDetails?.schedule?.client_photo}
+                  ? { uri: appointmentDetails?.schedule?.client_photo }
                   : images.defultPlaceholder
                 : appointmentDetails?.schedule?.caregiver_photo != '' &&
                   appointmentDetails?.schedule?.caregiver_photo != null
-                ? {uri: appointmentDetails?.schedule?.caregiver_photo}
-                : images.defultPlaceholder
+                  ? { uri: appointmentDetails?.schedule?.caregiver_photo }
+                  : images.defultPlaceholder
             }
             style={styles.patientImage}
           />
@@ -234,7 +235,7 @@ const PatientDetails = () => {
                   ? appointmentDetails.schedule?.client_name ?? ''
                   : appointmentDetails.schedule?.caregiver_name ?? ''
               }
-              fontSize={textSize.medium_3x}
+              fontSize={getResponsiveValue(textSize.medium_3x, textSize.medium_1x, textSize.medium_3x, textSize.medium_1x)}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_001}
               style={styles.patientName}
@@ -247,11 +248,11 @@ const PatientDetails = () => {
             onPress={() => navigation.goBack()}>
             <CustomImage
               source={require('../../../../Assets/Images/backarrow.png')}
-              height={wp(5)}
-              width={wp(5)}
+              height={getResponsiveValue(wp(5), wp(3), wp(5), wp(3))}
+              width={getResponsiveValue(wp(5), wp(3), wp(5), wp(3))}
               resizeMode="contain"
               onPress={() => navigation.goBack()}
-              style={{alignSelf: 'center'}}
+              style={{ alignSelf: 'center' }}
             />
           </TouchableOpacity>
         </View>
@@ -260,7 +261,7 @@ const PatientDetails = () => {
           <View style={styles.homeLabel}>
             <CustomText
               text={appointmentDetails?.schedule?.residence_status ?? ''}
-              fontSize={textSize.small_2x}
+              fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.small_1x)}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_001}
             />
@@ -269,7 +270,7 @@ const PatientDetails = () => {
           <View style={styles.innerContent}>
             <CustomText
               text={translate(lngKey.TreatmentSchedule)}
-              fontSize={textSize.small_5x}
+              fontSize={getResponsiveValue(textSize.small_5x, textSize.small_5x, textSize.small_5x, textSize.small_2xl)}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_006}
             />
@@ -280,10 +281,10 @@ const PatientDetails = () => {
                 {appointmentDetails.schedule.schedule_days.map(
                   (day: ScheduleDay, idx: number) => (
                     <View key={idx} style={styles.dateTimeContainer}>
-                      <View style={{flex: 1}}>
+                      <View style={{ flex: 1 }}>
                         <CustomText
                           text={translate(lngKey.StartTreatment)}
-                          fontSize={textSize.small_2x}
+                          fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.small_1x)}
                           fontFamily={FontsVariant.FigtreeMedium}
                           color={Colors.secondary_003}
                         />
@@ -291,14 +292,14 @@ const PatientDetails = () => {
                         <View style={styles.dateRow}>
                           <CustomImage
                             source={require('../../../../Assets/Images/calender.png')}
-                            height={wp(5.1)}
-                            width={wp(5.1)}
+                            height={getResponsiveValue(wp(5.1), wp(5.1), wp(5.1), wp(3.5))}
+                            width={getResponsiveValue(wp(5.1), wp(5.1), wp(5.1), wp(3.5))}
                             resizeMode="contain"
                           />
                           <BlankSpace width={wp(2)} />
                           <CustomText
                             text={formatDate(day.date)}
-                            fontSize={textSize.small_4x}
+                            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_1x)}
                             fontFamily={FontsVariant.FigtreeRegular}
                             color={Colors.secondary_004}
                           />
@@ -307,14 +308,14 @@ const PatientDetails = () => {
                         <View style={styles.dateRow}>
                           <CustomImage
                             source={require('../../../../Assets/Images/clock.png')}
-                            height={wp(5.1)}
-                            width={wp(5.1)}
+                            height={getResponsiveValue(wp(5.1), wp(5.1), wp(5.1), wp(3.5))}
+                            width={getResponsiveValue(wp(5.1), wp(5.1), wp(5.1), wp(3.5))}
                             resizeMode="contain"
                           />
                           <BlankSpace width={wp(2)} />
                           <CustomText
                             text={formatToAmPm(day.start_time)}
-                            fontSize={textSize.small_4x}
+                            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_2x)}
                             fontFamily={FontsVariant.FigtreeRegular}
                             color={Colors.secondary_004}
                           />
@@ -334,10 +335,10 @@ const PatientDetails = () => {
                           }}
                         />
                       </View>
-                      <View style={{flex: 1}}>
+                      <View style={{ flex: 1 }}>
                         <CustomText
                           text={translate(lngKey.EndTreatment)}
-                          fontSize={textSize.small_2x}
+                          fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.small_1x)}
                           fontFamily={FontsVariant.FigtreeMedium}
                           color={Colors.secondary_003}
                         />
@@ -345,14 +346,14 @@ const PatientDetails = () => {
                         <View style={styles.dateRow}>
                           <CustomImage
                             source={require('../../../../Assets/Images/calender.png')}
-                            height={wp(5.1)}
-                            width={wp(5.1)}
+                            height={getResponsiveValue(wp(5.1), wp(5.1), wp(5.1), wp(3.5))}
+                            width={getResponsiveValue(wp(5.1), wp(5.1), wp(5.1), wp(3.5))}
                             resizeMode="contain"
                           />
                           <BlankSpace width={wp(2)} />
                           <CustomText
                             text={formatDate(day.date)}
-                            fontSize={textSize.small_4x}
+                            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_1x)}
                             fontFamily={FontsVariant.FigtreeRegular}
                             color={Colors.secondary_004}
                           />
@@ -361,14 +362,14 @@ const PatientDetails = () => {
                         <View style={styles.dateRow}>
                           <CustomImage
                             source={require('../../../../Assets/Images/clock.png')}
-                            height={wp(5.1)}
-                            width={wp(5.1)}
+                             height={getResponsiveValue(wp(5.1), wp(5.1), wp(5.1), wp(3.5))}
+                            width={getResponsiveValue(wp(5.1), wp(5.1), wp(5.1), wp(3.5))}
                             resizeMode="contain"
                           />
                           <BlankSpace width={wp(2)} />
                           <CustomText
                             text={formatToAmPm(day.end_time)}
-                            fontSize={textSize.small_4x}
+                            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_1x)}
                             fontFamily={FontsVariant.FigtreeRegular}
                             color={Colors.secondary_004}
                           />
@@ -382,7 +383,7 @@ const PatientDetails = () => {
               <View
                 style={[
                   styles.dateTimeContainer,
-                  {justifyContent: 'center', alignItems: 'center'},
+                  { justifyContent: 'center', alignItems: 'center' },
                 ]}>
                 <CustomText
                   text={translate(lngKey.Noscheduleavailable)}
@@ -399,10 +400,10 @@ const PatientDetails = () => {
               appointmentDetails?.schedule?.is_schedule_today &&
               !userDetails?.attendance?.is_logged_in &&
               RESCHEDULE_STATUS[1].value ===
-                appointmentDetails?.schedule?.residence_status && (
+              appointmentDetails?.schedule?.residence_status && (
                 <Button
-                  titleSize={getSize(SizeType.small_4x)}
-                  height={hp(6.3)}
+                  titleSize={getResponsiveValue(SizeType.small_4x, SizeType.medium_1x, SizeType.small_4x, SizeType.medium_3x)}
+                  height={getResponsiveValue(hp(6.3), hp(6.3), hp(6), hp(8))}
                   width={'100%'}
                   title={translate(lngKey.ClockIn)}
                   variant={ButtonVariant.defaultBackground}
@@ -418,7 +419,7 @@ const PatientDetails = () => {
                       };
 
                       // console.log('body', body);
-                      doCheckIn({body})
+                      doCheckIn({ body })
                         .then((res: any) => {
                           console.log('Response', res);
                           dispatch(
@@ -440,7 +441,7 @@ const PatientDetails = () => {
 
                           navigation.goBack();
                         })
-                        .catch(e => {});
+                        .catch(e => { });
                     }
                   }}
                   isButtonDisabled={isDoCheckIn}
@@ -451,14 +452,14 @@ const PatientDetails = () => {
             <BlankSpace height={hp(2)} />
             <CustomText
               text={translate(lngKey.PatientInformation)}
-              fontSize={textSize.small_5x}
+              fontSize={getResponsiveValue(textSize.small_5x, textSize.small_5x, textSize.small_5x, textSize.small_2x)}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_006}
             />
             <BlankSpace height={hp(1)} />
             <CustomText
               text={appointmentDetails?.schedule?.client_description || ''}
-              fontSize={textSize.small_3x}
+              fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_2x, textSize.small_1x)}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_004}
             />
@@ -475,9 +476,8 @@ const PatientDetails = () => {
               />
               <ProfileDetailsListCard
                 heading={translate(lngKey.PayRate)}
-                details={`$${
-                  appointmentDetails?.schedule?.caregiver_rate_per_hour ?? ''
-                }/hr`}
+                details={`$${appointmentDetails?.schedule?.caregiver_rate_per_hour ?? ''
+                  }/hr`}
               />
             </View>
 
@@ -495,17 +495,17 @@ const PatientDetails = () => {
                 <View style={styles.notesContainer}>
                   <CustomText
                     text={translate(lngKey.SpecialNote)}
-                    fontSize={textSize.small_5x}
+                    fontSize={getResponsiveValue(textSize.small_5x, textSize.small_5x, textSize.small_5x, textSize.small_2x)}
                     fontFamily={FontsVariant.FigtreeMedium}
                     color={Colors.secondary_045}
                   />
                   <BlankSpace height={hp(1)} />
                   <CustomText
                     text={appointmentDetails?.schedule?.special_notes ?? ''}
-                    fontSize={textSize.small_3x}
+                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_2x, textSize.small_1x)}
                     fontFamily={FontsVariant.FigtreeRegular}
                     color={Colors.secondary_045}
-                    style={{textAlign: 'center'}}
+                    style={{ textAlign: 'center' }}
                   />
                 </View>
               )}
@@ -513,41 +513,41 @@ const PatientDetails = () => {
             <BlankSpace height={hp(2)} />
             {appointmentDetails?.schedule?.status ===
               ScheduleStatus?.ACCEPT && (
-              <Button
-                titleSize={getSize(SizeType.small_4x)}
-                height={hp(6.3)}
-                width={'100%'}
-                title={
-                  RESCHEDULE_STATUS[0].value ===
-                  appointmentDetails?.schedule?.residence_status
-                    ? translate(lngKey[RESCHEDULE_STATUS[1].label])
-                    : translate(lngKey[RESCHEDULE_STATUS[0].label])
-                }
-                variant={ButtonVariant.defaultBackground}
-                onPress={() =>
-                  changeRescheduleStatus({
-                    appointmentId,
-                    token: access_token,
-                    status:
-                      RESCHEDULE_STATUS[0].value ===
+                <Button
+                  titleSize={getResponsiveValue(SizeType.small_4x, SizeType.medium_1x, SizeType.medium_4x, SizeType.medium_3x)}
+                  height={getResponsiveValue(hp(6.3), hp(6.3), hp(6), hp(8))}
+                  width={'100%'}
+                  title={
+                    RESCHEDULE_STATUS[0].value ===
                       appointmentDetails?.schedule?.residence_status
-                        ? RESCHEDULE_STATUS[1].value
-                        : RESCHEDULE_STATUS[0].value,
-                  })
-                }
-                isButtonDisabled={isChangingRescheduleStatus}
-                isButtonLoading={isChangingRescheduleStatus}
-              />
-            )}
+                      ? translate(lngKey[RESCHEDULE_STATUS[1].label])
+                      : translate(lngKey[RESCHEDULE_STATUS[0].label])
+                  }
+                  variant={ButtonVariant.defaultBackground}
+                  onPress={() =>
+                    changeRescheduleStatus({
+                      appointmentId,
+                      token: access_token,
+                      status:
+                        RESCHEDULE_STATUS[0].value ===
+                          appointmentDetails?.schedule?.residence_status
+                          ? RESCHEDULE_STATUS[1].value
+                          : RESCHEDULE_STATUS[0].value,
+                    })
+                  }
+                  isButtonDisabled={isChangingRescheduleStatus}
+                  isButtonLoading={isChangingRescheduleStatus}
+                />
+              )}
             <BlankSpace height={hp(1)} />
             <Button
-              titleSize={getSize(SizeType.small_4x)}
-              height={hp(6.3)}
+              titleSize={getResponsiveValue(SizeType.small_4x, SizeType.medium_1x, SizeType.medium_4x, SizeType.medium_3x)}
+              height={getResponsiveValue(hp(6.3), hp(6.3), hp(6), hp(8))}
               width={'100%'}
               title={translate(lngKey.Chat)}
               variant={ButtonVariant.defaultBackground}
-              onPress={() =>{
-                if(isCaregiver(userDetails?.role)){
+              onPress={() => {
+                if (isCaregiver(userDetails?.role)) {
                   (navigation as any).navigate(Screens.ChatScreen, {
                     roomId: '',
                     otherUserId: appointmentDetails?.schedule.client_userid,
@@ -558,7 +558,7 @@ const PatientDetails = () => {
                         appointmentDetails?.schedule?.client_photo || '',
                     },
                   })
-                }else{
+                } else {
                   (navigation as any).navigate(Screens.ChatScreen, {
                     roomId: '',
                     otherUserId: appointmentDetails?.schedule.caregiver_userid,
@@ -570,15 +570,15 @@ const PatientDetails = () => {
                     },
                   })
                 }
-               
+
               }}
               isButtonDisabled={false}
               isButtonLoading={false}
             />
             <BlankSpace height={hp(1)} />
             <Button
-              titleSize={getSize(SizeType.small_4x)}
-              height={hp(6.3)}
+              titleSize={getResponsiveValue(SizeType.small_4x, SizeType.medium_1x, SizeType.medium_4x, SizeType.medium_3x)}
+              height={getResponsiveValue(hp(6.3), hp(6.3), hp(6), hp(8))}
               width={'100%'}
               title={translate(lngKey.Cancel)}
               variant={ButtonVariant.grayBackground1}
@@ -609,7 +609,7 @@ const PatientDetails = () => {
         visible={showRejectModal?.status ?? false}
         onClose={() => {
           Keyboard.dismiss();
-          setShowRejectModal({status: false, body: {}, schedule_id: ''});
+          setShowRejectModal({ status: false, body: {}, schedule_id: '' });
         }}
         onReject={reason => {
           if (
@@ -619,7 +619,7 @@ const PatientDetails = () => {
           ) {
             scheduleAcceptOrReject({
               scheduleId: showRejectModal.schedule_id,
-              body: {...showRejectModal.body, reason: reason},
+              body: { ...showRejectModal.body, reason: reason },
             })
               .then(res => {
                 colorLog.green(res);
@@ -630,10 +630,10 @@ const PatientDetails = () => {
                 );
                 dispatch(rejectOpenAppointment(showRejectModal.schedule_id));
 
-                setShowRejectModal({status: false, body: {}, schedule_id: ''});
+                setShowRejectModal({ status: false, body: {}, schedule_id: '' });
                 navigation.reset({
                   index: 0,
-                  routes: [{name: Screens.CaregiverBottomTab}],
+                  routes: [{ name: Screens.CaregiverBottomTab }],
                 });
               })
               .catch(err => {
@@ -651,14 +651,17 @@ export default PatientDetails;
 const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
   StyleSheet.create({
     imageContainer: {
-      height: hp(60),
+      height: getResponsiveValue(hp(60), hp(60), hp(60), hp(80)),
       position: 'relative',
     },
     patientImage: {
-      width: '100%',
+      width: getResponsiveValue('100%', '100%', '100%', '100%'),
       height: '100%',
-      resizeMode: 'cover',
+      resizeMode: getResponsiveValue('cover', 'cover', 'cover', 'contain'),
       backgroundColor: Colors.secondary_046,
+      justifyContent: 'center',
+      alignItems: 'center',
+      alignSelf: 'center',
     },
     blurWrapper: {
       borderRadius: 9,
@@ -673,8 +676,9 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
     },
     blurContainer: {
       width: '100%',
-      height: hp(20),
+      height: getResponsiveValue(hp(20), hp(20), hp(20), hp(25)),
       backgroundColor: 'rgba(32, 31, 33, 0.01)',
+      // backgroundColor:'red'
     },
     patientName: {
       paddingHorizontal: wp(5),
@@ -682,12 +686,12 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
     },
     backButton: {
       borderRadius: wp(11) / 2,
-      height: wp(11),
-      width: wp(11),
+      height: getResponsiveValue(wp(11), wp(8), wp(10), wp(6)),
+      width: getResponsiveValue(wp(11), wp(8), wp(10), wp(6)),
       alignItems: 'center',
       justifyContent: 'center',
       position: 'absolute',
-      top: hp(6),
+      top: getResponsiveValue(hp(6), hp(3), hp(3), hp(6)),
       left: wp(4),
       backgroundColor: 'white',
       zIndex: 10,
@@ -703,8 +707,8 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       position: 'absolute',
       right: 0,
       backgroundColor: Colors.default_001,
-      height: hp(4),
-      width: wp(25),
+      height: getResponsiveValue(hp(4), hp(4), hp(4), hp(8)),
+      width: getResponsiveValue(wp(25), wp(25), wp(25), wp(20)),
       borderBottomLeftRadius: 20,
       alignItems: 'center',
       justifyContent: 'center',

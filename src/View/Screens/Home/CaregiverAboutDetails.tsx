@@ -118,7 +118,7 @@ const CaregiverAboutDetails = () => {
         backgroundColor="transparent"
         barStyle="dark-content"
       />
-      <View style={{ height: hp(60), position: 'relative'}}>
+      <View style={{ height: getResponsiveValue(hp(60), hp(60), hp(60), hp(80)), position: 'relative' }}>
         <Image
           source={
             user?.profile_picture && user?.profile_picture !== ''
@@ -126,9 +126,12 @@ const CaregiverAboutDetails = () => {
               : images.defultPlaceholder
           }
           style={{
-            width: '100%',
+            width: getResponsiveValue('100%', '100%', '100%', '50%'),
             height: '100%',
             resizeMode: 'cover',
+            justifyContent: 'center',
+            alignItems: 'center',
+            alignSelf: 'center',
           }}
         />
 
@@ -138,18 +141,18 @@ const CaregiverAboutDetails = () => {
           <View
             style={{
               width: '100%',
-              height: getOrientationValue(hp(20),wp(20)),
+              height: getOrientationValue(hp(20), wp(20)),
               backgroundColor: 'transparent',
               justifyContent: 'center',
               alignItems: 'center',
-              paddingTop : getOrientationValue(undefined,hp(20))
+              paddingTop: getResponsiveValue(undefined, hp(20), undefined, hp(4)),
             }}>
             <View
               style={{
                 backgroundColor: 'rgb(255, 255, 255)',
                 width: wp(90),
-                height: hp(20),
-                borderRadius: wp(4),
+                height: getResponsiveValue(hp(10), wp(10), hp(12), wp(13)),
+                borderRadius: getResponsiveValue(wp(4), wp(4), wp(4), wp(3)),
                 shadowColor: '#000',
                 shadowOffset: {
                   width: 0,
@@ -167,7 +170,7 @@ const CaregiverAboutDetails = () => {
                 <View
                   style={{
                     flexDirection: 'row',
-                    marginTop: hp(3),
+                    marginTop: getResponsiveValue(hp(3), wp(3.2), hp(3), wp(3.2)),
                     marginLeft: wp(5),
                   }}>
                   <CustomImage
@@ -187,7 +190,7 @@ const CaregiverAboutDetails = () => {
                     <CustomText
                       text={translate(lngKey.Experience)}
                       fontFamily={FontsVariant.FigtreeRegular}
-                      fontSize={textSize.small_2x}
+                      fontSize={getResponsiveValue(textSize.small_2x, textSize.extraSmall_4x, textSize.small_2x, textSize.extraSmall_4x)}
                       color={Colors.secondary_004}
                     />
                   </View>
@@ -196,7 +199,7 @@ const CaregiverAboutDetails = () => {
                 <View
                   style={{
                     flexDirection: 'row',
-                    marginTop: hp(3),
+                    marginTop: getResponsiveValue(hp(3), wp(3.2), hp(3), wp(3.2)),
                   }}>
                   <CustomImage
                     source={images.heartpatient}
@@ -215,7 +218,7 @@ const CaregiverAboutDetails = () => {
                     <CustomText
                       text={translate(lngKey.Patients)}
                       fontFamily={FontsVariant.FigtreeRegular}
-                      fontSize={textSize.small_2x}
+                      fontSize={getResponsiveValue(textSize.small_2x, textSize.extraSmall_4x, textSize.small_2x, textSize.extraSmall_4x)}
                       color={Colors.secondary_004}
                     />
                   </View>
@@ -224,7 +227,7 @@ const CaregiverAboutDetails = () => {
                 <View
                   style={{
                     flexDirection: 'row',
-                    marginTop: hp(3),
+                    marginTop: getResponsiveValue(hp(3), wp(3.2), hp(3), wp(3.2)),
                     marginRight: wp(6),
                   }}>
                   <CustomImage
@@ -244,11 +247,13 @@ const CaregiverAboutDetails = () => {
                     <CustomText
                       text={translate(lngKey.Reviews)}
                       fontFamily={FontsVariant.FigtreeRegular}
-                      fontSize={textSize.small_2x}
+                      fontSize={getResponsiveValue(textSize.small_2x, textSize.extraSmall_4x, textSize.small_2x, textSize.extraSmall_4x)}
                       color={Colors.secondary_004}
                     />
                   </View>
                 </View>
+
+
               </View>
             </View>
           </View>
@@ -257,38 +262,39 @@ const CaregiverAboutDetails = () => {
         <View
           style={{
             position: 'absolute',
-            top: getResponsiveValue(hp(6),wp(6),hp(3),wp(3)), // adjust for status bar
-            left: getResponsiveValue(wp(4),hp(4),wp(2),hp(2)),
+            top: getResponsiveValue(hp(6), wp(6), hp(3), wp(3)), // adjust for status bar
+            left: getResponsiveValue(wp(4), hp(4), wp(2), hp(2)),
             zIndex: 10, // ensures it's above the image
           }}>
           <TouchableOpacity
             onPress={() => navigation.goBack()}
             style={{
               borderRadius: wp(11) / 2,
-              height: getOrientationValue(wp(11),hp(11)),
-              width: getOrientationValue(wp(11),hp(11)),
+              height: getOrientationValue(wp(11), hp(11)),
+              width: getOrientationValue(wp(11), hp(11)),
               alignItems: 'center',
               justifyContent: 'center',
               backgroundColor: 'white',
             }}>
             <CustomImage
               source={require('../../../Assets/Images/backarrow.png')}
-              height={getOrientationValue(wp(5),hp(5))}
-              width={getOrientationValue(wp(5),hp(5))}
+              height={getOrientationValue(wp(5), hp(5))}
+              width={getOrientationValue(wp(5), hp(5))}
               resizeMode="contain"
               onPress={() => navigation.goBack()}
               style={{ alignSelf: 'center' }}
             />
           </TouchableOpacity>
 
-          <View style={{ paddingTop: getOrientationValue(hp(5),wp(1)) }}>
+          {/* <BlankSpace height={getResponsiveValue(hp(0), hp(0), hp(0), hp(5))} /> */}
+          <View style={{ paddingTop: getResponsiveValue(hp(5), wp(1), hp(5), wp(4)) }}>
             <View
               style={{
                 // marginLeft: wp(9),
                 backgroundColor: Colors.secondary_001,
                 borderRadius: wp(4),
-                width: getOrientationValue(wp(13),hp(13)),
-                height: getOrientationValue(wp(8),hp(8)),
+                width: getOrientationValue(wp(13), hp(13)),
+                height: getOrientationValue(wp(8), hp(8)),
                 // paddingHorizontal: wp(2),
                 flexDirection: 'row',
                 alignItems: 'center',
@@ -298,9 +304,9 @@ const CaregiverAboutDetails = () => {
               <Image
                 source={images.ratestar}
                 style={{
-                  width: getOrientationValue(wp(3.5),hp(3.5)),
-                  height: getOrientationValue(wp(3.5),hp(3.5)),
-                  marginRight: getOrientationValue(wp(1),hp(1)),
+                  width: getOrientationValue(wp(3.5), hp(3.5)),
+                  height: getOrientationValue(wp(3.5), hp(3.5)),
+                  marginRight: getOrientationValue(wp(1), hp(1)),
                 }}
                 resizeMode="contain"
               />
@@ -308,7 +314,7 @@ const CaregiverAboutDetails = () => {
                 style={{
                   color: Colors.secondary_006,
                   fontFamily: FontsVariant.FigtreeRegular,
-                  fontSize: textSize.small_2x,
+                  fontSize: getResponsiveValue(textSize.small_2x, textSize.small_3x, textSize.medium_4x, textSize.medium_4x),
                 }}>
                 {profile?.rating || '0'}
               </Text>
@@ -316,12 +322,12 @@ const CaregiverAboutDetails = () => {
             <BlankSpace height={hp(0.5)} />
             <CustomText
               text={user?.full_name}
-              fontSize={getResponsiveValue(textSize.medium_3x,textSize.medium_1x,textSize.medium_2x,textSize.small_5x)}
+              fontSize={getResponsiveValue(textSize.medium_3x, textSize.medium_1x, textSize.medium_2x, textSize.small_5x)}
               fontFamily={FontsVariant.FigtreeBold}
               color={Colors.secondary_006}
             />
             <BlankSpace height={hp(1)} />
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: wp(2) }}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: wp(2), }}>
               {profile?.services?.map(
                 (service: { name: string }, index: number) => (
                   <View
@@ -330,14 +336,14 @@ const CaregiverAboutDetails = () => {
                       backgroundColor: Colors.secondary_026,
                       borderWidth: wp(0.4),
                       borderColor: Colors.secondary_027,
-                      borderRadius: wp(5),
-                      paddingHorizontal: wp(4),
+                      // borderRadius: wp(5),
+                      paddingHorizontal: getResponsiveValue(wp(4), wp(4), wp(4), wp(2)),
                       paddingVertical: hp(0.8),
                       marginBottom: hp(1),
                     }}>
                     <CustomText
                       text={service?.name || ''}
-                      fontSize={getResponsiveValue(textSize.small_3x,textSize.small_1xl,textSize.small_2x,textSize.small_1x)}
+                      fontSize={getResponsiveValue(textSize.small_3x, textSize.small_1x, textSize.small_3x, textSize.small_1x)}
                       fontFamily={FontsVariant.FigtreeRegular}
                       color={Colors.secondary_006}
                     />
@@ -351,12 +357,12 @@ const CaregiverAboutDetails = () => {
                     borderWidth: wp(0.4),
                     borderColor: Colors.secondary_027,
                     borderRadius: wp(5),
-                    paddingHorizontal: wp(4),
+                    paddingHorizontal: getResponsiveValue(wp(4), wp(4), wp(4), wp(2)),
                     paddingVertical: hp(0.8),
                   }}>
                   <CustomText
                     text={translate(lngKey.Noservicesavailable)}
-                    fontSize={textSize.small_3x}
+                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_1x, textSize.small_3x, textSize.small_1x)}
                     fontFamily={FontsVariant.FigtreeRegular}
                     color={Colors.secondary_006}
                   />
@@ -367,26 +373,28 @@ const CaregiverAboutDetails = () => {
           </View>
         </View>
       </View>
+
+      {/* About Section */}
       <View
         style={{
           backgroundColor: '#FCFAFF',
           flex: 1,
-          borderTopLeftRadius: wp(6),
-          borderTopRightRadius: wp(6),
-          marginTop: hp(3),
+          borderTopLeftRadius: getResponsiveValue(wp(6), wp(3), wp(6), wp(4)),
+          borderTopRightRadius: getResponsiveValue(wp(6), wp(3), wp(6), wp(4)),
+          marginTop: getResponsiveValue(hp(3), wp(3), hp(0), wp(3)),
           overflow: 'hidden',
         }}>
         <View style={{ padding: 20 }}>
           <CustomText
             text={translate(lngKey.About)}
-            fontSize={textSize.small_5x}
+            fontSize={getResponsiveValue(textSize.small_5x, textSize.small_5x, textSize.small_5x, textSize.small_3xl)}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_006}
           />
           <BlankSpace height={hp(1)} />
           <CustomText
             text={user?.user_description || ''}
-            fontSize={textSize.small_3x}
+            fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_2x, textSize.small_1x)}
             fontFamily={FontsVariant.FigtreeRegular}
             color={Colors.secondary_004}
           />
@@ -436,8 +444,8 @@ const CaregiverAboutDetails = () => {
           <BlankSpace height={hp(2)} />
 
           <Button
-            titleSize={getSize(SizeType.small_4x)}
-            height={hp(6.3)}
+            titleSize={getResponsiveValue(SizeType.small_4x, SizeType.small_2x, SizeType.medium_3x, SizeType.medium_4x)}
+            height={getResponsiveValue(hp(6.3), hp(6.3), hp(6), hp(8))}
             width={'100%'}
             title={translate(lngKey.Chat)}
             variant={ButtonVariant.defaultBackground}
@@ -497,7 +505,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
     },
     blurContainer: {
       width: '100%',
-      height: getOrientationValue(hp(20),wp(20)),
+      height: getOrientationValue(hp(20), wp(18)),
       backgroundColor: 'rgba(32, 31, 33, 0.01)',
     },
     infoBox: {

@@ -153,7 +153,7 @@ const PopularCourses = () => {
         <FlatList
           data={popularCourses}
           renderItem={({item}: {item: Course}) => (
-            <TrainingCard hideProgressBar itemWidth={wp(95)} item={item} />
+            <TrainingCard hideProgressBar item={item} />
           )}
           keyExtractor={item => item.course_id}
           onEndReached={loadMoreData}

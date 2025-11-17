@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { View, TouchableOpacity, TextInput } from 'react-native';
+import React, { useState, useEffect } from 'react';
+import { View, TouchableOpacity, TextInput, ScrollView, Dimensions, Keyboard } from 'react-native';
 import RBSheetWrapper from '../../../../Adapter/BottomSheet/RBSheetWraper';
 import { CustomImage } from '../../../Components/CustomImage';
 import { images } from '../../../../Utils/ImagePath';
@@ -13,6 +13,7 @@ import { useResponsive } from '../../../../Controller/Styles/useResponsive';
 import { useTranslate } from '../../../../i18n/useTranslate';
 import { lngKey } from '../../../../i18n/lngKey';
 import { useColor } from '../../../../Model/Color/useColor';
+import { getResponsiveValue } from '../../../../Controller/Styles/useResponsive';
 
 interface RejectScheduleModalProps {
   visible: boolean;
@@ -33,18 +34,31 @@ const RejectScheduleModal: React.FC<RejectScheduleModalProps> = ({
   const [reason, setReason] = useState('');
   const Colors = useColor();
 
+  useEffect(() => {
+    const handleOrientationChange = () => {
+      onClose();
+      Keyboard.dismiss();
+    };
+
+    const subscription = Dimensions.addEventListener('change', handleOrientationChange);
+
+    return () => {
+      subscription?.remove?.();
+    };
+  }, []);
+
   return (
-    <RBSheetWrapper
+    <RBSheetWrapper height={getResponsiveValue(hp(30), wp(30), hp(50), wp(50))}
       // height={hp(40)}
       visible={visible}
       onClose={onClose}>
-      <View>
+      <ScrollView style={{ flex: 1, paddingBottom: hp(8), top: getResponsiveValue(hp(2), hp(2), hp(0), hp(0)) }}>
         <TouchableOpacity
           onPress={onClose}
           style={{
             backgroundColor: '#F4EEFD',
-            height: wp(10),
-            width: wp(10),
+            height: getResponsiveValue(wp(10), wp(10), wp(10), wp(5)),
+            width: getResponsiveValue(wp(10), wp(10), wp(10), wp(5)),
             position: 'absolute',
             top: hp(2),
             right: wp(5),
@@ -56,16 +70,16 @@ const RejectScheduleModal: React.FC<RejectScheduleModalProps> = ({
           <CustomImage
             source={images.cross}
             resizeMode="contain"
-            height={wp(3.5)}
-            width={wp(3.5)}
+            height={getResponsiveValue(hp(3.5), hp(3.5), hp(3.5), hp(3))}
+            width={getResponsiveValue(wp(3.5), wp(3.5), wp(3.5), wp(3))}
           />
         </TouchableOpacity>
         <View
           style={{
             backgroundColor: '#FFCDD2',
             borderRadius: wp(50),
-            height: wp(25),
-            width: wp(25),
+            height: getResponsiveValue(wp(25), wp(25), wp(15), wp(15)),
+            width: getResponsiveValue(wp(25), wp(25), wp(15), wp(15)),
             alignItems: 'center',
             justifyContent: 'center',
             alignSelf: 'center',
@@ -75,16 +89,16 @@ const RejectScheduleModal: React.FC<RejectScheduleModalProps> = ({
             style={{
               backgroundColor: '#FFF0F0',
               borderRadius: wp(50),
-              height: wp(18),
-              width: wp(18),
+              height: getResponsiveValue(wp(18), wp(18), wp(18), wp(12)),
+              width: getResponsiveValue(wp(18), wp(18), wp(18), wp(12)),
               alignItems: 'center',
               justifyContent: 'center',
             }}>
             <CustomImage
               source={images.cross}
               resizeMode="contain"
-              height={wp(10)}
-              width={wp(10)}
+              height={getResponsiveValue(wp(8), wp(8), wp(8), wp(5.5))}
+              width={getResponsiveValue(wp(8), wp(8), wp(8), wp(5.5))}
             />
           </View>
         </View>
@@ -92,7 +106,7 @@ const RejectScheduleModal: React.FC<RejectScheduleModalProps> = ({
         <CustomText
           text={translate(lngKey.RejectShift)}
           fontFamily={FontsVariant.FigtreeSemiBold}
-          fontSize={textSize.medium_3x}
+          fontSize={getResponsiveValue(textSize.medium_3x, textSize.medium_3x, textSize.medium_3x, textSize.small_4x)}
           color={'black'}
           style={{ textAlign: 'center' }}
         />
@@ -100,7 +114,7 @@ const RejectScheduleModal: React.FC<RejectScheduleModalProps> = ({
         <CustomText
           text={translate(lngKey.Pleaseprovideareason)}
           fontFamily={FontsVariant.FigtreeRegular}
-          fontSize={textSize.small_3x}
+          fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
           color={Colors.secondary_004}
           style={{ textAlign: 'center' }}
         />
@@ -116,7 +130,7 @@ const RejectScheduleModal: React.FC<RejectScheduleModalProps> = ({
             padding: 10,
             minHeight: 60,
             marginHorizontal: wp(5),
-            fontSize: textSize.small_3x,
+            fontSize: getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.medium_1x),
             backgroundColor: '#fff',
             textAlignVertical: 'top',
           }}
@@ -124,18 +138,19 @@ const RejectScheduleModal: React.FC<RejectScheduleModalProps> = ({
           numberOfLines={3}
         />
         <BlankSpace height={hp(2)} />
+        <BlankSpace height={getResponsiveValue(hp(2), hp(2), hp(2), hp(10))} />
         <Button
           isButtonLoading={isLoading}
           isButtonDisabled={isLoading || reason.trim().length === 0}
           title={translate(lngKey.RejectShift)}
           width={wp(90)}
-          height={hp(6.9)}
+          height={getResponsiveValue(hp(6.9), hp(6.9), hp(6.9), hp(10))}
           variant={ButtonVariant.defaultBackground}
           onPress={() => onReject(reason)}
-          titleSize={getSize(SizeType.small_4x)}
+          titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.medium_5x))}
           style={{ alignSelf: 'center' }}
         />
-      </View>
+      </ScrollView>
       <BlankSpace height={hp(2)} />
     </RBSheetWrapper>
   );

@@ -265,7 +265,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       justifyContent: 'center',
     },
     dateTimeContainer: {
-      height: getResponsiveValue(hp(5.3), hp(12), hp(5.3), hp(8)),
+      height: getResponsiveValue(hp(5.3), hp(12), hp(4.5), hp(8)),
       backgroundColor: Colors.secondary_030,
       marginHorizontal: 15,
       borderRadius: 12,

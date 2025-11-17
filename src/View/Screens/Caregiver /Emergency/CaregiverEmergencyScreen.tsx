@@ -30,6 +30,7 @@ import { useTranslate } from '../../../../i18n/useTranslate';
 import { lngKey } from '../../../../i18n/lngKey';
 import EmergencyScreenSkeleton from '../../../../Model/Skeleton/EmergencyScreenSkeleton';
 import { UserType } from '../../../../Types/AuthTypes';
+import { getResponsiveValue } from '../../../../Controller/Styles/useResponsive';
 
 const CaregiverEmergencyScreen = () => {
   const { hp, wp } = useResponsive();

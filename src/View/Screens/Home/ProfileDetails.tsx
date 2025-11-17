@@ -444,7 +444,7 @@ const ProfileDetails = () => {
         <View
           style={{ position: 'absolute', bottom: hp(1), alignSelf: 'center' }}>
           <Button
-            titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_5xl))}
+            titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.medium_4x))}
             height={getResponsiveValue(hp(6.9), hp(6.9), hp(6.9), hp(8))}
             width={getResponsiveValue(wp(90), wp(90), wp(90), wp(85))}
             title={translate(lngKey.DeleteAccount)}

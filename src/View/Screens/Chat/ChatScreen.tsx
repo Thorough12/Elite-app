@@ -16,7 +16,7 @@ import { FontsVariant } from '../../../Utils/fontsVariant';
 import { textSize } from '../../../Utils/textSize';
 import { useSize } from '../../../Utils/useSize';
 import { useColor } from '../../../Model/Color/useColor';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { useRoute } from '@react-navigation/native';
 import {
@@ -70,7 +70,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const route = useRoute<any>();
-  const {translate}=useTranslate();
+  const { translate } = useTranslate();
   const { chatId: navChatId, otherUserId, otherUser, groupDetails, isGroup } = route.params || {};
 
 
@@ -380,15 +380,15 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                       <CustomText
                         text={`${timeString} ·`}
                         fontFamily={FontsVariant.FigtreeRegular}
-                        fontSize={textSize.small_2x}
+                        fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.extraSmall_4x)}
                         color={'#333'}
                         style={{ marginRight: 6, minWidth: 48 }}
                       />
                       <Image
                         source={images.doubleCheck}
                         style={{
-                          width: wp(5),
-                          height: wp(5),
+                          width: getResponsiveValue(wp(5), wp(5), wp(5), wp(3)),
+                          height: getResponsiveValue(wp(5), wp(5), wp(5), wp(3)),
 
                           resizeMode: 'contain',
                           alignSelf: 'center',
@@ -405,9 +405,12 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                           : images.defultPlaceholder
                       }
                       resizeMode="cover"
-                      height={wp(11)}
-                      width={wp(11)}
-                      style={{ borderRadius: wp(11) / 2, backgroundColor: Colors.secondary_031 }}
+                      height={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
+                      width={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
+                      style={{
+                        borderRadius: wp(11) / 2,
+                        backgroundColor: Colors.secondary_031,
+                      }}
                     />
                   </React.Fragment>
                 ) : (
@@ -423,9 +426,13 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                           : (otherUser?.profilePhoto ? { uri: otherUser?.profilePhoto } : images.user)
                       }
                       resizeMode="cover"
-                      height={wp(11)}
-                      width={wp(11)}
-                      style={{ borderRadius: wp(11) / 2, backgroundColor: Colors.secondary_061 }}
+                      height={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
+                      width={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
+                      style={{
+                        padding: getResponsiveValue(hp(0), wp(1), hp(2), wp(1)),
+                        borderRadius: wp(11) / 2,
+                        backgroundColor: Colors.secondary_061
+                      }}
                     />
                     {/* Show sender name for group chats */}
                     {isGroup && (
@@ -433,7 +440,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                         <CustomText
                           text={getSenderName(item?.senderId, groupDetails?.userDetails) || 'Unknown User'}
                           fontFamily={FontsVariant.FigtreeSemiBold}
-                          fontSize={textSize.small_2x}
+                          fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.extraSmall_4x)}
                           color={Colors.secondary_006}
                           numberOfLines={1}
                         />
@@ -447,26 +454,27 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                 style={{
                   width: wp(100),
                   alignSelf: 'center',
+                  // backgroundColor: 'red',
                   paddingHorizontal: wp(5),
                 }}>
                 <View
                   style={{
                     maxWidth: wp(80),
                     elevation: 5,
-                    paddingHorizontal: wp(2),
-                    paddingVertical: wp(2),
-                    borderBottomLeftRadius: wp(3),
-                    borderTopRightRadius: wp(3),
-                    borderTopLeftRadius: wp(3),
+                    paddingHorizontal: getResponsiveValue(wp(2), wp(2), wp(2), wp(2)),
+                    paddingVertical: getResponsiveValue(wp(2), hp(2), wp(2), hp(2)),
+                    borderBottomLeftRadius: getResponsiveValue(wp(3), wp(3), wp(3), wp(2.5)),
+                    borderTopRightRadius: getResponsiveValue(wp(3), wp(3), wp(3), wp(2.5)),
+                    borderTopLeftRadius: getResponsiveValue(wp(3), wp(3), wp(3), wp(2.5)),
                     backgroundColor: isMe ? Colors.default_001 : Colors.secondary_001,
-                    marginBottom: wp(6),
+                    marginBottom: getResponsiveValue(wp(6), hp(6), wp(6), hp(6)),
                     alignSelf: isMe ? 'flex-end' : 'flex-start',
                   }}>
                   {/* Message Text */}
                   <CustomText
                     text={item.text}
                     fontFamily={FontsVariant.FigtreeRegular}
-                    fontSize={textSize.small_3x}
+                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_1x, textSize.extraSmall_4x)}
                     color={isMe ? Colors.secondary_001 : Colors.secondary_006}
                   />
                   {/* Image */}
@@ -513,11 +521,13 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
       <View
         style={{
           backgroundColor: '#fff',
+          // backgroundColor: 'yellow', // For testing
           width: wp(100),
           minHeight: hp(10), // Use minHeight instead of fixed height
           shadowColor: 'gray',
           shadowOffset: { width: 0, height: -3 },
           shadowOpacity: 0.5,
+          paddingHorizontal: getResponsiveValue(undefined, wp(1), wp(3), wp(4)),
           shadowRadius: 4,
           elevation: 8,
           paddingBottom: Platform.OS === 'ios' ? hp(2) : hp(3),
@@ -527,27 +537,29 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
         <View
           style={{
             flexDirection: 'row',
-            alignItems: 'flex-end', // Changed from 'center' to 'flex-end'
-            marginHorizontal: wp(5),
-            marginBottom: hp(2),
+            alignItems: 'center', // Changed from 'center' to 'flex-end'
+            marginHorizontal: getResponsiveValue(wp(5), wp(5), wp(2), wp(2)),
+            // marginBottom: hp(2),
             borderRadius: wp(10),
-            paddingHorizontal: wp(2),
-            backgroundColor: Colors.secondary_001,
+            paddingHorizontal: getResponsiveValue(wp(2), wp(2), wp(2), wp(1)),
+            // paddingVertical: getResponsiveValue(undefined, hp(1), undefined, hp(1)),
+            // backgroundColor: Colors.secondary_001,
             borderWidth: wp(0.3),
-            minHeight: wp(13), // Use minHeight for dynamic height
+            minHeight: getResponsiveValue(wp(13), hp(13), wp(13), hp(13)), // Use minHeight for dynamic height
             marginTop: hp(1.5),
             borderColor: Colors.secondary_002,
+            // backgroundColor: 'red'
           }}>
-          
+
           {/* Plus Button */}
-          <View style={{ 
+          <View style={{
             position: 'relative',
-            marginBottom: wp(1.5), // Add margin to align with text input
+            // marginBottom: wp(1.5), // Add margin to align with text input
           }}>
             <TouchableOpacity
               style={{
-                height: wp(10),
-                width: wp(10),
+                height: getResponsiveValue(wp(10), wp(10), wp(8), wp(6)),
+                width: getResponsiveValue(wp(10), wp(10), wp(8), wp(6)),
                 borderRadius: wp(5),
                 backgroundColor: Colors.secondary_024,
                 justifyContent: 'center',
@@ -560,16 +572,16 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
               <CustomImage
                 source={images.add}
                 resizeMode="contain"
-                height={wp(5)}
-                width={wp(5)}
+                height={getResponsiveValue(wp(5), wp(5), wp(4), wp(3))}
+                width={getResponsiveValue(wp(5), wp(5), wp(4), wp(3))}
               />
             </TouchableOpacity>
-  
+
             {showAttachmentOptions && (
               <View
                 style={{
                   position: 'absolute',
-                  left: -wp(5),
+                  left: getResponsiveValue(-wp(5), -wp(5), -wp(5), -wp(0)),
                   bottom: wp(12) + 8,
                   width: wp(100),
                   height: hp(100),
@@ -587,7 +599,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                   activeOpacity={1}
                   onPress={() => setShowAttachmentOptions(false)}
                 />
-  
+
                 {/* Floating Menu */}
                 <View
                   style={{
@@ -632,30 +644,31 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
               </View>
             )}
           </View>
-  
+
           {/* TextInput Area */}
           <View
             style={{
               flex: 1,
               backgroundColor: '#FFFFFF',
+              // backgroundColor: 'red',
               borderRadius: wp(10),
-              paddingHorizontal: wp(3),
-              paddingVertical: wp(2), // Reduced padding
-              marginHorizontal: wp(2),
-              maxHeight: wp(25), // Add maxHeight to prevent excessive growth
+              paddingHorizontal: getResponsiveValue(wp(3), wp(3), wp(3), wp(0)),
+              // paddingVertical: getResponsiveValue(wp(2), wp(2), wp(2), wp(0.3)), // Reduced padding
+              marginHorizontal: getResponsiveValue(wp(2), wp(2), wp(0), wp(2)),
+              height: getResponsiveValue(hp(5), wp(5), hp(5), wp(5)), // Add maxHeight to prevent excessive growth
             }}>
             <TextInput
               placeholder={translate(lngKey.TypeYourMessage)}
               placeholderTextColor={'#ACACAC'}
               style={{
                 fontFamily: FontsVariant.FigtreeRegular,
-                fontSize: textSize.small_3x,
+                fontSize: getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.medium_3x, textSize.medium_3x),
                 color: Colors.secondary_006,
-                paddingVertical: wp(1),
+                // paddingVertical: wp(1),
                 paddingHorizontal: 0,
                 textAlignVertical: 'center', // For Android
-                minHeight: wp(8), // Minimum height for text input
-                maxHeight: wp(20), // Maximum height before scrolling
+                // minHeight: wp(8), // Minimum height for text input
+                // maxHeight: wp(20), // Maximum height before scrolling
               }}
               multiline={true}
               value={input}
@@ -663,17 +676,17 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
               scrollEnabled={true} // Allow scrolling when text exceeds maxHeight
             />
           </View>
-  
+
           {/* Send Button */}
           <TouchableOpacity
             style={{
-              height: wp(10),
-              width: wp(10),
+              height: getResponsiveValue(wp(10), wp(10), wp(8), wp(6)),
+              width: getResponsiveValue(wp(10), wp(10), wp(8), wp(6)),
               borderRadius: wp(5),
               backgroundColor: Colors.default_001,
               justifyContent: 'center',
               alignItems: 'center',
-              marginBottom: wp(1.5), // Add margin to align with text input
+              // marginBottom: wp(1.5), // Add margin to align with text input
             }}
             onPress={() => {
               isGroup ? handleSendGroupMessage() : handleSendMessage()
@@ -686,13 +699,13 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
               <CustomImage
                 source={images.share}
                 resizeMode="contain"
-                height={wp(5)}
-                width={wp(5)}
+                height={getResponsiveValue(wp(5), wp(5), wp(4), wp(3))}
+                width={getResponsiveValue(wp(5), wp(5), wp(4), wp(3))}
               />
             )}
           </TouchableOpacity>
         </View>
-      </View>
+      </View >
     );
   };
 

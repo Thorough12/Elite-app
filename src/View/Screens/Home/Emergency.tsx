@@ -9,8 +9,11 @@ import {
   KeyboardAvoidingView,
   Platform,
   Image,
+  TouchableWithoutFeedback,
+  Keyboard,
+  Dimensions,
 } from 'react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../Utils/useSize';
@@ -49,6 +52,8 @@ import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
 import { UserType } from '../../../Types/AuthTypes';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { useBehavior } from '../../../Hooks/useBehavior';
+import { set } from 'lodash';
 
 const DAYS_OF_WEEK = [
   'Monday',
@@ -66,6 +71,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
   const Colors = useColor();
   const { translate } = useTranslate();
   const { getSize } = useSize();
+  const behavior = useBehavior();
 
   // Modal state
   const [modalVisible, setModalVisible] = React.useState(false);
@@ -95,6 +101,19 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
   const [note, setNote] = useState<string>('');
 
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
+
+  useEffect(() => {
+    const handleOrientationChange = () => {
+      setModalVisible(false);
+      Keyboard.dismiss();
+    };
+
+    const subscription = Dimensions.addEventListener('change', handleOrientationChange);
+
+    return () => {
+      subscription?.remove?.();
+    };
+  }, []);
 
   React.useEffect(() => {
     const start = moment(startDate, 'YYYY-MM-DD');
@@ -365,7 +384,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
           <View
             style={{
               flexDirection: 'row',
-              marginTop: getResponsiveValue(hp(1.2), hp(3.5), hp(1.2), hp(2)),
+              marginTop: getResponsiveValue(hp(1.2), hp(3.5), hp(1.2), hp(3.4)),
               alignItems: 'center',
               paddingHorizontal: wp(4),
             }}>
@@ -392,8 +411,8 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               style={{
                 backgroundColor: Colors.secondary_007,
                 borderRadius: wp(50),
-                height: getResponsiveValue(wp(10), wp(6), wp(8), wp(6)),
-                width: getResponsiveValue(wp(10), wp(6), wp(8), wp(6)),
+                height: getResponsiveValue(wp(10), wp(6), wp(8), wp(5.5)),
+                width: getResponsiveValue(wp(10), wp(6), wp(8), wp(5.5)),
                 alignItems: 'center',
                 justifyContent: 'center',
                 position: 'absolute',
@@ -402,8 +421,8 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               <CustomImage
                 source={images.rightarrow}
                 resizeMode="contain"
-                height={getResponsiveValue(wp(4.5), wp(3), wp(4), wp(3.5))}
-                width={getResponsiveValue(wp(4.5), wp(3), wp(4), wp(3.5))}
+                height={getResponsiveValue(wp(4.5), wp(3), wp(4), wp(2.5))}
+                width={getResponsiveValue(wp(4.5), wp(3), wp(4), wp(2.5))}
               />
             </View>
           </View>
@@ -427,330 +446,334 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
       // >
 
       <RBSheetWrapper
-        height={getResponsiveValue(hp(70), hp(79), hp(70), hp(75))}
+        height={getResponsiveValue(hp(70), wp(70), hp(70), hp(70))}
         visible={modalVisible}
         onClose={() => setModalVisible(false)}>
-        <ScrollView
-          style={{ flexGrow: 1 }}
-          contentContainerStyle={{
-            padding: wp(5),
-            paddingBottom: hp(15), // extra space for keyboard
-            width: wp(100),
-            backgroundColor: '#fff',
-            borderTopLeftRadius: wp(7),
-            borderTopRightRadius: wp(7),
-          }}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={false}>
-          <BlankSpace height={hp(2)} />
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              marginBottom: hp(2),
-            }}>
-            <CalendarView
-              label={translate(lngKey.StartDate)}
-              DobValue={startDate}
-              DobValueData={startDate}
-              placeHolder={translate(lngKey.Selectstartdate)}
-              onPress={() => setDatePickerState('start')}
-              widthPercentage={43}
-            />
-            <CalendarView
-              label={translate(lngKey.EndDate)}
-              DobValue={endDate}
-              DobValueData={endDate}
-              placeHolder={translate(lngKey.Selectenddate)}
-              onPress={() => setDatePickerState('end')}
-              widthPercentage={43}
-            />
-          </View>
-
-          <CustomText
-            text={translate(lngKey.Days)}
-            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1x, textSize.small_4x, textSize.small_1x)}
-            fontFamily={FontsVariant.FigtreeSemiBold}
-            style={{ marginBottom: hp(1), color: Colors.secondary_014 }}
-          />
+        <KeyboardAvoidingView
+          behavior={behavior}
+          style={{ flex: 1 }}>
           <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            style={{ paddingBottom: hp(2) }}>
-            {DAYS_OF_WEEK.map(day => {
-              const dayData = selectedDays.find(d => d.day === day);
-              const isSelected = dayData?.selected;
-              const isActive = activeDay === day;
-              const isEnabled = enabledDays.includes(day);
-
-              return (
-                <TouchableOpacity
-                  key={day}
-                  disabled={!isEnabled}
-                  onPress={() => {
-                    const isCurrentlyActive = activeDay === day;
-                    if (isCurrentlyActive) {
-                      setSelectedDays(prev =>
-                        prev.map(d =>
-                          d.day === day
-                            ? {
-                              ...d,
-                              selected: false,
-                              startTime: '',
-                              endTime: '',
-                            }
-                            : d,
-                        ),
-                      );
-                      setActiveDay(null);
-                    } else {
-                      setActiveDay(day);
-                      setSelectedDays(prev => {
-                        const isAlreadySelected = prev.find(
-                          d => d.day === day,
-                        )?.selected;
-                        if (isAlreadySelected) return prev;
-                        return prev.map(d =>
-                          d.day === day ? { ...d, selected: true } : d,
-                        );
-                      });
-                    }
-                  }}
-                  style={{
-                    backgroundColor: isActive ? Colors.default_001 : '#F4EEFD',
-                    borderRadius: wp(5),
-                    marginRight: wp(2),
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    height: getResponsiveValue(hp(7), hp(11), hp(7), hp(7.5)),
-                    width: getResponsiveValue(wp(14), wp(12), wp(14), wp(10)),
-                    opacity: isEnabled ? 1 : 0.4,
-                  }}>
-                  <CustomText
-                    fontFamily={FontsVariant.FigtreeSemiBold}
-                    fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1x, textSize.small_4x, textSize.extraSmall_4x)}
-                    text={day.slice(0, 3)}
-                    color={
-                      isActive
-                        ? '#fff'
-                        : isEnabled
-                          ? Colors.secondary_004
-                          : '#C0C0C0'
-                    }
-                  />
-                  <BlankSpace height={hp(0.2)} />
-                  {isSelected && (
-                    <View
-                      style={{
-                        height: getResponsiveValue(wp(1.5), wp(1.2), wp(1.5), wp(1.1)),
-                        width: getResponsiveValue(wp(1.5), wp(1.2), wp(1.5), wp(1.1)),
-                        borderRadius: wp(1),
-                        backgroundColor: isActive ? '#fff' : Colors.default_001,
-                        marginTop: hp(0.5),
-                      }}
-                    />
-                  )}
-                </TouchableOpacity>
-              );
-            })}
-          </ScrollView>
-
-          {activeDay && activeDayData?.selected && (
+            style={{ flexGrow: 1 }}
+            contentContainerStyle={{
+              padding: wp(5),
+              paddingBottom: getResponsiveValue(hp(15), wp(15), hp(12), wp(12)), // extra space for keyboard
+              width: wp(100),
+              backgroundColor: '#fff',
+              borderTopLeftRadius: wp(7),
+              borderTopRightRadius: wp(7),
+            }}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}>
+            <BlankSpace height={hp(2)} />
             <View
               style={{
-                backgroundColor: '#F7F2FF',
-                borderRadius: wp(4),
-                padding: wp(4),
-                marginTop: hp(1),
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginBottom: hp(2),
               }}>
-              <CustomText
-                text={`${translate(lngKey.Settimefor)} ${activeDay}`}
-                fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1x, textSize.small_4x, textSize.small_1x)}
-                fontFamily={FontsVariant.FigtreeSemiBold}
-                style={{
-                  marginBottom: hp(2),
-                  textAlign: 'center',
-                  color: Colors.secondary_014,
-                }}
+              <CalendarView
+                label={translate(lngKey.StartDate)}
+                DobValue={startDate}
+                DobValueData={startDate}
+                placeHolder={translate(lngKey.Selectstartdate)}
+                onPress={() => setDatePickerState('start')}
+                widthPercentage={43}
               />
-              <View
-                style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
-                <TouchableOpacity
-                  onPress={() =>
-                    setTimePickerState({ day: activeDay, type: 'start' })
-                  }
-                  style={{
-                    backgroundColor: '#fff',
-                    padding: wp(3),
-                    borderRadius: wp(3),
-                    flex: 1,
-                    marginRight: wp(2),
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                  }}>
-                  <CustomImage
-                    source={images.clock}
-                    height={wp(5)}
-                    width={wp(5)}
-                    style={{ marginRight: wp(2) }}
-                    resizeMode='contain'
-                  />
-                  <View>
-                    <CustomText
-                      text={translate(lngKey.StartTime)}
-                      color={Colors.secondary_004}
-                      fontSize={getResponsiveValue(textSize.small_2x, textSize.small_1x, textSize.small_2x, textSize.small_1x)}
-                    />
-                    <CustomText
-                      text={activeDayData.startTime || '00:00'}
-                      fontFamily={FontsVariant.FigtreeSemiBold}
-                      fontSize={textSize.small_4x}
-                    />
-                  </View>
-                </TouchableOpacity>
-                <TouchableOpacity
-                  onPress={() =>
-                    setTimePickerState({ day: activeDay, type: 'end' })
-                  }
-                  style={{
-                    backgroundColor: '#fff',
-                    padding: wp(3),
-                    borderRadius: wp(3),
-                    flex: 1,
-                    marginLeft: wp(2),
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                  }}>
-                  <CustomImage
-                    source={images.clock}
-                    height={wp(5)}
-                    width={wp(5)}
-                    resizeMode='contain'
-                    style={{ marginRight: wp(2) }}
-                  />
-                  <View>
-                    <CustomText
-                      text={translate(lngKey.EndTime)}
-                      color={Colors.secondary_004}
-                      fontSize={getResponsiveValue(textSize.small_2x, textSize.small_1x, textSize.small_2x, textSize.small_1x)}
-                    />
-                    <CustomText
-                      text={activeDayData.endTime || '00:00'}
-                      fontFamily={FontsVariant.FigtreeSemiBold}
-                      fontSize={textSize.small_4x}
-                    />
-                  </View>
-                </TouchableOpacity>
-              </View>
+              <CalendarView
+                label={translate(lngKey.EndDate)}
+                DobValue={endDate}
+                DobValueData={endDate}
+                placeHolder={translate(lngKey.Selectenddate)}
+                onPress={() => setDatePickerState('end')}
+                widthPercentage={43}
+              />
             </View>
-          )}
 
-          <BlankSpace height={hp(2)} />
-
-          <InputField
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.Enternote)}
-            keyboardType="default"
-            label={translate(lngKey.Note)}
-            leftIcon={true}
-            leftImage={images.inactiveassesment}
-            // onBlur={handleBlur('user_description')}
-            value={note}
-            // error={errors.user_description}
-            // isEnableError={!!(errors.user_description && touched.user_description)}
-            onChangeText={txt => {
-              setNote(txt);
-            }}
-            multiline
-          />
-          {/* Service type bullet text */}
-          <View
-            style={{
-              flexDirection: 'row',
-              alignItems: 'center',
-              marginTop: hp(2),
-            }}>
-            <Text
-              style={{
-                fontSize: getResponsiveValue(textSize.small_5xl, textSize.medium_5x, textSize.small_5xl, textSize.medium_5x),
-                color: Colors.secondary_014,
-                marginRight: getResponsiveValue(wp(2), wp(1), wp(2), wp(1)),
-              }}>
-              •
-            </Text>
             <CustomText
-              text={translate(lngKey.ServiceType)}
+              text={translate(lngKey.Days)}
               fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1x, textSize.small_4x, textSize.small_1x)}
-              color={Colors.secondary_014}
-              style={{ marginRight: wp(1) }}
-            />
-            <CustomText
-              text={translate(lngKey.HomeCare)}
-              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1x, textSize.small_4x, textSize.small_1x)}
-              color={Colors.default_001}
               fontFamily={FontsVariant.FigtreeSemiBold}
+              style={{ marginBottom: hp(1), color: Colors.secondary_014 }}
             />
-          </View>
-          <BlankSpace height={hp(3)} />
-          <View
-            style={{
-              flexDirection: 'row',
-              justifyContent: 'space-between',
-              marginTop: hp(2),
-            }}>
-            <Button
-              isButtonLoading={isPending}
-              isButtonDisabled={isPending}
-              title={translate(lngKey.SendRequest)}
-              width={wp(90)}
-              height={getResponsiveValue(hp(6), hp(12), hp(6), hp(8))}
-              variant={ButtonVariant.defaultBackground}
-              onPress={async () => {
-                const location = await handleGetLocation();
-                console.log('====================================');
-                console.log('location', location);
-                console.log('====================================');
-                if (location) {
-                  console.log('Sending request with location:', location);
-                  const schedule_days = validateAndFormatDays(selectedDays);
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              style={{ paddingBottom: hp(2) }}>
+              {DAYS_OF_WEEK.map(day => {
+                const dayData = selectedDays.find(d => d.day === day);
+                const isSelected = dayData?.selected;
+                const isActive = activeDay === day;
+                const isEnabled = enabledDays.includes(day);
 
-                  const body = {
-                    start_date: startDate,
-                    end_date: endDate,
-                    schedule_days: schedule_days,
-                    special_note: note,
-                    service_type: 'Home care',
-                    ...location,
-                  };
+                return (
+                  <TouchableOpacity
+                    key={day}
+                    disabled={!isEnabled}
+                    onPress={() => {
+                      const isCurrentlyActive = activeDay === day;
+                      if (isCurrentlyActive) {
+                        setSelectedDays(prev =>
+                          prev.map(d =>
+                            d.day === day
+                              ? {
+                                ...d,
+                                selected: false,
+                                startTime: '',
+                                endTime: '',
+                              }
+                              : d,
+                          ),
+                        );
+                        setActiveDay(null);
+                      } else {
+                        setActiveDay(day);
+                        setSelectedDays(prev => {
+                          const isAlreadySelected = prev.find(
+                            d => d.day === day,
+                          )?.selected;
+                          if (isAlreadySelected) return prev;
+                          return prev.map(d =>
+                            d.day === day ? { ...d, selected: true } : d,
+                          );
+                        });
+                      }
+                    }}
+                    style={{
+                      backgroundColor: isActive ? Colors.default_001 : '#F4EEFD',
+                      borderRadius: wp(5),
+                      marginRight: wp(2),
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      height: getResponsiveValue(hp(7), hp(11), hp(7), hp(7.5)),
+                      width: getResponsiveValue(wp(14), wp(12), wp(14), wp(10)),
+                      opacity: isEnabled ? 1 : 0.4,
+                    }}>
+                    <CustomText
+                      fontFamily={FontsVariant.FigtreeSemiBold}
+                      fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1x, textSize.small_4x, textSize.extraSmall_4x)}
+                      text={day.slice(0, 3)}
+                      color={
+                        isActive
+                          ? '#fff'
+                          : isEnabled
+                            ? Colors.secondary_004
+                            : '#C0C0C0'
+                      }
+                    />
+                    <BlankSpace height={hp(0.2)} />
+                    {isSelected && (
+                      <View
+                        style={{
+                          height: getResponsiveValue(wp(1.5), wp(1.2), wp(1.5), wp(1.1)),
+                          width: getResponsiveValue(wp(1.5), wp(1.2), wp(1.5), wp(1.1)),
+                          borderRadius: wp(1),
+                          backgroundColor: isActive ? '#fff' : Colors.default_001,
+                          marginTop: hp(0.5),
+                        }}
+                      />
+                    )}
+                  </TouchableOpacity>
+                );
+              })}
+            </ScrollView>
 
-                  console.log('body', body);
-                  mutate(body);
-                }
+            {activeDay && activeDayData?.selected && (
+              <View
+                style={{
+                  backgroundColor: '#F7F2FF',
+                  borderRadius: wp(4),
+                  padding: wp(4),
+                  marginTop: hp(1),
+                }}>
+                <CustomText
+                  text={`${translate(lngKey.Settimefor)} ${activeDay}`}
+                  fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1x, textSize.small_4x, textSize.small_1x)}
+                  fontFamily={FontsVariant.FigtreeSemiBold}
+                  style={{
+                    marginBottom: hp(2),
+                    textAlign: 'center',
+                    color: Colors.secondary_014,
+                  }}
+                />
+                <View
+                  style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
+                  <TouchableOpacity
+                    onPress={() =>
+                      setTimePickerState({ day: activeDay, type: 'start' })
+                    }
+                    style={{
+                      backgroundColor: '#fff',
+                      padding: wp(3),
+                      borderRadius: wp(3),
+                      flex: 1,
+                      marginRight: wp(2),
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                    }}>
+                    <CustomImage
+                      source={images.clock}
+                      height={wp(5)}
+                      width={wp(5)}
+                      style={{ marginRight: wp(2) }}
+                      resizeMode='contain'
+                    />
+                    <View>
+                      <CustomText
+                        text={translate(lngKey.StartTime)}
+                        color={Colors.secondary_004}
+                        fontSize={getResponsiveValue(textSize.small_2x, textSize.small_1x, textSize.small_2x, textSize.small_1x)}
+                      />
+                      <CustomText
+                        text={activeDayData.startTime || '00:00'}
+                        fontFamily={FontsVariant.FigtreeSemiBold}
+                        fontSize={textSize.small_4x}
+                      />
+                    </View>
+                  </TouchableOpacity>
+                  <TouchableOpacity
+                    onPress={() =>
+                      setTimePickerState({ day: activeDay, type: 'end' })
+                    }
+                    style={{
+                      backgroundColor: '#fff',
+                      padding: wp(3),
+                      borderRadius: wp(3),
+                      flex: 1,
+                      marginLeft: wp(2),
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                    }}>
+                    <CustomImage
+                      source={images.clock}
+                      height={wp(5)}
+                      width={wp(5)}
+                      resizeMode='contain'
+                      style={{ marginRight: wp(2) }}
+                    />
+                    <View>
+                      <CustomText
+                        text={translate(lngKey.EndTime)}
+                        color={Colors.secondary_004}
+                        fontSize={getResponsiveValue(textSize.small_2x, textSize.small_1x, textSize.small_2x, textSize.small_1x)}
+                      />
+                      <CustomText
+                        text={activeDayData.endTime || '00:00'}
+                        fontFamily={FontsVariant.FigtreeSemiBold}
+                        fontSize={textSize.small_4x}
+                      />
+                    </View>
+                  </TouchableOpacity>
+                </View>
+              </View>
+            )}
+
+            <BlankSpace height={hp(2)} />
+
+            <InputField
+              inputTextFont={FontsVariant.FigtreeRegular}
+              inputTextSize={textSize.small_2xl}
+              variant={InputVariant.SECONDARY}
+              placeHolder={translate(lngKey.Enternote)}
+              keyboardType="default"
+              label={translate(lngKey.Note)}
+              leftIcon={true}
+              leftImage={images.inactiveassesment}
+              // onBlur={handleBlur('user_description')}
+              value={note}
+              // error={errors.user_description}
+              // isEnableError={!!(errors.user_description && touched.user_description)}
+              onChangeText={txt => {
+                setNote(txt);
               }}
-              titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.large_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
+              multiline
             />
-          </View>
-        </ScrollView>
+            {/* Service type bullet text */}
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                marginTop: hp(2),
+              }}>
+              <Text
+                style={{
+                  fontSize: getResponsiveValue(textSize.small_5xl, textSize.medium_5x, textSize.small_5xl, textSize.medium_5x),
+                  color: Colors.secondary_014,
+                  marginRight: getResponsiveValue(wp(2), wp(1), wp(2), wp(1)),
+                }}>
+                •
+              </Text>
+              <CustomText
+                text={translate(lngKey.ServiceType)}
+                fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1x, textSize.small_4x, textSize.small_1x)}
+                color={Colors.secondary_014}
+                style={{ marginRight: wp(1) }}
+              />
+              <CustomText
+                text={translate(lngKey.HomeCare)}
+                fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1x, textSize.small_4x, textSize.small_1x)}
+                color={Colors.default_001}
+                fontFamily={FontsVariant.FigtreeSemiBold}
+              />
+            </View>
+            <BlankSpace height={hp(3)} />
+            <View
+              style={{
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                marginTop: hp(2),
+              }}>
+              <Button
+                isButtonLoading={isPending}
+                isButtonDisabled={isPending}
+                title={translate(lngKey.SendRequest)}
+                width={wp(90)}
+                height={getResponsiveValue(hp(6), hp(12), hp(6), hp(8))}
+                variant={ButtonVariant.defaultBackground}
+                onPress={async () => {
+                  const location = await handleGetLocation();
+                  console.log('====================================');
+                  console.log('location', location);
+                  console.log('====================================');
+                  if (location) {
+                    console.log('Sending request with location:', location);
+                    const schedule_days = validateAndFormatDays(selectedDays);
 
-        {/* Date & Time Picker Modals */}
-        <DateTimePickerModal
-          isVisible={!!datePickerState}
-          mode="date"
-          onConfirm={handleDateConfirm}
-          onCancel={() => setDatePickerState(null)}
-          display="spinner"
-          minimumDate={new Date()}
-        />
-        <DateTimePickerModal
-          isVisible={!!timePickerState}
-          mode="time"
-          onConfirm={handleTimeConfirm}
-          onCancel={() => setTimePickerState(null)}
-          display="spinner"
-        />
-      </RBSheetWrapper>
+                    const body = {
+                      start_date: startDate,
+                      end_date: endDate,
+                      schedule_days: schedule_days,
+                      special_note: note,
+                      service_type: 'Home care',
+                      ...location,
+                    };
+
+                    console.log('body', body);
+                    mutate(body);
+                  }
+                }}
+                titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.large_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
+              />
+            </View>
+          </ScrollView>
+
+          {/* Date & Time Picker Modals */}
+          <DateTimePickerModal
+            isVisible={!!datePickerState}
+            mode="date"
+            onConfirm={handleDateConfirm}
+            onCancel={() => setDatePickerState(null)}
+            display="spinner"
+            minimumDate={new Date()}
+          />
+          <DateTimePickerModal
+            isVisible={!!timePickerState}
+            mode="time"
+            onConfirm={handleTimeConfirm}
+            onCancel={() => setTimePickerState(null)}
+            display="spinner"
+          />
+        </KeyboardAvoidingView>
+      </RBSheetWrapper >
     );
   };
 

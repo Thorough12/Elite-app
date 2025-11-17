@@ -20,6 +20,7 @@ import {setAppointmentDetails} from '../../../Model/Appointment/appointmentSlice
 import {ScheduleDetails} from '../../../Types/AppointmentSchedule';
 import {useTranslate} from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
+import { getResponsiveValue } from '../../../Controller/Styles/useResponsive';
 
 const EmergencyCard = ({
   item,
@@ -47,7 +48,7 @@ const EmergencyCard = ({
         style={styles.gradientHeader}>
         <CustomText
           text={translate(lngKey.Emergency)}
-          fontSize={textSize.small_5x}
+          fontSize={getResponsiveValue(textSize.small_5x, textSize.small_5x, textSize.small_5x, textSize.small_1x)}
           fontFamily={FontsVariant.FigtreeBold}
           color={Colors.secondary_001}
         />
@@ -60,15 +61,15 @@ const EmergencyCard = ({
           backgroundColor: Colors.secondary_037,
           borderRadius: 41,
           position: 'absolute',
-          top: 65,
+          top: getResponsiveValue(hp(65), hp(65), hp(9), hp(8)),
           alignSelf: 'center',
           justifyContent: 'center',
           alignItems: 'center',
         }}>
         <CustomImage
           source={images.shadowAlert}
-          height={wp(25)}
-          width={wp(25)}
+          height={getResponsiveValue(wp(25), wp(25), hp(15), hp(15))}
+          width={getResponsiveValue(wp(25), wp(25), wp(25), wp(25))}
           resizeMode="contain"
         />
       </View>
@@ -82,19 +83,19 @@ const EmergencyCard = ({
                 ? {uri: item?.client_photo}
                 : images.emptyProfile
             }
-            height={wp(13)}
-            width={wp(13)}
+            height={getResponsiveValue(wp(13), wp(13), hp(8), hp(8))}
+            width={getResponsiveValue(wp(13), wp(13), wp(8), wp(8))}
             resizeMode="cover"
             style={{
-              borderRadius: wp(13) / 2,
+              borderRadius: getResponsiveValue(wp(50), wp(50), wp(50), wp(50)),
               borderWidth: 1,
               borderColor: Colors.default_001,
             }}
           />
-          <BlankSpace width={wp(4)} />
+          <BlankSpace width={getResponsiveValue(wp(4), wp(4), wp(4), wp(2))} />
           <CustomText
             text={item?.client_name || ''}
-            fontSize={textSize.small_4x}
+            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_2x, textSize.small_4x, textSize.small_1x)}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_003}
           />
@@ -103,15 +104,15 @@ const EmergencyCard = ({
         <View style={styles.locationRow}>
           <CustomImage
             source={require('../../../Assets/Images/map-pin-fill.png')}
-            height={wp(5)}
-            width={wp(5)}
+            height={getResponsiveValue(wp(5), wp(5), hp(5), hp(5))}
+            width={getResponsiveValue(wp(5), wp(5), wp(5), wp(5))}
             resizeMode="contain"
           />
           <BlankSpace width={wp(2)} />
           <CustomText
             numberOfLines={2}
             text={item?.address || ''}
-            fontSize={textSize.small_3x}
+            fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.extraSmall_4x)}
             fontFamily={FontsVariant.FigtreeRegular}
             color={Colors.secondary_004}
             style={{width: '60%'}}
@@ -124,8 +125,8 @@ const EmergencyCard = ({
           <Button
             isButtonDisabled={isLoading}
             isButtonLoading={isLoading}
-            titleSize={getSize(SizeType.small_4x)}
-            height={hp(4.8)}
+            titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.medium_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
+            height={getResponsiveValue(hp(4.8), hp(10), hp(4.8), hp(8))}
             width={'95%'}
             title={translate(lngKey.Accept)}
             variant={ButtonVariant.defaultBackground}
@@ -134,8 +135,8 @@ const EmergencyCard = ({
         </View>
         <View style={{flex: 1, alignItems: 'flex-end'}}>
           <Button
-            titleSize={getSize(SizeType.small_4x)}
-            height={hp(4.8)}
+            titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.medium_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
+             height={getResponsiveValue(hp(4.8), hp(10), hp(4.8), hp(8))}
             width={'95%'}
             title={translate(lngKey.ViewDetails)}
             variant={ButtonVariant.blueTransparent}
@@ -192,10 +193,10 @@ const makeStyles = (
       borderRadius: 20,
     },
     iconCircle: {
-      width: 70,
-      height: 70,
+      width: getResponsiveValue(wp(70), wp(70), wp(70), wp(70)),
+      height: getResponsiveValue(wp(70), wp(70), hp(70), hp(70)),
       backgroundColor: 'white',
-      borderRadius: 70 / 2,
+      borderRadius:50,
       justifyContent: 'center',
       alignItems: 'center',
       elevation: 10,
@@ -211,7 +212,9 @@ const makeStyles = (
     },
     profileSection: {
       //   marginTop: 40,
+      // backgroundColor:'red',
       alignItems: 'center',
+      marginTop:getResponsiveValue(hp(10), hp(10), hp(2), hp(5)),
       justifyContent: 'center',
       //   paddingHorizontal: 10,
     },
