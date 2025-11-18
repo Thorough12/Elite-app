@@ -34,7 +34,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     window = UIWindow(frame: UIScreen.main.bounds)
 
     factory.startReactNative(
-      withModuleName: "Elite",   // ← Matches your previous moduleName
+      withModuleName: "elite",   // ← Matches your previous moduleName
       in: window,
       launchOptions: launchOptions
     )

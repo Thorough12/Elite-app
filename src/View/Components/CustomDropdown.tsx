@@ -70,9 +70,10 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
 
     placeholderStyle: {
       fontSize: getResponsiveValue(textSize.small_4x, textSize.medium_1x, textSize.medium_3x, textSize.medium_4x),
-      color: '#A1A1A1',
+      color: Colors.secondary_004,
       fontFamily: FontsVariant.FigtreeRegular,
       paddingLeft: wp(2),
+      
     },
     selectedTextStyle: {
       fontSize: getResponsiveValue(
