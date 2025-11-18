@@ -112,7 +112,7 @@ const Verification = ({ navigation }: Props): JSX.Element => {
       <Button
         isButtonDisabled={isPending}
         isButtonLoading={isPending}
-        titleSize={SizeType.small_5x}
+        titleSize={getResponsiveValue(textSize.small_5x, textSize.small_5x, textSize.medium_5x, textSize.large_1x)}
         height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
         width={scaleWidth(90)}
         title={translate(lngKey.Verify)}

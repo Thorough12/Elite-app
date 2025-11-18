@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { JSX } from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { ScreenParamList, Screens } from './screenTypes';
 import SignIn from '../../View/Screens/Auth/SignIn';

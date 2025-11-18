@@ -174,7 +174,7 @@ export const TPinInput = ({
             borderColor: Colors.secondary_005,
             borderRadius,
             backgroundColor: Colors.secondary_001,
-            color: Colors.default_001 || 'grey',
+            color: 'grey',
             fontSize: textSize.medium_1x,
             fontFamily: FontsVariant.FigtreeRegular,
             marginLeft: i === 0 ? 0 : wp(2),

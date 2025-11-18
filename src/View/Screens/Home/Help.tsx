@@ -102,7 +102,7 @@ const Help = () => {
 
   return (
     <Background isFullWidthEnabled={true} isFullHeightEnabled disableFlexMode={false}>
-      <CommonHeader title={'Help'} isBack={true} />
+      <CommonHeader title={translate(lngKey.Help)} isBack={true} />
 
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <KeyboardAvoidingView
@@ -136,7 +136,7 @@ const Help = () => {
             }}>
               <View>
                 <InputField
-                  width={wp(88)}
+                  width={wp(100)}
                   style={{
                     paddingVertical: getResponsiveValue(wp(0), wp(1), wp(1), wp(1)),
                   }}
@@ -159,17 +159,19 @@ const Help = () => {
                       }),
                     )
                   }
+                  isEnableError={showHelp.titleError}
+                  error={showHelp.titleError ? translate(lngKey.PleaseEnterTitle) : ''}
                 />
-                {showHelp.titleError && <CustomText
+                {/* {showHelp.titleError && <CustomText
                   text={translate(lngKey.PleaseEnterTitle)}
                   fontSize={textSize.small_4x}
                   fontFamily={FontsVariant.FigtreeLight}
                   style={{ color: Colors.secondary_055 }}
-                />}
+                />} */}
               </View>
               <View>
                 <InputField
-                  width={wp(88)}
+                  width={wp(100)}
                   height={hp(16)}
                   inputTextSize={textSize.small_3x}
                   variant={InputVariant.SECONDARY}
@@ -192,13 +194,15 @@ const Help = () => {
                       }),
                     )
                   }
+                  isEnableError={showHelp.helpError}
+                  error={showHelp.helpError ? translate(lngKey.PleaseExplainYourProblem) : ''}
                 />
-                {showHelp.helpError && <CustomText
+                {/* {showHelp.helpError && <CustomText
                   text={translate(lngKey.PleaseExplainYourProblem)}
                   fontSize={textSize.small_4x}
                   fontFamily={FontsVariant.FigtreeLight}
                   style={{ color: Colors.secondary_055 }}
-                />}
+                />} */}
               </View>
             </View>
             <View style={{ flex: 1, flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: getOrientationValue(wp(3.5), hp(3.5)) }}>

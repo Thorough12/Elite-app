@@ -272,7 +272,7 @@ export const InputField = forwardRef<TextInput, InputProp>(
                 paddingVertical: getResponsiveValue(
                   scaleVerticalSize(15),
                   scaleVerticalSize(23),
-                  scaleVerticalSize(15),
+                  scaleVerticalSize(12),
                   scaleVerticalSize(15)
                 ),
                 // paddingHorizontal : scaleSize(15),
@@ -284,9 +284,10 @@ export const InputField = forwardRef<TextInput, InputProp>(
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
+                paddingHorizontal : getResponsiveValue(wp(2), hp(2), wp(2), hp(2))
               }}>
               {/* Left Icon Container - Fixed Width */}
-              {leftIcon && leftImage ? (
+              {leftIcon && leftImage && (
                 <View
                   style={{
                     width: scaleSize(40), // Fixed width for left icon space
@@ -297,19 +298,12 @@ export const InputField = forwardRef<TextInput, InputProp>(
                   <Image
                     source={leftImage}
                     style={{
-                      width: getResponsiveValue(wp(5.3), wp(10), wp(4), wp(2.7)),
-                      height: getResponsiveValue(wp(5.3), wp(3), wp(4), wp(2.7)),
+                      width: getResponsiveValue(wp(5.3), wp(10), wp(3.5), wp(2.7)),
+                      height: getResponsiveValue(wp(5.3), wp(3), wp(3.5), wp(2.7)),
                       resizeMode: 'contain',
                     }}
                   />
                 </View>
-              ) : (
-                <View
-                  style={{
-                    width: scaleSize(40), // Fixed width for left icon space
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                  }} />
               )}
 
               {/* TextInput - Flex to take remaining space */}
@@ -358,6 +352,7 @@ export const InputField = forwardRef<TextInput, InputProp>(
                     width: scaleSize(40), // Fixed width for right icon space
                     alignItems: 'center',
                     justifyContent: 'center',
+                    // backgroundColor:'red'
                   }}>
                   {rightIcon}
                 </View>
@@ -370,7 +365,7 @@ export const InputField = forwardRef<TextInput, InputProp>(
                     width: scaleSize(40), // Fixed width for password icon space
                     alignItems: 'center',
                     justifyContent: 'center',
-                    marginRight: getResponsiveValue(wp(2), hp(0), wp(0), hp(0)),
+                    marginRight: getResponsiveValue(wp(2), undefined, wp(0), hp(0)),
                   }}>
                   <TouchableOpacity
                     onPress={() => {
@@ -382,7 +377,7 @@ export const InputField = forwardRef<TextInput, InputProp>(
                       }
                       style={{
                         width: isPortrait ? wp(5) : wp(10),
-                        height: isPortrait ? hp(3) : hp(5),
+                        height: isPortrait ? hp(2) : hp(5),
                         resizeMode: 'contain',
                       }}
                     />

@@ -32,8 +32,8 @@ const Checkbox = ({ initialChecked = false, onChange, disabled = false }: Props)
   };
   const styles = StyleSheet.create({
     checkbox: {
-      width: getResponsiveValue(wp(6), hp(8.5), wp(5), hp(6)),
-      height: getResponsiveValue(wp(6), hp(8.5), wp(5), hp(6)),
+      width: getResponsiveValue(wp(6), hp(8.5), wp(4), hp(6)),
+      height: getResponsiveValue(wp(6), hp(8.5), wp(4), hp(6)),
       backgroundColor: checked ? Colors.default_001 : 'transparent',
       borderRadius: getResponsiveValue(wp(1.5), hp(2.5), wp(1.5), hp(1.8)),
       borderWidth: wp(0.3),
