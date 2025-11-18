@@ -162,12 +162,6 @@ const Help = () => {
                   isEnableError={showHelp.titleError}
                   error={showHelp.titleError ? translate(lngKey.PleaseEnterTitle) : ''}
                 />
-                {/* {showHelp.titleError && <CustomText
-                  text={translate(lngKey.PleaseEnterTitle)}
-                  fontSize={textSize.small_4x}
-                  fontFamily={FontsVariant.FigtreeLight}
-                  style={{ color: Colors.secondary_055 }}
-                />} */}
               </View>
               <View>
                 <InputField
@@ -197,12 +191,6 @@ const Help = () => {
                   isEnableError={showHelp.helpError}
                   error={showHelp.helpError ? translate(lngKey.PleaseExplainYourProblem) : ''}
                 />
-                {/* {showHelp.helpError && <CustomText
-                  text={translate(lngKey.PleaseExplainYourProblem)}
-                  fontSize={textSize.small_4x}
-                  fontFamily={FontsVariant.FigtreeLight}
-                  style={{ color: Colors.secondary_055 }}
-                />} */}
               </View>
             </View>
             <View style={{ flex: 1, flexDirection: 'column', justifyContent: 'center', alignItems: 'center', gap: getOrientationValue(wp(3.5), hp(3.5)) }}>
