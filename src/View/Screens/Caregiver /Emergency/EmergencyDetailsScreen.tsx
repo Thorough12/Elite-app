@@ -139,7 +139,7 @@ export const EmergencyDetailsScreen = () => {
                     <BlankSpace width={wp(2)} />
                     <CustomText
                       text={convertToFancyDate(item?.date)}
-                      fontSize={textSize.small_3x}
+                      fontSize={getResponsiveValue(textSize.small_3x,textSize.small_3x,textSize.small_1x,textSize.small_1x)}
                       fontFamily={FontsVariant.FigtreeRegular}
                       color={Colors.secondary_001}
                     />
@@ -159,13 +159,13 @@ export const EmergencyDetailsScreen = () => {
 
                     <CustomText
                       text={formatToAmPm(item?.start_time)}
-                      fontSize={textSize.small_3x}
+                          fontSize={getResponsiveValue(textSize.small_3x,textSize.small_3x,textSize.small_1x,textSize.small_1x)}
                       fontFamily={FontsVariant.FigtreeRegular}
                       color={Colors.secondary_001}
                     />
                     <CustomText
                       text={` - ${formatToAmPm(item?.end_time)}`}
-                      fontSize={textSize.small_3x}
+                          fontSize={getResponsiveValue(textSize.small_3x,textSize.small_3x,textSize.small_1x,textSize.small_1x)}
                       fontFamily={FontsVariant.FigtreeRegular}
                       color={Colors.secondary_001}
                     />
@@ -301,7 +301,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       flexDirection: 'row',
     },
     dateTimeContainer: {
-      height: hp(5.3),
+      height: getResponsiveValue(hp(5.3),hp(5.3),hp(6),hp(5.3)),
       backgroundColor: Colors.secondary_049,
       // marginHorizontal: 1,
       borderRadius: 12,

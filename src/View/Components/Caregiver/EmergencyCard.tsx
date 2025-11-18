@@ -83,7 +83,7 @@ const EmergencyCard = ({
                 ? {uri: item?.client_photo}
                 : images.emptyProfile
             }
-            height={getResponsiveValue(wp(13), wp(13), hp(8), hp(8))}
+            height={getResponsiveValue(wp(13), wp(13), wp(8), hp(8))}
             width={getResponsiveValue(wp(13), wp(13), wp(8), wp(8))}
             resizeMode="cover"
             style={{
