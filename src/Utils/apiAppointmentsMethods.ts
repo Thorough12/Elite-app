@@ -44,7 +44,7 @@ export const usePendingAppointments = (accessToken: string) => {
       }
 
       if (data?.data?.pagination?.page > 1) {
-        dispatch(addNewAppointment(data?.data));
+          dispatch(addNewAppointment(data?.data));
       } else {
         dispatch(setNewAppointment(data?.data));
       }
@@ -264,19 +264,30 @@ export const useEmergencyAppointments = (accessToken: string) => {
       );
     },
     onSuccess: (data: ScheduleResponse) => {
-      colorLog.red(data);
-      colorLog.green(data?.data);
+      colorLog.red('data from the emergency',data);
+      // colorLog.green(data?.data);
 
       if (Object.keys(data?.data).length === 0) return;
 
+      console.log(Object.keys(data?.data).length === 0,currentPage);
       if (data?.data?.pagination?.total_pages < currentPage.current) {
         return;
       }
 
+      console.log(data?.data?.pagination?.total_pages < currentPage.current,currentPage);
+
       if (data?.data?.pagination?.page > 1) {
-        dispatch(addEmergencyAppointment(data?.data)); // set into redux
+        console.log('if...............',data?.data?.pagination?.page > 1);
+        const action = dispatch(addEmergencyAppointment(data?.data)); // set into redux
+        console.log('====================================');
+        console.log('action',action);
+        console.log('====================================');
       } else {
-        dispatch(setEmergencyAppointment(data?.data)); // set into redux
+        console.log('else...............',data?.data?.pagination?.page);
+        const action2 = dispatch(setEmergencyAppointment(data?.data)); // set into redux\
+        console.log('====================================');
+        console.log('action2',action2);
+        console.log('====================================');
       }
     },
     onError: (error: errorTypes) => {

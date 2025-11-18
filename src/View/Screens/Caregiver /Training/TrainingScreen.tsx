@@ -192,7 +192,7 @@ const TrainingScreen = () => {
       />
       <BlankSpace height={Platform.OS === 'ios' ? hp(10) : hp(2)} />
       {/* Main Content Wrapper */}
-      <View style={{ flex: 1 }}>
+      <View style={{ flex: 1 , paddingTop:getResponsiveValue(hp(5),wp(5),hp(5),wp(5)) }}>
         <View style={{ paddingHorizontal: wp(4) }}>
           <CustomText
             text={translate(lngKey.MedicalTrainingModules)}
@@ -250,7 +250,7 @@ const TrainingScreen = () => {
           courseCategoriesPending ? (
           <TrainingScreenSkeleton />
         ) : (
-          <View>
+          <View >
             <Animated.View
               style={{
                 height: topicHeight,
@@ -479,7 +479,7 @@ const TrainingScreen = () => {
                     }
                     renderComponent={
                       <FlatList
-                        contentContainerStyle={{ paddingHorizontal: wp(4) }}
+                        contentContainerStyle={{ paddingHorizontal: wp(4) , gap : getResponsiveValue(wp(4),hp(4),wp(4),hp(4)) }}
                         data={
                           allCourses.length > 3
                             ? allCourses.slice(0, 3)
@@ -494,9 +494,10 @@ const TrainingScreen = () => {
                                 { courseId: item.course_id },
                               )
                             }
-                            containerStyle={{ marginBottom: wp(4) }}
+                            // containerStyle={{ marginBottom: wp(4) }}
                           />
                         )}
+                        ListFooterComponent={() => <BlankSpace height={20} />}
                       />
                     }
                   />

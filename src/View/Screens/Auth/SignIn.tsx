@@ -572,15 +572,14 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
         visible={socialSignupVisible}
         onClose={() => setSocialSignupVisible(false)}>
         <ScrollView
-          style={{ flexGrow: 1 }}
+          style={{ flex: 1 }}
           contentContainerStyle={{
             padding: wp(5),
-            paddingBottom: hp(12),
-            width: wp(100),
+            paddingBottom: getResponsiveValue(hp(20), wp(20), hp(20), wp(20)),
+            width: '100%',
             backgroundColor: '#fff',
             borderTopLeftRadius: wp(7),
             borderTopRightRadius: wp(7),
-
           }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}>
@@ -594,35 +593,39 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
           />
           <BlankSpace height={hp(2)} />
 
-          <View style={{ flexDirection: 'row' }}>
-            <UserTypeButton
-              item={{ label: 'Patient', value: 'client' }}
-              isSelected={s.values?.role === 'client'}
-              Colors={Colors}
-              translate={translate}
-              wp={wp}
-              hp={hp}
-              onPress={() => {
-                s.setFieldValue('social_security_no', '');
-                s.setFieldValue('services', []);
-                s.setFieldValue('role', 'client');
-              }}
-            />
+          <View style={{ flexDirection: 'row' , height : getOrientationValue(hp(6),wp(6)) ,width : '90%' , justifyContent : 'flex-start'}}>
+            {/* <View style={{ flex: 1 }}> */}
+              <UserTypeButton
+                item={{ label: 'Patient', value: 'client' }}
+                isSelected={s.values?.role === 'client'}
+                Colors={Colors}
+                translate={translate}
+                wp={wp}
+                hp={hp}
+                onPress={() => {
+                  s.setFieldValue('social_security_no', '');
+                  s.setFieldValue('services', []);
+                  s.setFieldValue('role', 'client');
+                }}
+              />
+            {/* </View> */}
             <BlankSpace width={wp(2)} />
-            <UserTypeButton
-              item={{ label: 'ForCaregiver', value: 'caregiver' }}
-              isSelected={s.values?.role === 'caregiver'}
-              Colors={Colors}
-              translate={translate}
-              wp={wp}
-              hp={hp}
-              onPress={() => {
-                s.setFieldValue('social_security_no', '');
-                s.setFieldValue('services', []);
-                s.setFieldValue('role', 'caregiver');
-              }}
-            />
-          </View>
+            {/* <View style={{ flex: 1 }}> */}
+              <UserTypeButton
+                item={{ label: 'ForCaregiver', value: 'caregiver' }}
+                isSelected={s.values?.role === 'caregiver'}
+                Colors={Colors}
+                translate={translate}
+                wp={wp}
+                hp={hp}
+                onPress={() => {
+                  s.setFieldValue('social_security_no', '');
+                  s.setFieldValue('services', []);
+                  s.setFieldValue('role', 'caregiver');
+                }}
+              />
+            </View> 
+          {/* </View> */}
           <BlankSpace height={hp(3)} />
           <InputField
             inputTextFont={FontsVariant.FigtreeRegular}
@@ -698,7 +701,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             color={Colors.secondary_003}
           />
           <BlankSpace height={hp(1)} />
-          <View style={{ flexDirection: 'row' }}>
+          {/* <View style={{ flexDirection: 'row' }}>
             <InputField
               ref={dayRef}
               maxLength={2}
@@ -751,6 +754,62 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
               isEnableError={!!((s.errors as any)?.dob?.year && (s.touched as any)?.dob?.year)}
               width={wp(20)}
             />
+          </View> */}
+
+          <View style={{ flexDirection: 'row', gap: getOrientationValue(scaleSize(2), scaleVerticalSize(2)) }}>
+            <View style={{ flex: 1 }}>
+              <InputField
+                ref={dayRef}
+                maxLength={2}
+                inputTextFont={FontsVariant.FigtreeRegular}
+                inputTextSize={textSize.small_2xl}
+                variant={InputVariant.SECONDARY}
+                placeHolder={translate(lngKey.DD)}
+                keyboardType="numeric"
+                onChangeText={text => {
+                  s.setFieldValue('dob.day', text);
+                  if (text.length === 2) monthRef.current?.focus();
+                }}
+                onBlur={s.handleBlur('dob.day') as any}
+                error={s.errors?.dob?.day}
+                isEnableError={!!(s.errors?.dob?.day && s.touched?.dob?.day)}
+              />
+            </View>
+            <View style={{ flex: 1 }}>
+              <InputField
+                ref={monthRef}
+                maxLength={2}
+                inputTextFont={FontsVariant.FigtreeRegular}
+                inputTextSize={textSize.small_2xl}
+                variant={InputVariant.SECONDARY}
+                placeHolder={translate(lngKey.MM)}
+                keyboardType="numeric"
+                onChangeText={text => {
+                  s.setFieldValue('dob.month', text);
+                  if (text.length === 2) yearRef.current?.focus();
+                }}
+                onBlur={s.handleBlur('dob.month') as any}
+                error={s.errors?.dob?.month}
+                isEnableError={!!(s.errors?.dob?.month && s.touched?.dob?.month)}
+              />
+            </View>
+            <View style={{ flex: 1 }}>
+              <InputField
+                ref={yearRef}
+                maxLength={4}
+                inputTextFont={FontsVariant.FigtreeRegular}
+                inputTextSize={textSize.small_2xl}
+                variant={InputVariant.SECONDARY}
+                placeHolder={translate(lngKey.YYYY)}
+                keyboardType="numeric"
+                onChangeText={text => {
+                  s.setFieldValue('dob.year', text);
+                }}
+                onBlur={s.handleBlur('dob.year') as any}
+                error={s.errors?.dob?.year}
+                isEnableError={!!(s.errors?.dob?.year && s.touched?.dob?.year)}
+              />
+            </View>
           </View>
 
           {

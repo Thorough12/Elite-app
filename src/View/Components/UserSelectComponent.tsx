@@ -6,7 +6,7 @@ import { TouchableOpacity } from "react-native";
 import { CustomText } from "./CustomText";
 import { FontsVariant } from "../../Utils/fontsVariant";
 import { textSize } from "../../Utils/textSize";
-import { getOrientationValue } from "../../Controller/Styles/useResponsive";
+import { getOrientationValue, getResponsiveValue } from "../../Controller/Styles/useResponsive";
 import { useDimensions } from "../../Hooks/responsive";
 
 export const UserTypeButton = memo(
@@ -33,13 +33,13 @@ export const UserTypeButton = memo(
         <TouchableOpacity
           onPress={onPress}
           style={{
-            // height: hp(4.5),
-            flex : 1,
-            paddingHorizontal: getOrientationValue(wp(4),hp(4)),
+            height: getResponsiveValue(hp(6), wp(6), hp(6), wp(6)),
+            // flex : 1,
+            paddingHorizontal: wp(4),
             backgroundColor: isSelected
               ? Colors.default_001
               : Colors.secondary_001,
-            borderRadius: getOrientationValue(wp(3.5),hp(3.5)),
+            borderRadius: getOrientationValue(wp(6),hp(6)),
             alignItems: 'center',
             justifyContent: 'center',
             borderWidth: wp(0.5),

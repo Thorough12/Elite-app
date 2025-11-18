@@ -64,12 +64,14 @@ const CaregiverEmergencyScreen = () => {
 
   useEffect(() => {
     if (userDetails?.is_conn_to_agency) {
+      console.log('call the fetchEmergencyAppointments 1st...........................................');
       fetchEmergencyAppointments({ page: 1, limit: 5 });
     }
   }, []);
 
   //Handel the refresh
   const handelRefresh = () => {
+
     setIsRefreshing(true);
     fetchEmergencyAppointments({ page: 1, limit: 5 });
   };
@@ -82,18 +84,9 @@ const CaregiverEmergencyScreen = () => {
   }, [isFetchingEmergencyAppointments, isRefreshing]);
 
   return (
-    <Defaultbackground isFullWidthEnabled>
-      <StatusBar backgroundColor="white" barStyle="dark-content" />
-      <View style={styles.headerWrapper}>
-        <CommonHeader
-          title={translate(lngKey.Emergency)}
-          isBack
-          mainContainerStyle={{ top: 0 }}
-        />
-      </View>
-      <BlankSpace height={hp(2)} />
+    
 
-      <View style={{ flex: 1, width: '100%', alignItems: 'center' }}>
+      <View style={{ flex:1, width: '100%', alignItems: 'center' }}>
         {isFetchingEmergencyAppointments && (emergencyAppointmentSchedule?.length ?? 0) === 0 ? (
           <EmergencyScreenSkeleton />
         ) : (
@@ -132,22 +125,31 @@ const CaregiverEmergencyScreen = () => {
             contentContainerStyle={{
               flexGrow: 1,
               minWidth: '90%',
+
+              backgroundColor: 'red'
             }}
             isLoading={isFetchingEmergencyAppointments && emergencyAppointmentSchedule?.length === 0}
             isPaginating={isFetchingEmergencyAppointments && (paginationForEmergencyAppointment?.page ?? 1) > 1}
             isRefreshing={isRefreshing}
             onRefresh={handelRefresh}
             onEndReached={() => {
+              console.log('call the fetchEmergencyAppointments 2nd...........................................',isFetchingEmergencyAppointments && emergencyAppointmentSchedule?.length === 0,isFetchingEmergencyAppointments && (paginationForEmergencyAppointment?.page ?? 1) > 1,isRefreshing);
+              console.log('isFetchingEmergencyAppointments',isFetchingEmergencyAppointments)
+
+              // return;
+              
               if (isFetchingEmergencyAppointments) return;
+              console.log('call the fetchEmergencyAppointments 3st...........................................');
               if (currentPage > paginationForEmergencyAppointment?.total_pages) {
                 return;
               }
+              console.log('call the fetchEmergencyAppointments 4st...........................................');
               if (userDetails?.is_conn_to_agency) { fetchEmergencyAppointments({ page: currentPage + 1, limit: 5 }); }
             }}
           />
         )}
       </View>
-    </Defaultbackground>
+   
   );
 };
 

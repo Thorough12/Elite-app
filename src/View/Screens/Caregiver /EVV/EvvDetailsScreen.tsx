@@ -371,7 +371,7 @@ const EvvDetailsScreen = () => {
           <View style={styles.dateRangeWrapper}>
             <CustomText
               text={formatDateRange(currentStartDate, currentEndDate)}
-              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_2x, textSize.small_2x)}
+              fontSize={getResponsiveValue(textSize.small_2xl, textSize.small_4x, textSize.small_2x, textSize.small_2x)}
               fontFamily={FontsVariant.FigtreeMedium}
               color={Colors.secondary_006}
             />
@@ -505,7 +505,7 @@ const makeStyles = (
     },
     dateCard: {
       height: getResponsiveValue(hp(8), hp(8), hp(8), hp(10)),
-      width: getResponsiveValue(wp(100), wp(100), wp(90), wp(90)),
+      width: '100%',
       borderRadius: 15,
       borderWidth: 1,
       borderColor: Colors.secondary_040,
@@ -529,6 +529,7 @@ const makeStyles = (
       flex: 1.4,
       justifyContent: 'center',
       alignItems: 'center',
+      
     },
     dayRow: {
       height: hp(6.3),
