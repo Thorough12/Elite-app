@@ -1,24 +1,39 @@
-import React from 'react';
-import { FlatList, ActivityIndicator, View, RefreshControl, StyleSheet, Text } from 'react-native';
+import React, { JSX } from 'react';
+import {
+  FlatList,
+  ActivityIndicator,
+  View,
+  RefreshControl,
+  StyleSheet,
+  Text,
+  NativeSyntheticEvent,
+  NativeScrollEvent,
+  StyleProp,
+  ViewStyle,
+} from 'react-native';
 import { useColor } from '../../Model/Color/useColor';
 import { useTranslate } from '../../i18n/useTranslate';
 import { lngKey } from '../../i18n/lngKey';
 import { useResponsive } from '../../Controller/Styles/useResponsive';
 
+interface OnEndReachedInfo {
+  distanceFromEnd: number;
+}
+
 interface CustomFlatListProps<T> {
   data: T[];
-  renderItem: ({ item, index }: { item: any; index: number }) => JSX.Element;
+  renderItem: ({ item, index }: { item: T; index: number }) => JSX.Element;
   keyExtractor?: (item: T, index: number) => string;
   onRefresh?: () => void;
-  onEndReached?: () => void;
+  onEndReached?: (info?: OnEndReachedInfo) => void;
   isLoading?: boolean;
   isRefreshing?: boolean;
   isPaginating?: boolean;
-  contentContainerStyle?: any;
+  contentContainerStyle?: StyleProp<ViewStyle>;
   ListEmptyComponent?: JSX.Element;
-  showsVerticalScrollIndicator?: boolean
-  numColumns?: number
-  onScroll?: () => void
+  showsVerticalScrollIndicator?: boolean;
+  numColumns?: number;
+  onScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
   ListHeaderComponent?: React.ReactElement | null;
 }
 
@@ -44,6 +59,7 @@ export function CustomPaginatedFlatList<T>({
   const { wp, hp } = useResponsive();
   const styles = makeStyles(hp, wp);
   const isInitialLoading = isLoading && data?.length === 0;
+  const onEndReachedCalledDuringMomentum = React.useRef(false);
   // Fallback to old logic if isPaginating is not provided
   const showPaginating = typeof isPaginating === 'boolean'
     ? isPaginating
@@ -51,6 +67,24 @@ export function CustomPaginatedFlatList<T>({
 
   const showNoData =
     !isLoading && !isRefreshing && !showPaginating && data?.length === 0;
+
+  const handleEndReached = React.useCallback(
+    (info: OnEndReachedInfo = { distanceFromEnd: 0 }) => {
+      if (onEndReachedCalledDuringMomentum.current) {
+        return;
+      }
+
+      if (!isLoading && !showPaginating) {
+        onEndReachedCalledDuringMomentum.current = true;
+        onEndReached?.(info);
+      }
+    },
+    [isLoading, showPaginating, onEndReached],
+  );
+
+  React.useEffect(() => {
+    onEndReachedCalledDuringMomentum.current = false;
+  }, [data]);
 
   if (isInitialLoading) {
     return (
@@ -62,20 +96,24 @@ export function CustomPaginatedFlatList<T>({
 
   return (
     <FlatList
-      onScroll={onScroll}
       data={data}
       numColumns={numColumns}
       renderItem={renderItem}
       keyExtractor={keyExtractor ?? ((_, index) => index.toString())}
-      contentContainerStyle={contentContainerStyle}
+      contentContainerStyle={[contentContainerStyle]}
       showsVerticalScrollIndicator={showsVerticalScrollIndicator}
+      onScroll={onScroll}
+      scrollEventThrottle={16}
       refreshControl={
         onRefresh ? (
           <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />
         ) : undefined
       }
-      onEndReached={onEndReached}
-      onEndReachedThreshold={0.5}
+      onEndReached={handleEndReached}
+      onEndReachedThreshold={0.2}
+      onMomentumScrollBegin={() => {
+        onEndReachedCalledDuringMomentum.current = false;
+      }}
       ListHeaderComponent={ListHeaderComponent}
       ListFooterComponent={
         showPaginating ? (
