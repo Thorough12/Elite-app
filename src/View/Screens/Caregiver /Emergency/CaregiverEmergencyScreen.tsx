@@ -21,7 +21,7 @@ import {
   useEmergencyAppointments,
   useScheduleAcceptOrRejectAPI,
 } from '../../../../Utils/apiAppointmentsMethods';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
 import { Schedule, ScheduleDetails } from '../../../../Types/AppointmentSchedule';
 import { convertToScheduleDaysMap } from '../../../../Utils/utilsMethods';
@@ -46,9 +46,9 @@ const CaregiverEmergencyScreen = () => {
   );
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const {
-    schedules: emergencyAppointmentSchedule,
+    schedules: emergencyAppointmentSchedule = [],
     pagination: paginationForEmergencyAppointment,
-  } = emergencyAppointment;
+  } = emergencyAppointment ?? { schedules: [], pagination: undefined };
 
   //Fetching
   const {
@@ -64,92 +64,127 @@ const CaregiverEmergencyScreen = () => {
 
   useEffect(() => {
     if (userDetails?.is_conn_to_agency) {
-      console.log('call the fetchEmergencyAppointments 1st...........................................');
       fetchEmergencyAppointments({ page: 1, limit: 5 });
     }
-  }, []);
+  }, [fetchEmergencyAppointments, userDetails?.is_conn_to_agency]);
 
-  //Handel the refresh
-  const handelRefresh = () => {
-
+  //Handle the refresh
+  const handleRefresh = useCallback(() => {
     setIsRefreshing(true);
     fetchEmergencyAppointments({ page: 1, limit: 5 });
-  };
+  }, [fetchEmergencyAppointments]);
 
-  //Handel the refresh state change
+  //Handle the refresh state change
   useEffect(() => {
-    if (!isFetchingEmergencyAppointments && isRefreshing) {
+    if (!isFetchingEmergencyAppointments) {
       setIsRefreshing(false);
     }
-  }, [isFetchingEmergencyAppointments, isRefreshing]);
+  }, [isFetchingEmergencyAppointments]);
+
+  const handleEndReached = useCallback(() => {
+    if (
+      isFetchingEmergencyAppointments ||
+      isRefreshing ||
+      !paginationForEmergencyAppointment
+    ) {
+      return;
+    }
+
+    const totalPages = paginationForEmergencyAppointment?.total_pages ?? 1;
+    if (currentPage >= totalPages) {
+      return;
+    }
+
+    if (userDetails?.is_conn_to_agency) {
+      fetchEmergencyAppointments({ page: currentPage + 1, limit: 5 });
+    }
+  }, [
+    currentPage,
+    fetchEmergencyAppointments,
+    isFetchingEmergencyAppointments,
+    isRefreshing,
+    paginationForEmergencyAppointment,
+    userDetails?.is_conn_to_agency,
+  ]);
+
+  const renderEmergencyItem = useCallback(
+    ({ item }: { item: ScheduleDetails }) => (
+      <View>
+        <EmergencyCard
+          isLoading={isAcceptingOrRejecting}
+          item={item}
+          onPress={() => {
+            scheduleAcceptOrReject({
+              scheduleId: item.id,
+              body: {
+                start_date: item?.start_date,
+                end_date: item?.end_date,
+                schedule_days: convertToScheduleDaysMap(
+                  item?.schedule_days,
+                ),
+                schedule_status: 'Accept',
+                reason: '',
+              },
+            })
+              .then(res => {
+                colorLog.green(res);
+                // navigation.goBack();
+              })
+              .catch(err => {
+                colorLog.red(err);
+              });
+          }}
+        />
+        <BlankSpace height={hp(1.5)} />
+      </View>
+    ),
+    [hp, isAcceptingOrRejecting, scheduleAcceptOrReject],
+  );
+
+  const keyExtractor = useCallback(
+    (item: ScheduleDetails) => item.id.toString(),
+    [],
+  );
 
   return (
-    
 
-      <View style={{ flex:1, width: '100%', alignItems: 'center' }}>
+    <Defaultbackground isFullWidthEnabled>
+      <StatusBar backgroundColor="white" barStyle="dark-content" />
+      <View style={styles.headerWrapper}>
+        <CommonHeader
+          title={translate(lngKey.Emergency)}
+          isBack
+          mainContainerStyle={{ top: 0 }}
+        />
+      </View>
+      <BlankSpace height={hp(2)} />
+      <View style={{ flex: 1 , alignItems: 'center' , width : '100%'}}>
         {isFetchingEmergencyAppointments && (emergencyAppointmentSchedule?.length ?? 0) === 0 ? (
           <EmergencyScreenSkeleton />
         ) : (
           <CustomPaginatedFlatList
             data={emergencyAppointmentSchedule}
-            renderItem={({ item }: { item: ScheduleDetails }) => (
-              <View>
-                <EmergencyCard
-                  isLoading={isAcceptingOrRejecting}
-                  item={item}
-                  onPress={() => {
-                    scheduleAcceptOrReject({
-                      scheduleId: item.id,
-                      body: {
-                        start_date: item?.start_date,
-                        end_date: item?.end_date,
-                        schedule_days: convertToScheduleDaysMap(
-                          item?.schedule_days,
-                        ),
-                        schedule_status: 'Accept',
-                        reason: '',
-                      },
-                    })
-                      .then(res => {
-                        colorLog.green(res);
-                        // navigation.goBack();
-                      })
-                      .catch(err => {
-                        colorLog.red(err);
-                      });
-                  }}
-                />
-                <BlankSpace height={hp(1.5)} />
-              </View>
-            )}
+            renderItem={renderEmergencyItem}
+            keyExtractor={keyExtractor}
             contentContainerStyle={{
               flexGrow: 1,
-              minWidth: '90%',
-
-              backgroundColor: 'red'
+              width: '100%',
             }}
-            isLoading={isFetchingEmergencyAppointments && emergencyAppointmentSchedule?.length === 0}
-            isPaginating={isFetchingEmergencyAppointments && (paginationForEmergencyAppointment?.page ?? 1) > 1}
+            isLoading={
+              isFetchingEmergencyAppointments &&
+              emergencyAppointmentSchedule.length === 0
+            }
+            isPaginating={
+              isFetchingEmergencyAppointments &&
+              (paginationForEmergencyAppointment?.page ?? 1) > 1
+            }
             isRefreshing={isRefreshing}
-            onRefresh={handelRefresh}
-            onEndReached={() => {
-              console.log('call the fetchEmergencyAppointments 2nd...........................................',isFetchingEmergencyAppointments && emergencyAppointmentSchedule?.length === 0,isFetchingEmergencyAppointments && (paginationForEmergencyAppointment?.page ?? 1) > 1,isRefreshing);
-              console.log('isFetchingEmergencyAppointments',isFetchingEmergencyAppointments)
-
-              // return;
-              
-              if (isFetchingEmergencyAppointments) return;
-              console.log('call the fetchEmergencyAppointments 3st...........................................');
-              if (currentPage > paginationForEmergencyAppointment?.total_pages) {
-                return;
-              }
-              console.log('call the fetchEmergencyAppointments 4st...........................................');
-              if (userDetails?.is_conn_to_agency) { fetchEmergencyAppointments({ page: currentPage + 1, limit: 5 }); }
-            }}
+            onRefresh={handleRefresh}
+            onEndReached={handleEndReached}
           />
         )}
       </View>
-   
+    </Defaultbackground>
   );
 };
 
