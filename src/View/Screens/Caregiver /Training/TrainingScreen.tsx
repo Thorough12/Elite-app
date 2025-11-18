@@ -53,6 +53,7 @@ import SkeletonPlaceholder from 'react-native-skeleton-placeholder';
 import TrainingScreenSkeleton from '../../../../Model/Skeleton/TrainingScreenSkeleton';
 import { useTranslate } from '../../../../i18n/useTranslate';
 import { lngKey } from '../../../../i18n/lngKey';
+import { useSafeArea } from '../../../../Adapter/SafeAreaView/useSafeArea';
 
 const TrainingScreen = () => {
   const { hp, wp } = useResponsive();
@@ -61,6 +62,8 @@ const TrainingScreen = () => {
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
   const { translate } = useTranslate();
+  const { hasNotch, top } = useSafeArea();
+  console.log("----", top)
 
   const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
   const [searchText, setSearchText] = useState('');
@@ -174,7 +177,7 @@ const TrainingScreen = () => {
   // Updated interpolation with smoother ranges to prevent blinking
   const topicHeight = scrollY.interpolate({
     inputRange: [0, 30, 80, 120],
-    outputRange: [getOrientationValue(hp(11),wp(11)), getOrientationValue(hp(9),wp(9)),getOrientationValue(hp(3),wp(3)), 2], // Never goes to 0 to prevent layout jumps
+    outputRange: [getOrientationValue(hp(11), wp(11)), getOrientationValue(hp(9), wp(9)), getOrientationValue(hp(3), wp(3)), 2], // Never goes to 0 to prevent layout jumps
     extrapolate: 'clamp',
   });
 
@@ -190,9 +193,11 @@ const TrainingScreen = () => {
         backgroundColor={Colors.secondary_050}
         barStyle="dark-content"
       />
-      <BlankSpace height={Platform.OS === 'ios' ? hp(10) : hp(2)} />
+      {hasNotch() &&
+        <BlankSpace height={top} />
+      }
       {/* Main Content Wrapper */}
-      <View style={{ flex: 1 , paddingTop:getResponsiveValue(hp(5),wp(5),hp(5),wp(5)) }}>
+      <View style={{ flex: 1, paddingTop: getResponsiveValue(hp(5), wp(5), hp(5), wp(5)) }}>
         <View style={{ paddingHorizontal: wp(4) }}>
           <CustomText
             text={translate(lngKey.MedicalTrainingModules)}
@@ -342,7 +347,7 @@ const TrainingScreen = () => {
             </Animated.View>
             <BlankSpace height={hp(2)} />
             <Animated.ScrollView
-              contentContainerStyle={{paddingBottom : getOrientationValue(hp(12),wp(12))}}
+              contentContainerStyle={{ paddingBottom: getOrientationValue(hp(12), wp(12)) }}
               showsVerticalScrollIndicator={false}
               scrollEventThrottle={8} // Reduced for smoother animation
               bounces={false} // Prevents overscroll interference
@@ -371,7 +376,7 @@ const TrainingScreen = () => {
                       <CustomText
                         text={`${translate(lngKey.SearchResultsfor)} "${searchText || selectTopic
                           }"`}
-                        fontSize={getResponsiveValue(textSize.medium_2x,textSize.medium_1x,textSize.small_5xl,textSize.small_3x)}
+                        fontSize={getResponsiveValue(textSize.medium_2x, textSize.medium_1x, textSize.small_5xl, textSize.small_3x)}
                         fontFamily={FontsVariant.FigtreeMedium}
                         color={Colors.secondary_014}
                       />
@@ -389,7 +394,7 @@ const TrainingScreen = () => {
                           <BlankSpace height={hp(2)} />
                           <CustomText
                             text={translate(lngKey.Searching)}
-                            fontSize={getResponsiveValue(textSize.small_4x,textSize.small_3x,textSize.small_2xl,textSize.small_2x)}
+                            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_3x, textSize.small_2xl, textSize.small_2x)}
                             fontFamily={FontsVariant.FigtreeMedium}
                             color={Colors.secondary_004}
                           />
@@ -417,7 +422,7 @@ const TrainingScreen = () => {
                           <CustomText
                             text={`${translate(lngKey.Nocoursesfoundfor)} "${searchText || selectTopic
                               }"`}
-                            fontSize={getResponsiveValue(textSize.small_4x,textSize.small_3x,textSize.small_2xl,textSize.small_2x)}
+                            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_3x, textSize.small_2xl, textSize.small_2x)}
                             fontFamily={FontsVariant.FigtreeMedium}
                             color={Colors.secondary_004}
                           />
@@ -441,7 +446,7 @@ const TrainingScreen = () => {
                         containerStyle={{ paddingLeft: wp(4) }}
                         data={ongoingCourses?.courses}
                         renderItem={({ item }: { item: OngoingCourseDetails }) => (
-                          <TrainingCard itemWidth={getResponsiveValue(wp(78),hp(78),wp(72),hp(72))} item={item} />
+                          <TrainingCard itemWidth={getResponsiveValue(wp(78), hp(78), wp(72), hp(72))} item={item} />
                         )}
                         itemWidth={wp(78)}
                       />
@@ -461,7 +466,7 @@ const TrainingScreen = () => {
                         renderItem={({ item }: { item: Course }) => (
                           <TrainingCard
                             hideProgressBar
-                            itemWidth={getResponsiveValue(wp(78),hp(78),wp(72),hp(72))}
+                            itemWidth={getResponsiveValue(wp(78), hp(78), wp(72), hp(72))}
                             item={item}
                           />
                         )}
@@ -479,7 +484,7 @@ const TrainingScreen = () => {
                     }
                     renderComponent={
                       <FlatList
-                        contentContainerStyle={{ paddingHorizontal: wp(4) , gap : getResponsiveValue(wp(4),hp(4),wp(4),hp(4)) }}
+                        contentContainerStyle={{ paddingHorizontal: wp(4), gap: getResponsiveValue(wp(4), hp(4), wp(4), hp(4)) }}
                         data={
                           allCourses.length > 3
                             ? allCourses.slice(0, 3)
@@ -494,7 +499,7 @@ const TrainingScreen = () => {
                                 { courseId: item.course_id },
                               )
                             }
-                            // containerStyle={{ marginBottom: wp(4) }}
+                          // containerStyle={{ marginBottom: wp(4) }}
                           />
                         )}
                         ListFooterComponent={() => <BlankSpace height={20} />}

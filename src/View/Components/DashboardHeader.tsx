@@ -20,6 +20,7 @@ import { UserType } from '../../Types/AuthTypes';
 import { useAppSelector } from '../../Adapter/Redux/Store/useAppSelector';
 import { useTranslate } from '../../i18n/useTranslate';
 import { lngKey } from '../../i18n/lngKey';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type CommonHeaderPropType = {
   userName: string;
@@ -42,6 +43,7 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
   hideChatIcon = false,
 }) => {
   const { hp, wp } = useResponsive();
+  const { top } = useSafeAreaInsets();
   const Colors = useColor();
   const [searchText, setSearchText] = useState('');
   const navigation = useNavigation();
@@ -57,7 +59,7 @@ const DashboardHeader: React.FC<CommonHeaderPropType> = ({
 
   return (
     <View style={{
-      paddingTop: hp(4),
+      paddingTop: hp(2),
       width: wp(90)
     }}>
       {/* Top Section */}

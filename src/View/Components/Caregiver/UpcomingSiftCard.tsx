@@ -157,7 +157,7 @@ const UpcomingSiftCard = ({
 
       <View style={styles.buttonRow}>
         <Button
-          titleSize={getResponsiveValue(SizeType.small_4x, SizeType.medium_1x, SizeType.small_4x, SizeType.medium_3x)}
+          titleSize={getResponsiveValue(SizeType.small_4x, SizeType.medium_1x, SizeType.medium_3x, SizeType.medium_3x)}
           height={getResponsiveValue(hp(4.8), hp(10), hp(4.8), hp(8))}
           width={'95%'}
           title={translate(lngKey.Cancel)}

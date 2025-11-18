@@ -272,7 +272,7 @@ export const HomeScreen = () => {
 
               {openAppointmentSchedule?.length > 0 && (
                 <>
-                  <BlankSpace height={hp(3)} />
+                  <BlankSpace height={getResponsiveValue(hp(1), wp(1), hp(1), wp(1))} />
                   <CategoryHeader
                     hideViewAllBtn={openAppointmentSchedule?.length <= 4}
                     headText={translate(lngKey.OpenShift)}
@@ -307,7 +307,7 @@ export const HomeScreen = () => {
 
               {pendingAppointmentSchedule?.length > 0 && (
                 <>
-                  <BlankSpace height={hp(3)} />
+                  <BlankSpace height={getResponsiveValue(hp(3), wp(3), hp(3), wp(3))} />
                   <CategoryHeader
                     hideViewAllBtn={pendingAppointmentSchedule?.length <= 4}
                     headText={translate(lngKey.NewAssignedShift)}
@@ -341,7 +341,7 @@ export const HomeScreen = () => {
 
               {ongoingAppointmentSchedule?.length > 0 && (
                 <>
-                  <BlankSpace height={hp(3)} />
+                  <BlankSpace height={getResponsiveValue(hp(3), wp(3), hp(3), wp(3))} />
                   <CategoryHeader
                     hideViewAllBtn={ongoingAppointmentSchedule?.length <= 4}
                     headText={translate(lngKey.CurrentShift)}
@@ -371,7 +371,7 @@ export const HomeScreen = () => {
 
               {upComingAppointmentSchedule?.length > 0 && (
                 <>
-                  <BlankSpace height={hp(3)} />
+                  <BlankSpace height={getResponsiveValue(hp(3), wp(3), hp(3), wp(3))} />
                   <CategoryHeader
                     hideViewAllBtn={upComingAppointmentSchedule?.length <= 4}
                     headText={translate(lngKey.UpcomingShifts)}

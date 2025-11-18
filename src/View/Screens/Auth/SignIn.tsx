@@ -963,7 +963,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
       <Background isFullWidthEnabled>
         <StatusBar
           backgroundColor={Colors.secondary_001}
-          barStyle="dark-content"
+          barStyle="light-content"
         />
         <KeyboardAvoidingView
           style={{ flex: 1 }}

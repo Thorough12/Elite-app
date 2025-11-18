@@ -159,7 +159,7 @@ const TabNavigation = () => {
     <>
       <StatusBar
         backgroundColor={Colors.secondary_001}
-        barStyle="dark-content"
+        barStyle="light-content"
 
       />
 

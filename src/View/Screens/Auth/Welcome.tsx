@@ -32,7 +32,11 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const { translate } = useTranslate();
-  const { isPortrait } = useDimensions();
+  const { isPortrait , scaleSize , scaleVerticalSize} = useDimensions();
+
+  console.log('====================================');
+  console.log(wp(1),hp(2));
+  console.log('====================================');
 
   const splashText = lngKey.WelcometoElite;
   const splashSubText = lngKey.YourTrustedHomeCare;
@@ -52,12 +56,12 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
           width: '100%'
         }}>
         <ScrollView
-          contentContainerStyle={{
-            height: isPortrait ? Dimensions.get('screen').height : undefined
-          }}
+          // contentContainerStyle={{
+          //   height: isPortrait ? Dimensions.get('screen').height : undefined
+          // }}
           showsVerticalScrollIndicator={false}
         >
-          <BlankSpace height={getResponsiveValue(wp(5), wp(0), wp(5), wp(5))} />
+          <BlankSpace height={10} />
           <CustomImage
             source={images.splashLogo}
             height={getResponsiveValue(wp(20), wp(15), wp(20), wp(15))}
@@ -65,27 +69,37 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
             resizeMode="contain"
             style={{ marginLeft: wp(8) }}
           />
-          <BlankSpace height={getResponsiveValue(wp(5), wp(0), wp(1), wp(0))} />
-          <CustomImage
-            source={images.logo}
-            height={getResponsiveValue(wp(55), wp(30), wp(55), wp(30))}
-            width={getResponsiveValue(wp(55), wp(30), wp(55), wp(30))}
-            resizeMode="contain"
-            style={{
+          <BlankSpace height={10} />
 
-              top: getResponsiveValue(hp(10), hp(0), hp(10), hp(0)),
-              left: getResponsiveValue(wp(24.5), wp(37.5), wp(24.5), wp(37.5)),
-            }}
-          />
-          <BlankSpace height={getResponsiveValue(wp(6), wp(0), wp(6), wp(0))} />
+          <View style={{
+            flexDirection: 'column',
+            justifyContent: 'center',
+            alignItems: 'center',
+          }}>
+            <View style={{
+              flexDirection: 'row',
+              justifyContent: 'center',
+              alignItems: 'center',
+              marginTop : hp(10),
+            }}>
+              <CustomImage
+                source={images.logo}
+                width={scaleSize(160)}
+                height={scaleVerticalSize(212)}
+                resizeMode="contain"
+              />
+            </View>
+          </View>
+        <BlankSpace height={hp(20)} />
+        <View style={{ flexDirection : 'column' ,gap : 40 }}>
           <View
             style={{
-              top: getResponsiveValue(
-                hp(30),
-                hp(0),
-                hp(10),
-                hp(0)
-              ),
+              // top: getResponsiveValue(
+              //   hp(30),
+              //   hp(0),
+              //   hp(10),
+              //   hp(0)
+              // ),
               paddingHorizontal: wp(5)
             }}>
 
@@ -116,14 +130,10 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
               }}
             />
           </View>
-
-          <BlankSpace height={getResponsiveValue(wp(0), wp(0), wp(0), wp(2))} />
-
           <View
             style={{
               flexDirection: 'row',
               marginBottom: getResponsiveValue(0, wp(2), 0, hp(0)),
-              top: getResponsiveValue(hp(37), hp(5), hp(18), hp(0)),
               justifyContent: 'space-between',
               alignSelf: 'center',
             }}>
@@ -145,8 +155,7 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
               variant={ButtonVariant.Transparent}
             />
           </View>
-
-          <BlankSpace height={wp(2)} />
+        </View>
 
         </ScrollView>
       </ImageBackground>
