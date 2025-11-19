@@ -474,7 +474,7 @@ const ProfileDetails = () => {
       </ScrollView>
 
       <RBSheetWraper
-        height={hp(30)}
+        height={getResponsiveValue(hp(32),wp(36),hp(36),wp(36))}
         visible={showProfileDelete}
         onClose={() => setShowProfileDelete(false)}>
         <View>

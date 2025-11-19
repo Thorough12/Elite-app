@@ -2,7 +2,7 @@ import React from 'react';
 import {View, Text, Image, TouchableOpacity, StyleSheet} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import {CustomImage} from '../CustomImage';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
+import {getDeviceValue, useResponsive} from '../../../Controller/Styles/useResponsive';
 import {ColorObject} from '../../../Model/Color/ColorName';
 import {useColor} from '../../../Model/Color/useColor';
 import {BlankSpace} from '../BlankSpace';
@@ -53,34 +53,33 @@ const EmergencyCard = ({
           color={Colors.secondary_001}
         />
       </LinearGradient>
+        <BlankSpace height={hp(1)} />
+        <View style={styles.profileSection}>
 
-      <View
-        style={{
-          width: 83,
-          height: 83,
-          backgroundColor: Colors.secondary_037,
-          borderRadius: 41,
-          position: 'absolute',
-          top: getResponsiveValue(hp(65), hp(65), hp(9), hp(8)),
-          alignSelf: 'center',
-          justifyContent: 'center',
-          alignItems: 'center',
-        }}>
-        <CustomImage
-          source={images.shadowAlert}
-          height={getResponsiveValue(wp(25), wp(25), hp(15), hp(15))}
-          width={getResponsiveValue(wp(25), wp(25), wp(25), wp(25))}
-          resizeMode="contain"
-        />
-      </View>
-
-      <BlankSpace height={hp(6)} />
-      <View style={styles.profileSection}>
-        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        <View>
+          <View
+            style={{
+              width: 83,
+              height: 83,
+              backgroundColor: Colors.secondary_037,
+              borderRadius: 41,
+              justifyContent: 'center',
+              alignItems: 'center',
+            }}>
+            <CustomImage
+              source={images.shadowAlert}
+              height={getResponsiveValue(hp(25), wp(25), hp(20), hp(15))}
+              width={getResponsiveValue(wp(25), wp(25), wp(20), wp(25))}
+              resizeMode="contain"
+            />
+          </View>
+        </View>
+        <BlankSpace  height={hp(1)}/>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <CustomImage
             source={
               item?.client_photo != ''
-                ? {uri: item?.client_photo}
+                ? { uri: item?.client_photo }
                 : images.emptyProfile
             }
             height={getResponsiveValue(wp(13), wp(13), wp(8), hp(8))}
@@ -100,7 +99,7 @@ const EmergencyCard = ({
             color={Colors.secondary_003}
           />
         </View>
-        <BlankSpace height={hp(1)} />
+        <BlankSpace  height={hp(1)}/>
         <View style={styles.locationRow}>
           <CustomImage
             source={require('../../../Assets/Images/map-pin-fill.png')}
@@ -115,39 +114,39 @@ const EmergencyCard = ({
             fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.extraSmall_4x)}
             fontFamily={FontsVariant.FigtreeRegular}
             color={Colors.secondary_004}
-            style={{width: '60%'}}
+            style={{ width: '60%' }}
           />
         </View>
-      </View>
-      <BlankSpace height={hp(1)} />
-      <View style={styles.buttonRow}>
-        <View style={{flex: 1, alignItems: 'flex-start'}}>
-          <Button
-            isButtonDisabled={isLoading}
-            isButtonLoading={isLoading}
-            titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.medium_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
-            height={getResponsiveValue(hp(4.8), hp(10), hp(4.8), hp(8))}
-            width={'95%'}
-            title={translate(lngKey.Accept)}
-            variant={ButtonVariant.defaultBackground}
-            onPress={() => onPress && onPress()}
-          />
         </View>
-        <View style={{flex: 1, alignItems: 'flex-end'}}>
-          <Button
-            titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.medium_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
-             height={getResponsiveValue(hp(4.8), hp(10), hp(4.8), hp(8))}
-            width={'95%'}
-            title={translate(lngKey.ViewDetails)}
-            variant={ButtonVariant.blueTransparent}
-            onPress={() => {
-              dispatch(setAppointmentDetails({schedule: item, care_plan: []}));
-              navigation.navigate(Screens.EmergencyDetailsScreen);
-            }}
-            isButtonDisabled={isLoading}
-          />
+        <BlankSpace height={hp(1)} />
+        <View style={styles.buttonRow}>
+          <View style={{ flex: 1, alignItems: 'flex-start' }}>
+            <Button
+              isButtonDisabled={isLoading}
+              isButtonLoading={isLoading}
+              titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.medium_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
+              height={getResponsiveValue(hp(4.8), hp(10), hp(4.8), hp(8))}
+              width={'95%'}
+              title={translate(lngKey.Accept)}
+              variant={ButtonVariant.defaultBackground}
+              onPress={() => onPress && onPress()}
+            />
+          </View>
+          <View style={{ flex: 1, alignItems: 'flex-end' }}>
+            <Button
+              titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.medium_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
+              height={getResponsiveValue(hp(4.8), hp(10), hp(4.8), hp(8))}
+              width={'95%'}
+              title={translate(lngKey.ViewDetails)}
+              variant={ButtonVariant.blueTransparent}
+              onPress={() => {
+                dispatch(setAppointmentDetails({ schedule: item, care_plan: [] }));
+                navigation.navigate(Screens.EmergencyDetailsScreen);
+              }}
+              isButtonDisabled={isLoading}
+            />
+          </View>
         </View>
-      </View>
     </LinearGradient>
   );
 };
@@ -212,12 +211,9 @@ const makeStyles = (
       shadowRadius: 4,
     },
     profileSection: {
-      //   marginTop: 40,
-      // backgroundColor:'red',
       alignItems: 'center',
-      marginTop:getResponsiveValue(hp(10), hp(10), hp(2), hp(5)),
       justifyContent: 'center',
-      //   paddingHorizontal: 10,
+      marginTop : getDeviceValue(0,20),
     },
     locationRow: {
       flexDirection: 'row',
