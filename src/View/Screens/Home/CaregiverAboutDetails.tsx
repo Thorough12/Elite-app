@@ -1,3 +1,4 @@
+/* eslint-disable react-native/no-inline-styles */
 import { BlurView } from '@react-native-community/blur';
 import React, { useEffect } from 'react';
 import {
@@ -150,16 +151,18 @@ const CaregiverAboutDetails = () => {
             <View
               style={{
                 backgroundColor: 'rgba(255, 255, 255, 1)',
+                // backgroundColor:'red',
                 width: '100%',
+                bottom:hp(2),
                 borderRadius: getResponsiveValue(wp(4), wp(4), wp(4), wp(3)),
                 shadowColor: '#000',
-                shadowOffset: {
-                  width: 0,
-                  height: 2,
-                },
-                shadowOpacity: 0.25,
-                shadowRadius: 3.84,
-                elevation: 5,
+                // shadowOffset: {
+                //   width: 0,
+                //   height: 2,
+                // },
+                // shadowOpacity: 0.25,
+                // shadowRadius: 3.84,
+                // elevation: 5,
               }}>
               <View
                 style={{
@@ -183,13 +186,13 @@ const CaregiverAboutDetails = () => {
                     <CustomText
                       text={`${profile?.total_experience} years`}
                       fontFamily={FontsVariant.FigtreeSemiBold}
-                      fontSize={textSize.small_2xl}
+                      fontSize={getResponsiveValue(textSize.small_5x, textSize.small_2xl, textSize.small_2xl, textSize.small_2xl)}
                       color={Colors.secondary_006}
                     />
                     <CustomText
                       text={translate(lngKey.Experience)}
                       fontFamily={FontsVariant.FigtreeRegular}
-                      fontSize={getResponsiveValue(textSize.small_2x, textSize.extraSmall_4x, textSize.small_2x, textSize.extraSmall_4x)}
+                      fontSize={getResponsiveValue(textSize.small_2xl, textSize.extraSmall_4x, textSize.small_2x, textSize.extraSmall_4x)}
                       color={Colors.secondary_004}
                     />
                   </View>
@@ -211,13 +214,13 @@ const CaregiverAboutDetails = () => {
                     <CustomText
                       text={`${profile?.total_services}`}
                       fontFamily={FontsVariant.FigtreeSemiBold}
-                      fontSize={textSize.small_2xl}
+                      fontSize={getResponsiveValue(textSize.small_5x, textSize.small_2xl, textSize.small_2xl, textSize.small_2xl)}
                       color={Colors.secondary_006}
                     />
                     <CustomText
                       text={translate(lngKey.Patients)}
                       fontFamily={FontsVariant.FigtreeRegular}
-                      fontSize={getResponsiveValue(textSize.small_2x, textSize.extraSmall_4x, textSize.small_2x, textSize.extraSmall_4x)}
+                      fontSize={getResponsiveValue(textSize.small_2xl, textSize.extraSmall_4x, textSize.small_2x, textSize.extraSmall_4x)}
                       color={Colors.secondary_004}
                     />
                   </View>
@@ -232,21 +235,22 @@ const CaregiverAboutDetails = () => {
                   <CustomImage
                     source={images.thumbsup}
                     resizeMode="contain"
-                    height={wp(6)}
-                    width={wp(6)}
+                    height={getResponsiveValue(wp(8),wp(6),wp(6),wp(5))}
+                    width={getResponsiveValue(wp(8),wp(6),wp(6),wp(5))}
+                   
                   />
                   <BlankSpace width={wp(1.5)} />
                   <View>
                     <CustomText
                       text={`${profile?.rating}`}
                       fontFamily={FontsVariant.FigtreeSemiBold}
-                      fontSize={textSize.small_2xl}
+                      fontSize={getResponsiveValue(textSize.small_5x, textSize.small_2xl, textSize.small_2xl, textSize.small_2xl)}
                       color={Colors.secondary_006}
                     />
                     <CustomText
                       text={translate(lngKey.Reviews)}
                       fontFamily={FontsVariant.FigtreeRegular}
-                      fontSize={getResponsiveValue(textSize.small_2x, textSize.extraSmall_4x, textSize.small_2x, textSize.extraSmall_4x)}
+                      fontSize={getResponsiveValue(textSize.small_2xl, textSize.extraSmall_4x, textSize.small_2x, textSize.extraSmall_4x)}
                       color={Colors.secondary_004}
                     />
                   </View>
@@ -382,6 +386,7 @@ const CaregiverAboutDetails = () => {
           borderTopRightRadius: getResponsiveValue(wp(6), wp(3), wp(6), wp(4)),
           // marginTop: getResponsiveValue(hp(3), wp(3), hp(3), wp(3)),
           overflow: 'hidden',
+          bottom:hp(2)
         }}>
         <View style={{ padding: 20 }}>
           <CustomText
@@ -497,15 +502,20 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       borderTopLeftRadius: 30,
       overflow: 'hidden',
       flex: 1,
+      height:hp(20),
       width: '100%',
       backgroundColor: 'transparent',
       position: 'absolute',
       bottom: 0,
     },
     blurContainer: {
-      width: '100%',
-      height: getOrientationValue(hp(18), wp(18)),
-      backgroundColor: 'rgba(32, 31, 33, 0.01)',
+      width: '90%',
+      // height: getOrientationValue(hp(18), wp(18)),
+      height:getResponsiveValue(hp(9.5),undefined,hp(10),undefined),
+      borderRadius:getResponsiveValue(wp(4),wp(4),wp(4),wp(3)),
+      // backgroundColor:'green',
+      marginHorizontal:getResponsiveValue(wp(5),wp(5),wp(5),wp(5)),
+      // backgroundColor: 'rgba(32, 31, 33, 0.01)',
       marginTop : 52
     },
     infoBox: {

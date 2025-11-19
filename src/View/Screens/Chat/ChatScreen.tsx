@@ -622,7 +622,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                       paddingHorizontal: 16,
                     }}
                   >
-                    <Text style={{ color: '#333', fontWeight: '500' }}>{translate(lngKey.SelectImage)}</Text>
+                    <Text style={{ color: '#333', fontWeight: '500',fontSize:getResponsiveValue(textSize.small_3x,textSize.small_3x,textSize.medium_1x,textSize.small_1x) }}>{translate(lngKey.SelectImage)}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     onPress={handleSelectFile}
@@ -638,7 +638,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                       paddingHorizontal: 16,
                     }}
                   >
-                    <Text style={{ color: '#333', fontWeight: '500' }}>{translate(lngKey.SelectFile)}</Text>
+                    <Text style={{ color: '#333', fontWeight: '500',fontSize:getResponsiveValue(textSize.small_3x,textSize.small_3x,textSize.medium_1x,textSize.small_1x) }}>{translate(lngKey.SelectFile)}</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -666,6 +666,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                 color: Colors.secondary_006,
                 // paddingVertical: wp(1),
                 paddingHorizontal: 0,
+                top:hp(0.5),
                 textAlignVertical: 'center', // For Android
                 // minHeight: wp(8), // Minimum height for text input
                 // maxHeight: wp(20), // Maximum height before scrolling

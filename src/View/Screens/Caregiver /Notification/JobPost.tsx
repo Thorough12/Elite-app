@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {View} from 'react-native';
+import {Text, View} from 'react-native';
 import {useResponsive} from '../../../../Controller/Styles/useResponsive';
 import {useColor} from '../../../../Model/Color/useColor';
 import {useSize} from '../../../../Utils/useSize';
@@ -75,6 +75,7 @@ const JobPost = () => {
           isPaginating={isFetchingComplainsList && (pagination?.page ?? 1) > 1}
           isLoading={isFetchingComplainsList && jobPostList.length === 0}
           contentContainerStyle={{paddingBottom: hp(45), alignItems: 'center'}}
+          // ListEmptyComponent={<Text>Nodata</Text>}
         />
       )}
     </View>

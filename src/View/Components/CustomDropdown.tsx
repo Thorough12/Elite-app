@@ -190,9 +190,9 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
           }
           renderRightIcon={() => (
             <CustomImage
-              source={getResponsiveValue(textSize.small_4x, textSize.small_3x, textSize.small_3xl, textSize.small_1x)}
-              height={getResponsiveValue(wp(5), wp(5), wp(5), wp(2))}
-              width={getResponsiveValue(wp(5), wp(5), wp(5), wp(2))}
+              source={isDropdownOpen ? images.uparrow : images.downarrow}
+              height={getResponsiveValue(wp(3.5), wp(5), wp(3), wp(2))}
+              width={getResponsiveValue(wp(3.5), wp(5), wp(3), wp(2))}
               resizeMode="contain"
               style={{
                 marginRight: wp(0.1),

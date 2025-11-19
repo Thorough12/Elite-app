@@ -14,7 +14,8 @@ import {
 import { useColor } from '../../Model/Color/useColor';
 import { useTranslate } from '../../i18n/useTranslate';
 import { lngKey } from '../../i18n/lngKey';
-import { useResponsive } from '../../Controller/Styles/useResponsive';
+import { getResponsiveValue, useResponsive } from '../../Controller/Styles/useResponsive';
+import { textSize } from '../../Utils/textSize';
 
 interface OnEndReachedInfo {
   distanceFromEnd: number;
@@ -160,7 +161,7 @@ const makeStyles = (
     paddingVertical: 40,
   },
   emptyText: {
-    fontSize: 16,
+    fontSize: getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.large_1x, textSize.small_1x),
     color: '#888',
     textAlign: 'center',
   },

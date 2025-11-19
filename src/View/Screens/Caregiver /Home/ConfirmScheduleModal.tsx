@@ -33,7 +33,9 @@ const ConfirmScheduleModal: React.FC<ConfirmScheduleModalProps> = ({
   const Colors = useColor();
 
   return (
-    <RBSheetWrapper height={getResponsiveValue(hp(30), wp(30), hp(50), wp(50))} visible={visible} onClose={onClose}>
+    <RBSheetWrapper
+     height={getResponsiveValue(hp(42),wp(42),hp(42),wp(36))}
+      visible={visible} onClose={onClose}>
       <ScrollView style={{flex: 1 , paddingBottom : hp(8),top: getResponsiveValue(hp(2), hp(2), hp(0), hp(0))}}>
         <TouchableOpacity
           onPress={onClose}

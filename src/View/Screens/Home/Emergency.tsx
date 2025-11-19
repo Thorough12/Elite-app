@@ -336,7 +336,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               <View style={{ top: hp(3) }}>
                 <Button
                   titleSize={getResponsiveValue(getSize(SizeType.small_5x), getSize(SizeType.large_2x), getSize(SizeType.small_3xl), getSize(SizeType.medium_3x))}
-                  height={getResponsiveValue(hp(6.9), wp(6.9), wp(7.8), wp(7))}
+                  height={getResponsiveValue(hp(6.9), wp(6.9), wp(10), wp(7))}
                   width={getResponsiveValue(wp(80), wp(85), wp(85), wp(65))}
                   isButtonDisabled={false}
                   title={translate(lngKey.EmergencyBook)}

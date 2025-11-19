@@ -263,6 +263,7 @@ const EditProfile = () => {
           }}
           isEnableError={!!(errors.gender && touched.gender)}
           error={errors.gender}
+
         />
         <BlankSpace height={hp(2)} />
         <CustomText

@@ -48,11 +48,13 @@ const RejectScheduleModal: React.FC<RejectScheduleModalProps> = ({
   }, []);
 
   return (
-    <RBSheetWrapper height={getResponsiveValue(hp(30), wp(30), hp(50), wp(50))}
+    <RBSheetWrapper 
+     height={getResponsiveValue(hp(42),wp(42),hp(42),wp(36))}
       // height={hp(40)}
       visible={visible}
       onClose={onClose}>
-      <ScrollView style={{ flex: 1, paddingBottom: hp(8), top: getResponsiveValue(hp(2), hp(2), hp(0), hp(0)) }}>
+        <View>
+      {/* <View style={{ flex: 1, paddingBottom: hp(8), top: getResponsiveValue(hp(0), hp(0), hp(0), hp(0)) }}> */}
         <TouchableOpacity
           onPress={onClose}
           style={{
@@ -66,6 +68,7 @@ const RejectScheduleModal: React.FC<RejectScheduleModalProps> = ({
             alignItems: 'center',
             justifyContent: 'center',
             borderRadius: wp(50),
+            
           }}>
           <CustomImage
             source={images.cross}
@@ -128,9 +131,10 @@ const RejectScheduleModal: React.FC<RejectScheduleModalProps> = ({
             borderColor: '#ccc',
             borderRadius: 8,
             padding: 10,
-            minHeight: 60,
+            
+            minHeight: getResponsiveValue(wp(15),wp(60),wp(10),wp(60)),
             marginHorizontal: wp(5),
-            fontSize: getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.medium_1x),
+            fontSize: getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.medium_1x, textSize.medium_1x),
             backgroundColor: '#fff',
             textAlignVertical: 'top',
           }}
@@ -150,8 +154,9 @@ const RejectScheduleModal: React.FC<RejectScheduleModalProps> = ({
           titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.medium_5x))}
           style={{ alignSelf: 'center' }}
         />
-      </ScrollView>
+      {/* </View> */}
       <BlankSpace height={hp(2)} />
+      </View>
     </RBSheetWrapper>
   );
 };
