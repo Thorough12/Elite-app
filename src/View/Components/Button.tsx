@@ -15,6 +15,7 @@ import { t } from 'i18next';
 import { FontsVariant } from '../../Utils/fontsVariant';
 import { images } from '../../Utils/ImagePath';
 import { useTranslation } from 'react-i18next';
+import { useDimensions } from '../../Hooks/responsive';
 
 export enum ButtonVariant {
   defaultBackground = 'defaultBackground',
@@ -64,6 +65,7 @@ export const Button: React.FC<PropsWithChildren<ButtonPropType>> = ({
   const colors = useColor();
   const { wp } = useResponsive();
   const { t } = useTranslation();
+  const {isTablet}=useDimensions();
 
   const { backgroundColor, color, fontFamily, borderColor, borderWidth } =
     getButtonVariantProperty(variant, colors, isButtonDisabled);
@@ -92,7 +94,7 @@ export const Button: React.FC<PropsWithChildren<ButtonPropType>> = ({
       ]}
       onPress={onPress}>
       {isButtonLoading ? (
-        <ActivityIndicator color={loaderColor} />
+        <ActivityIndicator color={loaderColor} size={isTablet ? 'large' : 'small'} />
       ) : (
         <>
           {icon && <View style={buttonStyle.iconContainer}>{icon}</View>}

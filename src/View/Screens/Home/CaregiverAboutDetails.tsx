@@ -118,7 +118,7 @@ const CaregiverAboutDetails = () => {
         backgroundColor="transparent"
         barStyle="dark-content"
       />
-      <View style={{ height: getResponsiveValue(hp(60), hp(60), hp(60), hp(80)), position: 'relative' }}>
+      <View style={{ height: getResponsiveValue(hp(60), hp(60), hp(60), hp(80)), position: 'relative'  }}>
         <Image
           source={
             user?.profile_picture && user?.profile_picture !== ''
@@ -149,9 +149,8 @@ const CaregiverAboutDetails = () => {
             }}>
             <View
               style={{
-                backgroundColor: 'rgb(255, 255, 255)',
-                width: wp(90),
-                height: getResponsiveValue(hp(10), wp(10), hp(12), wp(13)),
+                backgroundColor: 'rgba(255, 255, 255, 1)',
+                width: '100%',
                 borderRadius: getResponsiveValue(wp(4), wp(4), wp(4), wp(3)),
                 shadowColor: '#000',
                 shadowOffset: {
@@ -262,7 +261,7 @@ const CaregiverAboutDetails = () => {
         <View
           style={{
             position: 'absolute',
-            top: getResponsiveValue(hp(6), wp(6), hp(3), wp(3)), // adjust for status bar
+            top: getResponsiveValue(hp(4.5), wp(6), hp(3), wp(3)), // adjust for status bar
             left: getResponsiveValue(wp(4), hp(4), wp(2), hp(2)),
             zIndex: 10, // ensures it's above the image
           }}>
@@ -381,7 +380,7 @@ const CaregiverAboutDetails = () => {
           flex: 1,
           borderTopLeftRadius: getResponsiveValue(wp(6), wp(3), wp(6), wp(4)),
           borderTopRightRadius: getResponsiveValue(wp(6), wp(3), wp(6), wp(4)),
-          marginTop: getResponsiveValue(hp(3), wp(3), hp(0), wp(3)),
+          // marginTop: getResponsiveValue(hp(3), wp(3), hp(3), wp(3)),
           overflow: 'hidden',
         }}>
         <View style={{ padding: 20 }}>
@@ -505,8 +504,9 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
     },
     blurContainer: {
       width: '100%',
-      height: getOrientationValue(hp(20), wp(18)),
+      height: getOrientationValue(hp(18), wp(18)),
       backgroundColor: 'rgba(32, 31, 33, 0.01)',
+      marginTop : 52
     },
     infoBox: {
       backgroundColor: Colors.secondary_046,
