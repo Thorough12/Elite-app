@@ -410,6 +410,7 @@ const EvvDetailsScreen = () => {
               <LinearGradient
                 colors={[Colors.secondary_031, Colors.secondary_032]}
                 style={styles.card}>
+                  <BlankSpace height={hp(1)} />
                 <CustomText
                   text={translate(lngKey.TotalWorkinghrs)}
                   fontSize={textSize.extraSmall_4x}
@@ -634,7 +635,7 @@ const makeStyles = (
       width: '100%',
       borderRadius: 10,
       height: getResponsiveValue(hp(6.3), hp(6.3), hp(6.3), hp(10)),
-      padding: hp(1.5),
+      // padding: hp(1.5),
       alignItems: 'center',
     },
     modalContainer: {

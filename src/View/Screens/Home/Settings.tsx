@@ -306,8 +306,9 @@ const Settings = ({ navigation }: Props): JSX.Element => {
           styles.mainContainer,
           {
             // width: getResponsiveValue('90%', ),
-            width: getResponsiveValue(wp(90), wp(90), wp(90), wp(93)),
-            height: getResponsiveValue(wp(27), wp(20), wp(27), wp(17)),
+            minHeight: hp(15),
+            width: '96%',
+            height: 'auto',
             alignSelf: 'center',
             borderRadius: getResponsiveValue(wp(5), wp(2), wp(5), wp(3.5)),
             gap: getResponsiveValue(wp(0), wp(1.5), wp(1.5), wp(1)),
@@ -343,7 +344,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
           style={{
             flexDirection: 'row',
             justifyContent: 'space-between',
-            paddingHorizontal: wp(2),
+            paddingHorizontal: wp(1.5),
           }}>
           <Text
             style={{
@@ -370,6 +371,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
             15
           </Text>
         </View>
+        
       </View>
     );
   };

@@ -189,7 +189,8 @@ const makeStyles = (
       borderTopRightRadius: 20,
       // justifyContent: 'center',
       alignItems: 'center',
-      paddingTop: 20,
+      justifyContent:'center',
+      // paddingTop: 20,
       borderRadius: 20,
     },
     iconCircle: {
