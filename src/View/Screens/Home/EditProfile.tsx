@@ -1,5 +1,7 @@
 import {
   Keyboard,
+  KeyboardAvoidingView,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -444,13 +446,15 @@ const EditProfile = () => {
     <Background isFullWidthEnabled={true}>
       {renderHeader()}
       <BlankSpace height={hp(1)} />
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS=== 'ios' ? 'padding' : 'height'}>
       <ScrollView
-        contentContainerStyle={{ paddingBottom: hp(2) }}
+        contentContainerStyle={{ flexGrow:1,paddingBottom: hp(5) }}
         showsVerticalScrollIndicator={false}>
         {renderInputFields()}
         <BlankSpace height={hp(4)} />
         {renderButton()}
       </ScrollView>
+      </KeyboardAvoidingView>
     </Background>
   );
 };
