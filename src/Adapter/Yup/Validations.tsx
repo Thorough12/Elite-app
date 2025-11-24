@@ -1,4 +1,4 @@
-import {string, ref, number, object, array} from 'yup';
+import { string, ref, number, object, array } from 'yup';
 
 export const Validations = {
   first_name: string()
@@ -71,36 +71,56 @@ export const Validations = {
   // -------------new validation code--------------
   dob: object({
     day: string()
-      .required('Day is required')
+      .nullable()
       .test('day-valid', 'Enter valid day', value => {
-        if (value == null) return false;
+        if (!value) return true; // Allow empty
         if (!/^\d{1,2}$/.test(value)) return false;
         const d = parseInt(value, 10);
         return d >= 1 && d <= 31;
       }),
 
     month: string()
-      .required('Month is required')
+      .nullable()
       .test('month-valid', 'Enter valid month', value => {
-        if (value == null) return false;
+        if (!value) return true; // Allow empty
         if (!/^\d{1,2}$/.test(value)) return false;
         const m = parseInt(value, 10);
         return m >= 1 && m <= 12;
       }),
 
     year: string()
-      .required('Year is required')
-      .matches(/^\d{4}$/, 'Enter valid year')
-      .test('min-year', 'should be greater 1947', value => {
-        if (!value) return false;
-        const yearNum = parseInt(value, 10);
-        return yearNum >= 1947;
+      .nullable()
+      .test('year-format', 'Enter valid year', value => {
+        if (!value) return true; // Allow empty/null
+        const yearStr = String(value); // Convert to string
+        console.log('yearStr', yearStr)
+        if (yearStr.length < 4) return true; // Allow partial input while typing
+        return /^\d{4}$/.test(yearStr); // Validate 4-digit year
       })
-      .test('max-year', 'Year cannot be in the future', value => {
-        if (!value) return false;
-        const yearNum = parseInt(value, 10);
-        return yearNum <= new Date().getFullYear();
-      }),
+    // .test('min-year', 'Year must be 1947 or later', value => {
+    //   if (!value) return true; // Allow empty
+    //   const yearNum = parseInt(value, 10);
+    //   return yearNum >= 1947;
+    // })
+    // .test('max-year', 'Year cannot be in the future', value => {
+    //   if (!value) return true; // Allow empty
+    //   const yearNum = parseInt(value, 10);
+    //   return yearNum <= new Date().getFullYear();
+    // }),
+  }).test('complete-date', 'Please enter a complete date of birth', (value) => {
+    const { day, month, year } = value || {};
+    const hasDay = !!day;
+    const hasMonth = !!month;
+    const hasYear = !!year;
+
+    // Valid if all are empty
+    if (!hasDay && !hasMonth && !hasYear) return true;
+
+    // Valid if all are present
+    if (hasDay && hasMonth && hasYear) return true;
+
+    // Invalid if partially filled
+    return false;
   }),
 
   social_security_no: string(),

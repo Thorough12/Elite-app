@@ -21,8 +21,8 @@ export interface createAccountInformationTypes {
   lon: number | null;
   street_address: string;
   language: string | undefined;
-  user_description:string
-  services:string[]
+  user_description: string
+  services: string[]
 }
 
 export interface registerAccountInformationTypes {
@@ -44,8 +44,8 @@ export interface registerAccountInformationTypes {
   lon: number | null;
   street_address: string;
   language: string | undefined;
-  user_description:string
-  services:string[]
+  user_description: string
+  services: string[]
 }
 
 export interface EditProfileType {
@@ -54,9 +54,9 @@ export interface EditProfileType {
   email: string;
   phone: string;
   dob: {
-    day: number | null;
-    month: number | null;
-    year: number | null;
+    day: number | null | string;
+    month: number | null | string;
+    year: number | null | string;
   };
 
   state: string;
@@ -68,8 +68,8 @@ export interface EditProfileType {
   gender: string,
   profile_picture_url: string,
   country: string,
-  user_description:string
-  services:string[]
+  user_description: string
+  services: string[]
 }
 export interface AuthResponse {
   success: boolean;
@@ -155,17 +155,17 @@ export interface UserType {
   gender: string
   first_name: string
   last_name: string
-  about:string
-  services:string[]
-  attendance:{
-    checkin:string
-    checkin_id:string
-    is_logged_in:boolean
-    schedule_id:string
+  about: string
+  services: string[]
+  attendance: {
+    checkin: string
+    checkin_id: string
+    is_logged_in: boolean
+    schedule_id: string
   }
-  is_conn_to_agency:boolean
-  radius:number,
-  session:string
+  is_conn_to_agency: boolean
+  radius: number,
+  session: string
 }
 
 export interface ForgotPasswordtypes {
@@ -182,7 +182,7 @@ export interface AuthStateType {
   TOKEN: string;
   REF_TOKEN: string;
   CERTIFICATES: Certificate[];
-  FCM_TOKEN:string
+  FCM_TOKEN: string
 }
 
 export interface SetTokenType {

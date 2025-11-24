@@ -362,7 +362,7 @@ const PatientDetails = () => {
                         <View style={styles.dateRow}>
                           <CustomImage
                             source={require('../../../../Assets/Images/clock.png')}
-                             height={getResponsiveValue(wp(5.1), wp(5.1), wp(5.1), wp(3.5))}
+                            height={getResponsiveValue(wp(5.1), wp(5.1), wp(5.1), wp(3.5))}
                             width={getResponsiveValue(wp(5.1), wp(5.1), wp(5.1), wp(3.5))}
                             resizeMode="contain"
                           />

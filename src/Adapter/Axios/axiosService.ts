@@ -1,9 +1,9 @@
-import {getLanguage} from '../../Utils/utilsMethods';
+import { getLanguage } from '../../Utils/utilsMethods';
 import {
   AsyncStorageController,
   PersistanceStorageKey,
 } from '../AsyncStorage/AsyncStorageController';
-import {axiosInstance} from './axiosInstance';
+import { axiosInstance } from './axiosInstance';
 
 class APIServices {
   private getLngKey = async () => {
@@ -26,8 +26,8 @@ class APIServices {
   ): Promise<T> => {
     try {
       console.log('endpoint', endpoint);
-      console.log('params',params);
-      console.log('header',headers);
+      console.log('params', params);
+      console.log('header', headers);
       const response = await axiosInstance.get<T>(endpoint, {
         headers: {
           ...headers,
@@ -49,7 +49,7 @@ class APIServices {
     try {
       console.log('endpoint', endpoint);
       console.log('body', JSON.stringify(body));
-      console.log('header',headers)
+      console.log('header', headers)
       const response = await axiosInstance.post<T>(endpoint, body, {
         headers: {
           // 'Accept-Language':  getLanguage()?.value,

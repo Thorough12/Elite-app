@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -11,25 +11,25 @@ import {
   Text,
 } from 'react-native';
 import Defaultbackground from '../../../Components/Defaultbackground';
-import {BlankSpace} from '../../../Components/BlankSpace';
-import {getResponsiveValue, useResponsive} from '../../../../Controller/Styles/useResponsive';
+import { BlankSpace } from '../../../Components/BlankSpace';
+import { getResponsiveValue, useResponsive } from '../../../../Controller/Styles/useResponsive';
 import CommonHeader from '../../../Components/CommonHeader';
-import {CustomImage} from '../../../Components/CustomImage';
-import {useColor} from '../../../../Model/Color/useColor';
+import { CustomImage } from '../../../Components/CustomImage';
+import { useColor } from '../../../../Model/Color/useColor';
 import LinearGradient from 'react-native-linear-gradient';
-import {CustomText} from '../../../Components/CustomText';
-import {textSize} from '../../../../Utils/textSize';
-import {FontsVariant} from '../../../../Utils/fontsVariant';
-import {ColorObject} from '../../../../Model/Color/ColorName';
+import { CustomText } from '../../../Components/CustomText';
+import { textSize } from '../../../../Utils/textSize';
+import { FontsVariant } from '../../../../Utils/fontsVariant';
+import { ColorObject } from '../../../../Model/Color/ColorName';
 import RBSheetWrapper from '../../../../Adapter/BottomSheet/RBSheetWraper';
-import {useAppSelector} from '../../../../Adapter/Redux/Store/useAppSelector';
-import {useGetCaregiverEVV} from '../../../../Utils/apiCheckInAndOut';
-import {CustomPaginatedFlatList} from '../../../Components/CustomPaginatedFlatList';
-import {AttendanceEntry} from '../../../../Types/AppointmentSchedule';
+import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
+import { useGetCaregiverEVV } from '../../../../Utils/apiCheckInAndOut';
+import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
+import { AttendanceEntry } from '../../../../Types/AppointmentSchedule';
 import moment from 'moment';
 import EvvDetailsSkeleton from '../../../../Model/Skeleton/EvvDetailsSkeleton';
-import {useTranslate} from '../../../../i18n/useTranslate';
-import {lngKey} from '../../../../i18n/lngKey';
+import { useTranslate } from '../../../../i18n/useTranslate';
+import { lngKey } from '../../../../i18n/lngKey';
 import Background from '../../../Components/Background';
 import { convertUTCToLocal } from '../../../../Utils/utilsMethods';
 
@@ -41,9 +41,9 @@ const handleDate = (date: Date) => {
 };
 
 const EvvDetailsScreen = () => {
-  const {hp, wp} = useResponsive();
+  const { hp, wp } = useResponsive();
   const Colors = useColor();
-  const {translate} = useTranslate();
+  const { translate } = useTranslate();
   const styles = makeStyles(Colors, hp, wp);
 
   // State management
@@ -69,7 +69,7 @@ const EvvDetailsScreen = () => {
   );
 
   // API hook
-  const {getCaregiverEvv, isFetchingEvv} = useGetCaregiverEVV(
+  const { getCaregiverEvv, isFetchingEvv } = useGetCaregiverEVV(
     access_token,
     currentStartDate,
     currentEndDate,
@@ -82,16 +82,16 @@ const EvvDetailsScreen = () => {
 
     const formatDate = (date: any) => {
       const day = date.getDate();
-      const month = date.toLocaleString('default', {month: 'short'});
+      const month = date.toLocaleString('default', { month: 'short' });
       const year = date.getFullYear();
       const suffix =
         day === 1 || day === 21 || day === 31
           ? 'st'
           : day === 2 || day === 22
-          ? 'nd'
-          : day === 3 || day === 23
-          ? 'rd'
-          : 'th';
+            ? 'nd'
+            : day === 3 || day === 23
+              ? 'rd'
+              : 'th';
       return `${day}${suffix} ${month}, ${year}`;
     };
 
@@ -240,8 +240,8 @@ const EvvDetailsScreen = () => {
   }, [evvListData, currentStartDate, currentEndDate]);
 
   // Render item for FlatList
-  const renderEvvItem = ({item}) => (
-    
+  const renderEvvItem = ({ item }) => (
+
     <View style={styles.dayRow}>
       <View style={styles.dayInfo}>
         <CustomText
@@ -316,7 +316,7 @@ const EvvDetailsScreen = () => {
   );
 
   // Render service item for modal
-  const renderServiceItem = ({item}) => (
+  const renderServiceItem = ({ item }) => (
     <View style={styles.serviceItemContainer}>
       <CustomText
         text={item?.careplan_name}
@@ -329,12 +329,12 @@ const EvvDetailsScreen = () => {
 
   return (
     // <View style={styles.container}>
-      // <StatusBar backgroundColor={Colors.secondary_050} barStyle="dark-content" />
-      <Background isFullWidthEnabled={true}>
+    // <StatusBar backgroundColor={Colors.secondary_050} barStyle="dark-content" />
+    <Background isFullWidthEnabled={true}>
       <CommonHeader
         title={translate(lngKey.EVVDetails)}
         isBack
-        mainContainerStyle={{top: 0}}
+        mainContainerStyle={{ top: 0 }}
       />
       <BlankSpace height={hp(1)} />
 
@@ -363,7 +363,7 @@ const EvvDetailsScreen = () => {
               <CustomImage
                 source={require('../../../../Assets/Images/rightarrow.png')}
                 resizeMode="contain"
-                 height={getResponsiveValue(hp(5), hp(5), hp(5), hp(5))}
+                height={getResponsiveValue(hp(5), hp(5), hp(5), hp(5))}
                 width={getResponsiveValue(wp(5), wp(5), wp(5), wp(5))}
               />
             </TouchableOpacity>
@@ -382,7 +382,7 @@ const EvvDetailsScreen = () => {
 
         {/* EVV Data List */}
         {isFetchingEvv ? (
-         <EvvDetailsSkeleton />
+          <EvvDetailsSkeleton />
         ) : evvData.length === 0 ? (
           <View style={styles.noDataContainer}>
             <CustomText
@@ -393,7 +393,7 @@ const EvvDetailsScreen = () => {
             />
           </View>
         ) : (
-          <View style={{flex: 1}}>
+          <View style={{ flex: 1 }}>
             <CustomPaginatedFlatList
               data={evvData}
               keyExtractor={(item, index) =>
@@ -405,12 +405,12 @@ const EvvDetailsScreen = () => {
               showsVerticalScrollIndicator={false}
               contentContainerStyle={styles.listContainer}
             />
-            <BlankSpace height={hp(2)} />
+            <BlankSpace height={hp(1)} />
             <View style={styles.shadowWrapper}>
               <LinearGradient
                 colors={[Colors.secondary_031, Colors.secondary_032]}
                 style={styles.card}>
-                  <BlankSpace height={hp(1)} />
+                <BlankSpace height={hp(1)} />
                 <CustomText
                   text={translate(lngKey.TotalWorkinghrs)}
                   fontSize={textSize.extraSmall_4x}
@@ -459,9 +459,9 @@ const EvvDetailsScreen = () => {
           <CustomPaginatedFlatList
             data={selectedItem?.careplan || []}
             numColumns={2}
-            
+
             isLoading={false}
-            onRefresh={() => {}}
+            onRefresh={() => { }}
             contentContainerStyle={styles.modalListContainer}
             // columnWrapperStyle={styles.modalRow}
             renderItem={renderServiceItem}
@@ -469,7 +469,7 @@ const EvvDetailsScreen = () => {
           />
         </View>
       </RBSheetWrapper>
-      </Background>
+    </Background>
   );
 };
 
@@ -511,7 +511,7 @@ const makeStyles = (
       borderWidth: 1,
       borderColor: Colors.secondary_040,
       shadowColor: Colors.default_001,
-      shadowOffset: {width: 0, height: 6},
+      shadowOffset: { width: 0, height: 6 },
       shadowOpacity: 0.1,
       shadowRadius: 5,
       elevation: 5,
@@ -530,12 +530,12 @@ const makeStyles = (
       flex: 1.4,
       justifyContent: 'center',
       alignItems: 'center',
-      
+
     },
     dayRow: {
       height: hp(6.3),
       width: '100%',
-      
+
       flexDirection: 'row',
       alignItems: 'center',
       marginBottom: hp(1.5),
@@ -626,7 +626,7 @@ const makeStyles = (
       width: '40%',
       backgroundColor: Colors.secondary_052,
       shadowColor: Colors.default_001,
-      shadowOffset: {width: 0, height: 3},
+      shadowOffset: { width: 0, height: 3 },
       shadowOpacity: 0.2,
       shadowRadius: 4,
       elevation: 3,
@@ -675,7 +675,7 @@ const makeStyles = (
       alignItems: 'center',
       justifyContent: 'center',
       minHeight: hp(5),
-      marginRight:2
-    
+      marginRight: 2
+
     },
   });

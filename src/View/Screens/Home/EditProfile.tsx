@@ -81,11 +81,7 @@ const EditProfile = () => {
     last_name: overrides.last_name || '',
     email: overrides.email || '',
     phone: overrides.phone || '',
-    dob: parseDateString(overrides.dob || '') || {
-      day: 0,
-      month: 0,
-      year: 0,
-    },
+    dob: parseDateString(overrides.dob || ''),
     state: overrides.state || '',
     city: overrides.city || '',
     zipcode: overrides.zipcode || '',
@@ -121,8 +117,12 @@ const EditProfile = () => {
       console.log('values', values);
       Keyboard.dismiss();
       if (validateDateOfBirth(values.dob)) {
+        const formattedDob = (values.dob.day && values.dob.month && values.dob.year)
+          ? formatDateOfBirth(values.dob)
+          : null;
+
         mutateUserEdit({
-          body: { ...values, dob: formatDateOfBirth(values.dob) },
+          body: { ...values, dob: formattedDob } as any,
           token: token,
         });
       } else {
@@ -130,6 +130,8 @@ const EditProfile = () => {
       }
     },
   });
+
+  console.log('errors', errors);
 
   //Edit user API.
   const { mutate: mutateUserEdit, isPending: isPendingUserEdit } = useMutation({
@@ -333,6 +335,15 @@ const EditProfile = () => {
             width={wp(20)}
           />
         </View>
+        {typeof errors.dob === 'string' && touched.dob && (
+          <CustomText
+            style={{ marginTop: hp(0.5) }}
+            text={errors.dob}
+            fontFamily={FontsVariant.FigtreeRegular}
+            fontSize={textSize.small_2xl}
+            color={'red'}
+          />
+        )}
         <BlankSpace height={hp(2)} />
         <InputField
           // selection={{start: 0, end: 1}}
@@ -348,7 +359,10 @@ const EditProfile = () => {
           value={values.street_address}
           error={errors.street_address}
           isEnableError={!!(errors.street_address && touched.street_address)}
-          onChangeText={handleChange('street_address')}
+          onChangeText={(text) => {
+            handleChange('street_address')(text);
+            setcleanSuggestion(false);
+          }}
         />
         <CustomGoogleAutoComplete
           text={values.street_address}
@@ -446,14 +460,14 @@ const EditProfile = () => {
     <Background isFullWidthEnabled={true}>
       {renderHeader()}
       <BlankSpace height={hp(1)} />
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS=== 'ios' ? 'padding' : 'height'}>
-      <ScrollView
-        contentContainerStyle={{ flexGrow:1,paddingBottom: hp(5) }}
-        showsVerticalScrollIndicator={false}>
-        {renderInputFields()}
-        <BlankSpace height={hp(4)} />
-        {renderButton()}
-      </ScrollView>
+      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : 'height'}>
+        <ScrollView
+          contentContainerStyle={{ flexGrow: 1, paddingBottom: hp(5) }}
+          showsVerticalScrollIndicator={false}>
+          {renderInputFields()}
+          <BlankSpace height={hp(4)} />
+          {renderButton()}
+        </ScrollView>
       </KeyboardAvoidingView>
     </Background>
   );

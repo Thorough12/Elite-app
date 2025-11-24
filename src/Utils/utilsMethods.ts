@@ -52,15 +52,20 @@ const getDaysInMonth = (month: number, year: number) => {
 
 // Validation function to check if the day is valid for the given month and year
 export const validateDateOfBirth = (dob: {
-  day: number | null;
-  month: number | null;
-  year: number | null;
+  day: number | null | string;
+  month: number | null | string;
+  year: number | null | string;
 }) => {
   const { day, month, year } = dob;
 
-  // Check if day, month, or year is null or invalid
-  if (day === null || month === null || year === null) {
-    return false; // Invalid if any part is null
+  // Check if all are null or empty (optional case)
+  if ((!day && !month && !year) || (day === '' && month === '' && year === '')) {
+    return true;
+  }
+
+  // Check if any part is missing when others are present
+  if (!day || !month || !year) {
+    return false;
   }
 
   // Ensure day, month, and year are valid numbers
@@ -97,9 +102,9 @@ export const validateDateOfBirth = (dob: {
 
 // Format function (no changes from previous)
 export const formatDateOfBirth = (dob: {
-  day: number | null;
-  month: number | null;
-  year: number | null;
+  day: number | null | string;
+  month: number | null | string;
+  year: number | null | string;
 }) => {
   const { day, month, year } = dob;
 
@@ -113,18 +118,18 @@ export const formatDateOfBirth = (dob: {
 
 export const parseDateString = (
   dateString?: string,
-): { day: string; month: string; year: string } => {
-  if (!dateString) return { day: '00', month: '00', year: '0000' };
+): { day: string | null; month: string | null; year: string | null } => {
+  if (!dateString || dateString === '0000-00-00') return { day: null, month: null, year: null };
 
   const [yearStr, monthStr, dayStr] = dateString.split('-');
 
   const pad = (val?: string) =>
-    val && val.length === 1 ? `0${val}` : val || '00';
+    val && val.length === 1 ? `0${val}` : val || '';
 
   return {
     day: pad(dayStr),
     month: pad(monthStr),
-    year: yearStr || '0000',
+    year: yearStr || '',
   };
 };
 
@@ -623,7 +628,7 @@ export const getCurrentCoordinates = async (): Promise<CoordinatesResponse> => {
     Geolocation.getCurrentPosition(
       (position) => {
         const { latitude, longitude } = position.coords;
-        
+
         resolve({
           success: true,
           coordinates: {
@@ -728,23 +733,23 @@ export const convertUTCToLocal = (timeString: string, date: string) => {
   if (!timeString || timeString.trim() === '') {
     return '--:--';
   }
-  
+
   try {
     // Remove milliseconds if present
     const cleanTime = timeString.split('.')[0];
-    
+
     // Create UTC date object
     const utcDateTime = new Date(`${date}T${cleanTime}Z`);
-    
+
     // Check if the date is valid
     if (isNaN(utcDateTime.getTime())) {
       return '--:--';
     }
-    
+
     // Convert to local time and format as HH:MM
     const hours = utcDateTime.getHours().toString().padStart(2, '0');
     const minutes = utcDateTime.getMinutes().toString().padStart(2, '0');
-    
+
     return `${hours}:${minutes}`;
   } catch (error) {
     console.warn('Error converting time:', error);

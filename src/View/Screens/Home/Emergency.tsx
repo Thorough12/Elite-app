@@ -446,7 +446,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
       // >
 
       <RBSheetWrapper
-        height={getResponsiveValue(hp(70), wp(70), hp(70), hp(70))}
+        height={getResponsiveValue(hp(60), wp(60), hp(60), hp(60))}
         visible={modalVisible}
         onClose={() => setModalVisible(false)}>
         <KeyboardAvoidingView
@@ -456,7 +456,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
             style={{ flexGrow: 1 }}
             contentContainerStyle={{
               padding: wp(5),
-              paddingBottom: getResponsiveValue(hp(15), wp(15), hp(12), wp(12)), // extra space for keyboard
+              paddingBottom: getResponsiveValue(hp(5), wp(5), hp(12), wp(12)), // extra space for keyboard
               width: wp(100),
               backgroundColor: '#fff',
               borderTopLeftRadius: wp(7),

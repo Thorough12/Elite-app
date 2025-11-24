@@ -97,12 +97,18 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
       console.log('values', values);
       Keyboard.dismiss();
       if (validateDateOfBirth(values.dob)) {
-        mutate({ ...values, dob: formatDateOfBirth(values.dob) });
+        const formattedDob = (values.dob.day && values.dob.month && values.dob.year)
+          ? formatDateOfBirth(values.dob)
+          : null;
+
+        mutate({ ...values, dob: formattedDob } as any);
       } else {
         ToastMessage.TOAST_LONG_BOTTOM(translate(lngKey.InvalidDateMsg));
       }
     },
   });
+
+
 
   const renderTitle = () => {
     return (
@@ -331,7 +337,10 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
             !!(errors.lat && touched.lat) ||
             !!(errors.lon && touched.lon)
           }
-          onChangeText={handleChange('street_address')}
+          onChangeText={(text) => {
+            handleChange('street_address')(text);
+            setcleanSuggestion(false);
+          }}
         />
         <CustomGoogleAutoComplete
           text={values.street_address}
@@ -403,6 +412,15 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
             />
           </View>
         </View>
+        {typeof errors.dob === 'string' && touched.dob && (
+          <CustomText
+            style={{ marginTop: hp(0.5) }}
+            text={errors.dob}
+            fontFamily={FontsVariant.FigtreeRegular}
+            fontSize={textSize.small_2xl}
+            color={'red'}
+          />
+        )}
         <BlankSpace height={hp(2)} />
         <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
