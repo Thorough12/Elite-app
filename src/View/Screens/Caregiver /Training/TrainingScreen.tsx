@@ -188,16 +188,14 @@ const TrainingScreen = () => {
   });
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container,{paddingTop : top}]}>
       <StatusBar
         backgroundColor={Colors.secondary_050}
         barStyle="dark-content"
       />
-      {hasNotch() &&
-        <BlankSpace height={top} />
-      }
+   
       {/* Main Content Wrapper */}
-      <View style={{ flex: 1, paddingTop: getResponsiveValue(hp(5), wp(5), hp(5), wp(5)) }}>
+      <View style={{ flex: 1, }}>
         <View style={{ paddingHorizontal: wp(4) }}>
           <CustomText
             text={translate(lngKey.MedicalTrainingModules)}

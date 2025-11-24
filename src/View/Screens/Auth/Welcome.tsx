@@ -26,16 +26,17 @@ import { Button, ButtonVariant } from '../../Components/Button';
 import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
 import { useDimensions } from '../../../Hooks/responsive';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Welcome>;
 const Welcome = ({ navigation }: Props): JSX.Element => {
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const { translate } = useTranslate();
-  const { isPortrait , scaleSize , scaleVerticalSize} = useDimensions();
-
+  const { isPortrait, scaleSize, scaleVerticalSize } = useDimensions();
+  const insets = useSafeAreaInsets();
   console.log('====================================');
-  console.log(wp(1),hp(2));
+  console.log(wp(1), hp(2));
   console.log('====================================');
 
   const splashText = lngKey.WelcometoElite;
@@ -43,7 +44,7 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
 
   const styles = StyleSheet.create({});
   return (
-    <>
+    <View style={{ flex: 1,}}>
       <StatusBar
         translucent
         backgroundColor={'transparent'}
@@ -52,16 +53,11 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
       <ImageBackground
         source={images.signupbg}
         imageStyle={{
-          height: Dimensions.get('screen').height,
-          width: '100%'
+          height: Dimensions.get('window').height,
+          width: '100%',
+
         }}>
-        <ScrollView
-          // contentContainerStyle={{
-          //   height: isPortrait ? Dimensions.get('screen').height : undefined
-          // }}
-          showsVerticalScrollIndicator={false}
-        >
-          <BlankSpace height={10} />
+        <View style={{ paddingTop: insets.top }}>
           <CustomImage
             source={images.splashLogo}
             height={getResponsiveValue(wp(20), wp(15), wp(20), wp(15))}
@@ -80,7 +76,7 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
               flexDirection: 'row',
               justifyContent: 'center',
               alignItems: 'center',
-              marginTop : hp(10),
+              marginTop: hp(10),
             }}>
               <CustomImage
                 source={images.logo}
@@ -90,76 +86,76 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
               />
             </View>
           </View>
-        <BlankSpace height={hp(20)} />
-        <View style={{ flexDirection : 'column' ,gap : 40 }}>
-          <View
-            style={{
-              // top: getResponsiveValue(
-              //   hp(30),
-              //   hp(0),
-              //   hp(10),
-              //   hp(0)
-              // ),
-              paddingHorizontal: wp(5)
-            }}>
+          <BlankSpace height={hp(20)} />
+          <View style={{ flexDirection: 'column', gap: 40 }}>
+            <View
+              style={{
+                // top: getResponsiveValue(
+                //   hp(30),
+                //   hp(0),
+                //   hp(10),
+                //   hp(0)
+                // ),
+                paddingHorizontal: wp(5)
+              }}>
 
-            <CustomText
-              text={splashText}
-              fontSize={
-                getResponsiveValue(
-                  textSize.extraLarge_3x,
-                  textSize.medium_1x,
-                  textSize.extraLarge_1x,
-                  textSize.medium_2x
-                )
-              }
+              <CustomText
+                text={splashText}
+                fontSize={
+                  getResponsiveValue(
+                    textSize.extraLarge_3x,
+                    textSize.medium_1x,
+                    textSize.extraLarge_1x,
+                    textSize.medium_2x
+                  )
+                }
+                style={{
+                  fontFamily: FontsVariant.FigtreeBold,
+                  color: Colors.secondary_001,
+                }}
+              />
+              <BlankSpace height={getResponsiveValue(wp(2), wp(1), wp(2), wp(0))} />
+              <CustomText
+                text={splashSubText}
+                fontSize={
+                  getResponsiveValue(textSize.small_5x, textSize.small_1xl, textSize.small_3xl, textSize.small_1x)
+                }
+                style={{
+                  fontFamily: FontsVariant.FigtreeRegular,
+                  color: Colors.secondary_001,
+                }}
+              />
+            </View>
+            <View
               style={{
-                fontFamily: FontsVariant.FigtreeBold,
-                color: Colors.secondary_001,
-              }}
-            />
-            <BlankSpace height={getResponsiveValue(wp(2), wp(1), wp(2), wp(0))} />
-            <CustomText
-              text={splashSubText}
-              fontSize={
-                getResponsiveValue(textSize.small_5x, textSize.small_1xl, textSize.small_3xl, textSize.small_1x)
-              }
-              style={{
-                fontFamily: FontsVariant.FigtreeRegular,
-                color: Colors.secondary_001,
-              }}
-            />
+                flexDirection: 'row',
+                marginBottom: getResponsiveValue(0, wp(2), 0, hp(0)),
+                justifyContent: 'space-between',
+                alignSelf: 'center',
+              }}>
+              <Button
+                titleSize={getResponsiveValue(SizeType.small_4x, SizeType.small_4x, SizeType.medium_3x, SizeType.medium_3x)}
+                height={getResponsiveValue(hp(6.9), hp(15), hp(6.9), hp(9))}
+                width={wp(45)}
+                title={translate(lngKey.SignIn)}
+                onPress={() => navigation.navigate(Screens.SignIn)}
+                variant={ButtonVariant.grayBackground}
+              />
+              <BlankSpace width={wp(3)} />
+              <Button
+                titleSize={getResponsiveValue(SizeType.small_4x, SizeType.small_4x, SizeType.medium_3x, SizeType.medium_3x)}
+                height={getResponsiveValue(hp(6.9), hp(15), hp(6.9), hp(9))}
+                width={wp(45)}
+                title={translate(lngKey.signUp)}
+                onPress={() => navigation.navigate(Screens.LanguageSelection)}
+                variant={ButtonVariant.Transparent}
+              />
+            </View>
           </View>
-          <View
-            style={{
-              flexDirection: 'row',
-              marginBottom: getResponsiveValue(0, wp(2), 0, hp(0)),
-              justifyContent: 'space-between',
-              alignSelf: 'center',
-            }}>
-            <Button
-              titleSize={getResponsiveValue(SizeType.small_4x, SizeType.small_4x, SizeType.medium_3x, SizeType.medium_3x)}
-              height={getResponsiveValue(hp(6.9), hp(15), hp(6.9), hp(9))}
-              width={wp(45)}
-              title={translate(lngKey.SignIn)}
-              onPress={() => navigation.navigate(Screens.SignIn)}
-              variant={ButtonVariant.grayBackground}
-            />
-            <BlankSpace width={wp(3)} />
-            <Button
-              titleSize={getResponsiveValue(SizeType.small_4x, SizeType.small_4x, SizeType.medium_3x, SizeType.medium_3x)}
-              height={getResponsiveValue(hp(6.9), hp(15), hp(6.9), hp(9))}
-              width={wp(45)}
-              title={translate(lngKey.signUp)}
-              onPress={() => navigation.navigate(Screens.LanguageSelection)}
-              variant={ButtonVariant.Transparent}
-            />
-          </View>
+
         </View>
-
-        </ScrollView>
       </ImageBackground>
-    </>
+    </View>
   );
 };
 

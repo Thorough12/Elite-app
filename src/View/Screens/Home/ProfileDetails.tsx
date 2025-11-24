@@ -185,93 +185,96 @@ const ProfileDetails = () => {
           colors={['#8855D8', '#B78AFE']}
           style={{
             borderRadius: wp(5),
-            width: getResponsiveValue('90%', '90%', '90%', '85%'),
+            width: '90%',
             alignSelf: 'center',
+          }}>
+          <View style={{
             padding: getResponsiveValue(wp(10), wp(10), wp(10), wp(4)),
             paddingTop: getResponsiveValue(hp(10), hp(10), hp(12), hp(17)),
           }}>
-          <CustomText
-            text={userDetails.full_name || lngKey.NoDataFound}
-            fontFamily={FontsVariant.FigtreeBold}
-            fontSize={getResponsiveValue(textSize.medium_3x, textSize.medium_3x, textSize.small_4x, textSize.small_4x)}
-            color={Colors.secondary_001}
-            style={{
-              textAlign: 'center',
-              marginBottom: isCaregiver(userDetails?.role) ? hp(0.5) : hp(0.5),
-            }}
-          />
-
-          {/* {isCaregiver(userDetails?.role) && ( */}
-          <View>
             <CustomText
-              text={translate(lngKey.Registerpin)}
-              fontFamily={FontsVariant.FigtreeSemiBold}
-              fontSize={textSize.small_1x}
+              text={userDetails.full_name || lngKey.NoDataFound}
+              fontFamily={FontsVariant.FigtreeBold}
+              fontSize={getResponsiveValue(textSize.medium_3x, textSize.medium_3x, textSize.small_4x, textSize.small_4x)}
               color={Colors.secondary_001}
-              style={{ textAlign: 'center', marginBottom: hp(0.5) }}
+              style={{
+                textAlign: 'center',
+                marginBottom: isCaregiver(userDetails?.role) ? hp(0.5) : hp(0.5),
+              }}
             />
+
+            {/* {isCaregiver(userDetails?.role) && ( */}
+            <View>
+              <CustomText
+                text={translate(lngKey.Registerpin)}
+                fontFamily={FontsVariant.FigtreeSemiBold}
+                fontSize={textSize.small_1x}
+                color={Colors.secondary_001}
+                style={{ textAlign: 'center', marginBottom: hp(0.5) }}
+              />
+              <View
+                style={{
+                  width: getResponsiveValue(wp(20), wp(20), wp(20), wp(15)),
+                  backgroundColor: '#8157C3',
+                  height: getResponsiveValue(wp(10), wp(10), wp(10), wp(6)),
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  alignSelf: 'center',
+                  borderRadius: getResponsiveValue(wp(3), wp(3), wp(3), wp(2)),
+                  borderWidth: getResponsiveValue(wp(0.8), wp(0.8), wp(0.8), wp(0.6)),
+                  borderColor: '#BB92FBE5',
+                }}>
+                <CustomText
+                  text={userDetails?.unique_code?.toString() || lngKey.NoDataFound}
+                  fontFamily={FontsVariant.FigtreeSemiBold}
+                  fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1xl)}
+                  color={Colors.secondary_001}
+                />
+              </View>
+              <BlankSpace height={hp(2)} />
+            </View>
+            {/* )} */}
+
             <View
               style={{
-                width: getResponsiveValue(wp(20), wp(20), wp(20), wp(15)),
-                backgroundColor: '#8157C3',
-                height: getResponsiveValue(wp(10), wp(10), wp(10), wp(6)),
-                alignItems: 'center',
-                justifyContent: 'center',
+                borderColor: Colors.secondary_020,
+                borderWidth: wp(0.3),
+                backgroundColor: Colors.secondary_019,
+                height: getResponsiveValue(wp(12), wp(12), wp(12), wp(8)),
+                // width: wp(60),
+                borderRadius: wp(8),
                 alignSelf: 'center',
-                borderRadius: getResponsiveValue(wp(3), wp(3), wp(3), wp(2)),
-                borderWidth: getResponsiveValue(wp(0.8), wp(0.8), wp(0.8), wp(0.6)),
-                borderColor: '#BB92FBE5',
+
+                flexDirection: 'row',
+                alignItems: 'center',
               }}>
+              <View
+                style={{
+                  borderRadius: getResponsiveValue(wp(50), wp(50), wp(50), wp(50)),
+                  backgroundColor: Colors.secondary_021,
+                  height: getResponsiveValue(wp(10), wp(10), wp(10), wp(6)),
+                  width: getResponsiveValue(wp(10), wp(10), wp(10), wp(6)),
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  // top: hp(0.3),
+                  marginLeft: wp(1),
+                }}>
+                <CustomImage
+                  source={images.email}
+                  resizeMode="contain"
+                  height={getResponsiveValue(wp(5), wp(5), wp(5), wp(3.5))}
+                  width={getResponsiveValue(wp(5), wp(5), wp(5), wp(3.5))}
+                />
+              </View>
+              <BlankSpace width={wp(2)} />
               <CustomText
-                text={userDetails?.unique_code?.toString() || lngKey.NoDataFound}
+                text={userDetails.email || lngKey.NoDataFound}
                 fontFamily={FontsVariant.FigtreeSemiBold}
-                fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1xl)}
+                fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_2xl)}
                 color={Colors.secondary_001}
               />
+              <BlankSpace width={wp(2)} />
             </View>
-            <BlankSpace height={hp(2)} />
-          </View>
-          {/* )} */}
-
-          <View
-            style={{
-              borderColor: Colors.secondary_020,
-              borderWidth: wp(0.3),
-              backgroundColor: Colors.secondary_019,
-              height: getResponsiveValue(wp(12), wp(12), wp(12), wp(8)),
-              // width: wp(60),
-              borderRadius: wp(8),
-              alignSelf: 'center',
-
-              flexDirection: 'row',
-              alignItems: 'center',
-            }}>
-            <View
-              style={{
-                borderRadius: getResponsiveValue(wp(50), wp(50), wp(50), wp(50)),
-                backgroundColor: Colors.secondary_021,
-                height: getResponsiveValue(wp(10), wp(10), wp(10), wp(6)),
-                width: getResponsiveValue(wp(10), wp(10), wp(10), wp(6)),
-                alignItems: 'center',
-                justifyContent: 'center',
-                // top: hp(0.3),
-                marginLeft: wp(1),
-              }}>
-              <CustomImage
-                source={images.email}
-                resizeMode="contain"
-                height={getResponsiveValue(wp(5), wp(5), wp(5), wp(3.5))}
-                width={getResponsiveValue(wp(5), wp(5), wp(5), wp(3.5))}
-              />
-            </View>
-            <BlankSpace width={wp(2)} />
-            <CustomText
-              text={userDetails.email || lngKey.NoDataFound}
-              fontFamily={FontsVariant.FigtreeSemiBold}
-              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_2xl)}
-              color={Colors.secondary_001}
-            />
-            <BlankSpace width={wp(2)} />
           </View>
         </LinearGradientWrapper>
       </View>
@@ -474,7 +477,7 @@ const ProfileDetails = () => {
       </ScrollView>
 
       <RBSheetWraper
-        height={getResponsiveValue(hp(32),wp(36),hp(36),wp(36))}
+        height={getResponsiveValue(hp(32), wp(36), hp(36), wp(36))}
         visible={showProfileDelete}
         onClose={() => setShowProfileDelete(false)}>
         <View>

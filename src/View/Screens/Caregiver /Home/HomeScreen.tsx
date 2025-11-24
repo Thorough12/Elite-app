@@ -243,7 +243,7 @@ export const HomeScreen = () => {
   };
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, paddingTop: hp(1) }}>
       <ImageViewModal visible={modalVisibleForImg} donwloadFile={certificateUrl} imageUrl={imageUrl} onClose={() => {
         setModalVisibleForImg(false);
         setImageUrl('')

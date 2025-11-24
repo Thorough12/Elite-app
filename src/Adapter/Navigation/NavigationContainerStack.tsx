@@ -4,7 +4,7 @@ import { Interceptor } from '../Axios/Interceptor';
 import { StackNavigation } from './StackNavigation';
 import { useAppDispatch } from '../Redux/Store/useAppDispatch';
 import { useEffect } from 'react';
-import { PermissionsAndroid, Platform } from 'react-native';
+import { PermissionsAndroid, Platform, View } from 'react-native';
 import {
   PERMISSIONS,
   RESULTS,
@@ -19,13 +19,14 @@ import messaging, {
 import { changeNewNotificationStatus, changeNewChatStatus } from '../../Model/Notification/notificationSlice';
 import { successMsg } from '../../Utils/messageUtils';
 import { getDeviceInfo } from '../../Utils/utilsMethods';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export const NavigationContainerStack = (): JSX.Element => {
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
-
+  const insets = useSafeAreaInsets();
   useEffect(() => {
-     getDeviceInfo(); // add devcie information
+    getDeviceInfo(); // add devcie information
     if (Platform.OS === 'android') {
       requestPermission();
       permissionForNotification();
@@ -86,7 +87,7 @@ export const NavigationContainerStack = (): JSX.Element => {
     // Foreground
     const unsubscribeForeground = messaging().onMessage(async remoteMessage => {
       console.log('Foreground FCM message:', remoteMessage);
-      
+
 
       //added forground notification
       const title = remoteMessage?.notification?.title ?? 'Notification';
@@ -96,7 +97,7 @@ export const NavigationContainerStack = (): JSX.Element => {
       const messageType = (remoteMessage?.data as any)?.type;
       if (title === 'Message') {
         dispatch(changeNewChatStatus(true));
-      }else{
+      } else {
         dispatch(changeNewNotificationStatus(true));
       }
 
@@ -114,17 +115,17 @@ export const NavigationContainerStack = (): JSX.Element => {
           remoteMessage,
         );
         // dispatch(changeNewNotificationStatus(true));
-         //added forground notification
-      const title = remoteMessage?.notification?.title ?? 'Notification';
-      const body = remoteMessage?.notification?.body ?? '';
+        //added forground notification
+        const title = remoteMessage?.notification?.title ?? 'Notification';
+        const body = remoteMessage?.notification?.body ?? '';
 
-      // mark chat flag for chat notifications
-      const messageType = (remoteMessage?.data as any)?.type;
-      if (title === 'Message') {
-        dispatch(changeNewChatStatus(true));
-      }else{
-        dispatch(changeNewNotificationStatus(true));
-      }
+        // mark chat flag for chat notifications
+        const messageType = (remoteMessage?.data as any)?.type;
+        if (title === 'Message') {
+          dispatch(changeNewChatStatus(true));
+        } else {
+          dispatch(changeNewNotificationStatus(true));
+        }
       },
     );
 
@@ -138,17 +139,17 @@ export const NavigationContainerStack = (): JSX.Element => {
             remoteMessage,
           );
           // dispatch(changeNewNotificationStatus(true));
-        //added forground notification
-      const title = remoteMessage?.notification?.title ?? 'Notification';
-      const body = remoteMessage?.notification?.body ?? '';
+          //added forground notification
+          const title = remoteMessage?.notification?.title ?? 'Notification';
+          const body = remoteMessage?.notification?.body ?? '';
 
-      // mark chat flag for chat notifications
-      const messageType = (remoteMessage?.data as any)?.type;
-      if (title === 'Message') {
-        dispatch(changeNewChatStatus(true));
-      }else{
-        dispatch(changeNewNotificationStatus(true));
-      }
+          // mark chat flag for chat notifications
+          const messageType = (remoteMessage?.data as any)?.type;
+          if (title === 'Message') {
+            dispatch(changeNewChatStatus(true));
+          } else {
+            dispatch(changeNewNotificationStatus(true));
+          }
         }
       });
 
@@ -160,8 +161,10 @@ export const NavigationContainerStack = (): JSX.Element => {
   };
 
   return (
-    <Interceptor>
-      <StackNavigation />
-    </Interceptor>
+    <View style={{ flex: 1, paddingBottom: Platform.OS === 'android' ? insets.bottom : 0 }}>
+      <Interceptor>
+        <StackNavigation />
+      </Interceptor>
+    </View>
   );
 };

@@ -1,6 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
 import React, { useEffect, useState, useCallback, useMemo, useRef } from 'react';
-import { View, FlatList, TouchableOpacity, ActivityIndicator, Linking, Alert, Platform, ScrollView } from 'react-native';
+import { View, FlatList, TouchableOpacity, ActivityIndicator, Linking, Alert, Platform, ScrollView, StatusBar } from 'react-native';
 import VideoPlayer from '../../../Components/Caregiver/VideoPlayer';
 import { CustomText } from '../../../Components/CustomText';
 import { textSize } from '../../../../Utils/textSize';
@@ -36,6 +36,7 @@ import { OnPlaybackStateChangedData } from 'react-native-video';
 import FastImage from 'react-native-fast-image';
 import { ImageViewModal } from '../../../Components/ImageViewModal';
 import { downloadFile } from '../../../../Utils/utilsMethods';
+import { useSafeArea } from '../../../../Adapter/SafeAreaView/useSafeArea';
 
 type Props = NativeStackScreenProps<
   ScreenParamList,
@@ -109,7 +110,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
   const { wp, hp } = useResponsive();
   const dispatch = useAppDispatch();
   const { translate } = useTranslate();
-
+  const {hasNotch,top} = useSafeArea();
   // Refs for tracking state
   const isInitialized = useRef(false);
   const certificateCreated = useRef(false);
@@ -382,7 +383,13 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
   }
 
   return (
-    <ScrollView style={{ flex: 1, backgroundColor: 'white' }}>
+    <View style={{ flex: 1, backgroundColor: 'black',paddingTop:top/1.7 }}>
+      <StatusBar
+        translucent
+        backgroundColor="transparent"
+        barStyle="light-content"
+      />
+    <ScrollView style={{ flex: 1, backgroundColor: 'white', }}>
       <ImageViewModal visible={modalVisibleForImg} donwloadFile={courseDetails?.course?.certificate} imageUrl={courseDetails?.course?.certificate_url_image} onClose={() => {
         setModalVisibleForImg(false);
       }} />
@@ -395,12 +402,13 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
           alignItems: 'center',
           justifyContent: 'center',
           position: 'absolute',
-          top: getOrientationValue(hp(2),wp(2)),
+          top: getOrientationValue(hp(2.5),wp(2)),
           left: getOrientationValue(wp(4),hp(4)),
           backgroundColor: 'rgba(255, 255, 255, 0.5)',
           zIndex: 10,
           borderWidth: 1,
           borderColor: 'rgba(255, 255, 255, 0.23)',
+          
         }}
         activeOpacity={0.7}
         onPress={handleGoBack}>
@@ -657,6 +665,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
         </TouchableOpacity>
       )}
     </ScrollView>
+    </View>
   );
 };
 

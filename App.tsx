@@ -6,7 +6,7 @@ import QueryClientProviderWrapper from './src/Adapter/TanstackQuery/QueryClientP
 
 function App(){
   return (
-    <GestureHandlerRootView style={{flex: 1}}>
+    <GestureHandlerRootView>
       <QueryClientProviderWrapper> 
       <NavigationContainers />
       </QueryClientProviderWrapper> 
