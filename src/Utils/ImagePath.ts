@@ -1,5 +1,4 @@
 import {ImageRequireSource} from 'react-native';
-import {Image} from 'react-native-reanimated/lib/typescript/Animated';
 export const images = {
   logo: require('../Assets/Images/logo.png') as ImageRequireSource,
   clap: require('../Assets/Images/clap.png') as ImageRequireSource,
@@ -166,4 +165,6 @@ export const images = {
   downloadImg: require('../Assets/Images/download.png') as ImageRequireSource,
   thumbUp: require('../Assets/Images/thumb-up.png') as ImageRequireSource,
   defautService:require('../Assets/Images/default_service.png') as ImageRequireSource,
+  zip:require('../Assets/Images/Zip.png') as ImageRequireSource,
+  information:require('../Assets/Images/Information.png') as ImageRequireSource,
 };

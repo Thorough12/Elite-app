@@ -34,7 +34,6 @@ import {
   UserType,
 } from '../../../Types/AuthTypes';
 import {
-  extractServicesByIds,
   formatDateOfBirth,
   isCaregiver,
   parseDateString,
@@ -47,7 +46,7 @@ import { END_POINTS } from '../../../Utils/constants';
 import { apiServices } from '../../../Adapter/Axios/axiosService';
 import { colorLog } from '../../../Utils/colorLog';
 import { ErrorMethods } from '../../../Utils/ErrorHandler';
-import { errorTypes, NavigationProp } from '../../../Model/Types/types';
+import { errorTypes, NavigationProp } from '../../../Types/types';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { CustomGoogleAutoComplete } from '../../Components/CustomGoogleAutoComplete';
 import { useFetchUserProfile } from '../../../Utils/apiCommonMethods';
@@ -371,7 +370,27 @@ const EditProfile = () => {
           cleanSuggetion={cleanSuggestion}
         />
         <BlankSpace height={hp(2)} />
-
+                <InputField
+                  inputTextFont={FontsVariant.FigtreeRegular}
+                  inputTextSize={textSize.small_2xl}
+                  variant={InputVariant.SECONDARY}
+                  placeHolder={translate(lngKey.EnterZipcode)}
+                  keyboardType="default"
+                  label={translate(lngKey.Zipcode)}
+                  leftIcon={true}
+                  leftImage={images.zip}
+                  onBlur={handleBlur('zipcode')}
+                  value={values.zipcode?.toString() || ''}
+                  error={errors.zipcode}
+                  isEnableError={
+                    !!(errors.zipcode && touched.zipcode)
+                  }
+                  onChangeText={(text) => {
+                    handleChange('zipcode')(text);
+                    // setcleanSuggestion(false);
+                  }}
+                />
+ <BlankSpace height={hp(2)} />
         <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}

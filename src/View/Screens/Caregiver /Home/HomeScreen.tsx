@@ -1,9 +1,11 @@
 /* eslint-disable react/react-in-jsx-scope */
 import {
+  Image,
   Keyboard,
   Platform,
   RefreshControl,
   ScrollView,
+  Text,
   TouchableOpacity,
   View,
 } from 'react-native';
@@ -222,13 +224,15 @@ export const HomeScreen = () => {
   ]);
   //if there is no data
   const isNoData =
-    !userDetails?.attendance?.is_logged_in &&
+    userDetails?.is_conn_to_agency &&
     (!openAppointmentSchedule || openAppointmentSchedule.length === 0) &&
     (!pendingAppointmentSchedule || pendingAppointmentSchedule.length === 0) &&
     (!ongoingAppointmentSchedule || ongoingAppointmentSchedule.length === 0) &&
     (!upComingAppointmentSchedule ||
       upComingAppointmentSchedule.length === 0) &&
     (!certificates || certificates.length === 0);
+
+  const isLocationUpdate = userDetails?.lat != null && userDetails?.lon != null;
 
   // Show skeleton during initial loading
   if (isInitialLoading) {
@@ -242,6 +246,7 @@ export const HomeScreen = () => {
     );
   };
 
+
   return (
     <View style={{ flex: 1, paddingTop: hp(1) }}>
       <ImageViewModal visible={modalVisibleForImg} donwloadFile={certificateUrl} imageUrl={imageUrl} onClose={() => {
@@ -251,190 +256,219 @@ export const HomeScreen = () => {
       }} />
       <Defaultbackground>
         {renderHeader()}
+        {!isLocationUpdate && <>
+          <BlankSpace height={hp(1)} />
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: wp(2), }}>
+            <CustomImage
+              source={images.information}
+              height={getResponsiveValue(wp(5), wp(4), wp(5), wp(3))}
+              width={getResponsiveValue(wp(5), wp(4), wp(5), wp(3))}
+              resizeMode="contain"
+            />
+            <Text style=
+              {{
+                fontSize: textSize.small_3x,
+                fontFamily: FontsVariant.FigtreeMedium,
+                color: Colors.secondary_055
+              }}>Update your location to access open shifts.</Text>
+          </View>
+        </>}
+
+
         <BlankSpace height={hp(2)} />
-
-
         {!userDetails?.is_conn_to_agency ? renderWelcomeNote() :
-          <ScrollView
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={{ flexGrow: 1 }}
-            refreshControl={
-              <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />
-            }>
-            <View style={{ width: wp(90) }}>
-              {userDetails?.attendance?.is_logged_in && (
-                <ClockInCard
-                  item={userDetails?.attendance}
-                  showClockModal={modalVisible.status}
-                  setShowClockModal={setModalVisible}
-                />
-              )}
-
-              {openAppointmentSchedule?.length > 0 && (
-                <>
-                  <BlankSpace height={getResponsiveValue(hp(1), wp(1), hp(1), wp(1))} />
-                  <CategoryHeader
-                    hideViewAllBtn={openAppointmentSchedule?.length <= 4}
-                    headText={translate(lngKey.OpenShift)}
-                    renderComponent={
-                      <Carousel
-                        loading={!isRefreshing && isFetchingOpenAppointments}
-                        data={openAppointmentSchedule?.slice(0, 4)}
-                        renderItem={({ item }: { item: Schedule }) => (
-                          <AppointmentCard
-                            hideWaiting
-                            onPress={() => {
-                              dispatch(setAppointmentId(item.id));
-                              navigation.navigate(Screens.PatientDetails);
-                            }}
-                            mainContainerStyle={{ marginRight: 15 }}
-                            item={item}
-                            cardWidth={wp(80)}
-                            setShowConfirmModal={val => setShowConfirmModal(val)}
-                            setShowRejectModal={val => setShowRejectModal(val)}
-                          />
-                        )}
-                        itemWidth={wp(80)}
-                        space={60}
-                      />
-                    }
-                    onPressViewAll={() =>
-                      navigation.navigate(Screens.OpenShiftScreen)
-                    }
-                  />
-                </>
-              )}
-
-              {pendingAppointmentSchedule?.length > 0 && (
-                <>
-                  <BlankSpace height={getResponsiveValue(hp(3), wp(3), hp(3), wp(3))} />
-                  <CategoryHeader
-                    hideViewAllBtn={pendingAppointmentSchedule?.length <= 4}
-                    headText={translate(lngKey.NewAssignedShift)}
-                    renderComponent={
-                      <Carousel
-                        loading={!isRefreshing && isFetchingPendingAppointments}
-                        data={pendingAppointmentSchedule?.slice(0, 4)}
-                        renderItem={({ item }: { item: Schedule }) => (
-                          <AppointmentCard
-                            onPress={() => {
-                              dispatch(setAppointmentId(item.id));
-                              navigation.navigate(Screens.PatientDetails);
-                            }}
-                            mainContainerStyle={{ marginRight: 15 }}
-                            item={item}
-                            cardWidth={wp(80)}
-                            setShowConfirmModal={val => setShowConfirmModal(val)}
-                            setShowRejectModal={val => setShowRejectModal(val)}
-                          />
-                        )}
-                        itemWidth={wp(80)}
-                        space={60}
-                      />
-                    }
-                    onPressViewAll={() =>
-                      navigation.navigate(Screens.NewAssignedShiftScreen)
-                    }
-                  />
-                </>
-              )}
-
-              {ongoingAppointmentSchedule?.length > 0 && (
-                <>
-                  <BlankSpace height={getResponsiveValue(hp(3), wp(3), hp(3), wp(3))} />
-                  <CategoryHeader
-                    hideViewAllBtn={ongoingAppointmentSchedule?.length <= 4}
-                    headText={translate(lngKey.CurrentShift)}
-                    renderComponent={
-                      <Carousel
-                        loading={!isRefreshing && isFetchingOngoingAppointments}
-                        data={ongoingAppointmentSchedule?.slice(0, 4)}
-                        renderItem={({ item }: { item: any }) => (
-                          <CurrentShiftCard
-                            mainContainerStyle={{ marginRight: 15 }}
-                            item={item}
-                            onPress={() => {
-                              dispatch(setAppointmentId(item.id));
-                              navigation.navigate(Screens.AppointmentDetails);
-                            }}
-                          />
-                        )}
-                        itemWidth={wp(80)}
-                      />
-                    }
-                    onPressViewAll={() =>
-                      navigation.navigate(Screens.UpcomingShiftScreen)
-                    }
-                  />
-                </>
-              )}
-
-              {upComingAppointmentSchedule?.length > 0 && (
-                <>
-                  <BlankSpace height={getResponsiveValue(hp(3), wp(3), hp(3), wp(3))} />
-                  <CategoryHeader
-                    hideViewAllBtn={upComingAppointmentSchedule?.length <= 4}
-                    headText={translate(lngKey.UpcomingShifts)}
-                    renderComponent={
-                      <Carousel
-                        loading={!isRefreshing && isFetchingUpcomingAppointments}
-                        data={upComingAppointmentSchedule?.slice(0, 4)}
-                        renderItem={({ item }: { item: any }) => (
-                          <UpcomingSiftCard
-                            onPress={() => {
-                              dispatch(setAppointmentId(item.id));
-                              navigation.navigate(Screens.PatientDetails);
-                            }}
-                            mainContainerStyle={{ marginRight: 15 }}
-                            item={item}
-                            cardWidth={wp(80)}
-                            cardHeight={getResponsiveValue(hp(30), hp(70), hp(30), hp(50))}
-                            setShowCancelModal={val => setShowRejectModal(val)}
-                          />
-                        )}
-                        itemWidth={wp(80)}
-                      />
-                    }
-                    onPressViewAll={() =>
-                      navigation.navigate(Screens.UpcomingShiftScreen)
-                    }
-                  />
-                </>
-              )}
-
-              {certificates.length > 0 && (
-                <View>
-                  <BlankSpace height={hp(3)} />
-                  <CategoryHeader
-                    hideViewAllBtn
-                    headText={translate(lngKey.Certificate)}
-                    renderComponent={
-                      <Carousel
-                        data={certificates}
-                        itemWidth={wp(80)}
-                        space={60}
-                        renderItem={({ item }: { item: Certificate }) => (
-                          <TouchableOpacity
-                            onPress={() => {
-                              setModalVisibleForImg(true);
-                              setImageUrl(item.certificate_url_image)
-                              setCertificateUrl(item?.certificate_url_pdf)
-                            }}
-                          >
-                            <CertificateCard 
-                            cardWidth={getResponsiveValue(wp(34), wp(34), wp(30), wp(30))}
-                            cardHeight={getResponsiveValue(wp(34), wp(34), hp(15), hp(35))}
-                             item={item}  />
-                          </TouchableOpacity>
-                        )}
-                      />
-                    }
-                  />
-                </View>
-              )}
-              <BlankSpace height={getResponsiveValue(hp(2), hp(2), hp(2), hp(5))} />
+          isNoData ? (
+            <View
+              style={{
+                flex: 1,
+                justifyContent: 'center',
+                alignSelf: 'center'
+              }}>
+              <Text style={{ fontSize: textSize.medium_1x, color: Colors.secondary_004 }}>
+                {'No Schedule Available'}
+              </Text>
             </View>
-          </ScrollView>}
+          ) : (
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={{ flexGrow: 1 }}
+              refreshControl={
+                <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />
+              }>
+              <View style={{ width: wp(90) }}>
+                {userDetails?.attendance?.is_logged_in && (
+                  <ClockInCard
+                    item={userDetails?.attendance}
+                    showClockModal={modalVisible.status}
+                    setShowClockModal={setModalVisible}
+                  />
+                )}
+
+                {openAppointmentSchedule?.length > 0 && (
+                  <>
+                    <BlankSpace height={getResponsiveValue(hp(1), wp(1), hp(1), wp(1))} />
+                    <CategoryHeader
+                      hideViewAllBtn={openAppointmentSchedule?.length <= 4}
+                      headText={translate(lngKey.OpenShift)}
+                      renderComponent={
+                        <Carousel
+                          loading={!isRefreshing && isFetchingOpenAppointments}
+                          data={openAppointmentSchedule?.slice(0, 4)}
+                          renderItem={({ item }: { item: Schedule }) => (
+                            <AppointmentCard
+                              hideWaiting
+                              onPress={() => {
+                                dispatch(setAppointmentId(item.id));
+                                navigation.navigate(Screens.PatientDetails);
+                              }}
+                              mainContainerStyle={{ marginRight: 15 }}
+                              item={item}
+                              cardWidth={wp(80)}
+                              setShowConfirmModal={val => setShowConfirmModal(val)}
+                              setShowRejectModal={val => setShowRejectModal(val)}
+                            />
+                          )}
+                          itemWidth={wp(80)}
+                          space={60}
+                        />
+                      }
+                      onPressViewAll={() =>
+                        navigation.navigate(Screens.OpenShiftScreen)
+                      }
+                    />
+                  </>
+                )}
+
+                {pendingAppointmentSchedule?.length > 0 && (
+                  <>
+                    <BlankSpace height={getResponsiveValue(hp(3), wp(3), hp(3), wp(3))} />
+                    <CategoryHeader
+                      hideViewAllBtn={pendingAppointmentSchedule?.length <= 4}
+                      headText={translate(lngKey.NewAssignedShift)}
+                      renderComponent={
+                        <Carousel
+                          loading={!isRefreshing && isFetchingPendingAppointments}
+                          data={pendingAppointmentSchedule?.slice(0, 4)}
+                          renderItem={({ item }: { item: Schedule }) => (
+                            <AppointmentCard
+                              onPress={() => {
+                                dispatch(setAppointmentId(item.id));
+                                navigation.navigate(Screens.PatientDetails);
+                              }}
+                              mainContainerStyle={{ marginRight: 15 }}
+                              item={item}
+                              cardWidth={wp(80)}
+                              setShowConfirmModal={val => setShowConfirmModal(val)}
+                              setShowRejectModal={val => setShowRejectModal(val)}
+                            />
+                          )}
+                          itemWidth={wp(80)}
+                          space={60}
+                        />
+                      }
+                      onPressViewAll={() =>
+                        navigation.navigate(Screens.NewAssignedShiftScreen)
+                      }
+                    />
+                  </>
+                )}
+
+                {ongoingAppointmentSchedule?.length > 0 && (
+                  <>
+                    <BlankSpace height={getResponsiveValue(hp(3), wp(3), hp(3), wp(3))} />
+                    <CategoryHeader
+                      hideViewAllBtn={ongoingAppointmentSchedule?.length <= 4}
+                      headText={translate(lngKey.CurrentShift)}
+                      renderComponent={
+                        <Carousel
+                          loading={!isRefreshing && isFetchingOngoingAppointments}
+                          data={ongoingAppointmentSchedule?.slice(0, 4)}
+                          renderItem={({ item }: { item: any }) => (
+                            <CurrentShiftCard
+                              mainContainerStyle={{ marginRight: 15 }}
+                              item={item}
+                              onPress={() => {
+                                dispatch(setAppointmentId(item.id));
+                                navigation.navigate(Screens.AppointmentDetails);
+                              }}
+                            />
+                          )}
+                          itemWidth={wp(80)}
+                        />
+                      }
+                      onPressViewAll={() =>
+                        navigation.navigate(Screens.UpcomingShiftScreen)
+                      }
+                    />
+                  </>
+                )}
+
+                {upComingAppointmentSchedule?.length > 0 && (
+                  <>
+                    <BlankSpace height={getResponsiveValue(hp(3), wp(3), hp(3), wp(3))} />
+                    <CategoryHeader
+                      hideViewAllBtn={upComingAppointmentSchedule?.length <= 4}
+                      headText={translate(lngKey.UpcomingShifts)}
+                      renderComponent={
+                        <Carousel
+                          loading={!isRefreshing && isFetchingUpcomingAppointments}
+                          data={upComingAppointmentSchedule?.slice(0, 4)}
+                          renderItem={({ item }: { item: any }) => (
+                            <UpcomingSiftCard
+                              onPress={() => {
+                                dispatch(setAppointmentId(item.id));
+                                navigation.navigate(Screens.PatientDetails);
+                              }}
+                              mainContainerStyle={{ marginRight: 15 }}
+                              item={item}
+                              cardWidth={wp(80)}
+                              cardHeight={getResponsiveValue(hp(30), hp(70), hp(30), hp(50))}
+                              setShowCancelModal={val => setShowRejectModal(val)}
+                            />
+                          )}
+                          itemWidth={wp(80)}
+                        />
+                      }
+                      onPressViewAll={() =>
+                        navigation.navigate(Screens.UpcomingShiftScreen)
+                      }
+                    />
+                  </>
+                )}
+
+                {certificates.length > 0 && (
+                  <View>
+                    <BlankSpace height={hp(3)} />
+                    <CategoryHeader
+                      hideViewAllBtn
+                      headText={translate(lngKey.Certificate)}
+                      renderComponent={
+                        <Carousel
+                          data={certificates}
+                          itemWidth={wp(80)}
+                          space={60}
+                          renderItem={({ item }: { item: Certificate }) => (
+                            <TouchableOpacity
+                              onPress={() => {
+                                setModalVisibleForImg(true);
+                                setImageUrl(item.certificate_url_image)
+                                setCertificateUrl(item?.certificate_url_pdf)
+                              }}
+                            >
+                              <CertificateCard
+                                cardWidth={getResponsiveValue(wp(34), wp(34), wp(30), wp(30))}
+                                cardHeight={getResponsiveValue(wp(34), wp(34), hp(15), hp(35))}
+                                item={item} />
+                            </TouchableOpacity>
+                          )}
+                        />
+                      }
+                    />
+                  </View>
+                )}
+                <BlankSpace height={getResponsiveValue(hp(2), hp(2), hp(2), hp(5))} />
+              </View>
+            </ScrollView>)}
 
       </Defaultbackground>
 

@@ -131,29 +131,35 @@ export const Validations = {
     .required('Role is required')
     .oneOf(['client', 'caregiver', 'agency'], 'Invalid role'),
 
-  state: string().required('State is required'),
+  state: string(),
 
-  city: string().required('City is required'),
+  city: string(),
 
   zipcode: number()
-    .typeError('Zipcode must be a number')
-    .required('Zipcode is required'),
+    .nullable()
+    .transform((value, originalValue) => {
+      if (originalValue === '') {
+        return null;
+      }
+      return value;
+    })
+    .typeError('Zipcode must be a number'),
   // .test(
   //   'len',
   //   'Zipcode must be 6 digits',
   //   val => typeof val === 'number' && val.toString().length === 6
   // ),
 
-  lat: number().required('Latitude is required'),
+  lat: number().nullable(),
 
-  lon: number().required('Longitude is required'),
+  lon: number().nullable(),
 
-  street_address: string().required('Street address is required'),
+  street_address: string(),
   country: string(),
   language: string(),
 
   profile_picture_url: string(),
-  gender: string().required('Gender is required'),
+  gender: string(),
   user_description: string().required('Bio is required'),
   services: array().of(string()),
 };

@@ -342,6 +342,8 @@ export const cn = {
     ClockOut: '打卡下班',
     ClockInTime: '打卡時間',
     Tasks: '任務',
-    AllTasks: '所有任務'
+    AllTasks: '所有任務',
+    Zipcode: '郵政編號',
+    EnterZipcode: '請輸入郵政編號'
   },
 };

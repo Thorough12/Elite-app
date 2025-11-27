@@ -197,6 +197,7 @@ const TrainingScreen = () => {
       {/* Main Content Wrapper */}
       <View style={{ flex: 1, }}>
         <View style={{ paddingHorizontal: wp(4) }}>
+          <BlankSpace height={hp(2)} />
           <CustomText
             text={translate(lngKey.MedicalTrainingModules)}
             fontSize={getResponsiveValue(textSize.medium_3x, textSize.small_3xl, textSize.medium_1x, textSize.small_4x)}

@@ -354,6 +354,8 @@ export const sp = {
     ClockOut: 'Fichar salida',
     ClockInTime: 'Hora de entrada',
     Tasks: 'Tareas',
-    AllTasks: 'Todas las tareas'
+    AllTasks: 'Todas las tareas',
+    Zipcode: 'Código postal',
+    EnterZipcode: 'Introduce el código postal'
   },
 };

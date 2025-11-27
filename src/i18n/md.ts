@@ -341,6 +341,8 @@ export const md = {
     ClockOut: '打卡下班',
     ClockInTime: '打卡时间',
     Tasks: '任务',
-    AllTasks: '所有任务'
+    AllTasks: '所有任务',
+    Zipcode: '邮政编码',
+    EnterZipcode: '请输入邮政编码'
   },
 };

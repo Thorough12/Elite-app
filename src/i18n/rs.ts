@@ -352,6 +352,8 @@ export const rs = {
     ClockOut: 'Отметить уход',
     ClockInTime: 'Время прихода',
     Tasks: 'Задачи',
-    AllTasks: 'Все задачи'
+    AllTasks: 'Все задачи',
+    Zipcode: 'Почтовый индекс',
+    EnterZipcode: 'Введите почтовый индекс'
   },
 };

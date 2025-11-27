@@ -349,6 +349,8 @@ export const hc = {
     ClockOut: 'Soti anrejistre',
     ClockInTime: 'Lè antre',
     Tasks: 'Tach',
-    AllTasks: 'Tout tach yo'
+    AllTasks: 'Tout tach yo',
+    Zipcode: 'Kòd postal',
+    EnterZipcode: 'Antre kòd postal'
   },
 };

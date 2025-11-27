@@ -357,6 +357,8 @@ export const fr = {
     ClockOut: 'Pointer la sortie',
     ClockInTime: 'Heure de pointage',
     Tasks: 'Tâches',
-    AllTasks: 'Toutes les tâches'
+    AllTasks: 'Toutes les tâches',
+    Zipcode: 'Code postal',
+    EnterZipcode: 'Entrez le code postal'
   },
 };

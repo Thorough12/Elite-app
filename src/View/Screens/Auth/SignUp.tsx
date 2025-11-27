@@ -227,7 +227,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
 
   const renderInputFields = () => {
     return (
-      <View style={{ paddingHorizontal: scaleSize(20), paddingVertical: scaleVerticalSize(15) }}>
+      <View style={{ paddingHorizontal: scaleSize(20), }}>
         <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={getResponsiveValue(textSize.small_2xl, textSize.small_2x, textSize.small_2x, textSize.small_1xl)}
@@ -323,7 +323,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
           value={values.street_address}
           error={
             errors.street_address ||
-            errors.zipcode ||
+            // errors.zipcode ||
             errors.city ||
             errors.state ||
             errors.lat ||
@@ -331,7 +331,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
           }
           isEnableError={
             !!(errors.street_address && touched.street_address) ||
-            !!(errors.zipcode && touched.zipcode) ||
+            // !!(errors.zipcode && touched.zipcode) ||
             !!(errors.city && touched.city) ||
             !!(errors.state && touched.state) ||
             !!(errors.lat && touched.lat) ||
@@ -342,12 +342,34 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
             setcleanSuggestion(false);
           }}
         />
-        <CustomGoogleAutoComplete
+         <CustomGoogleAutoComplete
           text={values.street_address}
           label={translate(lngKey.Location)}
           placeData={handelPlaces}
           cleanSuggetion={cleanSuggestion}
         />
+        <BlankSpace height={hp(2)} />
+        <InputField
+          inputTextFont={FontsVariant.FigtreeRegular}
+          inputTextSize={textSize.small_2xl}
+          variant={InputVariant.SECONDARY}
+          placeHolder={translate(lngKey.EnterZipcode)}
+          keyboardType="default"
+          label={translate(lngKey.Zipcode)}
+          leftIcon={true}
+          leftImage={images.zip}
+          onBlur={handleBlur('zipcode')}
+          value={values.zipcode?.toString() || ''}
+          error={errors.zipcode}
+          isEnableError={
+            !!(errors.zipcode && touched.zipcode)
+          }
+          onChangeText={(text) => {
+            handleChange('zipcode')(text);
+            // setcleanSuggestion(false);
+          }}
+        />
+       
         <BlankSpace height={hp(2)} />
         <CustomText
           text={translate(lngKey.DOB)}
@@ -364,7 +386,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
               inputTextFont={FontsVariant.FigtreeRegular}
               inputTextSize={textSize.small_2xl}
               variant={InputVariant.SECONDARY}
-              placeHolder={translate(lngKey.DD)}
+              placeHolder={`  ${translate(lngKey.DD)}`}
               keyboardType="numeric"
               onChangeText={text => {
                 setFieldValue('dob.day', text);
@@ -382,7 +404,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
               inputTextFont={FontsVariant.FigtreeRegular}
               inputTextSize={textSize.small_2xl}
               variant={InputVariant.SECONDARY}
-              placeHolder={translate(lngKey.MM)}
+              placeHolder={`  ${translate(lngKey.MM)}`}
               keyboardType="numeric"
               onChangeText={text => {
                 setFieldValue('dob.month', text);
@@ -400,7 +422,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
               inputTextFont={FontsVariant.FigtreeRegular}
               inputTextSize={textSize.small_2xl}
               variant={InputVariant.SECONDARY}
-              placeHolder={translate(lngKey.YYYY)}
+              placeHolder={`  ${translate(lngKey.YYYY)}`}
               keyboardType="numeric"
               onChangeText={text => {
                 setFieldValue('dob.year', text);
@@ -446,96 +468,96 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
     );
   };
 
-  const renderCareGiverInputFields = () => {
-    return (
-      <>
-        <View style={{ paddingHorizontal: wp(5) }}>
-          <BlankSpace height={hp(1.5)} />
-          <View>
-            <CustomDropdown
-              label={translate(lngKey.Role)}
-              data={[
-                { label: lngKey.Client, value: 'client' },
-                { label: lngKey.Caregiver, value: 'caregiver' },
-                { label: lngKey.Agency, value: 'agency' },
-              ]}
-              values={values.role} // Formik current value
-              onSelect={value => setFieldValue('role', value)}
-              placeholder={translate(lngKey.Selectrole)}
-              leftIcon={images.person}
-            />
-            <BlankSpace height={hp(1.5)} />
-            <InputField
-              inputTextFont={FontsVariant.FigtreeRegular}
-              inputTextSize={textSize.small_2xl}
-              variant={InputVariant.SECONDARY}
-              placeHolder={translate(lngKey.Enternumber)}
-              keyboardType="numeric"
-              label={translate(lngKey.SocialSecuritynumber)}
-              leftIcon={true}
-              leftImage={images.shieldcheck}
-            />
-            <BlankSpace height={hp(2)} />
+  // const renderCareGiverInputFields = () => {
+  //   return (
+  //     <>
+  //       <View style={{ paddingHorizontal: wp(5) }}>
+  //         <BlankSpace height={hp(1.5)} />
+  //         <View>
+  //           <CustomDropdown
+  //             label={translate(lngKey.Role)}
+  //             data={[
+  //               { label: lngKey.Client, value: 'client' },
+  //               { label: lngKey.Caregiver, value: 'caregiver' },
+  //               { label: lngKey.Agency, value: 'agency' },
+  //             ]}
+  //             values={values.role} // Formik current value
+  //             onSelect={value => setFieldValue('role', value)}
+  //             placeholder={translate(lngKey.Selectrole)}
+  //             leftIcon={images.person}
+  //           />
+  //           <BlankSpace height={hp(1.5)} />
+  //           <InputField
+  //             inputTextFont={FontsVariant.FigtreeRegular}
+  //             inputTextSize={textSize.small_2xl}
+  //             variant={InputVariant.SECONDARY}
+  //             placeHolder={translate(lngKey.Enternumber)}
+  //             keyboardType="numeric"
+  //             label={translate(lngKey.SocialSecuritynumber)}
+  //             leftIcon={true}
+  //             leftImage={images.shieldcheck}
+  //           />
+  //           <BlankSpace height={hp(2)} />
 
-            <View
-              style={{
-                backgroundColor: '#F4F2F9',
-                width: wp(90),
-                height: wp(18),
-                flexDirection: 'row',
-                alignItems: 'center',
-                borderRadius: wp(3),
-                paddingHorizontal: wp(5),
-                justifyContent: 'space-between',
-              }}>
-              <View
-                style={{
-                  backgroundColor: Colors.secondary_001,
-                  width: wp(14),
-                  height: wp(14),
-                  borderRadius: wp(3),
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  marginRight: wp(4),
-                }}>
-                <CustomImage
-                  source={images.marker}
-                  resizeMode="contain"
-                  width={wp(8)}
-                  height={wp(8)}
-                />
-              </View>
+  //           <View
+  //             style={{
+  //               backgroundColor: '#F4F2F9',
+  //               width: wp(90),
+  //               height: wp(18),
+  //               flexDirection: 'row',
+  //               alignItems: 'center',
+  //               borderRadius: wp(3),
+  //               paddingHorizontal: wp(5),
+  //               justifyContent: 'space-between',
+  //             }}>
+  //             <View
+  //               style={{
+  //                 backgroundColor: Colors.secondary_001,
+  //                 width: wp(14),
+  //                 height: wp(14),
+  //                 borderRadius: wp(3),
+  //                 alignItems: 'center',
+  //                 justifyContent: 'center',
+  //                 marginRight: wp(4),
+  //               }}>
+  //               <CustomImage
+  //                 source={images.marker}
+  //                 resizeMode="contain"
+  //                 width={wp(8)}
+  //                 height={wp(8)}
+  //               />
+  //             </View>
 
-              <View style={{ flex: 1 }}>
-                <CustomText
-                  text={translate(lngKey.Location)}
-                  fontFamily={FontsVariant.FigtreeSemiBold}
-                  fontSize={textSize.small_4x}
-                  color={Colors.secondary_003}
-                />
-                <BlankSpace height={hp(0.5)} />
-                <CustomText
-                  text={translate(lngKey.Choosenearbylocation)}
-                  fontFamily={FontsVariant.FigtreeRegular}
-                  fontSize={textSize.small_3x}
-                  color={Colors.secondary_004}
-                />
-              </View>
+  //             <View style={{ flex: 1 }}>
+  //               <CustomText
+  //                 text={translate(lngKey.Location)}
+  //                 fontFamily={FontsVariant.FigtreeSemiBold}
+  //                 fontSize={textSize.small_4x}
+  //                 color={Colors.secondary_003}
+  //               />
+  //               <BlankSpace height={hp(0.5)} />
+  //               <CustomText
+  //                 text={translate(lngKey.Choosenearbylocation)}
+  //                 fontFamily={FontsVariant.FigtreeRegular}
+  //                 fontSize={textSize.small_3x}
+  //                 color={Colors.secondary_004}
+  //               />
+  //             </View>
 
-              <CustomSwitch />
-            </View>
-            <BlankSpace height={hp(2)} />
-            <CustomDropdown
-              label={translate(lngKey.Location)}
-              data={Dropdowndata}
-              placeholder={translate(lngKey.Chooselocation)}
-              leftIcon={images.locationmarker}
-            />
-          </View>
-        </View>
-      </>
-    );
-  };
+  //             <CustomSwitch />
+  //           </View>
+  //           <BlankSpace height={hp(2)} />
+  //           <CustomDropdown
+  //             label={translate(lngKey.Location)}
+  //             data={Dropdowndata}
+  //             placeholder={translate(lngKey.Chooselocation)}
+  //             leftIcon={images.locationmarker}
+  //           />
+  //         </View>
+  //       </View>
+  //     </>
+  //   );
+  // };
 
   const renderButton = () => {
     return (
@@ -586,7 +608,13 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
           backgroundColor={Colors.secondary_001}
           barStyle="dark-content"
         />
-        <KeyboardAvoidingView
+       
+            <BlankSpace height={getOrientationValue(scaleHeight(6), scaleWidth(6))} />
+            {renderTitle()}
+            <BlankSpace height={getOrientationValue(scaleHeight(3), scaleWidth(3))} />
+            {renderUserSelection()}
+            <BlankSpace height={getOrientationValue(scaleHeight(3), scaleWidth(3))} />
+ <KeyboardAvoidingView
           style={{ flex: 1 }}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}>
@@ -595,14 +623,10 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={{ paddingBottom: hp(3) }} // Adjusted padding here
             showsVerticalScrollIndicator={false}>
-            <BlankSpace height={getOrientationValue(scaleHeight(6), scaleWidth(6))} />
-            {renderTitle()}
-            <BlankSpace height={getOrientationValue(scaleHeight(3), scaleWidth(3))} />
-            {renderUserSelection()}
             {renderInputFields()}
             {values.role === 'caregiver' && (
               <View style={{ paddingHorizontal: wp(5) }}>
-                <BlankSpace height={hp(1.5)} />
+                {/* <BlankSpace height={hp(1.5)} /> */}
                 <InputField
                   inputTextFont={FontsVariant.FigtreeRegular}
                   inputTextSize={textSize.small_2xl}

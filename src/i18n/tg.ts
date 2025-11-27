@@ -361,6 +361,8 @@ export const tg = {
     ClockOut: 'Mag-time out',
     ClockInTime: 'Oras ng pag-time in',
     Tasks: 'Mga Gawain',
-    AllTasks: 'Lahat ng Gawain'
+    AllTasks: 'Lahat ng Gawain',
+    Zipcode: 'Zip code',
+    EnterZipcode: 'Ilagay ang zip code'
   },
 };

@@ -350,8 +350,10 @@ export const pl = {
     YouClockFirst: 'Najpierw musisz się odbić',
     ClockInStart: 'Rozpoczęcie odbicia',
     ClockOut: 'Odbicie wyjścia',
-    ClockInTime: 'Godzina wejścia',
+    ClockInTime: 'Czas rozpoczęcia pracy',
     Tasks: 'Zadania',
-    AllTasks: 'Wszystkie zadania'
+    AllTasks: 'Wszystkie zadania',
+    Zipcode: 'Kod pocztowy',
+    EnterZipcode: 'Wpisz kod pocztowy'
   },
 };

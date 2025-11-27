@@ -339,7 +339,7 @@ export const useOpenAppointments = (accessToken: string) => {
       }
     },
     onError: (error: errorTypes) => {
-      console.error('Upcoming appointment fetch failed', error);
+      console.error('Open appointment fetch failed', error);
     },
   });
 

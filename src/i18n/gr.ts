@@ -356,6 +356,8 @@ export const gr = {
     ClockOut: 'Ausstempeln',
     ClockInTime: 'Einstempelzeit',
     Tasks: 'Aufgaben',
-    AllTasks: 'Alle Aufgaben'
+    AllTasks: 'Alle Aufgaben',
+    Zipcode: 'Postleitzahl',
+    EnterZipcode: 'Postleitzahl eingeben'
   },
 };

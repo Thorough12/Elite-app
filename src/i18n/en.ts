@@ -359,5 +359,7 @@ export const en = {
     ClockInTime:'Clock in time',
     Tasks:'Tasks',
     AllTasks: 'All Tasks',
+    Zipcode:'Zipcode',
+    EnterZipcode:"Enter Zipcode",
   },
 };
