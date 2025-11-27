@@ -160,14 +160,14 @@ const Chat = ({navigation}: Props): JSX.Element => {
     setShowAttachmentOptions(false);
     // TODO: Implement image picker logic
     onImageGalleryClick();
-    console.log('Select Image');
+
   };
 
   const handleSelectFile = () => {
     setShowAttachmentOptions(false);
     // TODO: Implement file picker logic
     handleFilePick();
-    console.log('Select File');
+
   };
 
   const onImageGalleryClick = useCallback(async () => {
@@ -194,7 +194,7 @@ const Chat = ({navigation}: Props): JSX.Element => {
         },
         res => {
           if (res.didCancel) {
-            console.log('User cancelled');
+
           } else if (res.errorCode) {
             console.log('ImagePickerError: ', res.errorMessage);
           } else {
@@ -207,7 +207,7 @@ const Chat = ({navigation}: Props): JSX.Element => {
   }, []);
 
   const handleFilePick = async () => {
-    console.log('handleFilePick');
+
     try {
       const [file] = await pick({
         mode: 'import',

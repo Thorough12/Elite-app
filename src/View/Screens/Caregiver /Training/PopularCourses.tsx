@@ -112,9 +112,7 @@ const PopularCourses = () => {
   };
 
   useEffect(() => {
-    console.log(
-      'PopularCourses - Initial useEffect - fetching popular courses...',
-    );
+
     if (access_token) {
       getPopularCourses({page: 1, limit: 10});
     }

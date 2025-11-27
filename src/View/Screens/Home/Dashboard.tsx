@@ -129,9 +129,9 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
     );
   };
 
-  console.log('====================================');
+
   console.log(isAllListsEmpty());
-  console.log('====================================');
+
 
   useEffect(() => {
     fetchServices({ page: 1, limit: 10, service: '' });

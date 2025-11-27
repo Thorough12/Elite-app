@@ -63,7 +63,7 @@ const TrainingScreen = () => {
   const dispatch = useAppDispatch();
   const { translate } = useTranslate();
   const { hasNotch, top } = useSafeArea();
-  console.log("----", top)
+
 
   const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
   const [searchText, setSearchText] = useState('');
@@ -193,7 +193,7 @@ const TrainingScreen = () => {
         backgroundColor={Colors.secondary_050}
         barStyle="dark-content"
       />
-   
+
       {/* Main Content Wrapper */}
       <View style={{ flex: 1, }}>
         <View style={{ paddingHorizontal: wp(4) }}>

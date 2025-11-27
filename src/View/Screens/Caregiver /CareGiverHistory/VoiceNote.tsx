@@ -431,7 +431,6 @@ const VoiceNote = () => {
   };
 
   const handleReset = () => {
-    console.log('handel reset................')
     if (isRecording) {
       AudioRecord.stop();
       stopRecordingTimer();

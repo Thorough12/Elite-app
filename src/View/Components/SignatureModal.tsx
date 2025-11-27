@@ -43,7 +43,6 @@ const SignatureModal: React.FC<SignatureModalProps> = ({
   };
 
   const handleEmpty = () => {
-    console.log('Empty signature');
   };
 
   return (
@@ -91,7 +90,7 @@ const SignatureModal: React.FC<SignatureModalProps> = ({
               `}
             />
           </View>
-        
+
           <BlankSpace height={hp(2)} />
           <TouchableOpacity onPress={onClose}>
             <CustomText
@@ -132,4 +131,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default SignatureModal; 
+export default SignatureModal;

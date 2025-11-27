@@ -106,7 +106,6 @@ const Settings = ({ navigation }: Props): JSX.Element => {
       const { data, message, sucess } = response;
 
       if (sucess) {
-        console.log('Radius updated successfully');
         ToastMessage.TOAST_LONG_BOTTOM(message);
         dispatch(setUser({ ...userDetails, radius: data?.radious }));
         // Handle success (show toast, update UI, etc.)
@@ -142,7 +141,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
   const styles = StyleSheet.create({
     mainContainer: {
       backgroundColor: Colors.secondary_057,
-      // backgroundColor: 'lightgreen', 
+      // backgroundColor: 'lightgreen',
       width: getResponsiveValue(wp(44), wp(28), wp(44), wp(29)),
       height: getResponsiveValue(wp(35), wp(28), wp(35), wp(26)),
       borderRadius: getResponsiveValue(wp(8), wp(3), wp(8), wp(5)),
@@ -371,7 +370,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
             15
           </Text>
         </View>
-        
+
       </View>
     );
   };
@@ -847,7 +846,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
                 )}
                 variant={ButtonVariant.blueTransparent}
                 onPress={() => setShowLogoutModal(false)}
-                titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x), 
+                titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.small_4x), getSize(SizeType.small_4x),
                   getSize(SizeType.medium_5x))}
                 isButtonDisabled={false}
               />

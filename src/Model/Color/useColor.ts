@@ -10,7 +10,6 @@ import {ThemeType} from '../Theme/themeSlice';
 export const useColor = () => {
   const [allColors, setAllColors] = useState<ColorObject>(light);
   const theme = useTheme();
-  // console.log(allColors, 'checking');
   useEffect(() => {
     if (theme.getCurrentTheme() === ThemeType.LIGHT) {
       setAllColors(light);

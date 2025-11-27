@@ -89,7 +89,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
   const { scaleSize, scaleVerticalSize, scaleHeight, scaleWidth, scaleFont } = useDimensions();
 
 
-  console.log('sd', wp(1));
+
 
   const Colors = useColor();
   const { getSize } = useSize();
@@ -457,7 +457,6 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
   };
 
   const loginWithGoogle = () => {
-    console.log('call the login with google function.')
     GoogleSignin.configure({
       scopes: [
         'profile',
@@ -624,7 +623,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
                   s.setFieldValue('role', 'caregiver');
                 }}
               />
-            </View> 
+            </View>
           {/* </View> */}
           <BlankSpace height={hp(3)} />
           <InputField

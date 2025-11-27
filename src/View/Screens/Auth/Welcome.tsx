@@ -35,9 +35,6 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
   const { translate } = useTranslate();
   const { isPortrait, scaleSize, scaleVerticalSize } = useDimensions();
   const insets = useSafeAreaInsets();
-  console.log('====================================');
-  console.log(wp(1), hp(2));
-  console.log('====================================');
 
   const splashText = lngKey.WelcometoElite;
   const splashSubText = lngKey.YourTrustedHomeCare;

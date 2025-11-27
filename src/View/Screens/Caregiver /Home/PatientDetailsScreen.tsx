@@ -418,7 +418,7 @@ const PatientDetails = () => {
                         schedule_id: appointmentDetails?.schedule?.id,
                       };
 
-                      // console.log('body', body);
+
                       doCheckIn({ body })
                         .then((res: any) => {
                           console.log('Response', res);
