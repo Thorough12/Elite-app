@@ -104,7 +104,7 @@ const ProfileDetails = () => {
   });
 
   const onDeleteClick = () => {
-    console.log('Delete called successfully');
+
     mutateDelete();
   };
 

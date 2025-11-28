@@ -114,7 +114,7 @@ const ProfilePhotoUploader = ({
         },
         res => {
           if (res.didCancel) {
-            console.log('User cancelled');
+
           } else if (res.errorCode) {
             console.log('ImagePickerError: ', res.errorMessage);
           } else {
@@ -140,7 +140,7 @@ const ProfilePhotoUploader = ({
 
       launchCamera(options, res => {
         if (res.didCancel) {
-          console.log('User cancelled image picker');
+
         } else if (res.errorCode) {
           console.log('ImagePicker Error: ', res.errorMessage);
         } else {
@@ -247,7 +247,7 @@ const ProfilePhotoUploader = ({
           right: 0,
         }}
         onPress={openImagePicker}>
-        <CustomImage source={images.camera} 
+        <CustomImage source={images.camera}
         height={getResponsiveValue(wp(5),wp(5),wp(5),wp(2.5))}
          width={getResponsiveValue(wp(5),wp(5),wp(5),wp(2.5))} />
       </TouchableOpacity>

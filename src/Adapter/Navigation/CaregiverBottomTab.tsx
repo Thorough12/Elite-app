@@ -29,7 +29,6 @@ const CustomTabBar = ({ state, descriptors, navigation }: any) => {
   const { wp, hp } = useResponsive();
   const { translate } = useTranslate();
   const Colors = useColor();
-  console.log(wp(5.3));
   return (
     <View
       style={[

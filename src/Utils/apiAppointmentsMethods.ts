@@ -279,15 +279,13 @@ export const useEmergencyAppointments = (accessToken: string) => {
       if (data?.data?.pagination?.page > 1) {
         console.log('if...............',data?.data?.pagination?.page > 1);
         const action = dispatch(addEmergencyAppointment(data?.data)); // set into redux
-        console.log('====================================');
         console.log('action',action);
-        console.log('====================================');
       } else {
         console.log('else...............',data?.data?.pagination?.page);
         const action2 = dispatch(setEmergencyAppointment(data?.data)); // set into redux\
-        console.log('====================================');
+
         console.log('action2',action2);
-        console.log('====================================');
+
       }
     },
     onError: (error: errorTypes) => {

@@ -342,7 +342,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                   title={translate(lngKey.EmergencyBook)}
                   onPress={() => {
                     if (userDetails?.is_conn_to_agency) {
-                      console.log('User is connected to agency');
+
                       setModalVisible(true)
                     } else {
                       ToastMessage.TOAST_LONG_BOTTOM(translate(lngKey.Pleaseconnecttoagency))
@@ -731,9 +731,9 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                 variant={ButtonVariant.defaultBackground}
                 onPress={async () => {
                   const location = await handleGetLocation();
-                  console.log('====================================');
+
                   console.log('location', location);
-                  console.log('====================================');
+
                   if (location) {
                     console.log('Sending request with location:', location);
                     const schedule_days = validateAndFormatDays(selectedDays);

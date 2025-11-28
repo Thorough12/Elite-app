@@ -93,9 +93,7 @@ const OngoingCourses = () => {
   };
 
   useEffect(() => {
-    console.log(
-      'OngoingCourses - Initial useEffect - fetching ongoing courses...',
-    );
+
     if (access_token) {
       getOngoingCourses({page: 1, limit: 10});
     }

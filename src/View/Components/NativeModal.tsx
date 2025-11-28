@@ -69,7 +69,7 @@
 //     });
 //     Keyboard.addListener('keyboardDidHide', e => {
 //       setkeyboardHeight(0);
-//       console.log(e);
+//
 //     });
 //   });
 

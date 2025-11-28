@@ -32,7 +32,7 @@ const VoiceNoteComp = () => {
   const [playingNoteId, setPlayingNoteId] = React.useState<string | null>(null);
   const [playbackState, setPlaybackState] = React.useState<'playing' | 'paused' | 'stopped'>('stopped');
   const [isLoading, setIsLoading] = React.useState<boolean>(false);
-  
+
   // Store subscriptions in state
   const [subscriptions, setSubscriptions] = useState<EmitterSubscription[]>([]);
 
@@ -88,8 +88,7 @@ const VoiceNoteComp = () => {
 
   // Complete cleanup function
   const completeCleanup = async () => {
-    console.log('Starting complete SoundPlayer cleanup...');
-    
+
     try {
       await SoundPlayer.stop();
       console.log('SoundPlayer stopped successfully');
@@ -98,11 +97,11 @@ const VoiceNoteComp = () => {
     }
 
     cleanupEventListeners();
-    
+
     setPlayingNoteId(null);
     setPlaybackState('stopped');
     setIsLoading(false);
-    
+
     console.log('Complete cleanup finished');
   };
 
@@ -174,7 +173,6 @@ const VoiceNoteComp = () => {
   // FIXED: Audio playback with proper session management
   const onStartPlayFromUrl = async (url: string, id: string) => {
     try {
-      console.log('=== STARTING AUDIO PLAYBACK ===');
       console.log('URL:', url, 'ID:', id);
       console.log('Current state - Playing ID:', playingNoteId, 'State:', playbackState);
 
@@ -186,7 +184,7 @@ const VoiceNoteComp = () => {
 
       // Handle pause/resume for same audio
       if (playingNoteId === id && playbackState === 'playing') {
-        console.log('Pausing current audio');
+
         await SoundPlayer.pause();
         setPlaybackState('paused');
         return;
@@ -239,43 +237,43 @@ const VoiceNoteComp = () => {
         // Force stop any existing playback
         await SoundPlayer.stop();
         await new Promise(resolve => setTimeout(resolve, 300));
-        
+
         // Load the new URL
         await SoundPlayer.loadUrl(playUrl);
-        
+
         // Wait for loading to complete
         await new Promise(resolve => setTimeout(resolve, 500));
-        
+
         // Set volume and play
         await SoundPlayer.setVolume(1.0);
         await SoundPlayer.play();
-        
+
         setPlaybackState('playing');
         setIsLoading(false);
-        
-        console.log('=== AUDIO PLAYBACK STARTED SUCCESSFULLY ===');
-        
+
+
+
       } catch (playError) {
         console.log('Detailed play error:', playError);
         throw playError;
       }
 
     } catch (error) {
-      console.log('=== AUDIO PLAYBACK FAILED ===');
+
       console.log('Error details:', error);
-      
+
       setPlayingNoteId(null);
       setPlaybackState('stopped');
       setIsLoading(false);
-      
+
       try {
         await SoundPlayer.stop();
       } catch (stopError) {
         console.log('Error stopping player after error:', stopError);
       }
-      
+
       Alert.alert(
-        'Playback Error', 
+        'Playback Error',
         'Unable to play this audio file. This may happen after recording. Please restart the app if the issue persists.',
         [
           { text: 'OK', style: 'default' }
@@ -287,15 +285,15 @@ const VoiceNoteComp = () => {
   // ENHANCED: Focus effect with proper cleanup timing
   useFocusEffect(
     React.useCallback(() => {
-      console.log('=== VOICE NOTE COMP FOCUSED ===');
-      
+
+
       // Wait a bit before setting up to ensure any previous cleanup is complete
       const setupTimer = setTimeout(() => {
         setupEventListeners();
       }, 300);
-      
+
       return () => {
-        console.log('=== VOICE NOTE COMP LOSING FOCUS ===');
+
         clearTimeout(setupTimer);
         completeCleanup();
       };
@@ -304,10 +302,10 @@ const VoiceNoteComp = () => {
 
   // Component mount/unmount
   useEffect(() => {
-    console.log('VoiceNoteComp mounted');
-    
+
+
     return () => {
-      console.log('VoiceNoteComp unmounting - final cleanup');
+
       completeCleanup();
     };
   }, []);
@@ -315,7 +313,7 @@ const VoiceNoteComp = () => {
   // Navigation listener for back button/navigation changes
   useEffect(() => {
     const unsubscribe = navigation.addListener('beforeRemove', (e) => {
-      console.log('Navigation beforeRemove - stopping audio');
+
       completeCleanup();
     });
 
@@ -324,7 +322,7 @@ const VoiceNoteComp = () => {
 
   // ENHANCED: Listen for appointment details changes (when new recording is added)
   useEffect(() => {
-    console.log('Appointment details changed - refreshing audio setup');
+
     // When new voice notes are added, refresh the audio system
     const refreshTimer = setTimeout(() => {
       if (playbackState === 'stopped') {
@@ -341,9 +339,9 @@ const VoiceNoteComp = () => {
         activeOpacity={0.8}
         onPress={() => {
           // Stop any playing audio before navigating
-          console.log('Navigating to VoiceNote - stopping audio');
+
           completeCleanup();
-          
+
           // Small delay to ensure cleanup is complete
           setTimeout(() => {
             navigation.navigate(Screens.VoiceNote);
@@ -506,7 +504,7 @@ const VoiceNoteComp = () => {
                     fontFamily={FontsVariant.FigtreeSemiBold}
                     color={Colors.secondary_006}
                   />
-                 
+
                   {isLoading && playingNoteId === item.id && (
                     <CustomText
                       text="Loading..."

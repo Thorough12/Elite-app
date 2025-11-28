@@ -221,7 +221,7 @@ export const useChatList = (currentUserId: string) => {
         const chats: UserChatRef[] = await Promise.all(snapshot.docs.map(async (doc) => {
 
           const data = doc.data() as UserChatRef
-          // console.log('data', data)
+
           let lastMessageData = null;
           if (data.lastMessage) {
             const msgSnap = await data.lastMessage.get();
@@ -301,7 +301,6 @@ export const sendGroupMessage = async (
     isSeen: false,
   };
 
-  // console.log('Group messageData', messageData);
 
   // Add the message to the messages subcollection
   await messageRef.set(messageData);
