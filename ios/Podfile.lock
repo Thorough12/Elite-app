@@ -5130,7 +5130,7 @@ SPEC CHECKSUMS:
   RNFBMessaging: e16ebeae1f64f57603a193f1be6f3be7ab55c5e4
   RNGestureHandler: d20c968ada29abdcdeb0f65a6c99f2f92ae45049
   RNGoogleSignin: 7f726ef2bc0b8ddbcf3621e9d2de4bc2f0a711a4
-  RNPermissions: 649c2fd48323ad2251f6df40cb34014efa965070
+  RNPermissions: b7e75f221d5f31a6a4c547eccb56972daaf1459b
   RNReanimated: d851c68d8de25b93ad4a07c52e09c14fa61ed45e
   RNScreens: 4a41519917c399e4be9ab9aa123163903a9795a0
   RNSoundPlayer: 7961678d02c7339d9e9cfb78b9f3e8fde17f9df2
@@ -5142,6 +5142,6 @@ SPEC CHECKSUMS:
   Toast: 1f5ea13423a1e6674c4abdac5be53587ae481c4e
   Yoga: be78ddad0c56d06a5e41eaef4bfbbd49b86a4d07
 
-PODFILE CHECKSUM: c809fdea906ea9cc0b92f3d3cc1f3c53c088a170
+PODFILE CHECKSUM: e2ebfa6aa16d9f28093a8eadf4193adc6790b9a5
 
 COCOAPODS: 1.16.2
