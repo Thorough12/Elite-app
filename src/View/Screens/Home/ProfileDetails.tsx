@@ -324,6 +324,10 @@ const ProfileDetails = () => {
           }
         />
         <ProfileDetailsListCard
+            heading={translate(lngKey.Emmergencyphoneno)}
+            details={userDetails.phone || translate(lngKey.NoDataFound)}
+          />
+        <ProfileDetailsListCard
           heading={lngKey.MedicalNotes}
           details={userDetails?.medical_note || translate(lngKey.NoDataFound)}
         />

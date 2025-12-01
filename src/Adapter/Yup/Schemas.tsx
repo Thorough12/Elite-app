@@ -72,6 +72,7 @@ export const Schemas = {
     first_name: Validations.first_name,
     last_name: Validations.last_name,
     email: Validations.email,
+    phone: Validations.phone,
     gender: Validations.gender,
     dob: Validations.dob,
     state: Validations.state,

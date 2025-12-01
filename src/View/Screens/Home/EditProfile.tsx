@@ -254,6 +254,22 @@ const EditProfile = () => {
           editable={false}
         />
         <BlankSpace height={hp(2)} />
+        <InputField
+          inputTextFont={FontsVariant.FigtreeRegular}
+          inputTextSize={textSize.small_2xl}
+          variant={InputVariant.SECONDARY}
+          placeHolder={translate(lngKey.Enterphone)}
+          keyboardType="number-pad"
+          label={translate(lngKey.PhoneNumber)}
+          leftIcon={true}
+          leftImage={images.phone}
+          onBlur={handleBlur('phone')}
+          value={values.phone}
+          error={errors.phone}
+          isEnableError={!!(errors.phone && touched.phone)}
+          onChangeText={handleChange('phone')}
+        />
+        <BlankSpace height={hp(2)} />
         <CustomDropdown
           label={translate(lngKey.Gender)}
           data={GenderList}
@@ -370,27 +386,27 @@ const EditProfile = () => {
           cleanSuggetion={cleanSuggestion}
         />
         <BlankSpace height={hp(2)} />
-                <InputField
-                  inputTextFont={FontsVariant.FigtreeRegular}
-                  inputTextSize={textSize.small_2xl}
-                  variant={InputVariant.SECONDARY}
-                  placeHolder={translate(lngKey.EnterZipcode)}
-                  keyboardType="default"
-                  label={translate(lngKey.Zipcode)}
-                  leftIcon={true}
-                  leftImage={images.zip}
-                  onBlur={handleBlur('zipcode')}
-                  value={values.zipcode?.toString() || ''}
-                  error={errors.zipcode}
-                  isEnableError={
-                    !!(errors.zipcode && touched.zipcode)
-                  }
-                  onChangeText={(text) => {
-                    handleChange('zipcode')(text);
-                    // setcleanSuggestion(false);
-                  }}
-                />
- <BlankSpace height={hp(2)} />
+        <InputField
+          inputTextFont={FontsVariant.FigtreeRegular}
+          inputTextSize={textSize.small_2xl}
+          variant={InputVariant.SECONDARY}
+          placeHolder={translate(lngKey.EnterZipcode)}
+          keyboardType="default"
+          label={translate(lngKey.Zipcode)}
+          leftIcon={true}
+          leftImage={images.zip}
+          onBlur={handleBlur('zipcode')}
+          value={values.zipcode?.toString() || ''}
+          error={errors.zipcode}
+          isEnableError={
+            !!(errors.zipcode && touched.zipcode)
+          }
+          onChangeText={(text) => {
+            handleChange('zipcode')(text);
+            // setcleanSuggestion(false);
+          }}
+        />
+        <BlankSpace height={hp(2)} />
         <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}

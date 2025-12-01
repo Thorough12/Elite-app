@@ -31,12 +31,22 @@ export const Validations = {
     .oneOf([ref('new_password')], 'Passwords must match'),
   old_password: string().required('Old password is required'),
   phone: string()
-    .required('Phone number is required')
-    .matches(/^\d+$/, 'Phone number must contain only digits')
-    .min(7, 'Phone number must be at least 7 digits')
-    .max(15, 'Phone number cannot exceed 15 digits')
+    .nullable()
+    .notRequired()
+    .matches(/^\d+$/, {
+      message: 'Phone number must contain only digits',
+      excludeEmptyString: true,
+    })
+    .test('phone-min', 'Phone number must be at least 7 digits', value => {
+      if (!value) return true;
+      return value.length >= 7;
+    })
+    .test('phone-max', 'Phone number cannot exceed 15 digits', value => {
+      if (!value) return true;
+      return value.length <= 15;
+    })
     .test('not-all-same', 'Invalid phone number', value => {
-      if (!value) return false;
+      if (!value) return true;
       // Reject if all digits are the same
       return !/^(.)\1+$/.test(value);
     }),
