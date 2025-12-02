@@ -37,6 +37,7 @@ const CurrentShiftCard = ({
     <LinearGradient
       colors={[Colors.secondary_031, Colors.secondary_032]}
       style={[styles.cardContainer, mainContainerStyle]}>
+        <View style={{padding:18}}>
       <View style={styles.profileRow}>
         <CustomImage
           source={
@@ -148,6 +149,7 @@ const CurrentShiftCard = ({
         variant={ButtonVariant.whiteBackground}
         onPress={onPress}
       />
+      </View>
     </LinearGradient>
   );
 };
@@ -161,7 +163,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       // height: hp(30),
       // width: '100%',
       borderRadius: 25,
-      padding: 18,
+      // padding: 18,
       width: wp(85),
     },
 

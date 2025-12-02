@@ -201,6 +201,7 @@ const CaregiverListing = () => {
           data={caregiversList}
           renderItem={({item}: {item: CaregiverProfile}) => {
             return (
+              <>
               <CaregiverCardForClient
                 onPress={() => {
                   dispatch(setTheCaregiverId(item?.others?.profile_id));
@@ -208,6 +209,8 @@ const CaregiverListing = () => {
                 }}
                 item={item}
               />
+              <BlankSpace height={hp(1.5)} />
+              </>
             );
           }}
           isLoading={isFetchingCaregiver && !isRefreshing}

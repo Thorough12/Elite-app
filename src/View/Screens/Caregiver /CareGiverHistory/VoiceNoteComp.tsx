@@ -462,67 +462,75 @@ const VoiceNoteComp = () => {
               <LinearGradient
                 colors={['#F1E9FF', '#F7F2FF']}
                 style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  backgroundColor: Colors.default_001,
-                  paddingVertical: hp(1),
-                  paddingHorizontal: wp(4),
+
+
+                
+                  // paddingVertical: hp(1),
+                  // paddingHorizontal: wp(4),
                   borderRadius: 15,
                   marginBottom: hp(1.5),
                   // height:hp(7)
                 }}>
-                <TouchableOpacity
-                  onPress={() => {
-                    if (item?.voice_note_url) {
-                      console.log('Play button pressed for:', item.title, item.voice_note_url);
-                      onStartPlayFromUrl(item.voice_note_url, item?.id);
-                    } else {
-                      Alert.alert('Error', 'No audio URL available for this recording');
-                    }
-                  }}
-                  disabled={isLoading && playingNoteId === item.id}
-                  style={{
-                    width: wp(8),
-                    height: wp(8),
-                    borderRadius: wp(4),
-                    backgroundColor: Colors.default_001,
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    marginRight: wp(3),
-                    opacity: (isLoading && playingNoteId === item.id) ? 0.6 : 1,
-                  }}>
-                  <Image
-                    source={getPlaybackIcon(item.id)}
-                    tintColor={'white'}
-                    style={{ height: wp(4.5), width: wp(4.5), resizeMode: 'contain' }}
-                  />
-                </TouchableOpacity>
-                <View style={{ flex: 1}}>
-                  <CustomText
-                    text={item.title}
-                    fontSize={textSize.small_2xl}
-                    fontFamily={FontsVariant.FigtreeSemiBold}
-                    color={Colors.secondary_006}
-                  />
+                <View style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  paddingVertical: hp(1),
+                  paddingHorizontal: wp(4),
 
-                  {isLoading && playingNoteId === item.id && (
+                }}>
+                  <TouchableOpacity
+                    onPress={() => {
+                      if (item?.voice_note_url) {
+                        console.log('Play button pressed for:', item.title, item.voice_note_url);
+                        onStartPlayFromUrl(item.voice_note_url, item?.id);
+                      } else {
+                        Alert.alert('Error', 'No audio URL available for this recording');
+                      }
+                    }}
+                    disabled={isLoading && playingNoteId === item.id}
+                    style={{
+                      width: wp(8),
+                      height: wp(8),
+                      borderRadius: wp(4),
+                      backgroundColor: Colors.default_001,
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                      marginRight: wp(3),
+                      opacity: (isLoading && playingNoteId === item.id) ? 0.6 : 1,
+                    }}>
+                    <Image
+                      source={getPlaybackIcon(item.id)}
+                      tintColor={'white'}
+                      style={{ height: wp(4.5), width: wp(4.5), resizeMode: 'contain' }}
+                    />
+                  </TouchableOpacity>
+                  <View style={{ flex: 1 }}>
                     <CustomText
-                      text="Loading..."
-                      fontSize={textSize.small_1xl}
-                      fontFamily={FontsVariant.FigtreeRegular}
+                      text={item.title}
+                      fontSize={textSize.small_2xl}
+                      fontFamily={FontsVariant.FigtreeSemiBold}
                       color={Colors.secondary_006}
-                      style={{height:hp(1.5) }}
                     />
-                  )}
-                  {playingNoteId === item.id && playbackState === 'playing' && (
-                    <CustomText
-                      text="♪ Playing..."
-                      fontSize={textSize.small_1xl}
-                      fontFamily={FontsVariant.FigtreeRegular}
-                      color={Colors.default_001}
-                      style={{ height:hp(1.5) }}
-                    />
-                  )}
+
+                    {isLoading && playingNoteId === item.id && (
+                      <CustomText
+                        text="Loading..."
+                        fontSize={textSize.small_1xl}
+                        fontFamily={FontsVariant.FigtreeRegular}
+                        color={Colors.secondary_006}
+                        style={{ height: hp(1.5) }}
+                      />
+                    )}
+                    {playingNoteId === item.id && playbackState === 'playing' && (
+                      <CustomText
+                        text="♪ Playing..."
+                        fontSize={textSize.small_1xl}
+                        fontFamily={FontsVariant.FigtreeRegular}
+                        color={Colors.default_001}
+                        style={{ height: hp(1.5) }}
+                      />
+                    )}
+                  </View>
                 </View>
               </LinearGradient>
             </View>

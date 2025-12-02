@@ -185,10 +185,12 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                 colors={['#8855D8', '#B78AFE']}
                 style={{
                   width: wp(80),
+                  // minHeight: hp(27),
                   marginHorizontal: wp(2),
                   borderRadius: getResponsiveValue(wp(7), wp(3), wp(4), wp(3)),
-                  padding: wp(4),
+                  // padding: wp(4),
                 }}>
+                  <View style ={{padding: wp(4)}}>
                 <TouchableOpacity
                   activeOpacity={0.8}
                   onPress={() => {
@@ -205,7 +207,8 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                       style={{
                         flexDirection: 'row',
                         alignItems: 'center',
-                        flex: 1,
+                        flex: 0.8
+
                       }}>
                       <View
                         style={{
@@ -251,36 +254,41 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                         />
                       </View>
                     </View>
-                    <View
-                      style={{
-                        marginLeft: wp(9),
-                        backgroundColor: Colors.secondary_001,
-                        borderRadius: wp(4),
-                        width: getResponsiveValue(wp(15), wp(10), wp(12), wp(9)),
-                        height: getResponsiveValue(wp(8), wp(6), wp(7), wp(5)),
-                        // paddingHorizontal: wp(2),
-                        flexDirection: 'row',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        marginBottom: wp(4),
-                      }}>
-                      <Image
-                        source={images.ratestar}
+
+
+                    <View style={{ flex: 0.2 }}>
+                      <View
                         style={{
-                          width: getResponsiveValue(wp(3.5), wp(2.5), wp(3), wp(2)),
-                          height: getResponsiveValue(wp(3.5), wp(2.5), wp(3), wp(2)),
-                          marginRight: wp(1),
-                        }}
-                        resizeMode="contain"
-                      />
-                      <Text
-                        style={{
-                          color: Colors.secondary_006,
-                          fontFamily: FontsVariant.FigtreeRegular,
-                          fontSize: getResponsiveValue(textSize.small_2x, textSize.medium_3x, textSize.medium_4x, textSize.medium_5x),
+                          // marginLeft: wp(9),
+                          backgroundColor: Colors.secondary_001,
+                          borderRadius: wp(4),
+                          width: getResponsiveValue(wp(15), wp(10), wp(12), wp(9)),
+                          height: getResponsiveValue(wp(8), wp(6), wp(7), wp(5)),
+                          // paddingHorizontal: wp(2),
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          marginBottom: wp(4),
+
                         }}>
-                        {item.rating}
-                      </Text>
+                        <Image
+                          source={images.ratestar}
+                          style={{
+                            width: getResponsiveValue(wp(3.5), wp(2.5), wp(3), wp(2)),
+                            height: getResponsiveValue(wp(3.5), wp(2.5), wp(3), wp(2)),
+                            marginRight: wp(1),
+                          }}
+                          resizeMode="contain"
+                        />
+                        <Text
+                          style={{
+                            color: Colors.secondary_006,
+                            fontFamily: FontsVariant.FigtreeRegular,
+                            fontSize: getResponsiveValue(textSize.small_2x, textSize.medium_3x, textSize.medium_4x, textSize.medium_5x),
+                          }}>
+                          {item.rating}
+                        </Text>
+                      </View>
                     </View>
                   </View>
                   <BlankSpace height={hp(1.5)} />
@@ -343,6 +351,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                     </Text>
                   </View>
                 </TouchableOpacity>
+                </View>
               </LinearGradientWrapper>
             )}
           />
@@ -385,47 +394,47 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
           {/* {careServiceList?.length > 8 &&  */}
           {/* if there is no service data available then hide the view all */}
           {careServiceList && careServiceList.length > 1 && (
-            <></>
-            // <TouchableOpacity
-            //   onPress={() => {
-            //     dispatch(
-            //       setCarePlanDetails({
-            //         id: '',
-            //         care_plan_type: '',
-            //         care_plan_duration: '',
-            //         care_plan_frequency: '',
-            //         care_plan_note: '',
-            //         care_plan_status: '',
-            //         is_monday: '',
-            //         is_tuesday: '',
-            //         is_wednesday: '',
-            //         is_thursday: '',
-            //         is_friday: '',
-            //         is_saturday: '',
-            //         is_sunday: '',
-            //         service_id: '',
-            //         service_name: '',
-            //         service_logo: '',
-            //         user: '',
-            //       }),
-            //     );
-            //     navigation.navigate(Screens.CategoryListing);
-            //   }}
-            //   style={{flexDirection: 'row'}}>
-            //   <CustomText
-            //     text={translate(lngKey.Viewall)}
-            //     fontFamily={FontsVariant.FigtreeSemiBold}
-            //     fontSize={textSize.small_4x}
-            //     color={Colors.default_001}
-            //   />
-            //   <BlankSpace width={wp(0.5)} />
-            //   <CustomImage
-            //     source={images.sidearrow}
-            //     resizeMode="contain"
-            //     height={wp(5)}
-            //     width={wp(5)}
-            //   />
-            // </TouchableOpacity>
+
+            <TouchableOpacity
+              onPress={() => {
+                dispatch(
+                  setCarePlanDetails({
+                    id: '',
+                    care_plan_type: '',
+                    care_plan_duration: '',
+                    care_plan_frequency: '',
+                    care_plan_note: '',
+                    care_plan_status: '',
+                    is_monday: '',
+                    is_tuesday: '',
+                    is_wednesday: '',
+                    is_thursday: '',
+                    is_friday: '',
+                    is_saturday: '',
+                    is_sunday: '',
+                    service_id: '',
+                    service_name: '',
+                    service_logo: '',
+                    user: '',
+                  }),
+                );
+                navigation.navigate(Screens.CategoryListing);
+              }}
+              style={{ flexDirection: 'row' }}>
+              <CustomText
+                text={translate(lngKey.Viewall)}
+                fontFamily={FontsVariant.FigtreeSemiBold}
+                fontSize={textSize.small_4x}
+                color={Colors.default_001}
+              />
+              <BlankSpace width={wp(0.5)} />
+              <CustomImage
+                source={images.sidearrow}
+                resizeMode="contain"
+                height={wp(5)}
+                width={wp(5)}
+              />
+            </TouchableOpacity>
           )}
           {/* } */}
         </View>
@@ -496,6 +505,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
         <BlankSpace height={getResponsiveValue(hp(3), hp(1), hp(0.6), hp(1))} />
 
         {caregiversList?.slice(0, 3)?.map((item: CaregiverProfile) => (
+          <>
           <CaregiverCardForClient
             key={item?.others?.profile_id}
             onPress={() => {
@@ -504,6 +514,8 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
             }}
             item={item}
           />
+           <BlankSpace height={hp(1.5)} />
+          </>
         ))}
       </>
     );
@@ -515,6 +527,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
 
   return (
     <Defaultbackground>
+      <BlankSpace height={hp(1)} />
       {/* <View style={{paddingHorizontal:wp(5)}}> */}
       {renderHeader()}
       <BlankSpace height={getResponsiveValue(hp(3.5), hp(3.5), hp(0.1), hp(2))} />

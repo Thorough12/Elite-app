@@ -147,7 +147,7 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
                         ))
                     )}
 
-                    <BlankSpace height={hp(1.5)} />
+                    {/* <BlankSpace height={hp(1.5)} /> */}
                     {/* { This is comming static } */}
                     {/* <CustomText
                         text={'Home Health Aidedds'}

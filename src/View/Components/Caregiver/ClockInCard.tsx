@@ -59,15 +59,22 @@ const ClockInCard = ({ showClockModal, setShowClockModal, item }: ClockInCardPro
       <LinearGradient
         colors={[Colors.secondary_033, Colors.secondary_034]}
         style={styles.topGradient}>
-        <CustomText
-          text={translate(lngKey.ClockInTime)}
-          fontSize={textSize.small_4x}
-          fontFamily={FontsVariant.FigtreeMedium}
-          color={Colors.secondary_001}
-          style={styles.centerText}
-        />
+        <View style={{
+          padding: wp(5), 
+          flexDirection: 'row',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+        }}>
+          <CustomText
+            text={translate(lngKey.ClockInTime)}
+            fontSize={textSize.small_4x}
+            fontFamily={FontsVariant.FigtreeMedium}
+            color={Colors.secondary_001}
+            style={styles.centerText}
+          />
 
-        <Text style={{ color: Colors.secondary_001, fontFamily: FontsVariant.FigtreeMedium, fontSize: textSize.small_4x }}>{localCheckinTime}</Text>
+          <Text style={{ color: Colors.secondary_001, fontFamily: FontsVariant.FigtreeMedium, fontSize: textSize.small_4x }}>{localCheckinTime}</Text>
+        </View>
       </LinearGradient>
 
       {/* Body Content */}
@@ -181,10 +188,7 @@ const makeStyles = (
       height: hp(8),
       width: '100%',
       borderRadius: 20,
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      paddingHorizontal: wp(5),
+
     },
     centerText: {
       textAlign: 'center',

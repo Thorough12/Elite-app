@@ -97,95 +97,96 @@ const EmergencyCardForClient = ({
     return (
         <LinearGradient
             colors={[Colors.secondary_037, Colors.secondary_038]}
-            style={[styles.cardContainer, { padding: wp(3) }]}>
+            style={[styles.cardContainer]}>
 
-            <BlankSpace height={hp(1)} />
-            <View style={styles.locationRow}>
-                <CustomImage
-                    source={require('../../Assets/Images/map-pin-fill.png')}
-                    height={getResponsiveValue(wp(5), wp(5), wp(5), hp(6))}
-                    width={getResponsiveValue(wp(5), wp(5), wp(5), wp(5))}
-                    resizeMode="contain"
-                />
-                <BlankSpace width={wp(2)} />
-                <CustomText
-                    numberOfLines={2}
-                    text={item?.address || ''}
-                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
-                    fontFamily={FontsVariant.FigtreeRegular}
-                    color={Colors.secondary_004}
-                    style={{ width: '90%' }}
-                />
-            </View>
-
-
-            <BlankSpace height={hp(2)} />
-
-            <View style={{flexDirection:'row',paddingHorizontal:6, alignItems:'center'}}>
-                <View style={{flex:1.1}}>
-                <CustomText
-                    text={`${translate(lngKey.EmergencyCreatedAt)}:`}
-                    fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_1x)}
-                    fontFamily={FontsVariant.FigtreeRegular}
-                    color={Colors.secondary_004}
-                />
-                </View>
-                <BlankSpace width={wp(2)} />
-                <View style={{flex:1.5}}>
-                <CustomText
-                    numberOfLines={2}
-                    text={formatDate(item?.created_at)}
-                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
-                    fontFamily={FontsVariant.FigtreeRegular}
-                    color={Colors.secondary_004}
-                    style={{ width: '90%' }}
-                />
-                </View>
-            </View>
-
-            <BlankSpace height={hp(2)} />
-
-            {scheduleItems.length > 0 ? (
-                <View style={{ width: getResponsiveValue(wp(88), wp(88), wp(88), wp(90)) }}>
-                    {displayItems.map((scheduleItem: ScheduleDay, index: number) =>
-                        renderScheduleItem(scheduleItem, index)
-                    )}
-
-                    {/* See More/See Less Button */}
-                    {hasMoreItems && (
-                        <View style={styles.seeMoreContainer}>
-                            <TouchableOpacity
-                                style={styles.seeMoreButton}
-                                onPress={() => setShowAllItems(!showAllItems)}
-                            >
-                                <CustomText
-                                    text={showAllItems
-                                        ? translate(lngKey.SeeLess)
-                                        : `${translate(lngKey.SeeMore)} (${scheduleItems.length - 2})`
-                                    }
-                                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
-                                    fontFamily={FontsVariant.FigtreeMedium}
-                                    color={Colors.secondary_004}
-                                />
-
-                            </TouchableOpacity>
-                        </View>
-                    )}
-                </View>
-            ) : (
-                <View style={[styles.dateTimeContainer, { justifyContent: 'center' }]}>
+            <View style={{ padding: wp(3) }}>
+                <BlankSpace height={hp(1)} />
+                <View style={styles.locationRow}>
+                    <CustomImage
+                        source={require('../../Assets/Images/map-pin-fill.png')}
+                        height={getResponsiveValue(wp(5), wp(5), wp(5), hp(6))}
+                        width={getResponsiveValue(wp(5), wp(5), wp(5), wp(5))}
+                        resizeMode="contain"
+                    />
+                    <BlankSpace width={wp(2)} />
                     <CustomText
-                        text={translate(lngKey.Noscheduleavailable)}
+                        numberOfLines={2}
+                        text={item?.address || ''}
                         fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
                         fontFamily={FontsVariant.FigtreeRegular}
                         color={Colors.secondary_004}
-                        style={{ alignSelf: 'center' }}
+                        style={{ width: '90%' }}
                     />
                 </View>
-            )}
 
-            <BlankSpace height={hp(1)} />
 
+                <BlankSpace height={hp(2)} />
+
+                <View style={{ flexDirection: 'row', paddingHorizontal: 6, alignItems: 'center' }}>
+                    <View style={{ flex: 1.1 }}>
+                        <CustomText
+                            text={`${translate(lngKey.EmergencyCreatedAt)}:`}
+                            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_1x)}
+                            fontFamily={FontsVariant.FigtreeRegular}
+                            color={Colors.secondary_004}
+                        />
+                    </View>
+                    <BlankSpace width={wp(2)} />
+                    <View style={{ flex: 1.5 }}>
+                        <CustomText
+                            numberOfLines={2}
+                            text={formatDate(item?.created_at)}
+                            fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
+                            fontFamily={FontsVariant.FigtreeRegular}
+                            color={Colors.secondary_004}
+                            style={{ width: '90%' }}
+                        />
+                    </View>
+                </View>
+
+                <BlankSpace height={hp(2)} />
+
+                {scheduleItems.length > 0 ? (
+                    <View style={{ width: getResponsiveValue(wp(88), wp(88), wp(88), wp(90)) }}>
+                        {displayItems.map((scheduleItem: ScheduleDay, index: number) =>
+                            renderScheduleItem(scheduleItem, index)
+                        )}
+
+                        {/* See More/See Less Button */}
+                        {hasMoreItems && (
+                            <View style={styles.seeMoreContainer}>
+                                <TouchableOpacity
+                                    style={styles.seeMoreButton}
+                                    onPress={() => setShowAllItems(!showAllItems)}
+                                >
+                                    <CustomText
+                                        text={showAllItems
+                                            ? translate(lngKey.SeeLess)
+                                            : `${translate(lngKey.SeeMore)} (${scheduleItems.length - 2})`
+                                        }
+                                        fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
+                                        fontFamily={FontsVariant.FigtreeMedium}
+                                        color={Colors.secondary_004}
+                                    />
+
+                                </TouchableOpacity>
+                            </View>
+                        )}
+                    </View>
+                ) : (
+                    <View style={[styles.dateTimeContainer, { justifyContent: 'center' }]}>
+                        <CustomText
+                            text={translate(lngKey.Noscheduleavailable)}
+                            fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
+                            fontFamily={FontsVariant.FigtreeRegular}
+                            color={Colors.secondary_004}
+                            style={{ alignSelf: 'center' }}
+                        />
+                    </View>
+                )}
+
+                <BlankSpace height={hp(1)} />
+            </View>
         </LinearGradient>
     );
 };

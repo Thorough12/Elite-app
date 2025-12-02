@@ -10,6 +10,7 @@ import {
   StatusBar,
   FlatList,
   TouchableOpacity,
+  Platform,
 } from 'react-native';
 import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
@@ -119,7 +120,7 @@ const CaregiverAboutDetails = () => {
         backgroundColor="transparent"
         barStyle="dark-content"
       />
-      <View style={{ height: getResponsiveValue(hp(60), hp(60), hp(60), hp(80)), position: 'relative'  }}>
+      <View style={{ height: getResponsiveValue(hp(60), hp(60), hp(60), hp(80)), position: 'relative' }}>
         <Image
           source={
             user?.profile_picture && user?.profile_picture !== ''
@@ -146,33 +147,26 @@ const CaregiverAboutDetails = () => {
               backgroundColor: 'transparent',
               justifyContent: 'center',
               alignItems: 'center',
-              paddingTop: getResponsiveValue(undefined, hp(20), undefined, hp(4)),
             }}>
             <View
               style={{
-                backgroundColor: 'rgba(255, 255, 255, 1)',
-                // backgroundColor:'red',
                 width: '100%',
-                bottom:hp(2),
-                borderRadius: getResponsiveValue(wp(4), wp(4), wp(4), wp(3)),
                 shadowColor: '#000',
-                // shadowOffset: {
-                //   width: 0,
-                //   height: 2,
-                // },
-                // shadowOpacity: 0.25,
-                // shadowRadius: 3.84,
-                // elevation: 5,
+                paddingTop: Platform.OS === 'android' ? hp(5) : 0,
+                paddingHorizontal: wp(5),
               }}>
               <View
                 style={{
                   flexDirection: 'row',
                   justifyContent: 'space-between',
+                  paddingVertical: wp(5),
+                  backgroundColor: 'rgba(255, 255, 255, 1)',
+                  borderRadius: getResponsiveValue(wp(4), wp(4), wp(4), wp(3)),
                 }}>
                 <View
                   style={{
                     flexDirection: 'row',
-                    marginTop: getResponsiveValue(hp(3), wp(3.2), hp(3), wp(3.2)),
+                    // marginTop: getResponsiveValue(hp(3), wp(3.2), hp(3), wp(3.2)),
                     marginLeft: wp(5),
                   }}>
                   <CustomImage
@@ -201,7 +195,7 @@ const CaregiverAboutDetails = () => {
                 <View
                   style={{
                     flexDirection: 'row',
-                    marginTop: getResponsiveValue(hp(3), wp(3.2), hp(3), wp(3.2)),
+                    // marginTop: getResponsiveValue(hp(3), wp(3.2), hp(3), wp(3.2)),
                   }}>
                   <CustomImage
                     source={images.heartpatient}
@@ -229,15 +223,15 @@ const CaregiverAboutDetails = () => {
                 <View
                   style={{
                     flexDirection: 'row',
-                    marginTop: getResponsiveValue(hp(3), wp(3.2), hp(3), wp(3.2)),
+                    // marginTop: getResponsiveValue(hp(3), wp(3.2), hp(3), wp(3.2)),
                     marginRight: wp(6),
                   }}>
                   <CustomImage
                     source={images.thumbsup}
                     resizeMode="contain"
-                    height={getResponsiveValue(wp(8),wp(6),wp(6),wp(5))}
-                    width={getResponsiveValue(wp(8),wp(6),wp(6),wp(5))}
-                   
+                    height={getResponsiveValue(wp(8), wp(6), wp(6), wp(5))}
+                    width={getResponsiveValue(wp(8), wp(6), wp(6), wp(5))}
+
                   />
                   <BlankSpace width={wp(1.5)} />
                   <View>
@@ -255,11 +249,10 @@ const CaregiverAboutDetails = () => {
                     />
                   </View>
                 </View>
-
-
               </View>
             </View>
           </View>
+
         </BlurWrapper>
 
         <View
@@ -386,7 +379,7 @@ const CaregiverAboutDetails = () => {
           borderTopRightRadius: getResponsiveValue(wp(6), wp(3), wp(6), wp(4)),
           // marginTop: getResponsiveValue(hp(3), wp(3), hp(3), wp(3)),
           overflow: 'hidden',
-          bottom:hp(2)
+          bottom: hp(2)
         }}>
         <View style={{ padding: 20 }}>
           <CustomText
@@ -502,21 +495,15 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       borderTopLeftRadius: 30,
       overflow: 'hidden',
       flex: 1,
-      height:hp(20),
+      height: hp(18),
       width: '100%',
       backgroundColor: 'transparent',
       position: 'absolute',
       bottom: 0,
     },
     blurContainer: {
-      width: '90%',
-      // height: getOrientationValue(hp(18), wp(18)),
-      height:getResponsiveValue(hp(9.5),undefined,hp(10),undefined),
-      borderRadius:getResponsiveValue(wp(4),wp(4),wp(4),wp(3)),
-      // backgroundColor:'green',
-      marginHorizontal:getResponsiveValue(wp(5),wp(5),wp(5),wp(5)),
-      // backgroundColor: 'rgba(32, 31, 33, 0.01)',
-      marginTop : 52
+      width: '100%',
+      borderRadius: getResponsiveValue(wp(4), wp(4), wp(4), wp(3)),
     },
     infoBox: {
       backgroundColor: Colors.secondary_046,

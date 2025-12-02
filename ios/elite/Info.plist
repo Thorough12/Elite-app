@@ -54,9 +54,7 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
-	<key>NSAppleMusicUsageDescription</key>
-	<string>We need access to your Apple Music to upload photos</string>
-	<key>NSCameraUsageDescription</key>
+		<key>NSCameraUsageDescription</key>
 	<string>$(PRODUCT_NAME) app needs your access to camera for uploding picture</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 	<string>$(PRODUCT_NAME) app needs access to your location to provide location-based services even when the app is in the background.</string>
