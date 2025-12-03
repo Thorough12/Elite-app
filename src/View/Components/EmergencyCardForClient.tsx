@@ -6,22 +6,14 @@ import { ColorObject } from '../../Model/Color/ColorName';
 import { useColor } from '../../Model/Color/useColor';
 import { textSize } from '../../Utils/textSize';
 import { FontsVariant } from '../../Utils/fontsVariant';
-import { SizeType, useSize } from '../../Utils/useSize';
-import { images } from '../../Utils/ImagePath';
-import { Screens } from '../../Adapter/Navigation/screenTypes';
-import { useNavigation } from '@react-navigation/native';
-import { NavigationProp } from '../../Types/types';
-import { useAppDispatch } from '../../Adapter/Redux/Store/useAppDispatch';
-import { setAppointmentDetails } from '../../Model/Appointment/appointmentSlice';
 import { ScheduleDay, ScheduleDetails } from '../../Types/AppointmentSchedule';
 import { useTranslate } from '../../i18n/useTranslate';
 import { lngKey } from '../../i18n/lngKey';
 import { CustomText } from './CustomText';
 import { BlankSpace } from './BlankSpace';
 import { CustomImage } from './CustomImage';
-import { Button, ButtonVariant } from './Button';
 import { formatDate, formatToAmPm } from '../../Utils/utilsMethods';
-import { MyEmergencyContent, MyEmergencyDetails } from '../../Types/MyEmergencyType';
+import { MyEmergencyDetails } from '../../Types/MyEmergencyType';
 import { getResponsiveValue } from '../../Controller/Styles/useResponsive';
 
 const EmergencyCardForClient = ({
@@ -39,10 +31,11 @@ const EmergencyCardForClient = ({
 
     // Determine which items to show
     const scheduleItems = item?.schedule_days || [];
-    const displayItems = showAllItems ? scheduleItems : scheduleItems.slice(0, 2);
     const hasMoreItems = scheduleItems.length > 2;
+    const displayItems = showAllItems ? scheduleItems : scheduleItems.slice(0, 2);
+   
 
-    const renderScheduleItem = (scheduleItem: ScheduleDay, index: number) => (
+    const renderScheduleItem = (scheduleItem: ScheduleDay,index:number) => (
         <View key={index} style={styles.dateTimeContainer}>
             <View style={styles.dateRow}>
                 <CustomImage
@@ -95,8 +88,8 @@ const EmergencyCardForClient = ({
     );
 
     return (
-        <LinearGradient
-            colors={[Colors.secondary_037, Colors.secondary_038]}
+        <View
+            // colors={[Colors.secondary_037, Colors.secondary_038]}
             style={[styles.cardContainer]}>
 
             <View style={{ padding: wp(3) }}>
@@ -123,7 +116,7 @@ const EmergencyCardForClient = ({
                 <BlankSpace height={hp(2)} />
 
                 <View style={{ flexDirection: 'row', paddingHorizontal: 6, alignItems: 'center' }}>
-                    <View style={{ flex: 1.1 }}>
+                    <View style={{ flex: 1.4 }}>
                         <CustomText
                             text={`${translate(lngKey.EmergencyCreatedAt)}:`}
                             fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_1x)}
@@ -132,7 +125,7 @@ const EmergencyCardForClient = ({
                         />
                     </View>
                     <BlankSpace width={wp(2)} />
-                    <View style={{ flex: 1.5 }}>
+                    <View style={{ flex: 1.4 }}>
                         <CustomText
                             numberOfLines={2}
                             text={formatDate(item?.created_at)}
@@ -146,12 +139,11 @@ const EmergencyCardForClient = ({
 
                 <BlankSpace height={hp(2)} />
 
-                {scheduleItems.length > 0 ? (
+                {scheduleItems?.length > 0 ? (
                     <View style={{ width: getResponsiveValue(wp(88), wp(88), wp(88), wp(90)) }}>
-                        {displayItems.map((scheduleItem: ScheduleDay, index: number) =>
-                            renderScheduleItem(scheduleItem, index)
+                        {displayItems?.map((scheduleItem: ScheduleDay, index: number) =>
+                            renderScheduleItem(scheduleItem,index)
                         )}
-
                         {/* See More/See Less Button */}
                         {hasMoreItems && (
                             <View style={styles.seeMoreContainer}>
@@ -162,7 +154,7 @@ const EmergencyCardForClient = ({
                                     <CustomText
                                         text={showAllItems
                                             ? translate(lngKey.SeeLess)
-                                            : `${translate(lngKey.SeeMore)} (${scheduleItems.length - 2})`
+                                            : `${translate(lngKey.SeeMore)} (${scheduleItems?.length - 2})`
                                         }
                                         fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
                                         fontFamily={FontsVariant.FigtreeMedium}
@@ -187,7 +179,7 @@ const EmergencyCardForClient = ({
 
                 <BlankSpace height={hp(1)} />
             </View>
-        </LinearGradient>
+        </View>
     );
 };
 
