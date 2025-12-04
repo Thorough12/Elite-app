@@ -306,7 +306,10 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
       colorLog.green(values);
       Keyboard.dismiss();
       if (validateDateOfBirth(values.dob)) {
-        registerUser({ ...values, dob: formatDateOfBirth(values.dob) });
+        const formattedDob = (values.dob.day && values.dob.month && values.dob.year)
+                  ? formatDateOfBirth(values.dob)
+                  : null;
+        registerUser({ ...values, dob: formattedDob });
       } else {
         ToastMessage.TOAST_LONG_BOTTOM(translate(lngKey.InvalidDateMsg));
       }
