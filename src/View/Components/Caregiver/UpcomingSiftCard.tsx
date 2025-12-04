@@ -62,7 +62,7 @@ const UpcomingSiftCard = ({
       activeOpacity={0.8}
       // onPress={() => { navigation.navigate(Screens.PatientDetails) }}
       onPress={() => onPress?.()}
-      style={[styles.cardContainer, { width: cardWidth, height: cardHeight }, mainContainerStyle]}>
+      style={[styles.cardContainer, { width: cardWidth, minHeight: cardHeight }, mainContainerStyle]}>
       <View style={styles.profileSection}>
         <View style={styles.profileRow}>
           <CustomImage
@@ -177,6 +177,7 @@ const UpcomingSiftCard = ({
           }
         />
       </View>
+      <BlankSpace height={hp(1.5)} />
     </TouchableOpacity>
   );
 };
@@ -187,7 +188,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
   StyleSheet.create({
     cardContainer: {
       backgroundColor: Colors.secondary_028,
-      height: hp(30),
+      // height: hp(30),
       borderRadius: 25,
       borderWidth: 0.5,
       borderColor: Colors.default_001,

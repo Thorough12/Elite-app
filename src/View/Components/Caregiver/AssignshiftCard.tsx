@@ -223,6 +223,7 @@ const AppointmentCard = ({
           />
         </View>
       </View>
+      <BlankSpace height={hp(1)} />
     </TouchableOpacity>
   );
 };
@@ -233,7 +234,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
   StyleSheet.create({
     cardContainer: {
       backgroundColor: Colors.secondary_028,
-      height: getResponsiveValue(hp(30), hp(70), hp(30), hp(50)),
+      minHeight: getResponsiveValue(hp(30), hp(70), hp(30), hp(50)),
       borderRadius: 25,
       borderWidth: 0.5,
       borderColor: Colors.default_001,

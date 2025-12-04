@@ -54,6 +54,12 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
           width: '100%',
 
         }}>
+                  <ScrollView
+          // contentContainerStyle={{
+          //   height: isPortrait ? Dimensions.get('screen').height : undefined
+          // }}
+          showsVerticalScrollIndicator={false}
+        >
         <View style={{ paddingTop: insets.top }}>
           <CustomImage
             source={images.splashLogo}
@@ -151,6 +157,7 @@ const Welcome = ({ navigation }: Props): JSX.Element => {
           </View>
 
         </View>
+        </ScrollView>
       </ImageBackground>
     </View>
   );
