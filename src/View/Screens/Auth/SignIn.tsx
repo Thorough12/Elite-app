@@ -464,7 +464,6 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
       scopes: [
         'profile',
         'email',
-        'https://www.googleapis.com/auth/drive.readonly',
       ],
       webClientId:
         '740810938609-j4a7g9pqrqftphbm2rdraigk1565doia.apps.googleusercontent.com',
