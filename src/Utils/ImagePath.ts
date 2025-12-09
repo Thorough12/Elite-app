@@ -1,4 +1,4 @@
-import {ImageRequireSource} from 'react-native';
+import { ImageRequireSource } from 'react-native';
 export const images = {
   logo: require('../Assets/Images/logo.png') as ImageRequireSource,
   clap: require('../Assets/Images/clap.png') as ImageRequireSource,
@@ -164,7 +164,7 @@ export const images = {
     require('../Assets/Images/group_default.png') as ImageRequireSource,
   downloadImg: require('../Assets/Images/download.png') as ImageRequireSource,
   thumbUp: require('../Assets/Images/thumb-up.png') as ImageRequireSource,
-  defautService:require('../Assets/Images/default_service.png') as ImageRequireSource,
-  zip:require('../Assets/Images/Zip.png') as ImageRequireSource,
-  information:require('../Assets/Images/Information.png') as ImageRequireSource,
+  defautService: require('../Assets/Images/default_service.png') as ImageRequireSource,
+  zip: require('../Assets/Images/Zip.png') as ImageRequireSource,
+  information: require('../Assets/Images/Information.png') as ImageRequireSource,
 };

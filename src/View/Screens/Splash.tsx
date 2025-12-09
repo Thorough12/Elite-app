@@ -21,7 +21,7 @@ import {
   SigninUserResponseType,
   UserType,
 } from '../../Types/AuthTypes';
-import { errorTypes, LanguageType, UserTypes } from '../../Model/Types/types';
+import { errorTypes, LanguageType, UserTypes } from '../../Types/types';
 import { useAppDispatch } from '../../Adapter/Redux/Store/useAppDispatch';
 import {
   setLanguage,
