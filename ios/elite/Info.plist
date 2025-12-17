@@ -55,11 +55,11 @@
 		<true/>
 	</dict>
 	<key>NSAppleMusicUsageDescription</key>
-	<string>This app requires access to your media library to play recorded audio.</string>
+	<string>This app needs to access your media library to play recorded audio. Your data are not shared with any third parties and are used only for app functionality.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>This app requires access to your camera to capture and upload photos. Your data are not shared with any third parties and are used only for app functionality.</string>
+	<string>This app requires access to your camera to capture and upload your profile photo. Your data will not be shared with any third parties and will be used solely to support app functionality.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>$(PRODUCT_NAME) app needs access to your location to provide location-based services like clock-in and clock-out. Your data are not shared with any third parties and are used only for app functionality.</string>
+	<string>This app needs to access your location to provide location-based services like clock-in and clock-out. Your data are not shared with any third parties and are used only for app functionality.</string>
 	<key>NSLocationTemporaryUsageDescriptionDictionary</key>
 	<dict>
 		<key>YourPurposeKey</key>
@@ -68,7 +68,7 @@
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>$(PRODUCT_NAME) app needs access to your location to provide location-based services.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>$(PRODUCT_NAME) app need access to your microphone to record voice notes.</string>
+	<string>This app requires access to your microphone to record voice notes. Your audio is not shared with any third parties and is used only for essential app functionality.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>$(PRODUCT_NAME) app needs your access to photo gallery for uploding picture</string>
 	<key>RCTNewArchEnabled</key>
