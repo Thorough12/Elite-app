@@ -16,7 +16,7 @@ cache:
 
 install_dependencies:
   stage: install
-  image: node:18
+  image: node:20
   script:
     - yarn install
   artifacts:
@@ -29,7 +29,7 @@ install_dependencies:
 
 lint_test:
   stage: test
-  image: node:18
+  image: node:20
   needs: ["install_dependencies"]
   script:
     - yarn lint
