@@ -1,0 +1,67 @@
+stages:
+  - install
+  - test
+  - android_build
+  # - ios_build # Uncomment when a runner with macOS is available
+
+variables:
+  npm_config_cache: "$CI_PROJECT_DIR/.npm"
+  CYPRESS_CACHE_FOLDER: "$CI_PROJECT_DIR/cache/Cypress"
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - .npm
+    - android/.gradle
+
+install_dependencies:
+  stage: install
+  image: node:18
+  script:
+    - yarn install
+  artifacts:
+    paths:
+      - node_modules/
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+lint_test:
+  stage: test
+  image: node:18
+  needs: ["install_dependencies"]
+  script:
+    - yarn lint
+    # - yarn test # Uncomment if you want to run Jest tests
+  allow_failure: true
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+android_build:
+  stage: android_build
+  image: reactnativecommunity/react-native-android:latest
+  needs: ["install_dependencies"]
+  before_script:
+    - export GRADLE_USER_HOME=$(pwd)/.gradle
+    - chmod +x ./android/gradlew
+  script:
+    - cd android && ./gradlew assembleDebug
+  artifacts:
+    paths:
+      - android/app/build/outputs/apk/debug/
+    expire_in: 1 week
+  rules:
+    - if: $CI_COMMIT_BRANCH == "main"
+
+# Skeleton for iOS Build (requires macOS runner)
+# ios_build:
+#   stage: ios_build
+#   tags:
+#     - macos # Requires a runner with this tag
+#   script:
+#     - cd ios
+#     - pod install
+#     - xcodebuild -workspace elite.xcworkspace -scheme elite -sdk iphonesimulator -configuration Debug build
+#   rules:
+#     - if: $CI_COMMIT_BRANCH == "dev"
