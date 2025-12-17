@@ -24,6 +24,7 @@ install_dependencies:
       - node_modules/
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "changeName"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
 lint_test:
@@ -36,6 +37,7 @@ lint_test:
   allow_failure: true
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "changeName"
     - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
 android_build:
@@ -46,13 +48,14 @@ android_build:
     - export GRADLE_USER_HOME=$(pwd)/.gradle
     - chmod +x ./android/gradlew
   script:
-    - cd android && ./gradlew assembleDebug
+    - cd android && ./gradlew assembleRelease -PversionCode=${CI_PIPELINE_IID} -PversionName="1.0.${CI_PIPELINE_IID}"
   artifacts:
     paths:
-      - android/app/build/outputs/apk/debug/
+      - android/app/build/outputs/apk/release/
     expire_in: 1 week
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_COMMIT_BRANCH == "changeName"
 
 # Skeleton for iOS Build (requires macOS runner)
 # ios_build:
