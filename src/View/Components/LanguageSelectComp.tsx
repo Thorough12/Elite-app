@@ -108,6 +108,9 @@ const LanguageSelectComp: React.FC<LanguageSelectCompProps> = ({ onPress }) => {
             fontSize={isPortrait ? textSize.small_4x : textSize.small_1xl}
             fontFamily={FontsVariant.FigtreeSemiBold}
             color={selected ? Colors.secondary_001 : Colors.secondary_014}
+            style={{
+              textAlign: 'center',
+            }}
           />
           <BlankSpace height={hp(0.5)} />
         </View>
@@ -140,6 +143,7 @@ const styles = {
     wp: (val: number) => number,
     Colors: ReturnType<typeof useColor>,
     isSelected: boolean,
+    hp: (val: number) => number,
   ) => ({
     width: getResponsiveValue(wp(25), wp(21), wp(29), wp(22)),
     height: getResponsiveValue(wp(25), wp(21), wp(26), wp(20)),

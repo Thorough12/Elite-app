@@ -356,11 +356,11 @@
 				CODE_SIGN_ENTITLEMENTS = elite/elite.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 4XLVPVWB7S;
 				ENABLE_BITCODE = NO;
 				INFOPLIST_FILE = elite/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Elite;
+				INFOPLIST_KEY_CFBundleDisplayName = "Elite Care App";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -393,10 +393,10 @@
 				CODE_SIGN_ENTITLEMENTS = elite/elite.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = 4XLVPVWB7S;
 				INFOPLIST_FILE = elite/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Elite;
+				INFOPLIST_KEY_CFBundleDisplayName = "Elite Care App";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.1;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

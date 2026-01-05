@@ -76,7 +76,7 @@ export const images = {
   staticuser: require('../Assets/Images/staticuser.png') as ImageRequireSource,
   share: require('../Assets/Images/share.png') as ImageRequireSource,
   userChat: require('../Assets/Images/userChat.png') as ImageRequireSource,
-  splashLogo: require('../Assets/Images/splashLogo.png') as ImageRequireSource,
+  splashLogo: require('../Assets/Images/splashLogo_2.png') as ImageRequireSource,
   Splash: require('../Assets/Images/Splash.png') as ImageRequireSource,
   email: require('../Assets/Images/email.png') as ImageRequireSource,
   signupbg: require('../Assets/Images/signupbg.png') as ImageRequireSource,
