@@ -7,12 +7,14 @@ stages:
 variables:
   npm_config_cache: "$CI_PROJECT_DIR/.npm"
   CYPRESS_CACHE_FOLDER: "$CI_PROJECT_DIR/cache/Cypress"
+  # Performance optimizations
+  GRADLE_OPTS: "-Dorg.gradle.daemon=false -Dorg.gradle.parallel=true -Dorg.gradle.workers.max=4 -Djava.util.concurrent.ForkJoinPool.common.parallelism=4 -Xmx2048m -Dfile.encoding=UTF-8"
 
 cache:
   key: ${CI_COMMIT_REF_SLUG}
   paths:
     - .npm
-    - android/.gradle
+    - .gradle
 
 install_dependencies:
   stage: install
@@ -24,8 +26,8 @@ install_dependencies:
       - node_modules/
   rules:
     - if: $CI_COMMIT_BRANCH == "main"
-    - if: $CI_COMMIT_BRANCH == "changeName"
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    # - if: $CI_COMMIT_BRANCH == "changeName"
+    # - if: $CI_PIPELINE_SOURCE == "merge_request_event"
 
 lint_test:
   stage: test
@@ -48,7 +50,8 @@ android_build:
     - export GRADLE_USER_HOME=$(pwd)/.gradle
     - chmod +x ./android/gradlew
   script:
-    - cd android && ./gradlew assembleRelease -PversionCode=${CI_PIPELINE_IID} -PversionName="1.0.${CI_PIPELINE_IID}"
+    - cd android && ./gradlew assembleRelease --no-daemon -PversionCode=${CI_PIPELINE_IID} -PversionName="1.0.${CI_PIPELINE_IID}"
+  timeout: 2h
   artifacts:
     paths:
       - android/app/build/outputs/apk/release/
