@@ -539,42 +539,47 @@ const PatientDetails = () => {
                   isButtonLoading={isChangingRescheduleStatus}
                 />
               )}
-            <BlankSpace height={hp(1)} />
-            <Button
-              titleSize={getResponsiveValue(SizeType.small_4x, SizeType.medium_1x, SizeType.medium_4x, SizeType.medium_3x)}
-              height={getResponsiveValue(hp(6.3), hp(6.3), hp(6), hp(8))}
-              width={'100%'}
-              title={translate(lngKey.Chat)}
-              variant={ButtonVariant.defaultBackground}
-              onPress={() => {
-                if (isCaregiver(userDetails?.role)) {
-                  (navigation as any).navigate(Screens.ChatScreen, {
-                    roomId: '',
-                    otherUserId: appointmentDetails?.schedule.client_userid,
-                    otherUser: {
-                      id: appointmentDetails?.schedule.client_userid,
-                      name: appointmentDetails?.schedule.client_name,
-                      profilePhoto:
-                        appointmentDetails?.schedule?.client_photo || '',
-                    },
-                  })
-                } else {
-                  (navigation as any).navigate(Screens.ChatScreen, {
-                    roomId: '',
-                    otherUserId: appointmentDetails?.schedule.caregiver_userid,
-                    otherUser: {
-                      id: appointmentDetails?.schedule.caregiver_userid,
-                      name: appointmentDetails?.schedule.caregiver_name,
-                      profilePhoto:
-                        appointmentDetails?.schedule?.caregiver_photo || '',
-                    },
-                  })
-                }
 
-              }}
-              isButtonDisabled={false}
-              isButtonLoading={false}
-            />
+            {appointmentDetails.schedule?.status == ScheduleStatus?.ACCEPT &&
+              <>
+                <BlankSpace height={hp(1)} />
+                <Button
+                  titleSize={getResponsiveValue(SizeType.small_4x, SizeType.medium_1x, SizeType.medium_4x, SizeType.medium_3x)}
+                  height={getResponsiveValue(hp(6.3), hp(6.3), hp(6), hp(8))}
+                  width={'100%'}
+                  title={translate(lngKey.Chat)}
+                  variant={ButtonVariant.defaultBackground}
+                  onPress={() => {
+                    if (isCaregiver(userDetails?.role)) {
+                      (navigation as any).navigate(Screens.ChatScreen, {
+                        roomId: '',
+                        otherUserId: appointmentDetails?.schedule.client_userid,
+                        otherUser: {
+                          id: appointmentDetails?.schedule.client_userid,
+                          name: appointmentDetails?.schedule.client_name,
+                          profilePhoto:
+                            appointmentDetails?.schedule?.client_photo || '',
+                        },
+                      })
+                    } else {
+                      (navigation as any).navigate(Screens.ChatScreen, {
+                        roomId: '',
+                        otherUserId: appointmentDetails?.schedule.caregiver_userid,
+                        otherUser: {
+                          id: appointmentDetails?.schedule.caregiver_userid,
+                          name: appointmentDetails?.schedule.caregiver_name,
+                          profilePhoto:
+                            appointmentDetails?.schedule?.caregiver_photo || '',
+                        },
+                      })
+                    }
+
+                  }}
+                  isButtonDisabled={false}
+                  isButtonLoading={false}
+                />
+              </>
+            }
             <BlankSpace height={hp(1)} />
             <Button
               titleSize={getResponsiveValue(SizeType.small_4x, SizeType.medium_1x, SizeType.medium_4x, SizeType.medium_3x)}

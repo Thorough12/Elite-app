@@ -332,7 +332,7 @@ const CaregiverAboutDetails = () => {
                       backgroundColor: Colors.secondary_026,
                       borderWidth: wp(0.4),
                       borderColor: Colors.secondary_027,
-                      // borderRadius: wp(5),
+                      borderRadius: 30,
                       paddingHorizontal: getResponsiveValue(wp(4), wp(4), wp(4), wp(2)),
                       paddingVertical: hp(0.8),
                       marginBottom: hp(1),
@@ -440,7 +440,7 @@ const CaregiverAboutDetails = () => {
           )}
           <BlankSpace height={hp(2)} />
 
-          <Button
+          {/* <Button
             titleSize={getResponsiveValue(SizeType.small_4x, SizeType.small_2x, SizeType.medium_3x, SizeType.medium_4x)}
             height={getResponsiveValue(hp(6.3), hp(6.3), hp(6), hp(8))}
             width={'100%'}
@@ -459,8 +459,8 @@ const CaregiverAboutDetails = () => {
             }
             isButtonDisabled={false}
             isButtonLoading={false}
-          />
-          <BlankSpace height={hp(2)} />
+          /> 
+          <BlankSpace height={hp(2)} />*/}
         </View>
       </View>
     </ScrollView>

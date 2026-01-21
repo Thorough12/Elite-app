@@ -11,7 +11,7 @@ import {
   Platform,
   ActivityIndicator,
 } from 'react-native';
-import React, { useEffect, useState, useRef, useCallback } from 'react';
+import React, { useEffect, useState, useRef, useCallback, JSX } from 'react';
 import { FontsVariant } from '../../../Utils/fontsVariant';
 import { textSize } from '../../../Utils/textSize';
 import { useSize } from '../../../Utils/useSize';
@@ -48,6 +48,7 @@ import messaging from '@react-native-firebase/messaging';
 import { ImageViewModal } from '../../Components/ImageViewModal';
 import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
+import { useBehavior } from '../../../Hooks/useBehavior';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Chat>;
 
@@ -71,6 +72,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
   const Colors = useColor();
   const route = useRoute<any>();
   const { translate } = useTranslate();
+  const behaviour = useBehavior();
   const { chatId: navChatId, otherUserId, otherUser, groupDetails, isGroup } = route.params || {};
 
 
@@ -85,6 +87,19 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
   const [activeChatId, setActiveChatId] = useState(navChatId);
   const [modalVisible, setModalVisible] = React.useState(false);
   const [imageUrl, setImageUrl] = React.useState('');
+  const [expandedMessages, setExpandedMessages] = useState<Set<string>>(new Set());
+
+  const toggleMessageExpand = (id: string) => {
+    setExpandedMessages(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(id)) {
+        newSet.delete(id);
+      } else {
+        newSet.add(id);
+      }
+      return newSet;
+    });
+  };
 
 
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
@@ -348,22 +363,54 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
   };
 
 
+  /* Messages are displayed in an inverted FlatList (bottom to top).
+     * To properly visualize "groups" of messages (where the top-most message of a group has the avatar),
+     * we need to look at the chronological order.
+     * In an inverted list:
+     * - Index 0 is the NEWEST message (Bottom).
+     * - Index N is the OLDEST message (Top).
+     *
+     * A message is the "First" (Top) of a group if the message BEFORE it (Chronologically Previous)
+     * is from a different sender.
+     * Chronologically Previous = Index + 1 in the inverted list.
+     */
+  const reversedMessages = React.useMemo(() => [...messages].reverse(), [messages]);
+
   const renderChat = () => {
     return (
       <FlatList
         ref={flatListRef}
-        data={[...messages].reverse()}
+        data={reversedMessages}
         inverted
         keyExtractor={(item) => item.id}
-        renderItem={({ item }) => {
+        renderItem={({ item, index }) => {
           const isMe = item.senderId === userId;
           const showImage = item.type === 'image' && item.fileUrl;
           const showDoc = item.type === 'file' && item.fileUrl;
           let timeString = '';
           if (item.timestamp?.seconds) {
             const date = new Date(item.timestamp.seconds * 1000);
-            timeString = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            let hours = date.getHours();
+            const minutes = date.getMinutes();
+            const ampm = hours >= 12 ? 'pm' : 'am';
+            hours = hours % 12;
+            hours = hours ? hours : 12;
+            const strMinutes = minutes < 10 ? '0' + minutes : minutes;
+            timeString = `${hours}:${strMinutes} ${ampm}`;
           }
+
+          // Check if previous message (chronologically older, so index + 1 in inverted list)
+          // was from data same sender.
+          const prevMessage = reversedMessages[index + 1];
+          const isFirstInSequence = !prevMessage || prevMessage.senderId !== item.senderId;
+
+          // Check if next message (chronologically newer, so index - 1 in inverted list)
+          // is from the same sender.
+          const nextMessage = reversedMessages[index - 1];
+          const isLastInSequence = !nextMessage || nextMessage.senderId !== item.senderId;
+
+          const showMetadata = isLastInSequence || (item.id && expandedMessages.has(item.id));
+
           return (
             <View>
               <View
@@ -373,69 +420,57 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                   paddingHorizontal: wp(5),
                   flexDirection: 'row',
                   justifyContent: isMe ? 'flex-end' : 'flex-start',
+                  marginBottom: isLastInSequence ? 6 : 6, // Tight spacing for groups, normal for separate
                 }}>
                 {isMe ? (
                   <React.Fragment>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', marginRight: 6 }}>
-                      <CustomText
-                        text={`${timeString} ·`}
-                        fontFamily={FontsVariant.FigtreeRegular}
-                        fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.extraSmall_4x)}
-                        color={'#333'}
-                        style={{ marginRight: 6, minWidth: 48 }}
-                      />
-                      <Image
-                        source={images.doubleCheck}
+                    {/* Timestamp and Ticks were here, now moving inside the bubble */}
+                    {isFirstInSequence ? (
+                      <CustomImage
+                        source={
+                          userDetails.profile_picture_url && userDetails.profile_picture_url !== ''
+                            ? { uri: userDetails?.profile_picture_url }
+                            : images.defultPlaceholder
+                        }
+                        resizeMode="cover"
+                        height={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
+                        width={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
                         style={{
-                          width: getResponsiveValue(wp(5), wp(5), wp(5), wp(3)),
-                          height: getResponsiveValue(wp(5), wp(5), wp(5), wp(3)),
-
-                          resizeMode: 'contain',
-                          alignSelf: 'center',
-
+                          borderRadius: wp(11) / 2,
+                          backgroundColor: Colors.secondary_031,
                         }}
-                        tintColor={item.isSeen ? Colors.default_001 : Colors.secondary_053}
                       />
-
-                    </View>
-                    <CustomImage
-                      source={
-                        userDetails.profile_picture_url && userDetails.profile_picture_url !== ''
-                          ? { uri: userDetails?.profile_picture_url }
-                          : images.defultPlaceholder
-                      }
-                      resizeMode="cover"
-                      height={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
-                      width={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
-                      style={{
-                        borderRadius: wp(11) / 2,
-                        backgroundColor: Colors.secondary_031,
-                      }}
-                    />
+                    ) : (
+                      <View style={{ width: getResponsiveValue(wp(11), wp(11), wp(7), wp(5)) }} />
+                    )}
                   </React.Fragment>
                 ) : (
                   <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <CustomImage
-                      source={
-                        isGroup
-                          ? (() => {
-                            // For group chats, try to get profile from the users object using user ID
-                            const profilePic = getProfilePicture(item?.senderId, groupDetails?.userDetails);
-                            return profilePic ? { uri: profilePic } : images.user;
-                          })()
-                          : (otherUser?.profilePhoto ? { uri: otherUser?.profilePhoto } : images.user)
-                      }
-                      resizeMode="cover"
-                      height={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
-                      width={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
-                      style={{
-                        padding: getResponsiveValue(hp(0), wp(1), hp(2), wp(1)),
-                        borderRadius: wp(11) / 2,
-                        backgroundColor: Colors.secondary_061
-                      }}
-                    />
+                    {isFirstInSequence ? (
+                      <CustomImage
+                        source={
+                          isGroup
+                            ? (() => {
+                              // For group chats, try to get profile from the users object using user ID
+                              const profilePic = getProfilePicture(item?.senderId, groupDetails?.userDetails);
+                              return profilePic ? { uri: profilePic } : images.user;
+                            })()
+                            : (otherUser?.profilePhoto ? { uri: otherUser?.profilePhoto } : images.user)
+                        }
+                        resizeMode="cover"
+                        height={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
+                        width={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
+                        style={{
+                          padding: getResponsiveValue(hp(0), wp(1), hp(2), wp(1)),
+                          borderRadius: wp(11) / 2,
+                          backgroundColor: Colors.secondary_061
+                        }}
+                      />
+                    ) : (
+                      <View style={{ width: getResponsiveValue(wp(11), wp(11), wp(7), wp(5)) }} />
+                    )}
                     {/* Show sender name for group chats */}
-                    {isGroup && (
+                    {isGroup && isFirstInSequence && (
                       <View style={{ marginLeft: wp(2), flex: 1 }}>
                         <CustomText
                           text={getSenderName(item?.senderId, groupDetails?.userDetails) || 'Unknown User'}
@@ -449,25 +484,28 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                   </View>
                 )}
               </View>
-              <BlankSpace height={hp(1)} />
-              <View
+              {/* Removed BlankSpace, controlled by marginBottom above */}
+              <TouchableOpacity
+                activeOpacity={0.8}
+                onPress={() => {
+                  if (item.id) toggleMessageExpand(item.id);
+                }}
                 style={{
                   width: wp(100),
                   alignSelf: 'center',
-                  // backgroundColor: 'red',
                   paddingHorizontal: wp(5),
                 }}>
                 <View
                   style={{
                     maxWidth: wp(80),
-                    elevation: 5,
+                    elevation: 3,
                     paddingHorizontal: getResponsiveValue(wp(2), wp(2), wp(2), wp(2)),
-                    paddingVertical: getResponsiveValue(wp(2), hp(2), wp(2), hp(2)),
+                    paddingVertical: getResponsiveValue(wp(2), hp(1), wp(2), hp(1)), // Slightly reduced vert padding
                     borderBottomLeftRadius: getResponsiveValue(wp(3), wp(3), wp(3), wp(2.5)),
                     borderTopRightRadius: getResponsiveValue(wp(3), wp(3), wp(3), wp(2.5)),
                     borderTopLeftRadius: getResponsiveValue(wp(3), wp(3), wp(3), wp(2.5)),
                     backgroundColor: isMe ? Colors.default_001 : Colors.secondary_001,
-                    marginBottom: getResponsiveValue(wp(6), hp(6), wp(6), hp(6)),
+                    // marginBottom handled by parent view
                     alignSelf: isMe ? 'flex-end' : 'flex-start',
                   }}>
                   {/* Message Text */}
@@ -507,8 +545,39 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                       </Text>
                     </TouchableOpacity>
                   )}
+
                 </View>
-              </View>
+
+                {/* Metadata Footer (Time & Ticks) */}
+                {showMetadata && (
+                  <View style={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    justifyContent: isMe ? 'flex-end' : 'flex-start',
+                    marginTop: 4,
+                    opacity: 0.8,
+                  }}>
+                    <CustomText
+                      text={timeString}
+                      fontFamily={FontsVariant.FigtreeRegular}
+                      fontSize={getResponsiveValue(textSize.small_1x, textSize.small_1x, textSize.small_1x, textSize.extraSmall_2x)} // Smaller text
+                      color={isMe ? Colors.secondary_014 : Colors.secondary_009}
+                      style={{ marginRight: 4 }}
+                    />
+                    {isMe && (
+                      <Image
+                        source={images.doubleCheck}
+                        style={{
+                          width: getResponsiveValue(wp(3.5), wp(3.5), wp(3.5), wp(2.5)),
+                          height: getResponsiveValue(wp(3.5), wp(3.5), wp(3.5), wp(2.5)),
+                          resizeMode: 'contain',
+                        }}
+                        tintColor={item.isSeen ? Colors.secondary_009 : Colors.secondary_002} // On blue bg, white or light gray checks
+                      />
+                    )}
+                  </View>
+                )}
+              </TouchableOpacity>
             </View>
           );
         }}
@@ -530,7 +599,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
           paddingHorizontal: getResponsiveValue(undefined, wp(1), wp(3), wp(4)),
           shadowRadius: 4,
           elevation: 8,
-          paddingBottom: Platform.OS === 'ios' ? hp(2) : hp(3),
+          // paddingBottom: Platform.OS === 'ios' ? hp(2) : hp(3),
           position: 'relative', // Ensure proper positioning
           zIndex: 10, // Add z-index to ensure it stays on top
         }}>
@@ -622,7 +691,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                       paddingHorizontal: 16,
                     }}
                   >
-                    <Text style={{ color: '#333', fontWeight: '500',fontSize:getResponsiveValue(textSize.small_3x,textSize.small_3x,textSize.medium_1x,textSize.small_1x) }}>{translate(lngKey.SelectImage)}</Text>
+                    <Text style={{ color: '#333', fontWeight: '500', fontSize: getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.medium_1x, textSize.small_1x) }}>{translate(lngKey.SelectImage)}</Text>
                   </TouchableOpacity>
                   <TouchableOpacity
                     onPress={handleSelectFile}
@@ -638,7 +707,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                       paddingHorizontal: 16,
                     }}
                   >
-                    <Text style={{ color: '#333', fontWeight: '500',fontSize:getResponsiveValue(textSize.small_3x,textSize.small_3x,textSize.medium_1x,textSize.small_1x) }}>{translate(lngKey.SelectFile)}</Text>
+                    <Text style={{ color: '#333', fontWeight: '500', fontSize: getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.medium_1x, textSize.small_1x) }}>{translate(lngKey.SelectFile)}</Text>
                   </TouchableOpacity>
                 </View>
               </View>
@@ -666,7 +735,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                 color: Colors.secondary_006,
                 // paddingVertical: wp(1),
                 paddingHorizontal: 0,
-                top:hp(0.5),
+                top: hp(0.5),
                 textAlignVertical: 'center', // For Android
                 // minHeight: wp(8), // Minimum height for text input
                 // maxHeight: wp(20), // Maximum height before scrolling
@@ -769,7 +838,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
       <StatusBar barStyle="dark-content" hidden={true} />
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        behavior={behaviour}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}
       >
         {renderHeader()}

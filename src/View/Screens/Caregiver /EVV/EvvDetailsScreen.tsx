@@ -23,7 +23,7 @@ import { FontsVariant } from '../../../../Utils/fontsVariant';
 import { ColorObject } from '../../../../Model/Color/ColorName';
 import RBSheetWrapper from '../../../../Adapter/BottomSheet/RBSheetWraper';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
-import { useGetCaregiverEVV } from '../../../../Utils/apiCheckInAndOut';
+import { useGetCaregiverEVV, useToClockOut } from '../../../../Utils/apiCheckInAndOut';
 import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
 import { AttendanceEntry } from '../../../../Types/AppointmentSchedule';
 import moment from 'moment';
@@ -31,7 +31,14 @@ import EvvDetailsSkeleton from '../../../../Model/Skeleton/EvvDetailsSkeleton';
 import { useTranslate } from '../../../../i18n/useTranslate';
 import { lngKey } from '../../../../i18n/lngKey';
 import Background from '../../../Components/Background';
-import { convertUTCToLocal } from '../../../../Utils/utilsMethods';
+import { convertUTCToLocal, handleGetCoordinates } from '../../../../Utils/utilsMethods';
+import ClockOutModal from '../Home/ClockOutModal';
+import { UserType } from '../../../../Types/AuthTypes';
+import { colorLog } from '../../../../Utils/colorLog';
+import { useOngoingAppointments } from '../../../../Utils/apiAppointmentsMethods';
+import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
+import { updateUserDetails } from '../../../../Model/Auth/authSlice';
+import { useApiCheckinTimer } from '../../../../Utils/useCheckInOutTimer';
 
 const handleDate = (date: Date) => {
   const formattedDate = moment(date).format('YYYY-MM-DD');
@@ -45,12 +52,22 @@ const EvvDetailsScreen = () => {
   const Colors = useColor();
   const { translate } = useTranslate();
   const styles = makeStyles(Colors, hp, wp);
+  const dispatch = useAppDispatch();
 
   // State management
   const [modalVisible, setModalVisible] = useState(false);
+  const [clockOutModalVisible, setClockOutModalVisible] = useState({
+    status: false,
+    body: {
+      lat: 0.0,
+      lon: 0.0,
+      schedule_id: '',
+    },
+    attendence_id: '',
+  });
   const [selectedItem, setSelectedItem] = useState<any>(null);
   const [evvData, setEvvData] = useState<any>([]);
-
+  const [loader, setLoader] = useState(false)
 
   // Redux selectors
   const {
@@ -59,6 +76,7 @@ const EvvDetailsScreen = () => {
     end_date,
   } = useAppSelector(state => state.AppointmentSlice.EVV_DATA);
   const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
+  const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const [currentStartDate, setCurrentStartDate] = useState(
     start_date ? start_date : handleDate(new Date()),
   );
@@ -74,6 +92,20 @@ const EvvDetailsScreen = () => {
     currentStartDate,
     currentEndDate,
   );
+  const { doCheckOut, isDoCheckOut } = useToClockOut(
+    access_token,
+    userDetails?.attendance?.checkin_id,
+  );
+  const { fetchOngoingAppointments, isFetchingOngoingAppointments } =
+    useOngoingAppointments(access_token);
+
+  const {
+    formattedTime,           // { hours: '00', minutes: '15', seconds: '30' }
+    localCheckinTime,        // "10:05 PM" (converted to local)
+    elapsedTime,            // 930 seconds
+    timezoneInfo,           // { timezone: "Asia/Kolkata", offset: "UTC+05:30" }
+    isRunning               // true/false
+  } = useApiCheckinTimer(userDetails?.attendance);
 
   // Date utility functions
   const formatDateRange = (startDate: string, endDate: string) => {
@@ -92,7 +124,7 @@ const EvvDetailsScreen = () => {
             : day === 3 || day === 23
               ? 'rd'
               : 'th';
-      return `${day}${suffix} ${month}, ${year}`;
+      return `${month} ${day}${suffix}, ${year}`;
     };
 
     return `${formatDate(start)}   -   ${formatDate(end)}`;
@@ -227,7 +259,7 @@ const EvvDetailsScreen = () => {
   // Effects
   useEffect(() => {
     getCaregiverEvv();
-  }, [currentStartDate, currentEndDate]);
+  }, [currentStartDate, currentEndDate, userDetails?.attendance]);
 
   useEffect(() => {
     const safeData = Array.isArray(evvListData) ? evvListData : [];
@@ -406,30 +438,118 @@ const EvvDetailsScreen = () => {
               contentContainerStyle={styles.listContainer}
             />
             <BlankSpace height={hp(1)} />
-            <View style={styles.shadowWrapper}>
-              <LinearGradient
-                colors={[Colors.secondary_031, Colors.secondary_032]}
-                style={styles.card}>
-                <BlankSpace height={hp(1)} />
-                <CustomText
-                  text={translate(lngKey.TotalWorkinghrs)}
-                  fontSize={textSize.extraSmall_4x}
-                  fontFamily={FontsVariant.FigtreeMedium}
-                  color={Colors.secondary_001}
-                />
-                <BlankSpace height={getResponsiveValue(hp(0.5), hp(0.5), hp(0.5), hp(0))} />
-                <CustomText
-                  text={`${calculateTotalHours()} Hrs`}
-                  fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.small_1x)}
-                  fontFamily={FontsVariant.FigtreeMedium}
-                  color={Colors.secondary_001}
-                />
-              </LinearGradient>
+
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+
+              <View style={styles.shadowWrapper}>
+                <LinearGradient
+                  colors={[Colors.secondary_031, Colors.secondary_032]}
+                  style={styles.card}>
+                  <BlankSpace height={hp(1)} />
+                  <CustomText
+                    text={translate(lngKey.TotalWorkinghrs)}
+                    fontSize={textSize.small_1x}
+                    fontFamily={FontsVariant.FigtreeMedium}
+                    color={Colors.secondary_001}
+                  />
+                  <BlankSpace height={getResponsiveValue(hp(0.5), hp(0.5), hp(0.5), hp(0))} />
+                  <CustomText
+                    text={`${calculateTotalHours()} Hrs`}
+                    fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.small_1x)}
+                    fontFamily={FontsVariant.FigtreeMedium}
+                    color={Colors.secondary_001}
+                  />
+                </LinearGradient>
+              </View>
+
+              {userDetails?.attendance?.is_logged_in && (<TouchableOpacity
+                activeOpacity={0.8}
+                onPress={async () => {
+                  setLoader(true)
+                  const location = await handleGetCoordinates();
+                  if (location) {
+
+                    const body = {
+                      lat: location.lat,
+                      lon: location.lon,
+                      schedule_id: userDetails?.attendance?.schedule_id
+
+                    }
+
+                    setClockOutModalVisible({
+                      status: true, body, attendence_id: userDetails?.attendance?.checkin_id
+                    })
+
+                    setLoader(false)
+                  } else {
+                    setLoader(false)
+                  }
+
+                }}
+                style={[styles.shadowWrapper, { width: '50%' }]}>
+                <LinearGradient
+                  colors={[Colors.secondary_031, Colors.secondary_032]}
+                  style={styles.card}>
+                  <BlankSpace height={hp(1)} />
+
+                  <CustomText
+                    text={`Tap to ${translate(lngKey.ClockOut)}`}
+                    fontSize={textSize.small_1x}
+                    fontFamily={FontsVariant.FigtreeMedium}
+                    color={Colors.secondary_001}
+                    style={{
+                      textAlign: 'center',
+                    }}
+                  />
+                  <BlankSpace height={getResponsiveValue(hp(0.3), hp(0.3), hp(0.3), hp(0))} />
+                  {loader && <ActivityIndicator color={'white'} size={'small'} />}
+                  {!loader && <View style={styles.timerContainer}>
+                    {/* <View style={styles.timeBox}> */}
+                    <CustomText
+                      text={formattedTime?.hours || '00'}
+                      fontSize={textSize.small_5x}
+                      fontFamily={FontsVariant.FigtreeMedium}
+                      color={Colors.secondary_001}
+                    />
+                    {/* </View> */}
+
+                    <BlankSpace width={wp(1)} />
+                    <Text style={{ color: Colors.secondary_035, fontFamily: FontsVariant.FigtreeMedium, fontSize: textSize.medium_3x, marginBottom: 5 }} >:</Text>
+                    <BlankSpace width={wp(1)} />
+
+                    {/* Minutes */}
+                    {/* <View style={styles.timeBox}> */}
+                    <CustomText
+                      text={formattedTime?.minutes || '00'}
+                      fontSize={textSize.small_5x}
+                      fontFamily={FontsVariant.FigtreeMedium}
+                      color={Colors.secondary_001}
+                    />
+                    {/* </View> */}
+
+                    <BlankSpace width={wp(1)} />
+                    <Text style={{ color: Colors.secondary_035, fontFamily: FontsVariant.FigtreeMedium, fontSize: textSize.medium_3x, marginBottom: 5 }} >:</Text>
+                    <BlankSpace width={wp(1)} />
+
+                    {/* Seconds */}
+                    {/* <View style={styles.timeBox}> */}
+                    <CustomText
+                      text={formattedTime?.seconds || '00'}
+                      fontSize={textSize.small_5x}
+                      fontFamily={FontsVariant.FigtreeMedium}
+                      color={Colors.secondary_001}
+                    />
+                    {/* </View> */}
+                  </View>}
+                </LinearGradient>
+              </TouchableOpacity>)}
+
             </View>
           </View>
-        )}
+        )
+        }
         <BlankSpace height={hp(3)} />
-      </View>
+      </View >
 
       {/* Services Modal */}
       <RBSheetWrapper
@@ -468,8 +588,67 @@ const EvvDetailsScreen = () => {
             keyExtractor={(item, index) => `service-${index}`}
           />
         </View>
-      </RBSheetWrapper>
-    </Background>
+      </RBSheetWrapper >
+
+      <ClockOutModal
+        isLoading={isDoCheckOut}
+        visible={clockOutModalVisible?.status ?? false}
+        onClose={() =>
+          setClockOutModalVisible({
+            status: false,
+            body: {
+              lat: 0,
+              lon: 0,
+              schedule_id: '',
+            },
+            attendence_id: '',
+          })
+        }
+        onConfirm={() => {
+          if (clockOutModalVisible && clockOutModalVisible.attendence_id && clockOutModalVisible.body) {
+            doCheckOut({
+              body: clockOutModalVisible.body,
+            })
+              .then(res => {
+                colorLog.green(res);
+
+                dispatch(
+                  updateUserDetails({
+                    attendance: {
+                      ...userDetails?.attendance,
+                      is_logged_in: false,
+                    },
+                  }),
+                );
+                //added for after succesfull api call refreshes this -for clockout
+                fetchOngoingAppointments({ page: 1, limit: 5 });
+
+                setClockOutModalVisible({
+                  status: false,
+                  body: {
+                    lat: 0,
+                    lon: 0,
+                    schedule_id: '',
+                  },
+                  attendence_id: '',
+                });
+              })
+              .catch(err => {
+                setClockOutModalVisible({
+                  status: false,
+                  body: {
+                    lat: 0,
+                    lon: 0,
+                    schedule_id: '',
+                  },
+                  attendence_id: '',
+                });
+                colorLog.red(err);
+              });
+          }
+        }}
+      />
+    </Background >
   );
 };
 
@@ -677,5 +856,17 @@ const makeStyles = (
       minHeight: hp(5),
       marginRight: 2
 
+    },
+    timerContainer: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    timeBox: {
+      height: 54,
+      width: 62,
+      backgroundColor: Colors.secondary_035,
+      borderRadius: 15,
+      alignItems: 'center',
+      justifyContent: 'center',
     },
   });
