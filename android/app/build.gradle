@@ -85,8 +85,8 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         // versionCode project.hasProperty('versionCode') ? project.property('versionCode').toInteger() : 7
         // versionName project.hasProperty('versionName') ? project.property('versionName') : "1.6"
-        versionCode 8
-        versionName "1.7"
+        versionCode 9
+        versionName "1.8"
     }
     signingConfigs {
         debug {
