@@ -16,8 +16,8 @@ import { downloadDocument } from '../../Utils/fileDownload';
 
 const { width, height } = Dimensions.get('window');
 
-export const ImageViewModal = ({ visible, imageUrl, onClose, donwloadFile }: {
-  visible: boolean, imageUrl: string, onClose: () => void, donwloadFile?: string
+export const ImageViewModal = ({ visible, imageUrl, onClose, donwloadFile, hideDownloadOption = false }: {
+  visible: boolean, imageUrl: string, onClose: () => void, donwloadFile?: string, hideDownloadOption?: boolean
 }) => {
   const { wp, hp } = useResponsive();
   const [isDownloading, setIsDownloading] = useState<boolean>(false);
@@ -49,7 +49,7 @@ export const ImageViewModal = ({ visible, imageUrl, onClose, donwloadFile }: {
           />
           {/* for download section */}
           <View style={{ flexDirection: 'row', gap: wp(5), justifyContent: 'center', alignItems: "center", position: 'absolute', bottom: -60, }}>
-            {donwloadFile && <TouchableOpacity style={styles.closeButton} onPress={onDownload}>
+            {(!hideDownloadOption && donwloadFile) && <TouchableOpacity style={styles.closeButton} onPress={onDownload}>
               {isDownloading ?
                 <ActivityIndicator color={"#9667e0"} /> :
                 <CustomImage

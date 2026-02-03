@@ -29,7 +29,7 @@ const Ongoing: React.FC<PropsWithChildren<CareGiverServiceHistory>> = ({ islocat
   const Colors = useColor();
   const { getSize } = useSize();
 
-  const access_token = useAppSelector((state) => state.AuthSlice.token);
+  const access_token = useAppSelector((state) => state.AuthSlice.TOKEN);
   const { fetchUpcomingAppointments } = useUpcomingAppointments(access_token);
 
   const upcomingAppointment = useAppSelector((state) => state.AppointmentSlice.UPCOMING_APPOINTMENT);
@@ -45,6 +45,7 @@ const Ongoing: React.FC<PropsWithChildren<CareGiverServiceHistory>> = ({ islocat
 
   // Initial fetch
   useEffect(() => {
+    console.log('useEffect');
     fetchUpcomingAppointments(
       { page: 1, limit: PAGE_LIMIT },
       {
@@ -60,6 +61,7 @@ const Ongoing: React.FC<PropsWithChildren<CareGiverServiceHistory>> = ({ islocat
 
   // Pull to refresh
   const handleRefresh = useCallback(() => {
+    console.log('handleRefresh');
     setRefreshing(true);
     setPage(1);
     fetchUpcomingAppointments(
@@ -77,6 +79,7 @@ const Ongoing: React.FC<PropsWithChildren<CareGiverServiceHistory>> = ({ islocat
 
   // Fetch more when scrolled to bottom
   const handleLoadMore = () => {
+    console.log('handleLoadMore');
     if (isLoadingMore || appointments.length % PAGE_LIMIT !== 0) return;
 
     const nextPage = page + 1;
@@ -113,7 +116,7 @@ const Ongoing: React.FC<PropsWithChildren<CareGiverServiceHistory>> = ({ islocat
   );
 
   return (
-    <View style={{flex: 1}}>
+    <View style={{ flex: 1 }}>
       <BlankSpace height={hp(2)} />
       <CustomPaginatedFlatList
         showsVerticalScrollIndicator={false}

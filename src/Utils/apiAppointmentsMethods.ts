@@ -44,7 +44,7 @@ export const usePendingAppointments = (accessToken: string) => {
       }
 
       if (data?.data?.pagination?.page > 1) {
-          dispatch(addNewAppointment(data?.data));
+        dispatch(addNewAppointment(data?.data));
       } else {
         dispatch(setNewAppointment(data?.data));
       }
@@ -63,6 +63,7 @@ export const usePendingAppointments = (accessToken: string) => {
 
 
 export const useUpcomingAppointments = (accessToken: string) => {
+  console.log('useUpcomingAppointments', accessToken);
   const dispatch = useDispatch();
   const currentPage = useRef(1); // tracks the latest page fetched
 
@@ -78,7 +79,7 @@ export const useUpcomingAppointments = (accessToken: string) => {
         page_size: limit,
       };
 
-      colorLog.green(queryParams);
+      colorLog.green(queryParams, 'queryParams');
 
       return await apiServices.getCall(
         END_POINTS.UPCOMING_APPOINTMENT,
@@ -89,15 +90,18 @@ export const useUpcomingAppointments = (accessToken: string) => {
       );
     },
     onSuccess: (data: ScheduleResponse) => {
-      colorLog.green(data?.data);
+      colorLog.green(data?.data, 'data from the upcoming appointment');
 
       if (data?.data?.pagination?.total_pages < currentPage.current) {
+        console.log('if return ...............', data?.data?.pagination?.page > 1);
         return;
       }
 
       if (data?.data?.pagination?.page > 1) {
+        console.log('if add the value ...............', data?.data?.pagination?.page > 1);
         dispatch(addUpcomingAppointment(data?.data)); // set into redux
       } else {
+        console.log('if set the value ...............');
         dispatch(setUpcomingAppointment(data?.data)); // set into redux
       }
     },
@@ -111,6 +115,7 @@ export const useUpcomingAppointments = (accessToken: string) => {
 
 
 export const useCompleteAppointments = (accessToken: string) => {
+
   const dispatch = useDispatch();
   const currentPage = useRef(1); // tracks the latest page fetched
 
@@ -136,16 +141,18 @@ export const useCompleteAppointments = (accessToken: string) => {
         }
       );
     },
-    onSuccess: (data: ScheduleResponse) => {
-      colorLog.green(data?.data);
+    onSuccess: (data: ScheduleResponse, variables) => {
 
-      if (data?.data?.pagination?.total_pages < currentPage.current) {
+      colorLog.green(data?.data, '............data from the completed appointment.............');
+
+      if (data?.data?.pagination?.total_pages < variables.page) {
         return;
       }
 
       if (data?.data?.pagination?.page > 1) {
         dispatch(addCompleteAppointment(data?.data)); // set into redux
       } else {
+
         dispatch(setCompleteAppointment(data?.data)); // set into redux
       }
     },
@@ -264,27 +271,27 @@ export const useEmergencyAppointments = (accessToken: string) => {
       );
     },
     onSuccess: (data: ScheduleResponse) => {
-      colorLog.red('data from the emergency',data);
+      colorLog.red('data from the emergency', data);
       // colorLog.green(data?.data);
 
       if (Object.keys(data?.data).length === 0) return;
 
-      console.log(Object.keys(data?.data).length === 0,currentPage);
+      console.log(Object.keys(data?.data).length === 0, currentPage);
       if (data?.data?.pagination?.total_pages < currentPage.current) {
         return;
       }
 
-      console.log(data?.data?.pagination?.total_pages < currentPage.current,currentPage);
+      console.log(data?.data?.pagination?.total_pages < currentPage.current, currentPage);
 
       if (data?.data?.pagination?.page > 1) {
-        console.log('if...............',data?.data?.pagination?.page > 1);
+        console.log('if...............', data?.data?.pagination?.page > 1);
         const action = dispatch(addEmergencyAppointment(data?.data)); // set into redux
-        console.log('action',action);
+        console.log('action', action);
       } else {
-        console.log('else...............',data?.data?.pagination?.page);
+        console.log('else...............', data?.data?.pagination?.page);
         const action2 = dispatch(setEmergencyAppointment(data?.data)); // set into redux\
 
-        console.log('action2',action2);
+        console.log('action2', action2);
 
       }
     },

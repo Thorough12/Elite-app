@@ -55,7 +55,7 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
                         }
                         resizeMode="cover"
                         height={getResponsiveValue(wp(26), wp(15), wp(22), wp(13))}
-                        width={getResponsiveValue(wp(26), wp(15), wp(22), wp(13))}
+                        width={getResponsiveValue(wp(29), wp(15), wp(22), wp(13))}
                         style={{
                             alignSelf: 'center',
                             borderRadius: getResponsiveValue(15, 18, 25, 25),
@@ -119,7 +119,8 @@ export const CaregiverCardForClient = ({ item, onPress }: { item: CaregiverProfi
                                         fontFamily={FontsVariant.FigtreeRegular}
                                         fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.small_1x)}
                                         color={Colors.default_001}
-                                        style={{ textAlign: 'center' }}
+                                        style={{ textAlign: 'center', maxWidth: wp(25) }}
+                                        numberOfLines={1}
                                     />
                                 </View>
                                 {item?.services?.length > 1 && (

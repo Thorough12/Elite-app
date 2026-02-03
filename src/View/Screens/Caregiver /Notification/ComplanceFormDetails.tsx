@@ -1,49 +1,53 @@
 /* eslint-disable react/react-in-jsx-scope */
-import {Image, ScrollView, View} from 'react-native';
-import {useResponsive} from '../../../../Controller/Styles/useResponsive';
-import {BlankSpace} from '../../../Components/BlankSpace';
-import {useColor} from '../../../../Model/Color/useColor';
-import {SizeType, useSize} from '../../../../Utils/useSize';
-import {CustomText} from '../../../Components/CustomText';
-import {FontsVariant} from '../../../../Utils/fontsVariant';
-import {textSize} from '../../../../Utils/textSize';
-import {CustomImage} from '../../../Components/CustomImage';
-import {images} from '../../../../Utils/ImagePath';
+import { Image, ScrollView, View } from 'react-native';
+import { useResponsive } from '../../../../Controller/Styles/useResponsive';
+import { BlankSpace } from '../../../Components/BlankSpace';
+import { useColor } from '../../../../Model/Color/useColor';
+import { SizeType, useSize } from '../../../../Utils/useSize';
+import { CustomText } from '../../../Components/CustomText';
+import { FontsVariant } from '../../../../Utils/fontsVariant';
+import { textSize } from '../../../../Utils/textSize';
+import { CustomImage } from '../../../Components/CustomImage';
+import { images } from '../../../../Utils/ImagePath';
 import Checkbox from '../../../Components/Checkbox';
-import {useCallback, useState} from 'react';
+import { useCallback, useState } from 'react';
 import CalendarView from '../../../Components/CalenderView';
-import {Button, ButtonVariant} from '../../../Components/Button';
+import { Button, ButtonVariant } from '../../../Components/Button';
 import SignatureComp from '../../../Components/SignatureComp';
-import {launchImageLibrary} from 'react-native-image-picker';
-import {permission} from '../../../../Utils/Permissions';
+import { launchImageLibrary } from 'react-native-image-picker';
+import { permission } from '../../../../Utils/Permissions';
 import SignatureModal from '../../../Components/SignatureModal';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import CommonHeader from '../../../Components/CommonHeader';
-import {useAppSelector} from '../../../../Adapter/Redux/Store/useAppSelector';
-import {FormSubmission} from '../../../../Types/ComplainsFormType';
+import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
+import { FormSubmission } from '../../../../Types/ComplainsFormType';
 import moment from 'moment';
-import {formatToMMDDYYYY} from '../../../../Utils/utilsMethods';
-import {useMutation} from '@tanstack/react-query';
-import {END_POINTS} from '../../../../Utils/constants';
-import {UserType} from '../../../../Types/AuthTypes';
-import {apiServices} from '../../../../Adapter/Axios/axiosService';
-import {colorLog} from '../../../../Utils/colorLog';
-import {errorTypes} from '../../../../Types/types';
-import {ErrorMethods} from '../../../../Utils/ErrorHandler';
-import {useNavigation} from '@react-navigation/native';
-import {NavigationProp} from '../../../../Types/CommonTypes';
-import {useAppDispatch} from '../../../../Adapter/Redux/Store/useAppDispatch';
-import {updateComplianceFormInList} from '../../../../Model/Notification/notificationSlice';
-import {useTranslate} from '../../../../i18n/useTranslate';
-import {lngKey} from '../../../../i18n/lngKey';
+import { formatToMMDDYYYY } from '../../../../Utils/utilsMethods';
+import { useMutation } from '@tanstack/react-query';
+import { END_POINTS } from '../../../../Utils/constants';
+import { UserType } from '../../../../Types/AuthTypes';
+import { apiServices } from '../../../../Adapter/Axios/axiosService';
+import { colorLog } from '../../../../Utils/colorLog';
+import { errorTypes } from '../../../../Types/types';
+import { ErrorMethods } from '../../../../Utils/ErrorHandler';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../../Types/CommonTypes';
+import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
+import { updateComplianceFormInList } from '../../../../Model/Notification/notificationSlice';
+import { useTranslate } from '../../../../i18n/useTranslate';
+import { lngKey } from '../../../../i18n/lngKey';
+import { useSafeArea } from '../../../../Adapter/SafeAreaView/useSafeArea';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export const ComplianceFormDetails = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {translate} = useTranslate();
-  const {getSize} = useSize();
+  const { translate } = useTranslate();
+  const { getSize } = useSize();
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
+  const { hasNotch } = useSafeArea();
+  const insets = useSafeAreaInsets();
 
   const complianceFormDetails: FormSubmission = useAppSelector(
     state => state.NotificationSlice.COMPLIANCE_FORM_DETAILS,
@@ -84,7 +88,7 @@ export const ComplianceFormDetails = () => {
               fontFamily={FontsVariant.FigtreeRegular}
               fontSize={textSize.small_4x}
               color={Colors.secondary_003}
-              style={{flex: 1}}
+              style={{ flex: 1 }}
             />
             <View
               style={{
@@ -134,14 +138,14 @@ export const ComplianceFormDetails = () => {
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_4x}
             color={Colors.secondary_003}
-            style={{flex: 1}}
+            style={{ flex: 1 }}
           />
           <CustomText
             text={displayValue}
             fontFamily={FontsVariant.FigtreeSemiBold}
             fontSize={textSize.small_4x}
             color={Colors.secondary_004}
-            style={{textAlign: 'right', maxWidth: '60%'}}
+            style={{ textAlign: 'right', maxWidth: '60%' }}
           />
         </View>
       );
@@ -161,9 +165,9 @@ export const ComplianceFormDetails = () => {
             fontFamily={FontsVariant.FigtreeSemiBold}
             fontSize={textSize.small_5x}
             color={'#482A78'}
-            style={{marginBottom: 6}}
+            style={{ marginBottom: 6 }}
           />
-          <View style={{marginLeft: 6}}>
+          <View style={{ marginLeft: 6 }}>
             {Object.entries(field).map(([subLabel, subField]) =>
               renderField(subLabel, subField),
             )}
@@ -229,14 +233,14 @@ export const ComplianceFormDetails = () => {
     setSignature(signature);
   };
 
-  const {mutate: submitTheForm, isPending: isSubmitingPending} = useMutation({
+  const { mutate: submitTheForm, isPending: isSubmitingPending } = useMutation({
     mutationKey: [
       `${END_POINTS.AGENT_USER}${userDetails?.id}/form-response/${complianceFormDetails?.form_filled_data_id}`,
     ],
-    mutationFn: async ({sign_url}: {sign_url: string}): Promise<any> => {
+    mutationFn: async ({ sign_url }: { sign_url: string }): Promise<any> => {
       return await apiServices.patchCall(
         `${END_POINTS.AGENT_USER}${userDetails?.id}/form-response/${complianceFormDetails?.form_filled_data_id}`,
-        {sign_url: sign_url},
+        { sign_url: sign_url },
         {},
         {
           Authorization: `Bearer ${token}`,
@@ -264,10 +268,10 @@ export const ComplianceFormDetails = () => {
 
     console.log('formData...', formData);
 
-    mutate({body: formData, token: token});
+    mutate({ body: formData, token: token });
   };
 
-  const {mutate, isPending} = useMutation({
+  const { mutate, isPending } = useMutation({
     mutationKey: [END_POINTS.FILE_UPLOAD],
     mutationFn: async ({
       body,
@@ -288,7 +292,7 @@ export const ComplianceFormDetails = () => {
     },
     onSuccess: (data: any) => {
       colorLog.green(data.data);
-      submitTheForm({sign_url: data?.data?.image_url});
+      submitTheForm({ sign_url: data?.data?.image_url });
     },
     onError: (error: errorTypes) => {
       ErrorMethods.errorHandler(error);
@@ -301,16 +305,17 @@ export const ComplianceFormDetails = () => {
         flexGrow: 1,
         alignItems: 'center',
         backgroundColor: Colors.secondary_001,
+        paddingTop: hasNotch() ? insets.top / 2 : 0
       }}>
       <CommonHeader title={translate(lngKey.ComplainceForm)} isBack={true} />
       <BlankSpace height={hp(2)} />
       <ScrollView
-        contentContainerStyle={{paddingBottom: hp(15)}}
+        contentContainerStyle={{ paddingBottom: hp(15) }}
         showsVerticalScrollIndicator={false}>
         {/* DYNAMIC FORM FIELDS RENDERING - BEAUTIFIED */}
         {complianceFormDetails?.form_filled_data && (
           <View
-            style={{width: wp(90), alignSelf: 'center', marginBottom: hp(2)}}>
+            style={{ width: wp(90), alignSelf: 'center', marginBottom: hp(2) }}>
             {Object.entries(complianceFormDetails.form_filled_data).map(
               ([section, fields]) => (
                 <View
@@ -323,7 +328,7 @@ export const ComplianceFormDetails = () => {
                     borderWidth: 1,
                     borderColor: Colors.default_001,
                     shadowColor: '#482A78',
-                    shadowOffset: {width: 0, height: 2},
+                    shadowOffset: { width: 0, height: 2 },
                     shadowOpacity: 0.08,
                     shadowRadius: 4,
                     elevation: 2,
@@ -333,7 +338,7 @@ export const ComplianceFormDetails = () => {
                     fontFamily={FontsVariant.FigtreeSemiBold}
                     fontSize={textSize.small_5x}
                     color={'#482A78'}
-                    style={{marginBottom: 12}}
+                    style={{ marginBottom: 12 }}
                   />
                   <View style={{}}>
                     {Object.entries(fields).map(([label, field]) =>
@@ -347,7 +352,7 @@ export const ComplianceFormDetails = () => {
         )}
         <BlankSpace height={hp(2)} />
 
-        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <Checkbox
             disabled={isAlreadyAgreed}
             initialChecked={isAlreadyAgreed || isCheckBox}
@@ -387,7 +392,7 @@ export const ComplianceFormDetails = () => {
             )}
             {/* Show signature image if available */}
             {(signature || signatureUrl) && (
-              <View style={{marginTop: hp(2), alignItems: 'center'}}>
+              <View style={{ marginTop: hp(2), alignItems: 'center' }}>
                 <View
                   style={{
                     width: wp(90),
@@ -401,8 +406,8 @@ export const ComplianceFormDetails = () => {
                     padding: hp(1),
                   }}>
                   <Image
-                    source={{uri: (signatureUrl || signature) ?? undefined}}
-                    style={{width: '90%', height: '80%'}}
+                    source={{ uri: (signatureUrl || signature) ?? undefined }}
+                    style={{ width: '90%', height: '80%' }}
                     resizeMode="contain"
                   />
                 </View>
@@ -435,7 +440,7 @@ export const ComplianceFormDetails = () => {
             variant={ButtonVariant.defaultBackground}
             onPress={() => doApiCall(signature)}
             titleSize={getSize(SizeType.small_4x)}
-            style={{alignSelf: 'center'}}
+            style={{ alignSelf: 'center' }}
             isButtonDisabled={
               (isAlreadyAgreed || isCheckBox) && (signature || signatureUrl)
                 ? false

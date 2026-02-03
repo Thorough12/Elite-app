@@ -22,6 +22,8 @@ export interface Schedule {
   address: string;
   caregiver_photo: string;
   client_photo: string;
+  client_description?: string;
+  caregiver_description?: string;
 }
 
 export interface Pagination {
@@ -143,8 +145,8 @@ export interface ScheduleDetails {
   client_phone: string;
   caregiver_rate_per_hour: string;
   special_notes: string;
-  schedule_careplan:CarePlan[]
-  notes:VoiceNote[]
+  schedule_careplan: CarePlan[]
+  notes: VoiceNote[]
 }
 
 export interface ScheduleDetailsResponse {

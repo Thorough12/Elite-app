@@ -1,6 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
 import { BlurView } from '@react-native-community/blur';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -53,6 +53,7 @@ import { Screen } from 'react-native-screens';
 import { Screens } from '../../../Adapter/Navigation/screenTypes';
 import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
+import { ImageViewModal } from '../../Components/ImageViewModal';
 
 const CaregiverAboutDetails = () => {
   const { hp, wp } = useResponsive();
@@ -62,6 +63,12 @@ const CaregiverAboutDetails = () => {
   const styles = makeStyles(Colors, hp, wp);
   const dispatch = useAppDispatch();
   const { getSize } = useSize();
+
+  //State
+  const [modalVisibleForImg, setModalVisibleForImg] = useState(false);
+  const [imageUrl, setImageUrl] = useState('');
+  const [certificateUrl, setCertificateUrl] = useState('');
+
 
   const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
   const caregiverDetails = useAppSelector(
@@ -120,7 +127,16 @@ const CaregiverAboutDetails = () => {
         backgroundColor="transparent"
         barStyle="dark-content"
       />
-      <View style={{ height: getResponsiveValue(hp(60), hp(60), hp(60), hp(80)), position: 'relative' }}>
+      <ImageViewModal
+        hideDownloadOption
+        visible={modalVisibleForImg}
+        donwloadFile={certificateUrl}
+        imageUrl={imageUrl} onClose={() => {
+          setModalVisibleForImg(false);
+          setImageUrl('')
+          setCertificateUrl("")
+        }} />
+      <View style={{ height: getResponsiveValue(hp(55), hp(55), hp(60), hp(80)), position: 'relative' }}>
         <Image
           source={
             user?.profile_picture && user?.profile_picture !== ''
@@ -322,50 +338,7 @@ const CaregiverAboutDetails = () => {
               fontFamily={FontsVariant.FigtreeBold}
               color={Colors.secondary_006}
             />
-            <BlankSpace height={hp(1)} />
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: wp(2), }}>
-              {profile?.services?.map(
-                (service: { name: string }, index: number) => (
-                  <View
-                    key={index}
-                    style={{
-                      backgroundColor: Colors.secondary_026,
-                      borderWidth: wp(0.4),
-                      borderColor: Colors.secondary_027,
-                      borderRadius: 30,
-                      paddingHorizontal: getResponsiveValue(wp(4), wp(4), wp(4), wp(2)),
-                      paddingVertical: hp(0.8),
-                      marginBottom: hp(1),
-                    }}>
-                    <CustomText
-                      text={service?.name || ''}
-                      fontSize={getResponsiveValue(textSize.small_3x, textSize.small_1x, textSize.small_3x, textSize.small_1x)}
-                      fontFamily={FontsVariant.FigtreeRegular}
-                      color={Colors.secondary_006}
-                    />
-                  </View>
-                ),
-              )}
-              {(!profile?.services || profile?.services?.length === 0) && (
-                <View
-                  style={{
-                    backgroundColor: Colors.secondary_026,
-                    borderWidth: wp(0.4),
-                    borderColor: Colors.secondary_027,
-                    borderRadius: wp(5),
-                    paddingHorizontal: getResponsiveValue(wp(4), wp(4), wp(4), wp(2)),
-                    paddingVertical: hp(0.8),
-                  }}>
-                  <CustomText
-                    text={translate(lngKey.Noservicesavailable)}
-                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_1x, textSize.small_3x, textSize.small_1x)}
-                    fontFamily={FontsVariant.FigtreeRegular}
-                    color={Colors.secondary_006}
-                  />
-                </View>
-              )}
-            </View>
-            <BlankSpace height={hp(2)} />
+
           </View>
         </View>
       </View>
@@ -422,6 +395,58 @@ const CaregiverAboutDetails = () => {
             )}
           </View>
           <BlankSpace height={hp(2)} />
+
+          <CustomText
+            text={translate(lngKey.Services)}
+            fontSize={getResponsiveValue(textSize.small_5x, textSize.small_5x, textSize.small_5x, textSize.small_3xl)}
+            fontFamily={FontsVariant.FigtreeMedium}
+            color={Colors.secondary_006}
+          />
+          <BlankSpace height={hp(1)} />
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: wp(2), }}>
+            {profile?.services?.map(
+              (service: { name: string }, index: number) => (
+                <View
+                  key={index}
+                  style={{
+                    backgroundColor: Colors.secondary_026,
+                    borderWidth: wp(0.4),
+                    borderColor: Colors.secondary_027,
+                    borderRadius: 30,
+                    paddingHorizontal: getResponsiveValue(wp(4), wp(4), wp(4), wp(2)),
+                    paddingVertical: hp(0.8),
+                    marginBottom: hp(1),
+                  }}>
+                  <CustomText
+                    text={service?.name || ''}
+                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_1x, textSize.small_3x, textSize.small_1x)}
+                    fontFamily={FontsVariant.FigtreeRegular}
+                    color={Colors.secondary_006}
+                  />
+                </View>
+              ),
+            )}
+            {(!profile?.services || profile?.services?.length === 0) && (
+              <View
+                style={{
+                  backgroundColor: Colors.secondary_026,
+                  borderWidth: wp(0.4),
+                  borderColor: Colors.secondary_027,
+                  borderRadius: wp(5),
+                  paddingHorizontal: getResponsiveValue(wp(4), wp(4), wp(4), wp(2)),
+                  paddingVertical: hp(0.8),
+                }}>
+                <CustomText
+                  text={translate(lngKey.Noservicesavailable)}
+                  fontSize={getResponsiveValue(textSize.small_3x, textSize.small_1x, textSize.small_3x, textSize.small_1x)}
+                  fontFamily={FontsVariant.FigtreeRegular}
+                  color={Colors.secondary_006}
+                />
+              </View>
+            )}
+          </View>
+          <BlankSpace height={hp(2)} />
+
           {/* <CarePlans disable /> */}
           {certificates?.length > 0 && (
             <CategoryHeader
@@ -431,7 +456,15 @@ const CaregiverAboutDetails = () => {
                 <Carousel
                   data={certificates ?? []}
                   renderItem={({ item }: { item: Certificate }) => (
-                    <CertificateCard cardWidth={wp(37)} item={item} />
+                    <TouchableOpacity
+                      onPress={() => {
+                        setModalVisibleForImg(true);
+                        setImageUrl(item.certificate_url_image ?? '')
+                        setCertificateUrl(item?.certificate_url_pdf ?? '')
+                      }}
+                    >
+                      <CertificateCard cardWidth={wp(37)} item={item} />
+                    </TouchableOpacity>
                   )}
                   itemWidth={wp(37)}
                 />
