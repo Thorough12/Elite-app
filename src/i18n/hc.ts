@@ -351,6 +351,13 @@ export const hc = {
     Tasks: 'Tach',
     AllTasks: 'Tout tach yo',
     Zipcode: 'Kòd postal',
-    EnterZipcode: 'Antre kòd postal'
+    EnterZipcode: 'Antre kòd postal',
+    Rating: 'Evalyasyon',
+    UpdateYourLocationToAccessOpenShifts: 'Mete ajou kote ou ye a pou jwenn aksè nan chif ouvè yo.',
+    NoScheduleAvailable: 'Pa gen orè ki disponib',
+    EmergencyContactName: 'Non Kontak Ijans',
+    EmergencyContactNumber: 'Nimewo Kontak Ijans',
+    EnterEmergencyContactName: 'Antre Non Kontak Ijans',
+    EnterEmergencyContactNumber: 'Antre Nimewo Kontak Ijans',
   },
 };

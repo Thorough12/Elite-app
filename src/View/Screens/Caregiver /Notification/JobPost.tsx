@@ -1,24 +1,25 @@
-import React, {useEffect, useState} from 'react';
-import {Text, View} from 'react-native';
-import {useResponsive} from '../../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../../Model/Color/useColor';
-import {useSize} from '../../../../Utils/useSize';
-import {useAppSelector} from '../../../../Adapter/Redux/Store/useAppSelector';
-import {useAppDispatch} from '../../../../Adapter/Redux/Store/useAppDispatch';
+import React, { useEffect, useState } from 'react';
+import { Text, View } from 'react-native';
+import { useResponsive, getResponsiveValue } from '../../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../../Model/Color/useColor';
+import { useSize } from '../../../../Utils/useSize';
+import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
+import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
 import CareGiverJobPostComp from '../../../Components/CareGiverJobPostComp';
-import {BlankSpace} from '../../../Components/BlankSpace';
-import {CustomPaginatedFlatList} from '../../../Components/CustomPaginatedFlatList';
-import {useJobPostListGet} from '../../../../Utils/apiComplainsForm';
-import {JobItem} from '../../../../Types/ComplainsFormType';
+import { BlankSpace } from '../../../Components/BlankSpace';
+import { CustomPaginatedFlatList } from '../../../Components/CustomPaginatedFlatList';
+import { useJobPostListGet } from '../../../../Utils/apiComplainsForm';
+import { JobItem } from '../../../../Types/ComplainsFormType';
 import JobPostSkeleton from '../../../../Model/Skeleton/JobPostSkeleton';
-import {useTranslate} from '../../../../i18n/useTranslate';
+import { useTranslate } from '../../../../i18n/useTranslate';
+import { ScrollView, TouchableOpacity } from 'react-native';
 
-const JobPost = () => {
-  const {wp, hp} = useResponsive();
+const JobPost = ({ onJobPress }: { onJobPress: (item: JobItem) => void }) => {
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   const dispatch = useAppDispatch();
-  const {translate} = useTranslate();
+  const { translate } = useTranslate();
 
   const token = useAppSelector(state => state.AuthSlice.TOKEN);
   const jobPostList = useAppSelector(
@@ -28,17 +29,17 @@ const JobPost = () => {
     state => state.NotificationSlice.POST_JOB_LIST?.pagination,
   );
 
-  const {fetchJobPostList, isFetchingComplainsList} = useJobPostListGet(token);
+  const { fetchJobPostList, isFetchingComplainsList } = useJobPostListGet(token);
   const [isRefreshing, setIsRefreshing] = useState(false);
 
   // Initial Fetch
   useEffect(() => {
-    fetchJobPostList({page: 1, limit: 10});
+    fetchJobPostList({ page: 1, limit: 10 });
   }, []);
 
   const handleRefresh = () => {
     setIsRefreshing(true);
-    fetchJobPostList({page: 1, limit: 10});
+    fetchJobPostList({ page: 1, limit: 10 });
   };
 
   useEffect(() => {
@@ -50,18 +51,22 @@ const JobPost = () => {
   const handleLoadMore = () => {
     if (isFetchingComplainsList) return;
     if (pagination?.page && pagination.page < pagination.total_pages) {
-      fetchJobPostList({page: pagination.page + 1, limit: 10});
+      fetchJobPostList({ page: pagination.page + 1, limit: 10 });
     }
   };
 
-  const renderItem = ({item}: {item: JobItem}) => (
+  const renderItem = ({ item }: { item: JobItem }) => (
     <>
       <BlankSpace height={hp(1.5)} />
-      <CareGiverJobPostComp data={item} cardWidth={wp(89)} />
+      <CareGiverJobPostComp
+        data={item}
+        cardWidth={wp(89)}
+        onPress={() => onJobPress(item)}
+      />
     </>
   );
   return (
-    <View style={{flex: 1}}>
+    <View style={{ flex: 1 }}>
       {isFetchingComplainsList && jobPostList.length === 0 ? (
         <JobPostSkeleton />
       ) : (
@@ -74,8 +79,8 @@ const JobPost = () => {
           onEndReached={handleLoadMore}
           isPaginating={isFetchingComplainsList && (pagination?.page ?? 1) > 1}
           isLoading={isFetchingComplainsList && jobPostList.length === 0}
-          contentContainerStyle={{paddingBottom: hp(45), alignItems: 'center'}}
-          // ListEmptyComponent={<Text>Nodata</Text>}
+          contentContainerStyle={{ paddingBottom: hp(45), alignItems: 'center' }}
+        // ListEmptyComponent={<Text>Nodata</Text>}
         />
       )}
     </View>

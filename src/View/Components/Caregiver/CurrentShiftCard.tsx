@@ -14,7 +14,7 @@ import { FontsVariant } from '../../../Utils/fontsVariant';
 import { Button, ButtonVariant } from '../Button';
 import { Schedule } from '../../../Types/AppointmentSchedule';
 import { images } from '../../../Utils/ImagePath';
-import { formatDate, formatToAmPm } from '../../../Utils/utilsMethods';
+import { formatDate, formatDateToMMDDYYYY, formatToAmPm } from '../../../Utils/utilsMethods';
 import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
 
@@ -94,7 +94,7 @@ const CurrentShiftCard = ({
               />
               <BlankSpace width={wp(2)} />
               <CustomText
-                text={formatDate(item?.start_date)}
+                text={formatDateToMMDDYYYY(item?.start_date)}
                 fontSize={textSize.small_3x}
                 fontFamily={FontsVariant.FigtreeRegular}
                 color={Colors.secondary_001}
@@ -130,8 +130,8 @@ const CurrentShiftCard = ({
               />
               <BlankSpace width={wp(2)} />
               <CustomText
-                text={formatDate(item?.end_date)}
-                fontSize={textSize.small_4x}
+                text={formatDateToMMDDYYYY(item?.end_date)}
+                fontSize={textSize.small_3x}
                 fontFamily={FontsVariant.FigtreeRegular}
                 color={Colors.secondary_001}
               />
@@ -149,7 +149,7 @@ const CurrentShiftCard = ({
           variant={ButtonVariant.whiteBackground}
           onPress={onPress}
         />
-        
+
       </View>
     </LinearGradient>
   );

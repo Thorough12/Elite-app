@@ -1,5 +1,5 @@
-import {object} from 'yup';
-import {Validations} from './Validations';
+import { object } from 'yup';
+import { Validations } from './Validations';
 import {
   ChangePasswordTypes,
   createAccountInformationTypes,
@@ -8,7 +8,7 @@ import {
   ResetPasswordTypes,
   SigninUserInformationTypes,
 } from '../../Types/AuthTypes';
-import {getLanguage} from '../../Utils/utilsMethods';
+import { getLanguage } from '../../Utils/utilsMethods';
 
 export const Schemas = {
   createAccountSchema: object().shape({
@@ -28,8 +28,8 @@ export const Schemas = {
     street_address: Validations.street_address,
     language: Validations.language,
     country: Validations.country,
-    user_description:Validations.user_description,
-    services:Validations.services
+    user_description: Validations.user_description,
+    services: Validations.services
   }),
 
   registerAccountSchema: object().shape({
@@ -48,8 +48,8 @@ export const Schemas = {
     street_address: Validations.street_address,
     language: Validations.language,
     country: Validations.country,
-    user_description:Validations.user_description,
-    services:Validations.services
+    user_description: Validations.user_description,
+    services: Validations.services
   }),
   signInSchema: object().shape({
     email: Validations.email,
@@ -83,8 +83,10 @@ export const Schemas = {
     street_address: Validations.street_address,
     profile_picture_url: Validations.profile_picture_url,
     country: Validations.country,
-    user_description:Validations.user_description,
-    services:Validations.services
+    user_description: Validations.user_description,
+    services: Validations.services,
+    emergency_contact_name: Validations.emergency_contact_name,
+    emergency_contact_number: Validations.emergency_contact_number
   }),
 };
 
@@ -110,8 +112,8 @@ export const initialFormValues = {
     street_address: '',
     country: '',
     language: getLanguage()?.value,
-    user_description:'',
-    services:[]
+    user_description: '',
+    services: []
   } as createAccountInformationTypes,
 
   registerAccountInitialValues: {
@@ -134,9 +136,9 @@ export const initialFormValues = {
     street_address: '',
     country: '',
     language: getLanguage()?.value === '' ? 'en' : getLanguage()?.value,
-    user_description:'',
-    services:[],
-    apple_user_id:''
+    user_description: '',
+    services: [],
+    apple_user_id: ''
   } as registerAccountInformationTypes,
 
   signinInitialFormValues: {

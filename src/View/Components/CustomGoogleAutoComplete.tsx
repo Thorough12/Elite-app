@@ -24,8 +24,8 @@ type Props = {
   label?: string;
   placeData: (data: PlaceDetails & { address: string }) => void;
   children?: React.ReactNode;
-  predictionState?:[];
-  cleanSuggetion:boolean
+  predictionState?: [];
+  cleanSuggetion: boolean
 };
 
 export const CustomGoogleAutoComplete: React.FC<Props> = ({
@@ -33,10 +33,10 @@ export const CustomGoogleAutoComplete: React.FC<Props> = ({
   label,
   placeData,
   children,
-  predictionState=[],
-  cleanSuggetion=false,
+  predictionState = [],
+  cleanSuggetion = false,
 }) => {
-    
+
   const [predictions, setPredictions] = useState<Prediction[] | null>(null);
   const [placeDetails, setPlaceDetails] = useState<PlaceDetails | null>(null);
 
@@ -67,10 +67,10 @@ export const CustomGoogleAutoComplete: React.FC<Props> = ({
 
     const data = await response.json();
     // setPredictions(predictionState)
-    if(cleanSuggetion){
+    if (cleanSuggetion) {
       setPredictions(predictionState)
     }
-    else{
+    else {
 
       setPredictions(data?.suggestions ?? predictionState);
     }
@@ -78,6 +78,8 @@ export const CustomGoogleAutoComplete: React.FC<Props> = ({
   }
 
   async function fetchPlaceDetails(placeId: string, place: string) {
+    // console.log('Place ID:', placeId);
+    // console.log('Place:', place);
     const endpoint = `https://places.googleapis.com/v1/places/${placeId}`;
 
     try {
@@ -85,6 +87,7 @@ export const CustomGoogleAutoComplete: React.FC<Props> = ({
         `${endpoint}?fields=location,addressComponents&key=${google_key}`,
       );
       const data = await response.json();
+      // console.log('Place Details:', JSON.stringify({ ...data, address: place }));
       placeData({ ...data, address: place });
       setPlaceDetails(data);
       setPredictions(null);
@@ -118,7 +121,7 @@ export const CustomGoogleAutoComplete: React.FC<Props> = ({
                 padding: 10,
                 borderBottomWidth: 1,
                 borderColor: '#eee',
-                color:'gray'
+                color: 'gray'
               }}
             >
               {item.placePrediction.text.text}

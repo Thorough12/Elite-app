@@ -69,7 +69,9 @@ export interface EditProfileType {
   profile_picture_url: string,
   country: string,
   user_description: string
-  services: string[]
+  services: string[],
+  emergency_contact_name: string,
+  emergency_contact_number: string,
 }
 export interface AuthResponse {
   success: boolean;

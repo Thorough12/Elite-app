@@ -143,6 +143,7 @@ const ChatList = () => {
         data={chatRooms || []}
         isLoading={loading}
         renderItem={({ item }) => {
+          console.log('item.....', item);
           let groupDetails = null;
           let otherUser = null;
 
@@ -177,7 +178,8 @@ const ChatList = () => {
               profilePhoto &&
               profilePhoto.trim() !== '' &&
               profilePhoto !== null &&
-              profilePhoto !== undefined
+              profilePhoto !== undefined &&
+              profilePhoto.includes('https')
             ) {
               return { uri: profilePhoto };
             } else {
@@ -212,12 +214,10 @@ const ChatList = () => {
               <CustomImage
                 source={getImageSource()}
                 style={{
-                  // width: getResponsiveValue(hp(4), hp(4), hp(4), hp(4)),
-                  // height: getResponsiveValue(hp(4), hp(4), hp(4), hp(4)),
                   borderRadius: 20,
-                  backgroundColor: Colors.secondary_065,
-                  // backgroundColor: 'red',
-                  // marginLeft: wp(1),
+                  backgroundColor: Colors.secondary_001,
+                  borderWidth: 0.4,
+                  borderColor: Colors.secondary_009,
                 }}
                 resizeMode="cover"
                 width={getResponsiveValue(hp(4), wp(4.5), hp(4), wp(4))}

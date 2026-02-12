@@ -343,6 +343,13 @@ export const md = {
     Tasks: '任务',
     AllTasks: '所有任务',
     Zipcode: '邮政编码',
-    EnterZipcode: '请输入邮政编码'
+    EnterZipcode: '请输入邮政编码',
+    Rating: '评分',
+    UpdateYourLocationToAccessOpenShifts: '更新您的位置以访问开放班次。',
+    NoScheduleAvailable: '暂无时间表',
+    EmergencyContactName: '紧急联系人姓名',
+    EmergencyContactNumber: '紧急联系电话',
+    EnterEmergencyContactName: '输入紧急联系人姓名',
+    EnterEmergencyContactNumber: '输入紧急联系电话',
   },
 };

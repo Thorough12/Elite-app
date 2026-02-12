@@ -246,8 +246,7 @@ export const InputField = forwardRef<TextInput, InputProp>(
             <CustomText
               text={label}
               fontSize={getResponsiveValue(
-                textSize.small_2xl,
-                textSize.small_2x,
+                textSize.small_4x, textSize.small_2x,
                 textSize.small_2x,
                 textSize.small_1x
               )}
@@ -284,7 +283,7 @@ export const InputField = forwardRef<TextInput, InputProp>(
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
-                paddingHorizontal : getResponsiveValue(wp(2), hp(2), wp(2), hp(2))
+                paddingHorizontal: getResponsiveValue(wp(2), hp(2), wp(2), hp(2))
               }}>
               {/* Left Icon Container - Fixed Width */}
               {leftIcon && leftImage && (

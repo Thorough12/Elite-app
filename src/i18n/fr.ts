@@ -359,6 +359,13 @@ export const fr = {
     Tasks: 'Tâches',
     AllTasks: 'Toutes les tâches',
     Zipcode: 'Code postal',
-    EnterZipcode: 'Entrez le code postal'
+    EnterZipcode: 'Entrez le code postal',
+    Rating: 'Note',
+    UpdateYourLocationToAccessOpenShifts: 'Mettez à jour votre position pour accéder aux postes ouverts.',
+    NoScheduleAvailable: 'Aucun horaire disponible',
+    EmergencyContactName: 'Nom du contact d\'urgence',
+    EmergencyContactNumber: 'Numéro du contact d\'urgence',
+    EnterEmergencyContactName: 'Entrez le nom du contact d\'urgence',
+    EnterEmergencyContactNumber: 'Entrez le numéro du contact d\'urgence',
   },
 };

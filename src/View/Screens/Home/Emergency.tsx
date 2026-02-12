@@ -13,7 +13,7 @@ import {
   Keyboard,
   Dimensions,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { JSX, useEffect, useState } from 'react';
 import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../Utils/useSize';
@@ -38,6 +38,7 @@ import RoundCheckBox from '../../Components/RoundCheckBox';
 import DateTimePickerModal from 'react-native-modal-datetime-picker';
 import moment from 'moment';
 import {
+  formatDateToMMDDYYYY,
   handleGetLocation,
 } from '../../../Utils/utilsMethods';
 import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
@@ -53,7 +54,8 @@ import { lngKey } from '../../../i18n/lngKey';
 import { UserType } from '../../../Types/AuthTypes';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { useBehavior } from '../../../Hooks/useBehavior';
-import { set } from 'lodash';
+import { CustomDropdown } from '../../Components/CustomDropdown';
+import { ServiceType } from '../../Components/Const';
 
 const DAYS_OF_WEEK = [
   'Monday',
@@ -99,6 +101,9 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
     type: 'start' | 'end';
   } | null>(null);
   const [note, setNote] = useState<string>('');
+  const [noteError, setNoteError] = useState<string>('');
+  const [servicesType, setServicesType] = useState<string>('');
+  const [servicesError, setServicesError] = useState<string>('');
 
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
 
@@ -327,7 +332,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
             <BlankSpace height={hp(3)} />
             <View style={{ alignSelf: 'center', bottom: hp(18) }}>
               <CustomText
-                text={getOrientationValue(translate(lngKey.Clickbellowfornemergencybooking), translate(lngKey.Clickbellowfornemergencybookingland), translate(lngKey.Clickbellowfornemergencybookingland), translate(lngKey.Clickbellowfornemergencybookingland))}
+                text={getOrientationValue(translate(lngKey.Clickbellowfornemergencybooking), translate(lngKey.Clickbellowfornemergencybookingland))}
                 fontFamily={FontsVariant.FigtreeSemiBold}
                 fontSize={getResponsiveValue(textSize.medium_3x, textSize.medium_3x, textSize.medium_3x, textSize.small_3x)}
                 color={Colors.secondary_001}
@@ -456,7 +461,8 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
             style={{ flexGrow: 1 }}
             contentContainerStyle={{
               padding: wp(5),
-              paddingBottom: getResponsiveValue(hp(5), wp(5), hp(12), wp(12)), // extra space for keyboard
+              // paddingBottom: getResponsiveValue(hp(5), wp(5), hp(12), wp(12)), // extra space for keyboard
+              paddingBottom: hp(5),
               width: wp(100),
               backgroundColor: '#fff',
               borderTopLeftRadius: wp(7),
@@ -474,7 +480,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               <CalendarView
                 label={translate(lngKey.StartDate)}
                 DobValue={startDate}
-                DobValueData={startDate}
+                DobValueData={formatDateToMMDDYYYY(startDate)}
                 placeHolder={translate(lngKey.Selectstartdate)}
                 onPress={() => setDatePickerState('start')}
                 widthPercentage={43}
@@ -482,7 +488,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               <CalendarView
                 label={translate(lngKey.EndDate)}
                 DobValue={endDate}
-                DobValueData={endDate}
+                DobValueData={formatDateToMMDDYYYY(endDate)}
                 placeHolder={translate(lngKey.Selectenddate)}
                 onPress={() => setDatePickerState('end')}
                 widthPercentage={43}
@@ -666,55 +672,47 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                 </View>
               </View>
             )}
-
             <BlankSpace height={hp(2)} />
-
             <InputField
               inputTextFont={FontsVariant.FigtreeRegular}
               inputTextSize={textSize.small_2xl}
               variant={InputVariant.SECONDARY}
               placeHolder={translate(lngKey.Enternote)}
               keyboardType="default"
-              label={translate(lngKey.Note)}
+              label={`${translate(lngKey.Note)}*`}
               leftIcon={true}
               leftImage={images.inactiveassesment}
-              // onBlur={handleBlur('user_description')}
               value={note}
-              // error={errors.user_description}
-              // isEnableError={!!(errors.user_description && touched.user_description)}
+              error={noteError}
+              isEnableError={!!noteError}
               onChangeText={txt => {
                 setNote(txt);
+                if (txt) {
+                  setNoteError('');
+                }
               }}
               multiline
             />
             {/* Service type bullet text */}
-            <View
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                marginTop: hp(2),
-              }}>
-              <Text
-                style={{
-                  fontSize: getResponsiveValue(textSize.small_5xl, textSize.medium_5x, textSize.small_5xl, textSize.medium_5x),
-                  color: Colors.secondary_014,
-                  marginRight: getResponsiveValue(wp(2), wp(1), wp(2), wp(1)),
-                }}>
-                •
-              </Text>
-              <CustomText
-                text={translate(lngKey.ServiceType)}
-                fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1x, textSize.small_4x, textSize.small_1x)}
-                color={Colors.secondary_014}
-                style={{ marginRight: wp(1) }}
-              />
-              <CustomText
-                text={translate(lngKey.HomeCare)}
-                fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1x, textSize.small_4x, textSize.small_1x)}
-                color={Colors.default_001}
-                fontFamily={FontsVariant.FigtreeSemiBold}
-              />
-            </View>
+            <BlankSpace height={hp(2)} />
+            <CustomDropdown
+              dropdownPosition={'top'}
+              label={translate(lngKey.Services)}
+              data={ServiceType}
+              values={servicesType}
+              onSelect={(value: string) => {
+                setServicesType(value);
+                if (value) {
+                  setServicesError('');
+                }
+              }}
+              placeholder={translate(lngKey.Selectyourservice)}
+              leftIcon={images.person}
+              multiSelector={false}
+              isRequired={true}
+              error={servicesError}
+              isEnableError={!!servicesError}
+            />
             <BlankSpace height={hp(3)} />
             <View
               style={{
@@ -730,6 +728,19 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                 height={getResponsiveValue(hp(6), hp(12), hp(6), hp(8))}
                 variant={ButtonVariant.defaultBackground}
                 onPress={async () => {
+                  let isValid = true;
+                  if (!note) {
+                    setNoteError(translate(lngKey.Pleaseaddthenote));
+                    isValid = false;
+                  }
+                  if (!servicesType) {
+                    setServicesError(translate(lngKey.Selectyourservice));
+                    isValid = false;
+                  }
+
+                  if (!isValid) {
+                    return;
+                  }
                   const location = await handleGetLocation();
 
                   console.log('location', location);
@@ -743,7 +754,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                       end_date: endDate,
                       schedule_days: schedule_days,
                       special_note: note,
-                      service_type: 'Home care',
+                      service_type: servicesType,
                       ...location,
                     };
 

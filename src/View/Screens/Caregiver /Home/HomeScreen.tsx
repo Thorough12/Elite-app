@@ -270,7 +270,7 @@ export const HomeScreen = () => {
                 fontSize: textSize.small_3x,
                 fontFamily: FontsVariant.FigtreeMedium,
                 color: Colors.secondary_055
-              }}>Update your location to access open shifts.</Text>
+              }}>{translate(lngKey.UpdateYourLocationToAccessOpenShifts)}</Text>
           </View>
         </>}
 
@@ -285,7 +285,7 @@ export const HomeScreen = () => {
                 alignSelf: 'center'
               }}>
               <Text style={{ fontSize: textSize.medium_1x, color: Colors.secondary_004 }}>
-                {'No Schedule Available'}
+                {translate(lngKey.NoScheduleAvailable)}
               </Text>
             </View>
           ) : (

@@ -1,47 +1,49 @@
 /* eslint-disable react-native/no-inline-styles */
-import {StyleSheet, Text, View} from 'react-native';
+import { StyleSheet, Text, View, TouchableOpacity } from 'react-native';
 import React from 'react';
-import {useResponsive} from '../../Controller/Styles/useResponsive';
-import {useColor} from '../../Model/Color/useColor';
-import {SizeType, useSize} from '../../Utils/useSize';
-import {useNavigation} from '@react-navigation/native';
-import {CustomText} from './CustomText';
-import {FontsVariant} from '../../Utils/fontsVariant';
-import {textSize} from '../../Utils/textSize';
-import {BlankSpace} from './BlankSpace';
-import {CustomImage} from './CustomImage';
-import {images} from '../../Utils/ImagePath';
-import {Button, ButtonVariant} from './Button';
-import {NavigationProp} from '../../Types/types';
-import {JobItem} from '../../Types/ComplainsFormType';
+import { useResponsive } from '../../Controller/Styles/useResponsive';
+import { useColor } from '../../Model/Color/useColor';
+import { SizeType, useSize } from '../../Utils/useSize';
+import { useNavigation } from '@react-navigation/native';
+import { CustomText } from './CustomText';
+import { FontsVariant } from '../../Utils/fontsVariant';
+import { textSize } from '../../Utils/textSize';
+import { BlankSpace } from './BlankSpace';
+import { CustomImage } from './CustomImage';
+import { images } from '../../Utils/ImagePath';
+import { Button, ButtonVariant } from './Button';
+import { NavigationProp } from '../../Types/types';
+import { JobItem } from '../../Types/ComplainsFormType';
 import moment from 'moment';
-import {useAppDispatch} from '../../Adapter/Redux/Store/useAppDispatch';
+import { useAppDispatch } from '../../Adapter/Redux/Store/useAppDispatch';
 import {
   applyPostJobFromList,
   deletePostJob,
 } from '../../Model/Notification/notificationSlice';
-import {acceptPostJob} from '../../Utils/apiComplainsForm';
-import {useAppSelector} from '../../Adapter/Redux/Store/useAppSelector';
-import {colorLog} from '../../Utils/colorLog';
-import {useTranslate} from '../../i18n/useTranslate';
+import { acceptPostJob } from '../../Utils/apiComplainsForm';
+import { useAppSelector } from '../../Adapter/Redux/Store/useAppSelector';
+import { colorLog } from '../../Utils/colorLog';
+import { useTranslate } from '../../i18n/useTranslate';
 import { lngKey } from '../../i18n/lngKey';
 
 const CareGiverJobPostComp = ({
   data,
   cardWidth,
+  onPress,
 }: {
   data: JobItem;
   cardWidth: number;
+  onPress?: () => void;
 }) => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {translate} = useTranslate();
-  const {getSize} = useSize();
+  const { translate } = useTranslate();
+  const { getSize } = useSize();
   const navigation = useNavigation<NavigationProp>();
   const styles = StyleSheet.create({});
   const dispatch = useAppDispatch();
   const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
-  const {applyPostJob, isFetching} = acceptPostJob(access_token);
+  const { applyPostJob, isFetching } = acceptPostJob(access_token);
 
   const getRelativeTime = (date: string) => {
     return `Posted ${moment(date).fromNow()}`;
@@ -74,7 +76,7 @@ const CareGiverJobPostComp = ({
 
   const onAccept = () => {
     applyPostJob(
-      {job_id: data.id},
+      { job_id: data.id },
       {
         onSuccess: res => {
           colorLog.green(res);
@@ -89,13 +91,15 @@ const CareGiverJobPostComp = ({
 
   return (
     <>
-      <View
+      <TouchableOpacity
+        activeOpacity={0.8}
+        onPress={onPress}
         style={{
           width: cardWidth,
           height: wp(45),
           elevation: 3,
           shadowColor: '#000',
-          shadowOffset: {width: 0, height: 2},
+          shadowOffset: { width: 0, height: 2 },
           shadowOpacity: 0.15,
           shadowRadius: 4,
           borderRadius: wp(5),
@@ -110,7 +114,7 @@ const CareGiverJobPostComp = ({
             height: wp(28),
             borderRadius: wp(5),
           }}>
-          <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
             <View
               style={{
                 backgroundColor: Colors.secondary_001,
@@ -157,10 +161,10 @@ const CareGiverJobPostComp = ({
             fontFamily={FontsVariant.FigtreeSemiBold}
             fontSize={textSize.small_4x}
             color={Colors.secondary_003}
-            style={{paddingHorizontal: wp(3)}}
+            style={{ paddingHorizontal: wp(3) }}
           />
           <BlankSpace height={hp(1)} />
-          <View style={{flexDirection: 'row', paddingHorizontal: wp(2)}}>
+          <View style={{ flexDirection: 'row', paddingHorizontal: wp(2) }}>
             <CustomImage
               source={images.marker}
               resizeMode="contain"
@@ -190,7 +194,7 @@ const CareGiverJobPostComp = ({
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={textSize.small_1x}
             color={Colors.secondary_004}
-            style={{paddingHorizontal: wp(5), marginTop: hp(1)}}
+            style={{ paddingHorizontal: wp(5), marginTop: hp(1) }}
           />
           {data.is_interest ? (
             <CustomText
@@ -198,7 +202,7 @@ const CareGiverJobPostComp = ({
               fontFamily={FontsVariant.FigtreeBold}
               fontSize={textSize.small_3xl}
               color={Colors.default_001}
-              style={{paddingHorizontal: wp(5), marginTop: hp(1)}}
+              style={{ paddingHorizontal: wp(5), marginTop: hp(1) }}
             />
           ) : (
             <Button
@@ -208,12 +212,12 @@ const CareGiverJobPostComp = ({
               title={translate(lngKey.Apply)}
               variant={ButtonVariant.grayBackground1}
               onPress={() => onAccept()}
-              style={{marginRight: wp(4)}}
+              style={{ marginRight: wp(4) }}
               isButtonLoading={isFetching}
             />
           )}
         </View>
-      </View>
+      </TouchableOpacity>
     </>
   );
 };

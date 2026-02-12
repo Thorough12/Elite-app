@@ -354,6 +354,13 @@ export const pl = {
     Tasks: 'Zadania',
     AllTasks: 'Wszystkie zadania',
     Zipcode: 'Kod pocztowy',
-    EnterZipcode: 'Wpisz kod pocztowy'
+    EnterZipcode: 'Wpisz kod pocztowy',
+    Rating: 'Ocena',
+    UpdateYourLocationToAccessOpenShifts: 'Zaktualizuj swoją lokalizację, aby uzyskać dostęp do otwartych zmian.',
+    NoScheduleAvailable: 'Brak dostępnego harmonogramu',
+    EmergencyContactName: 'Imię kontaktu alarmowego',
+    EmergencyContactNumber: 'Numer kontaktu alarmowego',
+    EnterEmergencyContactName: 'Wpisz imię kontaktu alarmowego',
+    EnterEmergencyContactNumber: 'Wpisz numer kontaktu alarmowego',
   },
 };

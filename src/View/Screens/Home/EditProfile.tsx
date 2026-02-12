@@ -92,6 +92,8 @@ const EditProfile = () => {
     country: overrides?.country || '',
     user_description: overrides?.about || '',
     services: extracId(overrides.services) || [],
+    emergency_contact_name: overrides.emergency_contact_name || '',
+    emergency_contact_number: overrides.emergency_contact_number || '',
   });
 
   const extracId = (item: any) => {
@@ -121,7 +123,11 @@ const EditProfile = () => {
           : null;
 
         mutateUserEdit({
-          body: { ...values, dob: formattedDob } as any,
+          body: {
+            ...values, dob: formattedDob,
+            // emergency_contact_name: "sougata",
+            // emergency_contact_number: "7980907071",
+          } as any,
           token: token,
         });
       } else {
@@ -425,7 +431,7 @@ const EditProfile = () => {
           onChangeText={handleChange('user_description')}
           multiline={true}
         />
-
+        <BlankSpace height={hp(2)} />
         {isCaregiver(userDetails?.role) && (
           <CustomDropdown
             dropdownPosition={'top'}
@@ -438,38 +444,43 @@ const EditProfile = () => {
             multiSelector
           />
         )}
-        {/* <InputField
+        <BlankSpace height={hp(2)} />
+        <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'English'}
+          placeHolder={translate(lngKey.EnterEmergencyContactName)}
           keyboardType="default"
-          label={'Primary language'}
+          label={translate(lngKey.EmergencyContactName)}
           leftIcon={true}
-          leftImage={images.languageselect}
-        />
-        <BlankSpace height={hp(2)} /> */}
-        {/* <InputField
-          inputTextFont={FontsVariant.FigtreeRegular}
-          inputTextSize={textSize.small_2xl}
-          variant={InputVariant.SECONDARY}
-          placeHolder={'Enter medical condition'}
-          keyboardType="default"
-          label={'Medical conditions'}
-          leftIcon={true}
-          leftImage={images.stheto}
+          leftImage={images.inactiveEmergency}
+          onBlur={handleBlur('emergency_contact_name')}
+          value={values.emergency_contact_name}
+          error={errors.emergency_contact_name}
+          isEnableError={
+            !!(errors.emergency_contact_name && touched.emergency_contact_name)
+          }
+          onChangeText={handleChange('emergency_contact_name')}
         />
         <BlankSpace height={hp(2)} />
         <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
           variant={InputVariant.SECONDARY}
-          placeHolder={'Enter notes'}
-          keyboardType="default"
-          label={'Medical notes'}
+          placeHolder={translate(lngKey.EnterEmergencyContactNumber)}
+          keyboardType="number-pad"
+          label={translate(lngKey.EmergencyContactNumber)}
           leftIcon={true}
-          leftImage={images.writenote}
-        /> */}
+          leftImage={images.phone}
+          onBlur={handleBlur('emergency_contact_number')}
+          value={values.emergency_contact_number}
+          error={errors.emergency_contact_number}
+          isEnableError={
+            !!(errors.emergency_contact_number && touched.emergency_contact_number)
+          }
+          onChangeText={handleChange('emergency_contact_number')}
+        />
+
       </View>
     );
   };

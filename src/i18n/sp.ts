@@ -356,6 +356,13 @@ export const sp = {
     Tasks: 'Tareas',
     AllTasks: 'Todas las tareas',
     Zipcode: 'Código postal',
-    EnterZipcode: 'Introduce el código postal'
+    EnterZipcode: 'Introduce el código postal',
+    Rating: 'Calificación',
+    UpdateYourLocationToAccessOpenShifts: 'Actualiza tu ubicación para acceder a turnos abiertos.',
+    NoScheduleAvailable: 'No hay horario disponible',
+    EmergencyContactName: 'Nombre del Contacto de Emergencia',
+    EmergencyContactNumber: 'Número del Contacto de Emergencia',
+    EnterEmergencyContactName: 'Ingrese el Nombre del Contacto de Emergencia',
+    EnterEmergencyContactNumber: 'Ingrese el Número del Contacto de Emergencia',
   },
 };

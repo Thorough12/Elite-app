@@ -13,6 +13,7 @@ import { CustomImage } from './CustomImage';
 import { images } from '../../Utils/ImagePath';
 import { useResponsive } from '../../Controller/Styles/useResponsive';
 import { downloadDocument } from '../../Utils/fileDownload';
+import { BlankSpace } from './BlankSpace';
 
 const { width, height } = Dimensions.get('window');
 
@@ -69,6 +70,7 @@ export const ImageViewModal = ({ visible, imageUrl, onClose, donwloadFile, hideD
                 resizeMode="contain"
               />
             </TouchableOpacity>
+            <BlankSpace height={hp(11)} />
           </View>
         </View>
       </View>

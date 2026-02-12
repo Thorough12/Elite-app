@@ -44,6 +44,8 @@ import BlurWrapper from '../../../Adapter/Blur/BlurWrapper';
 import { ProfileDetailsListCard } from '../../Components/ProfileDetailsListCard';
 import {
   capitalizeFirstLetter,
+  formatDate,
+  formatDateToMMDDYYYY,
   getLanguageName,
 } from '../../../Utils/utilsMethods';
 import { Button, ButtonVariant } from '../../Components/Button';
@@ -258,7 +260,7 @@ const CaregiverAboutDetails = () => {
                       color={Colors.secondary_006}
                     />
                     <CustomText
-                      text={translate(lngKey.Reviews)}
+                      text={translate(lngKey.Rating)}
                       fontFamily={FontsVariant.FigtreeRegular}
                       fontSize={getResponsiveValue(textSize.small_2xl, textSize.extraSmall_4x, textSize.small_2x, textSize.extraSmall_4x)}
                       color={Colors.secondary_004}
@@ -372,18 +374,17 @@ const CaregiverAboutDetails = () => {
           <View style={styles.infoBox}>
             <ProfileDetailsListCard
               heading={translate(lngKey.Gender)}
-              details={capitalizeFirstLetter(user?.gender) ?? ''}
+              details={user?.gender ? capitalizeFirstLetter(user?.gender) : translate(lngKey.NoDataFound)}
             />
             <ProfileDetailsListCard
               heading={translate(lngKey.DOB)}
-              details={profile?.date_of_birth ?? ''}
+              details={profile?.date_of_birth ? formatDateToMMDDYYYY(profile?.date_of_birth) : translate(lngKey.NoDataFound)}
             />
             <ProfileDetailsListCard
               heading={translate(lngKey.Location)}
               details={
                 user
-                  ? `${user.address ?? ''}, ${user.city ?? ''}, ${user.country ?? ''
-                  }`
+                  ? `${user.address ?? ''}`
                   : ''
               }
             />

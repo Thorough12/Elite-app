@@ -53,6 +53,7 @@ import CustomLoader from '../../../Components/CustomLoader';
 import {
   convertToScheduleDaysMap,
   formatDate,
+  formatDateToMMDDYYYY,
   formatToAmPm,
   handleGetCoordinates,
   handleGetLocation,
@@ -298,7 +299,7 @@ const PatientDetails = () => {
                           />
                           <BlankSpace width={wp(2)} />
                           <CustomText
-                            text={formatDate(day.date)}
+                            text={formatDateToMMDDYYYY(day.date)}
                             fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_1x)}
                             fontFamily={FontsVariant.FigtreeRegular}
                             color={Colors.secondary_004}
@@ -352,7 +353,7 @@ const PatientDetails = () => {
                           />
                           <BlankSpace width={wp(2)} />
                           <CustomText
-                            text={formatDate(day.date)}
+                            text={formatDateToMMDDYYYY(day.date)}
                             fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_1x)}
                             fontFamily={FontsVariant.FigtreeRegular}
                             color={Colors.secondary_004}

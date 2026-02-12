@@ -358,6 +358,13 @@ export const gr = {
     Tasks: 'Aufgaben',
     AllTasks: 'Alle Aufgaben',
     Zipcode: 'Postleitzahl',
-    EnterZipcode: 'Postleitzahl eingeben'
+    EnterZipcode: 'Postleitzahl eingeben',
+    Rating: 'Bewertung',
+    UpdateYourLocationToAccessOpenShifts: 'Aktualisieren Sie Ihren Standort, um auf offene Schichten zuzugreifen.',
+    NoScheduleAvailable: 'Kein Zeitplan verfügbar',
+    EmergencyContactName: 'Name des Notfallkontakts',
+    EmergencyContactNumber: 'Notfallnummer',
+    EnterEmergencyContactName: 'Geben Sie den Namen des Notfallkontakts ein',
+    EnterEmergencyContactNumber: 'Geben Sie die Notfallnummer ein',
   },
 };

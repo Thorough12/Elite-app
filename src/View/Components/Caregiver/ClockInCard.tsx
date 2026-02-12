@@ -13,7 +13,7 @@ import { ColorObject } from '../../../Model/Color/ColorName';
 import RBSheetWrapper from '../../../Adapter/BottomSheet/RBSheetWraper';
 import { produce } from 'immer';
 import { useApiCheckinTimer } from '../../../Utils/useCheckInOutTimer';
-import { handleGetCoordinates, handleGetLocation } from '../../../Utils/utilsMethods';
+import { formatDateToMMDDYYYY, handleGetCoordinates, handleGetLocation } from '../../../Utils/utilsMethods';
 import moment from 'moment';
 import { lngKey } from '../../../i18n/lngKey';
 import { useTranslate } from '../../../i18n/useTranslate';
@@ -60,7 +60,7 @@ const ClockInCard = ({ showClockModal, setShowClockModal, item }: ClockInCardPro
         colors={[Colors.secondary_033, Colors.secondary_034]}
         style={styles.topGradient}>
         <View style={{
-          padding: wp(5), 
+          padding: wp(5),
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -80,7 +80,8 @@ const ClockInCard = ({ showClockModal, setShowClockModal, item }: ClockInCardPro
       {/* Body Content */}
       <View style={styles.bodyContent}>
         <CustomText
-          text={moment().format('Do MMM, YYYY')}
+          // text={moment().format('Do MMM, YYYY')}
+          text={moment().format('MM/DD/YYYY')}
           fontSize={textSize.small_4x}
           fontFamily={FontsVariant.FigtreeMedium}
           color={Colors.secondary_001}

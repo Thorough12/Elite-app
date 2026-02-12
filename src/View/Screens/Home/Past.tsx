@@ -16,7 +16,7 @@ import { CustomPaginatedFlatList } from '../../Components/CustomPaginatedFlatLis
 import { Schedule } from '../../../Types/AppointmentSchedule';
 import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
-import { isCaregiver } from '../../../Utils/utilsMethods';
+import { formatDateToMMDDYYYY, isCaregiver } from '../../../Utils/utilsMethods';
 
 const Past = () => {
   const { wp, hp } = useResponsive();
@@ -188,7 +188,7 @@ const Past = () => {
                       />
                       <BlankSpace width={wp(6)} />
                       <CustomText
-                        text={item?.schedule_days?.[0]?.date}
+                        text={formatDateToMMDDYYYY(item?.schedule_days?.[0]?.date)}
                         fontFamily={FontsVariant.FigtreeSemiBold}
                         fontSize={textSize.small_4x}
                         color={Colors.secondary_004}
@@ -213,7 +213,7 @@ const Past = () => {
                       />
                       <BlankSpace width={wp(7)} />
                       <CustomText
-                        text={item?.schedule_days?.[item?.schedule_days_total - 1]?.date}
+                        text={formatDateToMMDDYYYY(item?.schedule_days?.[item?.schedule_days_total - 1]?.date)}
                         fontFamily={FontsVariant.FigtreeSemiBold}
                         fontSize={textSize.small_4x}
                         color={Colors.secondary_004}

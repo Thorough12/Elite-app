@@ -354,6 +354,13 @@ export const rs = {
     Tasks: 'Задачи',
     AllTasks: 'Все задачи',
     Zipcode: 'Почтовый индекс',
-    EnterZipcode: 'Введите почтовый индекс'
+    EnterZipcode: 'Введите почтовый индекс',
+    Rating: 'Рейтинг',
+    UpdateYourLocationToAccessOpenShifts: 'Обновите свое местоположение, чтобы получить доступ к открытым сменам.',
+    NoScheduleAvailable: 'Расписание недоступно',
+    EmergencyContactName: 'Имя контакта для экстренной связи',
+    EmergencyContactNumber: 'Номер контакта для экстренной связи',
+    EnterEmergencyContactName: 'Введите имя контакта для экстренной связи',
+    EnterEmergencyContactNumber: 'Введите номер контакта для экстренной связи',
   },
 };

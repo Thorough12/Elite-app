@@ -24,6 +24,7 @@ import { Schedule } from '../../../Types/AppointmentSchedule';
 import {
   convertToScheduleDaysMap,
   formatDate,
+  formatDateToMMDDYYYY,
   formatToAmPm,
 } from '../../../Utils/utilsMethods';
 import { RescheduleRequest } from '../../../Types/Schedule';
@@ -97,7 +98,7 @@ const UpcomingSiftCard = ({
             />
             <BlankSpace width={wp(2)} />
             <CustomText
-              text={formatDate(item?.schedule_days[0]?.date)}
+              text={item?.schedule_days[0]?.date ? formatDateToMMDDYYYY(item?.schedule_days[0]?.date) : translate(lngKey.NoDataFound)}
               fontSize={getResponsiveValue(textSize.small_3x, textSize.extraSmall_4x, textSize.small_3x, textSize.extraSmall_4x)}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_004}
@@ -212,7 +213,7 @@ const makeStyles = (Colors: ColorObject, hp: any, wp: any) =>
       padding: 15,
     },
     profileImage: {
-     borderRadius: wp(13.3) / 2,
+      borderRadius: wp(13.3) / 2,
       borderWidth: 1,
       borderColor: Colors.default_001,
     },

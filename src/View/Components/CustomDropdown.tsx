@@ -73,7 +73,7 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
       color: Colors.secondary_004,
       fontFamily: FontsVariant.FigtreeRegular,
       paddingLeft: wp(2),
-      
+
     },
     selectedTextStyle: {
       fontSize: getResponsiveValue(
@@ -163,6 +163,7 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
         />
       ) : (
         <Dropdown
+          dropdownPosition={dropdownPosition}
           style={styles.dropdown}
           data={data ? data : Dropdowndata}
           value={values}

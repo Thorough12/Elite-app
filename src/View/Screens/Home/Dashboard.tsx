@@ -11,7 +11,7 @@ import {
   View,
   RefreshControl,
 } from 'react-native';
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, JSX } from 'react';
 import Defaultbackground from '../../Components/Defaultbackground';
 import { useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
@@ -169,7 +169,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
         />
 
         <BlankSpace height={getResponsiveValue(hp(3), hp(4), hp(3), hp(3))} />
-        <View >
+        <View>
           <FlatList
             data={schedule_caregiver}
             keyExtractor={(_, index) => index.toString()}
@@ -190,167 +190,167 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
                   borderRadius: getResponsiveValue(wp(7), wp(3), wp(4), wp(3)),
                   // padding: wp(4),
                 }}>
-                  <View style ={{padding: wp(4)}}>
-                <TouchableOpacity
-                  activeOpacity={0.8}
-                  onPress={() => {
-                    dispatch(setTheCaregiverId(item?.profile_id));
-                    navigation.navigate(Screens.CaregiverAboutDetails);
-                  }}>
-                  <View
-                    style={{
-                      flexDirection: 'row',
-                      alignItems: 'center',
-                      flex: 1,
+                <View style={{ padding: wp(4) }}>
+                  <TouchableOpacity
+                    activeOpacity={0.8}
+                    onPress={() => {
+                      dispatch(setTheCaregiverId(item?.profile_id));
+                      navigation.navigate(Screens.CaregiverAboutDetails);
                     }}>
                     <View
                       style={{
                         flexDirection: 'row',
                         alignItems: 'center',
-                        flex: 0.8
-
+                        flex: 1,
                       }}>
                       <View
                         style={{
-                          backgroundColor: Colors.secondary_001,
-                          borderRadius: wp(13) / 2,
-                          height: getResponsiveValue(wp(13), wp(9), wp(10), wp(9)),
-                          width: getResponsiveValue(wp(13), wp(9), wp(10), wp(9)),
+                          flexDirection: 'row',
+                          alignItems: 'center',
+                          flex: 0.8
+
+                        }}>
+                        <View
+                          style={{
+                            backgroundColor: Colors.secondary_001,
+                            borderRadius: wp(13) / 2,
+                            height: getResponsiveValue(wp(13), wp(9), wp(10), wp(9)),
+                            width: getResponsiveValue(wp(13), wp(9), wp(10), wp(9)),
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                          }}>
+                          <Image
+                            source={
+                              item.profile_picture && item.profile_picture !== ''
+                                ? { uri: item.profile_picture }
+                                : images.defultPlaceholder
+                            }
+                            style={{
+                              width: getResponsiveValue(wp(12), wp(6), wp(7.5), wp(6)),
+                              height: getResponsiveValue(wp(12), wp(6), wp(7.5), wp(6)),
+                              resizeMode: 'contain',
+                              borderRadius: wp(12) / 2,
+                            }}
+                          />
+                        </View>
+                        <BlankSpace width={wp(2)} />
+                        <View style={{ width: wp(41) }}>
+                          <CustomText
+                            text={item?.name ?? ''}
+                            fontFamily={FontsVariant.FigtreeSemiBold}
+                            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_2x, textSize.small_4x, textSize.small_3x)}
+                            color={Colors.secondary_001}
+                          />
+                          <BlankSpace height={hp(0.5)} />
+                          <CustomText
+                            text={translate(lngKey.PalliativHospiceCare)}
+                            fontFamily={FontsVariant.FigtreeRegular}
+                            fontSize={getResponsiveValue(textSize.small_2x,
+                              textSize.extraSmall_4x, textSize.small_1x, textSize.extraSmall_4x)}
+                            color={Colors.secondary_001}
+                            numberOfLines={1}
+                          // ellipsizeMode="tail"
+                          // style={{ width: '90%' }}
+                          />
+                        </View>
+                      </View>
+
+
+                      <View style={{ flex: 0.2 }}>
+                        <View
+                          style={{
+                            // marginLeft: wp(9),
+                            backgroundColor: Colors.secondary_001,
+                            borderRadius: wp(4),
+                            width: getResponsiveValue(wp(15), wp(10), wp(12), wp(9)),
+                            height: getResponsiveValue(wp(8), wp(6), wp(7), wp(5)),
+                            // paddingHorizontal: wp(2),
+                            flexDirection: 'row',
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            marginBottom: wp(4),
+
+                          }}>
+                          <Image
+                            source={images.ratestar}
+                            style={{
+                              width: getResponsiveValue(wp(3.5), wp(2.5), wp(3), wp(2)),
+                              height: getResponsiveValue(wp(3.5), wp(2.5), wp(3), wp(2)),
+                              marginRight: wp(1),
+                            }}
+                            resizeMode="contain"
+                          />
+                          <Text
+                            style={{
+                              color: Colors.secondary_006,
+                              fontFamily: FontsVariant.FigtreeRegular,
+                              fontSize: getResponsiveValue(textSize.small_2x, textSize.medium_3x, textSize.medium_4x, textSize.medium_5x),
+                            }}>
+                            {item.rating}
+                          </Text>
+                        </View>
+                      </View>
+                    </View>
+                    <BlankSpace height={hp(1.5)} />
+                    <Text
+                      style={{
+                        maxWidth: getResponsiveValue(wp(50), wp(62), wp(60), wp(62)),
+                        // marginTop: hp(1),
+                        color: Colors.secondary_001,
+                        fontSize: getResponsiveValue(textSize.small_2x, textSize.small_4x, textSize.small_4x, textSize.medium_1x),
+                        fontFamily: FontsVariant.FigtreeRegular,
+                      }}>
+                      {translate(lngKey.Withtheonlinetextgenerator)}
+                    </Text>
+                    <BlankSpace height={hp(2)} />
+                    <View
+                      style={{
+                        // marginTop: hp(2),
+                        backgroundColor: 'rgba(255,255,255,0.2)',
+                        // padding: wp(2),
+                        width: wp(70),
+                        height: getResponsiveValue(wp(12), wp(8), wp(9), wp(7.5)),
+                        borderRadius: getResponsiveValue(wp(6), wp(4), wp(5), wp(4)),
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                      }}>
+                      <BlankSpace width={wp(2)} />
+                      <View
+                        style={{
+                          backgroundColor: Colors.secondary_021,
+                          borderRadius: wp(50),
+                          height: getResponsiveValue(wp(9), wp(6), wp(7), wp(6)),
+                          width: getResponsiveValue(wp(9), wp(6), wp(7), wp(6)),
                           alignItems: 'center',
                           justifyContent: 'center',
                         }}>
-                        <Image
-                          source={
-                            item.profile_picture && item.profile_picture !== ''
-                              ? { uri: item.profile_picture }
-                              : images.defultPlaceholder
-                          }
-                          style={{
-                            width: getResponsiveValue(wp(12), wp(6), wp(7.5), wp(6)),
-                            height: getResponsiveValue(wp(12), wp(6), wp(7.5), wp(6)),
-                            resizeMode: 'contain',
-                            borderRadius: wp(12) / 2,
-                          }}
+                        <CustomImage
+                          source={images.badge}
+                          resizeMode="contain"
+                          height={getResponsiveValue(wp(4.5), wp(3.5), wp(4), wp(3))}
+                          width={getResponsiveValue(wp(4.5), wp(3.5), wp(4), wp(3))}
+                          style={{ marginRight: getResponsiveValue(wp(1), wp(0.2), wp(0.5), wp(0.5)) }}
                         />
                       </View>
                       <BlankSpace width={wp(2)} />
-                      <View style={{ width: wp(41) }}>
-                        <CustomText
-                          text={item?.name ?? ''}
-                          fontFamily={FontsVariant.FigtreeSemiBold}
-                          fontSize={getResponsiveValue(textSize.small_4x, textSize.small_2x, textSize.small_4x, textSize.small_3x)}
-                          color={Colors.secondary_001}
-                        />
-                        <BlankSpace height={hp(0.5)} />
-                        <CustomText
-                          text={translate(lngKey.PalliativHospiceCare)}
-                          fontFamily={FontsVariant.FigtreeRegular}
-                          fontSize={getResponsiveValue(textSize.small_2x,
-                            textSize.extraSmall_4x, textSize.small_1x, textSize.extraSmall_4x)}
-                          color={Colors.secondary_001}
-                          numberOfLines={1}
-                        // ellipsizeMode="tail"
-                        // style={{ width: '90%' }}
-                        />
-                      </View>
-                    </View>
-
-
-                    <View style={{ flex: 0.2 }}>
-                      <View
-                        style={{
-                          // marginLeft: wp(9),
-                          backgroundColor: Colors.secondary_001,
-                          borderRadius: wp(4),
-                          width: getResponsiveValue(wp(15), wp(10), wp(12), wp(9)),
-                          height: getResponsiveValue(wp(8), wp(6), wp(7), wp(5)),
-                          // paddingHorizontal: wp(2),
-                          flexDirection: 'row',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          marginBottom: wp(4),
-
-                        }}>
-                        <Image
-                          source={images.ratestar}
-                          style={{
-                            width: getResponsiveValue(wp(3.5), wp(2.5), wp(3), wp(2)),
-                            height: getResponsiveValue(wp(3.5), wp(2.5), wp(3), wp(2)),
-                            marginRight: wp(1),
-                          }}
-                          resizeMode="contain"
-                        />
-                        <Text
-                          style={{
-                            color: Colors.secondary_006,
-                            fontFamily: FontsVariant.FigtreeRegular,
-                            fontSize: getResponsiveValue(textSize.small_2x, textSize.medium_3x, textSize.medium_4x, textSize.medium_5x),
-                          }}>
-                          {item.rating}
-                        </Text>
-                      </View>
-                    </View>
-                  </View>
-                  <BlankSpace height={hp(1.5)} />
-                  <Text
-                    style={{
-                      maxWidth: getResponsiveValue(wp(50), wp(62), wp(60), wp(62)),
-                      // marginTop: hp(1),
-                      color: Colors.secondary_001,
-                      fontSize: getResponsiveValue(textSize.small_2x, textSize.small_4x, textSize.small_4x, textSize.medium_1x),
-                      fontFamily: FontsVariant.FigtreeRegular,
-                    }}>
-                    {translate(lngKey.Withtheonlinetextgenerator)}
-                  </Text>
-                  <BlankSpace height={hp(2)} />
-                  <View
-                    style={{
-                      // marginTop: hp(2),
-                      backgroundColor: 'rgba(255,255,255,0.2)',
-                      // padding: wp(2),
-                      width: wp(70),
-                      height: getResponsiveValue(wp(12), wp(8), wp(9), wp(7.5)),
-                      borderRadius: getResponsiveValue(wp(6), wp(4), wp(5), wp(4)),
-                      flexDirection: 'row',
-                      alignItems: 'center',
-                    }}>
-                    <BlankSpace width={wp(2)} />
-                    <View
-                      style={{
-                        backgroundColor: Colors.secondary_021,
-                        borderRadius: wp(50),
-                        height: getResponsiveValue(wp(9), wp(6), wp(7), wp(6)),
-                        width: getResponsiveValue(wp(9), wp(6), wp(7), wp(6)),
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}>
-                      <CustomImage
-                        source={images.badge}
-                        resizeMode="contain"
-                        height={getResponsiveValue(wp(4.5), wp(3.5), wp(4), wp(3))}
-                        width={getResponsiveValue(wp(4.5), wp(3.5), wp(4), wp(3))}
-                        style={{ marginRight: getResponsiveValue(wp(1), wp(0.2), wp(0.5), wp(0.5)) }}
-                      />
-                    </View>
-                    <BlankSpace width={wp(2)} />
-                    <Text
-                      style={{
-                        color: Colors.secondary_001,
-                        fontFamily: FontsVariant.FigtreeSemiBold,
-                        fontSize: getResponsiveValue(textSize.small_3x, textSize.small_5x, textSize.small_5x, textSize.medium_3x),
-                      }}>
-                      {translate(lngKey.Experience)}:{'   '}
                       <Text
                         style={{
-                          fontFamily: FontsVariant.FigtreeBold,
-                          fontSize: getResponsiveValue(textSize.small_3x, textSize.small_5x, textSize.small_5x, textSize.medium_3x),
                           color: Colors.secondary_001,
+                          fontFamily: FontsVariant.FigtreeSemiBold,
+                          fontSize: getResponsiveValue(textSize.small_3x, textSize.small_5x, textSize.small_5x, textSize.medium_3x),
                         }}>
-                        {`${item.experience} years`}
+                        {translate(lngKey.Experience)}:{'   '}
+                        <Text
+                          style={{
+                            fontFamily: FontsVariant.FigtreeBold,
+                            fontSize: getResponsiveValue(textSize.small_3x, textSize.small_5x, textSize.small_5x, textSize.medium_3x),
+                            color: Colors.secondary_001,
+                          }}>
+                          {`${item.experience} years`}
+                        </Text>
                       </Text>
-                    </Text>
-                  </View>
-                </TouchableOpacity>
+                    </View>
+                  </TouchableOpacity>
                 </View>
               </LinearGradientWrapper>
             )}
@@ -377,6 +377,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
             />
           ))}
         </View>
+        <BlankSpace height={hp(3)} />
       </>
     );
   };
@@ -439,6 +440,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
           {/* } */}
         </View>
         <Dashboardlisting />
+        <BlankSpace height={hp(4)} />
       </>
     );
   };
@@ -506,15 +508,15 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
 
         {caregiversList?.slice(0, 3)?.map((item: CaregiverProfile) => (
           <>
-          <CaregiverCardForClient
-            key={item?.others?.profile_id}
-            onPress={() => {
-              dispatch(setTheCaregiverId(item?.others?.profile_id));
-              navigation.navigate(Screens.CaregiverAboutDetails);
-            }}
-            item={item}
-          />
-           <BlankSpace height={hp(1.5)} />
+            <CaregiverCardForClient
+              key={item?.others?.profile_id}
+              onPress={() => {
+                dispatch(setTheCaregiverId(item?.others?.profile_id));
+                navigation.navigate(Screens.CaregiverAboutDetails);
+              }}
+              item={item}
+            />
+            <BlankSpace height={hp(1.5)} />
           </>
         ))}
       </>
@@ -528,7 +530,6 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
   return (
     <Defaultbackground>
       <BlankSpace height={hp(1)} />
-      {/* <View style={{paddingHorizontal:wp(5)}}> */}
       {renderHeader()}
       <BlankSpace height={getResponsiveValue(hp(3.5), hp(3.5), hp(0.1), hp(2))} />
 
@@ -548,9 +549,9 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
             />
           }>
           {schedule_caregiver?.length > 0 && renderCaregiver()}
-          <BlankSpace height={hp(3)} />
+          {/* <BlankSpace height={hp(3)} /> */}
           {careServiceList.length > 1 && renderAllService()}
-          <BlankSpace height={hp(4)} />
+          {/* <BlankSpace height={hp(4)} /> */}
           {renderCareGivers()}
           <BlankSpace height={hp(12)} />
         </ScrollView>

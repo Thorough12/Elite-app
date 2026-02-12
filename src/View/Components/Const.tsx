@@ -1,5 +1,5 @@
-import {LanguageType} from '../../Types/types';
-import {images} from '../../Utils/ImagePath';
+import { LanguageType } from '../../Types/types';
+import { images } from '../../Utils/ImagePath';
 
 export const LanguageSelectionData: LanguageType[] = [
   {
@@ -523,18 +523,28 @@ export const PastAppointmentData = [
   },
 ];
 export const Dropdowndata = [
-  {label: 'Item 1', value: '1'},
-  {label: 'Item 2', value: '2'},
-  {label: 'Item 3', value: '3'},
-  {label: 'Item 4', value: '4'},
-  {label: 'Item 5', value: '5'},
-  {label: 'Item 6', value: '6'},
-  {label: 'Item 7', value: '7'},
-  {label: 'Item 8', value: '8'},
+  { label: 'Item 1', value: '1' },
+  { label: 'Item 2', value: '2' },
+  { label: 'Item 3', value: '3' },
+  { label: 'Item 4', value: '4' },
+  { label: 'Item 5', value: '5' },
+  { label: 'Item 6', value: '6' },
+  { label: 'Item 7', value: '7' },
+  { label: 'Item 8', value: '8' },
 ];
 
 export const GenderList = [
-  {label: 'Select gender', value: ''},
-  {label: 'Male', value: 'male'},
-  {label: 'Female', value: 'female'},
+  { label: 'Select gender', value: '' },
+  { label: 'Male', value: 'male' },
+  { label: 'Female', value: 'female' },
 ];
+
+export const ServiceType = [
+  { label: 'Other', value: 'Other' },
+  { label: 'Personal care', value: 'Personal care' },
+  { label: 'Companion care', value: 'Companion care' },
+  { label: 'Respite care', value: 'Respite care' },
+  { label: 'Skilled nursing', value: 'Skilled nursing' },
+  { label: 'Therapy services', value: 'Therapy services' },
+  { label: 'Home care', value: 'Home care' },
+]

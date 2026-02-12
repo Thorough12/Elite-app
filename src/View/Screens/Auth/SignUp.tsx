@@ -13,7 +13,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { memo, useEffect, useRef, useState } from 'react';
+import React, { JSX, memo, useEffect, useRef, useState } from 'react';
 import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../Utils/useSize';
@@ -112,23 +112,6 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
 
   const renderTitle = () => {
     return (
-      // <>
-      //   <View style={{paddingHorizontal: wp(5)}}>
-      //     <CustomText
-      //       text={translate(lngKey.signUp)}
-      //       fontFamily={FontsVariant.FigtreeBold}
-      //       fontSize={textSize.extraLarge_1x}
-      //       color={Colors.secondary_006}
-      //     />
-      //     <BlankSpace height={hp(1)} />
-      //     <CustomText
-      //       text={translate(lngKey.Pleasesign)}
-      //       fontFamily={FontsVariant.FigtreeRegular}
-      //       fontSize={textSize.small_3x}
-      //       color={Colors.secondary_003}
-      //     />
-      //   </View>
-      // </>
       <View style={{
         paddingHorizontal: scaleSize(20),
       }}>
@@ -342,7 +325,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
             setcleanSuggestion(false);
           }}
         />
-         <CustomGoogleAutoComplete
+        <CustomGoogleAutoComplete
           text={values.street_address}
           label={translate(lngKey.Location)}
           placeData={handelPlaces}
@@ -369,12 +352,12 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
             // setcleanSuggestion(false);
           }}
         />
-       
+
         <BlankSpace height={hp(2)} />
         <CustomText
           text={translate(lngKey.DOB)}
           fontFamily={FontsVariant.FigtreeSemiBold}
-          fontSize={getResponsiveValue(textSize.small_2xl, textSize.small_2x, textSize.small_1x, textSize.small_1x)}
+          fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_1x, textSize.small_1x)}
           color={Colors.secondary_003}
         />
         <BlankSpace height={hp(1)} />
@@ -468,96 +451,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
     );
   };
 
-  // const renderCareGiverInputFields = () => {
-  //   return (
-  //     <>
-  //       <View style={{ paddingHorizontal: wp(5) }}>
-  //         <BlankSpace height={hp(1.5)} />
-  //         <View>
-  //           <CustomDropdown
-  //             label={translate(lngKey.Role)}
-  //             data={[
-  //               { label: lngKey.Client, value: 'client' },
-  //               { label: lngKey.Caregiver, value: 'caregiver' },
-  //               { label: lngKey.Agency, value: 'agency' },
-  //             ]}
-  //             values={values.role} // Formik current value
-  //             onSelect={value => setFieldValue('role', value)}
-  //             placeholder={translate(lngKey.Selectrole)}
-  //             leftIcon={images.person}
-  //           />
-  //           <BlankSpace height={hp(1.5)} />
-  //           <InputField
-  //             inputTextFont={FontsVariant.FigtreeRegular}
-  //             inputTextSize={textSize.small_2xl}
-  //             variant={InputVariant.SECONDARY}
-  //             placeHolder={translate(lngKey.Enternumber)}
-  //             keyboardType="numeric"
-  //             label={translate(lngKey.SocialSecuritynumber)}
-  //             leftIcon={true}
-  //             leftImage={images.shieldcheck}
-  //           />
-  //           <BlankSpace height={hp(2)} />
 
-  //           <View
-  //             style={{
-  //               backgroundColor: '#F4F2F9',
-  //               width: wp(90),
-  //               height: wp(18),
-  //               flexDirection: 'row',
-  //               alignItems: 'center',
-  //               borderRadius: wp(3),
-  //               paddingHorizontal: wp(5),
-  //               justifyContent: 'space-between',
-  //             }}>
-  //             <View
-  //               style={{
-  //                 backgroundColor: Colors.secondary_001,
-  //                 width: wp(14),
-  //                 height: wp(14),
-  //                 borderRadius: wp(3),
-  //                 alignItems: 'center',
-  //                 justifyContent: 'center',
-  //                 marginRight: wp(4),
-  //               }}>
-  //               <CustomImage
-  //                 source={images.marker}
-  //                 resizeMode="contain"
-  //                 width={wp(8)}
-  //                 height={wp(8)}
-  //               />
-  //             </View>
-
-  //             <View style={{ flex: 1 }}>
-  //               <CustomText
-  //                 text={translate(lngKey.Location)}
-  //                 fontFamily={FontsVariant.FigtreeSemiBold}
-  //                 fontSize={textSize.small_4x}
-  //                 color={Colors.secondary_003}
-  //               />
-  //               <BlankSpace height={hp(0.5)} />
-  //               <CustomText
-  //                 text={translate(lngKey.Choosenearbylocation)}
-  //                 fontFamily={FontsVariant.FigtreeRegular}
-  //                 fontSize={textSize.small_3x}
-  //                 color={Colors.secondary_004}
-  //               />
-  //             </View>
-
-  //             <CustomSwitch />
-  //           </View>
-  //           <BlankSpace height={hp(2)} />
-  //           <CustomDropdown
-  //             label={translate(lngKey.Location)}
-  //             data={Dropdowndata}
-  //             placeholder={translate(lngKey.Chooselocation)}
-  //             leftIcon={images.locationmarker}
-  //           />
-  //         </View>
-  //       </View>
-  //     </>
-  //   );
-  // };
 
   const renderButton = () => {
     return (
@@ -608,13 +502,13 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
           backgroundColor={Colors.secondary_001}
           barStyle="dark-content"
         />
-       
-            <BlankSpace height={getOrientationValue(scaleHeight(6), scaleWidth(6))} />
-            {renderTitle()}
-            <BlankSpace height={getOrientationValue(scaleHeight(3), scaleWidth(3))} />
-            {renderUserSelection()}
-            <BlankSpace height={getOrientationValue(scaleHeight(3), scaleWidth(3))} />
- <KeyboardAvoidingView
+
+        <BlankSpace height={getOrientationValue(scaleHeight(6), scaleWidth(6))} />
+        {renderTitle()}
+        <BlankSpace height={getOrientationValue(scaleHeight(3), scaleWidth(3))} />
+        {renderUserSelection()}
+        <BlankSpace height={getOrientationValue(scaleHeight(3), scaleWidth(3))} />
+        <KeyboardAvoidingView
           style={{ flex: 1 }}
           behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
           keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 0}>
@@ -644,7 +538,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
                   }
                   onChangeText={handleChange('social_security_no')}
                 />
-                <BlankSpace height={hp(2)} />
+                {/* <BlankSpace height={hp(2)} />
                 <CustomDropdown
                   // dropdownPosition={'bottom'}
                   dropdownPosition={'top'}
@@ -655,7 +549,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
                   placeholder={translate(lngKey.Selectyourservice)}
                   leftIcon={images.person}
                   multiSelector
-                />
+                /> */}
               </View>
             )}
             <BlankSpace height={hp(3)} />

@@ -363,6 +363,13 @@ export const tg = {
     Tasks: 'Mga Gawain',
     AllTasks: 'Lahat ng Gawain',
     Zipcode: 'Zip code',
-    EnterZipcode: 'Ilagay ang zip code'
+    EnterZipcode: 'Ilagay ang zip code',
+    Rating: 'Rating',
+    UpdateYourLocationToAccessOpenShifts: 'I-update ang iyong lokasyon upang ma-access ang mga open shift.',
+    NoScheduleAvailable: 'Walang Iskedyul na Magagamit',
+    EmergencyContactName: 'Pangalan ng Emergency Contact',
+    EmergencyContactNumber: 'Numero ng Emergency Contact',
+    EnterEmergencyContactName: 'Ilagay ang Pangalan ng Emergency Contact',
+    EnterEmergencyContactNumber: 'Ilagay ang Numero ng Emergency Contact',
   },
 };

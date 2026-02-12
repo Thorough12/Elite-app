@@ -19,6 +19,11 @@ import { UserType } from '../../../Types/AuthTypes';
 import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
+import RBSheetWrapper from '../../../Adapter/BottomSheet/RBSheetWraper';
+import { JobItem } from '../../../Types/ComplainsFormType';
+import { CustomImage } from '../../Components/CustomImage';
+import { images } from '../../../Utils/ImagePath';
+import { ScrollView } from 'react-native';
 
 const Notification = () => {
   const { wp, hp } = useResponsive();
@@ -28,6 +33,8 @@ const Notification = () => {
   const [selectedTab, setselectedTab] = useState<
     'General' | 'Complaince Form' | 'Job Post'
   >('General');
+  const [modalVisible, setModalVisible] = useState(false);
+  const [selectedJob, setSelectedJob] = useState<JobItem | null>(null);
 
   const { hasNotch } = useSafeArea();
   const insets = useSafeAreaInsets();
@@ -149,6 +156,93 @@ const Notification = () => {
     );
   };
 
+  const renderModal = () => {
+    if (!selectedJob) return null;
+    return (
+      <RBSheetWrapper
+        height={getResponsiveValue(hp(36), wp(42), hp(42), wp(36))}
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}>
+        <ScrollView
+          style={{
+            flex: 1,
+            paddingBottom: hp(8),
+            top: getResponsiveValue(hp(2), hp(2), hp(0), hp(0)),
+          }}>
+          <TouchableOpacity
+            onPress={() => setModalVisible(false)}
+            style={{
+              backgroundColor: '#F4EEFD',
+              height: getResponsiveValue(wp(10), wp(10), wp(10), wp(5)),
+              width: getResponsiveValue(wp(10), wp(10), wp(10), wp(5)),
+              position: 'absolute',
+              top: hp(0),
+              right: wp(5),
+              zIndex: 1,
+              alignItems: 'center',
+              justifyContent: 'center',
+              borderRadius: wp(50),
+            }}>
+            <CustomImage
+              source={images.cross}
+              resizeMode="contain"
+              height={getResponsiveValue(hp(3.5), hp(3.5), hp(3.5), hp(3))}
+              width={getResponsiveValue(wp(3.5), wp(3.5), wp(3.5), wp(3))}
+            />
+          </TouchableOpacity>
+          <BlankSpace height={hp(2)} />
+          <CustomText
+            text={selectedJob.title}
+            fontFamily={FontsVariant.FigtreeSemiBold}
+            fontSize={textSize.small_4x}
+            color={Colors.secondary_003}
+            style={{ textAlign: 'center', marginHorizontal: wp(5) }}
+          />
+          <BlankSpace height={hp(1)} />
+          <View style={{ flexDirection: 'row', justifyContent: 'center' }}>
+            <CustomImage
+              source={images.marker}
+              resizeMode="contain"
+              height={wp(4.5)}
+              width={wp(4.5)}
+            />
+            <BlankSpace width={wp(1)} />
+            <CustomText
+              text={
+                selectedJob?.street_address +
+                ', ' +
+                selectedJob?.city +
+                ', ' +
+                selectedJob?.state
+              }
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_2x}
+              color={Colors.secondary_004}
+            />
+          </View>
+          <BlankSpace height={hp(2)} />
+          <View style={{ paddingHorizontal: wp(5) }}>
+            <CustomText
+              text={'Description'}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              fontSize={textSize.small_3x}
+              color={Colors.secondary_003}
+            />
+            <BlankSpace height={hp(1)} />
+            <CustomText
+              text={selectedJob.job_description}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={textSize.small_2x}
+              color={Colors.secondary_004}
+              style={{ lineHeight: wp(5) }}
+            />
+          </View>
+          <BlankSpace height={hp(4)} />
+        </ScrollView>
+      </RBSheetWrapper>
+    );
+  };
+
   const renderContent = () => {
     switch (selectedTab) {
       case 'General':
@@ -156,7 +250,14 @@ const Notification = () => {
       case 'Complaince Form':
         return <ComplianceForm />;
       case 'Job Post':
-        return <JobPost />;
+        return (
+          <JobPost
+            onJobPress={item => {
+              setSelectedJob(item);
+              setModalVisible(true);
+            }}
+          />
+        );
       default:
         return null;
     }
@@ -173,6 +274,7 @@ const Notification = () => {
       {renderTopTab()}
       <BlankSpace height={hp(1.5)} />
       <View style={styles.contentContainer}>{renderContent()}</View>
+      {renderModal()}
     </View>
   );
 };

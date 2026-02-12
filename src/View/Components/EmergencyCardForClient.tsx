@@ -12,7 +12,7 @@ import { lngKey } from '../../i18n/lngKey';
 import { CustomText } from './CustomText';
 import { BlankSpace } from './BlankSpace';
 import { CustomImage } from './CustomImage';
-import { formatDate, formatToAmPm } from '../../Utils/utilsMethods';
+import { formatDate, formatDateToMMDDYYYY, formatToAmPm } from '../../Utils/utilsMethods';
 import { MyEmergencyDetails } from '../../Types/MyEmergencyType';
 import { getResponsiveValue } from '../../Controller/Styles/useResponsive';
 
@@ -33,9 +33,9 @@ const EmergencyCardForClient = ({
     const scheduleItems = item?.schedule_days || [];
     const hasMoreItems = scheduleItems.length > 2;
     const displayItems = showAllItems ? scheduleItems : scheduleItems.slice(0, 2);
-   
 
-    const renderScheduleItem = (scheduleItem: ScheduleDay,index:number) => (
+
+    const renderScheduleItem = (scheduleItem: ScheduleDay, index: number) => (
         <View key={index} style={styles.dateTimeContainer}>
             <View style={styles.dateRow}>
                 <CustomImage
@@ -46,7 +46,7 @@ const EmergencyCardForClient = ({
                 />
                 <BlankSpace width={getResponsiveValue(wp(2), wp(2), wp(2), wp(2))} />
                 <CustomText
-                    text={formatDate(scheduleItem?.date)}
+                    text={formatDateToMMDDYYYY(scheduleItem?.date)}
                     fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
                     fontFamily={FontsVariant.FigtreeRegular}
                     color={Colors.secondary_004}
@@ -128,7 +128,7 @@ const EmergencyCardForClient = ({
                     <View style={{ flex: 1.4 }}>
                         <CustomText
                             numberOfLines={2}
-                            text={formatDate(item?.created_at)}
+                            text={formatDateToMMDDYYYY(item?.created_at)}
                             fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
                             fontFamily={FontsVariant.FigtreeRegular}
                             color={Colors.secondary_004}
@@ -142,7 +142,7 @@ const EmergencyCardForClient = ({
                 {scheduleItems?.length > 0 ? (
                     <View style={{ width: getResponsiveValue(wp(88), wp(88), wp(88), wp(90)) }}>
                         {displayItems?.map((scheduleItem: ScheduleDay, index: number) =>
-                            renderScheduleItem(scheduleItem,index)
+                            renderScheduleItem(scheduleItem, index)
                         )}
                         {/* See More/See Less Button */}
                         {hasMoreItems && (

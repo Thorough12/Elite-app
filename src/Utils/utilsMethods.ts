@@ -169,6 +169,10 @@ export const returnTheLanguage = (value: string) => {
 export const formatDate = (dateString: string): string => {
   return moment(dateString).format('Do MMM, YYYY');
 };
+export const formatDateToMMDDYYYY = (dateString: string): string => {
+  if (!dateString) return '';
+  return moment(dateString).format('MM/DD/YYYY');
+};
 
 export const formatToAmPm = (timeString: string): string => {
   return moment(timeString, 'HH:mm:ss').format('h:mm A');

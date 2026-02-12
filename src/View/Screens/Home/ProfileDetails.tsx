@@ -36,7 +36,7 @@ import { CommonActions, useNavigation } from '@react-navigation/native';
 import { errorTypes, NavigationProp } from '../../../Types/types';
 import { ErrorMethods } from '../../../Utils/ErrorHandler';
 import { UserType } from '../../../Types/AuthTypes';
-import { isCaregiver, returnTheLanguage } from '../../../Utils/utilsMethods';
+import { formatDateToMMDDYYYY, isCaregiver, returnTheLanguage } from '../../../Utils/utilsMethods';
 import { AsyncStorageController } from '../../../Adapter/AsyncStorage/AsyncStorageController';
 import { ProfileDetailsListCard } from '../../Components/ProfileDetailsListCard';
 import LinearGradientWrapper from '../../../Utils/LinearGradientWrapper';
@@ -302,7 +302,7 @@ const ProfileDetails = () => {
         />
         <ProfileDetailsListCard
           heading={translate(lngKey.DOB)}
-          details={userDetails.dob || translate(lngKey.NoDataFound)}
+          details={formatDateToMMDDYYYY(userDetails.dob) || translate(lngKey.NoDataFound)}
         />
         <ProfileDetailsListCard
           heading={translate(lngKey.Location)}
@@ -324,9 +324,9 @@ const ProfileDetails = () => {
           }
         />
         <ProfileDetailsListCard
-            heading={translate(lngKey.Emmergencyphoneno)}
-            details={userDetails.phone || translate(lngKey.NoDataFound)}
-          />
+          heading={translate(lngKey.Emmergencyphoneno)}
+          details={userDetails.phone || translate(lngKey.NoDataFound)}
+        />
         <ProfileDetailsListCard
           heading={lngKey.MedicalNotes}
           details={userDetails?.medical_note || translate(lngKey.NoDataFound)}
@@ -366,7 +366,7 @@ const ProfileDetails = () => {
 
           <ProfileDetailsListCard
             heading={lngKey.DOB}
-            details={userDetails.dob || translate(lngKey.NoDataFound)}
+            details={formatDateToMMDDYYYY(userDetails.dob) || translate(lngKey.NoDataFound)}
           />
           <ProfileDetailsListCard
             heading={translate(lngKey.Homeaddress)}
@@ -377,7 +377,7 @@ const ProfileDetails = () => {
           {/* ---added primaryt language suggestion */}
           <ProfileDetailsListCard
             heading={translate(lngKey.PrimaryLanguage)}
-            details={userDetails?.language || translate(lngKey.NoDataFound)}
+            details={returnTheLanguage(userDetails?.language) || translate(lngKey.NoDataFound)}
           />
 
           <ProfileDetailsListCard

@@ -39,6 +39,7 @@ import { setAppointmentDetails } from '../../../Model/Appointment/appointmentSli
 import { ErrorMethods } from '../../../Utils/ErrorHandler';
 import {
   formatDate,
+  formatDateToMMDDYYYY,
   formatToAmPm,
   handleGetCoordinates,
   handleGetLocation,
@@ -242,7 +243,7 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
                     />
                     <BlankSpace width={wp(2)} />
                     <CustomText
-                      text={formatDate(day.date)}
+                      text={formatDateToMMDDYYYY(day.date)}
                       fontSize={textSize.small_4x}
                       fontFamily={FontsVariant.FigtreeRegular}
                       color={Colors.secondary_004}
@@ -296,7 +297,7 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
                     />
                     <BlankSpace width={wp(2)} />
                     <CustomText
-                      text={formatDate(day.date)}
+                      text={formatDateToMMDDYYYY(day.date)}
                       fontSize={textSize.small_4x}
                       fontFamily={FontsVariant.FigtreeRegular}
                       color={Colors.secondary_004}

@@ -344,6 +344,13 @@ export const cn = {
     Tasks: '任務',
     AllTasks: '所有任務',
     Zipcode: '郵政編號',
-    EnterZipcode: '請輸入郵政編號'
+    EnterZipcode: '請輸入郵政編號',
+    Rating: '評分',
+    UpdateYourLocationToAccessOpenShifts: '更新你嘅位置以存取開放班次。',
+    NoScheduleAvailable: '暫無時間表',
+    EmergencyContactName: '緊急聯絡人姓名',
+    EmergencyContactNumber: '緊急聯絡電話',
+    EnterEmergencyContactName: '輸入緊急聯絡人姓名',
+    EnterEmergencyContactNumber: '輸入緊急聯絡電話',
   },
 };
