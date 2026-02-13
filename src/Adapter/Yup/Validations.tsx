@@ -172,6 +172,8 @@ export const Validations = {
   gender: string(),
   user_description: string().required('Bio is required'),
   services: array().of(string()),
-  emergency_contact_name: string().required('Emergency contact name is required'),
-  emergency_contact_number: string().required('Emergency contact number is required'),
+  emergency_contact_name: string()
+    .required('Emergency contact name is required'),
+  emergency_contact_number: string()
+    .required('Emergency contact number is required'),
 };

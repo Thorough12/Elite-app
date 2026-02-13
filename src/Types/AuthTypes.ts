@@ -184,7 +184,8 @@ export interface AuthStateType {
   TOKEN: string;
   REF_TOKEN: string;
   CERTIFICATES: Certificate[];
-  FCM_TOKEN: string
+  FCM_TOKEN: string;
+  isShowAccountDelete?: boolean;
 }
 
 export interface SetTokenType {

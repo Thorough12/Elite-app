@@ -142,6 +142,7 @@ export const sendMessage = async (
   type: string = 'text',
   fileUrl: string = ''
 ) => {
+  console.log('sendmessage', chatId, senderId, receiverId, messageText, type, fileUrl)
   const timestamp = firestore.FieldValue.serverTimestamp();
   const chatRef = firestore().collection('chats').doc(chatId);
   const messageRef = chatRef.collection('messages').doc();
@@ -154,6 +155,7 @@ export const sendMessage = async (
     fileUrl,
     isSeen: false,
   };
+  console.log(messageData)
   await messageRef.set(messageData);
   // Update lastMessage and lastMessageTime in chat doc
   await chatRef.set({
@@ -163,6 +165,9 @@ export const sendMessage = async (
   // Update user chatRefs with lastMessageTime
   const user1Ref = firestore().collection('users').doc(senderId);
   const user2Ref = firestore().collection('users').doc(receiverId);
+
+  console.log('user1Ref', user1Ref)
+  console.log('user2Ref', user2Ref)
   await Promise.all([
     user1Ref.collection('chats').doc(chatId).set({
       lastMessage: messageRef,
@@ -329,7 +334,7 @@ export const sendGroupMessage = async (
   await updateUserLastUpdated(senderId);
   const memberList = members?.filter(item => item !== senderId);
   await messageNotificationSend({
-    member:memberList,
+    member: memberList,
     message: messageText
   })
 };

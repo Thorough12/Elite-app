@@ -368,5 +368,6 @@ export const en = {
     EmergencyContactNumber: 'Emergency Contact Number',
     EnterEmergencyContactName: 'Enter Emergency Contact Name',
     EnterEmergencyContactNumber: 'Enter Emergency Contact Number',
+    Phone: 'Phone',
   },
 };

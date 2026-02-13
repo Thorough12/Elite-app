@@ -305,6 +305,10 @@ const ProfileDetails = () => {
           details={formatDateToMMDDYYYY(userDetails.dob) || translate(lngKey.NoDataFound)}
         />
         <ProfileDetailsListCard
+          heading={translate(lngKey.Phone)}
+          details={userDetails.phone || translate(lngKey.NoDataFound)}
+        />
+        <ProfileDetailsListCard
           heading={translate(lngKey.Location)}
           details={userDetails?.street_address || translate(lngKey.NoDataFound)}
         />
@@ -324,13 +328,29 @@ const ProfileDetails = () => {
           }
         />
         <ProfileDetailsListCard
-          heading={translate(lngKey.Emmergencyphoneno)}
-          details={userDetails.phone || translate(lngKey.NoDataFound)}
+          heading={translate(lngKey.Emmergencycontactname)}
+          details={
+            userDetails.emergency_contact_name ||
+            translate(lngKey.NoDataFound)
+          }
         />
         <ProfileDetailsListCard
+          heading={translate(lngKey.Emmergencyphoneno)}
+          details={userDetails.emergency_contact_number || translate(lngKey.NoDataFound)}
+        />
+        <ProfileDetailsListCard
+          heading={translate(lngKey.EmployeeID)}
+          details={userDetails?.employee_id || translate(lngKey.NoDataFound)}
+        />
+        <ProfileDetailsListCard
+          heading={translate(lngKey.Role)}
+          details={userDetails?.role || translate(lngKey.NoDataFound)}
+        />
+        {/* <ProfileDetailsListCard
           heading={lngKey.MedicalNotes}
           details={userDetails?.medical_note || translate(lngKey.NoDataFound)}
-        />
+        /> */}
+
 
         <ProfileDetailsListCard
           heading={translate(lngKey.About)}
@@ -374,6 +394,10 @@ const ProfileDetails = () => {
               userDetails?.street_address || translate(lngKey.NoDataFound)
             }
           />
+          <ProfileDetailsListCard
+            heading={translate(lngKey.Phone)}
+            details={userDetails.phone || translate(lngKey.NoDataFound)}
+          />
           {/* ---added primaryt language suggestion */}
           <ProfileDetailsListCard
             heading={translate(lngKey.PrimaryLanguage)}
@@ -390,7 +414,7 @@ const ProfileDetails = () => {
 
           <ProfileDetailsListCard
             heading={translate(lngKey.Emmergencyphoneno)}
-            details={userDetails.phone || translate(lngKey.NoDataFound)}
+            details={userDetails.emergency_contact_number || translate(lngKey.NoDataFound)}
           />
 
           <ProfileDetailsListCard

@@ -12,10 +12,11 @@ import { ToastMessage } from '../Alert/ToastMessage';
 import { END_POINTS } from '../../Utils/constants';
 import { SetTokenType } from '../../Types/AuthTypes';
 import { useAppDispatch } from '../Redux/Store/useAppDispatch';
-import { logoutAuth, setRefreshToken, setToken } from '../../Model/Auth/authSlice';
+import { logoutAuth, setRefreshToken, setToken, setShowAccountDelete } from '../../Model/Auth/authSlice';
 import { logoutDashboard } from '../../Model/Client/dashboardSlice';
 import { logoutAppointment } from '../../Model/Appointment/appointmentSlice';
 import { setTokenLocalStorage } from '../../Utils/utilsMethods';
+import { JSX } from 'react';
 
 type Props = {
   children: string | JSX.Element | JSX.Element[];
@@ -36,7 +37,7 @@ const processQueue = (error: any, token: string | null = null) => {
       resolve(token);
     }
   });
-  
+
   failedQueue = [];
 };
 
@@ -75,7 +76,7 @@ export const Interceptor = ({ children }: Props) => {
         refresh_token: newRefreshToken,
         access_token: newAccessToken,
       });
-      
+
       dispatch(setToken(newAccessToken));
       dispatch(setRefreshToken(newRefreshToken));
 
@@ -114,6 +115,11 @@ export const Interceptor = ({ children }: Props) => {
         return Promise.reject(error);
       }
 
+      if (status === 409) {
+        dispatch(setShowAccountDelete(true));
+        return Promise.reject(error);
+      }
+
       // Handle 401 - Unauthorized (token refresh)
       if (status === 401 && !originalConfig?._retry) {
         if (isRefreshing) {
@@ -137,10 +143,10 @@ export const Interceptor = ({ children }: Props) => {
 
           if (storeToken?.refresh_token) {
             const newAccessToken = await refreshToken(storeToken?.refresh_token);
-            
+
             // Process queued requests with new token
             processQueue(null, newAccessToken);
-            
+
             // Retry original request with new token
             originalConfig.headers.Authorization = `Bearer ${newAccessToken}`;
             return axiosInstance(originalConfig);

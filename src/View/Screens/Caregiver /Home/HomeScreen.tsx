@@ -276,25 +276,27 @@ export const HomeScreen = () => {
 
 
         <BlankSpace height={hp(2)} />
-        {!userDetails?.is_conn_to_agency ? renderWelcomeNote() :
-          isNoData ? (
-            <View
-              style={{
-                flex: 1,
-                justifyContent: 'center',
-                alignSelf: 'center'
-              }}>
-              <Text style={{ fontSize: textSize.medium_1x, color: Colors.secondary_004 }}>
-                {translate(lngKey.NoScheduleAvailable)}
-              </Text>
-            </View>
-          ) : (
-            <ScrollView
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={{ flexGrow: 1 }}
-              refreshControl={
-                <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />
-              }>
+        <ScrollView
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ flexGrow: 1 }}
+          refreshControl={
+            <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />
+          }>
+          {!userDetails?.is_conn_to_agency ? renderWelcomeNote() :
+            isNoData ? (
+              <View
+                style={{
+                  flex: 1,
+                  justifyContent: 'center',
+                  alignSelf: 'center',
+                  alignItems: 'center',
+                  width: wp(90)
+                }}>
+                <Text style={{ fontSize: textSize.medium_1x, color: Colors.secondary_004, textAlign: 'center' }}>
+                  {translate(lngKey.NoScheduleAvailable)}
+                </Text>
+              </View>
+            ) : (
               <View style={{ width: wp(90) }}>
                 {userDetails?.attendance?.is_logged_in && (
                   <ClockInCard
@@ -468,7 +470,8 @@ export const HomeScreen = () => {
                 )}
                 <BlankSpace height={getResponsiveValue(hp(2), hp(2), hp(2), hp(5))} />
               </View>
-            </ScrollView>)}
+            )}
+        </ScrollView>
 
       </Defaultbackground>
 

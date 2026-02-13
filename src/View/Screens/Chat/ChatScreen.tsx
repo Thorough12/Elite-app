@@ -453,9 +453,13 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                             ? (() => {
                               // For group chats, try to get profile from the users object using user ID
                               const profilePic = getProfilePicture(item?.senderId, groupDetails?.userDetails);
-                              return profilePic ? { uri: profilePic } : images.user;
+                              return profilePic && (profilePic.startsWith('http') || profilePic.startsWith('https'))
+                                ? { uri: profilePic }
+                                : images.user;
                             })()
-                            : (otherUser?.profilePhoto ? { uri: otherUser?.profilePhoto } : images.user)
+                            : (otherUser?.profilePhoto && (otherUser.profilePhoto.startsWith('http') || otherUser.profilePhoto.startsWith('https'))
+                              ? { uri: otherUser.profilePhoto }
+                              : images.user)
                         }
                         resizeMode="cover"
                         height={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
