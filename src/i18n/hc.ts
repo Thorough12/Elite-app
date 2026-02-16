@@ -359,5 +359,8 @@ export const hc = {
     EmergencyContactNumber: 'Nimewo Kontak Ijans',
     EnterEmergencyContactName: 'Antre Non Kontak Ijans',
     EnterEmergencyContactNumber: 'Antre Nimewo Kontak Ijans',
+    AccountRemoved: 'Kont retire',
+    AccountRemovedMessage: 'Ou te retire nan yon ajans tanpri konekte ankò pou kontinye.',
+    Phone: 'Telefòn',
   },
 };

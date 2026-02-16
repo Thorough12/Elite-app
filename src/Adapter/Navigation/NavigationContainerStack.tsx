@@ -1,17 +1,13 @@
-import { CommonActions, useNavigation } from '@react-navigation/native';
-import { NavigationProp } from '../../Types/types';
+
 import { Interceptor } from '../Axios/Interceptor';
 import { StackNavigation } from './StackNavigation';
 import { useAppDispatch } from '../Redux/Store/useAppDispatch';
-import { useAppSelector } from '../Redux/Store/useAppSelector';
 import { JSX, useEffect } from 'react';
-import { PermissionsAndroid, Platform, View, Modal, Text, StyleSheet } from 'react-native';
+import { PermissionsAndroid, Platform, View } from 'react-native';
 import {
-  PERMISSIONS,
   RESULTS,
   check,
   checkNotifications,
-  request,
 } from 'react-native-permissions';
 import messaging, {
   AuthorizationStatus,
@@ -20,72 +16,12 @@ import messaging, {
 import { changeNewNotificationStatus, changeNewChatStatus } from '../../Model/Notification/notificationSlice';
 import { successMsg } from '../../Utils/messageUtils';
 import { getDeviceInfo } from '../../Utils/utilsMethods';
-import { Button, ButtonVariant } from '../../View/Components/Button';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { logoutAuth, setShowAccountDelete } from '../../Model/Auth/authSlice';
-import { AsyncStorageController } from '../AsyncStorage/AsyncStorageController';
-import { logoutDashboard } from '../../Model/Client/dashboardSlice';
-import { logoutAppointment } from '../../Model/Appointment/appointmentSlice';
-import { Screens } from '../Navigation/screenTypes';
-import { ToastMessage } from '../Alert/ToastMessage';
-
-const styles = StyleSheet.create({
-  modalContainer: {
-    flex: 1,
-    backgroundColor: 'rgba(0,0,0,0.5)',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 20,
-  },
-  modalContent: {
-    backgroundColor: 'white',
-    borderRadius: 12,
-    padding: 24,
-    width: '100%',
-    maxWidth: 340,
-    alignItems: 'center',
-    elevation: 5,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.84,
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#333',
-    marginBottom: 12,
-  },
-  modalMessage: {
-    fontSize: 16,
-    color: '#666',
-    textAlign: 'center',
-    marginBottom: 24,
-    lineHeight: 22,
-  },
-});
+import { AccountDeleteModal } from '../../View/Components/AccountDeleteModal';
 
 export const NavigationContainerStack = (): JSX.Element => {
-  const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
   const insets = useSafeAreaInsets();
-  const isShowAccountDelete = useAppSelector(state => state.AuthSlice.isShowAccountDelete);
-
-  const handleReload = async () => {
-    dispatch(setShowAccountDelete(false));
-    await AsyncStorageController.CLEAR_ALL();
-    dispatch(logoutAuth());
-    dispatch(logoutDashboard());
-    dispatch(logoutAppointment());
-
-    navigation.dispatch(
-      CommonActions.reset({
-        index: 0,
-        routes: [{ name: Screens.SignIn }],
-      }),
-    );
-    ToastMessage.TOAST_SHORT_BOTTOM('Logout successfully');
-  };
 
   useEffect(() => {
     getDeviceInfo(); // add devcie information
@@ -227,28 +163,7 @@ export const NavigationContainerStack = (): JSX.Element => {
       <Interceptor>
         <StackNavigation />
       </Interceptor>
-      <Modal
-        visible={isShowAccountDelete}
-        transparent
-        animationType="fade"
-        statusBarTranslucent
-      >
-        <View style={styles.modalContainer}>
-          <View style={styles.modalContent}>
-            <Text style={styles.modalTitle}>Account Removed</Text>
-            <Text style={styles.modalMessage}>
-              You have been removed from an agency please login again to continue.
-            </Text>
-            <Button
-              variant={ButtonVariant.defaultBackground}
-              title="Login"
-              onPress={handleReload}
-              width={'100%'}
-              titleSize={16}
-            />
-          </View>
-        </View>
-      </Modal>
+      <AccountDeleteModal />
     </View>
   );
 };

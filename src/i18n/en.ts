@@ -369,5 +369,7 @@ export const en = {
     EnterEmergencyContactName: 'Enter Emergency Contact Name',
     EnterEmergencyContactNumber: 'Enter Emergency Contact Number',
     Phone: 'Phone',
+    AccountRemoved: 'Account Removed',
+    AccountRemovedMessage: 'You have been removed from an agency please login again to continue.',
   },
 };

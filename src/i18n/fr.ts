@@ -367,5 +367,8 @@ export const fr = {
     EmergencyContactNumber: 'Numéro du contact d\'urgence',
     EnterEmergencyContactName: 'Entrez le nom du contact d\'urgence',
     EnterEmergencyContactNumber: 'Entrez le numéro du contact d\'urgence',
+    AccountRemoved: 'Compte supprimé',
+    AccountRemovedMessage: 'Vous avez été retiré d\'une agence, veuillez vous reconnecter pour continuer.',
+    Phone: 'Téléphone',
   },
 };

@@ -364,5 +364,8 @@ export const sp = {
     EmergencyContactNumber: 'Número del Contacto de Emergencia',
     EnterEmergencyContactName: 'Ingrese el Nombre del Contacto de Emergencia',
     EnterEmergencyContactNumber: 'Ingrese el Número del Contacto de Emergencia',
+    AccountRemoved: 'Cuenta eliminada',
+    AccountRemovedMessage: 'Has sido eliminado de una agencia, por favor inicia sesión nuevamente para continuar.',
+    Phone: 'Teléfono',
   },
 };

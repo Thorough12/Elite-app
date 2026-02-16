@@ -438,7 +438,10 @@ const EditProfile = () => {
             label={translate(lngKey.Services)}
             data={service}
             values={values?.services || []} // Formik current value
-            onSelect={value => setFieldValue('services', value)}
+            onSelect={value => {
+              console.log(value, 'value');
+              setFieldValue('services', value)
+            }}
             placeholder={translate(lngKey.Selectyourservice)}
             leftIcon={images.person}
             multiSelector
