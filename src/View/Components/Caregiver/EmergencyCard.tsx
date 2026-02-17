@@ -1,24 +1,24 @@
 import React from 'react';
-import {View, Text, Image, TouchableOpacity, StyleSheet} from 'react-native';
+import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import {CustomImage} from '../CustomImage';
-import {getDeviceValue, useResponsive} from '../../../Controller/Styles/useResponsive';
-import {ColorObject} from '../../../Model/Color/ColorName';
-import {useColor} from '../../../Model/Color/useColor';
-import {BlankSpace} from '../BlankSpace';
-import {CustomText} from '../CustomText';
-import {textSize} from '../../../Utils/textSize';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {Button, ButtonVariant} from '../Button';
-import {SizeType, useSize} from '../../../Utils/useSize';
-import {images} from '../../../Utils/ImagePath';
-import {Screens} from '../../../Adapter/Navigation/screenTypes';
-import {useNavigation} from '@react-navigation/native';
-import {NavigationProp} from '../../../Types/types';
-import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
-import {setAppointmentDetails} from '../../../Model/Appointment/appointmentSlice';
-import {ScheduleDetails} from '../../../Types/AppointmentSchedule';
-import {useTranslate} from '../../../i18n/useTranslate';
+import { CustomImage } from '../CustomImage';
+import { getDeviceValue, useResponsive } from '../../../Controller/Styles/useResponsive';
+import { ColorObject } from '../../../Model/Color/ColorName';
+import { useColor } from '../../../Model/Color/useColor';
+import { BlankSpace } from '../BlankSpace';
+import { CustomText } from '../CustomText';
+import { textSize } from '../../../Utils/textSize';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { Button, ButtonVariant } from '../Button';
+import { SizeType, useSize } from '../../../Utils/useSize';
+import { images } from '../../../Utils/ImagePath';
+import { Screens } from '../../../Adapter/Navigation/screenTypes';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../Types/types';
+import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import { setAppointmentDetails } from '../../../Model/Appointment/appointmentSlice';
+import { ScheduleDetails } from '../../../Types/AppointmentSchedule';
+import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
 import { getResponsiveValue } from '../../../Controller/Styles/useResponsive';
 
@@ -31,12 +31,12 @@ const EmergencyCard = ({
   onPress: () => void;
   isLoading: boolean;
 }) => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
   const styles = makeStyles(Colors, hp, wp);
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   const dispatch = useAppDispatch();
-  const {translate} = useTranslate();
+  const { translate } = useTranslate();
   const navigation = useNavigation<NavigationProp>();
 
   return (
@@ -53,8 +53,8 @@ const EmergencyCard = ({
           color={Colors.secondary_001}
         />
       </LinearGradient>
-        <BlankSpace height={hp(1)} />
-        <View style={styles.profileSection}>
+      <BlankSpace height={hp(1)} />
+      <View style={styles.profileSection}>
 
         <View>
           <View
@@ -74,7 +74,7 @@ const EmergencyCard = ({
             />
           </View>
         </View>
-        <BlankSpace  height={hp(1)}/>
+        <BlankSpace height={hp(1)} />
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <CustomImage
             source={
@@ -99,7 +99,7 @@ const EmergencyCard = ({
             color={Colors.secondary_003}
           />
         </View>
-        <BlankSpace  height={hp(1)}/>
+        <BlankSpace height={hp(1)} />
         <View style={styles.locationRow}>
           <CustomImage
             source={require('../../../Assets/Images/map-pin-fill.png')}
@@ -117,36 +117,36 @@ const EmergencyCard = ({
             style={{ width: '60%' }}
           />
         </View>
+      </View>
+      <BlankSpace height={hp(1)} />
+      <View style={styles.buttonRow}>
+        <View style={{ flex: 1, alignItems: 'flex-start' }}>
+          <Button
+            isButtonDisabled={isLoading}
+            isButtonLoading={isLoading}
+            titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.medium_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
+            height={getResponsiveValue(hp(4.8), hp(10), hp(4.8), hp(8))}
+            width={'95%'}
+            title={translate(lngKey.Accept)}
+            variant={ButtonVariant.defaultBackground}
+            onPress={() => onPress && onPress()}
+          />
         </View>
-        <BlankSpace height={hp(1)} />
-        <View style={styles.buttonRow}>
-          <View style={{ flex: 1, alignItems: 'flex-start' }}>
-            <Button
-              isButtonDisabled={isLoading}
-              isButtonLoading={isLoading}
-              titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.medium_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
-              height={getResponsiveValue(hp(4.8), hp(10), hp(4.8), hp(8))}
-              width={'95%'}
-              title={translate(lngKey.Accept)}
-              variant={ButtonVariant.defaultBackground}
-              onPress={() => onPress && onPress()}
-            />
-          </View>
-          <View style={{ flex: 1, alignItems: 'flex-end' }}>
-            <Button
-              titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.medium_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
-              height={getResponsiveValue(hp(4.8), hp(10), hp(4.8), hp(8))}
-              width={'95%'}
-              title={translate(lngKey.ViewDetails)}
-              variant={ButtonVariant.blueTransparent}
-              onPress={() => {
-                dispatch(setAppointmentDetails({ schedule: item, care_plan: [] }));
-                navigation.navigate(Screens.EmergencyDetailsScreen);
-              }}
-              isButtonDisabled={isLoading}
-            />
-          </View>
+        <View style={{ flex: 1, alignItems: 'flex-end' }}>
+          <Button
+            titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.medium_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
+            height={getResponsiveValue(hp(4.8), hp(10), hp(4.8), hp(8))}
+            width={'95%'}
+            title={translate(lngKey.ViewDetails)}
+            variant={ButtonVariant.blueTransparent}
+            onPress={() => {
+              dispatch(setAppointmentDetails({ schedule: item, care_plan: [] }));
+              navigation.navigate(Screens.EmergencyDetailsScreen);
+            }}
+            isButtonDisabled={isLoading}
+          />
         </View>
+      </View>
     </LinearGradient>
   );
 };
@@ -160,7 +160,7 @@ const makeStyles = (
 ) =>
   StyleSheet.create({
     cardContainer: {
-      minWidth:wp(90),
+      minWidth: wp(90),
       width: '100%',
       alignSelf: 'center',
       backgroundColor: 'white',
@@ -189,7 +189,7 @@ const makeStyles = (
       borderTopRightRadius: 20,
       // justifyContent: 'center',
       alignItems: 'center',
-      justifyContent:'center',
+      justifyContent: 'center',
       // paddingTop: 20,
       borderRadius: 20,
     },
@@ -197,7 +197,7 @@ const makeStyles = (
       width: getResponsiveValue(wp(70), wp(70), wp(70), wp(70)),
       height: getResponsiveValue(wp(70), wp(70), hp(70), hp(70)),
       backgroundColor: 'white',
-      borderRadius:50,
+      borderRadius: 50,
       justifyContent: 'center',
       alignItems: 'center',
       elevation: 10,
@@ -214,7 +214,7 @@ const makeStyles = (
     profileSection: {
       alignItems: 'center',
       justifyContent: 'center',
-      marginTop : getDeviceValue(0,20),
+      marginTop: getDeviceValue(0, 20),
     },
     locationRow: {
       flexDirection: 'row',
