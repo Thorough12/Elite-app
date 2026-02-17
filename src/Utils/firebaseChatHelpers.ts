@@ -34,6 +34,7 @@ export interface Message {
   type: string;
   fileUrl?: string;
   isSeen: boolean;
+  isDeleted?: boolean;
 }
 
 // --- Helpers ---
@@ -154,6 +155,7 @@ export const sendMessage = async (
     type,
     fileUrl,
     isSeen: false,
+    isDeleted: false,
   };
   console.log(messageData)
   await messageRef.set(messageData);
@@ -304,6 +306,7 @@ export const sendGroupMessage = async (
     type,
     fileUrl,
     isSeen: false,
+    isDeleted: false,
   };
 
 
@@ -369,3 +372,95 @@ export const messageNotificationSend = async (
   }
 };
 
+// Delete a message (soft delete)
+export const deleteMessage = async (chatId: string, messageId: string) => {
+  console.log('deleteMessage', chatId, messageId);
+  if (!chatId || !messageId) return;
+  try {
+    const chatRef = firestore().collection('chats').doc(chatId);
+    const messageRef = chatRef.collection('messages').doc(messageId);
+
+    // Soft delete the message
+    await messageRef.update({
+      isDeleted: true
+    });
+
+    // Check if this was the last message in the chat
+    const chatDoc = await chatRef.get();
+    const chatData = chatDoc.data();
+    const lastMessageRef = chatData?.lastMessage;
+
+    // If the deleted message is the last message, touch the chat to trigger listeners
+    if (lastMessageRef && lastMessageRef.id === messageId) {
+      const timestamp = firestore.FieldValue.serverTimestamp();
+      // Update chat doc to trigger any listeners
+      await chatRef.update({ lastMessageTime: timestamp });
+
+      // Update all participant chat refs to trigger chat list refresh
+      const members = chatData?.members || [];
+      if (members.length > 0) {
+        await Promise.all(
+          members.map((memberId: string) =>
+            firestore()
+              .collection('users')
+              .doc(memberId)
+              .collection('chats')
+              .doc(chatId)
+              .update({ lastMessageTime: timestamp })
+          )
+        );
+      }
+    }
+  } catch (error) {
+    console.error('Error deleting message:', error);
+    ErrorMethods.errorHandler(error);
+  }
+};
+
+// Clear all messages in a chat (hard delete from both ends)
+export const clearAllMessages = async (chatId: string, members: string[]) => {
+  if (!chatId) return;
+  try {
+    const chatRef = firestore().collection('chats').doc(chatId);
+    const messagesRef = chatRef.collection('messages');
+
+    // Delete all messages in batches
+    const snapshot = await messagesRef.get();
+    const batchSize = 500;
+    const docs = snapshot.docs;
+
+    for (let i = 0; i < docs.length; i += batchSize) {
+      const batch = firestore().batch();
+      const chunk = docs.slice(i, i + batchSize);
+      chunk.forEach(doc => batch.delete(doc.ref));
+      await batch.commit();
+    }
+
+    // Clear lastMessage and update lastMessageTime on the chat document
+    const timestamp = firestore.FieldValue.serverTimestamp();
+    await chatRef.update({
+      lastMessage: firestore.FieldValue.delete(),
+      lastMessageTime: timestamp,
+    });
+
+    // Update all participant chat refs to trigger chat list refresh
+    if (members && members.length > 0) {
+      await Promise.all(
+        members.map((memberId: string) =>
+          firestore()
+            .collection('users')
+            .doc(memberId)
+            .collection('chats')
+            .doc(chatId)
+            .update({
+              lastMessage: firestore.FieldValue.delete(),
+              lastMessageTime: timestamp,
+            })
+        )
+      );
+    }
+  } catch (error) {
+    console.error('Error clearing chat:', error);
+    ErrorMethods.errorHandler(error);
+  }
+};

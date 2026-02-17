@@ -10,8 +10,34 @@ import {
   KeyboardAvoidingView,
   Platform,
   ActivityIndicator,
+  Alert,
+  LayoutAnimation,
+  UIManager,
+  TouchableWithoutFeedback,
 } from 'react-native';
+
+const customLayoutAnimation = {
+  duration: 200,
+  update: {
+    type: LayoutAnimation.Types.easeInEaseOut,
+  },
+  create: {
+    type: LayoutAnimation.Types.easeInEaseOut,
+    property: LayoutAnimation.Properties.opacity,
+  },
+  delete: {
+    type: LayoutAnimation.Types.easeInEaseOut,
+    property: LayoutAnimation.Properties.opacity,
+  },
+};
+
+if (Platform.OS === 'android') {
+  if (UIManager.setLayoutAnimationEnabledExperimental) {
+    UIManager.setLayoutAnimationEnabledExperimental(true);
+  }
+}
 import React, { useEffect, useState, useRef, useCallback, JSX } from 'react';
+import { Animated as RNAnimated } from 'react-native';
 import { FontsVariant } from '../../../Utils/fontsVariant';
 import { textSize } from '../../../Utils/textSize';
 import { useSize } from '../../../Utils/useSize';
@@ -42,7 +68,7 @@ import { apiServices } from '../../../Adapter/Axios/axiosService';
 import { colorLog } from '../../../Utils/colorLog';
 import { errorTypes } from '../../../Types/types';
 import { ErrorMethods } from '../../../Utils/ErrorHandler';
-import { getOrCreateChatId, sendMessage as sendMessageHelper, markUnseenMessagesAsSeen, updateUserFcmToken, sendGroupMessage } from '../../../Utils/firebaseChatHelpers';
+import { getOrCreateChatId, sendMessage as sendMessageHelper, markUnseenMessagesAsSeen, updateUserFcmToken, sendGroupMessage, deleteMessage, clearAllMessages } from '../../../Utils/firebaseChatHelpers';
 import Icon from '@react-native-vector-icons/material-design-icons';
 import messaging from '@react-native-firebase/messaging';
 import { ImageViewModal } from '../../Components/ImageViewModal';
@@ -59,6 +85,7 @@ interface FirestoreMessage {
   text: string;
   timestamp: any;
   isSeen?: boolean;
+  isDeleted?: boolean;
   senderName?: string;
   senderProfilePicture?: string;
   image?: string;
@@ -66,6 +93,46 @@ interface FirestoreMessage {
   type?: string;
   fileUrl?: string;
 }
+
+const AnimatedDeleteButton = ({ visible, onDelete }: { visible: boolean; onDelete: () => void }) => {
+  const animValue = useRef(new RNAnimated.Value(0)).current;
+
+  useEffect(() => {
+    RNAnimated.timing(animValue, {
+      toValue: visible ? 1 : 0,
+      duration: 250,
+      useNativeDriver: false,
+    }).start();
+  }, [visible]);
+
+  const animatedWidth = animValue.interpolate({
+    inputRange: [0, 1],
+    outputRange: [0, 42],
+  });
+
+  const animatedOpacity = animValue.interpolate({
+    inputRange: [0, 0.5, 1],
+    outputRange: [0, 0, 1],
+  });
+
+  return (
+    <RNAnimated.View style={{ width: animatedWidth, opacity: animatedOpacity, overflow: 'hidden', justifyContent: 'center', alignItems: 'center' }}>
+      <TouchableOpacity
+        onPress={onDelete}
+        style={{
+          justifyContent: 'center',
+          alignItems: 'center',
+          backgroundColor: '#FFEBEE',
+          borderRadius: 20,
+          padding: 6,
+          marginLeft: 10,
+        }}
+      >
+        <Icon name="delete" size={20} color="#D32F2F" />
+      </TouchableOpacity>
+    </RNAnimated.View>
+  );
+};
 
 const ChatScreen = ({ navigation }: Props): JSX.Element => {
   const { wp, hp } = useResponsive();
@@ -88,6 +155,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
   const [modalVisible, setModalVisible] = React.useState(false);
   const [imageUrl, setImageUrl] = React.useState('');
   const [expandedMessages, setExpandedMessages] = useState<Set<string>>(new Set());
+  const [selectedMessageId, setSelectedMessageId] = useState<string | null>(null);
 
   const toggleMessageExpand = (id: string) => {
     setExpandedMessages(prev => {
@@ -154,6 +222,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
             doc: data.doc,
             type: data.type,
             fileUrl: data.fileUrl,
+            isDeleted: data.isDeleted ?? false,
           };
         });
         setMessages(msgs);
@@ -334,10 +403,46 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
     }
   };
 
+  const handleClearChat = () => {
+    Alert.alert(
+      'Clear Chat',
+      'Are you sure you want to clear all messages? This action cannot be undone and will remove messages for all participants.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Clear',
+          style: 'destructive',
+          onPress: async () => {
+            const members = isGroup
+              ? groupDetails?.members || []
+              : [userId, otherUserId];
+            await clearAllMessages(activeChatId, members);
+            setSelectedMessageId(null);
+          },
+        },
+      ]
+    );
+  };
+
   const renderHeader = () => {
     return (
-      <View>
-        <CommonHeader title={isGroup ? `${groupDetails?.name} . ${groupDetails?.members?.length} members` : otherUser?.name} isBack={true} isThreedot={false} />
+      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+        <View style={{ flex: 1 }}>
+          <CommonHeader title={isGroup ? `${groupDetails?.name} . ${groupDetails?.members?.length} members` : otherUser?.name} isBack={true} isThreedot={false} />
+        </View>
+        {!isGroup && (
+          <TouchableOpacity
+            onPress={handleClearChat}
+            style={{
+              position: 'absolute',
+              right: 16,
+              top: 16,
+              padding: 8,
+            }}
+          >
+            <Icon name="broom" size={24} color={'#D32F2F'} />
+          </TouchableOpacity>
+        )}
       </View>
     );
   };
@@ -383,10 +488,12 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
         data={reversedMessages}
         inverted
         keyExtractor={(item) => item.id}
+        onScrollBeginDrag={() => setSelectedMessageId(null)}
         renderItem={({ item, index }) => {
+          // console.log('item', item);
           const isMe = item.senderId === userId;
-          const showImage = item.type === 'image' && item.fileUrl;
-          const showDoc = item.type === 'file' && item.fileUrl;
+          const showImage = !item.isDeleted && item.type === 'image' && item.fileUrl;
+          const showDoc = !item.isDeleted && item.type === 'file' && item.fileUrl;
           let timeString = '';
           if (item.timestamp?.seconds) {
             const date = new Date(item.timestamp.seconds * 1000);
@@ -412,177 +519,197 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
           const showMetadata = isLastInSequence || (item.id && expandedMessages.has(item.id));
 
           return (
-            <View>
-              <View
-                style={{
-                  width: wp(100),
-                  alignItems: isMe ? 'flex-end' : 'flex-start',
-                  paddingHorizontal: wp(5),
-                  flexDirection: 'row',
-                  justifyContent: isMe ? 'flex-end' : 'flex-start',
-                  marginBottom: isLastInSequence ? 6 : 6, // Tight spacing for groups, normal for separate
-                }}>
-                {isMe ? (
-                  <React.Fragment>
-                    {/* Timestamp and Ticks were here, now moving inside the bubble */}
-                    {isFirstInSequence ? (
-                      <CustomImage
-                        source={
-                          userDetails.profile_picture_url && userDetails.profile_picture_url !== ''
-                            ? { uri: userDetails?.profile_picture_url }
-                            : images.defultPlaceholder
-                        }
-                        resizeMode="cover"
-                        height={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
-                        width={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
-                        style={{
-                          borderRadius: wp(11) / 2,
-                          backgroundColor: Colors.secondary_031,
-                        }}
-                      />
-                    ) : (
-                      <View style={{ width: getResponsiveValue(wp(11), wp(11), wp(7), wp(5)) }} />
-                    )}
-                  </React.Fragment>
-                ) : (
-                  <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    {isFirstInSequence ? (
-                      <CustomImage
-                        source={
-                          isGroup
-                            ? (() => {
-                              // For group chats, try to get profile from the users object using user ID
-                              const profilePic = getProfilePicture(item?.senderId, groupDetails?.userDetails);
-                              return profilePic && (profilePic.startsWith('http') || profilePic.startsWith('https'))
-                                ? { uri: profilePic }
-                                : images.user;
-                            })()
-                            : (otherUser?.profilePhoto && (otherUser.profilePhoto.startsWith('http') || otherUser.profilePhoto.startsWith('https'))
-                              ? { uri: otherUser.profilePhoto }
-                              : images.user)
-                        }
-                        resizeMode="cover"
-                        height={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
-                        width={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
-                        style={{
-                          padding: getResponsiveValue(hp(0), wp(1), hp(2), wp(1)),
-                          borderRadius: wp(11) / 2,
-                          backgroundColor: Colors.secondary_061
-                        }}
-                      />
-                    ) : (
-                      <View style={{ width: getResponsiveValue(wp(11), wp(11), wp(7), wp(5)) }} />
-                    )}
-                    {/* Show sender name for group chats */}
-                    {isGroup && isFirstInSequence && (
-                      <View style={{ marginLeft: wp(2), flex: 1 }}>
-                        <CustomText
-                          text={getSenderName(item?.senderId, groupDetails?.userDetails) || 'Unknown User'}
-                          fontFamily={FontsVariant.FigtreeSemiBold}
-                          fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.extraSmall_4x)}
-                          color={Colors.secondary_006}
-                          numberOfLines={1}
-                        />
-                      </View>
-                    )}
-                  </View>
-                )}
-              </View>
-              {/* Removed BlankSpace, controlled by marginBottom above */}
-              <TouchableOpacity
-                activeOpacity={0.8}
-                onPress={() => {
-                  if (item.id) toggleMessageExpand(item.id);
-                }}
-                style={{
-                  width: wp(100),
-                  alignSelf: 'center',
-                  paddingHorizontal: wp(5),
-                }}>
+            <TouchableWithoutFeedback
+              disabled={item.isDeleted}
+              onPress={() => setSelectedMessageId(null)}>
+              <View>
                 <View
                   style={{
-                    maxWidth: wp(80),
-                    elevation: 3,
-                    paddingHorizontal: getResponsiveValue(wp(2), wp(2), wp(2), wp(2)),
-                    paddingVertical: getResponsiveValue(wp(2), hp(1), wp(2), hp(1)), // Slightly reduced vert padding
-                    borderBottomLeftRadius: getResponsiveValue(wp(3), wp(3), wp(3), wp(2.5)),
-                    borderTopRightRadius: getResponsiveValue(wp(3), wp(3), wp(3), wp(2.5)),
-                    borderTopLeftRadius: getResponsiveValue(wp(3), wp(3), wp(3), wp(2.5)),
-                    backgroundColor: isMe ? Colors.default_001 : Colors.secondary_001,
-                    // marginBottom handled by parent view
-                    alignSelf: isMe ? 'flex-end' : 'flex-start',
-                  }}>
-                  {/* Message Text */}
-                  <CustomText
-                    text={item.text}
-                    fontFamily={FontsVariant.FigtreeRegular}
-                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_1x, textSize.extraSmall_4x)}
-                    color={isMe ? Colors.secondary_001 : Colors.secondary_006}
-                  />
-                  {/* Image */}
-                  {showImage && (
-                    <TouchableOpacity
-                      onPress={() => {
-                        setModalVisible(true);
-                        setImageUrl(item.fileUrl)
-
-                      }}
-                    >
-
-                      <CustomImage
-                        source={{ uri: item.fileUrl }}
-                        width={120}
-                        height={120}
-                        style={{ borderRadius: 8, marginTop: 8 }}
-                        resizeMode='cover'
-                      />
-                    </TouchableOpacity>
-                  )}
-                  {/* Document */}
-                  {showDoc && (
-                    <TouchableOpacity
-                      onPress={() => Linking.openURL(item.fileUrl)}
-                      style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8 }}>
-                      <Text style={{ fontSize: 24 }}>📄</Text>
-                      <Text style={{ color: isMe ? '#FFFFFF' : Colors.default_001, marginLeft: 8 }}>
-                        {item.fileUrl.split('/').pop()}
-                      </Text>
-                    </TouchableOpacity>
-                  )}
-
-                </View>
-
-                {/* Metadata Footer (Time & Ticks) */}
-                {showMetadata && (
-                  <View style={{
+                    width: wp(100),
+                    alignItems: isMe ? 'flex-end' : 'flex-start',
+                    paddingHorizontal: wp(5),
                     flexDirection: 'row',
-                    alignItems: 'center',
                     justifyContent: isMe ? 'flex-end' : 'flex-start',
-                    marginTop: 4,
-                    opacity: 0.8,
+                    marginBottom: isLastInSequence ? 6 : 6, // Tight spacing for groups, normal for separate
                   }}>
-                    <CustomText
-                      text={timeString}
-                      fontFamily={FontsVariant.FigtreeRegular}
-                      fontSize={getResponsiveValue(textSize.small_1x, textSize.small_1x, textSize.small_1x, textSize.extraSmall_2x)} // Smaller text
-                      color={isMe ? Colors.secondary_014 : Colors.secondary_009}
-                      style={{ marginRight: 4 }}
-                    />
+                  {isMe ? (
+                    <React.Fragment>
+                      {/* Message Bubble Wrapper - adding delete icon here */}
+
+
+                      {isFirstInSequence ? (
+                        <CustomImage
+                          source={
+                            userDetails.profile_picture_url && userDetails.profile_picture_url !== ''
+                              ? { uri: userDetails?.profile_picture_url }
+                              : images.defultPlaceholder
+                          }
+                          resizeMode="cover"
+                          height={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
+                          width={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
+                          style={{
+                            borderRadius: wp(11) / 2,
+                            backgroundColor: Colors.secondary_031,
+                          }}
+                        />
+                      ) : (
+                        <View style={{ width: getResponsiveValue(wp(11), wp(11), wp(7), wp(5)) }} />
+                      )}
+                    </React.Fragment>
+                  ) : (
+                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                      {isFirstInSequence ? (
+                        <CustomImage
+                          source={
+                            isGroup
+                              ? (() => {
+                                // For group chats, try to get profile from the users object using user ID
+                                const profilePic = getProfilePicture(item?.senderId, groupDetails?.userDetails);
+                                return profilePic && (profilePic.startsWith('http') || profilePic.startsWith('https'))
+                                  ? { uri: profilePic }
+                                  : images.user;
+                              })()
+                              : (otherUser?.profilePhoto && (otherUser.profilePhoto.startsWith('http') || otherUser.profilePhoto.startsWith('https'))
+                                ? { uri: otherUser.profilePhoto }
+                                : images.user)
+                          }
+                          resizeMode="cover"
+                          height={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
+                          width={getResponsiveValue(wp(11), wp(11), wp(7), wp(5))}
+                          style={{
+                            padding: getResponsiveValue(hp(0), wp(1), hp(2), wp(1)),
+                            borderRadius: wp(11) / 2,
+                            backgroundColor: Colors.secondary_061
+                          }}
+                        />
+                      ) : (
+                        <View style={{ width: getResponsiveValue(wp(11), wp(11), wp(7), wp(5)) }} />
+                      )}
+                      {/* Show sender name for group chats */}
+                      {isGroup && isFirstInSequence && (
+                        <View style={{ marginLeft: wp(2), flex: 1 }}>
+                          <CustomText
+                            text={getSenderName(item?.senderId, groupDetails?.userDetails) || 'Unknown User'}
+                            fontFamily={FontsVariant.FigtreeSemiBold}
+                            fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.extraSmall_4x)}
+                            color={Colors.secondary_006}
+                            numberOfLines={1}
+                          />
+                        </View>
+                      )}
+                    </View>
+                  )}
+                </View>
+                {/* Removed BlankSpace, controlled by marginBottom above */}
+                <TouchableOpacity
+                  activeOpacity={0.8}
+                  onPress={() => {
+                    if (isMe && !item.isDeleted && item.id) {
+                      setSelectedMessageId(prev => prev === item.id ? null : item.id);
+                    }
+                  }}
+                  style={{
+                    width: wp(100),
+                    alignSelf: 'center',
+                    paddingHorizontal: wp(5),
+                  }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: isMe ? 'flex-end' : 'flex-start' }}>
+                    <View
+                      style={{
+                        maxWidth: wp(80),
+                        elevation: 3,
+                        paddingHorizontal: getResponsiveValue(wp(2), wp(2), wp(2), wp(2)),
+                        paddingVertical: getResponsiveValue(wp(2), hp(1), wp(2), hp(1)), // Slightly reduced vert padding
+                        borderBottomLeftRadius: getResponsiveValue(wp(3), wp(3), wp(3), wp(2.5)),
+                        borderTopRightRadius: getResponsiveValue(wp(3), wp(3), wp(3), wp(2.5)),
+                        borderTopLeftRadius: getResponsiveValue(wp(3), wp(3), wp(3), wp(2.5)),
+                        backgroundColor: isMe ? Colors.default_001 : Colors.secondary_001,
+                        // marginBottom handled by parent view
+                        alignSelf: isMe ? 'flex-end' : 'flex-start',
+                      }}>
+                      {/* Message Text */}
+                      <CustomText
+                        text={item.isDeleted ? 'This message is deleted' : item.text}
+                        fontFamily={FontsVariant.FigtreeRegular}
+                        fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_1x, textSize.extraSmall_4x)}
+                        color={isMe ? Colors.secondary_001 : Colors.secondary_006}
+                        style={item.isDeleted ? { fontStyle: 'italic', opacity: 0.7 } : {}}
+                      />
+                      {/* Image */}
+                      {showImage && (
+                        <TouchableOpacity
+                          onPress={() => {
+                            setModalVisible(true);
+                            setImageUrl(item.fileUrl)
+
+                          }}
+                        >
+
+                          <CustomImage
+                            source={{ uri: item.fileUrl }}
+                            width={120}
+                            height={120}
+                            style={{ borderRadius: 8, marginTop: 8 }}
+                            resizeMode='cover'
+                          />
+                        </TouchableOpacity>
+                      )}
+                      {/* Document */}
+                      {showDoc && (
+                        <TouchableOpacity
+                          onPress={() => Linking.openURL(item.fileUrl)}
+                          style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8 }}>
+                          <Text style={{ fontSize: 24 }}>📄</Text>
+                          <Text style={{ color: isMe ? '#FFFFFF' : Colors.default_001, marginLeft: 8 }}>
+                            {item.fileUrl.split('/').pop()}
+                          </Text>
+                        </TouchableOpacity>
+                      )}
+
+                    </View>
                     {isMe && (
-                      <Image
-                        source={images.doubleCheck}
-                        style={{
-                          width: getResponsiveValue(wp(3.5), wp(3.5), wp(3.5), wp(2.5)),
-                          height: getResponsiveValue(wp(3.5), wp(3.5), wp(3.5), wp(2.5)),
-                          resizeMode: 'contain',
+                      <AnimatedDeleteButton
+                        visible={selectedMessageId === item.id}
+                        onDelete={() => {
+                          deleteMessage(activeChatId, item.id || '');
+                          setSelectedMessageId(null);
                         }}
-                        tintColor={item.isSeen ? Colors.secondary_009 : Colors.secondary_002} // On blue bg, white or light gray checks
                       />
                     )}
                   </View>
-                )}
-              </TouchableOpacity>
-            </View>
+
+                  {/* Metadata Footer (Time & Ticks) */}
+                  {showMetadata && (
+                    <View style={{
+                      flexDirection: 'row',
+                      alignItems: 'center',
+                      justifyContent: isMe ? 'flex-end' : 'flex-start',
+                      marginTop: 4,
+                      opacity: 0.8,
+                    }}>
+                      <CustomText
+                        text={timeString}
+                        fontFamily={FontsVariant.FigtreeRegular}
+                        fontSize={getResponsiveValue(textSize.small_1x, textSize.small_1x, textSize.small_1x, textSize.extraSmall_2x)} // Smaller text
+                        color={isMe ? Colors.secondary_014 : Colors.secondary_009}
+                        style={{ marginRight: 4 }}
+                      />
+                      {isMe && !item.isDeleted && (
+                        <Image
+                          source={images.doubleCheck}
+                          style={{
+                            width: getResponsiveValue(wp(3.5), wp(3.5), wp(3.5), wp(2.5)),
+                            height: getResponsiveValue(wp(3.5), wp(3.5), wp(3.5), wp(2.5)),
+                            resizeMode: 'contain',
+                          }}
+                          tintColor={item.isSeen ? Colors.secondary_009 : Colors.secondary_002} // On blue bg, white or light gray checks
+                        />
+                      )}
+                    </View>
+                  )}
+                </TouchableOpacity>
+              </View>
+            </TouchableWithoutFeedback>
           );
         }}
       />
@@ -747,6 +874,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
               multiline={true}
               value={input}
               onChangeText={setInput}
+              onFocus={() => setSelectedMessageId(null)}
               scrollEnabled={true} // Allow scrolling when text exceeds maxHeight
             />
           </View>

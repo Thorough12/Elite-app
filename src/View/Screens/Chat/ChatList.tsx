@@ -230,7 +230,15 @@ const ChatList = () => {
                   fontSize={getResponsiveValue(textSize.small_5x, textSize.small_2xl, textSize.small_4x, textSize.small_2x)}
                   fontFamily={FontsVariant.FigtreeSemiBold}
                 />
-                {item.lastMessageData?.text === '' &&
+                {item.lastMessageData?.isDeleted ? (
+                  <CustomText
+                    text={'This message is deleted'}
+                    fontSize={getResponsiveValue(textSize.small_2x, textSize.extraSmall_4x, textSize.small_1x, textSize.extraSmall_4x)}
+                    color={'#888'}
+                    numberOfLines={1}
+                    style={{ fontStyle: 'italic' }}
+                  />
+                ) : item.lastMessageData?.text === '' &&
                   item.lastMessageData?.fileUrl !== '' ? (
                   item.lastMessageData?.type === 'image' ? (
                     <CustomText
