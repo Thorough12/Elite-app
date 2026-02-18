@@ -229,6 +229,7 @@ const ChatList = () => {
                   text={name || 'User'}
                   fontSize={getResponsiveValue(textSize.small_5x, textSize.small_2xl, textSize.small_4x, textSize.small_2x)}
                   fontFamily={FontsVariant.FigtreeSemiBold}
+                  color={Colors.default_001}
                 />
                 {item.lastMessageData?.isDeleted ? (
                   <CustomText

@@ -68,7 +68,7 @@ import { apiServices } from '../../../Adapter/Axios/axiosService';
 import { colorLog } from '../../../Utils/colorLog';
 import { errorTypes } from '../../../Types/types';
 import { ErrorMethods } from '../../../Utils/ErrorHandler';
-import { getOrCreateChatId, sendMessage as sendMessageHelper, markUnseenMessagesAsSeen, updateUserFcmToken, sendGroupMessage, deleteMessage, clearAllMessages } from '../../../Utils/firebaseChatHelpers';
+import { getOrCreateChatId, sendMessage as sendMessageHelper, markUnseenMessagesAsSeen, updateUserFcmToken, sendGroupMessage, deleteMessage, clearChatForUser } from '../../../Utils/firebaseChatHelpers';
 import Icon from '@react-native-vector-icons/material-design-icons';
 import messaging from '@react-native-firebase/messaging';
 import { ImageViewModal } from '../../Components/ImageViewModal';
@@ -156,6 +156,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
   const [imageUrl, setImageUrl] = React.useState('');
   const [expandedMessages, setExpandedMessages] = useState<Set<string>>(new Set());
   const [selectedMessageId, setSelectedMessageId] = useState<string | null>(null);
+  const [clearedAt, setClearedAt] = useState<any>(null);
 
   const toggleMessageExpand = (id: string) => {
     setExpandedMessages(prev => {
@@ -198,6 +199,21 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
     setupChat();
   }, [navChatId, userId, otherUserId]);
 
+  // Listen to clearedAt from the user's chat ref
+  useEffect(() => {
+    if (!activeChatId || !userId) return;
+    const unsubscribe = firestore()
+      .collection('users')
+      .doc(userId)
+      .collection('chats')
+      .doc(activeChatId)
+      .onSnapshot(snapshot => {
+        const data = snapshot.data();
+        setClearedAt(data?.clearedAt || null);
+      });
+    return () => unsubscribe();
+  }, [activeChatId, userId]);
+
   // Listen to messages
   useEffect(() => {
     if (!activeChatId) return;
@@ -225,10 +241,21 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
             isDeleted: data.isDeleted ?? false,
           };
         });
-        setMessages(msgs);
+        // Filter out messages that were sent before the user cleared the chat
+        if (clearedAt) {
+          const clearedAtMs = clearedAt.seconds ? clearedAt.seconds * 1000 + (clearedAt.nanoseconds || 0) / 1e6 : 0;
+          const filtered = msgs.filter(msg => {
+            if (!msg.timestamp || !msg.timestamp.seconds) return false;
+            const msgMs = msg.timestamp.seconds * 1000 + (msg.timestamp.nanoseconds || 0) / 1e6;
+            return msgMs > clearedAtMs;
+          });
+          setMessages(filtered);
+        } else {
+          setMessages(msgs);
+        }
       });
     return () => unsubscribe();
-  }, [activeChatId]);
+  }, [activeChatId, clearedAt]);
 
   // Mark messages as seen
   useEffect(() => {
@@ -406,17 +433,14 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
   const handleClearChat = () => {
     Alert.alert(
       'Clear Chat',
-      'Are you sure you want to clear all messages? This action cannot be undone and will remove messages for all participants.',
+      'Are you sure you want to clear all messages? This will clear messages only for you.',
       [
         { text: 'Cancel', style: 'cancel' },
         {
           text: 'Clear',
           style: 'destructive',
           onPress: async () => {
-            const members = isGroup
-              ? groupDetails?.members || []
-              : [userId, otherUserId];
-            await clearAllMessages(activeChatId, members);
+            await clearChatForUser(activeChatId, userId);
             setSelectedMessageId(null);
           },
         },

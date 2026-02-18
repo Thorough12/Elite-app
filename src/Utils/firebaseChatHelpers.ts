@@ -417,50 +417,24 @@ export const deleteMessage = async (chatId: string, messageId: string) => {
   }
 };
 
-// Clear all messages in a chat (hard delete from both ends)
-export const clearAllMessages = async (chatId: string, members: string[]) => {
-  if (!chatId) return;
+// Clear chat for a specific user only (sets clearedAt timestamp, does not delete messages)
+export const clearChatForUser = async (chatId: string, userId: string) => {
+  if (!chatId || !userId) return;
   try {
-    const chatRef = firestore().collection('chats').doc(chatId);
-    const messagesRef = chatRef.collection('messages');
-
-    // Delete all messages in batches
-    const snapshot = await messagesRef.get();
-    const batchSize = 500;
-    const docs = snapshot.docs;
-
-    for (let i = 0; i < docs.length; i += batchSize) {
-      const batch = firestore().batch();
-      const chunk = docs.slice(i, i + batchSize);
-      chunk.forEach(doc => batch.delete(doc.ref));
-      await batch.commit();
-    }
-
-    // Clear lastMessage and update lastMessageTime on the chat document
     const timestamp = firestore.FieldValue.serverTimestamp();
-    await chatRef.update({
-      lastMessage: firestore.FieldValue.delete(),
-      lastMessageTime: timestamp,
-    });
-
-    // Update all participant chat refs to trigger chat list refresh
-    if (members && members.length > 0) {
-      await Promise.all(
-        members.map((memberId: string) =>
-          firestore()
-            .collection('users')
-            .doc(memberId)
-            .collection('chats')
-            .doc(chatId)
-            .update({
-              lastMessage: firestore.FieldValue.delete(),
-              lastMessageTime: timestamp,
-            })
-        )
-      );
-    }
+    // Set clearedAt on just this user's chat ref
+    await firestore()
+      .collection('users')
+      .doc(userId)
+      .collection('chats')
+      .doc(chatId)
+      .update({
+        clearedAt: timestamp,
+        lastMessage: firestore.FieldValue.delete(),
+        lastMessageTime: timestamp,
+      });
   } catch (error) {
-    console.error('Error clearing chat:', error);
+    console.error('Error clearing chat for user:', error);
     ErrorMethods.errorHandler(error);
   }
 };
