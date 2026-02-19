@@ -174,6 +174,7 @@ export const gr = {
     Pleasesetavalid: 'Bitte setzen Sie eine gültige Start- und Endzeit für',
     Invalidtimeformatfor: 'Ungültiges Zeitformat für',
     Starttimemustbe: 'Startzeit muss vor der Endzeit liegen für',
+    Starttimemustbeaftercurrent: 'Startzeit muss nach der aktuellen Uhrzeit liegen für',
     Yourrequesthasbeensent: 'Ihre Anfrage wurde erfolgreich gesendet',
     Clickbellowfornemergencybooking: 'Unten klicken für\nNotfallbuchung',
     EmergencyBook: 'Notfall buchen',

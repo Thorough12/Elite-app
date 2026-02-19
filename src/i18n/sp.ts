@@ -173,6 +173,7 @@ export const sp = {
     Pleasesetavalid: 'Por favor define una hora de inicio y fin válida para',
     Invalidtimeformatfor: 'Formato de hora inválido para',
     Starttimemustbe: 'La hora de inicio debe ser anterior a la de fin para',
+    Starttimemustbeaftercurrent: 'La hora de inicio debe ser posterior a la hora actual para',
     Yourrequesthasbeensent: 'Tu solicitud ha sido enviada con éxito',
     Clickbellowfornemergencybooking:
       'Haz clic abajo para\nreserva de emergencia',

@@ -175,6 +175,7 @@ export const en = {
     Pleasesetavalid: 'Please set a valid start and end time for',
     Invalidtimeformatfor: 'Invalid time format for',
     Starttimemustbe: 'Start time must be before end time for',
+    Starttimemustbeaftercurrent: 'Start time must be after current time for',
     Yourrequesthasbeensent: 'Your request has been sent successfully',
     Clickbellowfornemergencybooking: 'Click below for\nemergency booking',
     Clickbellowfornemergencybookingland: 'Click below for emergency booking',

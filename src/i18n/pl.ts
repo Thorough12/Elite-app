@@ -152,6 +152,7 @@ export const pl = {
       'Proszę ustawić prawidłowy czas rozpoczęcia i zakończenia dla',
     Invalidtimeformatfor: 'Nieprawidłowy format czasu dla',
     Starttimemustbe: 'Czas rozpoczęcia musi być przed czasem zakończenia dla',
+    Starttimemustbeaftercurrent: 'Czas rozpoczęcia musi być po aktualnym czasie dla',
     Yourrequesthasbeensent: 'Twoje żądanie zostało wysłane pomyślnie',
     Clickbellowfornemergencybooking:
       'Kliknij poniżej, aby\ndokonać rezerwacji awaryjnej',

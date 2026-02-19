@@ -176,6 +176,7 @@ export const fr = {
       'Veuillez définir une heure de début et de fin valide pour',
     Invalidtimeformatfor: 'Format d’heure invalide pour',
     Starttimemustbe: 'L’heure de début doit être avant l’heure de fin pour',
+    Starttimemustbeaftercurrent: 'L’heure de début doit être après l’heure actuelle pour',
     Yourrequesthasbeensent: 'Votre demande a été envoyée avec succès',
     Clickbellowfornemergencybooking:
       'Cliquez ci‑dessous pour\nréservation d’urgence',

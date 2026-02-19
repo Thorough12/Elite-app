@@ -149,6 +149,7 @@ export const md = {
     Pleasesetavalid: '请为以下设置有效的开始和结束时间',
     Invalidtimeformatfor: '以下的时间格式无效',
     Starttimemustbe: '开始时间必须早于结束时间用于',
+    Starttimemustbeaftercurrent: '开始时间必须晚于当前时间用于',
     Yourrequesthasbeensent: '您的请求已成功发送',
     Clickbellowfornemergencybooking: '点击下方进行\n紧急预约',
     EmergencyBook: '紧急预约',

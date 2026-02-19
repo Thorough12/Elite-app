@@ -542,11 +542,72 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
 
           const showMetadata = isLastInSequence || (item.id && expandedMessages.has(item.id));
 
+          // Date divider logic
+          const getMessageDate = (msg: FirestoreMessage) => {
+            if (!msg?.timestamp?.seconds) return null;
+            return new Date(msg.timestamp.seconds * 1000);
+          };
+
+          const formatDateLabel = (date: Date) => {
+            const today = new Date();
+            const yesterday = new Date();
+            yesterday.setDate(today.getDate() - 1);
+
+            const isSameDay = (d1: Date, d2: Date) =>
+              d1.getFullYear() === d2.getFullYear() &&
+              d1.getMonth() === d2.getMonth() &&
+              d1.getDate() === d2.getDate();
+
+            if (isSameDay(date, today)) return 'Today';
+            if (isSameDay(date, yesterday)) return 'Yesterday';
+            return date.toLocaleDateString('en-US', {
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            });
+          };
+
+          const currentDate = getMessageDate(item);
+          const olderMessage = reversedMessages[index + 1];
+          const olderDate = olderMessage ? getMessageDate(olderMessage) : null;
+
+          // Show divider if this is the oldest message OR if the older message is from a different day
+          const showDateDivider = currentDate && (
+            !olderMessage ||
+            !olderDate ||
+            currentDate.toDateString() !== olderDate.toDateString()
+          );
+
           return (
             <TouchableWithoutFeedback
               disabled={item.isDeleted}
               onPress={() => setSelectedMessageId(null)}>
               <View>
+                {showDateDivider && currentDate && (
+                  <View
+                    style={{
+                      alignItems: 'center',
+                      marginVertical: 12,
+                      paddingHorizontal: wp(10),
+                    }}>
+                    <View
+                      style={{
+                        backgroundColor: '#E8E8E8',
+                        borderRadius: 8,
+                        paddingHorizontal: 14,
+                        paddingVertical: 5,
+                      }}>
+                      <Text
+                        style={{
+                          fontSize: 12,
+                          color: '#6B6B6B',
+                          fontFamily: FontsVariant.FigtreeSemiBold,
+                        }}>
+                        {formatDateLabel(currentDate)}
+                      </Text>
+                    </View>
+                  </View>
+                )}
                 <View
                   style={{
                     width: wp(100),

@@ -174,6 +174,7 @@ export const rs = {
       'Пожалуйста, установите корректное время начала и окончания для',
     Invalidtimeformatfor: 'Неверный формат времени для',
     Starttimemustbe: 'Время начала должно быть до времени окончания для',
+    Starttimemustbeaftercurrent: 'Время начала должно быть после текущего времени для',
     Yourrequesthasbeensent: 'Ваш запрос успешно отправлен',
     Clickbellowfornemergencybooking:
       'Нажмите ниже для\nэкстренного бронирования',

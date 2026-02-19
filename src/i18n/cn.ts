@@ -170,6 +170,7 @@ export const cn = {
     Pleasesetavalid: '請設定有效嘅開始同結束時間',
     Invalidtimeformatfor: '無效時間格式：',
     Starttimemustbe: '開始時間必須早於結束時間（適用於：',
+    Starttimemustbeaftercurrent: '開始時間必須晚於當前時間（適用於：',
     Yourrequesthasbeensent: '你嘅請求已發送成功',
     Clickbellowfornemergencybooking: '撳下面進行\n緊急預約',
     EmergencyBook: '緊急預約',

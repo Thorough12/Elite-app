@@ -105,7 +105,7 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
       // backgroundColor: Colors.secondary_001,
       borderRadius: wp(8),
       borderColor: isEnableError ? Colors.secondary_055 : Colors.secondary_005,
-      borderWidth: wp(0.2),
+      borderWidth: 0.8,
       paddingHorizontal: wp(5),
       paddingVertical: isPortrait ? hp(0) : hp(2),
       width: wp(90),

@@ -179,6 +179,8 @@ export const tg = {
     Invalidtimeformatfor: 'Hindi wastong format ng oras para sa',
     Starttimemustbe:
       'Dapat mas maaga ang oras ng simula kaysa sa pagtatapos para sa',
+    Starttimemustbeaftercurrent:
+      'Ang oras ng simula ay dapat pagkatapos ng kasalukuyang oras para sa',
     Yourrequesthasbeensent: 'Naipadala na ang iyong kahilingan nang matagumpay',
     Clickbellowfornemergencybooking:
       'I-click sa ibaba para sa\nagarang booking',

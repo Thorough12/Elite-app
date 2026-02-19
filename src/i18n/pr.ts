@@ -174,6 +174,7 @@ export const pr = {
     Pleasesetavalid: 'Por favor defina um horário válido de início e fim para',
     Invalidtimeformatfor: 'Formato de hora inválido para',
     Starttimemustbe: 'O horário de início deve ser antes do fim para',
+    Starttimemustbeaftercurrent: 'O horário de início deve ser após a hora atual para',
     Yourrequesthasbeensent: 'Sua solicitação foi enviada com sucesso',
     Clickbellowfornemergencybooking:
       'Clique abaixo para\nreserva de emergência',

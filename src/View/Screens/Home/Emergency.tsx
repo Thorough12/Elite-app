@@ -56,6 +56,8 @@ import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
 import { useBehavior } from '../../../Hooks/useBehavior';
 import { CustomDropdown } from '../../Components/CustomDropdown';
 import { ServiceType } from '../../Components/Const';
+import { useFormik } from 'formik';
+import * as Yup from 'yup';
 
 const DAYS_OF_WEEK = [
   'Monday',
@@ -83,14 +85,6 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
   const [endDate, setEndDate] = React.useState<string>(
     moment().add(1, 'day').format('YYYY-MM-DD'),
   );
-  const [selectedDays, setSelectedDays] = React.useState(
-    DAYS_OF_WEEK.map(day => ({
-      day,
-      selected: false,
-      startTime: '00:00',
-      endTime: '00:00',
-    })),
-  );
   const [enabledDays, setEnabledDays] = React.useState<string[]>([]);
   const [activeDay, setActiveDay] = React.useState<string | null>(null);
   const [datePickerState, setDatePickerState] = React.useState<
@@ -100,10 +94,112 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
     day: string;
     type: 'start' | 'end';
   } | null>(null);
-  const [note, setNote] = useState<string>('');
-  const [noteError, setNoteError] = useState<string>('');
-  const [servicesType, setServicesType] = useState<string>('');
-  const [servicesError, setServicesError] = useState<string>('');
+
+  const initialSelectedDays = DAYS_OF_WEEK.map(day => ({
+    day,
+    selected: false,
+    startTime: '00:00',
+    endTime: '00:00',
+  }));
+
+  const emergencySchema = Yup.object().shape({
+    note: Yup.string().required(translate(lngKey.Pleaseaddthenote)),
+    servicesType: Yup.string().required(translate(lngKey.Selectyourservice)),
+    selectedDays: Yup.array()
+      .test(
+        'at-least-one-selected',
+        translate(lngKey.Pleaseselectat),
+        (value) => !!value && value.some((d: any) => d.selected),
+      )
+      .test(
+        'valid-times',
+        '',
+        function (value) {
+          if (!value) return true;
+          const selectedDaysList = value.filter((d: any) => d.selected);
+          if (selectedDaysList.length === 0) return true;
+
+          const today = moment();
+          const todayDayName = today.format('dddd');
+          const isTodayInRange = today.isBetween(moment(startDate), moment(endDate), 'day', '[]');
+
+          for (const day of selectedDaysList as any[]) {
+            // Check times not empty and not 00:00
+            if (day.startTime === '00:00' || day.endTime === '00:00' || !day.startTime || !day.endTime) {
+              return this.createError({
+                path: 'timeError',
+                message: `${translate(lngKey.Pleasesetavalid)} ${day.day}.`,
+              });
+            }
+
+            const start = moment(day.startTime, ['HH:mm', 'hh:mm A']);
+            const end = moment(day.endTime, ['HH:mm', 'hh:mm A']);
+
+            if (isTodayInRange && day.day === todayDayName) {
+              // Current date: check start time > current time
+              if (start.isValid() && start.isBefore(today)) {
+                return this.createError({
+                  path: 'timeError',
+                  message: `${translate(lngKey.Starttimemustbeaftercurrent)} ${day.day}.`,
+                });
+              }
+              // Current date: check start time < end time
+              if (start.isValid() && end.isValid() && !start.isBefore(end)) {
+                return this.createError({
+                  path: 'timeError',
+                  message: `${translate(lngKey.Starttimemustbe)} ${day.day}.`,
+                });
+              }
+            } else {
+              // Not current date: only check start time < end time
+              if (start.isValid() && end.isValid() && !start.isBefore(end)) {
+                return this.createError({
+                  path: 'timeError',
+                  message: `${translate(lngKey.Starttimemustbe)} ${day.day}.`,
+                });
+              }
+            }
+          }
+
+          return true;
+        },
+      ),
+  });
+
+  const formik = useFormik({
+    initialValues: {
+      note: '',
+      servicesType: '',
+      selectedDays: initialSelectedDays,
+    },
+    validationSchema: emergencySchema,
+    validateOnChange: false,
+    validateOnBlur: true,
+    onSubmit: async (values) => {
+      const location = await handleGetLocation();
+
+      console.log('location', location);
+
+      if (location) {
+        console.log('Sending request with location:', location);
+        const schedule_days = validateAndFormatDays(values.selectedDays);
+
+        const body = {
+          start_date: startDate,
+          end_date: endDate,
+          schedule_days: schedule_days,
+          special_note: values.note,
+          service_type: values.servicesType,
+          ...location,
+        };
+
+        console.log('body', body);
+        mutate(body);
+      }
+    },
+  });
+
+  const selectedDays = formik.values.selectedDays;
 
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
 
@@ -126,7 +222,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
 
     if (!start.isValid() || !end.isValid() || end.isBefore(start)) {
       setEnabledDays([]);
-      setSelectedDays(prev => prev.map(d => ({ ...d, selected: false })));
+      formik.setFieldValue('selectedDays', selectedDays.map(d => ({ ...d, selected: false })));
       setActiveDay(null);
       return;
     }
@@ -149,7 +245,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
       }
       return d;
     });
-    setSelectedDays(newSelectedDays);
+    formik.setFieldValue('selectedDays', newSelectedDays);
 
     if (activeDay && !daysInRange.includes(activeDay)) {
       setActiveDay(null);
@@ -171,13 +267,13 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
     if (timePickerState) {
       const { day, type } = timePickerState;
       const timeStr = moment(date).format('hh:mm A');
-      setSelectedDays(prev =>
-        prev.map(d =>
-          d.day === day
-            ? { ...d, [type === 'start' ? 'startTime' : 'endTime']: timeStr }
-            : d,
-        ),
+      const updatedDays = selectedDays.map(d =>
+        d.day === day
+          ? { ...d, [type === 'start' ? 'startTime' : 'endTime']: timeStr }
+          : d,
       );
+      formik.setFieldValue('selectedDays', updatedDays);
+      formik.setFieldError('timeError', undefined);
     }
     setTimePickerState(null);
   };
@@ -210,6 +306,20 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
         );
         return false;
       }
+
+      // If today, validate start time is after current time
+      const today = moment();
+      const todayDayName = today.format('dddd');
+      const isTodayInRange = today.isBetween(moment(startDate), moment(endDate), 'day', '[]');
+      if (isTodayInRange && day.day === todayDayName) {
+        if (start.isValid() && start.isBefore(today)) {
+          ToastMessage.TOAST_LONG_BOTTOM(
+            `${translate(lngKey.Starttimemustbeaftercurrent)} ${day.day}.`,
+          );
+          return false;
+        }
+      }
+
       if (!start.isBefore(end)) {
         ToastMessage.TOAST_LONG_BOTTOM(
           `${translate(lngKey.Starttimemustbe)} ${day.day}.`,
@@ -252,18 +362,11 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
         data?.message || translate(lngKey.Yourrequesthasbeensent),
       );
 
-      setSelectedDays(prev =>
-        prev.map(d => ({
-          ...d,
-          selected: false,
-          startTime: '00:00',
-          endTime: '00:00',
-        })),
-      );
       setEnabledDays([]);
       setActiveDay(null);
       setStartDate(moment().format('YYYY-MM-DD'));
       setEndDate(moment().add(1, 'day').format('YYYY-MM-DD'));
+      formik.resetForm();
 
       setModalVisible(false);
     },
@@ -438,7 +541,9 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
 
   // Modal UI
   const renderModal = () => {
-    const activeDayData = selectedDays.find(d => d.day === activeDay);
+    const activeDayData = formik.values.selectedDays.find(d => d.day === activeDay);
+    const daysError = typeof formik.errors.selectedDays === 'string' ? formik.errors.selectedDays : '';
+    const timeError = (formik.errors as any).timeError || '';
 
     return (
       // <NativeModal
@@ -451,7 +556,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
       // >
 
       <RBSheetWrapper
-        height={getResponsiveValue(hp(60), wp(60), hp(60), hp(60))}
+        height={getResponsiveValue(hp(58), wp(58), hp(58), hp(58))}
         visible={modalVisible}
         onClose={() => setModalVisible(false)}>
         <KeyboardAvoidingView
@@ -506,10 +611,11 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               showsHorizontalScrollIndicator={false}
               style={{ paddingBottom: hp(2) }}>
               {DAYS_OF_WEEK.map(day => {
-                const dayData = selectedDays.find(d => d.day === day);
+                const dayData = formik.values.selectedDays.find(d => d.day === day);
                 const isSelected = dayData?.selected;
                 const isActive = activeDay === day;
                 const isEnabled = enabledDays.includes(day);
+                const showDayError = !!daysError && isEnabled && !isSelected;
 
                 return (
                   <TouchableOpacity
@@ -518,30 +624,31 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                     onPress={() => {
                       const isCurrentlyActive = activeDay === day;
                       if (isCurrentlyActive) {
-                        setSelectedDays(prev =>
-                          prev.map(d =>
-                            d.day === day
-                              ? {
-                                ...d,
-                                selected: false,
-                                startTime: '',
-                                endTime: '',
-                              }
-                              : d,
-                          ),
+                        const updatedDays = formik.values.selectedDays.map(d =>
+                          d.day === day
+                            ? {
+                              ...d,
+                              selected: false,
+                              startTime: '',
+                              endTime: '',
+                            }
+                            : d,
                         );
+                        formik.setFieldValue('selectedDays', updatedDays);
                         setActiveDay(null);
                       } else {
                         setActiveDay(day);
-                        setSelectedDays(prev => {
-                          const isAlreadySelected = prev.find(
-                            d => d.day === day,
-                          )?.selected;
-                          if (isAlreadySelected) return prev;
-                          return prev.map(d =>
+                        formik.setFieldError('selectedDays', undefined);
+                        formik.setFieldError('timeError', undefined);
+                        const isAlreadySelected = formik.values.selectedDays.find(
+                          d => d.day === day,
+                        )?.selected;
+                        if (!isAlreadySelected) {
+                          const updatedDays = formik.values.selectedDays.map(d =>
                             d.day === day ? { ...d, selected: true } : d,
                           );
-                        });
+                          formik.setFieldValue('selectedDays', updatedDays);
+                        }
                       }
                     }}
                     style={{
@@ -553,6 +660,8 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                       height: getResponsiveValue(hp(7), hp(11), hp(7), hp(7.5)),
                       width: getResponsiveValue(wp(14), wp(12), wp(14), wp(10)),
                       opacity: isEnabled ? 1 : 0.4,
+                      borderWidth: showDayError ? 0.8 : 0,
+                      borderColor: showDayError ? Colors.secondary_055 : 'transparent',
                     }}>
                     <CustomText
                       fontFamily={FontsVariant.FigtreeSemiBold}
@@ -582,6 +691,14 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                 );
               })}
             </ScrollView>
+            {!!daysError && (
+              <CustomText
+                text={daysError}
+                fontSize={textSize.small_2x}
+                fontFamily={FontsVariant.FigtreeRegular}
+                style={{ color: 'red', marginTop: hp(0.5) }}
+              />
+            )}
 
             {activeDay && activeDayData?.selected && (
               <View
@@ -590,6 +707,7 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                   borderRadius: wp(4),
                   padding: wp(4),
                   marginTop: hp(1),
+
                 }}>
                 <CustomText
                   text={`${translate(lngKey.Settimefor)} ${activeDay}`}
@@ -604,9 +722,10 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                 <View
                   style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
                   <TouchableOpacity
-                    onPress={() =>
-                      setTimePickerState({ day: activeDay, type: 'start' })
-                    }
+                    onPress={() => {
+                      setTimePickerState({ day: activeDay, type: 'start' });
+                      formik.setFieldError('timeError', undefined);
+                    }}
                     style={{
                       backgroundColor: '#fff',
                       padding: wp(3),
@@ -637,9 +756,10 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                     </View>
                   </TouchableOpacity>
                   <TouchableOpacity
-                    onPress={() =>
-                      setTimePickerState({ day: activeDay, type: 'end' })
-                    }
+                    onPress={() => {
+                      setTimePickerState({ day: activeDay, type: 'end' });
+                      formik.setFieldError('timeError', undefined);
+                    }}
                     style={{
                       backgroundColor: '#fff',
                       padding: wp(3),
@@ -672,6 +792,14 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                 </View>
               </View>
             )}
+            {!!timeError && (
+              <CustomText
+                text={timeError}
+                fontSize={textSize.small_2x}
+                fontFamily={FontsVariant.FigtreeRegular}
+                style={{ color: 'red', marginTop: hp(1), textAlign: 'center' }}
+              />
+            )}
             <BlankSpace height={hp(2)} />
             <InputField
               inputTextFont={FontsVariant.FigtreeRegular}
@@ -682,15 +810,11 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               label={`${translate(lngKey.Note)}*`}
               leftIcon={true}
               leftImage={images.inactiveassesment}
-              value={note}
-              error={noteError}
-              isEnableError={!!noteError}
-              onChangeText={txt => {
-                setNote(txt);
-                if (txt) {
-                  setNoteError('');
-                }
-              }}
+              value={formik.values.note}
+              error={formik.errors.note}
+              isEnableError={!!(formik.errors.note && formik.touched.note)}
+              onChangeText={formik.handleChange('note')}
+              onBlur={formik.handleBlur('note')}
               multiline
             />
             {/* Service type bullet text */}
@@ -699,19 +823,17 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
               dropdownPosition={'top'}
               label={translate(lngKey.Services)}
               data={ServiceType}
-              values={servicesType}
+              values={formik.values.servicesType}
               onSelect={(value: string) => {
-                setServicesType(value);
-                if (value) {
-                  setServicesError('');
-                }
+                formik.setFieldValue('servicesType', value);
+                formik.setFieldTouched('servicesType', true, false);
               }}
               placeholder={translate(lngKey.Selectyourservice)}
               leftIcon={images.person}
               multiSelector={false}
               isRequired={true}
-              error={servicesError}
-              isEnableError={!!servicesError}
+              error={formik.errors.servicesType}
+              isEnableError={!!(formik.errors.servicesType && formik.touched.servicesType)}
             />
             <BlankSpace height={hp(3)} />
             <View
@@ -728,39 +850,34 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
                 height={getResponsiveValue(hp(6), hp(12), hp(6), hp(8))}
                 variant={ButtonVariant.defaultBackground}
                 onPress={async () => {
-                  let isValid = true;
-                  if (!note) {
-                    setNoteError(translate(lngKey.Pleaseaddthenote));
-                    isValid = false;
-                  }
-                  if (!servicesType) {
-                    setServicesError(translate(lngKey.Selectyourservice));
-                    isValid = false;
-                  }
+                  formik.setTouched({ note: true, servicesType: true, selectedDays: true } as any, false);
+                  const errors = await formik.validateForm();
 
-                  if (!isValid) {
+                  if (Object.keys(errors).length > 0) {
+                    formik.setErrors(errors);
+                    // Auto-navigate to the first day with time error
+                    if ((errors as any).timeError) {
+                      const selectedDaysList = formik.values.selectedDays.filter(d => d.selected);
+                      const today = moment();
+                      const todayDayName = today.format('dddd');
+                      const isTodayInRange = today.isBetween(moment(startDate), moment(endDate), 'day', '[]');
+
+                      for (const day of selectedDaysList) {
+                        const hasInvalidTime = day.startTime === '00:00' || day.endTime === '00:00' || !day.startTime || !day.endTime;
+                        const isTodayDay = isTodayInRange && day.day === todayDayName;
+                        const start = moment(day.startTime, ['HH:mm', 'hh:mm A']);
+                        const hasExpiredTime = isTodayDay && start.isValid() && start.isBefore(today);
+
+                        if (hasInvalidTime || hasExpiredTime) {
+                          setActiveDay(day.day);
+                          break;
+                        }
+                      }
+                    }
                     return;
                   }
-                  const location = await handleGetLocation();
 
-                  console.log('location', location);
-
-                  if (location) {
-                    console.log('Sending request with location:', location);
-                    const schedule_days = validateAndFormatDays(selectedDays);
-
-                    const body = {
-                      start_date: startDate,
-                      end_date: endDate,
-                      schedule_days: schedule_days,
-                      special_note: note,
-                      service_type: servicesType,
-                      ...location,
-                    };
-
-                    console.log('body', body);
-                    mutate(body);
-                  }
+                  formik.handleSubmit();
                 }}
                 titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.large_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
               />

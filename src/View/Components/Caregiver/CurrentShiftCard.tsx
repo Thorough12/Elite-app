@@ -68,6 +68,7 @@ const CurrentShiftCard = ({
           />
           <BlankSpace width={wp(2)} />
           <CustomText
+            style={{ width: wp(70) }}
             text={item?.address ?? ''}
             fontSize={textSize.small_3x}
             fontFamily={FontsVariant.FigtreeRegular}

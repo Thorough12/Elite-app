@@ -34,6 +34,7 @@ const WelcomeComponent = () => {
                 borderColor: 'rgba(150, 103, 224, 0.2)',
                 borderRadius: 25,
                 paddingVertical: getResponsiveValue(hp(3), hp(3), hp(3), hp(6)),
+                paddingHorizontal: hp(1),
             }}>
                 <View style={{
                     alignItems: 'center',
@@ -78,7 +79,7 @@ const WelcomeComponent = () => {
                     style={{ marginTop: hp(2) }}
                 />
             </View>
-        </View>
+        </View >
     );
 
 }

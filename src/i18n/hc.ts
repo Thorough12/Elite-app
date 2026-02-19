@@ -160,6 +160,7 @@ export const hc = {
     Pleasesetavalid: 'Tanpri mete yon lè kòmanse ak fen ki valab pou',
     Invalidtimeformatfor: 'Fòma lè pa valab pou',
     Starttimemustbe: 'Lè kòmanse dwe anvan lè fen pou',
+    Starttimemustbeaftercurrent: 'Lè kòmanse dwe apre lè aktyèl pou',
     Yourrequesthasbeensent: 'Demann ou voye avèk siksè',
     Clickbellowfornemergencybooking: 'Klike anba a pou\nrezèvasyon ijans',
     EmergencyBook: 'Rezèvasyon Ijans',
