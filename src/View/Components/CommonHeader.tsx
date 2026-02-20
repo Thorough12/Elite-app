@@ -7,18 +7,18 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import React, {PropsWithChildren, useState} from 'react';
-import {getOrientationValue, getResponsiveValue, useResponsive} from '../../Controller/Styles/useResponsive';
-import {useColor} from '../../Model/Color/useColor';
-import {CustomText} from './CustomText';
-import {textSize} from '../../Utils/textSize';
-import {FontsVariant} from '../../Utils/fontsVariant';
-import {CustomImage} from './CustomImage';
-import {images} from '../../Utils/ImagePath';
-import {useNavigation} from '@react-navigation/native';
-import {BlankSpace} from './BlankSpace';
-import {useTranslate} from '../../i18n/useTranslate';
-import {lngKey} from '../../i18n/lngKey';
+import React, { PropsWithChildren, useState } from 'react';
+import { getOrientationValue, getResponsiveValue, useResponsive } from '../../Controller/Styles/useResponsive';
+import { useColor } from '../../Model/Color/useColor';
+import { CustomText } from './CustomText';
+import { textSize } from '../../Utils/textSize';
+import { FontsVariant } from '../../Utils/fontsVariant';
+import { CustomImage } from './CustomImage';
+import { images } from '../../Utils/ImagePath';
+import { useNavigation } from '@react-navigation/native';
+import { BlankSpace } from './BlankSpace';
+import { useTranslate } from '../../i18n/useTranslate';
+import { lngKey } from '../../i18n/lngKey';
 
 type CommonHeaderPropType = {
   title: string;
@@ -49,37 +49,38 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
   mainContainerStyle,
   onChangeText,
   value = '',
+
 }) => {
-  const {hp, wp} = useResponsive();
+  const { hp, wp } = useResponsive();
   const Colors = useColor();
-  const {translate} = useTranslate();
+  const { translate } = useTranslate();
 
   const navigation = useNavigation();
 
   return (
     <>
-      <BlankSpace height={getOrientationValue(hp(3),wp(3))} />
+      <BlankSpace height={getOrientationValue(hp(3), wp(3))} />
       <View
         style={[
           {
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'space-between',
-            paddingHorizontal: getOrientationValue(wp(5),hp(5)),
+            paddingHorizontal: getOrientationValue(wp(5), hp(5)),
             // top: hp(4),
             width: wp(100),
           },
           mainContainerStyle,
         ]}>
         {/* Left Section */}
-        <View style={{width: getOrientationValue(wp(20),hp(20)), alignItems: 'flex-start'}}>
+        <View style={{ width: getOrientationValue(wp(20), hp(20)), alignItems: 'flex-start' }}>
           {isBack ? (
             <Pressable
               style={{
-                borderRadius: getOrientationValue(wp(50),hp(50)),
-                borderWidth: getOrientationValue(wp(0.4),hp(0.4)),
-                height: getOrientationValue(wp(11),hp(11)),
-                width: getOrientationValue(wp(11),hp(11)),
+                borderRadius: getOrientationValue(wp(50), hp(50)),
+                borderWidth: getOrientationValue(wp(0.4), hp(0.4)),
+                height: getOrientationValue(wp(11), hp(11)),
+                width: getOrientationValue(wp(11), hp(11)),
                 alignItems: 'center',
                 justifyContent: 'center',
                 borderColor: Colors.secondary_015,
@@ -88,8 +89,8 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
               onPress={() => navigation.goBack()}>
               <CustomImage
                 source={images.backarrow}
-                height={getOrientationValue(wp(5),hp(5))}
-                width={getOrientationValue(wp(5),hp(5))}
+                height={getOrientationValue(wp(5), hp(5))}
+                width={getOrientationValue(wp(5), hp(5))}
                 resizeMode="contain"
               />
             </Pressable>
@@ -97,10 +98,10 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
         </View>
 
         {/* Center Title */}
-        <View style={{flex: 1, alignItems: 'center'}}>
+        <View style={{ flex: 1, alignItems: 'center' }}>
           <CustomText
             text={title}
-            fontSize={getResponsiveValue(textSize.small_4x,textSize.small_3x,textSize.small_3xl,textSize.small_2x)}
+            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_3x, textSize.small_3xl, textSize.small_2x)}
             fontFamily={FontsVariant.FigtreeSemiBold}
             style={{
               color: isProfilePage
@@ -113,7 +114,7 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
         {/* Right Section */}
         <View
           style={{
-            width: getOrientationValue(wp(20),hp(20)),
+            width: getOrientationValue(wp(20), hp(20)),
             flexDirection: 'row',
             justifyContent: 'flex-end',
             alignItems: 'center',
@@ -123,10 +124,10 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
               onPress={onEditPress}
               style={{
                 borderColor: Colors.default_001,
-                 borderRadius: getOrientationValue(wp(50),hp(50)),
-                borderWidth: getOrientationValue(wp(0.4),hp(0.4)),
-                height: getOrientationValue(wp(11),hp(11)),
-                width: getOrientationValue(wp(11),hp(11)),
+                borderRadius: getOrientationValue(wp(50), hp(50)),
+                borderWidth: getOrientationValue(wp(0.4), hp(0.4)),
+                height: getOrientationValue(wp(11), hp(11)),
+                width: getOrientationValue(wp(11), hp(11)),
                 alignItems: 'center',
                 justifyContent: 'center',
                 marginRight: wp(2),
@@ -134,8 +135,8 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
               <CustomImage
                 source={images.editpen}
                 resizeMode="contain"
-                 height={getOrientationValue(wp(5),hp(5))}
-                width={getOrientationValue(wp(5),hp(5))}
+                height={getOrientationValue(wp(5), hp(5))}
+                width={getOrientationValue(wp(5), hp(5))}
               />
             </TouchableOpacity>
           ) : null}
@@ -178,7 +179,7 @@ const CommonHeader: React.FC<PropsWithChildren<CommonHeaderPropType>> = ({
           }}>
           <Image
             source={images.search}
-            style={{width: 20, height: 20, margin: 10}}
+            style={{ width: 20, height: 20, margin: 10 }}
           />
           <TextInput
             style={{

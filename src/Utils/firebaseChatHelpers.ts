@@ -48,6 +48,24 @@ export const updateUserFcmToken = async (userId: string, fcmToken: string) => {
   );
 };
 
+// Set the user's active chat room in Firestore (called when entering a chat)
+export const setUserActiveChatRoom = async (userId: string, chatId: string) => {
+  if (!userId || !chatId) return;
+  await firestore().collection('users').doc(userId).set(
+    { activeChatId: chatId },
+    { merge: true }
+  );
+};
+
+// Clear the user's active chat room in Firestore (called when leaving a chat)
+export const clearUserActiveChatRoom = async (userId: string) => {
+  if (!userId) return;
+  await firestore().collection('users').doc(userId).set(
+    { activeChatId: '' },
+    { merge: true }
+  );
+};
+
 // Ensure a user exists in Firestore, create if not, and update FCM token if provided
 export const ensureUserExists = async (userId: string, userInfo: any, fcmToken?: string) => {
   const userRef = firestore().collection('users').doc(userId);
@@ -143,7 +161,7 @@ export const sendMessage = async (
   type: string = 'text',
   fileUrl: string = ''
 ) => {
-  console.log('sendmessage', chatId, senderId, receiverId, messageText, type, fileUrl)
+  // console.log('sendmessage', chatId, senderId, receiverId, messageText, type, fileUrl)
   const timestamp = firestore.FieldValue.serverTimestamp();
   const chatRef = firestore().collection('chats').doc(chatId);
   const messageRef = chatRef.collection('messages').doc();
@@ -168,8 +186,7 @@ export const sendMessage = async (
   const user1Ref = firestore().collection('users').doc(senderId);
   const user2Ref = firestore().collection('users').doc(receiverId);
 
-  console.log('user1Ref', user1Ref)
-  console.log('user2Ref', user2Ref)
+
   await Promise.all([
     user1Ref.collection('chats').doc(chatId).set({
       lastMessage: messageRef,
@@ -184,6 +201,14 @@ export const sendMessage = async (
   ]);
   // Update lastUpdated for the sender
   await updateUserLastUpdated(senderId);
+
+  // Check if receiver is currently in the same chat room — skip notification if so
+  const receiverDoc = await firestore().collection('users').doc(receiverId).get();
+  const receiverActiveChatId = receiverDoc.data()?.activeChatId;
+  if (receiverActiveChatId === chatId) {
+    console.log('Receiver is in same chat room, skipping notification');
+    return;
+  }
 
   await messageNotificationSend({
     member: [receiverId],
@@ -336,10 +361,23 @@ export const sendGroupMessage = async (
   // Update lastUpdated for the sender (if you have this function)
   await updateUserLastUpdated(senderId);
   const memberList = members?.filter(item => item !== senderId);
-  await messageNotificationSend({
-    member: memberList,
-    message: messageText
-  })
+
+  // Filter out members who are currently in the same chat room
+  const membersToNotify: string[] = [];
+  for (const memberId of memberList) {
+    const memberDoc = await firestore().collection('users').doc(memberId).get();
+    const memberActiveChatId = memberDoc.data()?.activeChatId;
+    if (memberActiveChatId !== chatId) {
+      membersToNotify.push(memberId);
+    }
+  }
+
+  if (membersToNotify.length > 0) {
+    await messageNotificationSend({
+      member: membersToNotify,
+      message: messageText
+    })
+  }
 };
 
 function getAccessToken(): any {

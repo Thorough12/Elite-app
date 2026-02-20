@@ -86,7 +86,7 @@ const AppointmentCard = ({
             }
             height={getResponsiveValue(wp(13.3), wp(9.3), wp(13.3), wp(10.3))}
             width={getResponsiveValue(wp(13.3), wp(9.3), wp(13.3), wp(10.3))}
-            resizeMode="contain"
+            resizeMode="cover"
             style={styles.profileImage}
           />
           <BlankSpace width={wp(4)} />

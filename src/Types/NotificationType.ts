@@ -5,6 +5,7 @@ export interface NotificationSliceType {
     NOTIFICATION: NofificationDetails,
     NEW_NOTIFICATION: boolean,
     NEW_CHAT_MESSAGE: boolean,
+    ACTIVE_CHAT_ID: string,
     COMPLIANCE_FORM_LIST: {
         form_submission: FormSubmission[];
         pagination: Pagination;

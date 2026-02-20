@@ -15,7 +15,6 @@ import React, { useState, useRef, useEffect, JSX } from 'react';
 import Defaultbackground from '../../Components/Defaultbackground';
 import { useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
-import { useSize } from '../../../Utils/useSize';
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   ScreenParamList,
@@ -35,6 +34,7 @@ import { useGetServices } from '../../../Utils/ClientApi/Services';
 import DashboardSkeleton from '../../../Model/Skeleton/DashboardSkeleton';
 import {
   useGetCaregiver,
+  useGetDashboardCaregiver,
   useGetScheduleCaregiver,
 } from '../../../Utils/ClientApi/Caregiver';
 import { CaregiverCardForClient } from '../../Components/CaregiverCardForClient';
@@ -68,7 +68,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
 
   const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
   const carePlans = useAppSelector(state => state.DashboardSlice.CARE_PLAN);
-  const caregiverData = useAppSelector(state => state.DashboardSlice.CAREGIVER);
+  const caregiverData = useAppSelector(state => state.DashboardSlice.DASHBOARD_CAREGIVER);
   const scheduleCaregiver = useAppSelector(
     state => state.DashboardSlice.SCHEDULE_CAREGIVER,
   );
@@ -88,21 +88,28 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
     currentPageNumber: currentPageOfTheServices,
   } = useGetServices(access_token);
   const {
+    fetchDashboardCaregiver,
+    isFetchingDashboardCaregiver,
+  } = useGetDashboardCaregiver(access_token);
+
+  const {
     fetchCaregiver,
     isFetchingCaregiver,
     currentPageNumber: currentPageOfTheCaregiver,
   } = useGetCaregiver(access_token);
+
   const { fetchScheduleCaregiver, isFetchingScheduleCaregiver } =
     useGetScheduleCaregiver(access_token);
 
   // Centralized loading state
   const isLoading =
-    isFetchingService || isFetchingCaregiver || isFetchingScheduleCaregiver;
+    isFetchingService || isFetchingDashboardCaregiver || isFetchingScheduleCaregiver;
 
   // Pull to refresh handler
   const handleRefresh = () => {
     setIsRefreshing(true);
     fetchServices({ page: 1, limit: 10, service: '' });
+    fetchDashboardCaregiver({ page: 1, limit: 10 });
     fetchCaregiver({ page: 1, limit: 10, name: '', service_id: '' });
     fetchScheduleCaregiver({ page: 1, limit: 10, schedule_status: '' });
   };
@@ -135,7 +142,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
 
   useEffect(() => {
     fetchServices({ page: 1, limit: 10, service: '' });
-    fetchCaregiver({ page: 1, limit: 10, name: '', service_id: '' });
+    fetchDashboardCaregiver({ page: 1, limit: 10 });
     fetchScheduleCaregiver({ page: 1, limit: 10, schedule_status: '' });
   }, []);
   const renderHeader = () => {

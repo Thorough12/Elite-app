@@ -106,6 +106,7 @@ export const Interceptor = ({ children }: Props) => {
       return response;
     },
     async error => {
+      console.log('error from interceptor................', error);
       const originalConfig = error?.config;
       const { status } = error?.response || {};
 

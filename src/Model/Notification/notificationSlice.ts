@@ -6,6 +6,7 @@ export const initialState: NotificationSliceType = {
     NOTIFICATION: {} as NofificationDetails,
     NEW_NOTIFICATION: false,
     NEW_CHAT_MESSAGE: false,
+    ACTIVE_CHAT_ID: '',
     COMPLIANCE_FORM_LIST: {
         form_submission: [],
         pagination: {
@@ -90,6 +91,9 @@ export const NotificationSlice = createSlice({
         changeNewChatStatus: (state, action: PayloadAction<boolean>) => {
             state.NEW_CHAT_MESSAGE = action.payload;
         },
+        setActiveChatId: (state, action: PayloadAction<string>) => {
+            state.ACTIVE_CHAT_ID = action.payload;
+        },
 
         // Reset all appointment state (for logout)
         logoutNotificationSlice: (state) => {
@@ -142,6 +146,7 @@ export const {
     addNotification,
     changeNewNotificationStatus,
     changeNewChatStatus,
+    setActiveChatId,
     logoutNotificationSlice,
     setComplainsFormList,
     addComplainsFormList,

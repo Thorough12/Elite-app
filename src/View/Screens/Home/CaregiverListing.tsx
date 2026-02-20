@@ -6,39 +6,39 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, {useEffect, useRef, useState} from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {useSize} from '../../../Utils/useSize';
+import React, { useEffect, useRef, useState } from 'react';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { useSize } from '../../../Utils/useSize';
 import Defaultbackground from '../../Components/Defaultbackground';
 import CommonHeader from '../../Components/CommonHeader';
-import {CustomText} from '../../Components/CustomText';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {FilterData} from '../../Components/Const';
-import {BlankSpace} from '../../Components/BlankSpace';
+import { CustomText } from '../../Components/CustomText';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { FilterData } from '../../Components/Const';
+import { BlankSpace } from '../../Components/BlankSpace';
 import CategoryListing from './CategoryListing';
-import {useScrollVisibility} from '../../../Utils/useScrollVisibility';
-import {CustomPaginatedFlatList} from '../../Components/CustomPaginatedFlatList';
-import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
-import {CaregiverCardForClient} from '../../Components/CaregiverCardForClient';
-import {useAppDispatch} from '../../../Adapter/Redux/Store/useAppDispatch';
-import {setTheCaregiverId} from '../../../Model/Client/dashboardSlice';
-import {CareGiverData, CaregiverProfile} from '../../../Types/ClientTypes';
-import {Screens} from '../../../Adapter/Navigation/screenTypes';
-import {useNavigation} from '@react-navigation/native';
-import {CarePlan, NavigationTypes} from '../../../Types/CommonTypes';
-import {useDebounce} from '../../../Utils/useDebouunc';
-import {useGetCaregiver} from '../../../Utils/ClientApi/Caregiver';
-import {colorLog} from '../../../Utils/colorLog';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {lngKey} from '../../../i18n/lngKey';
+import { useScrollVisibility } from '../../../Utils/useScrollVisibility';
+import { CustomPaginatedFlatList } from '../../Components/CustomPaginatedFlatList';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { CaregiverCardForClient } from '../../Components/CaregiverCardForClient';
+import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
+import { setTheCaregiverId } from '../../../Model/Client/dashboardSlice';
+import { CareGiverData, CaregiverProfile } from '../../../Types/ClientTypes';
+import { Screens } from '../../../Adapter/Navigation/screenTypes';
+import { useNavigation } from '@react-navigation/native';
+import { CarePlan, NavigationTypes } from '../../../Types/CommonTypes';
+import { useDebounce } from '../../../Utils/useDebouunc';
+import { useGetCaregiver } from '../../../Utils/ClientApi/Caregiver';
+import { colorLog } from '../../../Utils/colorLog';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
 
 const CaregiverListing = () => {
-  const {wp, hp} = useResponsive();
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {getSize} = useSize();
-  const {translate} = useTranslate();
+  const { getSize } = useSize();
+  const { translate } = useTranslate();
   const dispatch = useAppDispatch();
   const navigation = useNavigation<NavigationTypes>();
 
@@ -52,14 +52,14 @@ const CaregiverListing = () => {
 
   //usestate
   const [SelectedValue, setSelectedValue] = useState<CarePlan | null>(
-    carePlansDetails || {service_name: 'All', service_id: 1},
+    carePlansDetails || { service_name: 'All', service_id: 1 },
   );
   const [searchText, setSearchText] = useState('');
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [isFetchingMore, setIsFetchingMore] = useState(false);
 
   //De-structure
-  const {caregivers: caregiversList, pagination: paginationOfCaregiver} =
+  const { caregivers: caregiversList, pagination: paginationOfCaregiver } =
     caregiverData;
   const {
     fetchCaregiver,
@@ -68,7 +68,7 @@ const CaregiverListing = () => {
   } = useGetCaregiver(access_token);
 
   //Hooks
-  const {handleScroll, getAnimatedStyle} = useScrollVisibility();
+  const { handleScroll, getAnimatedStyle } = useScrollVisibility();
   const debouncedSearchText = useDebounce(searchText, 500);
 
   const getCaregiverParams = (page = 1) => ({
@@ -99,7 +99,7 @@ const CaregiverListing = () => {
   }, [isFetchingCaregiver, isRefreshing]);
 
   // Pagination helpers
-  const hasMoreData = paginationOfCaregiver?.total > caregiversList.length;
+  const hasMoreData = paginationOfCaregiver?.total > caregiversList?.length;
   const nextPage = paginationOfCaregiver?.page
     ? paginationOfCaregiver.page + 1
     : 2;
@@ -139,15 +139,15 @@ const CaregiverListing = () => {
   const renderFilterCategory = () => {
     return (
       <Animated.View style={getAnimatedStyle()}>
-        <View style={{height: hp(6), marginLeft: wp(1)}}>
+        <View style={{ height: hp(6), marginLeft: wp(1) }}>
           <FlatList
             showsHorizontalScrollIndicator={false}
             data={[
-              {service_name: 'All', service_id: 1},
+              { service_name: 'All', service_id: 1 },
               ...carePlans?.careplans,
             ]}
             horizontal
-            renderItem={({item, index}) => {
+            renderItem={({ item, index }) => {
               const isSelected = SelectedValue?.service_id === item?.service_id;
 
               return (
@@ -193,23 +193,23 @@ const CaregiverListing = () => {
       {renderFilterCategory()}
       {/* <CaregiverListComp onScroll={handleScroll} /> */}
 
-      <View style={{alignSelf: 'center'}}>
+      <View style={{ alignSelf: 'center' }}>
         <CustomPaginatedFlatList
           onScroll={handleScroll}
-          contentContainerStyle={{paddingBottom: hp(35)}}
+          contentContainerStyle={{ paddingBottom: hp(35) }}
           showsVerticalScrollIndicator={false}
           data={caregiversList}
-          renderItem={({item}: {item: CaregiverProfile}) => {
+          renderItem={({ item }: { item: CaregiverProfile }) => {
             return (
               <>
-              <CaregiverCardForClient
-                onPress={() => {
-                  dispatch(setTheCaregiverId(item?.others?.profile_id));
-                  navigation.navigate(Screens.CaregiverAboutDetails);
-                }}
-                item={item}
-              />
-              <BlankSpace height={hp(1.5)} />
+                <CaregiverCardForClient
+                  onPress={() => {
+                    dispatch(setTheCaregiverId(item?.others?.profile_id));
+                    navigation.navigate(Screens.CaregiverAboutDetails);
+                  }}
+                  item={item}
+                />
+                <BlankSpace height={hp(1.5)} />
               </>
             );
           }}

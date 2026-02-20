@@ -6,19 +6,21 @@ import { CarePlan } from '../../Types/CommonTypes';
 
 export interface DashboardInterface {
     CARE_PLAN: CareServices
-    CAREGIVER : CareGiverData
-    SCHEDULE_CAREGIVER:CareGiverData
-    CAREGIVER_DETAILS:CaregiverProfileDetails
-    CAREGIVER_ID:string
+    CAREGIVER: CareGiverData
+    DASHBOARD_CAREGIVER: CareGiverData
+    SCHEDULE_CAREGIVER: CareGiverData
+    CAREGIVER_DETAILS: CaregiverProfileDetails
+    CAREGIVER_ID: string
     CAREPLAN_DETAILS: CarePlan
 }
 
 export const initialState: DashboardInterface = {
     CARE_PLAN: {} as CareServices,
-    CAREGIVER:{} as CareGiverData,
-    SCHEDULE_CAREGIVER:{} as CareGiverData,
-    CAREGIVER_DETAILS:{} as CaregiverProfileDetails,
-    CAREGIVER_ID:'',
+    CAREGIVER: {} as CareGiverData,
+    DASHBOARD_CAREGIVER: {} as CareGiverData,
+    SCHEDULE_CAREGIVER: {} as CareGiverData,
+    CAREGIVER_DETAILS: {} as CaregiverProfileDetails,
+    CAREGIVER_ID: '',
     CAREPLAN_DETAILS: {} as CarePlan
 };
 
@@ -32,33 +34,37 @@ export const DashboardSlice = createSlice({
         setCaregiver: (state, action: PayloadAction<CareGiverData>) => {
             state.CAREGIVER = action.payload;
         },
-        addCaregiver:(state, action: PayloadAction<CareGiverData>) => {
-            state.CAREGIVER ={
+        addCaregiver: (state, action: PayloadAction<CareGiverData>) => {
+            state.CAREGIVER = {
                 caregivers: [...state.CAREGIVER.caregivers, ...action.payload.caregivers],
                 pagination: action.payload?.pagination ?? {},
             };
         },
 
-        setScheduleCaregiver:(state, action: PayloadAction<CareGiverData>) => {
+        setDashboardCaregiver: (state, action: PayloadAction<CareGiverData>) => {
+            state.DASHBOARD_CAREGIVER = action.payload;
+        },
+
+        setScheduleCaregiver: (state, action: PayloadAction<CareGiverData>) => {
             state.SCHEDULE_CAREGIVER = action.payload;
         },
 
-        addScheduleCaregiver:(state, action: PayloadAction<CareGiverData>) => {
-            state.SCHEDULE_CAREGIVER ={
+        addScheduleCaregiver: (state, action: PayloadAction<CareGiverData>) => {
+            state.SCHEDULE_CAREGIVER = {
                 caregivers: [...state.SCHEDULE_CAREGIVER.caregivers, ...action.payload.caregivers],
                 pagination: action.payload?.pagination ?? {},
             };
         },
 
 
-        setTheCaregiverDetails:(state, action: PayloadAction<CaregiverProfileDetails>) => {
+        setTheCaregiverDetails: (state, action: PayloadAction<CaregiverProfileDetails>) => {
             state.CAREGIVER_DETAILS = action.payload;
         },
-        setTheCaregiverId:(state, action: PayloadAction<string>) => {
+        setTheCaregiverId: (state, action: PayloadAction<string>) => {
             state.CAREGIVER_ID = action.payload;
         },
 
-        setCarePlanDetails:(state, action: PayloadAction<CarePlan>) => {
+        setCarePlanDetails: (state, action: PayloadAction<CarePlan>) => {
             state.CAREPLAN_DETAILS = action.payload;
         },
 
@@ -72,6 +78,7 @@ export const {
     setCarePlans,
     setCaregiver,
     addCaregiver,
+    setDashboardCaregiver,
     setScheduleCaregiver,
     addScheduleCaregiver,
     setTheCaregiverDetails,

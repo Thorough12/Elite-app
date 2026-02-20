@@ -68,7 +68,7 @@ import { apiServices } from '../../../Adapter/Axios/axiosService';
 import { colorLog } from '../../../Utils/colorLog';
 import { errorTypes } from '../../../Types/types';
 import { ErrorMethods } from '../../../Utils/ErrorHandler';
-import { getOrCreateChatId, sendMessage as sendMessageHelper, markUnseenMessagesAsSeen, updateUserFcmToken, sendGroupMessage, deleteMessage, clearChatForUser } from '../../../Utils/firebaseChatHelpers';
+import { getOrCreateChatId, sendMessage as sendMessageHelper, markUnseenMessagesAsSeen, updateUserFcmToken, sendGroupMessage, deleteMessage, clearChatForUser, setUserActiveChatRoom, clearUserActiveChatRoom } from '../../../Utils/firebaseChatHelpers';
 import Icon from '@react-native-vector-icons/material-design-icons';
 import messaging from '@react-native-firebase/messaging';
 import { ImageViewModal } from '../../Components/ImageViewModal';
@@ -151,12 +151,29 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
   const [showAttachmentOptions, setShowAttachmentOptions] = useState(false);
   const [selectedFile, setSelectedFile] = useState<any>(null);
   const [isUploading, setIsUploading] = useState(false);
-  const [activeChatId, setActiveChatId] = useState(navChatId);
+  const [activeChatId, setActiveChatIdState] = useState(navChatId);
   const [modalVisible, setModalVisible] = React.useState(false);
   const [imageUrl, setImageUrl] = React.useState('');
   const [expandedMessages, setExpandedMessages] = useState<Set<string>>(new Set());
   const [selectedMessageId, setSelectedMessageId] = useState<string | null>(null);
   const [clearedAt, setClearedAt] = useState<any>(null);
+  const clearedAtRef = useRef<any>(null);
+
+  // Keep ref in sync with state so the messages listener always has the latest value
+  useEffect(() => {
+    clearedAtRef.current = clearedAt;
+  }, [clearedAt]);
+
+  // Helper to filter messages based on clearedAt
+  const filterMessagesByClearedAt = (msgs: FirestoreMessage[], cleared: any): FirestoreMessage[] => {
+    if (!cleared) return msgs;
+    const clearedAtMs = cleared.seconds ? cleared.seconds * 1000 + (cleared.nanoseconds || 0) / 1e6 : 0;
+    return msgs.filter(msg => {
+      if (!msg.timestamp || !msg.timestamp.seconds) return false;
+      const msgMs = msg.timestamp.seconds * 1000 + (msg.timestamp.nanoseconds || 0) / 1e6;
+      return msgMs > clearedAtMs;
+    });
+  };
 
   const toggleMessageExpand = (id: string) => {
     setExpandedMessages(prev => {
@@ -177,6 +194,18 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
 
   const userId = userDetails?.id;
 
+  // Track active chat room in Firestore so sender knows not to send notification
+  useEffect(() => {
+    if (activeChatId && userId) {
+      setUserActiveChatRoom(userId, activeChatId);
+    }
+    return () => {
+      if (userId) {
+        clearUserActiveChatRoom(userId);
+      }
+    };
+  }, [activeChatId, userId]);
+
 
   // Setup chatId if not present
   useEffect(() => {
@@ -193,7 +222,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
           },
         };
         const newChatId = await getOrCreateChatId(userId, otherUserId, userInfo, FCM_Token);
-        setActiveChatId(newChatId);
+        setActiveChatIdState(newChatId);
       }
     };
     setupChat();
@@ -209,12 +238,18 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
       .doc(activeChatId)
       .onSnapshot(snapshot => {
         const data = snapshot.data();
-        setClearedAt(data?.clearedAt || null);
+        const newClearedAt = data?.clearedAt || null;
+        setClearedAt(newClearedAt);
+        clearedAtRef.current = newClearedAt;
+        // Immediately re-filter messages when clearedAt changes (no listener restart needed)
+        if (newClearedAt) {
+          setMessages(prev => filterMessagesByClearedAt(prev, newClearedAt));
+        }
       });
     return () => unsubscribe();
   }, [activeChatId, userId]);
 
-  // Listen to messages
+  // Listen to messages — does NOT depend on clearedAt to avoid listener restart flash
   useEffect(() => {
     if (!activeChatId) return;
     const unsubscribe = firestore()
@@ -241,21 +276,12 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
             isDeleted: data.isDeleted ?? false,
           };
         });
-        // Filter out messages that were sent before the user cleared the chat
-        if (clearedAt) {
-          const clearedAtMs = clearedAt.seconds ? clearedAt.seconds * 1000 + (clearedAt.nanoseconds || 0) / 1e6 : 0;
-          const filtered = msgs.filter(msg => {
-            if (!msg.timestamp || !msg.timestamp.seconds) return false;
-            const msgMs = msg.timestamp.seconds * 1000 + (msg.timestamp.nanoseconds || 0) / 1e6;
-            return msgMs > clearedAtMs;
-          });
-          setMessages(filtered);
-        } else {
-          setMessages(msgs);
-        }
+        // Use ref to get the latest clearedAt without depending on it
+        const currentClearedAt = clearedAtRef.current;
+        setMessages(filterMessagesByClearedAt(msgs, currentClearedAt));
       });
     return () => unsubscribe();
-  }, [activeChatId, clearedAt]);
+  }, [activeChatId]);
 
   // Mark messages as seen
   useEffect(() => {
@@ -440,8 +466,10 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
           text: 'Clear',
           style: 'destructive',
           onPress: async () => {
-            await clearChatForUser(activeChatId, userId);
+            // Immediately clear messages from UI to prevent any flash
+            setMessages([]);
             setSelectedMessageId(null);
+            await clearChatForUser(activeChatId, userId);
           },
         },
       ]
@@ -504,6 +532,9 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
      * Chronologically Previous = Index + 1 in the inverted list.
      */
   const reversedMessages = React.useMemo(() => [...messages].reverse(), [messages]);
+
+
+  console.log('reversedMessages', reversedMessages);
 
   const renderChat = () => {
     return (
