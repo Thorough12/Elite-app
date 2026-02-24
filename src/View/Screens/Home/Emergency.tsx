@@ -58,6 +58,7 @@ import { CustomDropdown } from '../../Components/CustomDropdown';
 import { ServiceType } from '../../Components/Const';
 import { useFormik } from 'formik';
 import * as Yup from 'yup';
+import { WWAnimatedView } from '../../Components/atoms';
 
 const DAYS_OF_WEEK = [
   'Monday',
@@ -918,11 +919,13 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
       showsVerticalScrollIndicator={false}
     >
       <Background isFullWidthEnabled={true}>
-        {renderHeader()}
-        <BlankSpace height={hp(8)} />
-        {renderBody()}
-        <BlankSpace height={hp(2)} />
-        {renderGoEmergencyList()}
+        <WWAnimatedView>
+          {renderHeader()}
+          <BlankSpace height={hp(8)} />
+          {renderBody()}
+          <BlankSpace height={hp(2)} />
+          {renderGoEmergencyList()}
+        </WWAnimatedView>
         <BlankSpace height={hp(2)} />
         {renderModal()}
       </Background>

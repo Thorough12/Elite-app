@@ -7,12 +7,13 @@ import {
   Platform,
   StatusBar,
 } from 'react-native';
-import React from 'react';
+import React, { useState } from 'react';
 import { BottomTabBarProps, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { getOrientationValue, getResponsiveValue, useResponsive } from '../../Controller/Styles/useResponsive';
 import { Screens } from './screenTypes';
 import { images } from '../../Utils/ImagePath';
 import { useColor } from '../../Model/Color/useColor';
+import { WWAnimatedView } from '../../View/Components/atoms';
 
 import { FontsVariant } from '../../Utils/fontsVariant';
 import Dashboard from '../../View/Screens/Home/Dashboard';
@@ -27,6 +28,7 @@ const CustomTabBar = ({ state, descriptors, navigation }: BottomTabBarProps) => 
   const { wp, hp } = useResponsive();
   const Colors = useColor();
   const { t } = useTranslation();
+  const [pressCount, setPressCount] = useState<Record<string, number>>({});
 
   return (
     <View
@@ -63,6 +65,11 @@ const CustomTabBar = ({ state, descriptors, navigation }: BottomTabBarProps) => 
         const source = icons[route.name];
 
         const onPress = () => {
+          setPressCount(prev => ({
+            ...prev,
+            [route.key]: (prev[route.key] || 0) + 1,
+          }));
+
           const event = navigation.emit({
             type: 'tabPress',
             target: route.key,
@@ -74,6 +81,8 @@ const CustomTabBar = ({ state, descriptors, navigation }: BottomTabBarProps) => 
           }
         };
 
+        const animKey = pressCount[route.key] || 0;
+
         return (
           <TouchableOpacity
             key={route.key}
@@ -83,26 +92,32 @@ const CustomTabBar = ({ state, descriptors, navigation }: BottomTabBarProps) => 
             <View style={styles.indicatorContainer}>
               {isFocused && <View style={[styles.indicator, {}]} />}
             </View>
-            {/* Icon */}
-            <Image
-              source={source}
-              style={{
-                width: getResponsiveValue(wp(5.3), hp(5.3), hp(3.3), wp(3.3)),
-                height: getResponsiveValue(wp(5.3), hp(5.3), hp(3.3), wp(3.3)),
-                resizeMode: 'contain',
-                alignSelf: 'center',
-              }}
-            />
-            {/* Label */}
-            <Text
-              style={[
-                styles.label,
-                {
-                  color: isFocused ? Colors.default_001 : Colors.secondary_004,
-                },
-              ]}>
-              {t(label)}
-            </Text>
+            {/* Animated Icon + Label */}
+            <WWAnimatedView
+              key={`tab-${route.key}-${animKey}`}
+              type="bounceIn"
+              duration={400}
+              style={{ alignItems: 'center' }}
+            >
+              <Image
+                source={source}
+                style={{
+                  width: getResponsiveValue(wp(5.3), hp(5.3), hp(3.3), wp(3.3)),
+                  height: getResponsiveValue(wp(5.3), hp(5.3), hp(3.3), wp(3.3)),
+                  resizeMode: 'contain',
+                  alignSelf: 'center',
+                }}
+              />
+              <Text
+                style={[
+                  styles.label,
+                  {
+                    color: isFocused ? Colors.default_001 : Colors.secondary_004,
+                  },
+                ]}>
+                {t(label)}
+              </Text>
+            </WWAnimatedView>
           </TouchableOpacity>
         );
       })}
