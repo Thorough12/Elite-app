@@ -95,7 +95,7 @@ const CustomTabBar = ({ state, descriptors, navigation }: BottomTabBarProps) => 
             {/* Animated Icon + Label */}
             <WWAnimatedView
               key={`tab-${route.key}-${animKey}`}
-              type="bounceIn"
+              type="zoomIn"
               duration={400}
               style={{ alignItems: 'center' }}
             >
@@ -184,7 +184,7 @@ const TabNavigation = () => {
           headerShown: false,
           tabBarHideOnKeyboard: true,
           tabBarShowLabel: true,
-
+          animation: 'shift',
         }}>
         <Bottom.Screen name={Screens.Dashboard} component={Dashboard} />
         {/* <Bottom.Screen name={Screens.History} component={History} /> */}

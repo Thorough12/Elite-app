@@ -7,12 +7,13 @@ import {
   Platform,
   StatusBar,
 } from 'react-native';
-import React from 'react';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import React, { useState } from 'react';
+import { BottomTabBarProps, createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { getResponsiveValue, useResponsive } from '../../Controller/Styles/useResponsive';
 import { Screens } from './screenTypes';
 import { images } from '../../Utils/ImagePath';
 import { useColor } from '../../Model/Color/useColor';
+import { WWAnimatedView } from '../../View/Components/atoms';
 
 import { FontsVariant } from '../../Utils/fontsVariant';
 import { HomeScreen } from '../../View/Screens/Caregiver /Home/HomeScreen';
@@ -25,10 +26,11 @@ import { useTranslate } from '../../i18n/useTranslate';
 const Bottom = createBottomTabNavigator();
 
 // Custom TabBar component
-const CustomTabBar = ({ state, descriptors, navigation }: any) => {
+const CustomTabBar = ({ state, descriptors, navigation }: BottomTabBarProps) => {
   const { wp, hp } = useResponsive();
   const { translate } = useTranslate();
   const Colors = useColor();
+  const [pressCount, setPressCount] = useState<Record<string, number>>({});
   return (
     <View
       style={[
@@ -65,6 +67,11 @@ const CustomTabBar = ({ state, descriptors, navigation }: any) => {
         const source = icons[route.name];
 
         const onPress = () => {
+          setPressCount(prev => ({
+            ...prev,
+            [route.key]: (prev[route.key] || 0) + 1,
+          }));
+
           const event = navigation.emit({
             type: 'tabPress',
             target: route.key,
@@ -76,30 +83,44 @@ const CustomTabBar = ({ state, descriptors, navigation }: any) => {
           }
         };
 
+        const animKey = pressCount[route.key] || 0;
+
         return (
           <TouchableOpacity
             key={route.key}
             onPress={onPress}
             style={styles.tabItem}>
-            <Image
-              source={source}
-              style={{
-                width: getResponsiveValue(wp(5.3), hp(5.3), hp(3.3), wp(3.3)),
-                height: getResponsiveValue(wp(5.3), hp(5.3), hp(3.3), wp(3.3)),
-                resizeMode: 'contain',
-                alignSelf: 'center',
-              }}
-            />
-            <Text
-              numberOfLines={1}
-              style={[
-                styles.label,
-                {
-                  color: isFocused ? Colors.default_001 : Colors.secondary_004,
-                },
-              ]}>
-              {translate(label)}
-            </Text>
+            {/* Indicator above the icon */}
+            <View style={styles.indicatorContainer}>
+              {isFocused && <View style={[styles.indicator, {}]} />}
+            </View>
+            {/* Animated Icon + Label */}
+            <WWAnimatedView
+              key={`tab-${route.key}-${animKey}`}
+              type="zoomIn"
+              duration={400}
+              style={{ alignItems: 'center' }}
+            >
+              <Image
+                source={source}
+                style={{
+                  width: getResponsiveValue(wp(5.3), hp(5.3), hp(3.3), wp(3.3)),
+                  height: getResponsiveValue(wp(5.3), hp(5.3), hp(3.3), wp(3.3)),
+                  resizeMode: 'contain',
+                  alignSelf: 'center',
+                }}
+              />
+              <Text
+                numberOfLines={1}
+                style={[
+                  styles.label,
+                  {
+                    color: isFocused ? Colors.default_001 : Colors.secondary_004,
+                  },
+                ]}>
+                {translate(label)}
+              </Text>
+            </WWAnimatedView>
           </TouchableOpacity>
         );
       })}
@@ -158,6 +179,7 @@ const CaregiverBottomTab = () => {
           headerShown: false,
           tabBarHideOnKeyboard: true,
           tabBarShowLabel: true,
+          animation: 'shift',
         }}>
         <Bottom.Screen name={Screens.Dashboard} component={HomeScreen} />
         {/* <Bottom.Screen name={Screens.History} component={HomeScreen} /> */}

@@ -1,19 +1,21 @@
 /* eslint-disable react-native/no-inline-styles */
 import {
   FlatList,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import React, { JSX, useEffect, useState } from 'react';
 import Background from '../../Components/Background';
 import { getDeviceValue, getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
 import { BlankSpace } from '../../Components/BlankSpace';
+import { WWAnimatedView } from '../../Components/atoms';
 import { CustomImage } from '../../Components/CustomImage';
 import { images } from '../../../Utils/ImagePath';
 import { CustomText } from '../../Components/CustomText';
@@ -33,7 +35,7 @@ import { useMutation } from '@tanstack/react-query';
 import { apiServices } from '../../../Adapter/Axios/axiosService';
 import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
 import { useAppDispatch } from '../../../Adapter/Redux/Store/useAppDispatch';
-import { CommonActions } from '@react-navigation/native';
+import { CommonActions, useIsFocused } from '@react-navigation/native';
 
 import { ErrorMethods } from '../../../Utils/ErrorHandler';
 import { DeviceInfoType, END_POINTS } from '../../../Utils/constants';
@@ -57,6 +59,7 @@ import { lngKey } from '../../../i18n/lngKey';
 import Slider from '@react-native-community/slider';
 import { useDebounce } from '../../../Utils/useDebouunc';
 import { useDimensions } from '../../../Hooks/responsive';
+import CustomLoader from '../../Components/CustomLoader';
 // import LogoutSheet from '../../Components/LogoutSheet'; // ✅ Import the modal
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Settings>;
@@ -68,6 +71,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
   const dispatch = useAppDispatch();
   const { getSize } = useSize();
   const { translate } = useTranslate();
+  const isFocused = useIsFocused();
 
 
   //Redux
@@ -79,6 +83,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
   const [selected, setSelectedItem] = useState(0);
   const [radious, setRadious] = useState(userDetails?.radius || 1);
   const [isLoading, setIsLoading] = useState(false);
+  const [pageLoading, setPageLoading] = useState(false);
 
   console.log('radious', radious);
 
@@ -118,6 +123,16 @@ const Settings = ({ navigation }: Props): JSX.Element => {
       setIsLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (isFocused) {
+      setPageLoading(true);
+      // add delay of 2 seconds
+      setTimeout(() => {
+        setPageLoading(false);
+      }, 100);
+    }
+  }, [isFocused]);
 
   // Effect to call API when debounced value changes
   useEffect(() => {
@@ -211,7 +226,13 @@ const Settings = ({ navigation }: Props): JSX.Element => {
   });
 
   const renderHeader = () => {
-    return <CommonHeader title={translate(lngKey.Settings)} isBack={true} />;
+    return (
+      <WWAnimatedView
+        type="zoomIn"
+      >
+        <CommonHeader title={translate(lngKey.Settings)} isBack={true} />
+      </WWAnimatedView>
+    )
   };
 
   const truncateName = (name?: string, maxLen: number = 15): string => {
@@ -387,7 +408,10 @@ const Settings = ({ navigation }: Props): JSX.Element => {
     return (
       <View style={{ alignSelf: 'center', flex: 1 }}>
         <FlatList
-          ListHeaderComponent={<>
+          ListHeaderComponent={<WWAnimatedView
+            type="zoomIn"
+            duration={300}
+          >
             {renderProfileBar()}
             {isCaregiver(userDetails?.role) && (
               <>
@@ -396,123 +420,133 @@ const Settings = ({ navigation }: Props): JSX.Element => {
               </>
             )}
             <BlankSpace height={hp(1.5)} />
-          </>}
+          </WWAnimatedView>}
           showsVerticalScrollIndicator={false}
           data={SettingsData}
           numColumns={getNumColumns()}
           key={getNumColumns().toString()}
           keyExtractor={(item, index) => index.toString()}
-          renderItem={({ item }) => (
-            <TouchableOpacity
-              style={[
-                styles.mainContainer,
-                {
-                  marginBottom: hp(2),
-                  marginHorizontal: wp(1.5),
-                },
-              ]}
-              // activeOpacity={0.8}
-              onPress={() => {
-                // setSelectedItem(item.id);
-                setTimeout(() => {
-                  if (item.id === 3) {
-                    navigation.navigate(Screens.History);
-                  } else if (item.id === 2) {
-                    navigation.navigate(Screens.ChangePassword);
-                  } else if (item.id === 1) {
-                    navigation.navigate(Screens.Support);
-                  } else if (item.id === 5) {
-                    navigation.navigate(Screens.LanguageSelection);
-                  } else if (item.id === 4) {
-                    navigation.navigate(Screens.Assesment);
-                  } else if (item.id === 6) {
-                    setShowLogoutModal(true);
-                  }
-                }, 200);
-              }}>
-              <View style={{
-                flex: 1,
-                gap: getResponsiveValue(hp(0), hp(4), hp(0), hp(0))
-              }}>
-                <View
-                  style={[
-                    styles.iconCircle,
-                    {
-                      marginTop: wp(4),
-                      marginLeft: wp(4)
-                    },
-
-                  ]}>
+          renderItem={({ item, index }) => (
+            <WWAnimatedView
+              key={`settings-item-${index}`}
+              type="slideScale"
+              duration={300}
+              delay={index * 100}
+            >
+              <Pressable
+                style={[
+                  styles.mainContainer,
+                  {
+                    marginBottom: hp(2),
+                    marginHorizontal: wp(1.5),
+                  },
+                ]}
+                // activeOpacity={0.8}
+                onPress={() => {
+                  // setSelectedItem(item.id);
+                  setTimeout(() => {
+                    if (item.id === 3) {
+                      navigation.navigate(Screens.History);
+                    } else if (item.id === 2) {
+                      navigation.navigate(Screens.ChangePassword);
+                    } else if (item.id === 1) {
+                      navigation.navigate(Screens.Support);
+                    } else if (item.id === 5) {
+                      navigation.navigate(Screens.LanguageSelection);
+                    } else if (item.id === 4) {
+                      navigation.navigate(Screens.Assesment);
+                    } else if (item.id === 6) {
+                      setShowLogoutModal(true);
+                    }
+                  }, 200);
+                }}>
+                <View style={{
+                  flex: 1,
+                  gap: getResponsiveValue(hp(0), hp(4), hp(0), hp(0))
+                }}>
                   <View
-                    style={{
-                      backgroundColor: '#9667E01A',
-                      borderRadius: wp(50),
-                      width: wp(11),
-                      height: wp(11),
-                      justifyContent: 'center',
-                      alignItems: 'center',
-
-                      shadowColor: Colors.default_001,
-                      shadowOffset: {
-                        width: 0,
-                        height: 2,
+                    style={[
+                      styles.iconCircle,
+                      {
+                        marginTop: wp(4),
+                        marginLeft: wp(4)
                       },
-                      shadowRadius: 1,
-                    }}>
-                    <CustomImage
-                      source={item.icon}
-                      resizeMode="contain"
-                      height={getResponsiveValue(wp(6), wp(4), wp(6), wp(4))}
-                      width={getResponsiveValue(wp(6), wp(4), wp(6), wp(4))}
-                    />
+
+                    ]}>
+                    <View
+                      style={{
+                        backgroundColor: '#9667E01A',
+                        borderRadius: wp(50),
+                        width: wp(11),
+                        height: wp(11),
+                        justifyContent: 'center',
+                        alignItems: 'center',
+
+                        shadowColor: Colors.default_001,
+                        shadowOffset: {
+                          width: 0,
+                          height: 2,
+                        },
+                        shadowRadius: 1,
+                      }}>
+                      <CustomImage
+                        source={item.icon}
+                        resizeMode="contain"
+                        height={getResponsiveValue(wp(6), wp(4), wp(6), wp(4))}
+                        width={getResponsiveValue(wp(6), wp(4), wp(6), wp(4))}
+                      />
+                    </View>
                   </View>
-                </View>
-                <BlankSpace height={hp(1.5)} />
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    marginHorizontal: getResponsiveValue(wp(4), wp(3), wp(4), wp(4)),
-                    justifyContent: 'space-between',
-                  }}>
-                  <CustomText
-                    text={translate(item.title)}
-                    fontFamily={FontsVariant.FigtreeSemiBold}
-                    fontSize={getResponsiveValue(textSize.small_3x, textSize.small_1x, textSize.small_3x, textSize.small_2x)}
-                    color={Colors.secondary_006}
-                  />
+                  <BlankSpace height={hp(1.5)} />
                   <View
                     style={{
-                      borderRadius: wp(50),
-                      borderWidth: wp(0.4),
-                      height: getResponsiveValue(wp(9.5), wp(6), wp(9.5), wp(6)),
-                      width: getResponsiveValue(wp(9.5), wp(6), wp(9.5), wp(6)),
-                      alignContent: 'center',
-                      justifyContent: 'center',
-                      borderColor: Colors.secondary_015,
+                      flexDirection: 'row',
                       alignItems: 'center',
+                      marginHorizontal: getResponsiveValue(wp(4), wp(3), wp(4), wp(4)),
+                      justifyContent: 'space-between',
                     }}>
-                    <CustomImage
-                      source={images.sidearrow}
-                      resizeMode="contain"
-                      height={getResponsiveValue(wp(4), wp(2.5), wp(4), wp(2.8))}
-                      width={getResponsiveValue(wp(4), wp(2.5), wp(4), wp(2.8))}
+                    <CustomText
+                      text={translate(item.title)}
+                      fontFamily={FontsVariant.FigtreeSemiBold}
+                      fontSize={getResponsiveValue(textSize.small_3x, textSize.small_1x, textSize.small_3x, textSize.small_2x)}
+                      color={Colors.secondary_006}
                     />
+                    <View
+                      style={{
+                        borderRadius: wp(50),
+                        borderWidth: wp(0.4),
+                        height: getResponsiveValue(wp(9.5), wp(6), wp(9.5), wp(6)),
+                        width: getResponsiveValue(wp(9.5), wp(6), wp(9.5), wp(6)),
+                        alignContent: 'center',
+                        justifyContent: 'center',
+                        borderColor: Colors.secondary_015,
+                        alignItems: 'center',
+                      }}>
+                      <CustomImage
+                        source={images.sidearrow}
+                        resizeMode="contain"
+                        height={getResponsiveValue(wp(4), wp(2.5), wp(4), wp(2.8))}
+                        width={getResponsiveValue(wp(4), wp(2.5), wp(4), wp(2.8))}
+                      />
+                    </View>
                   </View>
                 </View>
-              </View>
-            </TouchableOpacity>
+              </Pressable>
+            </WWAnimatedView>
           )}
         />
       </View>
     );
   };
 
+
   return (
     <Background isFullWidthEnabled={true}>
-      {renderHeader()}
-      <BlankSpace height={hp(2)} />
-      {/* {renderProfileBar()}
+      {pageLoading ? <CustomLoader /> : (
+        <>
+          {renderHeader()}
+          <BlankSpace height={hp(2)} />
+          {/* {renderProfileBar()}
       {isCaregiver(userDetails?.role) && (
         <>
           <BlankSpace height={hp(1.5)} />
@@ -520,7 +554,9 @@ const Settings = ({ navigation }: Props): JSX.Element => {
         </>
       )}
       <BlankSpace height={hp(1.5)} /> */}
-      {renderTabs()}
+          {renderTabs()}
+        </>
+      )}
 
       {/* <RBSheetWrapper
         height={500}
