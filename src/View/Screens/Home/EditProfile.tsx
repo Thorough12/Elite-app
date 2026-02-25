@@ -300,25 +300,6 @@ const EditProfile = () => {
         <BlankSpace height={hp(1)} />
         <View style={{ flexDirection: 'row', width: wp(29.5) }}>
           <InputField
-            ref={dayRef}
-            maxLength={2}
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.DD)}
-            keyboardType="numeric"
-            value={values.dob.day?.toString()}
-            width={wp(20)}
-            onChangeText={text => {
-              setFieldValue('dob.day', text);
-              if (text.length === 2) monthRef.current?.focus();
-            }}
-            onBlur={handleBlur('dob.day')}
-            error={errors.dob?.day}
-            isEnableError={!!(errors.dob?.day && touched.dob?.day)}
-          />
-          <BlankSpace width={wp(1)} />
-          <InputField
             ref={monthRef}
             maxLength={2}
             inputTextFont={FontsVariant.FigtreeRegular}
@@ -330,11 +311,30 @@ const EditProfile = () => {
             value={values.dob.month?.toString()}
             onChangeText={text => {
               setFieldValue('dob.month', text);
-              if (text.length === 2) yearRef.current?.focus();
+              if (text.length === 2) dayRef.current?.focus();
             }}
             onBlur={handleBlur('dob.month')}
             error={errors.dob?.month}
             isEnableError={!!(errors.dob?.month && touched.dob?.month)}
+          />
+          <BlankSpace width={wp(1)} />
+          <InputField
+            ref={dayRef}
+            maxLength={2}
+            inputTextFont={FontsVariant.FigtreeRegular}
+            inputTextSize={textSize.small_2xl}
+            variant={InputVariant.SECONDARY}
+            placeHolder={translate(lngKey.DD)}
+            keyboardType="numeric"
+            value={values.dob.day?.toString()}
+            width={wp(20)}
+            onChangeText={text => {
+              setFieldValue('dob.day', text);
+              if (text.length === 2) yearRef.current?.focus();
+            }}
+            onBlur={handleBlur('dob.day')}
+            error={errors.dob?.day}
+            isEnableError={!!(errors.dob?.day && touched.dob?.day)}
           />
           <BlankSpace width={wp(1)} />
           <InputField
