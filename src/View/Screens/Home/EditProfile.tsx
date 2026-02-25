@@ -36,6 +36,7 @@ import {
 import {
   formatDateOfBirth,
   isCaregiver,
+  isClient,
   parseDateString,
   validateDateOfBirth,
 } from '../../../Utils/utilsMethods';
@@ -71,6 +72,8 @@ const EditProfile = () => {
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const token = useAppSelector(state => state.AuthSlice.TOKEN);
   const service = useAppSelector(state => state.MasterDataSlice.SERVICE);
+
+  console.log('USER ROLE ===>', userDetails?.role);
 
   //initial state update.
   const buildInitialUserInfoValues = (
@@ -432,7 +435,8 @@ const EditProfile = () => {
           multiline={true}
         />
         <BlankSpace height={hp(2)} />
-        {isCaregiver(userDetails?.role) && (
+        {/* {isCaregiver(userDetails?.role) && ( */}
+        {(isCaregiver(userDetails?.role) || isClient(userDetails?.role)) && (
           <CustomDropdown
             dropdownPosition={'top'}
             label={translate(lngKey.Services)}
