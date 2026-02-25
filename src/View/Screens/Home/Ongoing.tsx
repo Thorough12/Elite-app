@@ -45,7 +45,6 @@ const Ongoing: React.FC<PropsWithChildren<CareGiverServiceHistory>> = ({ islocat
 
   // Initial fetch
   useEffect(() => {
-    console.log('useEffect');
     fetchUpcomingAppointments(
       { page: 1, limit: PAGE_LIMIT },
       {

@@ -38,7 +38,7 @@ export const initialState: AppointmentStateType = {
     APPOINTMENT_ID: '',
     EVV_DATA: {
         evvListData: [],
-        start_date:"" as string,
+        start_date: "" as string,
         end_date: "" as string
     },
 };
@@ -166,12 +166,12 @@ export const AppointmentSlice = createSlice({
                 care_plan: action.payload?.care_plan ?? [],
             };
         },
-        
+
         updateCarePlanCompletion: (state, action: PayloadAction<{ carePlanId: string }>) => {
             if (state.APPOINTMENT_DETAILS?.schedule?.schedule_careplan) {
-                state.APPOINTMENT_DETAILS.schedule.schedule_careplan = 
-                    state.APPOINTMENT_DETAILS.schedule.schedule_careplan.map(carePlan => 
-                        carePlan.id === action.payload.carePlanId 
+                state.APPOINTMENT_DETAILS.schedule.schedule_careplan =
+                    state.APPOINTMENT_DETAILS.schedule.schedule_careplan.map(carePlan =>
+                        carePlan.id === action.payload.carePlanId
                             ? { ...carePlan, is_completed: true }
                             : carePlan
                     );
@@ -195,17 +195,25 @@ export const AppointmentSlice = createSlice({
         },
 
 
-        setEvv: (state, action: PayloadAction<{ evvListData: EvvData[], start_date: string, end_date:string }>) => {
+        setEvv: (state, action: PayloadAction<{ evvListData: EvvData[], start_date: string, end_date: string }>) => {
             state.EVV_DATA.evvListData = action.payload.evvListData;
             state.EVV_DATA.start_date = action.payload.start_date;
             state.EVV_DATA.end_date = action.payload.end_date;
         },
 
-        addEvv: (state, action: PayloadAction<{ evvListData: EvvData[], start_date: string, end_date:string }>) => {
+        addEvv: (state, action: PayloadAction<{ evvListData: EvvData[], start_date: string, end_date: string }>) => {
             state.EVV_DATA.evvListData = [...state.EVV_DATA.evvListData, ...action.payload.evvListData];
             state.EVV_DATA.start_date = action.payload.start_date;
             state.EVV_DATA.end_date = action.payload.end_date;
         },
+
+        clearAppointmentDetails: (state) => {
+            state.APPOINTMENT_DETAILS = {
+                schedule: {} as ScheduleDetails,
+                care_plan: [],
+            };
+        },
+
     },
 });
 
@@ -233,7 +241,8 @@ export const {
     updateCarePlanCompletion,
     addNoteInAppointmentDetails,
     setEvv,
-    addEvv
+    addEvv,
+    clearAppointmentDetails
 } = AppointmentSlice.actions;
 
 export const newAppointment = (state: RootState) => state.AppointmentSlice.NEW_APPOINTMENT;

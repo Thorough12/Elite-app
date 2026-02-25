@@ -24,11 +24,14 @@ import {
 import { errorTypes, LanguageType, UserTypes } from '../../Types/types';
 import { useAppDispatch } from '../../Adapter/Redux/Store/useAppDispatch';
 import {
+  logoutAuth,
   setLanguage,
   setRefreshToken,
   setToken,
   setUser,
 } from '../../Model/Auth/authSlice';
+import { logoutDashboard } from '../../Model/Client/dashboardSlice';
+import { logoutAppointment } from '../../Model/Appointment/appointmentSlice';
 import { useMutation } from '@tanstack/react-query';
 import { END_POINTS } from '../../Utils/constants';
 import { apiServices } from '../../Adapter/Axios/axiosService';
@@ -41,6 +44,7 @@ import {
 } from '../../Utils/apiCommonMethods';
 import {
   getAndSetFcmToken,
+  getDeviceState,
   isCaregiver,
   setTheUserLanguage,
 } from '../../Utils/utilsMethods';
@@ -66,13 +70,24 @@ const Splash = ({ navigation }: Props): JSX.Element => {
         : navigation.replace(Screens.TabScreen);
     });
 
+  // Helper to clear store and navigate to Welcome
+  const clearAndNavigate = () => {
+    AsyncStorageController.CLEAR_ALL();
+    dispatch(logoutAuth());
+    dispatch(logoutDashboard());
+    dispatch(logoutAppointment());
+    setTimeout(() => {
+      navigation.replace(Screens.Welcome);
+    }, 200);
+  };
+
   useEffect(() => {
     const checkToken = async () => {
       const getLanguage: LanguageType = await AsyncStorageController.GET_DATA(
         PersistanceStorageKey.LANGUAGE,
       );
       if (getLanguage) {
-        console.log('set language.................', getLanguage)
+        // console.log('set language.................', getLanguage)
         dispatch(setLanguage(getLanguage));
         i18n.changeLanguage(getLanguage.value)
       }
@@ -97,13 +112,30 @@ const Splash = ({ navigation }: Props): JSX.Element => {
           }, 1000);
         }
       } else {
-        // AsyncStorageController.CLEAR_ALL();
-        setTimeout(() => {
-          navigation.replace(Screens.Welcome);
-        },
-          1000
-        );
-
+        // Remember me not set — call logout API if tokens exist, then clear store
+        if (tokens) {
+          try {
+            await apiServices.postCall(
+              END_POINTS.LOGOUT,
+              {
+                refresh_token: tokens.refresh_token,
+                mobile_id: getDeviceState().device_id,
+              },
+              {},
+              {
+                Authorization: `Bearer ${tokens.access_token}`,
+              },
+            );
+          } catch (error) {
+            console.log('Splash logout error:', error);
+          } finally {
+            clearAndNavigate();
+          }
+        } else {
+          setTimeout(() => {
+            navigation.replace(Screens.Welcome);
+          }, 1000);
+        }
       }
     };
     //Check the token and get the details
