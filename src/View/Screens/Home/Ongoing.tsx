@@ -15,6 +15,7 @@ import { Screens } from '../../../Adapter/Navigation/screenTypes';
 import { BlankSpace } from '../../Components/BlankSpace';
 import { CustomPaginatedFlatList } from '../../Components/CustomPaginatedFlatList';
 import { OngoingComp } from '../../Components/OngoingComp';
+import { WWAnimatedView } from '../../Components/atoms';
 
 type CareGiverServiceHistory = {
   islocation?: boolean;
@@ -104,14 +105,16 @@ const Ongoing: React.FC<PropsWithChildren<CareGiverServiceHistory>> = ({ islocat
   }
 
   // for render the card items
-  const renderCard = ({ item }: { item: any }) => (
-    <OngoingComp
-      item={item}
-      isLocation={islocation}
-      onViewDetails={() => onViewDetails(item)}
-      onCancel={() => onCancel && onCancel(item)}
-      onReschedule={() => onReschedule && onReschedule(item)}
-    />
+  const renderCard = ({ item, index }: { item: any, index: number }) => (
+    <WWAnimatedView key={item?.id || index} type="slideScale" duration={200} delay={index * 50}>
+      <OngoingComp
+        item={item}
+        isLocation={islocation}
+        onViewDetails={() => onViewDetails(item)}
+        onCancel={() => onCancel && onCancel(item)}
+        onReschedule={() => onReschedule && onReschedule(item)}
+      />
+    </WWAnimatedView>
   );
 
   return (

@@ -13,6 +13,7 @@ import { JobItem } from '../../../../Types/ComplainsFormType';
 import JobPostSkeleton from '../../../../Model/Skeleton/JobPostSkeleton';
 import { useTranslate } from '../../../../i18n/useTranslate';
 import { ScrollView, TouchableOpacity } from 'react-native';
+import { WWAnimatedView } from '../../../Components/atoms';
 
 const JobPost = ({ onJobPress }: { onJobPress: (item: JobItem) => void }) => {
   const { wp, hp } = useResponsive();
@@ -55,14 +56,16 @@ const JobPost = ({ onJobPress }: { onJobPress: (item: JobItem) => void }) => {
     }
   };
 
-  const renderItem = ({ item }: { item: JobItem }) => (
+  const renderItem = ({ item, index }: { item: JobItem, index: number }) => (
     <>
       <BlankSpace height={hp(1.5)} />
-      <CareGiverJobPostComp
-        data={item}
-        cardWidth={wp(89)}
-        onPress={() => onJobPress(item)}
-      />
+      <WWAnimatedView key={`job-${item?.id || index}`} type="slideScale" duration={200} delay={index * 50}>
+        <CareGiverJobPostComp
+          data={item}
+          cardWidth={wp(89)}
+          onPress={() => onJobPress(item)}
+        />
+      </WWAnimatedView>
     </>
   );
   return (

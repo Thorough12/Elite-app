@@ -75,6 +75,7 @@ import { ImageViewModal } from '../../Components/ImageViewModal';
 import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
 import { useBehavior } from '../../../Hooks/useBehavior';
+import { WWAnimatedView } from '../../Components/atoms';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Chat>;
 
@@ -478,24 +479,26 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
 
   const renderHeader = () => {
     return (
-      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-        <View style={{ flex: 1 }}>
-          <CommonHeader title={isGroup ? `${groupDetails?.name} . ${groupDetails?.members?.length} members` : otherUser?.name} isBack={true} isThreedot={false} />
+      <WWAnimatedView type="zoomIn" duration={300} delay={100}>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <View style={{ flex: 1 }}>
+            <CommonHeader title={isGroup ? `${groupDetails?.name} . ${groupDetails?.members?.length} members` : otherUser?.name} isBack={true} isThreedot={false} />
+          </View>
+          {!isGroup && (
+            <TouchableOpacity
+              onPress={handleClearChat}
+              style={{
+                position: 'absolute',
+                right: 16,
+                top: 16,
+                padding: 8,
+              }}
+            >
+              <Icon name="broom" size={24} color={'#D32F2F'} />
+            </TouchableOpacity>
+          )}
         </View>
-        {!isGroup && (
-          <TouchableOpacity
-            onPress={handleClearChat}
-            style={{
-              position: 'absolute',
-              right: 16,
-              top: 16,
-              padding: 8,
-            }}
-          >
-            <Icon name="broom" size={24} color={'#D32F2F'} />
-          </TouchableOpacity>
-        )}
-      </View>
+      </WWAnimatedView>
     );
   };
 
@@ -610,6 +613,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
           );
 
           return (
+            // <WWAnimatedView key={`message-${item.id}`} type="zoomIn" duration={100} delay={index * 10}>
             <TouchableWithoutFeedback
               disabled={item.isDeleted}
               onPress={() => setSelectedMessageId(null)}>
@@ -826,6 +830,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                 </TouchableOpacity>
               </View>
             </TouchableWithoutFeedback>
+            // </WWAnimatedView>
           );
         }}
       />
@@ -834,196 +839,198 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
 
   const renderChatTypingSection = () => {
     return (
-      <View
-        style={{
-          backgroundColor: '#fff',
-          // backgroundColor: 'yellow', // For testing
-          width: wp(100),
-          minHeight: hp(10), // Use minHeight instead of fixed height
-          shadowColor: 'gray',
-          shadowOffset: { width: 0, height: -3 },
-          shadowOpacity: 0.5,
-          paddingHorizontal: getResponsiveValue(undefined, wp(1), wp(3), wp(4)),
-          shadowRadius: 4,
-          elevation: 8,
-          // paddingBottom: Platform.OS === 'ios' ? hp(2) : hp(3),
-          position: 'relative', // Ensure proper positioning
-          zIndex: 10, // Add z-index to ensure it stays on top
-        }}>
+      <WWAnimatedView type="zoomIn" duration={300} delay={100}>
         <View
           style={{
-            flexDirection: 'row',
-            alignItems: 'center', // Changed from 'center' to 'flex-end'
-            marginHorizontal: getResponsiveValue(wp(5), wp(5), wp(2), wp(2)),
-            // marginBottom: hp(2),
-            borderRadius: wp(10),
-            paddingHorizontal: getResponsiveValue(wp(2), wp(2), wp(2), wp(1)),
-            // paddingVertical: getResponsiveValue(undefined, hp(1), undefined, hp(1)),
-            // backgroundColor: Colors.secondary_001,
-            borderWidth: wp(0.3),
-            minHeight: getResponsiveValue(wp(13), hp(13), wp(13), hp(13)), // Use minHeight for dynamic height
-            marginTop: hp(1.5),
-            borderColor: Colors.secondary_002,
-            // backgroundColor: 'red'
+            backgroundColor: '#fff',
+            // backgroundColor: 'yellow', // For testing
+            width: wp(100),
+            minHeight: hp(10), // Use minHeight instead of fixed height
+            shadowColor: 'gray',
+            shadowOffset: { width: 0, height: -3 },
+            shadowOpacity: 0.5,
+            paddingHorizontal: getResponsiveValue(undefined, wp(1), wp(3), wp(4)),
+            shadowRadius: 4,
+            elevation: 8,
+            // paddingBottom: Platform.OS === 'ios' ? hp(2) : hp(3),
+            position: 'relative', // Ensure proper positioning
+            zIndex: 10, // Add z-index to ensure it stays on top
           }}>
+          <View
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center', // Changed from 'center' to 'flex-end'
+              marginHorizontal: getResponsiveValue(wp(5), wp(5), wp(2), wp(2)),
+              // marginBottom: hp(2),
+              borderRadius: wp(10),
+              paddingHorizontal: getResponsiveValue(wp(2), wp(2), wp(2), wp(1)),
+              // paddingVertical: getResponsiveValue(undefined, hp(1), undefined, hp(1)),
+              // backgroundColor: Colors.secondary_001,
+              borderWidth: wp(0.3),
+              minHeight: getResponsiveValue(wp(13), hp(13), wp(13), hp(13)), // Use minHeight for dynamic height
+              marginTop: hp(1.5),
+              borderColor: Colors.secondary_002,
+              // backgroundColor: 'red'
+            }}>
 
-          {/* Plus Button */}
-          <View style={{
-            position: 'relative',
-            // marginBottom: wp(1.5), // Add margin to align with text input
-          }}>
+            {/* Plus Button */}
+            <View style={{
+              position: 'relative',
+              // marginBottom: wp(1.5), // Add margin to align with text input
+            }}>
+              <TouchableOpacity
+                style={{
+                  height: getResponsiveValue(wp(10), wp(10), wp(8), wp(6)),
+                  width: getResponsiveValue(wp(10), wp(10), wp(8), wp(6)),
+                  borderRadius: wp(5),
+                  backgroundColor: Colors.secondary_024,
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  borderWidth: 1,
+                  borderColor: Colors.secondary_002,
+                }}
+                onPress={() => setShowAttachmentOptions(!showAttachmentOptions)}
+              >
+                <CustomImage
+                  source={images.add}
+                  resizeMode="contain"
+                  height={getResponsiveValue(wp(5), wp(5), wp(4), wp(3))}
+                  width={getResponsiveValue(wp(5), wp(5), wp(4), wp(3))}
+                />
+              </TouchableOpacity>
+
+              {showAttachmentOptions && (
+                <View
+                  style={{
+                    position: 'absolute',
+                    left: getResponsiveValue(-wp(5), -wp(5), -wp(5), -wp(0)),
+                    bottom: wp(12) + 8,
+                    width: wp(100),
+                    height: hp(100),
+                    zIndex: 1000, // Increased z-index
+                    justifyContent: 'flex-end',
+                    alignItems: 'flex-start',
+                  }}
+                >
+                  <TouchableOpacity
+                    style={{
+                      position: 'absolute',
+                      width: '100%',
+                      height: '100%',
+                    }}
+                    activeOpacity={1}
+                    onPress={() => setShowAttachmentOptions(false)}
+                  />
+
+                  {/* Floating Menu */}
+                  <View
+                    style={{
+                      width: 160,
+                      alignSelf: 'flex-start',
+                    }}
+                  >
+                    <TouchableOpacity
+                      onPress={handleSelectImage}
+                      style={{
+                        marginBottom: 12,
+                        borderRadius: 12,
+                        backgroundColor: '#fff',
+                        elevation: 8,
+                        shadowColor: '#000',
+                        shadowOffset: { width: 0, height: 2 },
+                        shadowOpacity: 0.2,
+                        shadowRadius: 8,
+                        paddingVertical: 12,
+                        paddingHorizontal: 16,
+                      }}
+                    >
+                      <Text style={{ color: '#333', fontWeight: '500', fontSize: getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.medium_1x, textSize.small_1x) }}>{translate(lngKey.SelectImage)}</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      onPress={handleSelectFile}
+                      style={{
+                        borderRadius: 12,
+                        backgroundColor: '#fff',
+                        elevation: 8,
+                        shadowColor: '#000',
+                        shadowOffset: { width: 0, height: 2 },
+                        shadowOpacity: 0.2,
+                        shadowRadius: 8,
+                        paddingVertical: 12,
+                        paddingHorizontal: 16,
+                      }}
+                    >
+                      <Text style={{ color: '#333', fontWeight: '500', fontSize: getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.medium_1x, textSize.small_1x) }}>{translate(lngKey.SelectFile)}</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              )}
+            </View>
+
+            {/* TextInput Area */}
+            <View
+              style={{
+                flex: 1,
+                backgroundColor: '#FFFFFF',
+                // backgroundColor: 'red',
+                borderRadius: wp(10),
+                paddingHorizontal: getResponsiveValue(wp(3), wp(3), wp(3), wp(0)),
+                // paddingVertical: getResponsiveValue(wp(2), wp(2), wp(2), wp(0.3)), // Reduced padding
+                marginHorizontal: getResponsiveValue(wp(2), wp(2), wp(0), wp(2)),
+                height: getResponsiveValue(hp(5), wp(5), hp(5), wp(5)), // Add maxHeight to prevent excessive growth
+              }}>
+              <TextInput
+                placeholder={translate(lngKey.TypeYourMessage)}
+                placeholderTextColor={'#ACACAC'}
+                style={{
+                  fontFamily: FontsVariant.FigtreeRegular,
+                  fontSize: getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.medium_3x, textSize.medium_3x),
+                  color: Colors.secondary_006,
+                  // paddingVertical: wp(1),
+                  paddingHorizontal: 0,
+                  top: hp(0.5),
+                  textAlignVertical: 'center', // For Android
+                  // minHeight: wp(8), // Minimum height for text input
+                  // maxHeight: wp(20), // Maximum height before scrolling
+                }}
+                multiline={true}
+                value={input}
+                onChangeText={setInput}
+                onFocus={() => setSelectedMessageId(null)}
+                scrollEnabled={true} // Allow scrolling when text exceeds maxHeight
+              />
+            </View>
+
+            {/* Send Button */}
             <TouchableOpacity
               style={{
                 height: getResponsiveValue(wp(10), wp(10), wp(8), wp(6)),
                 width: getResponsiveValue(wp(10), wp(10), wp(8), wp(6)),
                 borderRadius: wp(5),
-                backgroundColor: Colors.secondary_024,
+                backgroundColor: Colors.default_001,
                 justifyContent: 'center',
                 alignItems: 'center',
-                borderWidth: 1,
-                borderColor: Colors.secondary_002,
+                // marginBottom: wp(1.5), // Add margin to align with text input
               }}
-              onPress={() => setShowAttachmentOptions(!showAttachmentOptions)}
+              onPress={() => {
+                isGroup ? handleSendGroupMessage() : handleSendMessage()
+              }}
+              disabled={isUploading}
             >
-              <CustomImage
-                source={images.add}
-                resizeMode="contain"
-                height={getResponsiveValue(wp(5), wp(5), wp(4), wp(3))}
-                width={getResponsiveValue(wp(5), wp(5), wp(4), wp(3))}
-              />
-            </TouchableOpacity>
-
-            {showAttachmentOptions && (
-              <View
-                style={{
-                  position: 'absolute',
-                  left: getResponsiveValue(-wp(5), -wp(5), -wp(5), -wp(0)),
-                  bottom: wp(12) + 8,
-                  width: wp(100),
-                  height: hp(100),
-                  zIndex: 1000, // Increased z-index
-                  justifyContent: 'flex-end',
-                  alignItems: 'flex-start',
-                }}
-              >
-                <TouchableOpacity
-                  style={{
-                    position: 'absolute',
-                    width: '100%',
-                    height: '100%',
-                  }}
-                  activeOpacity={1}
-                  onPress={() => setShowAttachmentOptions(false)}
+              {isUploading ? (
+                <ActivityIndicator size="small" color="#fff" />
+              ) : (
+                <CustomImage
+                  source={images.share}
+                  resizeMode="contain"
+                  height={getResponsiveValue(wp(5), wp(5), wp(4), wp(3))}
+                  width={getResponsiveValue(wp(5), wp(5), wp(4), wp(3))}
                 />
-
-                {/* Floating Menu */}
-                <View
-                  style={{
-                    width: 160,
-                    alignSelf: 'flex-start',
-                  }}
-                >
-                  <TouchableOpacity
-                    onPress={handleSelectImage}
-                    style={{
-                      marginBottom: 12,
-                      borderRadius: 12,
-                      backgroundColor: '#fff',
-                      elevation: 8,
-                      shadowColor: '#000',
-                      shadowOffset: { width: 0, height: 2 },
-                      shadowOpacity: 0.2,
-                      shadowRadius: 8,
-                      paddingVertical: 12,
-                      paddingHorizontal: 16,
-                    }}
-                  >
-                    <Text style={{ color: '#333', fontWeight: '500', fontSize: getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.medium_1x, textSize.small_1x) }}>{translate(lngKey.SelectImage)}</Text>
-                  </TouchableOpacity>
-                  <TouchableOpacity
-                    onPress={handleSelectFile}
-                    style={{
-                      borderRadius: 12,
-                      backgroundColor: '#fff',
-                      elevation: 8,
-                      shadowColor: '#000',
-                      shadowOffset: { width: 0, height: 2 },
-                      shadowOpacity: 0.2,
-                      shadowRadius: 8,
-                      paddingVertical: 12,
-                      paddingHorizontal: 16,
-                    }}
-                  >
-                    <Text style={{ color: '#333', fontWeight: '500', fontSize: getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.medium_1x, textSize.small_1x) }}>{translate(lngKey.SelectFile)}</Text>
-                  </TouchableOpacity>
-                </View>
-              </View>
-            )}
+              )}
+            </TouchableOpacity>
           </View>
-
-          {/* TextInput Area */}
-          <View
-            style={{
-              flex: 1,
-              backgroundColor: '#FFFFFF',
-              // backgroundColor: 'red',
-              borderRadius: wp(10),
-              paddingHorizontal: getResponsiveValue(wp(3), wp(3), wp(3), wp(0)),
-              // paddingVertical: getResponsiveValue(wp(2), wp(2), wp(2), wp(0.3)), // Reduced padding
-              marginHorizontal: getResponsiveValue(wp(2), wp(2), wp(0), wp(2)),
-              height: getResponsiveValue(hp(5), wp(5), hp(5), wp(5)), // Add maxHeight to prevent excessive growth
-            }}>
-            <TextInput
-              placeholder={translate(lngKey.TypeYourMessage)}
-              placeholderTextColor={'#ACACAC'}
-              style={{
-                fontFamily: FontsVariant.FigtreeRegular,
-                fontSize: getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.medium_3x, textSize.medium_3x),
-                color: Colors.secondary_006,
-                // paddingVertical: wp(1),
-                paddingHorizontal: 0,
-                top: hp(0.5),
-                textAlignVertical: 'center', // For Android
-                // minHeight: wp(8), // Minimum height for text input
-                // maxHeight: wp(20), // Maximum height before scrolling
-              }}
-              multiline={true}
-              value={input}
-              onChangeText={setInput}
-              onFocus={() => setSelectedMessageId(null)}
-              scrollEnabled={true} // Allow scrolling when text exceeds maxHeight
-            />
-          </View>
-
-          {/* Send Button */}
-          <TouchableOpacity
-            style={{
-              height: getResponsiveValue(wp(10), wp(10), wp(8), wp(6)),
-              width: getResponsiveValue(wp(10), wp(10), wp(8), wp(6)),
-              borderRadius: wp(5),
-              backgroundColor: Colors.default_001,
-              justifyContent: 'center',
-              alignItems: 'center',
-              // marginBottom: wp(1.5), // Add margin to align with text input
-            }}
-            onPress={() => {
-              isGroup ? handleSendGroupMessage() : handleSendMessage()
-            }}
-            disabled={isUploading}
-          >
-            {isUploading ? (
-              <ActivityIndicator size="small" color="#fff" />
-            ) : (
-              <CustomImage
-                source={images.share}
-                resizeMode="contain"
-                height={getResponsiveValue(wp(5), wp(5), wp(4), wp(3))}
-                width={getResponsiveValue(wp(5), wp(5), wp(4), wp(3))}
-              />
-            )}
-          </TouchableOpacity>
-        </View>
-      </View >
+        </View >
+      </WWAnimatedView>
     );
   };
 

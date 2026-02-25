@@ -1,6 +1,6 @@
 /* eslint-disable react-native/no-inline-styles */
 import { FlatList, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import React, { useState } from 'react';
+import React, { JSX, useState } from 'react';
 import Background from '../../Components/Background';
 import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
@@ -22,6 +22,7 @@ import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
 import { useDimensions } from '../../../Hooks/responsive';
 import { ScrollView } from 'react-native-gesture-handler';
+import { WWAnimatedView } from '../../Components/atoms';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Support>;
 const Support = ({ navigation }: Props): JSX.Element => {
@@ -33,17 +34,19 @@ const Support = ({ navigation }: Props): JSX.Element => {
   const styles = StyleSheet.create({});
 
   const renderHeader = () => {
-    return <CommonHeader title={translate(lngKey.Support1)} isBack={true} />;
+    return <WWAnimatedView type="zoomIn" duration={400} delay={100}><CommonHeader title={translate(lngKey.Support1)} isBack={true} /></WWAnimatedView>;
   };
   const renderTitle = () => {
     return (
       <View style={{ paddingHorizontal: wp(5) }}>
-        <CustomText
-          text={translate(lngKey.Helpwithqueries)}
-          fontFamily={FontsVariant.FigtreeSemiBold}
-          fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_2xl)}
-          color={Colors.secondary_003}
-        />
+        <WWAnimatedView type="slideScale" duration={300} delay={0}>
+          <CustomText
+            text={translate(lngKey.Helpwithqueries)}
+            fontFamily={FontsVariant.FigtreeSemiBold}
+            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_2xl)}
+            color={Colors.secondary_003}
+          />
+        </WWAnimatedView>
       </View>
     );
   };
@@ -350,48 +353,50 @@ const Support = ({ navigation }: Props): JSX.Element => {
         }}>
         {menuItems.map((item, index) => (
           <React.Fragment key={index}>
-            <View
-              style={{
-                flexDirection: 'row',
-                paddingHorizontal: itemPaddingHorizontal,
-                marginTop: itemMarginTop,
-                alignItems: 'center',
-              }}>
-              <CustomImage
-                source={item.icon}
-                resizeMode="contain"
-                height={iconSize}
-                width={iconSize}
-              />
-              <BlankSpace width={iconSpacing} />
-              <CustomText
-                text={item.text}
-                fontFamily={FontsVariant.FigtreeRegular}
-                fontSize={textFontSize}
-                color={Colors.secondary_003}
-              />
-              <TouchableOpacity
-                onPress={() => navigation.navigate(item.screen)}
+            <WWAnimatedView type="slideScale" duration={200} delay={(index + 1) * 50}>
+              <View
                 style={{
-                  backgroundColor: Colors.secondary_007,
-                  borderRadius: buttonBorderRadius,
-                  height: buttonSize,
-                  width: buttonSize,
+                  flexDirection: 'row',
+                  paddingHorizontal: itemPaddingHorizontal,
+                  marginTop: itemMarginTop,
                   alignItems: 'center',
-                  justifyContent: 'center',
-                  position: 'absolute',
-                  right: buttonRight,
-                  borderWidth: buttonBorderWidth,
-                  borderColor: Colors.default_001,
                 }}>
                 <CustomImage
-                  source={images.sidearrow}
+                  source={item.icon}
                   resizeMode="contain"
-                  height={arrowIconSize}
-                  width={arrowIconSize}
+                  height={iconSize}
+                  width={iconSize}
                 />
-              </TouchableOpacity>
-            </View>
+                <BlankSpace width={iconSpacing} />
+                <CustomText
+                  text={item.text}
+                  fontFamily={FontsVariant.FigtreeRegular}
+                  fontSize={textFontSize}
+                  color={Colors.secondary_003}
+                />
+                <TouchableOpacity
+                  onPress={() => navigation.navigate(item.screen)}
+                  style={{
+                    backgroundColor: Colors.secondary_007,
+                    borderRadius: buttonBorderRadius,
+                    height: buttonSize,
+                    width: buttonSize,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    position: 'absolute',
+                    right: buttonRight,
+                    borderWidth: buttonBorderWidth,
+                    borderColor: Colors.default_001,
+                  }}>
+                  <CustomImage
+                    source={images.sidearrow}
+                    resizeMode="contain"
+                    height={arrowIconSize}
+                    width={arrowIconSize}
+                  />
+                </TouchableOpacity>
+              </View>
+            </WWAnimatedView>
             <BlankSpace height={itemBottomSpacing} />
 
             {index < menuItems.length - 1 && (

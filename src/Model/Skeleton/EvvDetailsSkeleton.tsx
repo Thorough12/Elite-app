@@ -28,17 +28,17 @@ const EvvItemSkeleton = () => {
 
 
                             <View style={styles.detailsContainerSkeleton}>
-                              
+
                                 <View style={styles.spacer} />
                                 {/* Show Tasks Button Skeleton */}
-                                <View style={ {
+                                <View style={{
                                     flex: 1, borderRadius: 10,
                                     height: hp(4),
                                     alignSelf: 'center',
                                 }} />
-                               
+
                                 <View style={styles.spacer} />
-                              
+
                                 <View style={styles.showTasksButtonSkeleton} />
                             </View>
 
@@ -90,19 +90,19 @@ const makeStyles = (
             height: hp(1.5),
             borderRadius: 4,
         },
-       
-       
+
+
         detailsContainerSkeleton: {
             flex: 1.6,
             height: hp(6.3),
             flexDirection: 'row',
             alignItems: 'center',
         },
-      
+
         spacer: {
             width: wp(2),
         },
-     
+
         showTasksButtonSkeleton: {
             flex: 0.6,
             borderRadius: 10,

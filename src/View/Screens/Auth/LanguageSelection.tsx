@@ -1,5 +1,5 @@
 import { ScrollView, StatusBar, StyleSheet, Text, View } from 'react-native';
-import React, { useState } from 'react';
+import React, { JSX, useState } from 'react';
 import Background from '../../Components/Background';
 import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
@@ -36,6 +36,7 @@ import { ErrorMethods } from '../../../Utils/ErrorHandler';
 import { colorLog } from '../../../Utils/colorLog';
 import { t } from 'i18next';
 import { useDimensions } from '../../../Hooks/responsive';
+import { WWAnimatedView } from '../../Components/atoms';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.LanguageSelection>;
 const LanguageSelection = ({ navigation }: Props): JSX.Element => {
@@ -102,7 +103,7 @@ const LanguageSelection = ({ navigation }: Props): JSX.Element => {
 
   const renderTitle = () => {
     return (
-      <>
+      <WWAnimatedView type="zoomIn" duration={400} delay={100}>
         <View style={{
           paddingHorizontal: wp(5),
           paddingTop: getResponsiveValue(hp(1), hp(4), hp(2), hp(2))
@@ -116,7 +117,7 @@ const LanguageSelection = ({ navigation }: Props): JSX.Element => {
           />
           <BlankSpace height={hp(1)} />
           <CustomText
-            text={getOrientationValue(translate(lngKey.pleaseChooseYourPreferred),translate(lngKey.pleaseChooseYourPreferredOneLine))}
+            text={getOrientationValue(translate(lngKey.pleaseChooseYourPreferred), translate(lngKey.pleaseChooseYourPreferredOneLine))}
             fontFamily={FontsVariant.FigtreeRegular}
             fontSize={getResponsiveValue(textSize.small_5xl, textSize.small_1xl, textSize.small_4x, textSize.small_1xl)}
             // fontSize={isPortrait ? textSize.small_3x : textSize.small_4x}
@@ -124,53 +125,57 @@ const LanguageSelection = ({ navigation }: Props): JSX.Element => {
           />
           <BlankSpace height={hp(1)} />
         </View>
-      </>
+      </WWAnimatedView>
     );
   };
 
   const renderButton = () => {
     return (
-      <View style={{ paddingHorizontal: wp(5) }}>
-        <Button
-          isButtonDisabled={language.value == '' && language.language == ''}
-          titleSize={getResponsiveValue(
-            SizeType.small_5x,
-            SizeType.medium_2x,
-            SizeType.medium_4x,
-            SizeType.medium_5x
-          )}
-          height={getResponsiveValue(hp(6.9), hp(13), hp(6.9), hp(10))}
-          width={wp(90)}
-          title={translate(lngKey.Continue)}
-          onPress={async () => {
-            await AsyncStorageController.SET_DATA(
-              PersistanceStorageKey.LANGUAGE,
-              language,
-            );
-            i18n.changeLanguage(language.value);
-            navigation.replace(Screens.SignUp);
-          }}
-          variant={ButtonVariant.defaultBackground}
-        />
-      </View>
+      <WWAnimatedView type="zoomIn" delay={300}>
+        <View style={{ paddingHorizontal: wp(5) }}>
+          <Button
+            isButtonDisabled={language.value == '' && language.language == ''}
+            titleSize={getResponsiveValue(
+              SizeType.small_5x,
+              SizeType.medium_2x,
+              SizeType.medium_4x,
+              SizeType.medium_5x
+            )}
+            height={getResponsiveValue(hp(6.9), hp(13), hp(6.9), hp(10))}
+            width={wp(90)}
+            title={translate(lngKey.Continue)}
+            onPress={async () => {
+              await AsyncStorageController.SET_DATA(
+                PersistanceStorageKey.LANGUAGE,
+                language,
+              );
+              i18n.changeLanguage(language.value);
+              navigation.replace(Screens.SignUp);
+            }}
+            variant={ButtonVariant.defaultBackground}
+          />
+        </View>
+      </WWAnimatedView>
     );
   };
 
   const renderButtonForChange = () => {
     return (
-      <View style={{ paddingHorizontal: wp(5) }}>
-        <Button
-          isButtonDisabled={language.value == '' && language.language == ''}
-          titleSize={isPortrait ? getSize(SizeType.small_5x) : getSize(SizeType.medium_2x)}
-          height={hp(6.9)}
-          width={wp(90)}
-          title={translate(lngKey.saveChange)}
-          onPress={() =>
-            mutedLanguageChange({ body: { language: language.value } })
-          }
-          variant={ButtonVariant.defaultBackground}
-        />
-      </View>
+      <WWAnimatedView type="zoomIn" delay={300}>
+        <View style={{ paddingHorizontal: wp(5) }}>
+          <Button
+            isButtonDisabled={language.value == '' && language.language == ''}
+            titleSize={isPortrait ? getSize(SizeType.small_5x) : getSize(SizeType.medium_2x)}
+            height={hp(6.9)}
+            width={wp(90)}
+            title={translate(lngKey.saveChange)}
+            onPress={() =>
+              mutedLanguageChange({ body: { language: language.value } })
+            }
+            variant={ButtonVariant.defaultBackground}
+          />
+        </View>
+      </WWAnimatedView>
     );
   };
 
@@ -181,7 +186,9 @@ const LanguageSelection = ({ navigation }: Props): JSX.Element => {
         barStyle="dark-content"
       />
       {token != '' && (
-        <CommonHeader title={translate(lngKey.ChangeLanguage)} isBack={true} />
+        <WWAnimatedView type="zoomIn" duration={400} delay={100}>
+          <CommonHeader title={translate(lngKey.ChangeLanguage)} isBack={true} />
+        </WWAnimatedView>
       )}
       <BlankSpace height={hp(4)} />
       <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: hp(5) }}>

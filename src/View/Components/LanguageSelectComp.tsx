@@ -22,6 +22,7 @@ import { FontsVariant } from '../../Utils/fontsVariant';
 import { LanguageType } from '../../Types/types';
 import { useAppSelector } from '../../Adapter/Redux/Store/useAppSelector';
 import { useDimensions } from '../../Hooks/responsive';
+import { WWAnimatedView } from './atoms';
 
 interface LanguageSelectCompProps {
   onPress: (item: LanguageType) => void;
@@ -46,75 +47,77 @@ const LanguageSelectComp: React.FC<LanguageSelectCompProps> = ({ onPress }) => {
     onPress(item);
   };
 
-  const renderItem: ListRenderItem<LanguageType> = ({ item }) => {
+  const renderItem: ListRenderItem<LanguageType> = ({ item, index }) => {
     const selected = isSelected(item);
 
     return (
-      <TouchableOpacity
-        onPress={() => handlePress(item)}
-        style={styles.itemContainer(wp, hp) as ViewStyle}>
-        <View style={styles.imageContainer(wp, Colors, selected, hp) as ViewStyle}>
-          <View
-            style={{
-              height: getResponsiveValue(wp(11), wp(11), wp(11), wp(11)),
-              width: wp(11),
-              alignItems: 'center',
-              justifyContent: 'center',
-              backgroundColor: 'rgba(150, 103, 224, 0.17)',
-              borderRadius: wp(11) / 2,
-              position: 'relative',
-            }}>
-            {/* Language Flag */}
-            <CustomImage
-              source={item.img}
-              height={wp(9.5)}
-              width={wp(9.5)}
+      <WWAnimatedView type="slideScale" duration={150} delay={index * 40}>
+        <TouchableOpacity
+          onPress={() => handlePress(item)}
+          style={styles.itemContainer(wp, hp) as ViewStyle}>
+          <View style={styles.imageContainer(wp, Colors, selected, hp) as ViewStyle}>
+            <View
               style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                margin: 'auto',
-                borderRadius: wp(9.5) / 2,
-              }}
-            />
-
-            {selected && (
-              <View
+                height: getResponsiveValue(wp(11), wp(11), wp(11), wp(11)),
+                width: wp(11),
+                alignItems: 'center',
+                justifyContent: 'center',
+                backgroundColor: 'rgba(150, 103, 224, 0.17)',
+                borderRadius: wp(11) / 2,
+                position: 'relative',
+              }}>
+              {/* Language Flag */}
+              <CustomImage
+                source={item.img}
+                height={wp(9.5)}
+                width={wp(9.5)}
                 style={{
                   position: 'absolute',
                   top: 0,
-                  bottom: 0,
                   left: 0,
                   right: 0,
-                  borderRadius: wp(11) / 2,
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  backgroundColor: 'rgba(92, 45, 165, 0.8)',
-                }}>
-                <CustomImage
-                  source={require('../../Assets/Images/check.png')}
-                  height={wp(4)}
-                  width={wp(4)}
-                />
-              </View>
-            )}
-          </View>
+                  bottom: 0,
+                  margin: 'auto',
+                  borderRadius: wp(9.5) / 2,
+                }}
+              />
 
-          <BlankSpace height={hp(0.5)} />
-          <CustomText
-            text={item.language}
-            fontSize={isPortrait ? textSize.small_4x : textSize.small_1xl}
-            fontFamily={FontsVariant.FigtreeSemiBold}
-            color={selected ? Colors.secondary_001 : Colors.secondary_014}
-            style={{
-              textAlign: 'center',
-            }}
-          />
-          <BlankSpace height={hp(0.5)} />
-        </View>
-      </TouchableOpacity>
+              {selected && (
+                <View
+                  style={{
+                    position: 'absolute',
+                    top: 0,
+                    bottom: 0,
+                    left: 0,
+                    right: 0,
+                    borderRadius: wp(11) / 2,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    backgroundColor: 'rgba(92, 45, 165, 0.8)',
+                  }}>
+                  <CustomImage
+                    source={require('../../Assets/Images/check.png')}
+                    height={wp(4)}
+                    width={wp(4)}
+                  />
+                </View>
+              )}
+            </View>
+
+            <BlankSpace height={hp(0.5)} />
+            <CustomText
+              text={item.language}
+              fontSize={isPortrait ? textSize.small_4x : textSize.small_1xl}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              color={selected ? Colors.secondary_001 : Colors.secondary_014}
+              style={{
+                textAlign: 'center',
+              }}
+            />
+            <BlankSpace height={hp(0.5)} />
+          </View>
+        </TouchableOpacity>
+      </WWAnimatedView>
     );
   };
 

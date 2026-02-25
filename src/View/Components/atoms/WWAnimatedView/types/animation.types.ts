@@ -47,7 +47,7 @@ export interface WWAnimationConfig {
 }
 
 export interface WWAnimatedViewProps {
-    children: React.ReactNode;
+    children?: React.ReactNode;
     type?: WWAnimationType;
     duration?: number;
     delay?: number;

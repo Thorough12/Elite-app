@@ -227,9 +227,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
 
   const renderHeader = () => {
     return (
-      <WWAnimatedView
-        type="zoomIn"
-      >
+      <WWAnimatedView type="zoomIn">
         <CommonHeader title={translate(lngKey.Settings)} isBack={true} />
       </WWAnimatedView>
     )
@@ -410,7 +408,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
         <FlatList
           ListHeaderComponent={<WWAnimatedView
             type="zoomIn"
-            duration={300}
+            duration={200}
           >
             {renderProfileBar()}
             {isCaregiver(userDetails?.role) && (
@@ -430,8 +428,8 @@ const Settings = ({ navigation }: Props): JSX.Element => {
             <WWAnimatedView
               key={`settings-item-${index}`}
               type="slideScale"
-              duration={300}
-              delay={index * 100}
+              duration={200}
+              delay={index * 50}
             >
               <Pressable
                 style={[

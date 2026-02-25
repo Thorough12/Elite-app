@@ -24,6 +24,7 @@ import { JobItem } from '../../../Types/ComplainsFormType';
 import { CustomImage } from '../../Components/CustomImage';
 import { images } from '../../../Utils/ImagePath';
 import { ScrollView } from 'react-native';
+import { WWAnimatedView } from '../../Components/atoms';
 
 const Notification = () => {
   const { wp, hp } = useResponsive();
@@ -94,65 +95,73 @@ const Notification = () => {
 
   const renderHeader = () => {
     return (
-      <>
+      <WWAnimatedView type="zoomIn" duration={400} delay={100}>
         <CommonHeader title={translate(lngKey.Notification)} isBack={true} />
-      </>
+      </WWAnimatedView>
     );
   };
 
   const renderTopTab = () => {
     return (
-      <View style={styles.tabContainer}>
-        <TouchableOpacity
-          onPress={() => handleTabPress('General')}
-          style={[
-            styles.tabButton,
-            selectedTab === 'General' && styles.activeTabButton,
-          ]}>
-          <CustomText
-            text={translate(lngKey.General)}
-            fontSize={textSize.small_3x}
-            style={[
-              styles.tabText,
-              selectedTab === 'General' && styles.activeTabText,
-            ]}
-          />
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          onPress={() => handleTabPress('Complaince Form')}
-          style={[
-            styles.tabButton,
-            selectedTab === 'Complaince Form' && styles.activeTabButton,
-          ]}>
-          <CustomText
-            text={translate(lngKey.ComplainceForm)}
-            fontSize={textSize.small_3x}
-            style={[
-              styles.tabText,
-              selectedTab === 'Complaince Form' && styles.activeTabText,
-            ]}
-          />
-        </TouchableOpacity>
-
-        {isCaregiver(userDetails?.role) && (
+      <WWAnimatedView type="slideScale" duration={300} delay={200}>
+        <View style={styles.tabContainer}>
           <TouchableOpacity
-            onPress={() => handleTabPress('Job Post')}
+            onPress={() => handleTabPress('General')}
             style={[
               styles.tabButton,
-              selectedTab === 'Job Post' && styles.activeTabButton,
+              selectedTab === 'General' && styles.activeTabButton,
             ]}>
-            <CustomText
-              text={translate(lngKey.JobPost)}
-              fontSize={textSize.small_3x}
-              style={[
-                styles.tabText,
-                selectedTab === 'Job Post' && styles.activeTabText,
-              ]}
-            />
+            <WWAnimatedView key={`general-${selectedTab === 'General'}`} type={selectedTab === 'General' ? 'zoomIn' : 'fadeIn'} duration={200}>
+              <CustomText
+                text={translate(lngKey.General)}
+                fontSize={textSize.small_3x}
+                style={[
+                  styles.tabText,
+                  selectedTab === 'General' && styles.activeTabText,
+                ]}
+              />
+            </WWAnimatedView>
           </TouchableOpacity>
-        )}
-      </View>
+
+          <TouchableOpacity
+            onPress={() => handleTabPress('Complaince Form')}
+            style={[
+              styles.tabButton,
+              selectedTab === 'Complaince Form' && styles.activeTabButton,
+            ]}>
+            <WWAnimatedView key={`compliance-${selectedTab === 'Complaince Form'}`} type={selectedTab === 'Complaince Form' ? 'zoomIn' : 'fadeIn'} duration={200}>
+              <CustomText
+                text={translate(lngKey.ComplainceForm)}
+                fontSize={textSize.small_3x}
+                style={[
+                  styles.tabText,
+                  selectedTab === 'Complaince Form' && styles.activeTabText,
+                ]}
+              />
+            </WWAnimatedView>
+          </TouchableOpacity>
+
+          {isCaregiver(userDetails?.role) && (
+            <TouchableOpacity
+              onPress={() => handleTabPress('Job Post')}
+              style={[
+                styles.tabButton,
+                selectedTab === 'Job Post' && styles.activeTabButton,
+              ]}>
+              <WWAnimatedView key={`job-${selectedTab === 'Job Post'}`} type={selectedTab === 'Job Post' ? 'zoomIn' : 'fadeIn'} duration={200}>
+                <CustomText
+                  text={translate(lngKey.JobPost)}
+                  fontSize={textSize.small_3x}
+                  style={[
+                    styles.tabText,
+                    selectedTab === 'Job Post' && styles.activeTabText,
+                  ]}
+                />
+              </WWAnimatedView>
+            </TouchableOpacity>
+          )}
+        </View>
+      </WWAnimatedView>
     );
   };
 
@@ -244,13 +253,20 @@ const Notification = () => {
   };
 
   const renderContent = () => {
+    let content = null;
     switch (selectedTab) {
       case 'General':
-        return <General />;
+        content = (
+          <General />
+        );
+        break;
       case 'Complaince Form':
-        return <ComplianceForm />;
+        content = (
+          <ComplianceForm />
+        );
+        break;
       case 'Job Post':
-        return (
+        content = (
           <JobPost
             onJobPress={item => {
               setSelectedJob(item);
@@ -258,9 +274,16 @@ const Notification = () => {
             }}
           />
         );
+        break;
       default:
-        return null;
+        content = null;
     }
+
+    return (
+      <WWAnimatedView key={selectedTab} type="fadeIn" duration={400} style={{ flex: 1 }}>
+        {content}
+      </WWAnimatedView>
+    );
   };
 
   return (

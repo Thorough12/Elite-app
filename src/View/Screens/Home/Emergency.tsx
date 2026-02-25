@@ -919,13 +919,11 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
       showsVerticalScrollIndicator={false}
     >
       <Background isFullWidthEnabled={true}>
-        <WWAnimatedView>
-          {renderHeader()}
-          <BlankSpace height={hp(8)} />
-          {renderBody()}
-          <BlankSpace height={hp(2)} />
-          {renderGoEmergencyList()}
-        </WWAnimatedView>
+        {renderHeader()}
+        <BlankSpace height={hp(8)} />
+        {renderBody()}
+        <BlankSpace height={hp(2)} />
+        {renderGoEmergencyList()}
         <BlankSpace height={hp(2)} />
         {renderModal()}
       </Background>

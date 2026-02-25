@@ -38,6 +38,7 @@ import { isCaregiver } from '../../../../Utils/utilsMethods';
 import NotificationScreenSkeleton from '../../../../Model/Skeleton/NotificationScreenSkeleton';
 import { useTranslate } from '../../../../i18n/useTranslate';
 import { lngKey } from '../../../../i18n/lngKey';
+import { WWAnimatedView } from '../../../Components/atoms';
 
 const General = () => {
   const { wp, hp } = useResponsive();
@@ -119,39 +120,41 @@ const General = () => {
 
   //GET NOTIFICATION
   useEffect(() => {
-    fetchNotification({ page: 1, limit: 5 });
+    fetchNotification({ page: 1, limit: 7 });
   }, []);
 
   const handelRefresh = () => {
     setIsRefreshing(true);
-    fetchNotification({ page: 1, limit: 5 });
+    fetchNotification({ page: 1, limit: 7 });
   };
 
-  const renderItem = ({ item }: { item: Notification }) => (
-    <View style={styles.itemContainer}>
-      <View style={styles.leftContent}>
-        <View style={styles.iconContainer}>
-          <CustomImage
-            source={images.alarm}
-            resizeMode="contain"
-            height={getResponsiveValue(wp(6), wp(3.8), wp(4.5), wp(3))}
-            width={getResponsiveValue(wp(6), wp(3.8), wp(4.5), wp(3))}
-          // style={styles.icon}
-          />
+  const renderItem = ({ item, index }: { item: Notification, index: number }) => (
+    <WWAnimatedView key={`notification-${item?.id || index}`} type="slideScale" duration={200} delay={index * 50}>
+      <View style={styles.itemContainer}>
+        <View style={styles.leftContent}>
+          <View style={styles.iconContainer}>
+            <CustomImage
+              source={images.alarm}
+              resizeMode="contain"
+              height={getResponsiveValue(wp(6), wp(3.8), wp(4.5), wp(3))}
+              width={getResponsiveValue(wp(6), wp(3.8), wp(4.5), wp(3))}
+            // style={styles.icon}
+            />
+          </View>
+          <View style={styles.textContainer}>
+            <Text style={styles.title}>{item.title}</Text>
+            <Text style={styles.description}>{item.description}</Text>
+          </View>
         </View>
-        <View style={styles.textContainer}>
-          <Text style={styles.title}>{item.title}</Text>
-          <Text style={styles.description}>{item.description}</Text>
-        </View>
+        {/* <CustomImage
+          source={item.threedots}
+          resizeMode="contain"
+          height={wp(5)}
+          width={wp(5)}
+          style={{ bottom: hp(2), marginLeft: wp(5) }}
+        /> */}
       </View>
-      {/* <CustomImage
-        source={item.threedots}
-        resizeMode="contain"
-        height={wp(5)}
-        width={wp(5)}
-        style={{ bottom: hp(2), marginLeft: wp(5) }}
-      /> */}
-    </View>
+    </WWAnimatedView>
   );
 
   const renderCard = () => {

@@ -6,7 +6,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import React from 'react';
+import React, { JSX } from 'react';
 import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../Utils/useSize';
@@ -43,6 +43,7 @@ import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
 import { useDimensions } from '../../../Hooks/responsive';
 import { errorTypes } from '../../../Types/types';
+import { WWAnimatedView } from '../../Components/atoms';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.ChangePassword>;
 const ChangePassword = ({ navigation }: Props): JSX.Element => {
@@ -95,7 +96,7 @@ const ChangePassword = ({ navigation }: Props): JSX.Element => {
 
   const renderHeader = () => {
     return (
-      <CommonHeader title={translate(lngKey.ChangePassword)} isBack={true} />
+      <WWAnimatedView type="zoomIn" duration={400} delay={100}><CommonHeader title={translate(lngKey.ChangePassword)} isBack={true} /></WWAnimatedView>
     );
   };
 
@@ -103,63 +104,69 @@ const ChangePassword = ({ navigation }: Props): JSX.Element => {
     return (
       <>
         <View style={{ paddingHorizontal: getOrientationValue(wp(5), hp(5)) }}>
-          <InputField
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.Enteroldpassword)}
-            keyboardType="default"
-            label={translate(lngKey.OldPassword)}
-            leftIcon={true}
-            value={values.old_password}
-            onChangeText={handleChange('old_password')}
-            onBlur={handleBlur('old_password')}
-            isEnableError={!!(errors.old_password && touched.old_password)}
-            showPasswordEye={true}
-            leftImage={images.lock}
-            secureTextEntry={true}
-            error={errors.old_password}
-          />
+          <WWAnimatedView type="slideScale" duration={300} delay={0}>
+            <InputField
+              inputTextFont={FontsVariant.FigtreeRegular}
+              inputTextSize={textSize.small_2xl}
+              variant={InputVariant.SECONDARY}
+              placeHolder={translate(lngKey.Enteroldpassword)}
+              keyboardType="default"
+              label={translate(lngKey.OldPassword)}
+              leftIcon={true}
+              value={values.old_password}
+              onChangeText={handleChange('old_password')}
+              onBlur={handleBlur('old_password')}
+              isEnableError={!!(errors.old_password && touched.old_password)}
+              showPasswordEye={true}
+              leftImage={images.lock}
+              secureTextEntry={true}
+              error={errors.old_password}
+            />
+          </WWAnimatedView>
 
           <BlankSpace height={hp(2.5)} />
-          <InputField
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.Enternewpassword)}
-            keyboardType="default"
-            label={translate(lngKey.NewPassword)}
-            leftIcon={true}
-            value={values.new_password}
-            onChangeText={handleChange('new_password')}
-            onBlur={handleBlur('new_password')}
-            isEnableError={!!(errors.new_password && touched.new_password)}
-            showPasswordEye={true}
-            leftImage={images.lock}
-            secureTextEntry={true}
-            error={errors.new_password}
-          />
+          <WWAnimatedView type="slideScale" duration={300} delay={100}>
+            <InputField
+              inputTextFont={FontsVariant.FigtreeRegular}
+              inputTextSize={textSize.small_2xl}
+              variant={InputVariant.SECONDARY}
+              placeHolder={translate(lngKey.Enternewpassword)}
+              keyboardType="default"
+              label={translate(lngKey.NewPassword)}
+              leftIcon={true}
+              value={values.new_password}
+              onChangeText={handleChange('new_password')}
+              onBlur={handleBlur('new_password')}
+              isEnableError={!!(errors.new_password && touched.new_password)}
+              showPasswordEye={true}
+              leftImage={images.lock}
+              secureTextEntry={true}
+              error={errors.new_password}
+            />
+          </WWAnimatedView>
 
           <BlankSpace height={hp(2.5)} />
-          <InputField
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.Reenterpassword)}
-            keyboardType="default"
-            label={'Confirm Password'}
-            leftIcon={true}
-            value={values.confirm_password}
-            onChangeText={handleChange('confirm_password')}
-            onBlur={handleBlur('confirm_password')}
-            isEnableError={
-              !!(errors.confirm_password && touched.confirm_password)
-            }
-            showPasswordEye={true}
-            leftImage={images.lock}
-            secureTextEntry={true}
-            error={errors.confirm_password}
-          />
+          <WWAnimatedView type="slideScale" duration={300} delay={200}>
+            <InputField
+              inputTextFont={FontsVariant.FigtreeRegular}
+              inputTextSize={textSize.small_2xl}
+              variant={InputVariant.SECONDARY}
+              placeHolder={translate(lngKey.Reenterpassword)}
+              keyboardType="default"
+              label={'Confirm Password'}
+              leftIcon={true}
+              value={values.confirm_password}
+              onChangeText={handleChange('confirm_password')}
+              onBlur={handleBlur('confirm_password')}
+              isEnableError={
+                !!(errors.confirm_password && touched.confirm_password)
+              }
+              showPasswordEye={true}
+              leftImage={images.lock}
+              secureTextEntry={true}
+              error={errors.confirm_password}
+            />
+          </WWAnimatedView>
         </View>
       </>
     );
@@ -168,18 +175,20 @@ const ChangePassword = ({ navigation }: Props): JSX.Element => {
   const renderButton = () => {
     return (
       <>
-        <View style={{ paddingHorizontal: getOrientationValue(wp(5), hp(5)) }}>
-          <Button
-            isButtonDisabled={isPending}
-            isButtonLoading={isPending}
-            titleSize={getResponsiveValue(SizeType.small_5x, SizeType.small_5x, SizeType.medium_4x, SizeType.medium_5x)}
-            height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
-            // width={scaleWidth(90)}
-            title={translate(lngKey.Save)}
-            onPress={() => handleSubmit()}
-            variant={ButtonVariant.defaultBackground}
-          />
-        </View>
+        <WWAnimatedView type="slideScale" delay={300}>
+          <View style={{ paddingHorizontal: getOrientationValue(wp(5), hp(5)) }}>
+            <Button
+              isButtonDisabled={isPending}
+              isButtonLoading={isPending}
+              titleSize={getResponsiveValue(SizeType.small_5x, SizeType.small_5x, SizeType.medium_4x, SizeType.medium_5x)}
+              height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
+              // width={scaleWidth(90)}
+              title={translate(lngKey.Save)}
+              onPress={() => handleSubmit()}
+              variant={ButtonVariant.defaultBackground}
+            />
+          </View>
+        </WWAnimatedView>
       </>
     );
   };

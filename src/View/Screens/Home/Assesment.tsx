@@ -1,32 +1,33 @@
-import {Platform, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import React, {useState} from 'react';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {useColor} from '../../../Model/Color/useColor';
-import {useSize} from '../../../Utils/useSize';
+import { Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import React, { useState } from 'react';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useColor } from '../../../Model/Color/useColor';
+import { useSize } from '../../../Utils/useSize';
 import CommonHeader from '../../Components/CommonHeader';
-import {textSize} from '../../../Utils/textSize';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {CustomText} from '../../Components/CustomText';
+import { textSize } from '../../../Utils/textSize';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { CustomText } from '../../Components/CustomText';
 import AssesmentOngoing from './AssesmentOngoing';
 import AssesmentUpcomming from './AssesmentUpcomming';
 import AssesmentCompleted from './AssesmentCompleted';
-import {useSafeArea} from '../../../Adapter/SafeAreaView/useSafeArea';
-import {useSafeAreaInsets} from 'react-native-safe-area-context';
-import {ColorName} from '../../../Model/Color/ColorName';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {lngKey} from '../../../i18n/lngKey';
+import { useSafeArea } from '../../../Adapter/SafeAreaView/useSafeArea';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ColorName } from '../../../Model/Color/ColorName';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
 import { getResponsiveValue } from '../../../Controller/Styles/useResponsive';
+import { WWAnimatedView } from '../../Components/atoms';
 
 const Assesment = () => {
-  const {wp, hp} = useResponsive();
-  const {hasNotch} = useSafeArea();
+  const { wp, hp } = useResponsive();
+  const { hasNotch } = useSafeArea();
   const insets = useSafeAreaInsets();
-  const {translate} = useTranslate();
+  const { translate } = useTranslate();
   const [selectedTab, setselectedTab] = useState<
     'On going' | 'Upcomming' | 'Completed'
   >('Upcomming');
   const Colors = useColor();
-  const {getSize} = useSize();
+  const { getSize } = useSize();
   const styles = StyleSheet.create({
     tabContainer: {
       marginTop: hp(1),
@@ -76,8 +77,9 @@ const Assesment = () => {
 
   const renderTopTab = () => {
     return (
-      <View style={styles.tabContainer}>
-        {/* <TouchableOpacity
+      <WWAnimatedView type="zoomIn" duration={300} delay={200}>
+        <View style={styles.tabContainer}>
+          {/* <TouchableOpacity
           onPress={() => handleTabPress('On going')}
           style={[
             styles.tabButton,
@@ -93,38 +95,43 @@ const Assesment = () => {
           />
         </TouchableOpacity> */}
 
-        <TouchableOpacity
-          onPress={() => handleTabPress('Upcomming')}
-          style={[
-            styles.tabButton,
-            selectedTab === 'Upcomming' && styles.activeTabButton,
-          ]}>
-          <CustomText
-            text={translate(lngKey.Upcomming)}
-            fontSize={textSize.small_3x}
+          <TouchableOpacity
+            onPress={() => handleTabPress('Upcomming')}
             style={[
-              styles.tabText,
-              selectedTab === 'Upcomming' && styles.activeTabText,
-            ]}
-          />
-        </TouchableOpacity>
+              styles.tabButton,
+              selectedTab === 'Upcomming' && styles.activeTabButton,
+            ]}>
+            <WWAnimatedView key={`upcoming-${selectedTab === 'Upcomming'}`} type={selectedTab === 'Upcomming' ? 'zoomIn' : 'fadeIn'} duration={200}>
+              <CustomText
+                text={translate(lngKey.Upcomming)}
+                fontSize={textSize.small_3x}
+                style={[
+                  styles.tabText,
+                  selectedTab === 'Upcomming' && styles.activeTabText,
+                ]}
+              />
+            </WWAnimatedView>
+          </TouchableOpacity>
 
-        <TouchableOpacity
-          onPress={() => handleTabPress('Completed')}
-          style={[
-            styles.tabButton,
-            selectedTab === 'Completed' && styles.activeTabButton,
-          ]}>
-          <CustomText
-            text={translate(lngKey.Completed)}
-            fontSize={textSize.small_3x}
+          <TouchableOpacity
+            onPress={() => handleTabPress('Completed')}
             style={[
-              styles.tabText,
-              selectedTab === 'Completed' && styles.activeTabText,
-            ]}
-          />
-        </TouchableOpacity>
-      </View>
+              styles.tabButton,
+              selectedTab === 'Completed' && styles.activeTabButton,
+            ]}>
+            <WWAnimatedView key={`completed-${selectedTab === 'Completed'}`} type={selectedTab === 'Completed' ? 'zoomIn' : 'fadeIn'} duration={200}>
+              <CustomText
+                text={translate(lngKey.Completed)}
+                fontSize={textSize.small_3x}
+                style={[
+                  styles.tabText,
+                  selectedTab === 'Completed' && styles.activeTabText,
+                ]}
+              />
+            </WWAnimatedView>
+          </TouchableOpacity>
+        </View>
+      </WWAnimatedView>
     );
   };
 
@@ -133,9 +140,13 @@ const Assesment = () => {
       // case 'On going':
       //   return <AssesmentOngoing />;
       case 'Upcomming':
-        return <AssesmentUpcomming />;
+        return (
+          <View style={styles.contentContainer}><AssesmentUpcomming /></View>
+        );
       case 'Completed':
-        return <AssesmentCompleted />;
+        return (
+          <View style={styles.contentContainer}><AssesmentCompleted /></View>
+        );
       default:
         return null;
     }
@@ -143,9 +154,9 @@ const Assesment = () => {
 
   const renderHeader = () => {
     return (
-      <>
+      <WWAnimatedView type="zoomIn" duration={400} delay={100}>
         <CommonHeader title={translate(lngKey.Assesments)} isBack={true} />
-      </>
+      </WWAnimatedView>
     );
   };
 

@@ -34,6 +34,7 @@ import { CustomImage } from '../../Components/CustomImage';
 import ChatListSkeleton from '../../../Model/Skeleton/ChatListSkeleton';
 import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
+import { WWAnimatedView } from '../../Components/atoms';
 
 const ChatList = () => {
   const { wp, hp } = useResponsive();
@@ -128,9 +129,9 @@ const ChatList = () => {
 
   const renderHeader = () => {
     return (
-      <>
+      <WWAnimatedView type="zoomIn" duration={400} delay={100}>
         <CommonHeader title={translate(lngKey.ChatList)} isBack={true} />
-      </>
+      </WWAnimatedView>
     );
   };
 
@@ -142,7 +143,7 @@ const ChatList = () => {
       <CustomPaginatedFlatList
         data={chatRooms || []}
         isLoading={loading}
-        renderItem={({ item }) => {
+        renderItem={({ item, index }) => {
           console.log('item.....', item);
           let groupDetails = null;
           let otherUser = null;
@@ -192,110 +193,112 @@ const ChatList = () => {
 
           console.log('profilePhoto', profilePhoto);
           return (
-            <TouchableOpacity
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                paddingVertical: hp(1.5),
-                borderBottomWidth: 1,
-                gap: getResponsiveValue(1, 2, 3, 6),
-                paddingHorizontal: wp(2),
-                borderColor: '#eee',
-              }}
-              onPress={() =>
-                (navigation as any).navigate('ChatScreen', {
-                  chatId: item.chat.id,
-                  otherUserId: otherUser?.id,
-                  otherUser: otherUser,
-                  groupDetails: groupDetails,
-                  isGroup: isGroup,
-                })
-              }>
-              <CustomImage
-                source={getImageSource()}
+            <WWAnimatedView key={`chat-${item.chat.id}`} type="slideScale" duration={200} delay={index * 50}>
+              <TouchableOpacity
                 style={{
-                  borderRadius: 20,
-                  backgroundColor: Colors.secondary_001,
-                  borderWidth: 0.4,
-                  borderColor: Colors.secondary_009,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  paddingVertical: hp(1.5),
+                  borderBottomWidth: 1,
+                  gap: getResponsiveValue(1, 2, 3, 6),
+                  paddingHorizontal: wp(2),
+                  borderColor: '#eee',
                 }}
-                resizeMode="cover"
-                width={getResponsiveValue(hp(4), wp(4.5), hp(4), wp(4))}
-                height={getResponsiveValue(hp(4), wp(4.5), hp(4), wp(4))}
-              />
-              <BlankSpace width={10} />
-              <View style={{ flex: 1 }}>
-                <CustomText
-                  text={name || 'User'}
-                  fontSize={getResponsiveValue(textSize.small_5x, textSize.small_2xl, textSize.small_4x, textSize.small_2x)}
-                  fontFamily={FontsVariant.FigtreeSemiBold}
-                  color={Colors.default_001}
+                onPress={() =>
+                  (navigation as any).navigate('ChatScreen', {
+                    chatId: item.chat.id,
+                    otherUserId: otherUser?.id,
+                    otherUser: otherUser,
+                    groupDetails: groupDetails,
+                    isGroup: isGroup,
+                  })
+                }>
+                <CustomImage
+                  source={getImageSource()}
+                  style={{
+                    borderRadius: 20,
+                    backgroundColor: Colors.secondary_001,
+                    borderWidth: 0.4,
+                    borderColor: Colors.secondary_009,
+                  }}
+                  resizeMode="cover"
+                  width={getResponsiveValue(hp(4), wp(4.5), hp(4), wp(4))}
+                  height={getResponsiveValue(hp(4), wp(4.5), hp(4), wp(4))}
                 />
-                {item.lastMessageData?.isDeleted ? (
+                <BlankSpace width={10} />
+                <View style={{ flex: 1 }}>
                   <CustomText
-                    text={'This message is deleted'}
-                    fontSize={getResponsiveValue(textSize.small_2x, textSize.extraSmall_4x, textSize.small_1x, textSize.extraSmall_4x)}
-                    color={'#888'}
-                    numberOfLines={1}
-                    style={{ fontStyle: 'italic' }}
+                    text={name || 'User'}
+                    fontSize={getResponsiveValue(textSize.small_5x, textSize.small_2xl, textSize.small_4x, textSize.small_2x)}
+                    fontFamily={FontsVariant.FigtreeSemiBold}
+                    color={Colors.default_001}
                   />
-                ) : item.lastMessageData?.text === '' &&
-                  item.lastMessageData?.fileUrl !== '' ? (
-                  item.lastMessageData?.type === 'image' ? (
+                  {item.lastMessageData?.isDeleted ? (
                     <CustomText
-                      text={translate(lngKey.Image)}
-                      fontSize={getResponsiveValue(textSize.small_2x, textSize.small_1x, textSize.small_2x, textSize.extraSmall_4x)}
+                      text={'This message is deleted'}
+                      fontSize={getResponsiveValue(textSize.small_2x, textSize.extraSmall_4x, textSize.small_1x, textSize.extraSmall_4x)}
                       color={'#888'}
                       numberOfLines={1}
+                      style={{ fontStyle: 'italic' }}
                     />
+                  ) : item.lastMessageData?.text === '' &&
+                    item.lastMessageData?.fileUrl !== '' ? (
+                    item.lastMessageData?.type === 'image' ? (
+                      <CustomText
+                        text={translate(lngKey.Image)}
+                        fontSize={getResponsiveValue(textSize.small_2x, textSize.small_1x, textSize.small_2x, textSize.extraSmall_4x)}
+                        color={'#888'}
+                        numberOfLines={1}
+                      />
+                    ) : (
+                      <CustomText
+                        text={translate(lngKey.File)}
+                        fontSize={getResponsiveValue(textSize.small_2x, textSize.small_1x, textSize.small_2x, textSize.extraSmall_4x)}
+                        color={'#888'}
+                        numberOfLines={1}
+                      />
+                    )
                   ) : (
                     <CustomText
-                      text={translate(lngKey.File)}
-                      fontSize={getResponsiveValue(textSize.small_2x, textSize.small_1x, textSize.small_2x, textSize.extraSmall_4x)}
+                      text={item.lastMessageData?.text || ''}
+                      fontSize={getResponsiveValue(textSize.small_2x, textSize.extraSmall_4x, textSize.small_1x, textSize.extraSmall_4x)}
                       color={'#888'}
                       numberOfLines={1}
                     />
-                  )
-                ) : (
+                  )}
+                </View>
+                <View style={{ marginLeft: wp(2), alignItems: 'flex-end' }}>
                   <CustomText
-                    text={item.lastMessageData?.text || ''}
+                    text={formatMessageTime(item.lastMessageData?.timestamp)}
                     fontSize={getResponsiveValue(textSize.small_2x, textSize.extraSmall_4x, textSize.small_1x, textSize.extraSmall_4x)}
-                    color={'#888'}
-                    numberOfLines={1}
+                    color={'#aaa'}
                   />
-                )}
-              </View>
-              <View style={{ marginLeft: wp(2), alignItems: 'flex-end' }}>
-                <CustomText
-                  text={formatMessageTime(item.lastMessageData?.timestamp)}
-                  fontSize={getResponsiveValue(textSize.small_2x, textSize.extraSmall_4x, textSize.small_1x, textSize.extraSmall_4x)}
-                  color={'#aaa'}
-                />
-                {unreadCount > 0 ? (
-                  <View
-                    style={{
-                      marginTop: 4,
-                      alignSelf: 'center',
-                      backgroundColor: Colors.default_001,
-                      borderRadius: 10,
-                      minWidth: 18,
-                      height: 18,
-                      justifyContent: 'center',
-                      alignItems: 'center',
-                      paddingHorizontal: 6,
-                    }}>
-                    <Text
+                  {unreadCount > 0 ? (
+                    <View
                       style={{
-                        color: 'white',
-                        fontSize: 12,
-                        fontWeight: 'bold',
+                        marginTop: 4,
+                        alignSelf: 'center',
+                        backgroundColor: Colors.default_001,
+                        borderRadius: 10,
+                        minWidth: 18,
+                        height: 18,
+                        justifyContent: 'center',
+                        alignItems: 'center',
+                        paddingHorizontal: 6,
                       }}>
-                      {unreadCount.toString()}
-                    </Text>
-                  </View>
-                ) : null}
-              </View>
-            </TouchableOpacity>
+                      <Text
+                        style={{
+                          color: 'white',
+                          fontSize: 12,
+                          fontWeight: 'bold',
+                        }}>
+                        {unreadCount.toString()}
+                      </Text>
+                    </View>
+                  ) : null}
+                </View>
+              </TouchableOpacity>
+            </WWAnimatedView>
           );
         }}
       // keyExtractor={item => item.chat.id}

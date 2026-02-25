@@ -37,6 +37,7 @@ import FastImage from 'react-native-fast-image';
 import { ImageViewModal } from '../../../Components/ImageViewModal';
 import { downloadFile } from '../../../../Utils/utilsMethods';
 import { useSafeArea } from '../../../../Adapter/SafeAreaView/useSafeArea';
+import { WWAnimatedView } from '../../../Components/atoms';
 
 type Props = NativeStackScreenProps<
   ScreenParamList,
@@ -110,7 +111,7 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
   const { wp, hp } = useResponsive();
   const dispatch = useAppDispatch();
   const { translate } = useTranslate();
-  const {hasNotch,top} = useSafeArea();
+  const { hasNotch, top } = useSafeArea();
   // Refs for tracking state
   const isInitialized = useRef(false);
   const certificateCreated = useRef(false);
@@ -244,12 +245,14 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
     setIsVideoPlaying(state?.isPlaying || false);
   }, [currentVideo]);
 
-  const renderVideoItem = useCallback(({ item }: { item: Video }) => (
-    <ContentPlayCard
-      item={item}
-      isPlaying={currentVideo?.id === item.id && isVideoPlaying}
-      onPlayPause={(playing) => handlePlayPause(playing, item)}
-    />
+  const renderVideoItem = useCallback(({ item, index }: { item: Video, index: number }) => (
+    <WWAnimatedView type="slideScale" duration={300} delay={index * 100}>
+      <ContentPlayCard
+        item={item}
+        isPlaying={currentVideo?.id === item.id && isVideoPlaying}
+        onPlayPause={(playing) => handlePlayPause(playing, item)}
+      />
+    </WWAnimatedView>
   ), [currentVideo?.id, isVideoPlaying, handlePlayPause]);
 
   const getItemLayout = useCallback((data: any, index: number) => ({
@@ -383,61 +386,52 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
   }
 
   return (
-    <View style={{ flex: 1, backgroundColor: 'black',paddingTop:top/1.7 }}>
+    <View style={{ flex: 1, backgroundColor: 'black', paddingTop: top / 1.7 }}>
       <StatusBar
         translucent
         backgroundColor="transparent"
         barStyle="light-content"
       />
-    <ScrollView style={{ flex: 1, backgroundColor: 'white', }}>
-      <ImageViewModal visible={modalVisibleForImg} donwloadFile={courseDetails?.course?.certificate} imageUrl={courseDetails?.course?.certificate_url_image} onClose={() => {
-        setModalVisibleForImg(false);
-      }} />
-      {/* Back Button */}
-      <TouchableOpacity
-        style={{
-          borderRadius: wp(11) / 2,
-          height: getOrientationValue(wp(8),hp(8)),
-          width: getOrientationValue(wp(8),hp(8)),
-          alignItems: 'center',
-          justifyContent: 'center',
-          position: 'absolute',
-          top: getOrientationValue(hp(2.5),wp(2)),
-          left: getOrientationValue(wp(4),hp(4)),
-          backgroundColor: 'rgba(255, 255, 255, 0.5)',
-          zIndex: 10,
-          borderWidth: 1,
-          borderColor: 'rgba(255, 255, 255, 0.23)',
-          
-        }}
-        activeOpacity={0.7}
-        onPress={handleGoBack}>
-        <CustomImage
-          source={require('../../../../Assets/Images/backarrow.png')}
-          height={getOrientationValue(wp(5),hp(5))}
-          width={getOrientationValue(wp(5),hp(5))}
-          resizeMode="contain"
-        />
-      </TouchableOpacity>
+      <ScrollView style={{ flex: 1, backgroundColor: 'white', }}>
+        <ImageViewModal visible={modalVisibleForImg} donwloadFile={courseDetails?.course?.certificate} imageUrl={courseDetails?.course?.certificate_url_image} onClose={() => {
+          setModalVisibleForImg(false);
+        }} />
+        {/* Back Button */}
+        <WWAnimatedView
+          type="fadeIn"
+          delay={100}
+          style={{
+            position: 'absolute',
+            top: getOrientationValue(hp(2.5), wp(2)),
+            left: getOrientationValue(wp(4), hp(4)),
+            zIndex: 10,
+          }}>
+          <TouchableOpacity
+            style={{
+              borderRadius: wp(11) / 2,
+              height: getOrientationValue(wp(8), hp(8)),
+              width: getOrientationValue(wp(8), hp(8)),
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: 'rgba(255, 255, 255, 0.5)',
+              borderWidth: 1,
+              borderColor: 'rgba(255, 255, 255, 0.23)',
 
-      {/* Video Player or Error State */}
-      {allVideosCompleted && hasCertificate ? (
-        <View style={{
-          height: hp(30),
-          backgroundColor: '#000',
-          justifyContent: 'center',
-          alignItems: 'center',
-        }}>
-          <CustomImage
-            source={{ uri: courseDetails?.course?.banner_url }}
-            height={'100%'}
-            width={'100%'}
-            resizeMode="contain"
-          />
-        </View>
-      ) : (
-        <>
-          {videoError || !videoSource ? (
+            }}
+            activeOpacity={0.7}
+            onPress={handleGoBack}>
+            <CustomImage
+              source={require('../../../../Assets/Images/backarrow.png')}
+              height={getOrientationValue(wp(5), hp(5))}
+              width={getOrientationValue(wp(5), hp(5))}
+              resizeMode="contain"
+            />
+          </TouchableOpacity>
+        </WWAnimatedView>
+
+        {/* Video Player or Error State */}
+        <WWAnimatedView type="zoomIn" delay={100}>
+          {allVideosCompleted && hasCertificate ? (
             <View style={{
               height: hp(30),
               backgroundColor: '#000',
@@ -445,226 +439,245 @@ const TrainingDetailsScreen = ({ navigation, route }: Props): JSX.Element => {
               alignItems: 'center',
             }}>
               <CustomImage
-                source={require('../../../../Assets/Images/video_error.png')}
-                height={wp(15)}
-                width={wp(15)}
+                source={{ uri: courseDetails?.course?.banner_url }}
+                height={'100%'}
+                width={'100%'}
                 resizeMode="contain"
-              // tintColor="rgba(255, 255, 255, 0.7)"
-              />
-              <BlankSpace height={hp(1)} />
-              <CustomText
-                text={translate(lngKey.VideoNotAvailable)}
-                fontSize={textSize.small_4x}
-                fontFamily={FontsVariant.FigtreeMedium}
-                color="rgba(255, 255, 255, 0.7)"
-                style={{ textAlign: 'center' }}
-              />
-              <CustomText
-                text={translate(lngKey.PleaseSelectAnotherVideo)}
-                fontSize={textSize.small_3x}
-                fontFamily={FontsVariant.FigtreeRegular}
-                color="rgba(255, 255, 255, 0.5)"
-                style={{ textAlign: 'center' }}
               />
             </View>
-          ) : (
-            <VideoPlayer
-              source={videoSource}
-              paused={!isVideoPlaying}
-              reset={resetVideo}
-              onEnd={handleVideoEnd}
-              onGetPlaybackState={handlePlaybackStateChanged}
-            />
-          )}
-        </>
-      )}
-
-      {/* Content Container */}
-      <View
-        style={{
-          flex: 1,
-          backgroundColor: 'white',
-          borderTopLeftRadius: 30,
-          borderTopRightRadius: 30,
-          marginTop: -30,
-        }}>
-
-        {/* Course Info */}
-        <View style={{ padding: 23 }}>
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <View style={{ flex: 3 }}>
-              <CustomText
-                text={courseDetails.course?.course_name || 'Course Name'}
-                fontSize={getResponsiveValue(textSize.small_2xl,textSize.small_2x,textSize.small_2x,textSize.small_1xl)}
-                fontFamily={FontsVariant.FigtreeMedium}
-                color={Colors.default_001}
-              />
-            </View>
-          </View>
-
-          <BlankSpace height={hp(1)} />
-
-          <CustomText
-            text={courseDetails.course?.course_description || 'Course description'}
-            fontSize={getResponsiveValue(textSize.small_5x,textSize.small_4x,textSize.small_3xl,textSize.small_3x)}
-            fontFamily={FontsVariant.FigtreeMedium}
-            color={Colors.secondary_006}
-          />
-
-          <BlankSpace height={hp(1)} />
-
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <CustomImage
-              source={require('../../../../Assets/Images/clock_gray.png')}
-              height={getOrientationValue(wp(2.5),hp(2.5))}
-              width={getOrientationValue(wp(2.5),hp(2.5))}
-              resizeMode="contain"
-            />
-            <BlankSpace width={wp(1)} />
-            <CustomText
-              text={courseDetails.course?.total_duration || '0 min'}
-              fontSize={getResponsiveValue(textSize.small_2x,textSize.small_1xl,textSize.small_1xl,textSize.small_1x)}
-              fontFamily={FontsVariant.FigtreeRegular}
-              color={Colors.secondary_054}
-            />
-            <BlankSpace width={wp(5)} />
-            <CustomImage
-              source={require('../../../../Assets/Images/youtube.png')}
-              height={getOrientationValue(wp(3),hp(3))}
-              width={getOrientationValue(wp(3),hp(3))}
-              resizeMode="contain"
-            />
-            <BlankSpace width={wp(1)} />
-            <CustomText
-              text={`${courseDetails.course?.total_videos || 0} Videos`}
-              fontSize={getResponsiveValue(textSize.small_2x,textSize.small_1xl,textSize.small_1xl,textSize.small_1x)}
-              fontFamily={FontsVariant.FigtreeRegular}
-              color={Colors.secondary_054}
-            />
-          </View>
-        </View>
-
-        {/* Videos List */}
-        <CategoryHeader
-          topContainerStyle={{ paddingHorizontal: wp(4) }}
-          headText={translate(lngKey.Videos)}
-          hideViewAllBtn
-          renderComponent={
-            <FlatList
-              data={courseDetails.videos || []}
-              renderItem={renderVideoItem}
-              keyExtractor={(item, index) => item.id?.toString() || index.toString()}
-              showsVerticalScrollIndicator={false}
-              removeClippedSubviews={true}
-              maxToRenderPerBatch={10}
-              windowSize={10}
-              initialNumToRender={5}
-              getItemLayout={getItemLayout}
-              contentContainerStyle={{
-                paddingHorizontal : getOrientationValue(undefined,wp(2)),
-                paddingBottom: hp(20),
-              }}
-            />
-          }
-        />
-      </View>
-
-      {/* Loading Overlay for API Operations */}
-      {(isStartingVideo || isEndingVideo || isCreatingCertificate) && (
-        <View style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.5)',
-          justifyContent: 'center',
-          alignItems: 'center',
-          zIndex: 20,
-        }}>
-          <View style={{
-            backgroundColor: 'white',
-            padding: wp(6),
-            borderRadius: wp(3),
-            alignItems: 'center',
-          }}>
-            <ActivityIndicator size="large" color={Colors.default_001 || '#007AFF'} />
-            <BlankSpace height={hp(1)} />
-            <CustomText
-              text={
-                isStartingVideo
-                  ? `${translate(lngKey.StartingVideo)}...`
-                  : isEndingVideo
-                    ? `${translate(lngKey.SavingProgress)}...`
-                    : `${translate(lngKey.GeneratingCertificate)}...`
-              }
-              fontSize={textSize.small_3x}
-              fontFamily={FontsVariant.FigtreeRegular}
-              color={Colors.secondary_006}
-              style={{ textAlign: 'center' }}
-            />
-          </View>
-        </View>
-      )}
-
-      {/* Floating Download Certificate Button */}
-      {allVideosCompleted && hasCertificate && (
-        <TouchableOpacity
-          style={{
-            position: 'absolute',
-            bottom: hp(2),
-            right: wp(25),
-            left: wp(25),
-            backgroundColor: Colors.default_001 || '#007AFF',
-            paddingHorizontal: wp(4),
-            paddingVertical: hp(1.5),
-            borderRadius: wp(6),
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'center',
-            alignSelf: 'center',
-            shadowColor: '#000',
-            shadowOffset: {
-              width: 0,
-              height: 4,
-            },
-            shadowOpacity: 0.3,
-            shadowRadius: 4.65,
-            elevation: 8,
-            zIndex: 15,
-            opacity: isDownloading ? 0.7 : 1,
-          }}
-          activeOpacity={0.8}
-          onPress={()=>setModalVisibleForImg(true)}
-          disabled={isDownloading}
-        >
-          {isDownloading ? (
-            <ActivityIndicator
-              size="small"
-              color="white"
-              style={{ marginRight: wp(2) }}
-            />
           ) : (
             <>
-              <CustomImage
-                source={require('../../../../Assets/Images/ShowIcon.png')}
-                height={wp(4)}
-                width={wp(4)}
-                resizeMode="contain"
-              // tintColor="white"
-              />
-              <BlankSpace width={wp(2)} />
+              {videoError || !videoSource ? (
+                <View style={{
+                  height: hp(30),
+                  backgroundColor: '#000',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}>
+                  <CustomImage
+                    source={require('../../../../Assets/Images/video_error.png')}
+                    height={wp(15)}
+                    width={wp(15)}
+                    resizeMode="contain"
+                  // tintColor="rgba(255, 255, 255, 0.7)"
+                  />
+                  <BlankSpace height={hp(1)} />
+                  <CustomText
+                    text={translate(lngKey.VideoNotAvailable)}
+                    fontSize={textSize.small_4x}
+                    fontFamily={FontsVariant.FigtreeMedium}
+                    color="rgba(255, 255, 255, 0.7)"
+                    style={{ textAlign: 'center' }}
+                  />
+                  <CustomText
+                    text={translate(lngKey.PleaseSelectAnotherVideo)}
+                    fontSize={textSize.small_3x}
+                    fontFamily={FontsVariant.FigtreeRegular}
+                    color="rgba(255, 255, 255, 0.5)"
+                    style={{ textAlign: 'center' }}
+                  />
+                </View>
+              ) : (
+                <VideoPlayer
+                  source={videoSource}
+                  paused={!isVideoPlaying}
+                  reset={resetVideo}
+                  onEnd={handleVideoEnd}
+                  onGetPlaybackState={handlePlaybackStateChanged}
+                />
+              )}
             </>
           )}
-          <CustomText
-            text={isDownloading ? `${translate(lngKey.Downloading)}...` : translate(lngKey.ViewCertificate)}
-            fontSize={textSize.small_3x}
-            fontFamily={FontsVariant.FigtreeMedium}
-            color="white"
+        </WWAnimatedView>
+
+        {/* Content Container */}
+        <View
+          style={{
+            flex: 1,
+            backgroundColor: 'white',
+            borderTopLeftRadius: 30,
+            borderTopRightRadius: 30,
+            marginTop: -30,
+          }}>
+
+          {/* Course Info */}
+          <WWAnimatedView type="slideInRight" delay={200}>
+            <View style={{ padding: 23 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <View style={{ flex: 3 }}>
+                  <CustomText
+                    text={courseDetails.course?.course_name || 'Course Name'}
+                    fontSize={getResponsiveValue(textSize.small_2xl, textSize.small_2x, textSize.small_2x, textSize.small_1xl)}
+                    fontFamily={FontsVariant.FigtreeMedium}
+                    color={Colors.default_001}
+                  />
+                </View>
+              </View>
+
+              <BlankSpace height={hp(1)} />
+
+              <CustomText
+                text={courseDetails.course?.course_description || 'Course description'}
+                fontSize={getResponsiveValue(textSize.small_5x, textSize.small_4x, textSize.small_3xl, textSize.small_3x)}
+                fontFamily={FontsVariant.FigtreeMedium}
+                color={Colors.secondary_006}
+              />
+
+              <BlankSpace height={hp(1)} />
+
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                <CustomImage
+                  source={require('../../../../Assets/Images/clock_gray.png')}
+                  height={getOrientationValue(wp(2.5), hp(2.5))}
+                  width={getOrientationValue(wp(2.5), hp(2.5))}
+                  resizeMode="contain"
+                />
+                <BlankSpace width={wp(1)} />
+                <CustomText
+                  text={courseDetails.course?.total_duration || '0 min'}
+                  fontSize={getResponsiveValue(textSize.small_2x, textSize.small_1xl, textSize.small_1xl, textSize.small_1x)}
+                  fontFamily={FontsVariant.FigtreeRegular}
+                  color={Colors.secondary_054}
+                />
+                <BlankSpace width={wp(5)} />
+                <CustomImage
+                  source={require('../../../../Assets/Images/youtube.png')}
+                  height={getOrientationValue(wp(3), hp(3))}
+                  width={getOrientationValue(wp(3), hp(3))}
+                  resizeMode="contain"
+                />
+                <BlankSpace width={wp(1)} />
+                <CustomText
+                  text={`${courseDetails.course?.total_videos || 0} Videos`}
+                  fontSize={getResponsiveValue(textSize.small_2x, textSize.small_1xl, textSize.small_1xl, textSize.small_1x)}
+                  fontFamily={FontsVariant.FigtreeRegular}
+                  color={Colors.secondary_054}
+                />
+              </View>
+            </View>
+          </WWAnimatedView>
+
+          {/* Videos List */}
+          <CategoryHeader
+            topContainerStyle={{ paddingHorizontal: wp(4) }}
+            headText={translate(lngKey.Videos)}
+            hideViewAllBtn
+            renderComponent={
+              <FlatList
+                data={courseDetails.videos || []}
+                renderItem={renderVideoItem}
+                keyExtractor={(item, index) => item.id?.toString() || index.toString()}
+                showsVerticalScrollIndicator={false}
+                removeClippedSubviews={true}
+                maxToRenderPerBatch={10}
+                windowSize={10}
+                initialNumToRender={5}
+                getItemLayout={getItemLayout}
+                contentContainerStyle={{
+                  paddingHorizontal: getOrientationValue(undefined, wp(2)),
+                  paddingBottom: hp(20),
+                }}
+              />
+            }
           />
-        </TouchableOpacity>
-      )}
-    </ScrollView>
+        </View>
+
+        {/* Loading Overlay for API Operations */}
+        {(isStartingVideo || isEndingVideo || isCreatingCertificate) && (
+          <View style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            backgroundColor: 'rgba(0, 0, 0, 0.5)',
+            justifyContent: 'center',
+            alignItems: 'center',
+            zIndex: 20,
+          }}>
+            <View style={{
+              backgroundColor: 'white',
+              padding: wp(6),
+              borderRadius: wp(3),
+              alignItems: 'center',
+            }}>
+              <ActivityIndicator size="large" color={Colors.default_001 || '#007AFF'} />
+              <BlankSpace height={hp(1)} />
+              <CustomText
+                text={
+                  isStartingVideo
+                    ? `${translate(lngKey.StartingVideo)}...`
+                    : isEndingVideo
+                      ? `${translate(lngKey.SavingProgress)}...`
+                      : `${translate(lngKey.GeneratingCertificate)}...`
+                }
+                fontSize={textSize.small_3x}
+                fontFamily={FontsVariant.FigtreeRegular}
+                color={Colors.secondary_006}
+                style={{ textAlign: 'center' }}
+              />
+            </View>
+          </View>
+        )}
+
+        {/* Floating Download Certificate Button */}
+        {allVideosCompleted && hasCertificate && (
+          <TouchableOpacity
+            style={{
+              position: 'absolute',
+              bottom: hp(2),
+              right: wp(25),
+              left: wp(25),
+              backgroundColor: Colors.default_001 || '#007AFF',
+              paddingHorizontal: wp(4),
+              paddingVertical: hp(1.5),
+              borderRadius: wp(6),
+              flexDirection: 'row',
+              alignItems: 'center',
+              justifyContent: 'center',
+              alignSelf: 'center',
+              shadowColor: '#000',
+              shadowOffset: {
+                width: 0,
+                height: 4,
+              },
+              shadowOpacity: 0.3,
+              shadowRadius: 4.65,
+              elevation: 8,
+              zIndex: 15,
+              opacity: isDownloading ? 0.7 : 1,
+            }}
+            activeOpacity={0.8}
+            onPress={() => setModalVisibleForImg(true)}
+            disabled={isDownloading}
+          >
+            {isDownloading ? (
+              <ActivityIndicator
+                size="small"
+                color="white"
+                style={{ marginRight: wp(2) }}
+              />
+            ) : (
+              <>
+                <CustomImage
+                  source={require('../../../../Assets/Images/ShowIcon.png')}
+                  height={wp(4)}
+                  width={wp(4)}
+                  resizeMode="contain"
+                // tintColor="white"
+                />
+                <BlankSpace width={wp(2)} />
+              </>
+            )}
+            <CustomText
+              text={isDownloading ? `${translate(lngKey.Downloading)}...` : translate(lngKey.ViewCertificate)}
+              fontSize={textSize.small_3x}
+              fontFamily={FontsVariant.FigtreeMedium}
+              color="white"
+            />
+          </TouchableOpacity>
+        )}
+      </ScrollView>
     </View>
   );
 };

@@ -9,7 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, JSX } from 'react';
 import { getOrientationValue, getResponsiveValue, useResponsive } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../Utils/useSize';
@@ -79,6 +79,7 @@ import { TextInput } from 'react-native-gesture-handler';
 import { UserTypeButton } from '../../Components/UserSelectComponent';
 import { useSafeArea } from '../../../Adapter/SafeAreaView/useSafeArea';
 import { jwtDecode } from 'jwt-decode';
+import { WWAnimatedView } from '../../Components/atoms';
 import { useDimensions } from '../../../Hooks/responsive';
 import { red } from 'react-native-reanimated/lib/typescript/Colors';
 
@@ -307,8 +308,8 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
       Keyboard.dismiss();
       if (validateDateOfBirth(values.dob)) {
         const formattedDob = (values.dob.day && values.dob.month && values.dob.year)
-                  ? formatDateOfBirth(values.dob)
-                  : null;
+          ? formatDateOfBirth(values.dob)
+          : null;
         registerUser({ ...values, dob: formattedDob });
       } else {
         ToastMessage.TOAST_LONG_BOTTOM(translate(lngKey.InvalidDateMsg));
@@ -367,72 +368,78 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
     return (
       <>
         <View>
-          <InputField
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.enterEmailAddress)}
-            keyboardType="email-address"
-            label={translate(lngKey.Email)}
-            onBlur={handleBlur('email')}
-            value={values.email ?? ''}
-            error={errors.email}
-            isEnableError={!!(errors.email && touched.email)}
-            onChangeText={handleChange('email')}
-            leftIcon={true}
-            leftImage={images.email1}
-          />
+          <WWAnimatedView type="slideScale" duration={300} delay={0}>
+            <InputField
+              inputTextFont={FontsVariant.FigtreeRegular}
+              inputTextSize={textSize.small_2xl}
+              variant={InputVariant.SECONDARY}
+              placeHolder={translate(lngKey.enterEmailAddress)}
+              keyboardType="email-address"
+              label={translate(lngKey.Email)}
+              onBlur={handleBlur('email')}
+              value={values.email ?? ''}
+              error={errors.email}
+              isEnableError={!!(errors.email && touched.email)}
+              onChangeText={handleChange('email')}
+              leftIcon={true}
+              leftImage={images.email1}
+            />
+          </WWAnimatedView>
           <BlankSpace height={scaleVerticalSize(16)} />
-          <InputField
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.Enterpassword)}
-            onBlur={handleBlur('email')}
-            value={values.password ?? ''}
-            error={errors.password}
-            isEnableError={!!(errors.password && touched.password)}
-            onChangeText={handleChange('password')}
-            keyboardType="default"
-            label={translate(lngKey.Password)}
-            leftIcon={true}
-            showPasswordEye={true}
-            leftImage={images.lock}
-            secureTextEntry={true}
-          />
+          <WWAnimatedView type="slideScale" duration={300} delay={100}>
+            <InputField
+              inputTextFont={FontsVariant.FigtreeRegular}
+              inputTextSize={textSize.small_2xl}
+              variant={InputVariant.SECONDARY}
+              placeHolder={translate(lngKey.Enterpassword)}
+              onBlur={handleBlur('email')}
+              value={values.password ?? ''}
+              error={errors.password}
+              isEnableError={!!(errors.password && touched.password)}
+              onChangeText={handleChange('password')}
+              keyboardType="default"
+              label={translate(lngKey.Password)}
+              leftIcon={true}
+              showPasswordEye={true}
+              leftImage={images.lock}
+              secureTextEntry={true}
+            />
+          </WWAnimatedView>
         </View>
         <BlankSpace height={getResponsiveValue(scaleVerticalSize(16), scaleVerticalSize(45), scaleVerticalSize(16), scaleVerticalSize(30))} />
-        <View
-          style={{
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            // paddingHorizontal: getResponsiveValue(wp(2), undefined, wp(3), undefined),
-          }}>
-          {/* Left side: Checkbox + Remember Me */}
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <Checkbox
-              initialChecked={rememberMe}
-              onChange={(item: boolean) => setRememberMe(item)}
-            />
-            <BlankSpace width={wp(2)} />
+        <WWAnimatedView type="slideScale" duration={300} delay={200}>
+          <View
+            style={{
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              // paddingHorizontal: getResponsiveValue(wp(2), undefined, wp(3), undefined),
+            }}>
+            {/* Left side: Checkbox + Remember Me */}
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Checkbox
+                initialChecked={rememberMe}
+                onChange={(item: boolean) => setRememberMe(item)}
+              />
+              <BlankSpace width={wp(2)} />
+              <CustomText
+                text={translate(lngKey.RememberMe)}
+                fontFamily={FontsVariant.FigtreeRegular}
+                fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1xl, textSize.small_3x, textSize.small_1x)}
+                color={Colors.secondary_003}
+              />
+            </View>
+
+            {/* Right side: Forgot Password */}
             <CustomText
-              text={translate(lngKey.RememberMe)}
-              fontFamily={FontsVariant.FigtreeRegular}
+              onPress={() => navigation.navigate(Screens.ForgotPassword)}
+              text={translate(lngKey.ForgotPassword)}
+              fontFamily={FontsVariant.FigtreeMedium}
               fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1xl, textSize.small_3x, textSize.small_1x)}
-              color={Colors.secondary_003}
+              color={Colors.secondary_009}
             />
           </View>
-
-          {/* Right side: Forgot Password */}
-          <CustomText
-            onPress={() => navigation.navigate(Screens.ForgotPassword)}
-            text={translate(lngKey.ForgotPassword)}
-            fontFamily={FontsVariant.FigtreeMedium}
-            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_1xl, textSize.small_3x, textSize.small_1x)}
-            color={Colors.secondary_009}
-          />
-        </View>
+        </WWAnimatedView>
       </>
     );
   };
@@ -440,21 +447,23 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
   const renderButton = () => {
     return (
       <>
-        <Button
-          isButtonDisabled={isPending || isFetchingUser}
-          isButtonLoading={isPending || isFetchingUser}
-          // titleSize={isPortrait ? SizeType.small_5x : SizeType.medium_4x}
-          titleSize={getResponsiveValue(
-            textSize.small_5x,
-            textSize.small_5x,
-            textSize.large_1x,
-            textSize.large_1x)}
-          height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
-          width={scaleWidth(90)}
-          title={translate(lngKey.SignIn)}
-          onPress={() => handleSubmit()}
-          variant={ButtonVariant.defaultBackground}
-        />
+        <WWAnimatedView type="slideScale" delay={300}>
+          <Button
+            isButtonDisabled={isPending || isFetchingUser}
+            isButtonLoading={isPending || isFetchingUser}
+            // titleSize={isPortrait ? SizeType.small_5x : SizeType.medium_4x}
+            titleSize={getResponsiveValue(
+              textSize.small_5x,
+              textSize.small_5x,
+              textSize.large_1x,
+              textSize.large_1x)}
+            height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
+            width={scaleWidth(90)}
+            title={translate(lngKey.SignIn)}
+            onPress={() => handleSubmit()}
+            variant={ButtonVariant.defaultBackground}
+          />
+        </WWAnimatedView>
       </>
     );
   };
@@ -594,38 +603,38 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
           />
           <BlankSpace height={hp(2)} />
 
-          <View style={{ flexDirection: 'row' , height : getOrientationValue(hp(6),wp(6)) ,width : '90%' , justifyContent : 'flex-start'}}>
+          <View style={{ flexDirection: 'row', height: getOrientationValue(hp(6), wp(6)), width: '90%', justifyContent: 'flex-start' }}>
             {/* <View style={{ flex: 1 }}> */}
-              <UserTypeButton
-                item={{ label: 'Patient', value: 'client' }}
-                isSelected={s.values?.role === 'client'}
-                Colors={Colors}
-                translate={translate}
-                wp={wp}
-                hp={hp}
-                onPress={() => {
-                  s.setFieldValue('social_security_no', '');
-                  s.setFieldValue('services', []);
-                  s.setFieldValue('role', 'client');
-                }}
-              />
+            <UserTypeButton
+              item={{ label: 'Patient', value: 'client' }}
+              isSelected={s.values?.role === 'client'}
+              Colors={Colors}
+              translate={translate}
+              wp={wp}
+              hp={hp}
+              onPress={() => {
+                s.setFieldValue('social_security_no', '');
+                s.setFieldValue('services', []);
+                s.setFieldValue('role', 'client');
+              }}
+            />
             {/* </View> */}
             <BlankSpace width={wp(2)} />
             {/* <View style={{ flex: 1 }}> */}
-              <UserTypeButton
-                item={{ label: 'ForCaregiver', value: 'caregiver' }}
-                isSelected={s.values?.role === 'caregiver'}
-                Colors={Colors}
-                translate={translate}
-                wp={wp}
-                hp={hp}
-                onPress={() => {
-                  s.setFieldValue('social_security_no', '');
-                  s.setFieldValue('services', []);
-                  s.setFieldValue('role', 'caregiver');
-                }}
-              />
-            </View>
+            <UserTypeButton
+              item={{ label: 'ForCaregiver', value: 'caregiver' }}
+              isSelected={s.values?.role === 'caregiver'}
+              Colors={Colors}
+              translate={translate}
+              wp={wp}
+              hp={hp}
+              onPress={() => {
+                s.setFieldValue('social_security_no', '');
+                s.setFieldValue('services', []);
+                s.setFieldValue('role', 'caregiver');
+              }}
+            />
+          </View>
           {/* </View> */}
           <BlankSpace height={hp(3)} />
           <InputField
@@ -920,9 +929,9 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
                 style={{
                   borderRadius: wp(50),
                   borderWidth: getResponsiveValue(wp(0.3), wp(0.1), wp(0.1), wp(0.1)),
-              borderColor: Colors.secondary_012,
-              height: getResponsiveValue(scaleHeight(7), scaleWidth(7), scaleHeight(7), scaleWidth(7)),
-              width: getResponsiveValue(scaleHeight(7), scaleWidth(7), scaleHeight(7), scaleWidth(7)),
+                  borderColor: Colors.secondary_012,
+                  height: getResponsiveValue(scaleHeight(7), scaleWidth(7), scaleHeight(7), scaleWidth(7)),
+                  width: getResponsiveValue(scaleHeight(7), scaleWidth(7), scaleHeight(7), scaleWidth(7)),
                   alignItems: 'center',
                   justifyContent: 'center',
                 }}>
@@ -980,75 +989,75 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
             keyboardShouldPersistTaps="handled"
             showsVerticalScrollIndicator={false}>
             <BlankSpace height={hp(7)} />
-            {renderTitle()}
+            <WWAnimatedView type="zoomIn" duration={300} delay={100}>
+              {renderTitle()}
+            </WWAnimatedView>
             <BlankSpace height={hp(1)} />
-            <>
-              {renderInputFields()}
-              <BlankSpace height={hp(4)} />
-              {renderButton()}
-              <BlankSpace height={getResponsiveValue(hp(3.5), hp(8), hp(3.5), hp(9))} />
-              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                <BlankSpace
-                  height={wp(0.3)}
-                  backgroundColor={Colors.secondary_011}
-                  width={wp(40)}
-                />
-                <BlankSpace width={wp(3)} />
-                <CustomText
-                  text={translate(lngKey.OR)}
-                  fontFamily={FontsVariant.FigtreeMedium}
-                  fontSize={getResponsiveValue(textSize.small_3xl, textSize.small_1x, textSize.small_2x, textSize.small_1x)}
-                  color={Colors.secondary_010}
-                />
-                <BlankSpace width={wp(3)} />
-                <BlankSpace
-                  height={wp(0.3)}
-                  backgroundColor={Colors.secondary_011}
-                  width={wp(40)}
-                />
-              </View>
-              <BlankSpace height={getResponsiveValue(hp(2), hp(5), hp(2), hp(4))} />
-              <CustomText
-                text={translate(lngKey.Youcanloginvia)}
-                fontFamily={FontsVariant.FigtreeRegular}
-                fontSize={getResponsiveValue(
-                  textSize.small_3x,
-                  textSize.small_1x,
-                  textSize.small_3x,
-                  textSize.small_1x)}
-                color={Colors.secondary_003}
-                style={{ alignSelf: 'center' }}
+            {renderInputFields()}
+            <BlankSpace height={hp(4)} />
+            {renderButton()}
+            <BlankSpace height={getResponsiveValue(hp(3.5), hp(8), hp(3.5), hp(9))} />
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <BlankSpace
+                height={wp(0.3)}
+                backgroundColor={Colors.secondary_011}
+                width={wp(40)}
               />
-              <BlankSpace height={getResponsiveValue(hp(2), hp(5), hp(2), hp(5.1))} />
-              {renderSocialIcons()}
-              <BlankSpace height={hp(2)} />
-              <View
-                style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  justifyContent: 'center'
-                }}>
-                <CustomText
-                  text={translate(lngKey.Donthaveanaccount)}
-                  fontFamily={FontsVariant.FigtreeRegular}
-                  fontSize={getResponsiveValue(textSize.small_3xl, textSize.small_1x, textSize.small_2xl, textSize.small_1x)}
-                  color={Colors.secondary_003}
-                />
-                <BlankSpace width={wp(1)} />
-                <CustomText
-                  onPress={() => navigation.navigate(Screens.LanguageSelection)}
-                  text={translate(lngKey.signUp)}
-                  fontFamily={FontsVariant.FigtreeSemiBold}
-                  fontSize={isPortrait ? textSize.small_4x : textSize.small_1xl}
-                  color={Colors.secondary_009}
-                />
-              </View>
-              <BlankSpace height={hp(5)} />
-            </>
+              <BlankSpace width={wp(3)} />
+              <CustomText
+                text={translate(lngKey.OR)}
+                fontFamily={FontsVariant.FigtreeMedium}
+                fontSize={getResponsiveValue(textSize.small_3xl, textSize.small_1x, textSize.small_2x, textSize.small_1x)}
+                color={Colors.secondary_010}
+              />
+              <BlankSpace width={wp(3)} />
+              <BlankSpace
+                height={wp(0.3)}
+                backgroundColor={Colors.secondary_011}
+                width={wp(40)}
+              />
+            </View>
+            <BlankSpace height={getResponsiveValue(hp(2), hp(5), hp(2), hp(4))} />
+            <CustomText
+              text={translate(lngKey.Youcanloginvia)}
+              fontFamily={FontsVariant.FigtreeRegular}
+              fontSize={getResponsiveValue(
+                textSize.small_3x,
+                textSize.small_1x,
+                textSize.small_3x,
+                textSize.small_1x)}
+              color={Colors.secondary_003}
+              style={{ alignSelf: 'center' }}
+            />
+            <BlankSpace height={getResponsiveValue(hp(2), hp(5), hp(2), hp(5.1))} />
+            {renderSocialIcons()}
+            <BlankSpace height={hp(2)} />
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center'
+              }}>
+              <CustomText
+                text={translate(lngKey.Donthaveanaccount)}
+                fontFamily={FontsVariant.FigtreeRegular}
+                fontSize={getResponsiveValue(textSize.small_3xl, textSize.small_1x, textSize.small_2xl, textSize.small_1x)}
+                color={Colors.secondary_003}
+              />
+              <BlankSpace width={wp(1)} />
+              <CustomText
+                onPress={() => navigation.navigate(Screens.LanguageSelection)}
+                text={translate(lngKey.signUp)}
+                fontFamily={FontsVariant.FigtreeSemiBold}
+                fontSize={isPortrait ? textSize.small_4x : textSize.small_1xl}
+                color={Colors.secondary_009}
+              />
+            </View>
+            <BlankSpace height={hp(5)} />
           </ScrollView>
-        </KeyboardAvoidingView>
+        </KeyboardAvoidingView >
         {renderSocialSignupModal()}
-      </Background>
+      </Background >
     </>
   );
 };

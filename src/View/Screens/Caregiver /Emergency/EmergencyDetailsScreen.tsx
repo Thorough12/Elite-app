@@ -33,6 +33,7 @@ import { NavigationProp } from '../../../../Types/types';
 import { useTranslate } from '../../../../i18n/useTranslate';
 import { lngKey } from '../../../../i18n/lngKey';
 import { getResponsiveValue } from '../../../../Controller/Styles/useResponsive';
+import { WWAnimatedView } from '../../../Components/atoms';
 
 export const EmergencyDetailsScreen = () => {
   const { hp, wp } = useResponsive();
@@ -68,194 +69,202 @@ export const EmergencyDetailsScreen = () => {
         style={{ width: wp(100) }}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.scrollContent}>
-        <CustomImage
-          source={images.emergencyShadowIcon}
-          height={wp(40)}
-          width={wp(40)}
-          resizeMode="stretch"
-          onPress={() => { }}
-        />
+        <WWAnimatedView type="zoomIn">
+          <CustomImage
+            source={images.emergencyShadowIcon}
+            height={wp(40)}
+            width={wp(40)}
+            resizeMode="stretch"
+            onPress={() => { }}
+          />
+        </WWAnimatedView>
 
         <View style={{ paddingTop: hp(10) }}>
           <View style={{ position: 'absolute', alignSelf: 'center', zIndex: 90 }}>
-            <CustomImage
-              source={
-                schedule?.client_photo != ''
-                  ? { uri: schedule?.client_photo }
-                  : images.emptyProfile
-              }
-              height={hp(9.4)}
-              width={hp(9.4)}
-              resizeMode="cover"
-              onPress={() => { }}
-              style={{ position: 'absolute', top: 40, borderRadius: hp(9.4) / 2 }}
-            />
+            <WWAnimatedView type="zoomIn" delay={200}>
+              <CustomImage
+                source={
+                  schedule?.client_photo != ''
+                    ? { uri: schedule?.client_photo }
+                    : images.emptyProfile
+                }
+                height={hp(9.4)}
+                width={hp(9.4)}
+                resizeMode="cover"
+                onPress={() => { }}
+                style={{ position: 'absolute', top: 40, borderRadius: hp(9.4) / 2 }}
+              />
+            </WWAnimatedView>
           </View>
 
-          <LinearGradientWrapper
-            colors={[Colors.secondary_031, Colors.secondary_032]}
-            style={{
-              borderRadius: wp(5),
-            }}>
-            <View style={{ padding: wp(5), alignItems: 'center', }}>
-              <BlankSpace height={hp(5)} />
+          <WWAnimatedView type="fadeIn" delay={300}>
+            <LinearGradientWrapper
+              colors={[Colors.secondary_031, Colors.secondary_032]}
+              style={{
+                borderRadius: wp(5),
+              }}>
+              <View style={{ padding: wp(5), alignItems: 'center', }}>
+                <BlankSpace height={hp(5)} />
 
-              <CustomText
-                text={schedule?.client_name || translate(lngKey.NoDataFound)}
-                fontSize={textSize.small_4x}
-                fontFamily={FontsVariant.FigtreeBold}
-                color={Colors.secondary_001}
-              />
-
-              <BlankSpace height={hp(1.5)} />
-
-              <View style={styles.rowWrapper}>
                 <CustomText
-                  text={translate(lngKey.ServiceType)}
-                  fontSize={textSize.small_4x}
-                  fontFamily={FontsVariant.FigtreeMedium}
-                  color={Colors.secondary_001}
-                />
-                <BlankSpace width={wp(2)} />
-                <CustomText
-                  text={schedule?.service_type || translate(lngKey.NoDataFound)}
+                  text={schedule?.client_name || translate(lngKey.NoDataFound)}
                   fontSize={textSize.small_4x}
                   fontFamily={FontsVariant.FigtreeBold}
                   color={Colors.secondary_001}
                 />
-              </View>
 
-              <BlankSpace height={hp(1.5)} />
+                <BlankSpace height={hp(1.5)} />
 
-              {schedule?.schedule_days?.map((item: ScheduleDay) => {
-                return (
-                  <View style={styles.dateTimeContainer}>
-                    <View style={styles.dateRow}>
-                      <CustomImage
-                        source={require('../../../../Assets/Images/fill_calender_white.png')}
-                        height={wp(5.5)}
-                        width={wp(5.5)}
-                        resizeMode="contain"
-                      />
-                      <BlankSpace width={wp(2)} />
-                      <CustomText
-                        text={formatToMMDDYYYY(item?.date)}
-                        fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_1x, textSize.small_1x)}
-                        fontFamily={FontsVariant.FigtreeRegular}
-                        color={Colors.secondary_001}
-                      />
+                <View style={styles.rowWrapper}>
+                  <CustomText
+                    text={translate(lngKey.ServiceType)}
+                    fontSize={textSize.small_4x}
+                    fontFamily={FontsVariant.FigtreeMedium}
+                    color={Colors.secondary_001}
+                  />
+                  <BlankSpace width={wp(2)} />
+                  <CustomText
+                    text={schedule?.service_type || translate(lngKey.NoDataFound)}
+                    fontSize={textSize.small_4x}
+                    fontFamily={FontsVariant.FigtreeBold}
+                    color={Colors.secondary_001}
+                  />
+                </View>
+
+                <BlankSpace height={hp(1.5)} />
+
+                {schedule?.schedule_days?.map((item: ScheduleDay) => {
+                  return (
+                    <View style={styles.dateTimeContainer}>
+                      <View style={styles.dateRow}>
+                        <CustomImage
+                          source={require('../../../../Assets/Images/fill_calender_white.png')}
+                          height={wp(5.5)}
+                          width={wp(5.5)}
+                          resizeMode="contain"
+                        />
+                        <BlankSpace width={wp(2)} />
+                        <CustomText
+                          text={formatToMMDDYYYY(item?.date)}
+                          fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_1x, textSize.small_1x)}
+                          fontFamily={FontsVariant.FigtreeRegular}
+                          color={Colors.secondary_001}
+                        />
+                      </View>
+
+                      <View style={styles.timeRow}>
+                        <Image
+                          source={require('../../../../Assets/Images/clock.png')}
+                          style={{
+                            height: wp(5.5),
+                            width: wp(5.5),
+                          }}
+                          resizeMode="contain"
+                          tintColor={Colors.secondary_001}
+                        />
+                        <BlankSpace width={wp(2)} />
+
+                        <CustomText
+                          text={formatToAmPm(item?.start_time)}
+                          fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_1x, textSize.small_1x)}
+                          fontFamily={FontsVariant.FigtreeRegular}
+                          color={Colors.secondary_001}
+                        />
+                        <CustomText
+                          text={` - ${formatToAmPm(item?.end_time)}`}
+                          fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_1x, textSize.small_1x)}
+                          fontFamily={FontsVariant.FigtreeRegular}
+                          color={Colors.secondary_001}
+                        />
+                      </View>
                     </View>
+                  );
+                })}
 
-                    <View style={styles.timeRow}>
-                      <Image
-                        source={require('../../../../Assets/Images/clock.png')}
-                        style={{
-                          height: wp(5.5),
-                          width: wp(5.5),
-                        }}
-                        resizeMode="contain"
-                        tintColor={Colors.secondary_001}
-                      />
-                      <BlankSpace width={wp(2)} />
+                <BlankSpace height={hp(1.5)} />
 
-                      <CustomText
-                        text={formatToAmPm(item?.start_time)}
-                        fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_1x, textSize.small_1x)}
-                        fontFamily={FontsVariant.FigtreeRegular}
-                        color={Colors.secondary_001}
-                      />
-                      <CustomText
-                        text={` - ${formatToAmPm(item?.end_time)}`}
-                        fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_1x, textSize.small_1x)}
-                        fontFamily={FontsVariant.FigtreeRegular}
-                        color={Colors.secondary_001}
-                      />
-                    </View>
-                  </View>
-                );
-              })}
-
-              <BlankSpace height={hp(1.5)} />
-
-              <Button
-                isButtonLoading={isAcceptingOrRejecting}
-                isButtonDisabled={isAcceptingOrRejecting}
-                titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.medium_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
-                height={getResponsiveValue(hp(6.2), hp(10), hp(6.2), hp(8))}
-                width={wp(82)}
-                title={translate(lngKey.Accept)}
-                variant={ButtonVariant.whiteBackground}
-                onPress={() => {
-                  scheduleAcceptOrReject({
-                    scheduleId: schedule.id,
-                    body: {
-                      start_date: schedule?.start_date,
-                      end_date: schedule?.end_date,
-                      schedule_days: convertToScheduleDaysMap(
-                        schedule?.schedule_days,
-                      ),
-                      schedule_status: 'Accept',
-                      reason: '',
-                    },
-                  })
-                    .then(res => {
-                      colorLog.green(res);
-                      navigation.goBack();
+                <Button
+                  isButtonLoading={isAcceptingOrRejecting}
+                  isButtonDisabled={isAcceptingOrRejecting}
+                  titleSize={getResponsiveValue(getSize(SizeType.small_4x), getSize(SizeType.medium_1x), getSize(SizeType.small_4x), getSize(SizeType.medium_3x))}
+                  height={getResponsiveValue(hp(6.2), hp(10), hp(6.2), hp(8))}
+                  width={wp(82)}
+                  title={translate(lngKey.Accept)}
+                  variant={ButtonVariant.whiteBackground}
+                  onPress={() => {
+                    scheduleAcceptOrReject({
+                      scheduleId: schedule.id,
+                      body: {
+                        start_date: schedule?.start_date,
+                        end_date: schedule?.end_date,
+                        schedule_days: convertToScheduleDaysMap(
+                          schedule?.schedule_days,
+                        ),
+                        schedule_status: 'Accept',
+                        reason: '',
+                      },
                     })
-                    .catch(err => {
-                      colorLog.red(err);
-                    });
-                }}
-              />
-              <BlankSpace height={hp(0.5)} />
-            </View>
-          </LinearGradientWrapper>
+                      .then(res => {
+                        colorLog.green(res);
+                        navigation.goBack();
+                      })
+                      .catch(err => {
+                        colorLog.red(err);
+                      });
+                  }}
+                />
+                <BlankSpace height={hp(0.5)} />
+              </View>
+            </LinearGradientWrapper>
+          </WWAnimatedView>
         </View>
 
         <BlankSpace height={hp(2)} />
 
-        <View
-          style={{
-            backgroundColor: Colors.secondary_060,
-            width: wp(90),
-            borderRadius: wp(5),
-            borderWidth: wp(0.3),
-            borderColor: Colors.secondary_022,
-            alignSelf: 'center',
-          }}>
-          <ProfileDetailsListCard
-            heading={translate(lngKey.Gender)}
-            details={
-              capitalizeFirstLetter(schedule?.client_gender) ||
-              translate(lngKey.NoDataFound)
-            }
-          />
-          <ProfileDetailsListCard
-            heading={translate(lngKey.PatientAge)}
-            details={
-              getAgeFromDOB(schedule?.client_dob) ||
-              translate(lngKey.NoDataFound)
-            }
-          />
-          <ProfileDetailsListCard
-            heading={translate(lngKey.Location)}
-            details={schedule?.address || translate(lngKey.NoDataFound)}
-          />
-          <ProfileDetailsListCard
-            heading={translate(lngKey.PhoneNo)}
-            details={schedule?.client_phone || translate(lngKey.NoDataFound)}
-          />
-          <ProfileDetailsListCard
-            heading={translate(lngKey.Description)}
-            details={
-              schedule?.client_description || translate(lngKey.NoDataFound)
-            }
-          />
-          <ProfileDetailsListCard
-            heading={translate(lngKey.SpecialNote)}
-            details={schedule?.special_note || translate(lngKey.NoDataFound)}
-          />
-        </View>
+        <WWAnimatedView type="slideScale" delay={400}>
+          <View
+            style={{
+              backgroundColor: Colors.secondary_060,
+              width: wp(90),
+              borderRadius: wp(5),
+              borderWidth: wp(0.3),
+              borderColor: Colors.secondary_022,
+              alignSelf: 'center',
+            }}>
+            <ProfileDetailsListCard
+              heading={translate(lngKey.Gender)}
+              details={
+                capitalizeFirstLetter(schedule?.client_gender) ||
+                translate(lngKey.NoDataFound)
+              }
+            />
+            <ProfileDetailsListCard
+              heading={translate(lngKey.PatientAge)}
+              details={
+                getAgeFromDOB(schedule?.client_dob) ||
+                translate(lngKey.NoDataFound)
+              }
+            />
+            <ProfileDetailsListCard
+              heading={translate(lngKey.Location)}
+              details={schedule?.address || translate(lngKey.NoDataFound)}
+            />
+            <ProfileDetailsListCard
+              heading={translate(lngKey.PhoneNo)}
+              details={schedule?.client_phone || translate(lngKey.NoDataFound)}
+            />
+            <ProfileDetailsListCard
+              heading={translate(lngKey.Description)}
+              details={
+                schedule?.client_description || translate(lngKey.NoDataFound)
+              }
+            />
+            <ProfileDetailsListCard
+              heading={translate(lngKey.SpecialNote)}
+              details={schedule?.special_note || translate(lngKey.NoDataFound)}
+            />
+          </View>
+        </WWAnimatedView>
 
         <BlankSpace height={hp(2)} />
       </ScrollView>

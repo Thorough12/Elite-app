@@ -35,6 +35,7 @@ import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
 import { useDimensions } from '../../../Hooks/responsive';
 import { ScrollView } from 'react-native-gesture-handler';
+import { WWAnimatedView } from '../../Components/atoms';
 
 const ForgotPassword = () => {
   const { wp, hp } = useResponsive();
@@ -84,52 +85,58 @@ const ForgotPassword = () => {
 
   const renderTitle = () => (
     <View>
-      <CustomText
-        text={translate(lngKey.ForgotPassword)}
-        fontFamily={FontsVariant.FigtreeBold}
-        fontSize={getOrientationValue(textSize.extraLarge_1x, textSize.small_5x)}
-        color={Colors.secondary_006}
-      />
-      <BlankSpace height={hp(1)} />
-      <CustomText
-        text={translate(lngKey.Noworrieswellsend)}
-        fontFamily={FontsVariant.FigtreeRegular}
-        fontSize={getResponsiveValue(textSize.small_3x, textSize.small_2x, textSize.small_3x, textSize.extraSmall_4x)}
-        color={Colors.secondary_003}
-      />
+      <WWAnimatedView type="zoomIn" duration={400} delay={100}>
+        <CustomText
+          text={translate(lngKey.ForgotPassword)}
+          fontFamily={FontsVariant.FigtreeBold}
+          fontSize={getOrientationValue(textSize.extraLarge_1x, textSize.small_5x)}
+          color={Colors.secondary_006}
+        />
+        <BlankSpace height={hp(1)} />
+        <CustomText
+          text={translate(lngKey.Noworrieswellsend)}
+          fontFamily={FontsVariant.FigtreeRegular}
+          fontSize={getResponsiveValue(textSize.small_3x, textSize.small_2x, textSize.small_3x, textSize.extraSmall_4x)}
+          color={Colors.secondary_003}
+        />
+      </WWAnimatedView>
       <BlankSpace height={hp(5)} />
-      <InputField
-        inputTextFont={FontsVariant.FigtreeRegular}
-        inputTextSize={textSize.small_2xl}
-        variant={InputVariant.SECONDARY}
-        placeHolder={translate(lngKey.enterEmailAddress)}
-        keyboardType="email-address"
-        label={translate(lngKey.emailAddress)}
-        leftIcon
-        onChangeText={formik.handleChange('email')}
-        onBlur={formik.handleBlur('email')}
-        value={formik.values.email}
-        isEnableError={!!(formik.errors.email && formik.touched.email)}
-        error={formik.errors.email}
-        leftImage={images.email1}
-        autoCapitalize="none"
-        autoCorrect={false}
-      />
+      <WWAnimatedView type="slideScale" duration={300} delay={200}>
+        <InputField
+          inputTextFont={FontsVariant.FigtreeRegular}
+          inputTextSize={textSize.small_2xl}
+          variant={InputVariant.SECONDARY}
+          placeHolder={translate(lngKey.enterEmailAddress)}
+          keyboardType="email-address"
+          label={translate(lngKey.emailAddress)}
+          leftIcon
+          onChangeText={formik.handleChange('email')}
+          onBlur={formik.handleBlur('email')}
+          value={formik.values.email}
+          isEnableError={!!(formik.errors.email && formik.touched.email)}
+          error={formik.errors.email}
+          leftImage={images.email1}
+          autoCapitalize="none"
+          autoCorrect={false}
+        />
+      </WWAnimatedView>
     </View>
   );
 
   const renderButton = () => (
-    <Button
-      isButtonDisabled={isPending}
-      isButtonLoading={isPending}
-      // titleSize={SizeType.small_5x}
-      titleSize={getResponsiveValue(scaleHeight(2), scaleWidth(2), scaleHeight(2), scaleWidth(2))}
-      height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
-      // width={scaleWidth(90)}
-      title={translate(lngKey.ResetPassword)}
-      onPress={() => formik.handleSubmit()}
-      variant={ButtonVariant.defaultBackground}
-    />
+    <WWAnimatedView type="slideScale" duration={300} delay={300}>
+      <Button
+        isButtonDisabled={isPending}
+        isButtonLoading={isPending}
+        // titleSize={SizeType.small_5x}
+        titleSize={getResponsiveValue(scaleHeight(2), scaleWidth(2), scaleHeight(2), scaleWidth(2))}
+        height={getResponsiveValue(scaleHeight(6.5), scaleWidth(6.5), scaleHeight(6.5), scaleWidth(6.5))}
+        // width={scaleWidth(90)}
+        title={translate(lngKey.ResetPassword)}
+        onPress={() => formik.handleSubmit()}
+        variant={ButtonVariant.defaultBackground}
+      />
+    </WWAnimatedView>
   );
 
   return (
@@ -143,26 +150,28 @@ const ForgotPassword = () => {
         <BlankSpace height={hp(3)} />
         {renderButton()}
         <BlankSpace height={hp(5)} />
-        <View style={{ alignSelf: 'center' }}>
-          <TouchableOpacity
-            onPress={() => navigation.goBack()}
-            style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
-            <CustomImage
-              source={images.backicon}
-              resizeMode="contain"
-              height={getResponsiveValue(wp(5), hp(5), wp(5), hp(5))}
-              width={getResponsiveValue(wp(5), hp(5), wp(5), hp(5))}
-            />
-            <BlankSpace width={wp(2)} />
-            <CustomText
+        <WWAnimatedView type="slideScale" duration={300} delay={400}>
+          <View style={{ alignSelf: 'center' }}>
+            <TouchableOpacity
               onPress={() => navigation.goBack()}
-              text={translate(lngKey.Backtosignin)}
-              fontFamily={FontsVariant.FigtreeRegular}
-              color={Colors.secondary_003}
-              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_3x, textSize.small_3xl, textSize.small_1x)}
-            />
-          </TouchableOpacity>
-        </View>
+              style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
+              <CustomImage
+                source={images.backicon}
+                resizeMode="contain"
+                height={getResponsiveValue(wp(5), hp(5), wp(5), hp(5))}
+                width={getResponsiveValue(wp(5), hp(5), wp(5), hp(5))}
+              />
+              <BlankSpace width={wp(2)} />
+              <CustomText
+                onPress={() => navigation.goBack()}
+                text={translate(lngKey.Backtosignin)}
+                fontFamily={FontsVariant.FigtreeRegular}
+                color={Colors.secondary_003}
+                fontSize={getResponsiveValue(textSize.small_4x, textSize.small_3x, textSize.small_3xl, textSize.small_1x)}
+              />
+            </TouchableOpacity>
+          </View>
+        </WWAnimatedView>
       </ScrollView>
     </Background>
   );

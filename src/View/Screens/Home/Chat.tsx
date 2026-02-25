@@ -7,45 +7,45 @@ import {
   View,
   Linking,
 } from 'react-native';
-import React, {useEffect, useState, useRef, useCallback} from 'react';
-import {FontsVariant} from '../../../Utils/fontsVariant';
-import {textSize} from '../../../Utils/textSize';
-import {useSize} from '../../../Utils/useSize';
-import {useColor} from '../../../Model/Color/useColor';
-import {useResponsive} from '../../../Controller/Styles/useResponsive';
-import {NativeStackScreenProps} from '@react-navigation/native-stack';
+import React, { useEffect, useState, useRef, useCallback } from 'react';
+import { FontsVariant } from '../../../Utils/fontsVariant';
+import { textSize } from '../../../Utils/textSize';
+import { useSize } from '../../../Utils/useSize';
+import { useColor } from '../../../Model/Color/useColor';
+import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { NativeStackScreenProps } from '@react-navigation/native-stack';
 import {
   ScreenParamList,
   Screens,
 } from '../../../Adapter/Navigation/screenTypes';
 import Background from '../../Components/Background';
 import CommonHeader from '../../Components/CommonHeader';
-import {BlankSpace} from '../../Components/BlankSpace';
-import {CustomText} from '../../Components/CustomText';
-import {CustomImage} from '../../Components/CustomImage';
-import {images} from '../../../Utils/ImagePath';
+import { BlankSpace } from '../../Components/BlankSpace';
+import { CustomText } from '../../Components/CustomText';
+import { CustomImage } from '../../Components/CustomImage';
+import { images } from '../../../Utils/ImagePath';
 import ChatBackground from '../../Components/ChatBackground';
 import firestore from '@react-native-firebase/firestore';
-import {permission} from '../../../Utils/Permissions';
-import {launchImageLibrary} from 'react-native-image-picker';
-import {pick, saveDocuments} from '@react-native-documents/picker';
-import {useAppSelector} from '../../../Adapter/Redux/Store/useAppSelector';
-import {UserType} from '../../../Types/AuthTypes';
-import {useMutation} from '@tanstack/react-query';
-import {END_POINTS} from '../../../Utils/constants';
-import {apiServices} from '../../../Adapter/Axios/axiosService';
-import {colorLog} from '../../../Utils/colorLog';
-import {errorTypes} from '../../../Types/types';
-import {ErrorMethods} from '../../../Utils/ErrorHandler';
-import {useTranslate} from '../../../i18n/useTranslate';
-import {lngKey} from '../../../i18n/lngKey';
+import { permission } from '../../../Utils/Permissions';
+import { launchImageLibrary } from 'react-native-image-picker';
+import { pick, saveDocuments } from '@react-native-documents/picker';
+import { useAppSelector } from '../../../Adapter/Redux/Store/useAppSelector';
+import { UserType } from '../../../Types/AuthTypes';
+import { useMutation } from '@tanstack/react-query';
+import { END_POINTS } from '../../../Utils/constants';
+import { apiServices } from '../../../Adapter/Axios/axiosService';
+import { colorLog } from '../../../Utils/colorLog';
+import { errorTypes } from '../../../Types/types';
+import { ErrorMethods } from '../../../Utils/ErrorHandler';
+import { useTranslate } from '../../../i18n/useTranslate';
+import { lngKey } from '../../../i18n/lngKey';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Chat>;
 
-const Chat = ({navigation}: Props): JSX.Element => {
-  const {wp, hp} = useResponsive();
+const Chat = ({ navigation }: Props): JSX.Element => {
+  const { wp, hp } = useResponsive();
   const Colors = useColor();
-  const {translate} = useTranslate();
+  const { translate } = useTranslate();
 
   const [messages, setMessages] = useState<any[]>([]);
   const [input, setInput] = useState('');
@@ -143,11 +143,11 @@ const Chat = ({navigation}: Props): JSX.Element => {
     // Update lastMessage field in chatRoom document
     await chatDocRef(userId).set(
       {
-        lastMessage: {...messageData},
+        lastMessage: { ...messageData },
         updatedAt: firestore.FieldValue.serverTimestamp(),
-        user: {...userDetails},
+        user: { ...userDetails },
       },
-      {merge: true},
+      { merge: true },
     );
 
     setInput('');
@@ -248,7 +248,7 @@ const Chat = ({navigation}: Props): JSX.Element => {
         data={messages}
         inverted
         keyExtractor={item => item.id}
-        renderItem={({item}) => {
+        renderItem={({ item }) => {
           const isMe = item.senderId === userId;
           const showImage = !!item.image;
           const showDoc = !!item.doc;
@@ -288,7 +288,7 @@ const Chat = ({navigation}: Props): JSX.Element => {
                         fontFamily={FontsVariant.FigtreeRegular}
                         fontSize={textSize.small_2x}
                         color={'#333'}
-                        style={{marginRight: 6, minWidth: 48}}
+                        style={{ marginRight: 6, minWidth: 48 }}
                       />
 
                       {item.read ? (
@@ -310,8 +310,8 @@ const Chat = ({navigation}: Props): JSX.Element => {
                     <CustomImage
                       source={
                         userDetails.profile_picture_url &&
-                        userDetails.profile_picture_url !== ''
-                          ? {uri: userDetails?.profile_picture_url}
+                          userDetails.profile_picture_url !== ''
+                          ? { uri: userDetails?.profile_picture_url }
                           : images.defultPlaceholder
                       }
                       resizeMode="cover"
@@ -368,10 +368,10 @@ const Chat = ({navigation}: Props): JSX.Element => {
                   {/* Image */}
                   {showImage && (
                     <CustomImage
-                      source={{uri: item.image}}
+                      source={{ uri: item.image }}
                       width={120}
                       height={120}
-                      style={{borderRadius: 8, marginTop: 8}}
+                      style={{ borderRadius: 8, marginTop: 8 }}
                       resizeMode="cover"
                     />
                   )}
@@ -384,8 +384,8 @@ const Chat = ({navigation}: Props): JSX.Element => {
                         alignItems: 'center',
                         marginTop: 8,
                       }}>
-                      <Text style={{fontSize: 24}}>📄</Text>
-                      <Text style={{color: '#007AFF', marginLeft: 8}}>
+                      <Text style={{ fontSize: 24 }}>📄</Text>
+                      <Text style={{ color: '#007AFF', marginLeft: 8 }}>
                         {item.doc.split('/').pop()}
                       </Text>
                     </TouchableOpacity>
@@ -407,7 +407,7 @@ const Chat = ({navigation}: Props): JSX.Element => {
           width: wp(100),
           height: hp(9),
           shadowColor: '#000',
-          shadowOffset: {width: 0, height: -3},
+          shadowOffset: { width: 0, height: -3 },
           shadowOpacity: 0.5,
           shadowRadius: 4,
           elevation: 8,
@@ -427,7 +427,7 @@ const Chat = ({navigation}: Props): JSX.Element => {
             borderColor: Colors.secondary_002,
           }}>
           {/* Plus Button */}
-          <View style={{position: 'relative'}}>
+          <View style={{ position: 'relative' }}>
             <TouchableOpacity
               style={{
                 height: wp(10),
@@ -485,13 +485,13 @@ const Chat = ({navigation}: Props): JSX.Element => {
                       backgroundColor: '#fff',
                       elevation: 8,
                       shadowColor: '#000',
-                      shadowOffset: {width: 0, height: 2},
+                      shadowOffset: { width: 0, height: 2 },
                       shadowOpacity: 0.2,
                       shadowRadius: 8,
                       paddingVertical: 12,
                       paddingHorizontal: 16,
                     }}>
-                    <Text style={{color: '#333', fontWeight: '500'}}>
+                    <Text style={{ color: '#333', fontWeight: '500' }}>
                       {translate(lngKey.SelectImage)}
                     </Text>
                   </TouchableOpacity>
@@ -502,13 +502,13 @@ const Chat = ({navigation}: Props): JSX.Element => {
                       backgroundColor: '#fff',
                       elevation: 8,
                       shadowColor: '#000',
-                      shadowOffset: {width: 0, height: 2},
+                      shadowOffset: { width: 0, height: 2 },
                       shadowOpacity: 0.2,
                       shadowRadius: 8,
                       paddingVertical: 12,
                       paddingHorizontal: 16,
                     }}>
-                    <Text style={{color: '#333', fontWeight: '500'}}>
+                    <Text style={{ color: '#333', fontWeight: '500' }}>
                       {translate(lngKey.SelectFile)}
                     </Text>
                   </TouchableOpacity>
@@ -579,40 +579,40 @@ const Chat = ({navigation}: Props): JSX.Element => {
           borderRadius: 12,
           elevation: 4,
           shadowColor: '#000',
-          shadowOffset: {width: 0, height: 2},
+          shadowOffset: { width: 0, height: 2 },
           shadowOpacity: 0.1,
           shadowRadius: 4,
         }}>
         {/* Preview */}
         {selectedFile.uri &&
-        selectedFile.type &&
-        selectedFile.type.startsWith('image') ? (
+          selectedFile.type &&
+          selectedFile.type.startsWith('image') ? (
           <CustomImage
-            source={{uri: selectedFile.uri}}
+            source={{ uri: selectedFile.uri }}
             width={60}
             height={60}
-            style={{borderRadius: 8, marginRight: 16}}
+            style={{ borderRadius: 8, marginRight: 16 }}
             resizeMode="cover"
           />
         ) : (
-          <View style={{marginRight: 16}}>
-            <Text style={{fontSize: 32}}>📄</Text>
+          <View style={{ marginRight: 16 }}>
+            <Text style={{ fontSize: 32 }}>📄</Text>
           </View>
         )}
         {/* File name or info */}
-        <View style={{flex: 1}}>
-          <Text numberOfLines={1} style={{fontWeight: '500', color: '#333'}}>
+        <View style={{ flex: 1 }}>
+          <Text numberOfLines={1} style={{ fontWeight: '500', color: '#333' }}>
             {selectedFile.fileName || selectedFile.name || 'Selected File'}
           </Text>
           {selectedFile.type && !selectedFile.type.startsWith('image') && (
-            <Text style={{color: '#888', fontSize: 12}}>
+            <Text style={{ color: '#888', fontSize: 12 }}>
               {selectedFile.type}
             </Text>
           )}
         </View>
         {/* Cross button */}
         <TouchableOpacity onPress={() => setSelectedFile(null)}>
-          <Text style={{fontSize: 24, color: '#888', marginLeft: 12}}>✕</Text>
+          <Text style={{ fontSize: 24, color: '#888', marginLeft: 12 }}>✕</Text>
         </TouchableOpacity>
       </View>
     );
