@@ -1,5 +1,5 @@
 
-import React, { JSX } from 'react';
+import React, { JSX, useState } from 'react';
 import { StyleSheet, View, Text, Modal } from 'react-native';
 import { CommonActions, useNavigation } from '@react-navigation/native';
 import { useAppDispatch } from '../../Adapter/Redux/Store/useAppDispatch';
@@ -14,6 +14,9 @@ import { logoutDashboard } from '../../Model/Client/dashboardSlice';
 import { logoutAppointment } from '../../Model/Appointment/appointmentSlice';
 import { Screens } from '../../Adapter/Navigation/screenTypes';
 import { ToastMessage } from '../../Adapter/Alert/ToastMessage';
+import { END_POINTS } from '../../Utils/constants';
+import { apiServices } from '../../Adapter/Axios/axiosService';
+import { getDeviceState } from '../../Utils/utilsMethods';
 
 const styles = StyleSheet.create({
     modalContainer: {
@@ -56,21 +59,42 @@ export const AccountDeleteModal = (): JSX.Element => {
     const dispatch = useAppDispatch();
     const { translate } = useTranslate();
     const isShowAccountDelete = useAppSelector(state => state.AuthSlice.isShowAccountDelete);
+    const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
+    const refreshToken = useAppSelector(state => state.AuthSlice.REF_TOKEN);
+    const [isLoading, setIsLoading] = useState(false);
 
     const handleReload = async () => {
-        dispatch(setShowAccountDelete(false));
-        await AsyncStorageController.CLEAR_ALL();
-        dispatch(logoutAuth());
-        dispatch(logoutDashboard());
-        dispatch(logoutAppointment());
+        setIsLoading(true);
+        try {
+            await apiServices.postCall(
+                END_POINTS.LOGOUT,
+                {
+                    refresh_token: refreshToken,
+                    mobile_id: getDeviceState().device_id,
+                },
+                {},
+                {
+                    Authorization: `Bearer ${access_token}`,
+                },
+            );
+        } catch (error) {
+            console.log('AccountDeleteModal logout error:', error);
+        } finally {
+            setIsLoading(false);
+            dispatch(setShowAccountDelete(false));
+            await AsyncStorageController.CLEAR_ALL();
+            dispatch(logoutAuth());
+            dispatch(logoutDashboard());
+            dispatch(logoutAppointment());
 
-        navigation.dispatch(
-            CommonActions.reset({
-                index: 0,
-                routes: [{ name: Screens.SignIn }],
-            }),
-        );
-        ToastMessage.TOAST_SHORT_BOTTOM('Logout successfully');
+            navigation.dispatch(
+                CommonActions.reset({
+                    index: 0,
+                    routes: [{ name: Screens.SignIn }],
+                }),
+            );
+            ToastMessage.TOAST_SHORT_BOTTOM('Logout successfully');
+        }
     };
 
     return (
@@ -90,6 +114,8 @@ export const AccountDeleteModal = (): JSX.Element => {
                         onPress={handleReload}
                         width={'100%'}
                         titleSize={16}
+                        isButtonLoading={isLoading}
+                        isButtonDisabled={isLoading}
                     />
                 </View>
             </View>

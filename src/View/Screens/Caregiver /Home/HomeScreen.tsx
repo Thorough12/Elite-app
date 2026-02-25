@@ -49,6 +49,7 @@ import ConfirmScheduleModal from './ConfirmScheduleModal';
 import { RescheduleRequest } from '../../../../Types/Schedule';
 import { colorLog } from '../../../../Utils/colorLog';
 import {
+  clearAppointmentDetails,
   filterNewAppointment,
   filterOpenAppointment,
   rejectNewAppointment,
@@ -97,6 +98,7 @@ export const HomeScreen = () => {
   const openAppointment = useAppSelector(
     state => state.AppointmentSlice.OPEN_APPOINTMENT,
   );
+  const newNotification = useAppSelector(state => state.NotificationSlice.NEW_NOTIFICATION);
 
   const {
     schedules: upComingAppointmentSchedule,
@@ -179,6 +181,8 @@ export const HomeScreen = () => {
     />
   );
 
+
+
   useEffect(() => {
     fetchPendingAppointments({ page: 1, limit: 5 });
     fetchUpcomingAppointments({ page: 1, limit: 5 });
@@ -186,6 +190,18 @@ export const HomeScreen = () => {
     fetchOngoingAppointments({ page: 1, limit: 5 });
     getMyCertificates();
   }, []);
+
+  // Re-fetch data when a new notification arrives
+  // useEffect(() => {
+  //   if (newNotification) {
+  //     fetchPendingAppointments({ page: 1, limit: 5 });
+  //     fetchUpcomingAppointments({ page: 1, limit: 5 });
+  //     fetchOpenAppointments({ page: 1, limit: 5 });
+  //     fetchOngoingAppointments({ page: 1, limit: 5 });
+  //     getMyCertificates();
+  //     dispatch(changeNewNotificationStatus(false));
+  //   }
+  // }, [newNotification]);
 
   //Pull to refresh
   const onRefresh = async () => {
@@ -320,6 +336,7 @@ export const HomeScreen = () => {
                             <AppointmentCard
                               hideWaiting
                               onPress={() => {
+                                dispatch(clearAppointmentDetails());
                                 dispatch(setAppointmentId(item.id));
                                 navigation.navigate(Screens.PatientDetails);
                               }}
@@ -354,6 +371,7 @@ export const HomeScreen = () => {
                           renderItem={({ item }: { item: Schedule }) => (
                             <AppointmentCard
                               onPress={() => {
+                                dispatch(clearAppointmentDetails());
                                 dispatch(setAppointmentId(item.id));
                                 navigation.navigate(Screens.PatientDetails);
                               }}
@@ -390,6 +408,7 @@ export const HomeScreen = () => {
                               mainContainerStyle={{ marginRight: 15 }}
                               item={item}
                               onPress={() => {
+                                dispatch(clearAppointmentDetails());
                                 dispatch(setAppointmentId(item.id));
                                 navigation.navigate(Screens.AppointmentDetails);
                               }}
@@ -418,6 +437,7 @@ export const HomeScreen = () => {
                           renderItem={({ item }: { item: any }) => (
                             <UpcomingSiftCard
                               onPress={() => {
+                                dispatch(clearAppointmentDetails());
                                 dispatch(setAppointmentId(item.id));
                                 navigation.navigate(Screens.PatientDetails);
                               }}
