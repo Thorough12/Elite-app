@@ -521,7 +521,6 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
             {renderInputFields()}
             {values.role === 'caregiver' && (
               <View style={{ paddingHorizontal: wp(5) }}>
-                {/* <BlankSpace height={hp(1.5)} /> */}
                 <InputField
                   inputTextFont={FontsVariant.FigtreeRegular}
                   inputTextSize={textSize.small_2xl}
@@ -529,14 +528,12 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
                   placeHolder={translate(lngKey.Enternumber)}
                   keyboardType="numeric"
                   label={translate(lngKey.SocialSecuritynumber)}
-                  leftIcon={true}
+                  leftIcon
                   leftImage={images.shieldcheck}
                   onBlur={handleBlur('social_security_no')}
                   value={values.social_security_no}
                   error={errors.social_security_no}
-                  isEnableError={
-                    !!(errors.social_security_no && touched.social_security_no)
-                  }
+                  isEnableError={!!(errors.social_security_no && touched.social_security_no)}
                   onChangeText={handleChange('social_security_no')}
                 />
                 {/* <BlankSpace height={hp(2)} />
@@ -551,6 +548,22 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
                   leftIcon={images.person}
                   multiSelector
                 /> */}
+              </View>
+            )}
+
+            {values.role === 'client' && (
+              <View style={{ paddingHorizontal: wp(5) }}>
+                <BlankSpace height={hp(2)} />
+                <CustomDropdown
+                  dropdownPosition="top"
+                  label={translate(lngKey.Services)}
+                  data={service || []} 
+                  values={values.services || []}
+                  onSelect={value => setFieldValue('services', value)}
+                  placeholder={translate(lngKey.Selectyourservice)}
+                  leftIcon={images.person}
+                  multiSelector
+                />
               </View>
             )}
             <BlankSpace height={hp(3)} />
