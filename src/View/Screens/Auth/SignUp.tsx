@@ -361,25 +361,8 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
           color={Colors.secondary_003}
         />
         <BlankSpace height={hp(1)} />
+
         <View style={{ flex: 1, flexDirection: 'row', gap: getOrientationValue(scaleSize(2), scaleVerticalSize(2)) }}>
-          <View style={{ flex: 1 }}>
-            <InputField
-              ref={dayRef}
-              maxLength={2}
-              inputTextFont={FontsVariant.FigtreeRegular}
-              inputTextSize={textSize.small_2xl}
-              variant={InputVariant.SECONDARY}
-              placeHolder={`  ${translate(lngKey.DD)}`}
-              keyboardType="numeric"
-              onChangeText={text => {
-                setFieldValue('dob.day', text);
-                if (text.length === 2) monthRef.current?.focus();
-              }}
-              onBlur={handleBlur('dob.day')}
-              error={errors.dob?.day}
-              isEnableError={!!(errors.dob?.day && touched.dob?.day)}
-            />
-          </View>
           <View style={{ flex: 1 }}>
             <InputField
               ref={monthRef}
@@ -391,11 +374,29 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
               keyboardType="numeric"
               onChangeText={text => {
                 setFieldValue('dob.month', text);
-                if (text.length === 2) yearRef.current?.focus();
+                if (text.length === 2) dayRef.current?.focus();
               }}
               onBlur={handleBlur('dob.month')}
               error={errors.dob?.month}
               isEnableError={!!(errors.dob?.month && touched.dob?.month)}
+            />
+          </View>
+          <View style={{ flex: 1 }}>
+            <InputField
+              ref={dayRef}
+              maxLength={2}
+              inputTextFont={FontsVariant.FigtreeRegular}
+              inputTextSize={textSize.small_2xl}
+              variant={InputVariant.SECONDARY}
+              placeHolder={`  ${translate(lngKey.DD)}`}
+              keyboardType="numeric"
+              onChangeText={text => {
+                setFieldValue('dob.day', text);
+                if (text.length === 2) yearRef.current?.focus();
+              }}
+              onBlur={handleBlur('dob.day')}
+              error={errors.dob?.day}
+              isEnableError={!!(errors.dob?.day && touched.dob?.day)}
             />
           </View>
           <View style={{ flex: 1 }}>
