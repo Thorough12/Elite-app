@@ -369,6 +369,8 @@ export const gr = {
     EnterEmergencyContactNumber: 'Geben Sie die Notfallnummer ein',
     AccountRemoved: 'Konto entfernt',
     AccountRemovedMessage: 'Sie wurden von einer Agentur entfernt. Bitte melden Sie sich erneut an, um fortzufahren.',
+    stars: 'Sterne',
+    star: 'Stern',
     Phone: 'Telefon',
   },
 };

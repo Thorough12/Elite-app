@@ -355,6 +355,8 @@ export const cn = {
     EnterEmergencyContactNumber: '輸入緊急聯絡電話',
     AccountRemoved: '帳戶已移除',
     AccountRemovedMessage: '你已被移出機構，請重新登入以繼續。',
+    stars: '星',
+    star: '星',
     Phone: '電話',
   },
 };

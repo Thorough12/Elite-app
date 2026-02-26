@@ -370,6 +370,8 @@ export const fr = {
     EnterEmergencyContactNumber: 'Entrez le numéro du contact d\'urgence',
     AccountRemoved: 'Compte supprimé',
     AccountRemovedMessage: 'Vous avez été retiré d\'une agence, veuillez vous reconnecter pour continuer.',
+    stars: 'étoiles',
+    star: 'étoile',
     Phone: 'Téléphone',
   },
 };

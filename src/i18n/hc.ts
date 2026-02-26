@@ -362,6 +362,8 @@ export const hc = {
     EnterEmergencyContactNumber: 'Antre Nimewo Kontak Ijans',
     AccountRemoved: 'Kont retire',
     AccountRemovedMessage: 'Ou te retire nan yon ajans tanpri konekte ankò pou kontinye.',
+    stars: 'zetwal',
+    star: 'zetwal',
     Phone: 'Telefòn',
   },
 };

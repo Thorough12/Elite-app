@@ -372,5 +372,7 @@ export const en = {
     Phone: 'Phone',
     AccountRemoved: 'Account Removed',
     AccountRemovedMessage: 'You have been removed from an agency please login again to continue.',
+    stars: 'stars',
+    star: 'star',
   },
 };

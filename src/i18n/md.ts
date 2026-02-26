@@ -354,6 +354,8 @@ export const md = {
     EnterEmergencyContactNumber: '输入紧急联系电话',
     AccountRemoved: '账户已移除',
     AccountRemovedMessage: '您已被移出机构，请重新登录以继续。',
+    stars: '星',
+    star: '星',
     Phone: '电话',
   },
 };

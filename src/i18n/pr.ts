@@ -368,6 +368,8 @@ export const pr = {
     EnterEmergencyContactNumber: 'Digite o Número do Contato de Emergência',
     AccountRemoved: 'Conta removida',
     AccountRemovedMessage: 'Você foi removido de uma agência, por favor faça login novamente para continuar.',
+    stars: 'estrelas',
+    star: 'estrela',
     Phone: 'Telefone',
   },
 };

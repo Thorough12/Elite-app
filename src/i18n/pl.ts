@@ -365,6 +365,8 @@ export const pl = {
     EnterEmergencyContactNumber: 'Wpisz numer kontaktu alarmowego',
     AccountRemoved: 'Konto usunięte',
     AccountRemovedMessage: 'Zostałeś usunięty z agencji, zaloguj się ponownie, aby kontynuować.',
+    stars: 'gwiazdki',
+    star: 'gwiazdka',
     Phone: 'Telefon',
   },
 };

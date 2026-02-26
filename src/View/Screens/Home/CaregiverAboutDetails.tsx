@@ -254,7 +254,7 @@ const CaregiverAboutDetails = () => {
                   <BlankSpace width={wp(1.5)} />
                   <View>
                     <CustomText
-                      text={`${profile?.rating}`}
+                      text={`${profile?.rating} ${profile?.rating > 1 ? translate(lngKey.stars) : translate(lngKey.star)}`}
                       fontFamily={FontsVariant.FigtreeSemiBold}
                       fontSize={getResponsiveValue(textSize.small_5x, textSize.small_2xl, textSize.small_2xl, textSize.small_2xl)}
                       color={Colors.secondary_006}

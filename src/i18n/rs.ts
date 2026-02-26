@@ -365,6 +365,8 @@ export const rs = {
     EnterEmergencyContactNumber: 'Введите номер контакта для экстренной связи',
     AccountRemoved: 'Аккаунт удален',
     AccountRemovedMessage: 'Вы были удалены из агентства, пожалуйста, войдите снова, чтобы продолжить.',
+    stars: 'звёзд',
+    star: 'звезда',
     Phone: 'Телефон',
   },
 };

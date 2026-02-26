@@ -356,6 +356,13 @@ const ProfileDetails = () => {
           heading={translate(lngKey.About)}
           details={userDetails?.about || translate(lngKey.NoDataFound)}
         />
+        <ProfileDetailsListCard
+          heading={translate(lngKey.Services)}
+          details={
+            extractNamesString(userDetails?.services) ||
+            translate(lngKey.NoDataFound)
+          }
+        />
       </View>
     );
   };

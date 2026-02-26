@@ -176,8 +176,10 @@ const Verification = ({ navigation }: Props): JSX.Element => {
     });
 
   return (
-    <Background>
-      <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
+    <Background styleFrmProp={{ width: wp(100) }}>
+      <ScrollView
+        contentContainerStyle={{ paddingHorizontal: wp(5), justifyContent: 'center' }}
+        style={{ flex: 1, }} showsVerticalScrollIndicator={false}>
         <BlankSpace height={hp(8)} />
         {renderTitle()}
         <BlankSpace height={hp(5)} />

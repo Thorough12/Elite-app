@@ -435,23 +435,26 @@ const EditProfile = () => {
           multiline={true}
         />
         <BlankSpace height={hp(2)} />
-        {/* {isCaregiver(userDetails?.role) && ( */}
-        {(isCaregiver(userDetails?.role) || isClient(userDetails?.role)) && (
-          <CustomDropdown
-            dropdownPosition={'top'}
-            label={translate(lngKey.Services)}
-            data={service}
-            values={values?.services || []} // Formik current value
-            onSelect={value => {
-              console.log(value, 'value');
-              setFieldValue('services', value)
-            }}
-            placeholder={translate(lngKey.Selectyourservice)}
-            leftIcon={images.person}
-            multiSelector
-          />
+
+        {(isClient(userDetails?.role)) && (
+          <>
+            <CustomDropdown
+              dropdownPosition={'top'}
+              label={translate(lngKey.Services)}
+              data={service}
+              values={values?.services || []} // Formik current value
+              onSelect={value => {
+                console.log(value, 'value');
+                setFieldValue('services', value)
+              }}
+              placeholder={translate(lngKey.Selectyourservice)}
+              leftIcon={images.person}
+              multiSelector
+            />
+            <BlankSpace height={hp(2)} />
+          </>
         )}
-        <BlankSpace height={hp(2)} />
+
         <InputField
           inputTextFont={FontsVariant.FigtreeRegular}
           inputTextSize={textSize.small_2xl}
