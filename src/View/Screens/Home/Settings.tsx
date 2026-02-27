@@ -71,7 +71,6 @@ const Settings = ({ navigation }: Props): JSX.Element => {
   const dispatch = useAppDispatch();
   const { getSize } = useSize();
   const { translate } = useTranslate();
-  const isFocused = useIsFocused();
 
 
   //Redux
@@ -83,7 +82,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
   const [selected, setSelectedItem] = useState(0);
   const [radious, setRadious] = useState(userDetails?.radius || 1);
   const [isLoading, setIsLoading] = useState(false);
-  const [pageLoading, setPageLoading] = useState(false);
+
 
   console.log('radious', radious);
 
@@ -124,15 +123,7 @@ const Settings = ({ navigation }: Props): JSX.Element => {
     }
   };
 
-  useEffect(() => {
-    if (isFocused) {
-      setPageLoading(true);
-      // add delay of 2 seconds
-      setTimeout(() => {
-        setPageLoading(false);
-      }, 100);
-    }
-  }, [isFocused]);
+
 
   // Effect to call API when debounced value changes
   useEffect(() => {
@@ -540,129 +531,9 @@ const Settings = ({ navigation }: Props): JSX.Element => {
 
   return (
     <Background isFullWidthEnabled={true}>
-      {pageLoading ? <CustomLoader /> : (
-        <>
-          {renderHeader()}
-          <BlankSpace height={hp(2)} />
-          {/* {renderProfileBar()}
-      {isCaregiver(userDetails?.role) && (
-        <>
-          <BlankSpace height={hp(1.5)} />
-          {renderEmergencyNotificationRadious()}
-        </>
-      )}
-      <BlankSpace height={hp(1.5)} /> */}
-          {renderTabs()}
-        </>
-      )}
-
-      {/* <RBSheetWrapper
-        height={500}
-        visible={showLogoutModal}
-        onClose={() => setShowLogoutModal(false)}>
-        <View>
-          <TouchableOpacity
-            onPress={() => setShowLogoutModal(false)}
-            style={{
-              backgroundColor: '#F4EEFD',
-              height: wp(10),
-              width: wp(10),
-              position: 'absolute',
-              top: hp(2),
-              right: wp(5),
-              zIndex: 1,
-              alignItems: 'center',
-              justifyContent: 'center',
-              borderRadius: wp(50),
-            }}>
-            <CustomImage
-              source={images.cross}
-              resizeMode="contain"
-              height={wp(3.5)}
-              width={wp(3.5)}
-            />
-          </TouchableOpacity>
-
-          <View
-            style={{
-              backgroundColor: '#F4EEFD',
-              height: wp(20),
-              width: wp(20),
-              alignSelf: 'center',
-              marginTop: hp(2),
-              borderRadius: wp(50),
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}>
-            <View
-              style={{
-                width: wp(15),
-                height: wp(15),
-                borderRadius: wp(9),
-                backgroundColor: Colors.default_001,
-                justifyContent: 'center',
-                alignItems: 'center',
-                marginTop: hp(2),
-                bottom: hp(1),
-              }}>
-              <CustomImage
-                source={images.whitelogout}
-                resizeMode="contain"
-                width={wp(8)}
-                height={wp(8)}
-              />
-            </View>
-          </View>
-          <CustomText
-            text={translate(lngKey.Logout)}
-            fontSize={textSize.medium_3x}
-            color={'black'}
-            fontFamily={FontsVariant.FigtreeSemiBold}
-            style={{ marginTop: hp(2), textAlign: 'center' }}
-          />
-          <BlankSpace height={hp(1)} />
-          <CustomText
-            text={translate(lngKey.Doyouwanttologout)}
-            fontSize={textSize.small_3x}
-            color={Colors.secondary_004}
-            fontFamily={FontsVariant.FigtreeRegular}
-            style={{ textAlign: 'center' }}
-          />
-
-          <View
-            style={{
-              flexDirection: 'row',
-              alignSelf: 'center',
-              // alignItems/:'center',
-              // justifyContent: 'space-evenly',
-              gap: wp(3),
-              marginTop: hp(3),
-            }}>
-            <Button
-              title={translate(lngKey.Yes)}
-              isButtonDisabled={isPendingLogout}
-              isButtonLoading={isPendingLogout}
-              width={wp(35)}
-              height={hp(6)}
-              variant={ButtonVariant.defaultBackground}
-              onPress={() => {
-                // setShowLogoutModal(false);
-                mutateLogout();
-              }}
-              titleSize={getSize(SizeType.small_4x)}
-            />
-            <Button
-              title={translate(lngKey.No)}
-              width={wp(35)}
-              height={hp(6)}
-              variant={ButtonVariant.blueTransparent}
-              onPress={() => setShowLogoutModal(false)}
-              titleSize={getSize(SizeType.small_4x)}
-              isButtonDisabled={false}
-            />
-          </View>
-        </View>
-      </RBSheetWrapper> */}
+      {renderHeader()}
+      <BlankSpace height={hp(2)} />
+      {renderTabs()}
       <RBSheetWrapper
         height={getResponsiveValue(
           hp(40),  // Phone Portrait

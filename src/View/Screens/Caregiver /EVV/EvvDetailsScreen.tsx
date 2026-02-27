@@ -57,18 +57,6 @@ const EvvDetailsScreen = () => {
   const { translate } = useTranslate();
   const styles = makeStyles(Colors, hp, wp);
   const dispatch = useAppDispatch();
-  const isFocused = useIsFocused();
-
-  const [pageLoading, setPageLoading] = useState(false);
-
-  useEffect(() => {
-    if (isFocused) {
-      setPageLoading(true);
-      setTimeout(() => {
-        setPageLoading(false);
-      }, 100);
-    }
-  }, [isFocused]);
 
   // State management
   const [modalVisible, setModalVisible] = useState(false);
@@ -385,203 +373,203 @@ const EvvDetailsScreen = () => {
     // <View style={styles.container}>
     // <StatusBar backgroundColor={Colors.secondary_050} barStyle="dark-content" />
     <Background isFullWidthEnabled={true}>
-      {pageLoading ? null : <WWAnimatedView type="zoomIn" >
+      <WWAnimatedView type="zoomIn" >
         <CommonHeader
           title={translate(lngKey.EVVDetails)}
           isBack
           mainContainerStyle={{ top: 0 }}
         />
-      </WWAnimatedView>}
+      </WWAnimatedView>
       <BlankSpace height={hp(1)} />
 
-      {pageLoading ? <EvvDetailsSkeleton /> : (
-        <View style={styles.scrollContent}>
-          <WWAnimatedView type="zoomIn">
-            <View style={styles.dateCard}>
-              <View style={styles.dateCardIcons}>
-                <TouchableOpacity onPress={handlePreviousDateRange}>
-                  <CustomImage
-                    source={require('../../../../Assets/Images/backarrow.png')}
-                    resizeMode="contain"
-                    height={getResponsiveValue(hp(5), hp(5), hp(5), hp(5))}
-                    width={getResponsiveValue(wp(5), wp(5), wp(5), wp(5))}
-                  />
-                </TouchableOpacity>
-                <BlankSpace width={wp(2)} />
-                <View>
-                  <CustomImage
-                    source={require('../../../../Assets/Images/calender.png')}
-                    resizeMode="contain"
-                    height={getResponsiveValue(hp(5), hp(5), hp(5), hp(7))}
-                    width={getResponsiveValue(wp(5), wp(5), wp(5), wp(5))}
-                  />
-                </View>
-                <BlankSpace width={wp(2)} />
-                <TouchableOpacity onPress={handleNextDateRange}>
-                  <CustomImage
-                    source={require('../../../../Assets/Images/rightarrow.png')}
-                    resizeMode="contain"
-                    height={getResponsiveValue(hp(5), hp(5), hp(5), hp(5))}
-                    width={getResponsiveValue(wp(5), wp(5), wp(5), wp(5))}
-                  />
-                </TouchableOpacity>
-              </View>
-              <View style={styles.dateRangeWrapper}>
-                <CustomText
-                  text={formatDateRange(currentStartDate, currentEndDate)}
-                  fontSize={getResponsiveValue(textSize.small_2xl, textSize.small_4x, textSize.small_2x, textSize.small_2x)}
-                  fontFamily={FontsVariant.FigtreeMedium}
-                  color={Colors.secondary_006}
+
+      <View style={styles.scrollContent}>
+        <WWAnimatedView type="zoomIn">
+          <View style={styles.dateCard}>
+            <View style={styles.dateCardIcons}>
+              <TouchableOpacity onPress={handlePreviousDateRange}>
+                <CustomImage
+                  source={require('../../../../Assets/Images/backarrow.png')}
+                  resizeMode="contain"
+                  height={getResponsiveValue(hp(5), hp(5), hp(5), hp(5))}
+                  width={getResponsiveValue(wp(5), wp(5), wp(5), wp(5))}
+                />
+              </TouchableOpacity>
+              <BlankSpace width={wp(2)} />
+              <View>
+                <CustomImage
+                  source={require('../../../../Assets/Images/calender.png')}
+                  resizeMode="contain"
+                  height={getResponsiveValue(hp(5), hp(5), hp(5), hp(7))}
+                  width={getResponsiveValue(wp(5), wp(5), wp(5), wp(5))}
                 />
               </View>
-            </View>
-          </WWAnimatedView>
-
-          <BlankSpace height={hp(2)} />
-
-          {/* EVV Data List */}
-          {isFetchingEvv ? (
-            <EvvDetailsSkeleton />
-          ) : evvData.length === 0 ? (
-            <View style={styles.noDataContainer}>
-              <WWAnimatedView type="zoomIn">
-                <CustomText
-                  text={translate(lngKey.NoEVVdataavailablefor)}
-                  fontSize={textSize.small_3x}
-                  fontFamily={FontsVariant.FigtreeRegular}
-                  color={Colors.secondary_004}
+              <BlankSpace width={wp(2)} />
+              <TouchableOpacity onPress={handleNextDateRange}>
+                <CustomImage
+                  source={require('../../../../Assets/Images/rightarrow.png')}
+                  resizeMode="contain"
+                  height={getResponsiveValue(hp(5), hp(5), hp(5), hp(5))}
+                  width={getResponsiveValue(wp(5), wp(5), wp(5), wp(5))}
                 />
-              </WWAnimatedView>
+              </TouchableOpacity>
             </View>
-          ) : (
-            <WWAnimatedView type="fadeIn" duration={300}>
-              <CustomPaginatedFlatList
-                data={evvData}
-                keyExtractor={(item, index) =>
-                  `evv-${index}-${item.date || index}`
-                }
-                isLoading={isFetchingEvv}
-                onRefresh={() => getCaregiverEvv()}
-                renderItem={renderEvvItem}
-                showsVerticalScrollIndicator={false}
-                contentContainerStyle={styles.listContainer}
+            <View style={styles.dateRangeWrapper}>
+              <CustomText
+                text={formatDateRange(currentStartDate, currentEndDate)}
+                fontSize={getResponsiveValue(textSize.small_2xl, textSize.small_4x, textSize.small_2x, textSize.small_2x)}
+                fontFamily={FontsVariant.FigtreeMedium}
+                color={Colors.secondary_006}
               />
-              <BlankSpace height={hp(1)} />
+            </View>
+          </View>
+        </WWAnimatedView>
 
-              <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <BlankSpace height={hp(2)} />
 
-                <WWAnimatedView type="slideScale" duration={400} delay={300} style={styles.shadowWrapper}>
+        {/* EVV Data List */}
+        {isFetchingEvv ? (
+          <EvvDetailsSkeleton />
+        ) : evvData.length === 0 ? (
+          <View style={styles.noDataContainer}>
+            <WWAnimatedView type="zoomIn">
+              <CustomText
+                text={translate(lngKey.NoEVVdataavailablefor)}
+                fontSize={textSize.small_3x}
+                fontFamily={FontsVariant.FigtreeRegular}
+                color={Colors.secondary_004}
+              />
+            </WWAnimatedView>
+          </View>
+        ) : (
+          <WWAnimatedView type="fadeIn" duration={300}>
+            <CustomPaginatedFlatList
+              data={evvData}
+              keyExtractor={(item, index) =>
+                `evv-${index}-${item.date || index}`
+              }
+              isLoading={isFetchingEvv}
+              onRefresh={() => getCaregiverEvv()}
+              renderItem={renderEvvItem}
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={styles.listContainer}
+            />
+            <BlankSpace height={hp(1)} />
+
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+
+              <WWAnimatedView type="slideScale" duration={400} delay={300} style={styles.shadowWrapper}>
+                <LinearGradient
+                  colors={[Colors.secondary_031, Colors.secondary_032]}
+                  style={styles.card}>
+                  <BlankSpace height={hp(1)} />
+                  <CustomText
+                    text={translate(lngKey.TotalWorkinghrs)}
+                    fontSize={textSize.small_1x}
+                    fontFamily={FontsVariant.FigtreeMedium}
+                    color={Colors.secondary_001}
+                  />
+                  <BlankSpace height={getResponsiveValue(hp(0.5), hp(0.5), hp(0.5), hp(0))} />
+                  <CustomText
+                    text={`${calculateTotalHours()} Hrs`}
+                    fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.small_1x)}
+                    fontFamily={FontsVariant.FigtreeMedium}
+                    color={Colors.secondary_001}
+                  />
+                </LinearGradient>
+              </WWAnimatedView>
+
+              {userDetails?.attendance?.is_logged_in && (<TouchableOpacity
+                activeOpacity={0.8}
+                onPress={async () => {
+                  setLoader(true)
+                  const location = await handleGetCoordinates();
+                  if (location) {
+
+                    const body = {
+                      lat: location.lat,
+                      lon: location.lon,
+                      schedule_id: userDetails?.attendance?.schedule_id
+
+                    }
+
+                    setClockOutModalVisible({
+                      status: true, body, attendence_id: userDetails?.attendance?.checkin_id
+                    })
+
+                    setLoader(false)
+                  } else {
+                    setLoader(false)
+                  }
+
+                }}
+              >
+                <WWAnimatedView type="slideScale" duration={400} delay={400} style={Object.assign({}, styles.shadowWrapper, { width: '100%' })}>
                   <LinearGradient
                     colors={[Colors.secondary_031, Colors.secondary_032]}
                     style={styles.card}>
                     <BlankSpace height={hp(1)} />
+
                     <CustomText
-                      text={translate(lngKey.TotalWorkinghrs)}
+                      text={`Tap to ${translate(lngKey.ClockOut)}`}
                       fontSize={textSize.small_1x}
                       fontFamily={FontsVariant.FigtreeMedium}
                       color={Colors.secondary_001}
+                      style={{
+                        textAlign: 'center',
+                      }}
                     />
-                    <BlankSpace height={getResponsiveValue(hp(0.5), hp(0.5), hp(0.5), hp(0))} />
-                    <CustomText
-                      text={`${calculateTotalHours()} Hrs`}
-                      fontSize={getResponsiveValue(textSize.small_2x, textSize.small_2x, textSize.small_2x, textSize.small_1x)}
-                      fontFamily={FontsVariant.FigtreeMedium}
-                      color={Colors.secondary_001}
-                    />
-                  </LinearGradient>
-                </WWAnimatedView>
-
-                {userDetails?.attendance?.is_logged_in && (<TouchableOpacity
-                  activeOpacity={0.8}
-                  onPress={async () => {
-                    setLoader(true)
-                    const location = await handleGetCoordinates();
-                    if (location) {
-
-                      const body = {
-                        lat: location.lat,
-                        lon: location.lon,
-                        schedule_id: userDetails?.attendance?.schedule_id
-
-                      }
-
-                      setClockOutModalVisible({
-                        status: true, body, attendence_id: userDetails?.attendance?.checkin_id
-                      })
-
-                      setLoader(false)
-                    } else {
-                      setLoader(false)
-                    }
-
-                  }}
-                >
-                  <WWAnimatedView type="slideScale" duration={400} delay={400} style={Object.assign({}, styles.shadowWrapper, { width: '100%' })}>
-                    <LinearGradient
-                      colors={[Colors.secondary_031, Colors.secondary_032]}
-                      style={styles.card}>
-                      <BlankSpace height={hp(1)} />
-
+                    <BlankSpace height={getResponsiveValue(hp(0.3), hp(0.3), hp(0.3), hp(0))} />
+                    {loader && <ActivityIndicator color={'white'} size={'small'} />}
+                    {!loader && <View style={styles.timerContainer}>
+                      {/* <View style={styles.timeBox}> */}
                       <CustomText
-                        text={`Tap to ${translate(lngKey.ClockOut)}`}
-                        fontSize={textSize.small_1x}
+                        text={formattedTime?.hours || '00'}
+                        fontSize={textSize.small_5x}
                         fontFamily={FontsVariant.FigtreeMedium}
                         color={Colors.secondary_001}
-                        style={{
-                          textAlign: 'center',
-                        }}
                       />
-                      <BlankSpace height={getResponsiveValue(hp(0.3), hp(0.3), hp(0.3), hp(0))} />
-                      {loader && <ActivityIndicator color={'white'} size={'small'} />}
-                      {!loader && <View style={styles.timerContainer}>
-                        {/* <View style={styles.timeBox}> */}
-                        <CustomText
-                          text={formattedTime?.hours || '00'}
-                          fontSize={textSize.small_5x}
-                          fontFamily={FontsVariant.FigtreeMedium}
-                          color={Colors.secondary_001}
-                        />
-                        {/* </View> */}
+                      {/* </View> */}
 
-                        <BlankSpace width={wp(1)} />
-                        <Text style={{ color: Colors.secondary_035, fontFamily: FontsVariant.FigtreeMedium, fontSize: textSize.medium_3x, marginBottom: 5 }} >:</Text>
-                        <BlankSpace width={wp(1)} />
+                      <BlankSpace width={wp(1)} />
+                      <Text style={{ color: Colors.secondary_035, fontFamily: FontsVariant.FigtreeMedium, fontSize: textSize.medium_3x, marginBottom: 5 }} >:</Text>
+                      <BlankSpace width={wp(1)} />
 
-                        {/* Minutes */}
-                        {/* <View style={styles.timeBox}> */}
-                        <CustomText
-                          text={formattedTime?.minutes || '00'}
-                          fontSize={textSize.small_5x}
-                          fontFamily={FontsVariant.FigtreeMedium}
-                          color={Colors.secondary_001}
-                        />
-                        {/* </View> */}
+                      {/* Minutes */}
+                      {/* <View style={styles.timeBox}> */}
+                      <CustomText
+                        text={formattedTime?.minutes || '00'}
+                        fontSize={textSize.small_5x}
+                        fontFamily={FontsVariant.FigtreeMedium}
+                        color={Colors.secondary_001}
+                      />
+                      {/* </View> */}
 
-                        <BlankSpace width={wp(1)} />
-                        <Text style={{ color: Colors.secondary_035, fontFamily: FontsVariant.FigtreeMedium, fontSize: textSize.medium_3x, marginBottom: 5 }} >:</Text>
-                        <BlankSpace width={wp(1)} />
+                      <BlankSpace width={wp(1)} />
+                      <Text style={{ color: Colors.secondary_035, fontFamily: FontsVariant.FigtreeMedium, fontSize: textSize.medium_3x, marginBottom: 5 }} >:</Text>
+                      <BlankSpace width={wp(1)} />
 
-                        {/* Seconds */}
-                        {/* <View style={styles.timeBox}> */}
-                        <CustomText
-                          text={formattedTime?.seconds || '00'}
-                          fontSize={textSize.small_5x}
-                          fontFamily={FontsVariant.FigtreeMedium}
-                          color={Colors.secondary_001}
-                        />
-                        {/* </View> */}
-                      </View>}
-                    </LinearGradient>
-                  </WWAnimatedView>
-                </TouchableOpacity>)}
+                      {/* Seconds */}
+                      {/* <View style={styles.timeBox}> */}
+                      <CustomText
+                        text={formattedTime?.seconds || '00'}
+                        fontSize={textSize.small_5x}
+                        fontFamily={FontsVariant.FigtreeMedium}
+                        color={Colors.secondary_001}
+                      />
+                      {/* </View> */}
+                    </View>}
+                  </LinearGradient>
+                </WWAnimatedView>
+              </TouchableOpacity>)}
 
-              </View>
-            </WWAnimatedView>
-          )
-          }
-          <BlankSpace height={hp(3)} />
-        </View >
-      )}
+            </View>
+          </WWAnimatedView>
+        )
+        }
+        <BlankSpace height={hp(3)} />
+      </View >
+
 
       {/* Services Modal */}
       <RBSheetWrapper

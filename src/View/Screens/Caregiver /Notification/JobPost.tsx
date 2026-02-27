@@ -59,13 +59,13 @@ const JobPost = ({ onJobPress }: { onJobPress: (item: JobItem) => void }) => {
   const renderItem = ({ item, index }: { item: JobItem, index: number }) => (
     <>
       <BlankSpace height={hp(1.5)} />
-      <WWAnimatedView key={`job-${item?.id || index}`} type="slideScale" duration={200} delay={index * 50}>
-        <CareGiverJobPostComp
-          data={item}
-          cardWidth={wp(89)}
-          onPress={() => onJobPress(item)}
-        />
-      </WWAnimatedView>
+      {/* <WWAnimatedView key={`job-${item?.id || index}`} type="slideScale" duration={200} delay={index * 50}> */}
+      <CareGiverJobPostComp
+        data={item}
+        cardWidth={wp(89)}
+        onPress={() => onJobPress(item)}
+      />
+      {/* </WWAnimatedView> */}
     </>
   );
   return (
