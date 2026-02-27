@@ -1,5 +1,5 @@
 // hooks/useAnimationState.ts
-import { useRef, useState } from 'react';
+import { useRef, useCallback } from 'react';
 
 export interface AnimationState {
     isAnimating: boolean;
@@ -8,37 +8,41 @@ export interface AnimationState {
 }
 
 /**
- * Custom hook to manage animation state
+ * Custom hook to manage animation state using refs instead of useState.
+ * This avoids JS-thread re-renders during animation lifecycle,
+ * keeping the UI thread free for smooth animations.
  */
 export const useAnimationState = () => {
-    const [state, setState] = useState<AnimationState>({
+    const stateRef = useRef<AnimationState>({
         isAnimating: false,
         currentType: 'entrance',
         isCompleted: false,
     });
 
-    const setAnimating = (isAnimating: boolean) => {
-        setState(prev => ({ ...prev, isAnimating }));
-    };
+    const setAnimating = useCallback((isAnimating: boolean) => {
+        stateRef.current.isAnimating = isAnimating;
+    }, []);
 
-    const setCurrentType = (currentType: 'entrance' | 'exit') => {
-        setState(prev => ({ ...prev, currentType }));
-    };
+    const setCurrentType = useCallback((currentType: 'entrance' | 'exit') => {
+        stateRef.current.currentType = currentType;
+    }, []);
 
-    const setCompleted = (isCompleted: boolean) => {
-        setState(prev => ({ ...prev, isCompleted }));
-    };
+    const setCompleted = useCallback((isCompleted: boolean) => {
+        stateRef.current.isCompleted = isCompleted;
+    }, []);
 
-    const reset = () => {
-        setState({
+    const reset = useCallback(() => {
+        stateRef.current = {
             isAnimating: false,
             currentType: 'entrance',
             isCompleted: false,
-        });
-    };
+        };
+    }, []);
 
     return {
-        ...state,
+        get isAnimating() { return stateRef.current.isAnimating; },
+        get currentType() { return stateRef.current.currentType; },
+        get isCompleted() { return stateRef.current.isCompleted; },
         setAnimating,
         setCurrentType,
         setCompleted,

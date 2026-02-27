@@ -86,7 +86,8 @@ export const useAnimationController = (options: UseAnimationControllerOptions) =
         const config = isExit ? exitConfig : entranceConfig;
         const animDuration = (isExit ? exitDuration : duration) || config.duration || 300;
         const animDelay = isExit ? exitDelay : delay;
-        const totalDelay = calculateStaggerDelay(index, isExit ? 0 : stagger, animDelay);
+        const MAX_STAGGER_DELAY = 1500;
+        const totalDelay = Math.min(calculateStaggerDelay(index, isExit ? 0 : stagger, animDelay), MAX_STAGGER_DELAY);
 
         animationState.setAnimating(true);
         animationState.setCurrentType(isExit ? 'exit' : 'entrance');
@@ -164,6 +165,13 @@ export const useAnimationController = (options: UseAnimationControllerOptions) =
             startAnimation(false);
         }
     }, [autoStart, shouldExit, animationState.isCompleted, startAnimation]);
+
+    // Cleanup: cancel all animations on unmount to prevent memory leaks
+    useEffect(() => {
+        return () => {
+            engineRef.current?.destroy(refs);
+        };
+    }, [refs]);
 
     return {
         refs,

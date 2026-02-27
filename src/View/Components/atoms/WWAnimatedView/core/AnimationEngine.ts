@@ -145,6 +145,15 @@ export class AnimationEngine {
     }
 
     /**
+     * Fully clean up the engine — cancel all animations and release references.
+     * Call this when the component unmounts to prevent memory leaks.
+     */
+    destroy(refs?: AnimationRefs): void {
+        this.stop(refs);
+        this.isRunning = false;
+    }
+
+    /**
      * Set animation values to specific state (immediate, no animation)
      */
     setValues(values: Record<string, number>, refs: AnimationRefs): void {
