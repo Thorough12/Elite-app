@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { StyleSheet, View, Text, ImageSourcePropType, TouchableOpacity } from 'react-native';
+import { StyleSheet, View, Text, ImageSourcePropType, TouchableOpacity, Image } from 'react-native';
 import { Dropdown, MultiSelect } from 'react-native-element-dropdown';
 import { getResponsiveValue, useResponsive } from '../../Controller/Styles/useResponsive';
 import { useSize } from '../../Utils/useSize';
@@ -96,7 +96,7 @@ export const CustomDropdown: React.FC<DropDownProp> = ({
   }, [isDropdownOpen, wp]);
 
   const renderSelectedItem = useCallback((item: any, unSelect: any) => (
-    <View style={{ display: 'none', height: 0, width: 0 }} />
+    <View style={{ opacity: 0, height: 1, width: 1, position: 'absolute' }} />
   ), []);
 
   const styles = StyleSheet.create({
@@ -283,7 +283,7 @@ const SelectedChips = ({
               backgroundColor: Colors.secondary_001,
               borderRadius: wp(5),
               paddingHorizontal: wp(3),
-              paddingVertical: hp(0.5),
+              paddingVertical: hp(0.6),
               marginRight: wp(2),
               marginBottom: hp(1),
               borderWidth: 1,
@@ -304,11 +304,13 @@ const SelectedChips = ({
                 onSelect?.(newValues);
               }}
               style={{ marginLeft: wp(2) }}>
-              <CustomImage
+              <Image
                 source={images.cross}
-                height={getResponsiveValue(wp(3), wp(3), wp(3), wp(2))}
-                width={getResponsiveValue(wp(3), wp(3), wp(3), wp(2))}
                 resizeMode="contain"
+                style={{
+                  height: getResponsiveValue(wp(3), wp(3), wp(3), wp(2)),
+                  width: getResponsiveValue(wp(3), wp(3), wp(3), wp(2)),
+                }}
                 tintColor={Colors.secondary_003}
               />
             </TouchableOpacity>

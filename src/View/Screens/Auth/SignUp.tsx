@@ -361,25 +361,8 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
           color={Colors.secondary_003}
         />
         <BlankSpace height={hp(1)} />
+
         <View style={{ flex: 1, flexDirection: 'row', gap: getOrientationValue(scaleSize(2), scaleVerticalSize(2)) }}>
-          <View style={{ flex: 1 }}>
-            <InputField
-              ref={dayRef}
-              maxLength={2}
-              inputTextFont={FontsVariant.FigtreeRegular}
-              inputTextSize={textSize.small_2xl}
-              variant={InputVariant.SECONDARY}
-              placeHolder={`  ${translate(lngKey.DD)}`}
-              keyboardType="numeric"
-              onChangeText={text => {
-                setFieldValue('dob.day', text);
-                if (text.length === 2) monthRef.current?.focus();
-              }}
-              onBlur={handleBlur('dob.day')}
-              error={errors.dob?.day}
-              isEnableError={!!(errors.dob?.day && touched.dob?.day)}
-            />
-          </View>
           <View style={{ flex: 1 }}>
             <InputField
               ref={monthRef}
@@ -387,15 +370,35 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
               inputTextFont={FontsVariant.FigtreeRegular}
               inputTextSize={textSize.small_2xl}
               variant={InputVariant.SECONDARY}
-              placeHolder={`  ${translate(lngKey.MM)}`}
+              placeHolder={`${translate(lngKey.MM)}`}
               keyboardType="numeric"
               onChangeText={text => {
                 setFieldValue('dob.month', text);
-                if (text.length === 2) yearRef.current?.focus();
+                if (text.length === 2) dayRef.current?.focus();
               }}
               onBlur={handleBlur('dob.month')}
               error={errors.dob?.month}
               isEnableError={!!(errors.dob?.month && touched.dob?.month)}
+              style={{ paddingHorizontal: 10 }}
+            />
+          </View>
+          <View style={{ flex: 1 }}>
+            <InputField
+              ref={dayRef}
+              maxLength={2}
+              inputTextFont={FontsVariant.FigtreeRegular}
+              inputTextSize={textSize.small_2xl}
+              variant={InputVariant.SECONDARY}
+              placeHolder={`${translate(lngKey.DD)}`}
+              keyboardType="numeric"
+              onChangeText={text => {
+                setFieldValue('dob.day', text);
+                if (text.length === 2) yearRef.current?.focus();
+              }}
+              onBlur={handleBlur('dob.day')}
+              error={errors.dob?.day}
+              isEnableError={!!(errors.dob?.day && touched.dob?.day)}
+              style={{ paddingHorizontal: 10 }}
             />
           </View>
           <View style={{ flex: 1 }}>
@@ -405,7 +408,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
               inputTextFont={FontsVariant.FigtreeRegular}
               inputTextSize={textSize.small_2xl}
               variant={InputVariant.SECONDARY}
-              placeHolder={`  ${translate(lngKey.YYYY)}`}
+              placeHolder={`${translate(lngKey.YYYY)}`}
               keyboardType="numeric"
               onChangeText={text => {
                 setFieldValue('dob.year', text);
@@ -414,6 +417,7 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
               onBlur={handleBlur('dob.year')}
               error={errors.dob?.year}
               isEnableError={!!(errors.dob?.year && touched.dob?.year)}
+              style={{ paddingHorizontal: 10 }}
             />
           </View>
         </View>
@@ -520,7 +524,6 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
             {renderInputFields()}
             {values.role === 'caregiver' && (
               <View style={{ paddingHorizontal: wp(5) }}>
-                {/* <BlankSpace height={hp(1.5)} /> */}
                 <InputField
                   inputTextFont={FontsVariant.FigtreeRegular}
                   inputTextSize={textSize.small_2xl}
@@ -528,28 +531,30 @@ const SignUp = ({ navigation }: Props): JSX.Element => {
                   placeHolder={translate(lngKey.Enternumber)}
                   keyboardType="numeric"
                   label={translate(lngKey.SocialSecuritynumber)}
-                  leftIcon={true}
+                  leftIcon
                   leftImage={images.shieldcheck}
                   onBlur={handleBlur('social_security_no')}
                   value={values.social_security_no}
                   error={errors.social_security_no}
-                  isEnableError={
-                    !!(errors.social_security_no && touched.social_security_no)
-                  }
+                  isEnableError={!!(errors.social_security_no && touched.social_security_no)}
                   onChangeText={handleChange('social_security_no')}
                 />
-                {/* <BlankSpace height={hp(2)} />
+                <BlankSpace height={hp(2)} />
+              </View>
+            )}
+
+            {values.role === 'client' && (
+              <View style={{ paddingHorizontal: wp(5) }}>
                 <CustomDropdown
-                  // dropdownPosition={'bottom'}
-                  dropdownPosition={'top'}
+                  dropdownPosition="top"
                   label={translate(lngKey.Services)}
-                  data={service}
-                  values={values?.services || []} // Formik current value
+                  data={service || []}
+                  values={values.services || []}
                   onSelect={value => setFieldValue('services', value)}
                   placeholder={translate(lngKey.Selectyourservice)}
                   leftIcon={images.person}
                   multiSelector
-                /> */}
+                />
               </View>
             )}
             <BlankSpace height={hp(3)} />

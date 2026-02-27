@@ -375,6 +375,8 @@ export const tg = {
     EnterEmergencyContactNumber: 'Ilagay ang Numero ng Emergency Contact',
     AccountRemoved: 'Naalis ang Account',
     AccountRemovedMessage: 'Ikaw ay inalis mula sa isang ahensya, mangyaring mag-login muli upang magpatuloy.',
+    stars: 'mga bituin',
+    star: 'bituin',
     Phone: 'Telepono',
   },
 };

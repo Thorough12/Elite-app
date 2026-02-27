@@ -143,6 +143,7 @@ export const setTokenLocalStorage = async (data: SetTokenType) => {
 };
 
 export const isCaregiver = (role: string): boolean => role === 'Caregiver';
+export const isClient = (role: string): boolean => role === 'Client';
 
 export const setTheUserLanguage = async (value: string) => {
   const details = LanguageSelectionData.find(lang => lang.value === value) || {

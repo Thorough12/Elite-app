@@ -74,7 +74,7 @@ const Notification = () => {
     },
     tabText: {
       color: Colors.default_001,
-      fontSize: getResponsiveValue(textSize.small_3x, textSize.small_5x, textSize.medium_1x, textSize.medium_2x),
+      fontSize: getResponsiveValue(textSize.small_2xl, textSize.small_2xl, textSize.medium_1x, textSize.medium_2x),
       fontFamily: FontsVariant.FigtreeSemiBold,
     },
     activeTabText: {

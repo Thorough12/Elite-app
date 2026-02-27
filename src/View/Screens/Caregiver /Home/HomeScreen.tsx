@@ -294,7 +294,12 @@ export const HomeScreen = () => {
         <BlankSpace height={hp(2)} />
         <ScrollView
           showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ flexGrow: 1 }}
+          contentContainerStyle={{
+            flexGrow: 1,
+            ...(!userDetails?.is_conn_to_agency || isNoData
+              ? { justifyContent: 'center', alignItems: 'center' }
+              : {}),
+          }}
           refreshControl={
             <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />
           }>

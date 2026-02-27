@@ -202,7 +202,7 @@ export const en = {
     Past: 'Past',
     AppointmentHistory: 'Appointment History',
     Notification: 'Notification',
-    ComplainceForm: 'Complaince Form',
+    ComplainceForm: 'Compliance Form',
     JobPost: 'Job Post',
     HomeHealthAide: 'Home Health Aide',
     PrivacyPolicy: 'Privacy Policy',
@@ -372,5 +372,7 @@ export const en = {
     Phone: 'Phone',
     AccountRemoved: 'Account Removed',
     AccountRemovedMessage: 'You have been removed from an agency please login again to continue.',
+    stars: 'stars',
+    star: 'star',
   },
 };

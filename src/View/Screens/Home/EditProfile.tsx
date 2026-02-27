@@ -36,6 +36,7 @@ import {
 import {
   formatDateOfBirth,
   isCaregiver,
+  isClient,
   parseDateString,
   validateDateOfBirth,
 } from '../../../Utils/utilsMethods';
@@ -53,7 +54,6 @@ import { useFetchUserProfile } from '../../../Utils/apiCommonMethods';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslate } from '../../../i18n/useTranslate';
 import { lngKey } from '../../../i18n/lngKey';
-import { WWAnimatedView } from '../../Components/atoms';
 
 const EditProfile = () => {
   const { wp, hp } = useResponsive();
@@ -72,6 +72,8 @@ const EditProfile = () => {
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const token = useAppSelector(state => state.AuthSlice.TOKEN);
   const service = useAppSelector(state => state.MasterDataSlice.SERVICE);
+
+  console.log('USER ROLE ===>', userDetails?.role);
 
   //initial state update.
   const buildInitialUserInfoValues = (
@@ -201,260 +203,241 @@ const EditProfile = () => {
   };
 
   const renderHeader = () => {
-    return <WWAnimatedView type="zoomIn" duration={400} delay={100}><CommonHeader title={translate(lngKey.EditDetails)} isBack={true} /></WWAnimatedView>;
+    return <CommonHeader title={translate(lngKey.EditDetails)} isBack={true} />;
   };
 
   const renderInputFields = () => {
     return (
       <View style={{ width: '90%', marginLeft: wp(5), marginRight: wp(2.5) }}>
-        <WWAnimatedView type="zoomIn" duration={400} delay={100}>
-          <ProfilePhotoUploader
-            returnUploadedURL={(item: string) => {
-              setFieldValue('profile_picture_url', item);
-            }}
-          />
-        </WWAnimatedView>
-        <WWAnimatedView type="slideScale" duration={300} delay={0}>
-          <InputField
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.enterFirstName)}
-            keyboardType="default"
-            label={translate(lngKey.firstName)}
-            leftIcon={true}
-            leftImage={images.user}
-            onBlur={handleBlur('first_name')}
-            value={values.first_name}
-            error={errors.first_name}
-            isEnableError={!!(errors.first_name && touched.first_name)}
-            onChangeText={handleChange('first_name')}
-          />
-        </WWAnimatedView>
+        <ProfilePhotoUploader
+          returnUploadedURL={(item: string) => {
+            setFieldValue('profile_picture_url', item);
+          }}
+        />
+        <InputField
+          inputTextFont={FontsVariant.FigtreeRegular}
+          inputTextSize={textSize.small_2xl}
+          variant={InputVariant.SECONDARY}
+          placeHolder={translate(lngKey.enterFirstName)}
+          keyboardType="default"
+          label={translate(lngKey.firstName)}
+          leftIcon={true}
+          leftImage={images.user}
+          onBlur={handleBlur('first_name')}
+          value={values.first_name}
+          error={errors.first_name}
+          isEnableError={!!(errors.first_name && touched.first_name)}
+          onChangeText={handleChange('first_name')}
+        />
         <BlankSpace height={hp(2)} />
-        <WWAnimatedView type="slideScale" duration={300} delay={100}>
-          <InputField
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.enterLastName)}
-            keyboardType="default"
-            label={translate(lngKey.lastName)}
-            leftIcon={true}
-            leftImage={images.user}
-            onBlur={handleBlur('last_name')}
-            value={values.last_name}
-            error={errors.last_name}
-            isEnableError={!!(errors.last_name && touched.last_name)}
-            onChangeText={handleChange('last_name')}
-          />
-        </WWAnimatedView>
+        <InputField
+          inputTextFont={FontsVariant.FigtreeRegular}
+          inputTextSize={textSize.small_2xl}
+          variant={InputVariant.SECONDARY}
+          placeHolder={translate(lngKey.enterLastName)}
+          keyboardType="default"
+          label={translate(lngKey.lastName)}
+          leftIcon={true}
+          leftImage={images.user}
+          onBlur={handleBlur('last_name')}
+          value={values.last_name}
+          error={errors.last_name}
+          isEnableError={!!(errors.last_name && touched.last_name)}
+          onChangeText={handleChange('last_name')}
+        />
         <BlankSpace height={hp(2)} />
-        <WWAnimatedView type="slideScale" duration={300} delay={200}>
-          <InputField
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.enterEmailAddress)}
-            keyboardType="default"
-            label={translate(lngKey.emailAddress)}
-            leftIcon={true}
-            leftImage={images.email1}
-            onBlur={handleBlur('email')}
-            value={values.email}
-            error={errors.email}
-            isEnableError={!!(errors.email && touched.email)}
-            onChangeText={handleChange('email')}
-            editable={false}
-          />
-        </WWAnimatedView>
+        <InputField
+          inputTextFont={FontsVariant.FigtreeRegular}
+          inputTextSize={textSize.small_2xl}
+          variant={InputVariant.SECONDARY}
+          placeHolder={translate(lngKey.enterEmailAddress)}
+          keyboardType="default"
+          label={translate(lngKey.emailAddress)}
+          leftIcon={true}
+          leftImage={images.email1}
+          onBlur={handleBlur('email')}
+          value={values.email}
+          error={errors.email}
+          isEnableError={!!(errors.email && touched.email)}
+          onChangeText={handleChange('email')}
+          editable={false}
+        />
         <BlankSpace height={hp(2)} />
-        <WWAnimatedView type="slideScale" duration={300} delay={300}>
-          <InputField
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.Enterphone)}
-            keyboardType="number-pad"
-            label={translate(lngKey.PhoneNumber)}
-            leftIcon={true}
-            leftImage={images.phone}
-            onBlur={handleBlur('phone')}
-            value={values.phone}
-            error={errors.phone}
-            isEnableError={!!(errors.phone && touched.phone)}
-            onChangeText={handleChange('phone')}
-          />
-        </WWAnimatedView>
+        <InputField
+          inputTextFont={FontsVariant.FigtreeRegular}
+          inputTextSize={textSize.small_2xl}
+          variant={InputVariant.SECONDARY}
+          placeHolder={translate(lngKey.Enterphone)}
+          keyboardType="number-pad"
+          label={translate(lngKey.PhoneNumber)}
+          leftIcon={true}
+          leftImage={images.phone}
+          onBlur={handleBlur('phone')}
+          value={values.phone}
+          error={errors.phone}
+          isEnableError={!!(errors.phone && touched.phone)}
+          onChangeText={handleChange('phone')}
+        />
         <BlankSpace height={hp(2)} />
-        <WWAnimatedView type="slideScale" duration={300} delay={400}>
-          <CustomDropdown
-            label={translate(lngKey.Gender)}
-            data={GenderList}
-            placeholder={translate(lngKey.Selectgender)}
-            leftIcon={images.gender}
-            values={values.gender}
-            onSelect={(item: string) => {
-              console.log('gender', item);
-              setFieldValue('gender', item);
-            }}
-            isEnableError={!!(errors.gender && touched.gender)}
-            error={errors.gender}
+        <CustomDropdown
+          label={translate(lngKey.Gender)}
+          data={GenderList}
+          placeholder={translate(lngKey.Selectgender)}
+          leftIcon={images.gender}
+          values={values.gender}
+          onSelect={(item: string) => {
+            console.log('gender', item);
+            setFieldValue('gender', item);
+          }}
+          isEnableError={!!(errors.gender && touched.gender)}
+          error={errors.gender}
 
-          />
-        </WWAnimatedView>
+        />
         <BlankSpace height={hp(2)} />
-        <WWAnimatedView type="slideScale" duration={300} delay={500}>
+        <CustomText
+          text={translate(lngKey.DOB)}
+          fontFamily={FontsVariant.FigtreeSemiBold}
+          fontSize={getResponsiveValue(textSize.small_4x, textSize.small_3x, textSize.small_2x, textSize.small_1x)}
+          color={Colors.secondary_003}
+        />
+        <BlankSpace height={hp(1)} />
+        <View style={{ flexDirection: 'row', width: wp(29.5) }}>
+          <InputField
+            ref={monthRef}
+            maxLength={2}
+            inputTextFont={FontsVariant.FigtreeRegular}
+            inputTextSize={textSize.small_2xl}
+            variant={InputVariant.SECONDARY}
+            placeHolder={translate(lngKey.MM)}
+            keyboardType="numeric"
+            width={wp(20)}
+            value={values.dob.month?.toString()}
+            onChangeText={text => {
+              setFieldValue('dob.month', text);
+              if (text.length === 2) dayRef.current?.focus();
+            }}
+            onBlur={handleBlur('dob.month')}
+            error={errors.dob?.month}
+            isEnableError={!!(errors.dob?.month && touched.dob?.month)}
+          />
+          <BlankSpace width={wp(1)} />
+          <InputField
+            ref={dayRef}
+            maxLength={2}
+            inputTextFont={FontsVariant.FigtreeRegular}
+            inputTextSize={textSize.small_2xl}
+            variant={InputVariant.SECONDARY}
+            placeHolder={translate(lngKey.DD)}
+            keyboardType="numeric"
+            value={values.dob.day?.toString()}
+            width={wp(20)}
+            onChangeText={text => {
+              setFieldValue('dob.day', text);
+              if (text.length === 2) yearRef.current?.focus();
+            }}
+            onBlur={handleBlur('dob.day')}
+            error={errors.dob?.day}
+            isEnableError={!!(errors.dob?.day && touched.dob?.day)}
+          />
+          <BlankSpace width={wp(1)} />
+          <InputField
+            ref={yearRef}
+            maxLength={4}
+            inputTextFont={FontsVariant.FigtreeRegular}
+            inputTextSize={textSize.small_2xl}
+            variant={InputVariant.SECONDARY}
+            placeHolder={translate(lngKey.YYYY)}
+            keyboardType="numeric"
+            value={values.dob.year?.toString()}
+            onChangeText={text => {
+              setFieldValue('dob.year', text);
+              if (text.length === 4) Keyboard.dismiss();
+            }}
+            onBlur={handleBlur('dob.year')}
+            error={errors.dob?.year}
+            isEnableError={!!(errors.dob?.year && touched.dob?.year)}
+            width={wp(20)}
+          />
+        </View>
+        {typeof errors.dob === 'string' && touched.dob && (
           <CustomText
-            text={translate(lngKey.DOB)}
-            fontFamily={FontsVariant.FigtreeSemiBold}
-            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_3x, textSize.small_2x, textSize.small_1x)}
-            color={Colors.secondary_003}
+            style={{ marginTop: hp(0.5) }}
+            text={errors.dob}
+            fontFamily={FontsVariant.FigtreeRegular}
+            fontSize={textSize.small_2xl}
+            color={'red'}
           />
-          <BlankSpace height={hp(1)} />
-          <View style={{ flexDirection: 'row', width: wp(29.5) }}>
-            <InputField
-              ref={dayRef}
-              maxLength={2}
-              inputTextFont={FontsVariant.FigtreeRegular}
-              inputTextSize={textSize.small_2xl}
-              variant={InputVariant.SECONDARY}
-              placeHolder={translate(lngKey.DD)}
-              keyboardType="numeric"
-              value={values.dob.day?.toString()}
-              width={wp(20)}
-              onChangeText={text => {
-                setFieldValue('dob.day', text);
-                if (text.length === 2) monthRef.current?.focus();
-              }}
-              onBlur={handleBlur('dob.day')}
-              error={errors.dob?.day}
-              isEnableError={!!(errors.dob?.day && touched.dob?.day)}
-            />
-            <BlankSpace width={wp(1)} />
-            <InputField
-              ref={monthRef}
-              maxLength={2}
-              inputTextFont={FontsVariant.FigtreeRegular}
-              inputTextSize={textSize.small_2xl}
-              variant={InputVariant.SECONDARY}
-              placeHolder={translate(lngKey.MM)}
-              keyboardType="numeric"
-              width={wp(20)}
-              value={values.dob.month?.toString()}
-              onChangeText={text => {
-                setFieldValue('dob.month', text);
-                if (text.length === 2) yearRef.current?.focus();
-              }}
-              onBlur={handleBlur('dob.month')}
-              error={errors.dob?.month}
-              isEnableError={!!(errors.dob?.month && touched.dob?.month)}
-            />
-            <BlankSpace width={wp(1)} />
-            <InputField
-              ref={yearRef}
-              maxLength={4}
-              inputTextFont={FontsVariant.FigtreeRegular}
-              inputTextSize={textSize.small_2xl}
-              variant={InputVariant.SECONDARY}
-              placeHolder={translate(lngKey.YYYY)}
-              keyboardType="numeric"
-              value={values.dob.year?.toString()}
-              onChangeText={text => {
-                setFieldValue('dob.year', text);
-                if (text.length === 4) Keyboard.dismiss();
-              }}
-              onBlur={handleBlur('dob.year')}
-              error={errors.dob?.year}
-              isEnableError={!!(errors.dob?.year && touched.dob?.year)}
-              width={wp(20)}
-            />
-          </View>
-          {typeof errors.dob === 'string' && touched.dob && (
-            <CustomText
-              style={{ marginTop: hp(0.5) }}
-              text={errors.dob}
-              fontFamily={FontsVariant.FigtreeRegular}
-              fontSize={textSize.small_2xl}
-              color={'red'}
-            />
-          )}
-        </WWAnimatedView>
+        )}
         <BlankSpace height={hp(2)} />
-        <WWAnimatedView type="slideScale" duration={300} delay={600}>
-          <InputField
-            // selection={{start: 0, end: 1}}
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.EnterAddress)}
-            keyboardType="default"
-            label={translate(lngKey.Address)}
-            leftIcon={true}
-            leftImage={images.locationmarker}
-            onBlur={handleBlur('street_address')}
-            value={values.street_address}
-            error={errors.street_address}
-            isEnableError={!!(errors.street_address && touched.street_address)}
-            onChangeText={(text) => {
-              handleChange('street_address')(text);
-              setcleanSuggestion(false);
-            }}
-          />
-          <CustomGoogleAutoComplete
-            text={values.street_address}
-            label={translate(lngKey.Location)}
-            placeData={handelPlaces}
-            cleanSuggetion={cleanSuggestion}
-          />
-        </WWAnimatedView>
+        <InputField
+          // selection={{start: 0, end: 1}}
+          inputTextFont={FontsVariant.FigtreeRegular}
+          inputTextSize={textSize.small_2xl}
+          variant={InputVariant.SECONDARY}
+          placeHolder={translate(lngKey.EnterAddress)}
+          keyboardType="default"
+          label={translate(lngKey.Address)}
+          leftIcon={true}
+          leftImage={images.locationmarker}
+          onBlur={handleBlur('street_address')}
+          value={values.street_address}
+          error={errors.street_address}
+          isEnableError={!!(errors.street_address && touched.street_address)}
+          onChangeText={(text) => {
+            handleChange('street_address')(text);
+            setcleanSuggestion(false);
+          }}
+        />
+        <CustomGoogleAutoComplete
+          text={values.street_address}
+          label={translate(lngKey.Location)}
+          placeData={handelPlaces}
+          cleanSuggetion={cleanSuggestion}
+        />
         <BlankSpace height={hp(2)} />
-        <WWAnimatedView type="slideScale" duration={300} delay={700}>
-          <InputField
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.EnterZipcode)}
-            keyboardType="default"
-            label={translate(lngKey.Zipcode)}
-            leftIcon={true}
-            leftImage={images.zip}
-            onBlur={handleBlur('zipcode')}
-            value={values.zipcode?.toString() || ''}
-            error={errors.zipcode}
-            isEnableError={
-              !!(errors.zipcode && touched.zipcode)
-            }
-            onChangeText={(text) => {
-              handleChange('zipcode')(text);
-              // setcleanSuggestion(false);
-            }}
-          />
-        </WWAnimatedView>
+        <InputField
+          inputTextFont={FontsVariant.FigtreeRegular}
+          inputTextSize={textSize.small_2xl}
+          variant={InputVariant.SECONDARY}
+          placeHolder={translate(lngKey.EnterZipcode)}
+          keyboardType="default"
+          label={translate(lngKey.Zipcode)}
+          leftIcon={true}
+          leftImage={images.zip}
+          onBlur={handleBlur('zipcode')}
+          value={values.zipcode?.toString() || ''}
+          error={errors.zipcode}
+          isEnableError={
+            !!(errors.zipcode && touched.zipcode)
+          }
+          onChangeText={(text) => {
+            handleChange('zipcode')(text);
+            // setcleanSuggestion(false);
+          }}
+        />
         <BlankSpace height={hp(2)} />
-        <WWAnimatedView type="slideScale" duration={300} delay={800}>
-          <InputField
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.Enterbio)}
-            keyboardType="default"
-            label={translate(lngKey.Description)}
-            leftIcon={true}
-            leftImage={images.inactiveassesment}
-            onBlur={handleBlur('user_description')}
-            value={values.user_description}
-            error={errors.user_description}
-            isEnableError={
-              !!(errors.user_description && touched.user_description)
-            }
-            onChangeText={handleChange('user_description')}
-            multiline={true}
-          />
-        </WWAnimatedView>
+        <InputField
+          inputTextFont={FontsVariant.FigtreeRegular}
+          inputTextSize={textSize.small_2xl}
+          variant={InputVariant.SECONDARY}
+          placeHolder={translate(lngKey.Enterbio)}
+          keyboardType="default"
+          label={translate(lngKey.Description)}
+          leftIcon={true}
+          leftImage={images.inactiveassesment}
+          onBlur={handleBlur('user_description')}
+          value={values.user_description}
+          error={errors.user_description}
+          isEnableError={
+            !!(errors.user_description && touched.user_description)
+          }
+          onChangeText={handleChange('user_description')}
+          multiline={true}
+        />
         <BlankSpace height={hp(2)} />
-        <WWAnimatedView type="slideScale" duration={300} delay={900}>
-          {isCaregiver(userDetails?.role) && (
+
+        {(isClient(userDetails?.role)) && (
+          <>
             <CustomDropdown
               dropdownPosition={'top'}
               label={translate(lngKey.Services)}
@@ -468,48 +451,45 @@ const EditProfile = () => {
               leftIcon={images.person}
               multiSelector
             />
-          )}
-        </WWAnimatedView>
+            <BlankSpace height={hp(2)} />
+          </>
+        )}
+
+        <InputField
+          inputTextFont={FontsVariant.FigtreeRegular}
+          inputTextSize={textSize.small_2xl}
+          variant={InputVariant.SECONDARY}
+          placeHolder={translate(lngKey.EnterEmergencyContactName)}
+          keyboardType="default"
+          label={translate(lngKey.EmergencyContactName)}
+          leftIcon={true}
+          leftImage={images.inactiveEmergency}
+          onBlur={handleBlur('emergency_contact_name')}
+          value={values.emergency_contact_name}
+          error={errors.emergency_contact_name}
+          isEnableError={
+            !!(errors.emergency_contact_name && touched.emergency_contact_name)
+          }
+          onChangeText={handleChange('emergency_contact_name')}
+        />
         <BlankSpace height={hp(2)} />
-        <WWAnimatedView type="slideScale" duration={300} delay={1000}>
-          <InputField
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.EnterEmergencyContactName)}
-            keyboardType="default"
-            label={translate(lngKey.EmergencyContactName)}
-            leftIcon={true}
-            leftImage={images.inactiveEmergency}
-            onBlur={handleBlur('emergency_contact_name')}
-            value={values.emergency_contact_name}
-            error={errors.emergency_contact_name}
-            isEnableError={
-              !!(errors.emergency_contact_name && touched.emergency_contact_name)
-            }
-            onChangeText={handleChange('emergency_contact_name')}
-          />
-        </WWAnimatedView>
-        <BlankSpace height={hp(2)} />
-        <WWAnimatedView type="slideScale" duration={300} delay={1100}>
-          <InputField
-            inputTextFont={FontsVariant.FigtreeRegular}
-            inputTextSize={textSize.small_2xl}
-            variant={InputVariant.SECONDARY}
-            placeHolder={translate(lngKey.EnterEmergencyContactNumber)}
-            keyboardType="number-pad"
-            label={translate(lngKey.EmergencyContactNumber)}
-            leftIcon={true}
-            leftImage={images.phone}
-            onBlur={handleBlur('emergency_contact_number')}
-            value={values.emergency_contact_number}
-            error={errors.emergency_contact_number}
-            isEnableError={
-              !!(errors.emergency_contact_number && touched.emergency_contact_number)
-            }
-            onChangeText={handleChange('emergency_contact_number')}
-          />
-        </WWAnimatedView>
+        <InputField
+          inputTextFont={FontsVariant.FigtreeRegular}
+          inputTextSize={textSize.small_2xl}
+          variant={InputVariant.SECONDARY}
+          placeHolder={translate(lngKey.EnterEmergencyContactNumber)}
+          keyboardType="number-pad"
+          label={translate(lngKey.EmergencyContactNumber)}
+          leftIcon={true}
+          leftImage={images.phone}
+          onBlur={handleBlur('emergency_contact_number')}
+          value={values.emergency_contact_number}
+          error={errors.emergency_contact_number}
+          isEnableError={
+            !!(errors.emergency_contact_number && touched.emergency_contact_number)
+          }
+          onChangeText={handleChange('emergency_contact_number')}
+        />
 
       </View>
     );
@@ -518,20 +498,18 @@ const EditProfile = () => {
   const renderButton = () => {
     //added changes here
     return (
-      <WWAnimatedView type="slideInUp" delay={1300}>
-        <View style={{ paddingHorizontal: wp(5) }}>
-          <Button
-            titleSize={getResponsiveValue(getSize(SizeType.small_5x), getSize(SizeType.small_5x), getSize(SizeType.small_5x), getSize(SizeType.medium_3x))}
-            height={getResponsiveValue(hp(6.9), hp(6.9), hp(6.9), hp(8))}
-            width={getResponsiveValue(wp(90), wp(90), wp(90), wp(90))}
-            title={translate(lngKey.Save)}
-            onPress={() => handleSubmit()}
-            variant={ButtonVariant.defaultBackground}
-            isButtonDisabled={isPendingUserEdit || isFetchingUser}
-            isButtonLoading={isPendingUserEdit || isFetchingUser}
-          />
-        </View>
-      </WWAnimatedView>
+      <View style={{ paddingHorizontal: wp(5) }}>
+        <Button
+          titleSize={getResponsiveValue(getSize(SizeType.small_5x), getSize(SizeType.small_5x), getSize(SizeType.small_5x), getSize(SizeType.medium_3x))}
+          height={getResponsiveValue(hp(6.9), hp(6.9), hp(6.9), hp(8))}
+          width={getResponsiveValue(wp(90), wp(90), wp(90), wp(90))}
+          title={translate(lngKey.Save)}
+          onPress={() => handleSubmit()}
+          variant={ButtonVariant.defaultBackground}
+          isButtonDisabled={isPendingUserEdit || isFetchingUser}
+          isButtonLoading={isPendingUserEdit || isFetchingUser}
+        />
+      </View>
     );
   };
   return (

@@ -383,6 +383,15 @@ const ProfileDetails = () => {
             details={userDetails?.about || translate(lngKey.NoDataFound)}
           />
         </WWAnimatedView>
+        <WWAnimatedView type="slideScale" duration={300} delay={1000}>
+          <ProfileDetailsListCard
+            heading={translate(lngKey.Services)}
+            details={
+              extractNamesString(userDetails?.services) ||
+              translate(lngKey.NoDataFound)
+            }
+          />
+        </WWAnimatedView>
       </View>
     );
   };
