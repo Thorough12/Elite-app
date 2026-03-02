@@ -72,6 +72,7 @@ export const END_POINTS = {
 
   //Notification
   GET_NOTIFICATION: '/core/notification',
+  READ_NOTIFICATION: '/core/notification', // PATCH /core/notification/{notification_id}
   AGENT_USER: '/agency/user/',
 
   //For Assessment

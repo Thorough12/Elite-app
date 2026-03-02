@@ -5,6 +5,7 @@ import {
   SectionList,
   StyleSheet,
   Text,
+  TouchableOpacity,
   View,
 } from 'react-native';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -17,7 +18,7 @@ import { CustomImage } from '../../../Components/CustomImage';
 import { images } from '../../../../Utils/ImagePath';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
 import { UserType } from '../../../../Types/AuthTypes';
-import { useNotification } from '../../../../Utils/apiCommonMethods';
+import { useNotification, useReadNotification } from '../../../../Utils/apiCommonMethods';
 import {
   NofificationDetails,
   Notification,
@@ -44,6 +45,7 @@ const General = () => {
 
   const { fetchNotification, isFetchingNotification, currentPage } =
     useNotification(token);
+  const { readNotification } = useReadNotification(token);
   const { notifications, pagination } = notification;
 
   // Group notifications into sections by date
@@ -74,6 +76,12 @@ const General = () => {
     fetchNotification({ page: currentPage + 1, limit: 10 });
   };
 
+  const handleNotificationPress = (item: Notification) => {
+    if (!item.is_read) {
+      readNotification(item.id);
+    }
+  };
+
   const renderSectionHeader = ({ section }: { section: { title: string } }) => (
     <View
       style={{
@@ -98,40 +106,45 @@ const General = () => {
   );
 
   const renderItem = ({ item }: { item: Notification }) => (
-    <View style={styles.itemContainer}>
-      <View style={styles.leftContent}>
-        {/* Unread dot */}
-        {!item.is_read && (
-          <View
-            style={{
-              width: getResponsiveValue(wp(2.2), wp(1.5), wp(2), wp(1.2)),
-              height: getResponsiveValue(wp(2.2), wp(1.5), wp(2), wp(1.2)),
-              borderRadius: wp(50),
-              backgroundColor: '#A879EE',
-              position: 'absolute',
-              left: wp(-1),
-              top: hp(0.3),
-            }}
-          />
-        )}
-        <View style={styles.iconContainer}>
-          <CustomImage
-            source={images.alarm}
-            resizeMode="contain"
-            height={getResponsiveValue(wp(6), wp(3.8), wp(4.5), wp(3))}
-            width={getResponsiveValue(wp(6), wp(3.8), wp(4.5), wp(3))}
-          />
+    <TouchableOpacity
+      activeOpacity={0.7}
+      onPress={() => handleNotificationPress(item)}
+    >
+      <View style={styles.itemContainer}>
+        <View style={styles.leftContent}>
+          {/* Unread dot */}
+          {!item.is_read && (
+            <View
+              style={{
+                width: getResponsiveValue(wp(2.2), wp(1.5), wp(2), wp(1.2)),
+                height: getResponsiveValue(wp(2.2), wp(1.5), wp(2), wp(1.2)),
+                borderRadius: wp(50),
+                backgroundColor: '#A879EE',
+                position: 'absolute',
+                left: wp(-1),
+                top: hp(0.3),
+              }}
+            />
+          )}
+          <View style={styles.iconContainer}>
+            <CustomImage
+              source={images.alarm}
+              resizeMode="contain"
+              height={getResponsiveValue(wp(6), wp(3.8), wp(4.5), wp(3))}
+              width={getResponsiveValue(wp(6), wp(3.8), wp(4.5), wp(3))}
+            />
+          </View>
+          <View style={styles.textContainer}>
+            <Text style={styles.title}>{item.title}</Text>
+            <Text style={styles.description} numberOfLines={2}>
+              {item.description}
+            </Text>
+          </View>
         </View>
-        <View style={styles.textContainer}>
-          <Text style={styles.title}>{item.title}</Text>
-          <Text style={styles.description} numberOfLines={2}>
-            {item.description}
-          </Text>
-        </View>
+        {/* Time */}
+        <Text style={styles.timeText}>{formatTime(item.created_at)}</Text>
       </View>
-      {/* Time */}
-      <Text style={styles.timeText}>{formatTime(item.created_at)}</Text>
-    </View>
+    </TouchableOpacity>
   );
 
   const styles = StyleSheet.create({

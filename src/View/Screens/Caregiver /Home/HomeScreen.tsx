@@ -74,6 +74,7 @@ import { ImageViewModal } from '../../../Components/ImageViewModal';
 import React from 'react';
 import { changeNewChatStatus, changeNewNotificationStatus } from '../../../../Model/Notification/notificationSlice';
 import WelcomeComponent from '../../../Components/WelcomeComponent';
+import useUpdate from '../../../../Hooks/useUpdate';
 
 export const HomeScreen = () => {
   const { wp, hp } = useResponsive();
@@ -81,7 +82,7 @@ export const HomeScreen = () => {
   const { translate } = useTranslate();
   const navigation = useNavigation<NavigationProp>();
   const dispatch = useAppDispatch();
-
+  const { checkForUpdate } = useUpdate();
 
   const userDetails: UserType = useAppSelector(state => state.AuthSlice.USER);
   const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
@@ -189,6 +190,11 @@ export const HomeScreen = () => {
     fetchOpenAppointments({ page: 1, limit: 5 });
     fetchOngoingAppointments({ page: 1, limit: 5 });
     getMyCertificates();
+  }, []);
+
+  // Check for update on launch
+  useEffect(() => {
+    checkForUpdate();
   }, []);
 
   // Re-fetch data when a new notification arrives

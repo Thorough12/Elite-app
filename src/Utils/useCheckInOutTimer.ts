@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { ApiCheckinResponse } from '../Types/AppointmentSchedule';
 
 /**
  * Timer hook for checkin functionality with UTC time support
@@ -13,19 +14,19 @@ export const useCheckinTimer = (utcCheckinTime = null, isActive = false) => {
     minutes: '00',
     seconds: '00'
   });
-  
+
   const intervalRef = useRef(null);
 
   // Convert UTC checkin time to local timestamp
   const getLocalCheckinTimestamp = useCallback((utcTimeString) => {
     if (!utcTimeString) return null;
-    
+
     try {
       // Get today's date in UTC
       const today = new Date();
       const [time, milliseconds] = utcTimeString.split('.');
       const [hours, minutes, seconds] = time.split(':').map(Number);
-      
+
       // Create UTC timestamp for today with the checkin time
       const utcCheckinDate = new Date(Date.UTC(
         today.getUTCFullYear(),
@@ -36,7 +37,7 @@ export const useCheckinTimer = (utcCheckinTime = null, isActive = false) => {
         seconds,
         milliseconds ? parseInt(milliseconds) : 0
       ));
-      
+
       // Return the timestamp (automatically converts to local when used)
       return utcCheckinDate.getTime();
     } catch (error) {
@@ -64,14 +65,14 @@ export const useCheckinTimer = (utcCheckinTime = null, isActive = false) => {
   // Calculate elapsed time from UTC checkin to current local time
   const calculateElapsedTime = useCallback(() => {
     if (!utcCheckinTime) return 0;
-    
+
     const checkinTimestamp = getLocalCheckinTimestamp(utcCheckinTime);
     if (!checkinTimestamp) return 0;
-    
+
     // Current local time
     const now = new Date().getTime();
     const elapsed = Math.floor((now - checkinTimestamp) / 1000);
-    
+
     return elapsed > 0 ? elapsed : 0;
   }, [utcCheckinTime, getLocalCheckinTimestamp]);
 
@@ -87,12 +88,12 @@ export const useCheckinTimer = (utcCheckinTime = null, isActive = false) => {
     if (isActive && utcCheckinTime) {
       // Update immediately to show current elapsed time
       updateTimer();
-      
+
       // Clear any existing interval
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
       }
-      
+
       // Start new interval to update every second
       intervalRef.current = setInterval(updateTimer, 1000);
     } else {
@@ -101,7 +102,7 @@ export const useCheckinTimer = (utcCheckinTime = null, isActive = false) => {
         clearInterval(intervalRef.current);
         intervalRef.current = null;
       }
-      
+
       // Reset to 00:00:00 when not active
       if (!isActive) {
         setElapsedTime(0);
@@ -120,14 +121,14 @@ export const useCheckinTimer = (utcCheckinTime = null, isActive = false) => {
   // Get formatted checkin time in local timezone for display
   const getFormattedLocalCheckinTime = useCallback(() => {
     if (!utcCheckinTime) return '--:-- --';
-    
+
     try {
       const checkinTimestamp = getLocalCheckinTimestamp(utcCheckinTime);
       if (!checkinTimestamp) return '--:-- --';
-      
+
       // Convert to local time and format
       const localDate = new Date(checkinTimestamp);
-      
+
       // Format to 12-hour format with AM/PM
       return localDate.toLocaleTimeString('en-US', {
         hour: '2-digit',
@@ -146,7 +147,7 @@ export const useCheckinTimer = (utcCheckinTime = null, isActive = false) => {
     const offsetMinutes = new Date().getTimezoneOffset();
     const offsetHours = Math.abs(offsetMinutes / 60);
     const offsetSign = offsetMinutes <= 0 ? '+' : '-';
-    
+
     return {
       timezone,
       offset: `UTC${offsetSign}${offsetHours.toString().padStart(2, '0')}:${Math.abs(offsetMinutes % 60).toString().padStart(2, '0')}`
@@ -157,35 +158,36 @@ export const useCheckinTimer = (utcCheckinTime = null, isActive = false) => {
     // Timer values
     elapsedTime,
     formattedTime,
-    
+
     // Checkin info (converted to local time)
     utcCheckinTime,
     localCheckinTime: getFormattedLocalCheckinTime(),
     checkinTimeFormatted: getFormattedLocalCheckinTime(), // Alias for backward compatibility
-    
+
     // Timer state
     isRunning: !!intervalRef.current,
-    
+
     // Timezone info
     timezoneInfo: getTimezoneInfo(),
-    
+
     // Utility
     calculateElapsedTime
   };
 };
 
 // Hook specifically for your API response format with UTC support
-export const useApiCheckinTimer = (apiResponse = null) => {
+
+export const useApiCheckinTimer = (apiResponse: ApiCheckinResponse | null = null) => {
   const utcCheckinTime = apiResponse?.checkin || null;
   const isLoggedIn = apiResponse?.is_logged_in || false;
-  
+
   const timer = useCheckinTimer(utcCheckinTime, isLoggedIn);
-  
+
   return {
     ...timer,
     checkinId: apiResponse?.checkin_id || null,
     isLoggedIn,
-    
+
     // Additional info for debugging
     originalUtcTime: utcCheckinTime,
     isTimerActive: isLoggedIn && !!utcCheckinTime
@@ -200,22 +202,22 @@ export const useUtcDateTimeTimer = (utcDateTime = null, isActive = false) => {
     minutes: '00',
     seconds: '00'
   });
-  
+
   const intervalRef = useRef(null);
 
   // Calculate elapsed time from UTC datetime to current local time
   const calculateElapsedTime = useCallback(() => {
     if (!utcDateTime) return 0;
-    
+
     try {
       // Parse UTC datetime (e.g., "2025-01-28T02:05:24.965Z")
       const checkinTimestamp = new Date(utcDateTime).getTime();
       if (isNaN(checkinTimestamp)) return 0;
-      
+
       // Current local time
       const now = new Date().getTime();
       const elapsed = Math.floor((now - checkinTimestamp) / 1000);
-      
+
       return elapsed > 0 ? elapsed : 0;
     } catch (error) {
       console.error('Error calculating elapsed time:', error);
@@ -250,18 +252,18 @@ export const useUtcDateTimeTimer = (utcDateTime = null, isActive = false) => {
   useEffect(() => {
     if (isActive && utcDateTime) {
       updateTimer();
-      
+
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
       }
-      
+
       intervalRef.current = setInterval(updateTimer, 1000);
     } else {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
         intervalRef.current = null;
       }
-      
+
       if (!isActive) {
         setElapsedTime(0);
         setFormattedTime({ hours: '00', minutes: '00', seconds: '00' });
@@ -278,7 +280,7 @@ export const useUtcDateTimeTimer = (utcDateTime = null, isActive = false) => {
   // Get formatted local checkin time
   const getFormattedLocalTime = useCallback(() => {
     if (!utcDateTime) return '--:-- --';
-    
+
     try {
       const localDate = new Date(utcDateTime);
       return localDate.toLocaleTimeString('en-US', {

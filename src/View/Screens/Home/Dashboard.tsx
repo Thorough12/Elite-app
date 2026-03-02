@@ -55,6 +55,7 @@ import {
 } from '../../../Model/Notification/notificationSlice';
 import WelcomeComponent from '../../Components/WelcomeComponent';
 import { getResponsiveValue } from '../../../Controller/Styles/useResponsive';
+import useUpdate from '../../../Hooks/useUpdate';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Dashboard>;
 const Dashboard = ({ navigation }: Props): JSX.Element => {
@@ -62,6 +63,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
   const Colors = useColor();
   const { translate } = useTranslate();
   const dispatch = useAppDispatch();
+  const { checkForUpdate } = useUpdate();
   const userDetails = useAppSelector(state => state.AuthSlice.USER);
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -121,6 +123,11 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
     }
   }, [isLoading, isRefreshing]);
 
+  // Check for update on launch
+  useEffect(() => {
+    checkForUpdate();
+  }, []);
+
   // Check if all lists are empty (do not include loading state)
   const isAllListsEmpty = () => {
     const isScheduleCaregiverEmpty =
@@ -137,14 +144,12 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
   };
 
 
-  console.log(isAllListsEmpty());
-
-
   useEffect(() => {
     fetchServices({ page: 1, limit: 10, service: '' });
     fetchDashboardCaregiver({ page: 1, limit: 10 });
     fetchScheduleCaregiver({ page: 1, limit: 10, schedule_status: '' });
   }, []);
+
   const renderHeader = () => {
     return (
       <>

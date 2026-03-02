@@ -17,16 +17,12 @@ import { formatDateToMMDDYYYY, handleGetCoordinates, handleGetLocation } from '.
 import moment from 'moment';
 import { lngKey } from '../../../i18n/lngKey';
 import { useTranslate } from '../../../i18n/useTranslate';
+import { ApiCheckinResponse } from '../../../Types/AppointmentSchedule';
 
 type ClockInCardProps = {
   showClockModal: boolean;
   setShowClockModal: (val: any) => void;
-  item: {
-    checkin: string
-    checkin_id: string
-    is_logged_in: boolean
-    schedule_id: string
-  }
+  item: ApiCheckinResponse
 };
 
 const ClockInCard = ({ showClockModal, setShowClockModal, item }: ClockInCardProps) => {

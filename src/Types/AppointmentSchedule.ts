@@ -166,3 +166,10 @@ export interface VoiceNote {
   voice_note_text: string;
   voice_note_url: string | null;
 }
+
+export interface ApiCheckinResponse {
+  checkin: string;
+  checkin_id: string;
+  is_logged_in: boolean;
+  schedule_id: string;
+}

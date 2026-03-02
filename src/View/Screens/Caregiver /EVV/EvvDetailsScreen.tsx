@@ -480,6 +480,7 @@ const EvvDetailsScreen = () => {
               </WWAnimatedView>
 
               {userDetails?.attendance?.is_logged_in && (<TouchableOpacity
+                style={{ width: '50%', }}
                 activeOpacity={0.8}
                 onPress={async () => {
                   setLoader(true)

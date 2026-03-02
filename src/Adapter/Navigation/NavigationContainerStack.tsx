@@ -30,7 +30,6 @@ export const NavigationContainerStack = (): JSX.Element => {
       permissionForNotification();
     } else if (Platform.OS === 'ios') {
       permissionForNotification();
-      console.log('ios');
       checkNotifications()
         .then(() => {
           setupNotificationListeners();

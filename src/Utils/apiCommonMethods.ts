@@ -12,7 +12,7 @@ import { setCertificates, setUser } from '../Model/Auth/authSlice';
 import { errorTypes } from '../Types/types';
 import { useRef } from 'react';
 import { setServices } from '../Model/MasterData/MasterDataSlice';
-import { addNotification, setNotification } from '../Model/Notification/notificationSlice';
+import { addNotification, setNotification, markNotificationAsRead } from '../Model/Notification/notificationSlice';
 import { NotificationResponse } from '../Types/NotificationType';
 import { ToastMessage } from '../Adapter/Alert/ToastMessage';
 
@@ -180,4 +180,34 @@ export const useHelpSupport = (accessToken: string) => {
   });
 
   return { submitHelpSupport, isSubmittingSupport };
+};
+
+export const useReadNotification = (accessToken: string) => {
+  const dispatch = useDispatch();
+
+  const {
+    mutate: readNotification,
+    isPending: isReadingNotification,
+  } = useMutation({
+    mutationKey: ['READ_NOTIFICATION'],
+    mutationFn: async (notificationId: string): Promise<any> => {
+      return await apiServices.patchCall(
+        `${END_POINTS.READ_NOTIFICATION}/${notificationId}`,
+        {},
+        {},
+        {
+          Authorization: `Bearer ${accessToken}`,
+        }
+      );
+    },
+    onSuccess: (_data: any, notificationId: string) => {
+      colorLog.green('Notification marked as read', notificationId);
+      dispatch(markNotificationAsRead(notificationId));
+    },
+    onError: (error: errorTypes) => {
+      console.error('Read notification failed', error);
+    },
+  });
+
+  return { readNotification, isReadingNotification };
 };

@@ -138,6 +138,15 @@ export const NotificationSlice = createSlice({
                 item.id === action.payload ? { ...item, is_interest: true } : item
             );
         },
+
+        markNotificationAsRead: (state, action: PayloadAction<string>) => {
+            const notification = state.NOTIFICATION.notifications?.find(
+                (item) => item.id === action.payload
+            );
+            if (notification) {
+                notification.is_read = true;
+            }
+        },
     },
 });
 
@@ -157,7 +166,8 @@ export const {
     setPostJobList,
     addPostJobList,
     deletePostJob,
-    applyPostJobFromList
+    applyPostJobFromList,
+    markNotificationAsRead
 } = NotificationSlice.actions;
 
 
