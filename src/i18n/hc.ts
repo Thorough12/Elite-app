@@ -364,6 +364,8 @@ export const hc = {
     AccountRemovedMessage: 'Ou te retire nan yon ajans tanpri konekte ankò pou kontinye.',
     stars: 'zetwal',
     star: 'zetwal',
+    NoDetailsFound: 'Pa gen detay yo jwenn',
+    Scheduled: 'Pwograme',
     Phone: 'Telefòn',
   },
 };

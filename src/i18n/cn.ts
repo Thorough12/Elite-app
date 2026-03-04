@@ -357,6 +357,8 @@ export const cn = {
     AccountRemovedMessage: '你已被移出機構，請重新登入以繼續。',
     stars: '星',
     star: '星',
+    NoDetailsFound: '未找到详细信息',
+    Scheduled: '已排程',
     Phone: '電話',
   },
 };

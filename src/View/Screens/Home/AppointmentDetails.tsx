@@ -2,6 +2,7 @@ import {
   FlatList,
   Platform,
   ScrollView,
+  StatusBar,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -9,7 +10,7 @@ import {
 } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import CommonHeader from '../../Components/CommonHeader';
-import { useResponsive } from '../../../Controller/Styles/useResponsive';
+import { useResponsive, getResponsiveValue } from '../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../Model/Color/useColor';
 import { SizeType, useSize } from '../../../Utils/useSize';
 import { BlankSpace } from '../../Components/BlankSpace';
@@ -76,6 +77,8 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
   const userDetails = useAppSelector(state => state.AuthSlice.USER);
 
   const { care_plan, schedule } = appointmentDetails;
+
+  console.log('schedule.....', schedule);
 
   const { doCheckIn, isDoCheckIn } = useToClockIn(access_token);
 
@@ -425,6 +428,46 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
   // Show skeleton while loading
   if (isPending) {
     return <AppointmentDetailsSkeleton />;
+  }
+
+  // No data found
+  if (!appointmentDetails?.schedule?.id) {
+    return (
+      <View style={{ flex: 1, backgroundColor: '#FCFAFF' }}>
+        <StatusBar
+          translucent
+          backgroundColor="transparent"
+          barStyle="dark-content"
+        />
+        <View style={{ flexDirection: 'row', alignItems: 'center', paddingTop: hp(6), paddingHorizontal: wp(4) }}>
+          <TouchableOpacity
+            onPress={() => navigation.goBack()}
+            style={{
+              borderRadius: wp(11) / 2,
+              height: getResponsiveValue(wp(11), wp(8), wp(10), wp(6)),
+              width: getResponsiveValue(wp(11), wp(8), wp(10), wp(6)),
+              alignItems: 'center',
+              justifyContent: 'center',
+              backgroundColor: 'white',
+            }}>
+            <CustomImage
+              source={require('../../../Assets/Images/backarrow.png')}
+              height={getResponsiveValue(wp(5), wp(3), wp(5), wp(3))}
+              width={getResponsiveValue(wp(5), wp(3), wp(5), wp(3))}
+              resizeMode="contain"
+            />
+          </TouchableOpacity>
+        </View>
+        <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+          <CustomText
+            text={translate(lngKey.NoDetailsFound)}
+            fontSize={textSize.medium_1x}
+            fontFamily={FontsVariant.FigtreeMedium}
+            color={Colors.secondary_004}
+          />
+        </View>
+      </View>
+    );
   }
 
   return (

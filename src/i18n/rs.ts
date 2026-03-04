@@ -367,6 +367,8 @@ export const rs = {
     AccountRemovedMessage: 'Вы были удалены из агентства, пожалуйста, войдите снова, чтобы продолжить.',
     stars: 'звёзд',
     star: 'звезда',
+    NoDetailsFound: 'Детали не найдены',
+    Scheduled: 'Запланировано',
     Phone: 'Телефон',
   },
 };

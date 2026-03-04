@@ -56,6 +56,7 @@ import {
 import WelcomeComponent from '../../Components/WelcomeComponent';
 import { getResponsiveValue } from '../../../Controller/Styles/useResponsive';
 import useUpdate from '../../../Hooks/useUpdate';
+import { useFetchUserProfile } from '../../../Utils/apiCommonMethods';
 
 type Props = NativeStackScreenProps<ScreenParamList, Screens.Dashboard>;
 const Dashboard = ({ navigation }: Props): JSX.Element => {
@@ -102,6 +103,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
 
   const { fetchScheduleCaregiver, isFetchingScheduleCaregiver } =
     useGetScheduleCaregiver(access_token);
+  const { mutate: fetchUserProfile } = useFetchUserProfile();
 
   // Centralized loading state
   const isLoading =
@@ -110,6 +112,7 @@ const Dashboard = ({ navigation }: Props): JSX.Element => {
   // Pull to refresh handler
   const handleRefresh = () => {
     setIsRefreshing(true);
+    fetchUserProfile(access_token);
     fetchServices({ page: 1, limit: 10, service: '' });
     fetchDashboardCaregiver({ page: 1, limit: 10 });
     fetchCaregiver({ page: 1, limit: 10, name: '', service_id: '' });

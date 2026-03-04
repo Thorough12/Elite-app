@@ -521,7 +521,7 @@ const ProfileDetails = () => {
               details={userDetails?.about || translate(lngKey.NoDataFound)}
             />
           </WWAnimatedView>
-          <WWAnimatedView type="slideScale" duration={300} delay={1400}>
+          {/* <WWAnimatedView type="slideScale" duration={300} delay={1400}>
             <ProfileDetailsListCard
               heading={translate(lngKey.Services)}
               details={
@@ -529,7 +529,7 @@ const ProfileDetails = () => {
                 translate(lngKey.NoDataFound)
               }
             />
-          </WWAnimatedView>
+          </WWAnimatedView> */}
         </View>
       </>
     );

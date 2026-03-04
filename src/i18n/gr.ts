@@ -371,6 +371,8 @@ export const gr = {
     AccountRemovedMessage: 'Sie wurden von einer Agentur entfernt. Bitte melden Sie sich erneut an, um fortzufahren.',
     stars: 'Sterne',
     star: 'Stern',
+    NoDetailsFound: 'Keine Details gefunden',
+    Scheduled: 'Geplant',
     Phone: 'Telefon',
   },
 };

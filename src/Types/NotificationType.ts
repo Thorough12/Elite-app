@@ -49,4 +49,5 @@ export interface Notification {
     description: string;
     is_read: boolean;
     created_at: string; // ISO date string
+    schedule_id?: string;
 }

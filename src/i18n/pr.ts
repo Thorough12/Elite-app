@@ -370,6 +370,8 @@ export const pr = {
     AccountRemovedMessage: 'Você foi removido de uma agência, por favor faça login novamente para continuar.',
     stars: 'estrelas',
     star: 'estrela',
+    NoDetailsFound: 'Nenhum detalhe encontrado',
+    Scheduled: 'Agendado',
     Phone: 'Telefone',
   },
 };

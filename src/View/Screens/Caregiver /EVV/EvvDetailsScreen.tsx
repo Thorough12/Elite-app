@@ -193,6 +193,7 @@ const EvvDetailsScreen = () => {
         checkin?: string;
         checkout?: string;
         total_hour?: number;
+        schedule_status?: string | null;
       };
       careplan: any[];
     }[] = [],
@@ -253,6 +254,7 @@ const EvvDetailsScreen = () => {
           hoursWorked: null,
           careplan: entry?.careplan ?? [],
           rawDate: isoDate,
+          schedule_status: entry?.attendance?.schedule_status ?? null,
         });
       }
     }
@@ -276,86 +278,94 @@ const EvvDetailsScreen = () => {
   }, [evvListData, currentStartDate, currentEndDate]);
 
   // Render item for FlatList
-  const renderEvvItem = ({ item, index }: { item: any, index: number }) => (
+  const renderEvvItem = ({ item, index }: { item: any, index: number }) => {
+    console.log('item', item);
+    const isAccept = item.schedule_status === 'Accept';
+    return (
 
-    <WWAnimatedView
-      key={`evv-item-${index}`}
-      type="zoomIn"
-      duration={200}
-      delay={index * 50}
-      style={styles.dayRow}
-    >
-      <View style={styles.dayInfo}>
-        <CustomText
-          text={item.day}
-          fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.extraSmall_4x)}
-          fontFamily={FontsVariant.FigtreeMedium}
-          color={Colors.secondary_006}
-        />
-        <CustomText
-          text={item.dateName}
-          fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.extraSmall_4x)}
-          fontFamily={FontsVariant.FigtreeMedium}
-          color={Colors.secondary_006}
-        />
-      </View>
-      {!item.is_present ? (
-        <View style={
-          [styles.offCard]}>
+      <WWAnimatedView
+        key={`evv-item-${index}`}
+        type="zoomIn"
+        duration={200}
+        delay={index * 50}
+        style={styles.dayRow}
+      >
+        <View style={styles.dayInfo}>
           <CustomText
-            text={translate(lngKey.Off)}
+            text={item.day}
+            fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.extraSmall_4x)}
+            fontFamily={FontsVariant.FigtreeMedium}
+            color={Colors.secondary_006}
+          />
+          <CustomText
+            text={item.dateName}
             fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.extraSmall_4x)}
             fontFamily={FontsVariant.FigtreeMedium}
             color={Colors.secondary_006}
           />
         </View>
-      ) : (
-        <View style={styles.detailsContainer}>
-          <View style={styles.timeRangeCard}>
-            <View style={styles.timeBlock}>
-              <Text style={styles.timeText}>{item?.checkin ? convertUTCToLocal(item.checkin, item.rawDate) : '--:--'}</Text>
-              <BlankSpace height={hp(0.5)} />
-              <Text style={styles.timeTextInd}>{translate(lngKey.Start)}</Text>
-            </View>
-            <View style={styles.dashWrapper}>
-              <View style={styles.dash} />
-            </View>
-            <View style={styles.timeBlock}>
-              <Text style={styles.timeText}>{item?.checkout ? convertUTCToLocal(item.checkout, item.rawDate) : '--:--'}</Text>
-              <BlankSpace height={hp(0.5)} />
-              <Text style={styles.timeTextInd}>{translate(lngKey.End)}</Text>
-            </View>
-          </View>
-
-          <BlankSpace width={wp(2)} />
-          <View style={styles.hoursWorkedCard}>
-            <Text style={styles.timeText}>{item.hoursWorked || '--:--'}</Text>
-            <BlankSpace height={hp(0.5)} />
-            <Text style={styles.timeTextInd}>
-              {translate(lngKey.HrsWorked)}
-            </Text>
-          </View>
-          <BlankSpace width={wp(2)} />
-          <TouchableOpacity
-            onPress={() => handleShowTasks(item)}
-            style={[
-              styles.showTasksButton,
-              !item.startTime && styles.disabledButton,
-            ]}
-            disabled={!item.startTime}>
+        {!item.is_present ? (
+          <View style={[
+            styles.offCard,
+            item.schedule_status && {
+              borderColor: isAccept ? Colors.secondary_056 : Colors.secondary_040,
+            },
+          ]}>
             <CustomText
-              text={translate(lngKey.Showtask)}
-              fontSize={textSize.small_1x}
-              fontFamily={FontsVariant.FigtreeMedium}
-              color={
-                !item.startTime ? Colors.secondary_004 : Colors.default_001
-              }
+              text={isAccept ? translate(lngKey.Scheduled) : translate(lngKey.Off)}
+              fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.extraSmall_4x)}
+              fontFamily={FontsVariant.FigtreeSemiBold}
+              color={Colors.secondary_006}
             />
-          </TouchableOpacity>
-        </View>
-      )}
-    </WWAnimatedView>
-  );
+          </View>
+        ) : (
+          <View style={styles.detailsContainer}>
+            <View style={styles.timeRangeCard}>
+              <View style={styles.timeBlock}>
+                <Text style={styles.timeText}>{item?.checkin ? convertUTCToLocal(item.checkin, item.rawDate) : '--:--'}</Text>
+                <BlankSpace height={hp(0.5)} />
+                <Text style={styles.timeTextInd}>{translate(lngKey.Start)}</Text>
+              </View>
+              <View style={styles.dashWrapper}>
+                <View style={styles.dash} />
+              </View>
+              <View style={styles.timeBlock}>
+                <Text style={styles.timeText}>{item?.checkout ? convertUTCToLocal(item.checkout, item.rawDate) : '--:--'}</Text>
+                <BlankSpace height={hp(0.5)} />
+                <Text style={styles.timeTextInd}>{translate(lngKey.End)}</Text>
+              </View>
+            </View>
+
+            <BlankSpace width={wp(2)} />
+            <View style={styles.hoursWorkedCard}>
+              <Text style={styles.timeText}>{item.hoursWorked || '--:--'}</Text>
+              <BlankSpace height={hp(0.5)} />
+              <Text style={styles.timeTextInd}>
+                {translate(lngKey.HrsWorked)}
+              </Text>
+            </View>
+            <BlankSpace width={wp(2)} />
+            <TouchableOpacity
+              onPress={() => handleShowTasks(item)}
+              style={[
+                styles.showTasksButton,
+                !item.startTime && styles.disabledButton,
+              ]}
+              disabled={!item.startTime}>
+              <CustomText
+                text={translate(lngKey.Showtask)}
+                fontSize={textSize.small_1x}
+                fontFamily={FontsVariant.FigtreeMedium}
+                color={
+                  !item.startTime ? Colors.secondary_004 : Colors.default_001
+                }
+              />
+            </TouchableOpacity>
+          </View>
+        )}
+      </WWAnimatedView>
+    )
+  };
 
   // Render service item for modal
   const renderServiceItem = ({ item }) => (

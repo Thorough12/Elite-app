@@ -8,7 +8,7 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { getResponsiveValue, useResponsive } from '../../../../Controller/Styles/useResponsive';
 import { useColor } from '../../../../Model/Color/useColor';
 import { BlankSpace } from '../../../Components/BlankSpace';
@@ -30,20 +30,29 @@ import {
   formatTime,
   groupNotificationsByDate,
 } from '../../../../Utils/notificationHelpers';
+import { useNavigation } from '@react-navigation/native';
+import { NavigationProp } from '../../../../Types/CommonTypes';
+import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
+import { setAppointmentId } from '../../../../Model/Appointment/appointmentSlice';
+import { Screens } from '../../../../Adapter/Navigation/screenTypes';
 
 const General = () => {
   const { wp, hp } = useResponsive();
   const { translate } = useTranslate();
   const Colors = useColor();
+  const navigation = useNavigation<NavigationProp>();
+  const dispatch = useAppDispatch();
 
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const pageRef = useRef(1);
+  const [hasMore, setHasMore] = useState(true);
 
   const token = useAppSelector(state => state.AuthSlice.TOKEN);
   const notification: NofificationDetails = useAppSelector(
     state => state.NotificationSlice.NOTIFICATION,
   );
 
-  const { fetchNotification, isFetchingNotification, currentPage } =
+  const { fetchNotification, isFetchingNotification } =
     useNotification(token);
   const { readNotification } = useReadNotification(token);
   const { notifications, pagination } = notification;
@@ -60,25 +69,45 @@ const General = () => {
     }
   }, [isFetchingNotification, isRefreshing]);
 
+  // Update hasMore when pagination data changes
+  useEffect(() => {
+    if (pagination?.total_pages) {
+      setHasMore(pageRef.current < pagination.total_pages);
+    }
+  }, [pagination?.total_pages, pagination?.page]);
+
   // GET NOTIFICATION
   useEffect(() => {
+    pageRef.current = 1;
     fetchNotification({ page: 1, limit: 10 });
   }, []);
 
   const handelRefresh = () => {
     setIsRefreshing(true);
+    pageRef.current = 1;
+    setHasMore(true);
     fetchNotification({ page: 1, limit: 10 });
   };
 
   const handleEndReached = () => {
     if (isFetchingNotification) return;
-    if (currentPage >= pagination?.total_pages) return;
-    fetchNotification({ page: currentPage + 1, limit: 10 });
+    if (!hasMore) return;
+    if (pageRef.current >= (pagination?.total_pages ?? 1)) {
+      setHasMore(false);
+      return;
+    }
+    const nextPage = pageRef.current + 1;
+    pageRef.current = nextPage;
+    fetchNotification({ page: nextPage, limit: 10 });
   };
 
   const handleNotificationPress = (item: Notification) => {
     if (!item.is_read) {
       readNotification(item.id);
+    }
+    if (item.schedule_id) {
+      dispatch(setAppointmentId(item.schedule_id));
+      navigation.navigate(Screens.PatientDetails);
     }
   };
 

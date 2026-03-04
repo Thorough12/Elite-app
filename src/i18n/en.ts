@@ -374,5 +374,7 @@ export const en = {
     AccountRemovedMessage: 'You have been removed from an agency please login again to continue.',
     stars: 'stars',
     star: 'star',
+    NoDetailsFound: 'No Details Found',
+    Scheduled: 'Scheduled',
   },
 };

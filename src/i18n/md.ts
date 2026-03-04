@@ -356,6 +356,8 @@ export const md = {
     AccountRemovedMessage: '您已被移出机构，请重新登录以继续。',
     stars: '星',
     star: '星',
+    NoDetailsFound: '詳細が見つかりません',
+    Scheduled: '予定済み',
     Phone: '电话',
   },
 };

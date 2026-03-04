@@ -36,7 +36,7 @@ import { getHeightPercentage } from '../../../../Utils/PercentageCalculator';
 import { TextInput } from 'react-native-gesture-handler';
 import { produce } from 'immer';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
-import { useGetMyCertificates } from '../../../../Utils/apiCommonMethods';
+import { useFetchUserProfile, useGetMyCertificates } from '../../../../Utils/apiCommonMethods';
 import {
   useOngoingAppointments,
   useOpenAppointments,
@@ -134,6 +134,7 @@ export const HomeScreen = () => {
     access_token,
     userDetails?.attendance?.checkin_id,
   );
+  const { mutate: fetchUserProfile } = useFetchUserProfile();
 
   const [modalVisible, setModalVisible] = useState({
     status: false,
@@ -214,6 +215,7 @@ export const HomeScreen = () => {
     setIsRefreshing(true);
     try {
       await Promise.all([
+        fetchUserProfile(access_token),
         fetchPendingAppointments({ page: 1, limit: 5 }),
         fetchUpcomingAppointments({ page: 1, limit: 5 }),
         fetchOpenAppointments({ page: 1, limit: 5 }),
@@ -302,14 +304,23 @@ export const HomeScreen = () => {
           showsVerticalScrollIndicator={false}
           contentContainerStyle={{
             flexGrow: 1,
-            ...(!userDetails?.is_conn_to_agency || isNoData
-              ? { justifyContent: 'center', alignItems: 'center' }
-              : {}),
+            // ...(!userDetails?.is_conn_to_agency || isNoData
+            //   ? { justifyContent: 'center', alignItems: 'center' }
+            //   : {}),
           }}
           refreshControl={
             <RefreshControl refreshing={isRefreshing} onRefresh={onRefresh} />
           }>
-          {!userDetails?.is_conn_to_agency ? renderWelcomeNote() :
+          {!userDetails?.is_conn_to_agency ? <View
+            style={{
+              flex: 1,
+              justifyContent: 'center',
+              alignSelf: 'center',
+              alignItems: 'center',
+              width: wp(90)
+            }}>
+            {renderWelcomeNote()}
+          </View> :
             isNoData ? (
               <View
                 style={{

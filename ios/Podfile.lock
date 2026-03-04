@@ -3320,7 +3320,7 @@ PODS:
     - ReactCommon/turbomodule/core
     - SocketRocket
     - Yoga
-  - react-native-netinfo (11.5.2):
+  - react-native-netinfo (12.0.1):
     - boost
     - DoubleConversion
     - fast_float
@@ -5265,7 +5265,7 @@ SPEC CHECKSUMS:
   react-native-fbsdk-next: 325e4973a478f098bb9406fb2a13fa2e1f5dffeb
   react-native-geolocation: 2ff7f039af66f4de6864ff596e09e00b460ccf91
   react-native-image-picker: d97e9884fd5b7e8834ab923f10e2a2820e5ad2ee
-  react-native-netinfo: 34efa6688baf28e745b8d728641064c78f79ce3e
+  react-native-netinfo: a2e0ed113a13e587c24fb997577c9ff630480106
   react-native-safe-area-context: 6615f1920494e76202ce0d37ea55cb8b7ad30043
   react-native-simple-toast: bd55a190c92b45e95c51793927ff9519b7ed8ec5
   react-native-slider: 1321dcf3747fd9a024b2f307a82779e9ebdf05e8

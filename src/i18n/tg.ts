@@ -377,6 +377,8 @@ export const tg = {
     AccountRemovedMessage: 'Ikaw ay inalis mula sa isang ahensya, mangyaring mag-login muli upang magpatuloy.',
     stars: 'mga bituin',
     star: 'bituin',
+    NoDetailsFound: 'Walang nahanap na detalye',
+    Scheduled: 'Naka-iskedyul',
     Phone: 'Telepono',
   },
 };

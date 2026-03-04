@@ -367,6 +367,8 @@ export const pl = {
     AccountRemovedMessage: 'Zostałeś usunięty z agencji, zaloguj się ponownie, aby kontynuować.',
     stars: 'gwiazdki',
     star: 'gwiazdka',
+    NoDetailsFound: 'Nie znaleziono szczegółów',
+    Scheduled: 'Zaplanowano',
     Phone: 'Telefon',
   },
 };

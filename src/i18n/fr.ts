@@ -372,6 +372,8 @@ export const fr = {
     AccountRemovedMessage: 'Vous avez été retiré d\'une agence, veuillez vous reconnecter pour continuer.',
     stars: 'étoiles',
     star: 'étoile',
+    NoDetailsFound: 'Aucun détail trouvé',
+    Scheduled: 'Programmé',
     Phone: 'Téléphone',
   },
 };

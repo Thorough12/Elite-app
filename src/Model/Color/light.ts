@@ -63,4 +63,7 @@ export const light: ColorObject = {
   [ColorName.secondary_059]: "#9667E033",
   [ColorName.secondary_060]: "#F7F2FF66",
   [ColorName.secondary_061]: "#60458B1F",
+  [ColorName.secondary_062]: "#34C759",   // status green (Accept/Ongoing/Finished)
+  [ColorName.secondary_063]: "#FF3B30",   // status red (Reject/Missed)
+  [ColorName.secondary_064]: "#FF9500",   // status orange (Pending/Reschedule/OpenShift/Emergency)
 };

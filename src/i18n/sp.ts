@@ -369,6 +369,8 @@ export const sp = {
     AccountRemovedMessage: 'Has sido eliminado de una agencia, por favor inicia sesión nuevamente para continuar.',
     stars: 'estrellas',
     star: 'estrella',
+    NoDetailsFound: 'No se encontraron detalles',
+    Scheduled: 'Programado',
     Phone: 'Teléfono',
   },
 };
