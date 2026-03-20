@@ -185,9 +185,13 @@ export const useScheduleAcceptOrRejectAPI = (accessToken: string) => {
         }
       );
     },
-    onSuccess: (data: ScheduleResponse) => {
+    onSuccess: (data: ScheduleResponse, variables) => {
       colorLog.green(data?.data);
-      ToastMessage.TOAST_LONG_BOTTOM('Successfully accept appointment.');
+      if (variables.body.schedule_status === 'Reject') {
+        ToastMessage.TOAST_LONG_BOTTOM('Successfully reject appointment.');
+      } else {
+        ToastMessage.TOAST_LONG_BOTTOM('Successfully accept appointment.');
+      }
     },
     onError: (error: errorTypes) => {
       ErrorMethods.errorHandler(error);
