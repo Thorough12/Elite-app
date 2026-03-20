@@ -1,84 +1,140 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Elite Care - React Native Hybrid Application
 
-# Getting Started
+This is a comprehensive React Native hybrid application that connects Clients in need of care services with qualified Caregivers. It features a dual-flow system for both user types, complete with real-time chat, appointment scheduling, and Electronic Visit Verification (EVV).
 
->**Note**: Make sure you have completed the [React Native - Environment Setup](https://reactnative.dev/docs/environment-setup) instructions till "Creating a new application" step, before proceeding.
+## Project Overview
+The "Elite" application is built using the `@react-native-community/cli`. It is equipped with advanced state management, robust API handling, and real-time backend synchronization using Firebase.
 
-## Step 1: Start the Metro Server
+## Prerequisites & Dependencies
+Ensure your development environment has Node.js, Watchman, Ruby, JDK, Android Studio, and Xcode installed.
 
-First, you will need to start **Metro**, the JavaScript _bundler_ that ships _with_ React Native.
+### Key Dependencies
+This app heavily relies on modern React Native ecosystem tools:
+- **Core Framework**: `react-native` (0.81.0), `react` (19.1.0)
+- **Navigation**: `@react-navigation/native`, `native-stack`, `bottom-tabs`, `material-top-tabs`
+- **State Management**: `@reduxjs/toolkit`, `react-redux`
+- **API & Data Fetching**: `axios`, `@tanstack/react-query`
+- **Backend & Real-time**: `@react-native-firebase/app`, `auth`, `firestore`, `database`, `messaging`
+- **UI & Animations**: `react-native-reanimated`, `react-native-gesture-handler`, `react-native-paper`, `@gorhom/bottom-sheet`, `react-native-fast-image`
+- **Forms & Validation**: `formik`, `yup`
+- **Others**: `react-i18next` for localization, `react-native-permissions` for hardware access, geolocation, signature canvas, simple-toast.
 
-To start Metro, run the following command from the _root_ of your React Native project:
+## Getting Started
 
+### 1. Installation
+First, install the necessary node modules and iOS pods:
 ```bash
-# using npm
-npm start
+# Install node dependencies
 
-# OR using Yarn
+yarn install
+
+# Install iOS Pods
+cd ios && pod install && cd ..
+```
+
+### 2. Start the Metro Server
+Start the Metro bundler:
+```bash
+
 yarn start
 ```
 
-## Step 2: Start your Application
+### 3. Run the Application
+Open a new terminal while Metro is running, and launch the app:
 
-Let Metro Bundler run in its _own_ terminal. Open a _new_ terminal from the _root_ of your React Native project. Run the following command to start your _Android_ or _iOS_ app:
-
-### For Android
-
+**For Android**:
 ```bash
-# using npm
-npm run android
 
-# OR using Yarn
 yarn android
 ```
 
-### For iOS
-
+**For iOS**:
 ```bash
-# using npm
-npm run ios
 
-# OR using Yarn
 yarn ios
 ```
 
-If everything is set up _correctly_, you should see your new app running in your _Android Emulator_ or _iOS Simulator_ shortly provided you have set up your emulator/simulator correctly.
+## User Flows
 
-This is one way to run your app — you can also run it directly from within Android Studio and Xcode respectively.
+The application dynamically routes users based on their roles:
 
-## Step 3: Modifying your App
+### 1. Caregiver Flow
+- **Authentication**: Sign In, Sign Up, 2FA, Forgot Password.
+- **Home Dashboard**: View Assigned Shifts, Open Shifts, and Upcoming Shifts.
+- **Patient Management**: Detailed views of Patient Profiles (Client Needs) inside the `PatientDetailsScreen`.
+- **Scheduling**: Accept, Reject, or Confirm schedules (via specialized modals).
+- **Electronic Visit Verification (EVV)**: Strict check-in and clock-out mechanisms with geolocation data inside the app.
+- **Trainings & Assessments**: Access continuous learning modules and undertake caregiver assessments via the `Training` and `Assesment` modules.
+- **Emergency feature**: Dedicated Emergency triggering screen.
+- **History & Notifications**: Track past jobs, earnings (`CareGiverHistory`), and receive real-time push notifications (`Notification`).
 
-Now that you have successfully run the app, let's modify it.
+### 2. Client Flow
+- **Authentication**: Sign In, Sign Up, 2FA, Forgot Password.
+- **Home Dashboard**: High-level overview of services and bookings.
+- **Service Discovery**: Browse `CategoryListing` and `CaregiverListing` based on specific care needs.
+- **Appointments**: View details, book new appointments, and track past/ongoing schedules (`Past.tsx`, `Ongoing.tsx`).
+- **Emergency**: Client-side triggers for immediate help (`MyEmergencyList.tsx`, `Emergency.tsx`).
+- **Profile & Settings**: Manage multiple addresses (`AddAddress.tsx`), preferences, and support/help functionalities (`Support.tsx`, `Help.tsx`).
+- **Communications**: Real-time chat (`Chat.tsx`) with assigned caregivers and support.
 
-1. Open `App.tsx` in your text editor of choice and edit some lines.
-2. For **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Developer Menu** (<kbd>Ctrl</kbd> + <kbd>M</kbd> (on Window and Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (on macOS)) to see your changes!
+## API Architecture & Usage
 
-   For **iOS**: Hit <kbd>Cmd ⌘</kbd> + <kbd>R</kbd> in your iOS Simulator to reload the app and see your changes!
+The application uses a logically separated, highly-typed API structure wrapped in `@tanstack/react-query` to leverage automated caching, refetching, and state management without bloated redux actions.
 
-## Congratulations! :tada:
+### 1. Structure
+API calls are organized inside the `src/Utils/` folder:
+- **`ClientApi/` folder**: Contains Client-specific APIs (`Caregiver.ts`, `Emergency.ts`, `Services.ts`).
+- **`apiAppointmentsMethods.ts`**: Handles CRUD for all scheduling, rejecting/accepting shifts.
+- **`apiCheckInAndOut.ts`**: Powers the EVV timer/location features and clock-in/clock-outs.
+- **`apiTrainingMethods.ts`**: Fetch courses and training materials for Caregivers.
+- **`apiComplainsForm.ts`**: Handles support tickets and user complaints/forms.
+- **`apiCommonMethods.ts`**: Generic methods reused across the app (like uploading endpoints).
 
-You've successfully run and modified your React Native App. :partying_face:
+### 2. Usage
+Most API interactions use predefined hooks leveraging React Query and Axios interceptors. 
+- **Queries (`useQuery`)**: To be used actively inside view components (e.g. `HomeScreen.tsx`, `CategoryListing.tsx`) to pull caregiver details or shift data asynchronously, ensuring rapid load times with auto-cached content.
+- **Mutations (`useMutation`)**: Attach these securely to user-initiated actions, such as `onPress` buttons for accepting an appointment. Callbacks attached here (`onSuccess` / `onError`) should be utilized to show in-app toasts (`react-native-simple-toast` or similar notification systems) to display actionable success/failure alerts.
 
-### Now what?
+### 3. API Endpoints Summary
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [Introduction to React Native](https://reactnative.dev/docs/getting-started).
+Below is a classified list of the primary backend endpoints integrated into the app for various workflows (sourced from the main endpoint constants):
 
-# Troubleshooting
+- **Authentication & User Profile**
+  - **Login/Register**: `/auth/login`, `/auth/register`, `/auth/login/social`
+  - **Password Management**: `/auth/forget-password`, `/auth/verify-otp`, `/auth/resetpassword`, `/profile/change-password`
+  - **Profile Management**: `/profile/view-profile`, `/profile/edit-profile`, `/profile/delete-account`, `/profile/change-language`
 
-If you can't get this to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+- **Caregiver Scheduling & EVV**
+  - **Appointments**: `/agency/view-schedule/...` (handles accept, reject, ongoing, pending, finished, reschedule actions)
+  - **Shifts**: `/agency/view-open-shift`, `/agency/change-schedule/`
+  - **EVV (Electronic Visit Verification)**: `/agency/schedule/check-in`, `/agency/schedule/check-out/`, `/agency/caregiver-evv`
+  - **Job Board**: `/agency/job-list`, `/agency/job-apply`
+  - **Assessments**: `/agency/upcoming-assessment`
 
-# Learn More
+- **Client Discovery & Services**
+  - **Care Plans & Services**: `/agency/care-plans`, `/agency/service-list`
+  - **Caregiver Discovery**: `/agency/caregivers`, `/agency/view-caregiver/`
+  - **Emergencies**: `/agency/add-emergency-schedule`, `/agency/view-emergency-schedule`
 
-To learn more about React Native, take a look at the following resources:
+- **Training & Education (Caregiver)**
+  - **Courses**: `/agency/courses-all`, `/agency/search-courses`, `/agency/courses-ongoing`, `/agency/course-category-dropdown`
+  - **Video & Certificates**: `/agency/course-videos/course`, `/agency/videos`, `/agency/generate-certificate`, `/agency/certificates`
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+- **Core Features & Settings**
+  - **Notifications**: `/core/notification`, `/core/fcm-token`, `/core/send-message`
+  - **File Operations**: `/core/upload-file`, `/core/upload-audio-recording`
+  - **Help & Legal**: `/core/support`, `/core/terms-condition`, `/core/privacy-policy`
+
+## Troubleshooting
+
+If you encounter issues during the setup phase or while running Metro:
+- Clear React Native Packager Cache: `yarn start -- --reset-cache`
+- iOS Build Issues: Clean Xcode derived data or retry pod installations (`cd ios && pod deintegrate && pod install`).
+- Review native logs using Android Studio Logcat or Xcode Output.
 
 ## Firestore Chat Data Structure
+
+Real-time chat is architected using Firebase Firestore references to optimize rendering speed.
 
 ```
 users
@@ -113,11 +169,7 @@ chats
 ```
 
 ### Field Descriptions
-
 - `users/{userId}`: User profile document.
 - `users/{userId}/chats/{chatId}`: Reference to each chat the user is part of, with metadata for fast chat list queries.
 - `chats/{chatId}`: Chat room document, with members and metadata.
 - `chats/{chatId}/messages/{messageId}`: Each message in the chat, with sender, content, timestamp, and type.
-
-
-
