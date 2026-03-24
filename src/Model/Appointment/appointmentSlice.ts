@@ -87,6 +87,17 @@ export const AppointmentSlice = createSlice({
             };
         },
 
+        filterEmergencyAppointment: (state, action: PayloadAction<string>) => {
+            // add the appointment to the upcoming appointment list
+            const found = state.EMERGENCY_APPOINTMENT.schedules.find((item) => item.id === action.payload);
+            if (found) {
+                const newAppointment = { ...found, status: 'Accept' };
+                state.UPCOMING_APPOINTMENT.schedules.push(newAppointment);
+            }
+            // remove the appointment from the emergency appointment list
+            state.EMERGENCY_APPOINTMENT.schedules = state.EMERGENCY_APPOINTMENT.schedules.filter((item) => item.id !== action.payload);
+        },
+
 
         //OpenShift
         setOpenShiftAppointment: (state, action: PayloadAction<{ schedules: Schedule[]; pagination: pagination }>) => {
@@ -235,6 +246,7 @@ export const {
     setCompleteAppointment,
     setEmergencyAppointment,
     addEmergencyAppointment,
+    filterEmergencyAppointment,
     setOpenShiftAppointment,
     addOpenShiftAppointment,
     filterOpenAppointment,

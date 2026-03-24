@@ -40,6 +40,8 @@ import moment from 'moment';
 import {
   formatDateToMMDDYYYY,
   handleGetLocation,
+  convertDateToUTC,
+  convertTimeToUTC,
 } from '../../../Utils/utilsMethods';
 import { ToastMessage } from '../../../Adapter/Alert/ToastMessage';
 import { END_POINTS } from '../../../Utils/constants';
@@ -196,17 +198,30 @@ const Emergency = ({ navigation }: Props): JSX.Element => {
         console.log('Sending request with location:', location);
         const schedule_days = validateAndFormatDays(values.selectedDays);
 
-        const body = {
-          start_date: startDate,
-          end_date: endDate,
-          schedule_days: schedule_days,
-          special_note: values.note,
-          service_type: values.servicesType,
-          ...location,
-        };
+        if (schedule_days) {
+          const formattedScheduleDays: Record<string, { start_time: string; end_time: string }> = {};
 
-        console.log('body', body);
-        mutate(body);
+          Object.keys(schedule_days).forEach(key => {
+            formattedScheduleDays[key] = {
+              start_time: convertTimeToUTC(schedule_days[key].start_time, startDate),
+              end_time: convertTimeToUTC(schedule_days[key].end_time, startDate)
+            };
+          });
+
+          const body = {
+            // start_date: convertDateToUTC(startDate),
+            // end_date: convertDateToUTC(endDate),
+            start_date: startDate,
+            end_date: endDate,
+            schedule_days: formattedScheduleDays,
+            special_note: values.note,
+            service_type: values.servicesType,
+            ...location,
+          };
+
+          console.log('body', body);
+          mutate(body);
+        }
       }
     },
   });

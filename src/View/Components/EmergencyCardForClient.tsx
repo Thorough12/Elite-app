@@ -12,7 +12,7 @@ import { lngKey } from '../../i18n/lngKey';
 import { CustomText } from './CustomText';
 import { BlankSpace } from './BlankSpace';
 import { CustomImage } from './CustomImage';
-import { formatDate, formatDateToMMDDYYYY, formatToAmPm } from '../../Utils/utilsMethods';
+import { formatDate, formatDateToMMDDYYYY, formatToAmPm, formatToAmPmFromUTC } from '../../Utils/utilsMethods';
 import { MyEmergencyDetails } from '../../Types/MyEmergencyType';
 import { getResponsiveValue } from '../../Controller/Styles/useResponsive';
 
@@ -62,7 +62,7 @@ const EmergencyCardForClient = ({
                 />
                 <BlankSpace width={wp(2)} />
                 <CustomText
-                    text={formatToAmPm(scheduleItem?.start_time)}
+                    text={formatToAmPmFromUTC(scheduleItem?.start_time)}
                     fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
                     fontFamily={FontsVariant.FigtreeRegular}
                     color={Colors.secondary_004}
@@ -78,7 +78,7 @@ const EmergencyCardForClient = ({
                 />
                 <BlankSpace width={wp(2)} />
                 <CustomText
-                    text={formatToAmPm(scheduleItem?.end_time)}
+                    text={formatToAmPmFromUTC(scheduleItem?.end_time)}
                     fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_1x)}
                     fontFamily={FontsVariant.FigtreeRegular}
                     color={Colors.secondary_004}

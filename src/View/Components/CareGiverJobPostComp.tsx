@@ -71,7 +71,7 @@ const CareGiverJobPostComp = ({
       }
     };
 
-    return `${day}${getSuffix(day)} ${month}, ${year}`;
+    return `${month} ${day}${getSuffix(day)}, ${year}`;
   };
 
   const onAccept = () => {

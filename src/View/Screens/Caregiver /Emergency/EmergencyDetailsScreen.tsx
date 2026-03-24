@@ -22,6 +22,7 @@ import {
   convertToFancyDate,
   convertToScheduleDaysMap,
   formatToAmPm,
+  formatToAmPmFromUTC,
   formatToMMDDYYYY,
   getAgeFromDOB,
 } from '../../../../Utils/utilsMethods';
@@ -165,13 +166,13 @@ export const EmergencyDetailsScreen = () => {
                         <BlankSpace width={wp(2)} />
 
                         <CustomText
-                          text={formatToAmPm(item?.start_time)}
+                          text={formatToAmPmFromUTC(item?.start_time)}
                           fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_1x, textSize.small_1x)}
                           fontFamily={FontsVariant.FigtreeRegular}
                           color={Colors.secondary_001}
                         />
                         <CustomText
-                          text={` - ${formatToAmPm(item?.end_time)}`}
+                          text={` - ${formatToAmPmFromUTC(item?.end_time)}`}
                           fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_1x, textSize.small_1x)}
                           fontFamily={FontsVariant.FigtreeRegular}
                           color={Colors.secondary_001}

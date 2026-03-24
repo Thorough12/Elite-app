@@ -176,7 +176,13 @@ export const formatDateToMMDDYYYY = (dateString: string): string => {
 };
 
 export const formatToAmPm = (timeString: string): string => {
+  if (!timeString) return '';
   return moment(timeString, 'HH:mm:ss').format('h:mm A');
+};
+
+export const formatToAmPmFromUTC = (timeString: string): string => {
+  if (!timeString) return '';
+  return moment.utc(timeString, 'HH:mm:ss').local().format('h:mm A');
 };
 
 
@@ -760,4 +766,24 @@ export const convertUTCToLocal = (timeString: string, date: string) => {
     console.warn('Error converting time:', error);
     return '--:--';
   }
+};
+
+export const convertDateToUTC = (dateString: string): string => {
+  if (!dateString) return '';
+  const localMoment = moment(dateString, 'YYYY-MM-DD');
+  if (localMoment.isValid()) {
+    return localMoment.toISOString();
+  }
+  return dateString;
+};
+
+export const convertTimeToUTC = (timeString: string, referenceDate?: string): string => {
+  if (!timeString) return '';
+  const dateToUse = referenceDate || moment().format('YYYY-MM-DD');
+  const localMoment = moment(`${dateToUse} ${timeString}`, 'YYYY-MM-DD HH:mm');
+
+  if (localMoment.isValid()) {
+    return localMoment.utc().format('HH:mm');
+  }
+  return timeString;
 };

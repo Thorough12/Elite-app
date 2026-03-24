@@ -55,6 +55,7 @@ import {
   formatDate,
   formatDateToMMDDYYYY,
   formatToAmPm,
+  formatToAmPmFromUTC,
   handleGetCoordinates,
   handleGetLocation,
   isCaregiver,
@@ -358,7 +359,7 @@ const PatientDetails = () => {
                               />
                               <BlankSpace width={wp(2)} />
                               <CustomText
-                                text={formatToAmPm(day.start_time)}
+                                text={formatToAmPmFromUTC(day.start_time)}
                                 fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_2x)}
                                 fontFamily={FontsVariant.FigtreeRegular}
                                 color={Colors.secondary_004}
@@ -412,7 +413,7 @@ const PatientDetails = () => {
                               />
                               <BlankSpace width={wp(2)} />
                               <CustomText
-                                text={formatToAmPm(day.end_time)}
+                                text={formatToAmPmFromUTC(day.end_time)}
                                 fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_1x)}
                                 fontFamily={FontsVariant.FigtreeRegular}
                                 color={Colors.secondary_004}

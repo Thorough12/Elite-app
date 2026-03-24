@@ -17,6 +17,8 @@ import { images } from '../../../../Utils/ImagePath';
 import LinearGradientWrapper from '../../../../Utils/LinearGradientWrapper';
 import EmergencyCard from '../../../Components/Caregiver/EmergencyCard';
 import { useAppSelector } from '../../../../Adapter/Redux/Store/useAppSelector';
+import { useAppDispatch } from '../../../../Adapter/Redux/Store/useAppDispatch';
+import { filterEmergencyAppointment } from '../../../../Model/Appointment/appointmentSlice';
 import {
   useEmergencyAppointments,
   useScheduleAcceptOrRejectAPI,
@@ -40,6 +42,7 @@ const CaregiverEmergencyScreen = () => {
   const { getSize } = useSize();
 
   //Redux
+  const dispatch = useAppDispatch();
   const access_token = useAppSelector(state => state.AuthSlice.TOKEN);
   const emergencyAppointment = useAppSelector(
     state => state.AppointmentSlice.EMERGENCY_APPOINTMENT,
@@ -128,6 +131,7 @@ const CaregiverEmergencyScreen = () => {
             })
               .then(res => {
                 colorLog.green(res);
+                dispatch(filterEmergencyAppointment(item.id));
                 // navigation.goBack();
               })
               .catch(err => {

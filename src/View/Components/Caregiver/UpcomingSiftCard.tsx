@@ -26,6 +26,7 @@ import {
   formatDate,
   formatDateToMMDDYYYY,
   formatToAmPm,
+  formatToAmPmFromUTC,
 } from '../../../Utils/utilsMethods';
 import { RescheduleRequest } from '../../../Types/Schedule';
 import { images } from '../../../Utils/ImagePath';
@@ -114,7 +115,7 @@ const UpcomingSiftCard = ({
             />
             <BlankSpace width={wp(2)} />
             <CustomText
-              text={formatToAmPm(item?.schedule_days[0]?.start_time)}
+              text={formatToAmPmFromUTC(item?.schedule_days[0]?.start_time)}
               fontSize={getResponsiveValue(textSize.small_3x, textSize.extraSmall_4x, textSize.small_3x, textSize.extraSmall_4x)}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_004}
