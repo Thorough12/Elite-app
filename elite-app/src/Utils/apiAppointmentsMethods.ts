@@ -1,6 +1,6 @@
 import { useMutation } from '@tanstack/react-query';
 import { useDispatch } from 'react-redux';
-import { colorLog } from '../Utils/colorLog'; // optional logger
+import { colorLog } from './colorLog'; // optional logger
 import { END_POINTS } from './constants';
 import { apiServices } from '../Adapter/Axios/axiosService';
 import { ScheduleResponse } from '../Types/AppointmentSchedule';

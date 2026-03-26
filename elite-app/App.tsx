@@ -1,15 +1,15 @@
 import React from 'react';
-import {GestureHandlerRootView} from 'react-native-gesture-handler';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { NavigationContainers } from './src/Adapter/Navigation/NavigationContainers';
 import QueryClientProviderWrapper from './src/Adapter/TanstackQuery/QueryClientProviderWrapper';
 
 
-function App(){
+function App() {
   return (
     <GestureHandlerRootView>
-      <QueryClientProviderWrapper> 
-      <NavigationContainers />
-      </QueryClientProviderWrapper> 
+      <QueryClientProviderWrapper>
+        <NavigationContainers />
+      </QueryClientProviderWrapper>
     </GestureHandlerRootView>
   );
 }

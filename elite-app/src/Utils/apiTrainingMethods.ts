@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query';
 import { useDispatch } from 'react-redux';
-import { ErrorMethods } from '../Utils/ErrorHandler'; // update path if different
-import { colorLog } from '../Utils/colorLog'; // optional logger
+import { ErrorMethods } from './ErrorHandler'; // update path if different
+import { colorLog } from './colorLog'; // optional logger
 import { END_POINTS } from './constants';
 import { apiServices } from '../Adapter/Axios/axiosService';
 import {
