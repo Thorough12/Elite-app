@@ -1,0 +1,1 @@
+import{u as s,j as a,a2 as t,b1 as c}from"./index-DXq5ZNWK.js";function i(){const n=s();return a.jsxs(t,{variant:"link",className:"common-back-btn",onClick:()=>n(-1),children:[a.jsx("div",{className:"common-back-icon",children:a.jsx(c,{})}),a.jsx("span",{children:"Back"})]})}export{i as B};

@@ -1,0 +1,1194 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-27 02:56-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+#: admin/views.py:55
+msgid "User Fetched Successfully"
+msgstr "用戶成功獲取"
+
+#: admin/views.py:75
+msgid "User Fetched"
+msgstr "用戶已獲取"
+
+#: admin/views.py:126
+msgid "No Role Found"
+msgstr "未找到角色"
+
+#: admin/views.py:127
+msgid "User Added Sucecssfully"
+msgstr "用戶新增成功"
+
+#: admin/views.py:136 admin/views.py:180 admin/views.py:206 agency/views.py:62
+#: agency/views.py:114 agency/views.py:205 agency/views.py:358
+#: agency/views.py:444 agency/views.py:472 agency/views.py:578
+#: agency/views.py:626 agency/views.py:786 agency/views.py:816
+#: agency/views.py:863 agency/views.py:886 agency/views.py:952
+#: agency/views.py:1000 agency/views.py:1016 agency/views.py:1039
+#: agency/views.py:1284 agency/views.py:1393 agency/views.py:1421
+#: agency/views.py:1434 agency/views.py:1451 agency/views.py:1467
+#: agency/views.py:1479 agency/views.py:1510 agency/views.py:1532
+#: agency/views.py:1555 agency/views.py:1570 agency/views.py:1940
+#: agency/views.py:1961 agency/views.py:2182 agency/views.py:2244
+#: agency/views.py:2490 agency/views.py:2527 agency/views.py:2551
+#: agency/views.py:2570 agency/views.py:2599 agency/views.py:2689
+#: agency/views.py:2744 agency/views.py:2777 agency/views.py:2801
+#: agency/views.py:2835 agency/views.py:2976 agency/views.py:3011
+#: agency/views.py:3189 agency/views.py:3206 agency/views.py:3244
+#: agency/views.py:3273 agency/views.py:3348 agency/views.py:3404
+#: agency/views.py:3484 agency/views.py:3557 agency/views.py:3586
+#: agency/views.py:3756 agency/views.py:3859 agency/views.py:3911
+#: agency/views.py:3940 agency/views.py:3956 agency/views.py:3985
+#: agency/views.py:4011 agency/views.py:4027 core/views.py:81
+#: profile_app/views.py:222
+msgid "User Not Found"
+msgstr "未找到用戶"
+
+#: admin/views.py:160
+msgid "User Edit Sucecssfully"
+msgstr "用戶編輯成功"
+
+#: admin/views.py:166
+msgid "User Delete Sucecssfully"
+msgstr "用戶刪除成功"
+
+#: admin/views.py:172
+msgid "User fetched Sucecssfully"
+msgstr "用戶成功獲取"
+
+#: admin/views.py:195
+msgid "Services Fetched"
+msgstr "服務已獲取"
+
+#: admin/views.py:209
+msgid "Services added"
+msgstr "服務已新增"
+
+#: admin/views.py:217 admin/views.py:231 agency/views.py:960
+#: agency/views.py:983
+msgid "Service Not Found"
+msgstr "未找到服務"
+
+#: admin/views.py:223
+msgid "Services edited"
+msgstr "服務已編輯"
+
+#: admin/views.py:233
+msgid "Services deleted"
+msgstr "服務已刪除"
+
+#: admin/views.py:245
+msgid "Privacy Policy Added"
+msgstr "隱私政策已新增"
+
+#: admin/views.py:257
+msgid "Term & Conditions Added"
+msgstr "條款及細則已新增"
+
+#: agency/views.py:87
+msgid "success"
+msgstr "成功"
+
+#: agency/views.py:117
+msgid "No Agency Connected"
+msgstr "未連接任何機構"
+
+#: agency/views.py:183
+msgid "Reports Fetched"
+msgstr "報告已獲取"
+
+#: agency/views.py:210
+msgid "Given Unique Code is not associated with any office or client"
+msgstr "指定的唯一代碼未與任何辦公室或客戶相關聯"
+
+#: agency/views.py:216
+msgid "This office user is already connected to an agency"
+msgstr "此辦公室用戶已連接至機構"
+
+#: agency/views.py:223
+msgid "This client is already connected to an agency"
+msgstr "此客戶已連接至機構"
+
+#: agency/views.py:229
+msgid "Member Connected to Agency Successfully"
+msgstr "成員成功連接至機構"
+
+#: agency/views.py:237
+msgid "Service Fetched"
+msgstr "服務已獲取"
+
+#: agency/views.py:270 agency/views.py:456 agency/views.py:714
+#: agency/views.py:799 agency/views.py:1168
+msgid "Successfull"
+msgstr "成功"
+
+#: agency/views.py:287
+msgid "Entered role is not in belongs to user"
+msgstr "輸入的角色不屬於用戶"
+
+#: agency/views.py:291 agency/views.py:732
+msgid "User Not Created"
+msgstr "用戶未創建"
+
+#: agency/views.py:345
+msgid "User added successfully"
+msgstr "用戶新增成功"
+
+#: agency/views.py:368 agency/views.py:587 agency/views.py:789
+#: agency/views.py:820 agency/views.py:867 agency/views.py:889
+#: agency/views.py:956 agency/views.py:1003 agency/views.py:1019
+#: agency/views.py:1043 agency/views.py:2185
+msgid "User Profile Not Found"
+msgstr "未找到用戶檔案"
+
+#: agency/views.py:374
+msgid "Given role not belongs"
+msgstr "指定角色不屬於用戶"
+
+#: agency/views.py:422 agency/views.py:853
+msgid "Update Successfully"
+msgstr "更新成功"
+
+#: agency/views.py:440 agency/views.py:1061 agency/views.py:1083
+#: agency/views.py:1104 agency/views.py:1587 agency/views.py:1676
+#: agency/views.py:1704 agency/views.py:1757 agency/views.py:1781
+#: agency/views.py:1808 agency/views.py:1980 agency/views.py:2009
+#: agency/views.py:2035 agency/views.py:2094 agency/views.py:3148
+msgid "Agency Not Found"
+msgstr "未找到機構"
+
+#: agency/views.py:480
+msgid "User is not belongs to your agency"
+msgstr "用戶不屬於您的機構"
+
+#: agency/views.py:484
+msgid "User Delete succssfully"
+msgstr "用戶刪除成功"
+
+#: agency/views.py:499 agency/views.py:526 agency/views.py:547
+#: agency/views.py:571 agency/views.py:619
+msgid "No Category Found kindly change category type"
+msgstr "未找到分類，請更改分類類型"
+
+#: agency/views.py:510
+msgid "Folder Fetched Successfully"
+msgstr "資料夾獲取成功"
+
+#: agency/views.py:529
+msgid "Folder Added Successfully"
+msgstr "資料夾新增成功"
+
+#: agency/views.py:531 agency/views.py:552
+msgid "Folder Already Exist"
+msgstr "資料夾已存在"
+
+#: agency/views.py:550 agency/views.py:574 agency/views.py:622
+msgid "Folder Not Found"
+msgstr "未找到資料夾"
+
+#: agency/views.py:556
+msgid "Folder Updated Successfully"
+msgstr "資料夾更新成功"
+#: agency/views.py:598
+msgid "Folder Found"
+msgstr "資料夾已找到"
+
+#: agency/views.py:636 agency/views.py:645
+msgid "Document name already exist"
+msgstr "文件名稱已存在"
+
+#: agency/views.py:647
+msgid "Document Added Successfully"
+msgstr "文件新增成功"
+
+#: agency/views.py:670 agency/views.py:2471
+msgid "Fetched Successfully"
+msgstr "獲取成功"
+
+#: agency/views.py:684 agency/views.py:1424
+msgid "Added Successfully"
+msgstr "新增成功"
+
+#: agency/views.py:773
+msgid "Client added successfully"
+msgstr "客戶新增成功"
+
+#: agency/views.py:877
+msgid "Medical Info Added Successfully"
+msgstr "醫療資訊新增成功"
+
+#: agency/views.py:915
+msgid "Eligibility Not Found"
+msgstr "未找到資格"
+
+#: agency/views.py:918
+msgid "Eligibility status is not there"
+msgstr "資格狀態不存在"
+
+#: agency/views.py:923
+msgid "Eligibility Updated Successfully"
+msgstr "資格更新成功"
+
+#: agency/views.py:968
+msgid "Care plan already exist"
+msgstr "護理計劃已存在"
+
+#: agency/views.py:969
+msgid "Care Plan Added Successfully"
+msgstr "護理計劃新增成功"
+
+#: agency/views.py:979
+msgid "Careplan Not Found"
+msgstr "未找到護理計劃"
+
+#: agency/views.py:989
+msgid "Careplan Update Successfull"
+msgstr "護理計劃更新成功"
+
+#: agency/views.py:1007
+msgid "Checklist Added Successfully"
+msgstr "檢查清單新增成功"
+
+#: agency/views.py:1026
+msgid "Checklist Not Found"
+msgstr "未找到檢查清單"
+
+#: agency/views.py:1029
+msgid "Checklist Status Changed"
+msgstr "檢查清單狀態已更改"
+
+#: agency/views.py:1048
+msgid "Tolerance for EVV added successfull"
+msgstr "EVV 容差新增成功"
+
+#: agency/views.py:1067 agency/views.py:1089 agency/views.py:1110
+#: agency/views.py:1987 agency/views.py:2021 agency/views.py:2053
+#: agency/views.py:3172
+msgid "Successfully fetched"
+msgstr "成功獲取"
+
+#: agency/views.py:1152
+msgid "Schedules fetched successfully"
+msgstr "排程獲取成功"
+
+#: agency/views.py:1182
+msgid "Agency Details Not Found"
+msgstr "未找到機構詳情"
+
+#: agency/views.py:1186
+msgid "Caregiver Details Not Found"
+msgstr "未找到照顧者詳情"
+
+#: agency/views.py:1189
+msgid "Member profile Not found"
+msgstr "未找到成員檔案"
+
+#: agency/views.py:1211 agency/views.py:1312 agency/views.py:3056
+#: agency/views.py:3101
+msgid "Schedule already exists for this day and time"
+msgstr "該日期及時間的排程已存在"
+
+#: agency/views.py:1266 agency/views.py:1269
+msgid "New Schedule Created"
+msgstr "新排程已建立"
+
+#: agency/views.py:1267 agency/views.py:1270
+msgid "New Schedule Created for you, kindly check your schedule"
+msgstr "已為您建立新排程，請查看您的排程"
+
+#: agency/views.py:1273
+msgid "Schedule added successfull"
+msgstr "排程新增成功"
+
+#: agency/views.py:1289
+msgid "Caregiver Not Found in this schedule"
+msgstr "在此排程中未找到照顧者"
+
+#: agency/views.py:1292
+msgid "Member Not Found in this schedule"
+msgstr "在此排程中未找到成員"
+
+#: agency/views.py:1370
+msgid "Schedule Edit Successfully"
+msgstr "排程編輯成功"
+
+#: agency/views.py:1379 agency/views.py:3014 agency/views.py:3706
+msgid "Schedule Not Found"
+msgstr "未找到排程"
+
+#: agency/views.py:1383
+msgid "Schedule Delete Successfully"
+msgstr "排程刪除成功"
+
+#: agency/views.py:1408
+msgid "Course Found Successfully"
+msgstr "課程獲取成功"
+
+#: agency/views.py:1438 agency/views.py:1455 agency/views.py:1516
+#: agency/views.py:1539
+msgid "Course Category Not Found"
+msgstr "未找到課程分類"
+
+#: agency/views.py:1441
+msgid "Edit Successfully"
+msgstr "編輯成功"
+
+#: agency/views.py:1457
+msgid "Delete Successfully"
+msgstr "刪除成功"
+
+#: agency/views.py:1470
+msgid "Course Category Fetched"
+msgstr "課程分類已獲取"
+
+#: agency/views.py:1497
+msgid "Course fetched"
+msgstr "課程已獲取"
+
+#: agency/views.py:1513
+msgid "No Agency Found"
+msgstr "未找到機構"
+
+#: agency/views.py:1522
+msgid "Course Added Successfully"
+msgstr "課程新增成功"
+
+#: agency/views.py:1536 agency/views.py:1559 agency/views.py:1638
+#: agency/views.py:1659 agency/views.py:3490
+msgid "Course Not Found"
+msgstr "未找到課程"
+
+#: agency/views.py:1546
+msgid "Course Edit SuccessFully"
+msgstr "課程編輯成功"
+
+#: agency/views.py:1561
+msgid "Course Delete SuccessFully"
+msgstr "課程刪除成功"
+
+#: agency/views.py:1574 agency/views.py:3336 agency/views.py:3363
+msgid "Courses Fetched"
+msgstr "課程已獲取"
+
+#: agency/views.py:1617
+msgid "Successfull Fetch"
+msgstr "獲取成功"
+
+#: agency/views.py:1635
+msgid "Video Already there"
+msgstr "影片已存在"
+
+#: agency/views.py:1647
+msgid "Video Added Successfull"
+msgstr "影片新增成功"
+
+#: agency/views.py:1661
+msgid "Video Fetch"
+msgstr "影片已獲取"
+
+#: agency/views.py:1692
+msgid "Task Fetched Successfully"
+msgstr "任務獲取成功"
+#: agency/views.py:1707 agency/views.py:1727
+msgid "Office Staff Not Found"
+msgstr "未找到辦公室職員"
+
+#: agency/views.py:1709
+msgid "Task Already Exist"
+msgstr "任務已存在"
+
+#: agency/views.py:1712
+msgid "Task Added Successfully"
+msgstr "任務新增成功"
+
+#: agency/views.py:1722 agency/views.py:1745
+msgid "Task Not Found"
+msgstr "未找到任務"
+
+#: agency/views.py:1736
+msgid "Task Updated Successfully"
+msgstr "任務更新成功"
+
+#: agency/views.py:1747
+msgid "Task Deleted Successfully"
+msgstr "任務刪除成功"
+
+#: agency/views.py:1769 agency/views.py:1792
+msgid "Compliance Forms Fetched Successfully"
+msgstr "合規表單獲取成功"
+
+#: agency/views.py:1814
+msgid "Compliance Form Already Exists"
+msgstr "合規表單已存在"
+
+#: agency/views.py:1878
+msgid "Error processing compliance form"
+msgstr "處理合規表單時出錯"
+
+#: agency/views.py:1880
+msgid "Compliance Form Added Successfully"
+msgstr "合規表單新增成功"
+
+#: agency/views.py:1889 agency/views.py:1905
+msgid "Form Not Found"
+msgstr "未找到表單"
+
+#: agency/views.py:1895
+msgid "Form Update Successfully"
+msgstr "表單更新成功"
+
+#: agency/views.py:1910
+msgid "Pdf Deleted Successfully"
+msgstr "PDF 刪除成功"
+
+#: agency/views.py:1918
+msgid "Compliance Form Not Found"
+msgstr "未找到合規表單"
+
+#: agency/views.py:1920
+msgid "Compliance Form Fetched Successfully"
+msgstr "合規表單獲取成功"
+
+#: agency/views.py:1935 agency/views.py:2831
+msgid "Office User Not Found"
+msgstr "未找到辦公室用戶"
+
+#: agency/views.py:1937
+msgid "Client/Caregiver Not Selected, Please Choose one User"
+msgstr "未選擇客戶/照顧者，請選擇一名用戶"
+
+#: agency/views.py:1943 agency/views.py:4014
+msgid "Form Field Not Found"
+msgstr "未找到表單欄位"
+
+#: agency/views.py:1964 agency/views.py:4030
+msgid "Form Response Not Found"
+msgstr "未找到表單回應"
+
+#: agency/views.py:1968
+msgid "Download Successfully"
+msgstr "下載成功"
+
+#: agency/views.py:2041
+msgid "Successfully added"
+msgstr "新增成功"
+
+#: agency/views.py:2051 agency/views.py:2063 agency/views.py:2080
+#: agency/views.py:3944
+msgid "Job Not Found"
+msgstr "未找到工作"
+
+#: agency/views.py:2071
+msgid "Successfully edited"
+msgstr "編輯成功"
+
+#: agency/views.py:2082
+msgid "Successfully deleted"
+msgstr "刪除成功"
+
+#: agency/views.py:2126
+msgid "EVV Fetched Successfull"
+msgstr "EVV 獲取成功"
+
+#: agency/views.py:2141 agency/views.py:2247 agency/views.py:2280
+#: agency/views.py:2429 agency/views.py:3375
+msgid "Caregiver Not Found"
+msgstr "未找到照顧者"
+
+#: agency/views.py:2164
+msgid "View Attendance Successfull"
+msgstr "查看出勤成功"
+
+#: agency/views.py:2229 agency/views.py:2265
+msgid "Fetched Attendance"
+msgstr "出勤已獲取"
+
+#: agency/views.py:2284 agency/views.py:3658 agency/views.py:3718
+#: agency/views.py:3760
+msgid "Attendance Not Found"
+msgstr "未找到出勤記錄"
+
+#: agency/views.py:2289
+msgid "Attendance Fetched Successfully"
+msgstr "出勤獲取成功"
+
+#: agency/views.py:2307
+msgid "Checkout time should be greater than checkin"
+msgstr "簽退時間應大於簽到時間"
+
+#: agency/views.py:2315
+msgid "Changes Attendance Successfully"
+msgstr "出勤變更成功"
+
+#: agency/views.py:2414
+msgid "EVV Fetched Successfully"
+msgstr "EVV 獲取成功"
+
+#: agency/views.py:2493 agency/views.py:2530 agency/views.py:2554
+#: agency/views.py:2573
+msgid "You Are not associate with an agency"
+msgstr "您未關聯任何機構"
+
+#: agency/views.py:2512 agency/views.py:2580
+msgid "Payroll Fetched"
+msgstr "薪資獲取成功"
+
+#: agency/views.py:2537
+msgid "Payroll already exists for this time period"
+msgstr "該時間段的薪資已存在"
+
+#: agency/views.py:2540
+msgid "Payroll Added, It is in process"
+msgstr "薪資已新增，處理中"
+
+#: agency/views.py:2557 agency/views.py:2576
+msgid "Payrole Not Found"
+msgstr "未找到薪資記錄"
+
+#: agency/views.py:2561
+msgid "Payroll Edited"
+msgstr "薪資已編輯"
+
+#: agency/views.py:2591
+msgid "Fetched"
+msgstr "已獲取"
+
+#: agency/views.py:2678 agency/views.py:2759 agency/views.py:2791
+msgid "Review Fetched Successfully"
+msgstr "評價獲取成功"
+
+#: agency/views.py:2747
+msgid "Reviewee Not Found"
+msgstr "未找到被評價者"
+
+#: agency/views.py:2804
+msgid "No Task Found"
+msgstr "未找到任務"
+
+#: agency/views.py:2809
+msgid "Review Update Successfully"
+msgstr "評價更新成功"
+
+#: agency/views.py:2817
+msgid "No Schedule Found"
+msgstr "未找到排程"
+
+#: agency/views.py:2819
+msgid "Schedule is not re-scheduled"
+msgstr "排程未重新安排"
+
+#: agency/views.py:2823
+msgid "Reschedule Accepted"
+msgstr "重新安排已接受"
+
+#: agency/views.py:2843 profile_app/views.py:205
+msgid "Password Changed Successfully"
+msgstr "密碼更改成功"
+#: agency/views.py:2857 agency/views.py:2873 agency/views.py:2906
+#: auth_app/views.py:75
+msgid "No User Found"
+msgstr "未找到用戶"
+
+#: agency/views.py:2860
+msgid "Radius Changed Successfully"
+msgstr "範圍修改成功"
+
+#: agency/views.py:2870
+msgid "Data Not Found due to wrong status"
+msgstr "資料未找到，狀態錯誤"
+
+#: agency/views.py:2875 agency/views.py:2908
+msgid "You are not connect to any agency"
+msgstr "您未連接任何機構"
+
+#: agency/views.py:2893 agency/views.py:2937
+msgid "Schedule Fetched Successfull"
+msgstr "排程獲取成功"
+
+#: agency/views.py:2962
+msgid "Schedule details fetched"
+msgstr "排程詳情已獲取"
+
+#: agency/views.py:2985 agency/views.py:2997 agency/views.py:3815
+msgid "Member Not Found"
+msgstr "未找到成員"
+
+#: agency/views.py:2987
+msgid "You need to send schedule id"
+msgstr "您需要提供排程 ID"
+
+#: agency/views.py:3000
+msgid "Change Residence Address Successfully"
+msgstr "居住地址修改成功"
+
+#: agency/views.py:3017
+msgid "Schedule Status is not there"
+msgstr "排程狀態不存在"
+
+#: agency/views.py:3031
+msgid "Schedule Rejected"
+msgstr "排程已拒絕"
+
+#: agency/views.py:3032
+msgid "Schedule is Rejected, kindly check schedule"
+msgstr "排程已被拒絕，請檢查排程"
+
+#: agency/views.py:3034
+msgid "Schedule removed from your scheduled list"
+msgstr "排程已從您的列表中移除"
+
+#: agency/views.py:3059
+msgid "Your Reschedule Is not approved by office kindly wait till it approve"
+msgstr "您的重新排程尚未獲得辦公室批准，請等待批准"
+
+#: agency/views.py:3067 agency/views.py:3071 agency/views.py:3075
+msgid "Schedule Accepted"
+msgstr "排程已接受"
+
+#: agency/views.py:3068 agency/views.py:3072
+msgid "Your Schedule is Accepted, kindly check schedule"
+msgstr "您的排程已接受，請檢查排程"
+
+#: agency/views.py:3076
+msgid "Schedule is Accepted, kindly check schedule"
+msgstr "排程已接受，請檢查排程"
+
+#: agency/views.py:3078
+msgid "Schedule Accepted kindly checkin when you reach in client's location"
+msgstr "排程已接受，請在到達客戶地點時簽到"
+
+#: agency/views.py:3081
+msgid "You can't reschedule only caregiver will, thank you"
+msgstr "您無法重新排程，僅照顧者可操作，謝謝"
+
+#: agency/views.py:3130
+msgid "Shift Reschedule"
+msgstr "班次重新排程"
+
+#: agency/views.py:3131
+msgid "One Shift Reschedule , kindly check schedule"
+msgstr "班次已重新安排，請檢查排程"
+
+#: agency/views.py:3133
+msgid "Reschedule Successfully"
+msgstr "重新排程成功"
+
+#: agency/views.py:3192
+msgid "Fetched SuccessFully"
+msgstr "獲取成功"
+
+#: agency/views.py:3232
+msgid "View Caregiver Successfully"
+msgstr "查看照顧者成功"
+
+#: agency/views.py:3246
+msgid "Only member can view their careplans"
+msgstr "只有成員可以查看他們的護理計劃"
+
+#: agency/views.py:3262
+msgid "Careplan Fetched Successfull"
+msgstr "護理計劃獲取成功"
+
+#: agency/views.py:3389
+msgid "Courses Dashboard"
+msgstr "課程儀表板"
+
+#: agency/views.py:3401
+msgid "No course found"
+msgstr "未找到課程"
+
+#: agency/views.py:3418
+msgid "Video Fetched"
+msgstr "影片獲取成功"
+
+#: agency/views.py:3433 agency/views.py:3448
+msgid "Caregiver profile not found"
+msgstr "未找到照顧者資料"
+
+#: agency/views.py:3435
+msgid "Started watching video"
+msgstr "開始觀看影片"
+
+#: agency/views.py:3473
+msgid "Marked as watched"
+msgstr "已標記為已觀看"
+
+#: agency/views.py:3487
+msgid "Agency Profile Not Found"
+msgstr "未找到機構資料"
+
+#: agency/views.py:3547
+msgid "First Complete All Session/Video"
+msgstr "請先完成所有課程/影片"
+
+#: agency/views.py:3548
+msgid "Certificate Created"
+msgstr "證書已生成"
+
+#: agency/views.py:3571
+msgid "Certificated Fetched"
+msgstr "證書已獲取"
+
+#: agency/views.py:3593
+msgid "Already have attendance for the day"
+msgstr "今日出勤已存在"
+
+#: agency/views.py:3597
+msgid "Check Out Previous log in first"
+msgstr "請先簽出之前的記錄"
+
+#: agency/views.py:3610
+msgid "Schedule is not there for today"
+msgstr "今日沒有排程"
+
+#: agency/views.py:3617 agency/views.py:3728 agency/views.py:3769
+msgid "Schedule Location is not there"
+msgstr "排程地點不存在"
+
+#: agency/views.py:3635 agency/views.py:3787
+msgid "You are not in client location"
+msgstr "您不在客戶地點"
+
+#: agency/views.py:3649
+msgid "Attendance Added Successfully"
+msgstr "出勤新增成功"
+
+#: agency/views.py:3661
+msgid "You Checkout Already for the day"
+msgstr "您今日已簽退"
+
+#: agency/views.py:3664
+msgid "Action Not Belongs to Our Service"
+msgstr "操作不屬於本服務"
+
+#: agency/views.py:3685
+#, python-brace-format
+msgid "Attendance "
+msgstr "出勤 "
+
+#: agency/views.py:3694
+msgid "Schedule Careplan Not Found"
+msgstr "未找到排程護理計劃"
+
+#: agency/views.py:3697
+msgid "Mark as Done"
+msgstr "標記為已完成"
+
+#: agency/views.py:3708
+msgid "Note Added Successfull"
+msgstr "備註新增成功"
+
+#: agency/views.py:3721
+msgid "You Already Checkout for the day"
+msgstr "您今日已簽退"
+
+#: agency/views.py:3742 agency/views.py:3743
+msgid "Caregiver is out of Client Location"
+msgstr "照顧者不在客戶地點"
+
+#: agency/views.py:3745
+msgid "Attendance Check Successfull"
+msgstr "出勤簽到成功"
+
+#: agency/views.py:3802
+msgid "Attendance Checkout Successfully"
+msgstr "出勤簽退成功"
+
+#: agency/views.py:3847
+msgid "New Emergency Schedule Created"
+msgstr "新緊急排程已建立"
+
+#: agency/views.py:3848
+msgid "New Emergency Schedule Created, kindly check in your emergency schedule"
+msgstr "新緊急排程已建立，請檢查您的緊急排程"
+
+#: agency/views.py:3850
+msgid "Emergency Schedule added Successfully"
+msgstr "緊急排程新增成功"
+
+#: agency/views.py:3901
+msgid "EVV Fetched"
+msgstr "EVV 已獲取"
+
+#: agency/views.py:3926
+msgid "Job Fetched Successfully"
+msgstr "工作資料獲取成功"
+
+#: agency/views.py:3947
+msgid "Job Applied Successfully"
+msgstr "工作申請成功"
+
+#: agency/views.py:3973
+msgid "Upcoming Assessment Fetched"
+msgstr "即將進行的評估已獲取"
+
+#: agency/views.py:4000 agency/views.py:4017
+msgid "Form Retrieve Successfully"
+msgstr "表格獲取成功"
+
+#: agency/views.py:4037
+msgid "Signed Successfully"
+msgstr "簽署成功"
+
+#: auth_app/utils.py:148
+msgid "Login Successfully, Scan QR Code with Authenticator App"
+msgstr "登入成功，請使用驗證器應用掃描 QR 碼"
+
+#: auth_app/utils.py:160
+msgid "Invalid code. Please try again."
+msgstr "代碼無效，請再試一次"
+
+#: auth_app/utils.py:168
+msgid "User Created Successfully"
+msgstr "用戶建立成功"
+
+#: auth_app/utils.py:196 auth_app/utils.py:199
+msgid "Login successfully"
+msgstr "登入成功"
+
+#: auth_app/views.py:85
+msgid "Wrong OTP"
+msgstr "OTP 錯誤"
+
+#: auth_app/views.py:88
+msgid "Your Account Already Verified kindly login"
+msgstr "您的帳戶已驗證，請登入"
+
+#: auth_app/views.py:102
+msgid "Verify successfully"
+msgstr "驗證成功"
+
+#: auth_app/views.py:114
+msgid "Invalid Credentials"
+msgstr "憑證無效"
+
+#: auth_app/views.py:153
+msgid "Verify Your Account With OTP"
+msgstr "使用 OTP 驗證您的帳戶"
+
+#: auth_app/views.py:165
+msgid "Verify Through Authenticator app"
+msgstr "通過驗證器應用驗證"
+
+#: auth_app/views.py:176
+msgid "Invalid User Id"
+msgstr "用戶 ID 無效"
+
+#: auth_app/views.py:214
+msgid "Role Not Found"
+msgstr "未找到角色"
+
+#: auth_app/views.py:254
+msgid "Not Given refresh token"
+msgstr "未提供刷新令牌"
+
+#: auth_app/views.py:259
+msgid "TOKEN_INVALID"
+msgstr "令牌無效"
+
+#: auth_app/views.py:264
+msgid "No User Found With This Refresh Token"
+msgstr "未找到使用此刷新令牌的用戶"
+
+#: auth_app/views.py:272 auth_app/views.py:294
+msgid "Access Token Refresh successfully"
+msgstr "存取令牌刷新成功"
+
+#: auth_app/views.py:311
+msgid "User not found"
+msgstr "未找到用戶"
+
+#: auth_app/views.py:329
+msgid "Email sent successfully"
+msgstr "電子郵件發送成功"
+
+#: auth_app/views.py:345 auth_app/views.py:356 auth_app/views.py:380
+#: auth_app/views.py:410 auth_app/views.py:419
+msgid "OTP expired"
+msgstr "OTP 已過期"
+
+#: auth_app/views.py:352 auth_app/views.py:415
+msgid "Invalid OTP"
+msgstr "OTP 無效"
+
+#: auth_app/views.py:363
+msgid "OTP verified successfully"
+msgstr "OTP 驗證成功"
+
+#: auth_app/views.py:384
+msgid "Kindly Verify with OTP first"
+msgstr "請先使用 OTP 驗證"
+
+#: auth_app/views.py:387 profile_app/views.py:201
+msgid "Both new password and confirm password should be same"
+msgstr "新密碼與確認密碼必須相同"
+
+#: auth_app/views.py:394 auth_app/views.py:427
+msgid "Password updated successfully"
+msgstr "密碼更新成功"
+
+#: auth_app/views.py:443
+msgid "Invalid email"
+msgstr "電郵無效"
+
+#: auth_app/views.py:456
+msgid "OTP Resend Successfully"
+msgstr "OTP 重新發送成功"
+
+#: auth_app/views.py:474
+msgid "Logout Successfully"
+msgstr "登出成功"
+
+#: auth_app/views.py:482
+msgid "Send Refresh token for logout"
+msgstr "請提供刷新令牌以登出"
+
+#: config/django/base.py:174
+msgid "English"
+msgstr "英文"
+
+#: config/django/base.py:175
+msgid "German"
+msgstr "德文"
+
+#: config/settings/unfold.py:38
+msgid "Dashboard"
+msgstr "儀表板"
+
+#: config/settings/unfold.py:49
+msgid "User"
+msgstr "用戶"
+
+#: config/settings/unfold.py:60
+msgid "Client Profile"
+msgstr "客戶資料"
+
+#: config/settings/unfold.py:71
+msgid "Office Profile"
+msgstr "辦公室資料"
+
+#: config/settings/unfold.py:82
+msgid "Service"
+msgstr "服務"
+
+#: config/settings/unfold.py:93
+msgid "Course Category"
+msgstr "課程類別"
+
+#: config/settings/unfold.py:100
+msgid "CMS"
+msgstr "內容管理系統"
+
+#: config/settings/unfold.py:105
+msgid "Privacy Policy"
+msgstr "私隱政策"
+
+#: config/settings/unfold.py:110
+msgid "Terms & Conditions"
+msgstr "條款及細則"
+#: config/settings/unfold.py:115
+msgid "Support"
+msgstr "支援"
+
+#: config/settings/unfold.py:126
+msgid "Audit Log"
+msgstr "審計紀錄"
+
+#: config/settings/unfold.py:143
+msgid "Crud Events"
+msgstr "增刪改查事件"
+
+#: config/settings/unfold.py:147
+msgid "Login Events"
+msgstr "登入事件"
+
+#: config/settings/unfold.py:151
+msgid "Request Events"
+msgstr "請求事件"
+
+#: core/errors.py:32
+msgid "Not Found"
+msgstr "未找到"
+
+#: core/errors.py:36
+msgid "Object does not exist"
+msgstr "對象不存在"
+
+#: core/errors.py:40
+msgid "Permission denied"
+msgstr "權限被拒"
+
+#: core/errors.py:56
+msgid "Validation error"
+msgstr "驗證錯誤"
+
+#: core/errors.py:60
+msgid "Suspicious request"
+msgstr "可疑請求"
+
+#: core/errors.py:64
+msgid "Bad request"
+msgstr "錯誤請求"
+
+#: core/errors.py:85
+msgid "Email address already exists"
+msgstr "電郵地址已存在"
+
+#: core/errors.py:87
+msgid "Username already exists"
+msgstr "用戶名已存在"
+
+#: core/errors.py:89
+msgid "social_security_number already exists"
+msgstr "社會保障號碼已存在"
+
+#: core/errors.py:91
+msgid "Phone number already exists"
+msgstr "電話號碼已存在"
+
+
+#: core/errors.py:93
+msgid "A record with this information already exists in the system."
+msgstr "系統中已存在含有此資料的紀錄"
+
+
+#: core/errors.py:95
+msgid "The referenced record does not exist or has been deleted."
+msgstr "參照紀錄不存在或已被刪除"
+
+#: core/errors.py:97
+msgid "Data integrity error"
+msgstr "資料完整性錯誤"
+
+#: core/errors.py:99
+msgid "Database error"
+msgstr "資料庫錯誤"
+
+#: core/views.py:39
+msgid "Privacy Policy fetched"
+msgstr "已獲取私隱政策"
+
+#: core/views.py:47
+msgid "Term & Conditions fetched"
+msgstr "已獲取條款及細則"
+
+#: core/views.py:92
+msgid "File Size should not be more that 5MB"
+msgstr "檔案大小不能超過 5MB"
+
+#: core/views.py:97
+msgid "File type should be PNG, JPG, JPEG or GIF or pdf or docx or doc"
+msgstr "檔案類型應為 PNG、JPG、JPEG、GIF、PDF、DOCX 或 DOC"
+
+#: core/views.py:117
+msgid "Error occurs in image opening or in s3 bucket"
+msgstr "開啟圖片或 S3 儲存桶時發生錯誤"
+
+#: core/views.py:120 core/views.py:154
+msgid "File Upload Successfully"
+msgstr "檔案上傳成功"
+
+#: core/views.py:128
+msgid "File Size should not be more that 100MB"
+msgstr "檔案大小不能超過 100MB"
+
+#: core/views.py:134
+msgid "File type should be mp4 or mov or avi or wmv or flv or mkv webm or mpeg or mpg or 3gp or m4v"
+msgstr "檔案類型應為 mp4、mov、avi、wmv、flv、mkv、webm、mpeg、mpg、3gp 或 m4v"
+
+#: core/views.py:151
+msgid "Error occurs in File opening or in s3 bucket"
+msgstr "開啟檔案或 S3 儲存桶時發生錯誤"
+
+#: core/views.py:161
+msgid "File Size should not be more than 20MB"
+msgstr "檔案大小不能超過 20MB"
+
+#: core/views.py:169
+msgid "File type should be one of: mp3, wav, m4a, aac, ogg, flac, webm, amr, mp4"
+msgstr "檔案類型應為：mp3、wav、m4a、aac、ogg、flac、webm、amr 或 mp4"
+
+#: core/views.py:184
+msgid "Error occurs in file opening or in S3 bucket"
+msgstr "開啟檔案或 S3 儲存桶時發生錯誤"
+
+#: core/views.py:187
+msgid "Audio uploaded successfully"
+msgstr "音訊上傳成功"
+
+#: core/views.py:199
+msgid "User not Found"
+msgstr "未找到用戶"
+
+#: core/views.py:213
+msgid "FCM Token Saved Successfully"
+msgstr "FCM Token 保存成功"
+
+#: core/views.py:234 core/views.py:248
+msgid "Notification Fetched"
+msgstr "通知已獲取"
+
+#: core/views.py:260 core/views.py:273
+msgid "No Notification Found"
+msgstr "未找到通知"
+
+#: core/views.py:263 core/views.py:275
+msgid "Notification read successfully"
+msgstr "通知已成功標記為已讀"
+
+#: core/views.py:315
+msgid "Testing successfully done"
+msgstr "測試成功完成"
+
+#: profile_app/views.py:131
+msgid "User Update Successfully"
+msgstr "用戶更新成功"
+
+#: profile_app/views.py:162
+msgid "Language Change Successfully"
+msgstr "語言更改成功"
+
+#: profile_app/views.py:183
+msgid "You Already Use 2FA"
+msgstr "您已啟用雙重認證"
+
+#: profile_app/views.py:184
+msgid "Two Factor Authentication turned off"
+msgstr "雙重認證已關閉"
+
+#: profile_app/views.py:199
+msgid "Old Password Incorrect"
+msgstr "舊密碼錯誤"
+
+#: profile_app/views.py:230
+msgid "User delete Successfully"
+msgstr "用戶刪除成功"
+
+#: templates/admin/auth/user/add_form.html:7
+msgid "First, enter a email and password. Then, you’ll be able to edit more user options."
+msgstr "首先輸入電郵和密碼，然後您可以編輯更多用戶選項。"
+
+#: templates/admin/auth/user/add_form.html:9
+msgid "Enter a email and password."
+msgstr "輸入電郵和密碼。"
+
+#: templates/admin/index.html:5
+msgid "Django site admin"
+msgstr "Django 網站管理"
+
+#: templates/admin/index.html:8
+msgid "Django administration"
+msgstr "Django 管理界面"

@@ -1,0 +1,36 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export const caregiverData: any[] = [
+  {
+    id: "1",
+    name: "Gretchen Dorwart",
+    role: "Nurse",
+    rating: 4.6,
+    phone: "8542153569",
+    email: "Kianna@00",
+    address: "446 East 86th Street, 2EF, New York, NY, 10028",
+    employeeId: "5214845",
+    avatarUrl: "https://avatar.iran.liara.run/public/18",
+  },
+  {
+    id: "2",
+    name: "Michael Johnson",
+    role: "Therapist",
+    rating: 4.8,
+    phone: "7456321890",
+    email: "michael@example.com",
+    address: "123 West Avenue, Apt 4B, New York, NY, 10001",
+    employeeId: "3254167",
+    avatarUrl: "https://avatar.iran.liara.run/public/20",
+  },
+  {
+    id: "3",
+    name: "Sarah Williams",
+    role: "Home Health Aide",
+    rating: 4.2,
+    phone: "9875613402",
+    email: "sarah@example.com",
+    address: "789 Park Street, Suite 2, New York, NY, 10065",
+    employeeId: "8741236",
+    avatarUrl: "https://avatar.iran.liara.run/public/24",
+  },
+];

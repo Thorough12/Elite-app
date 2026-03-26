@@ -1,0 +1,168 @@
+import requests
+import jwt
+from jwt.algorithms import RSAAlgorithm
+from .schema import SocialRegisterSchema
+from .utils import (
+    social_create_user,
+    get_user_by_email,
+    update_user_with_social_providers,
+)
+from core.utils import VError
+import random
+import string
+from config.env import env
+from django.utils.translation import gettext as _
+from core.utils import api_response
+
+
+
+class SocialLoginHelper:
+    def __init__(self, token, provider:str=""):
+        """initialize social login helper"""
+
+        self.provider = provider
+        self.token = token
+        # self.google_client_id = env.str("GOOGLE_CLIENT_ID")
+        # self.apple_client_id = env.str("APPLE_CLIENT_ID")
+        # self.facebook_client_id = env.str("FACEBOOK_CLIENT_ID")
+        self.google_client_id = ""
+        self.apple_client_id = ""
+
+    def verify_google_login(self):
+        """verify google login"""
+        try:
+            r = requests.get(
+                f"https://oauth2.googleapis.com/tokeninfo?id_token={self.token}"
+            )
+            token_info = r.json()
+
+            if "error" in token_info:
+                raise VError(_("Invalid Token"), None, 401)
+
+            if token_info.get("aud") != self.google_client_id:
+                raise VError(_("Invalid Token Audience"), None, 401)
+
+            if token_info.get("iss") not in [
+                "accounts.google.com",
+                "https://accounts.google.com",
+            ]:
+                raise VError(_("Invalid token issuer"), None, 401)
+
+            return self.get_user_or_none(token_info.get("email"), "google")
+        except requests.exceptions.RequestException as e:
+            raise VError(
+                f"Google authentication request failed: {str(e)}", None, 500
+            )
+            
+
+    def verify_apple_login(self):
+        """Verify the Apple ID token."""
+        try:
+            # Decode the header to get the kid
+            header = jwt.get_unverified_header(self.token)
+            kid = header["kid"]
+
+            # Fetch Apple's public keys and find the right one
+            keys = self.fetch_apple_public_keys()
+            public_key = self.get_public_key(kid, keys)
+
+            # Decode and verify the token
+            decoded_token = jwt.decode(
+                self.token,
+                public_key,
+                algorithms=["RS256"],
+                audience=self.apple_client_id,
+                issuer="https://appleid.apple.com",
+            )
+
+            # Return the decoded token if valid
+            return self.get_user_or_none(decoded_token.get("email"), "apple")
+        except jwt.ExpiredSignatureError:
+            raise VError(_("Token has expired"), None, 401)
+        except jwt.InvalidAudienceError:
+            raise VError(_("Invalid audience"), None, 401)
+        except Exception as e:
+            raise VError(_(f"Token verification failed: {str(e)}"), None, 401)
+
+    def login_with_provider(self):
+        """choose login method and login with that provider"""
+        if self.provider == "google":
+            user = self.verify_google_login()
+        elif self.provider == "apple":
+            user = self.verify_apple_login()
+
+
+        return user
+
+    def get_user_or_none(self, email, provider):
+        """return or create user"""
+
+        user = get_user_by_email(email, json=True)
+
+        if not user:
+            """create user"""
+            userSchema = SocialRegisterSchema(
+                email=email,
+                password=self.generate_secure_password(),
+                # username=f"{email.split('@')[0]}{random.randint(1000, 9999)}",
+                connected_accounts=provider,
+            )
+
+            user = social_create_user(userSchema)
+
+        update_user_with_social_providers(user["id"], provider)
+
+        return user
+
+    def generate_secure_password(self, length=12):
+        """
+        Generates a secure, random password.
+
+        Args:
+            length (int): Length of the password (default is 12).
+                        Should be at least 8 for good security.
+
+        Returns:
+            str: The generated password.
+        """
+        if length < 8:
+            raise ValueError(
+                "Password length should be at least 8 characters for better security."
+            )
+
+        # Define character pools
+        uppercase = string.ascii_uppercase  # A-Z
+        lowercase = string.ascii_lowercase  # a-z
+        digits = string.digits  # 0-9
+        special_chars = "!@#$%^&*()-_=+[]{}|;:,.<>?/`~"  # Special characters
+
+        # Ensure the password contains at least one of each type
+        password = [
+            random.choice(uppercase),
+            random.choice(lowercase),
+            random.choice(digits),
+            random.choice(special_chars),
+        ]
+
+        # Fill the rest of the password length with random choices
+        all_chars = uppercase + lowercase + digits + special_chars
+        password += random.choices(all_chars, k=length - len(password))
+
+        # Shuffle to avoid predictable patterns
+        random.shuffle(password)
+
+        return "".join(password)
+
+    def fetch_apple_public_keys(self):
+        """Fetch Apple's public keys for verifying the token."""
+        url = "https://appleid.apple.com/auth/keys"
+        response = requests.get(url)
+        response.raise_for_status()
+        return response.json()["keys"]
+
+    def get_public_key(self, kid, keys):
+        """Retrieve the correct public key using the kid."""
+        for key in keys:
+            if key["kid"] == kid:
+                return RSAAlgorithm.from_jwk(key)
+        raise ValueError("Public key with specified kid not found")

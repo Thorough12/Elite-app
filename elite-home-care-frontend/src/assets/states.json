@@ -1,0 +1,7 @@
+[
+  { "id": "NY", "name": "New York" },
+  { "id": "CA", "name": "California" },
+  { "id": "TX", "name": "Texas" },
+  { "id": "FL", "name": "Florida" },
+  { "id": "IL", "name": "Illinois" }
+]

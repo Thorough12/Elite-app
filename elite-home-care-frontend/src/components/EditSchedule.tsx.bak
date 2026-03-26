@@ -1,0 +1,589 @@
+import { Modal } from "react-bootstrap";
+import InputField from "./common/InputField";
+import InputDropdown from "./common/InputDropdown";
+import CustomButton from "./common/CustomButton";
+import AddressAutocomplete from "./AddressAutocomplete";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+import "../styles/ScheduleDays.css";
+import "../styles/google-places-fix.css";
+import DateInputField from "./common/DateInputField";
+import { useEffect, useState } from "react";
+import { useScheduleDetail } from "../hooks/useScheduleDetail";
+
+interface ScheduleDays {
+  [key: string]: { start_time: string; end_time: string; enabled: boolean };
+}
+
+interface Address {
+  street?: string;
+  country?: string;
+  state?: string;
+  city?: string;
+  postalCode?: string;
+  lat?: number;
+  lon?: number;
+}
+
+interface ScheduleFormData {
+  caregiver: string;
+  member: string;
+  service_type: string;
+  start_date: string;
+  end_date: string;
+  schedule_days: ScheduleDays;
+  address: Address;
+  lat: number;
+  lon: number;
+  special_note: string;
+}
+
+interface ScheduleSubmitData {
+  caregiver: string;
+  member: string;
+  service_type: string;
+  start_date: string;
+  end_date: string;
+  schedule_days: {
+    [key: string]: { start_time: string; end_time: string };
+  };
+  street_address: string;
+  city: string;
+  state: string;
+  zipcode: string;
+  country: string;
+  lat: number;
+  lon: number;
+  special_note: string;
+}
+
+export default function EditSchedule({
+  showModal,
+  handleClose,
+  assignOptions,
+  memberOptions,
+  scheduleId,
+  onSubmit,
+}: {
+  showModal: boolean;
+  handleClose: () => void;
+  assignOptions: { id: string | number; name: string }[];
+  memberOptions?: { id: string | number; name: string }[];
+  scheduleId: string | null;
+  onSubmit?: (data: ScheduleSubmitData, id: string) => void;
+}) {
+  const [isLoaded, setIsLoaded] = useState(false);
+  const { schedule, isLoading } = useScheduleDetail(scheduleId);
+  
+  // Reset isLoaded when modal is opened or closed
+  useEffect(() => {
+    if (!showModal) {
+      setIsLoaded(false);
+    }
+  }, [showModal]);
+
+  const initialScheduleDays = {
+    monday: { start_time: "", end_time: "", enabled: false },
+    tuesday: { start_time: "", end_time: "", enabled: false },
+    wednesday: { start_time: "", end_time: "", enabled: false },
+    thursday: { start_time: "", end_time: "", enabled: false },
+    friday: { start_time: "", end_time: "", enabled: false },
+    saturday: { start_time: "", end_time: "", enabled: false },
+    sunday: { start_time: "", end_time: "", enabled: false },
+  };
+
+  const initialValues: ScheduleFormData = {
+    caregiver: "",
+    member: "",
+    service_type: "",
+    start_date: "",
+    end_date: "",
+    schedule_days: initialScheduleDays,
+    address: {
+      street: "",
+      city: "",
+      state: "",
+      postalCode: "",
+      country: "",
+    },
+    lat: 0,
+    lon: 0,
+    special_note: "",
+  };
+
+  const validationSchema = Yup.object().shape({
+    caregiver: Yup.string().required("Caregiver is required"),
+    member: Yup.string().required("Member/Patient is required"),
+    service_type: Yup.string().required("Service Type is required"),
+    start_date: Yup.string().required("Start Date is required"),
+    end_date: Yup.string()
+      .required("End Date is required")
+      .test(
+        "end_date_after_start",
+        "End date cannot be before start date",
+        function (value) {
+          const { start_date } = this.parent;
+          return !value || !start_date || value >= start_date;
+        }
+      ),
+    schedule_days: Yup.object().test(
+      "at-least-one-enabled",
+      "Please select at least one day to schedule care services.",
+      (days) =>
+        Object.values((days as ScheduleDays) || {}).some((d) => d.enabled)
+    ),
+    address: Yup.object().shape({
+      street: Yup.string(),
+      city: Yup.string(),
+      state: Yup.string(),
+      postalCode: Yup.string(),
+      country: Yup.string(),
+    }),
+    special_note: Yup.string(),
+  });
+
+  const formik = useFormik<ScheduleFormData>({
+    initialValues,
+    validationSchema,
+    onSubmit: (values, { resetForm }) => {
+      if (!scheduleId) return;
+
+      const submissionData: ScheduleSubmitData = {
+        caregiver: values.caregiver,
+        member: values.member,
+        service_type: values.service_type,
+        start_date: values.start_date,
+        end_date: values.end_date,
+        schedule_days: {},
+        street_address: values.address.street || "",
+        city: values.address.city || "",
+        state: values.address.state || "",
+        zipcode: values.address.postalCode || "",
+        country: values.address.country || "",
+        lat: values.lat,
+        lon: values.lon,
+        special_note: values.special_note,
+      };
+
+      // Process schedule days
+      Object.entries(values.schedule_days).forEach(([day, value]) => {
+        if (value.enabled) {
+          const { start_time, end_time } = value;
+          submissionData.schedule_days[day] = { start_time, end_time };
+        }
+      });
+
+      if (onSubmit) {
+        onSubmit(submissionData, scheduleId);
+      }
+      resetForm();
+      handleModalClose();
+    },
+    validateOnChange: true,
+    validateOnBlur: true,
+    enableReinitialize: true, // Important for updating form when schedule data is loaded
+  });  useEffect(() => {
+    // When the modal becomes visible and we have a scheduleId, load the data
+    if (showModal && scheduleId && !isLoaded && !isLoading && schedule) {
+      console.log("Schedule data:", schedule);
+      
+      // Process the schedule days data
+      const scheduleDays = { ...initialScheduleDays };
+      
+      if (schedule.schedule_days && typeof schedule.schedule_days === 'object') {
+        Object.keys(schedule.schedule_days).forEach((day) => {
+          // Check if the day exists in our initial schedule days
+          if (day in initialScheduleDays) {
+            // Safely type-cast the day key
+            const dayKey = day as keyof typeof initialScheduleDays;
+            scheduleDays[dayKey] = {
+              start_time: schedule.schedule_days[day]?.start_time || "",
+              end_time: schedule.schedule_days[day]?.end_time || "",
+              enabled: true,
+            };
+          }
+        });
+      }
+            };
+          }
+        });
+      }
+
+      // Set form values from the API response
+      formik.setValues({
+        caregiver: String(schedule.caregiver_id || ""),
+        member: String(schedule.member_id || ""),
+        service_type: schedule.service_type || "Home care",
+        start_date: schedule.start_date || "",
+        end_date: schedule.end_date || "",
+        schedule_days: scheduleDays,
+        address: {
+          street: schedule.street_address || "",
+          city: schedule.city || "",
+          state: schedule.state || "",
+          postalCode: schedule.zipcode || "",
+          country: schedule.country || "",
+        },
+        lat: schedule.lat || 0,
+        lon: schedule.lon || 0,
+        special_note: schedule.special_note || "",
+      });
+
+      console.log("Form values set:", {
+        caregiver: String(schedule.caregiver_id || ""),
+        member: String(schedule.member_id || ""),
+        scheduleDays
+      });
+
+      setIsLoaded(true);
+    }
+  }, [schedule, isLoading, isLoaded, formik, initialScheduleDays]);
+
+  // Helper for schedule days
+  const handleScheduleDaysChange = (
+    day: string,
+    field: "start_time" | "end_time",
+    value: string
+  ) => {
+    formik.setFieldValue(`schedule_days.${day}.${field}`, value);
+  };
+
+  const toggleDayEnabled = (day: string) => {
+    const currentEnabled = formik.values.schedule_days[day].enabled;
+    const defaultStartTime = "09:00";
+    const defaultEndTime = "17:00";
+    formik.setFieldValue(`schedule_days.${day}.enabled`, !currentEnabled);
+    if (!currentEnabled && !formik.values.schedule_days[day].start_time) {
+      formik.setFieldValue(`schedule_days.${day}.start_time`, defaultStartTime);
+    }
+    if (!currentEnabled && !formik.values.schedule_days[day].end_time) {
+      formik.setFieldValue(`schedule_days.${day}.end_time`, defaultEndTime);
+    }
+  };
+
+  // Address change
+  const handleAddressChange = (address: Address) => {
+    formik.setFieldValue("address", address);
+    formik.setFieldValue("lat", address.lat || formik.values.lat);
+    formik.setFieldValue("lon", address.lon || formik.values.lon);
+  };
+  
+  // Force the modal to reset when it closes
+  const handleModalClose = () => {
+    setIsLoaded(false);
+    handleClose();
+  };
+
+  return (
+    <Modal
+      show={showModal}
+      onHide={handleModalClose}
+      centered
+      size="lg"
+      scrollable={true}
+      dialogClassName="schedule-modal"
+      enforceFocus={false}
+      container={document.body}
+    >
+      <Modal.Header closeButton>
+        <h3>Edit Schedule</h3>
+      </Modal.Header>
+      <Modal.Body className="modal-body-scroll">
+        {isLoading ? (
+          <div className="text-center py-4">
+            <div className="spinner-border text-primary" role="status">
+              <span className="visually-hidden">Loading...</span>
+            </div>
+            <p className="mt-2">Loading schedule data...</p>
+          </div>
+        ) : (
+          <div className="modal-row modal-form-wrap">
+            <form onSubmit={formik.handleSubmit}>
+              <div className="row">
+                <div className="col-md-12 mb-3">
+                  <p className="text-muted small">
+                    Fields marked with * are required
+                  </p>
+                </div>
+                <div className="col-md-12">
+                  <InputDropdown
+                    label="Caregiver *"
+                    options={assignOptions}
+                    className="form-select no-icon"
+                    defaultPlaceholder="Select Caregiver"
+                    name="caregiver"
+                    value={formik.values.caregiver}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                  />
+                  {formik.touched.caregiver && formik.errors.caregiver && (
+                    <div className="text-danger small">
+                      {formik.errors.caregiver}
+                    </div>
+                  )}
+                </div>
+                <div className="col-md-12">
+                  <InputDropdown
+                    label="Member/Patient *"
+                    options={memberOptions || assignOptions}
+                    className="form-select no-icon"
+                    defaultPlaceholder="Select Member"
+                    name="member"
+                    value={formik.values.member}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                  />
+                  {formik.touched.member && formik.errors.member && (
+                    <div className="text-danger small">
+                      {formik.errors.member}
+                    </div>
+                  )}
+                </div>
+                <div className="col-md-12">
+                  <InputDropdown
+                    label="Service Type *"
+                    options={[{ id: "Home care", name: "Home care" }]}
+                    className="form-select no-icon"
+                    defaultPlaceholder="Select Service Type"
+                    name="service_type"
+                    value={formik.values.service_type}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                  />
+                  {formik.touched.service_type &&
+                    formik.errors.service_type && (
+                      <div className="text-danger small">
+                        {formik.errors.service_type}
+                      </div>
+                    )}
+                </div>
+                <div className="col-md-6">
+                  <DateInputField
+                    value={formik.values.start_date}
+                    id="start_date"
+                    name="start_date"
+                    label="Start Date *"
+                    className="form-control no-icon"
+                    onChange={(
+                      e: React.ChangeEvent<HTMLInputElement> | string
+                    ) => {
+                      const value = typeof e === "string" ? e : e.target.value;
+                      formik.setFieldValue("start_date", value);
+                    }}
+                    onBlur={formik.handleBlur}
+                    min={new Date().toISOString().split("T")[0]}
+                  />
+                  {formik.touched.start_date && formik.errors.start_date && (
+                    <div className="text-danger small">
+                      {formik.errors.start_date}
+                    </div>
+                  )}
+                </div>
+                <div className="col-md-6">
+                  <DateInputField
+                    value={formik.values.end_date}
+                    id="end_date"
+                    name="end_date"
+                    label="End Date *"
+                    className="form-control no-icon"
+                    onChange={(
+                      e: React.ChangeEvent<HTMLInputElement> | string
+                    ) => {
+                      const value = typeof e === "string" ? e : e.target.value;
+                      formik.setFieldValue("end_date", value);
+                    }}
+                    onBlur={formik.handleBlur}
+                    min={
+                      formik.values.start_date ||
+                      new Date().toISOString().split("T")[0]
+                    }
+                  />
+                  {formik.touched.end_date && formik.errors.end_date && (
+                    <div className="text-danger small">
+                      {formik.errors.end_date}
+                    </div>
+                  )}
+                </div>
+                <div className="col-12">
+                  <h5 className="mt-3 mb-3">Schedule Days</h5>
+                  <p className="text-muted mb-2">
+                    Select the days when care is needed:
+                  </p>
+                  {Object.values(formik.values.schedule_days).some(
+                    (day: {
+                      start_time: string;
+                      end_time: string;
+                      enabled: boolean;
+                    }) => day.enabled
+                  ) && (
+                    <div className="selected-days-summary mb-3">
+                      <p className="mb-1">
+                        <strong>Selected days:</strong>{" "}
+                        {Object.entries(formik.values.schedule_days)
+                          .filter(
+                            ([, value]: [
+                              string,
+                              {
+                                start_time: string;
+                                end_time: string;
+                                enabled: boolean;
+                              }
+                            ]) => value.enabled
+                          )
+                          .map(
+                            ([day]) =>
+                              day.charAt(0).toUpperCase() + day.slice(1)
+                          )
+                          .join(", ")}
+                      </p>
+                    </div>
+                  )}
+                </div>
+                <div className="col-12 mb-4">
+                  <div className="row day-selector">
+                    {Object.keys(formik.values.schedule_days).map((day) => (
+                      <div className="col-md-3 mb-3" key={day}>
+                        <div className="form-check custom-day-check">
+                          <input
+                            className="form-check-input"
+                            type="checkbox"
+                            id={`${day}_enabled`}
+                            checked={formik.values.schedule_days[day].enabled}
+                            onChange={() => toggleDayEnabled(day)}
+                          />
+                          <label
+                            className="form-check-label"
+                            htmlFor={`${day}_enabled`}
+                          >
+                            <span className="day-name">
+                              {day.charAt(0).toUpperCase() + day.slice(1)}
+                            </span>
+                          </label>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                {formik.errors.schedule_days &&
+                  typeof formik.errors.schedule_days === "string" && (
+                    <div className="col-12 mb-3">
+                      <div className="alert alert-info">
+                        <p className="mb-0">{formik.errors.schedule_days}</p>
+                      </div>
+                    </div>
+                  )}
+                {Object.keys(formik.values.schedule_days).map(
+                  (day) =>
+                    formik.values.schedule_days[day].enabled && (
+                      <div className="col-12 mb-3" key={day}>
+                        <div className="card schedule-day-card p-3">
+                          <h6>{day.charAt(0).toUpperCase() + day.slice(1)}</h6>
+                          <div className="row">
+                            <div className="col-md-6">
+                              <InputField
+                                type="time"
+                                value={
+                                  formik.values.schedule_days[day]
+                                    ?.start_time || ""
+                                }
+                                id={`${day}_start_time`}
+                                name={`${day}_start_time`}
+                                label="Start Time"
+                                className="form-control no-icon"
+                                onChange={(e) =>
+                                  handleScheduleDaysChange(
+                                    day,
+                                    "start_time",
+                                    e.target.value
+                                  )
+                                }
+                              />
+                            </div>
+                            <div className="col-md-6">
+                              <InputField
+                                type="time"
+                                value={
+                                  formik.values.schedule_days[day]?.end_time ||
+                                  ""
+                                }
+                                id={`${day}_end_time`}
+                                name={`${day}_end_time`}
+                                label="End Time"
+                                className="form-control no-icon"
+                                onChange={(e) =>
+                                  handleScheduleDaysChange(
+                                    day,
+                                    "end_time",
+                                    e.target.value
+                                  )
+                                }
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )
+                )}
+                <div className="col-md-12 mb-3">
+                  <h5 className="mb-2">Address Information</h5>
+                  <AddressAutocomplete
+                    address={formik.values.address}
+                    onAddressChange={handleAddressChange}
+                  />
+                </div>
+                <div className="col-md-12">
+                  <label htmlFor="special_note">Special Notes</label>
+                  <textarea
+                    id="special_note"
+                    name="special_note"
+                    className="form-control"
+                    placeholder="Enter any special notes or instructions"
+                    value={formik.values.special_note}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    rows={3}
+                  ></textarea>
+                  {formik.touched.special_note &&
+                    formik.errors.special_note && (
+                      <div className="text-danger small">
+                        {formik.errors.special_note}
+                      </div>
+                    )}
+                </div>
+              </div>
+              <div className="mt-4">
+                <CustomButton
+                  type="submit"
+                  lable="Update Schedule"
+                  className="w-100 theme-button"
+                  disabled={
+                    !Object.values(formik.values.schedule_days).some(
+                      (day: {
+                        start_time: string;
+                        end_time: string;
+                        enabled: boolean;
+                      }) => day.enabled
+                    ) || !formik.isValid
+                  }
+                />
+                <div className="mt-2">
+                  <button
+                    type="button"
+                    className="btn btn-outline-secondary w-100"
+                    onClick={() => {
+                      console.log("Current form values:", formik.values);
+                      console.log("Current schedule data:", schedule);
+                      console.log("Current schedule ID:", scheduleId);
+                    }}
+                  >
+                    Debug Values
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        )}
+      </Modal.Body>
+    </Modal>
+  );
+}

@@ -1,0 +1,1143 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-27 02:56-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && "
+"(n%100<12 || n%100>14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && "
+"n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"
+#: admin/views.py:55
+msgid "User Fetched Successfully"
+msgstr "Użytkownik pobrany pomyślnie"
+
+#: admin/views.py:75
+msgid "User Fetched"
+msgstr "Użytkownik pobrany"
+
+#: admin/views.py:126
+msgid "No Role Found"
+msgstr "Nie znaleziono roli"
+
+#: admin/views.py:127
+msgid "User Added Sucecssfully"
+msgstr "Użytkownik dodany pomyślnie"
+
+#: admin/views.py:136 admin/views.py:180 admin/views.py:206 agency/views.py:62
+#: agency/views.py:114 agency/views.py:205 agency/views.py:358
+#: agency/views.py:444 agency/views.py:472 agency/views.py:578
+#: agency/views.py:626 agency/views.py:786 agency/views.py:816
+#: agency/views.py:863 agency/views.py:886 agency/views.py:952
+#: agency/views.py:1000 agency/views.py:1016 agency/views.py:1039
+#: agency/views.py:1284 agency/views.py:1393 agency/views.py:1421
+#: agency/views.py:1434 agency/views.py:1451 agency/views.py:1467
+#: agency/views.py:1479 agency/views.py:1510 agency/views.py:1532
+#: agency/views.py:1555 agency/views.py:1570 agency/views.py:1940
+#: agency/views.py:1961 agency/views.py:2182 agency/views.py:2244
+#: agency/views.py:2490 agency/views.py:2527 agency/views.py:2551
+#: agency/views.py:2570 agency/views.py:2599 agency/views.py:2689
+#: agency/views.py:2744 agency/views.py:2777 agency/views.py:2801
+#: agency/views.py:2835 agency/views.py:2976 agency/views.py:3011
+#: agency/views.py:3189 agency/views.py:3206 agency/views.py:3244
+#: agency/views.py:3273 agency/views.py:3348 agency/views.py:3404
+#: agency/views.py:3484 agency/views.py:3557 agency/views.py:3586
+#: agency/views.py:3756 agency/views.py:3859 agency/views.py:3911
+#: agency/views.py:3940 agency/views.py:3956 agency/views.py:3985
+#: agency/views.py:4011 agency/views.py:4027 core/views.py:81
+#: profile_app/views.py:222
+msgid "User Not Found"
+msgstr "Użytkownik nie znaleziony"
+
+#: admin/views.py:160
+msgid "User Edit Sucecssfully"
+msgstr "Użytkownik edytowany pomyślnie"
+
+#: admin/views.py:166
+msgid "User Delete Sucecssfully"
+msgstr "Użytkownik usunięty pomyślnie"
+
+#: admin/views.py:172
+msgid "User fetched Sucecssfully"
+msgstr "Użytkownik pobrany pomyślnie"
+
+#: admin/views.py:195
+msgid "Services Fetched"
+msgstr "Usługi pobrane"
+
+#: admin/views.py:209
+msgid "Services added"
+msgstr "Usługi dodane"
+
+#: admin/views.py:217 admin/views.py:231 agency/views.py:960
+#: agency/views.py:983
+msgid "Service Not Found"
+msgstr "Usługa nie znaleziona"
+
+#: admin/views.py:223
+msgid "Services edited"
+msgstr "Usługi edytowane"
+
+#: admin/views.py:233
+msgid "Services deleted"
+msgstr "Usługi usunięte"
+
+#: admin/views.py:245
+msgid "Privacy Policy Added"
+msgstr "Polityka prywatności dodana"
+
+#: admin/views.py:257
+msgid "Term & Conditions Added"
+msgstr "Regulamin dodany"
+
+#: agency/views.py:87
+msgid "success"
+msgstr "sukces"
+
+#: agency/views.py:117
+msgid "No Agency Connected"
+msgstr "Brak połączonej agencji"
+
+#: agency/views.py:183
+msgid "Reports Fetched"
+msgstr "Raporty pobrane"
+
+#: agency/views.py:210
+msgid "Given Unique Code is not associated with any office or client"
+msgstr "Podany unikalny kod nie jest powiązany z żadnym biurem ani klientem"
+
+#: agency/views.py:216
+msgid "This office user is already connected to an agency"
+msgstr "Ten użytkownik biurowy jest już połączony z agencją"
+
+#: agency/views.py:223
+msgid "This client is already connected to an agency"
+msgstr "Ten klient jest już połączony z agencją"
+
+#: agency/views.py:229
+msgid "Member Connected to Agency Successfully"
+msgstr "Członek połączony z agencją pomyślnie"
+
+#: agency/views.py:237
+msgid "Service Fetched"
+msgstr "Usługa pobrana"
+
+#: agency/views.py:270 agency/views.py:456 agency/views.py:714
+#: agency/views.py:799 agency/views.py:1168
+msgid "Successfull"
+msgstr "Pomyślnie"
+
+#: agency/views.py:287
+msgid "Entered role is not in belongs to user"
+msgstr "Wprowadzona rola nie należy do użytkownika"
+
+#: agency/views.py:291 agency/views.py:732
+msgid "User Not Created"
+msgstr "Użytkownik nie został utworzony"
+
+#: agency/views.py:345
+msgid "User added successfully"
+msgstr "Użytkownik dodany pomyślnie"
+
+#: agency/views.py:368 agency/views.py:587 agency/views.py:789
+#: agency/views.py:820 agency/views.py:867 agency/views.py:889
+#: agency/views.py:956 agency/views.py:1003 agency/views.py:1019
+#: agency/views.py:1043 agency/views.py:2185
+msgid "User Profile Not Found"
+msgstr "Profil użytkownika nie znaleziony"
+
+#: agency/views.py:374
+msgid "Given role not belongs"
+msgstr "Podana rola nie należy"
+
+#: agency/views.py:422 agency/views.py:853
+msgid "Update Successfully"
+msgstr "Zaktualizowano pomyślnie"
+
+#: agency/views.py:440 agency/views.py:1061 agency/views.py:1083
+#: agency/views.py:1104 agency/views.py:1587 agency/views.py:1676
+#: agency/views.py:1704 agency/views.py:1757 agency/views.py:1781
+#: agency/views.py:1808 agency/views.py:1980 agency/views.py:2009
+#: agency/views.py:2035 agency/views.py:2094 agency/views.py:3148
+msgid "Agency Not Found"
+msgstr "Agencja nie znaleziona"
+
+#: agency/views.py:480
+msgid "User is not belongs to your agency"
+msgstr "Użytkownik nie należy do Twojej agencji"
+
+#: agency/views.py:484
+msgid "User Delete succssfully"
+msgstr "Użytkownik usunięty pomyślnie"
+
+#: agency/views.py:499 agency/views.py:526 agency/views.py:547
+#: agency/views.py:571 agency/views.py:619
+msgid "No Category Found kindly change category type"
+msgstr "Nie znaleziono kategorii, proszę zmienić typ kategorii"
+
+#: agency/views.py:510
+msgid "Folder Fetched Successfully"
+msgstr "Folder pobrany pomyślnie"
+
+#: agency/views.py:529
+msgid "Folder Added Successfully"
+msgstr "Folder dodany pomyślnie"
+
+#: agency/views.py:531 agency/views.py:552
+msgid "Folder Already Exist"
+msgstr "Folder już istnieje"
+#: agency/views.py:550 agency/views.py:574 agency/views.py:622
+msgid "Folder Not Found"
+msgstr "Folder nie znaleziony"
+
+#: agency/views.py:556
+msgid "Folder Updated Successfully"
+msgstr "Folder zaktualizowany pomyślnie"
+
+#: agency/views.py:598
+msgid "Folder Found"
+msgstr "Folder znaleziony"
+
+#: agency/views.py:636 agency/views.py:645
+msgid "Document name already exist"
+msgstr "Nazwa dokumentu już istnieje"
+
+#: agency/views.py:647
+msgid "Document Added Successfully"
+msgstr "Dokument dodany pomyślnie"
+
+#: agency/views.py:670 agency/views.py:2471
+msgid "Fetched Successfully"
+msgstr "Pobrano pomyślnie"
+
+#: agency/views.py:684 agency/views.py:1424
+msgid "Added Successfully"
+msgstr "Dodano pomyślnie"
+
+#: agency/views.py:773
+msgid "Client added successfully"
+msgstr "Klient dodany pomyślnie"
+
+#: agency/views.py:877
+msgid "Medical Info Added Successfully"
+msgstr "Informacje medyczne dodane pomyślnie"
+
+#: agency/views.py:915
+msgid "Eligibility Not Found"
+msgstr "Uprawnienia nie znaleziono"
+
+#: agency/views.py:918
+msgid "Eligibility status is not there"
+msgstr "Status uprawnień nie istnieje"
+
+#: agency/views.py:923
+msgid "Eligibility Updated Successfully"
+msgstr "Uprawnienia zaktualizowane pomyślnie"
+
+#: agency/views.py:968
+msgid "Care plan already exist"
+msgstr "Plan opieki już istnieje"
+
+#: agency/views.py:969
+msgid "Care Plan Added Successfully"
+msgstr "Plan opieki dodany pomyślnie"
+
+#: agency/views.py:979
+msgid "Careplan Not Found"
+msgstr "Plan opieki nie znaleziony"
+
+#: agency/views.py:989
+msgid "Careplan Update Successfull"
+msgstr "Plan opieki zaktualizowany pomyślnie"
+
+#: agency/views.py:1007
+msgid "Checklist Added Successfully"
+msgstr "Lista kontrolna dodana pomyślnie"
+
+#: agency/views.py:1026
+msgid "Checklist Not Found"
+msgstr "Lista kontrolna nie znaleziona"
+
+#: agency/views.py:1029
+msgid "Checklist Status Changed"
+msgstr "Status listy kontrolnej zmieniony"
+
+#: agency/views.py:1048
+msgid "Tolerance for EVV added successfull"
+msgstr "Tolerancja dla EVV dodana pomyślnie"
+
+#: agency/views.py:1067 agency/views.py:1089 agency/views.py:1110
+#: agency/views.py:1987 agency/views.py:2021 agency/views.py:2053
+#: agency/views.py:3172
+msgid "Successfully fetched"
+msgstr "Pobrano pomyślnie"
+
+#: agency/views.py:1152
+msgid "Schedules fetched successfully"
+msgstr "Harmonogramy pobrane pomyślnie"
+
+#: agency/views.py:1182
+msgid "Agency Details Not Found"
+msgstr "Szczegóły agencji nie znaleziono"
+
+#: agency/views.py:1186
+msgid "Caregiver Details Not Found"
+msgstr "Szczegóły opiekuna nie znaleziono"
+
+#: agency/views.py:1189
+msgid "Member profile Not found"
+msgstr "Profil członka nie znaleziony"
+
+#: agency/views.py:1211 agency/views.py:1312 agency/views.py:3056
+#: agency/views.py:3101
+msgid "Schedule already exists for this day and time"
+msgstr "Harmonogram już istnieje dla tego dnia i godziny"
+
+#: agency/views.py:1266 agency/views.py:1269
+msgid "New Schedule Created"
+msgstr "Nowy harmonogram utworzony"
+
+#: agency/views.py:1267 agency/views.py:1270
+msgid "New Schedule Created for you, kindly check your schedule"
+msgstr "Nowy harmonogram utworzony dla Ciebie, sprawdź swój harmonogram"
+
+#: agency/views.py:1273
+msgid "Schedule added successfull"
+msgstr "Harmonogram dodany pomyślnie"
+
+#: agency/views.py:1289
+msgid "Caregiver Not Found in this schedule"
+msgstr "Opiekun nie znaleziony w tym harmonogramie"
+
+#: agency/views.py:1292
+msgid "Member Not Found in this schedule"
+msgstr "Członek nie znaleziony w tym harmonogramie"
+
+#: agency/views.py:1370
+msgid "Schedule Edit Successfully"
+msgstr "Harmonogram edytowany pomyślnie"
+
+#: agency/views.py:1379 agency/views.py:3014 agency/views.py:3706
+msgid "Schedule Not Found"
+msgstr "Harmonogram nie znaleziony"
+
+#: agency/views.py:1383
+msgid "Schedule Delete Successfully"
+msgstr "Harmonogram usunięty pomyślnie"
+
+#: agency/views.py:1408
+msgid "Course Found Successfully"
+msgstr "Kurs znaleziony pomyślnie"
+
+#: agency/views.py:1438 agency/views.py:1455 agency/views.py:1516
+#: agency/views.py:1539
+msgid "Course Category Not Found"
+msgstr "Kategoria kursu nie znaleziona"
+
+#: agency/views.py:1441
+msgid "Edit Successfully"
+msgstr "Edytowano pomyślnie"
+
+#: agency/views.py:1457
+msgid "Delete Successfully"
+msgstr "Usunięto pomyślnie"
+
+#: agency/views.py:1470
+msgid "Course Category Fetched"
+msgstr "Kategoria kursu pobrana"
+
+#: agency/views.py:1497
+msgid "Course fetched"
+msgstr "Kurs pobrany"
+
+#: agency/views.py:1513
+msgid "No Agency Found"
+msgstr "Nie znaleziono agencji"
+
+#: agency/views.py:1522
+msgid "Course Added Successfully"
+msgstr "Kurs dodany pomyślnie"
+
+#: agency/views.py:1536 agency/views.py:1559 agency/views.py:1638
+#: agency/views.py:1659 agency/views.py:3490
+msgid "Course Not Found"
+msgstr "Kurs nie znaleziony"
+
+#: agency/views.py:1546
+msgid "Course Edit SuccessFully"
+msgstr "Kurs edytowany pomyślnie"
+
+#: agency/views.py:1561
+msgid "Course Delete SuccessFully"
+msgstr "Kurs usunięty pomyślnie"
+
+#: agency/views.py:1574 agency/views.py:3336 agency/views.py:3363
+msgid "Courses Fetched"
+msgstr "Kursy pobrane"
+
+#: agency/views.py:1617
+msgid "Successfull Fetch"
+msgstr "Pobranie zakończone pomyślnie"
+
+#: agency/views.py:1635
+msgid "Video Already there"
+msgstr "Wideo już istnieje"
+
+#: agency/views.py:1647
+msgid "Video Added Successfull"
+msgstr "Wideo dodane pomyślnie"
+#: agency/views.py:1661
+msgid "Video Fetch"
+msgstr "Pobranie wideo"
+
+#: agency/views.py:1692
+msgid "Task Fetched Successfully"
+msgstr "Zadanie pobrane pomyślnie"
+
+#: agency/views.py:1707 agency/views.py:1727
+msgid "Office Staff Not Found"
+msgstr "Pracownik biura nie znaleziony"
+
+#: agency/views.py:1709
+msgid "Task Already Exist"
+msgstr "Zadanie już istnieje"
+
+#: agency/views.py:1712
+msgid "Task Added Successfully"
+msgstr "Zadanie dodane pomyślnie"
+
+#: agency/views.py:1722 agency/views.py:1745
+msgid "Task Not Found"
+msgstr "Zadanie nie znalezione"
+
+#: agency/views.py:1736
+msgid "Task Updated Successfully"
+msgstr "Zadanie zaktualizowane pomyślnie"
+
+#: agency/views.py:1747
+msgid "Task Deleted Successfully"
+msgstr "Zadanie usunięte pomyślnie"
+
+#: agency/views.py:1769 agency/views.py:1792
+msgid "Compliance Forms Fetched Successfully"
+msgstr "Formularze zgodności pobrane pomyślnie"
+
+#: agency/views.py:1814
+msgid "Compliance Form Already Exists"
+msgstr "Formularz zgodności już istnieje"
+
+#: agency/views.py:1878
+msgid "Error processing compliance form"
+msgstr "Błąd podczas przetwarzania formularza zgodności"
+
+#: agency/views.py:1880
+msgid "Compliance Form Added Successfully"
+msgstr "Formularz zgodności dodany pomyślnie"
+
+#: agency/views.py:1889 agency/views.py:1905
+msgid "Form Not Found"
+msgstr "Formularz nie znaleziony"
+
+#: agency/views.py:1895
+msgid "Form Update Successfully"
+msgstr "Formularz zaktualizowany pomyślnie"
+
+#: agency/views.py:1910
+msgid "Pdf Deleted Successfully"
+msgstr "PDF usunięty pomyślnie"
+
+#: agency/views.py:1918
+msgid "Compliance Form Not Found"
+msgstr "Formularz zgodności nie znaleziony"
+
+#: agency/views.py:1920
+msgid "Compliance Form Fetched Successfully"
+msgstr "Formularz zgodności pobrany pomyślnie"
+
+#: agency/views.py:1935 agency/views.py:2831
+msgid "Office User Not Found"
+msgstr "Użytkownik biura nie znaleziony"
+
+#: agency/views.py:1937
+msgid "Client/Caregiver Not Selected, Please Choose one User"
+msgstr "Klient/Opiekun nie wybrany, wybierz jednego użytkownika"
+
+#: agency/views.py:1943 agency/views.py:4014
+msgid "Form Field Not Found"
+msgstr "Pole formularza nie znalezione"
+
+#: agency/views.py:1964 agency/views.py:4030
+msgid "Form Response Not Found"
+msgstr "Odpowiedź formularza nie znaleziona"
+
+#: agency/views.py:1968
+msgid "Download Successfully"
+msgstr "Pobrano pomyślnie"
+
+#: agency/views.py:2041
+msgid "Successfully added"
+msgstr "Dodano pomyślnie"
+
+#: agency/views.py:2051 agency/views.py:2063 agency/views.py:2080
+#: agency/views.py:3944
+msgid "Job Not Found"
+msgstr "Praca nie znaleziona"
+
+#: agency/views.py:2071
+msgid "Successfully edited"
+msgstr "Edytowano pomyślnie"
+
+#: agency/views.py:2082
+msgid "Successfully deleted"
+msgstr "Usunięto pomyślnie"
+
+#: agency/views.py:2126
+msgid "EVV Fetched Successfull"
+msgstr "EVV pobrane pomyślnie"
+
+#: agency/views.py:2141 agency/views.py:2247 agency/views.py:2280
+#: agency/views.py:2429 agency/views.py:3375
+msgid "Caregiver Not Found"
+msgstr "Opiekun nie znaleziony"
+
+#: agency/views.py:2164
+msgid "View Attendance Successfull"
+msgstr "Obecność wyświetlona pomyślnie"
+
+#: agency/views.py:2229 agency/views.py:2265
+msgid "Fetched Attendance"
+msgstr "Obecność pobrana"
+
+#: agency/views.py:2284 agency/views.py:3658 agency/views.py:3718
+#: agency/views.py:3760
+msgid "Attendance Not Found"
+msgstr "Obecność nie znaleziona"
+
+#: agency/views.py:2289
+msgid "Attendance Fetched Successfully"
+msgstr "Obecność pobrana pomyślnie"
+
+#: agency/views.py:2307
+msgid "Checkout time should be greater than checkin"
+msgstr "Czas wymeldowania musi być większy niż zameldowania"
+
+#: agency/views.py:2315
+msgid "Changes Attendance Successfully"
+msgstr "Zmiany w obecności dokonane pomyślnie"
+
+#: agency/views.py:2414
+msgid "EVV Fetched Successfully"
+msgstr "EVV pobrane pomyślnie"
+
+#: agency/views.py:2493 agency/views.py:2530 agency/views.py:2554
+#: agency/views.py:2573
+msgid "You Are not associate with an agency"
+msgstr "Nie jesteś powiązany z żadną agencją"
+#: agency/views.py:2857 agency/views.py:2873 agency/views.py:2906
+#: auth_app/views.py:75
+msgid "No User Found"
+msgstr "Nie znaleziono użytkownika"
+
+#: agency/views.py:2860
+msgid "Radius Changed Successfully"
+msgstr "Promień zmieniony pomyślnie"
+
+#: agency/views.py:2870
+msgid "Data Not Found due to wrong status"
+msgstr "Dane nie znalezione z powodu błędnego statusu"
+
+#: agency/views.py:2875 agency/views.py:2908
+msgid "You are not connect to any agency"
+msgstr "Nie jesteś połączony z żadną agencją"
+
+#: agency/views.py:2893 agency/views.py:2937
+msgid "Schedule Fetched Successfull"
+msgstr "Harmonogram pobrany pomyślnie"
+
+#: agency/views.py:2962
+msgid "Schedule details fetched"
+msgstr "Szczegóły harmonogramu pobrane"
+
+#: agency/views.py:2985 agency/views.py:2997 agency/views.py:3815
+msgid "Member Not Found"
+msgstr "Członek nie znaleziony"
+
+#: agency/views.py:2987
+msgid "You need to send schedule id"
+msgstr "Musisz przesłać ID harmonogramu"
+
+#: agency/views.py:3000
+msgid "Change Residence Address Successfully"
+msgstr "Adres zamieszkania zmieniony pomyślnie"
+
+#: agency/views.py:3017
+msgid "Schedule Status is not there"
+msgstr "Status harmonogramu nie istnieje"
+
+#: agency/views.py:3031
+msgid "Schedule Rejected"
+msgstr "Harmonogram odrzucony"
+
+#: agency/views.py:3032
+msgid "Schedule is Rejected, kindly check schedule"
+msgstr "Harmonogram został odrzucony, proszę sprawdzić harmonogram"
+
+#: agency/views.py:3034
+msgid "Schedule removed from your scheduled list"
+msgstr "Harmonogram usunięty z Twojej listy harmonogramów"
+
+#: agency/views.py:3059
+msgid "Your Reschedule Is not approved by office kindly wait till it approve"
+msgstr "Twoja zmiana harmonogramu nie została zatwierdzona przez biuro, proszę poczekać na zatwierdzenie"
+
+#: agency/views.py:3067 agency/views.py:3071 agency/views.py:3075
+msgid "Schedule Accepted"
+msgstr "Harmonogram zaakceptowany"
+
+#: agency/views.py:3068 agency/views.py:3072
+msgid "Your Schedule is Accepted, kindly check schedule"
+msgstr "Twój harmonogram został zaakceptowany, proszę sprawdzić harmonogram"
+
+#: agency/views.py:3076
+msgid "Schedule is Accepted, kindly check schedule"
+msgstr "Harmonogram zaakceptowany, proszę sprawdzić harmonogram"
+
+#: agency/views.py:3078
+msgid "Schedule Accepted kindly checkin when you reach in client's location"
+msgstr "Harmonogram zaakceptowany, zamelduj się po dotarciu do lokalizacji klienta"
+
+#: agency/views.py:3081
+msgid "You can't reschedule only caregiver will, thank you"
+msgstr "Nie możesz zmienić harmonogramu, zrobi to tylko opiekun, dziękujemy"
+
+#: agency/views.py:3130
+msgid "Shift Reschedule"
+msgstr "Zmiana zmiany"
+
+#: agency/views.py:3131
+msgid "One Shift Reschedule , kindly check schedule"
+msgstr "Jedna zmiana została zmieniona, proszę sprawdzić harmonogram"
+
+#: agency/views.py:3133
+msgid "Reschedule Successfully"
+msgstr "Zmiana harmonogramu zakończona pomyślnie"
+
+#: agency/views.py:3192
+msgid "Fetched SuccessFully"
+msgstr "Pobrano pomyślnie"
+
+#: agency/views.py:3232
+msgid "View Caregiver Successfully"
+msgstr "Profil opiekuna wyświetlony pomyślnie"
+
+#: agency/views.py:3246
+msgid "Only member can view their careplans"
+msgstr "Tylko członek może przeglądać swoje plany opieki"
+
+#: agency/views.py:3262
+msgid "Careplan Fetched Successfull"
+msgstr "Plan opieki pobrany pomyślnie"
+
+#: agency/views.py:3389
+msgid "Courses Dashboard"
+msgstr "Panel kursów"
+
+#: agency/views.py:3401
+msgid "No course found"
+msgstr "Nie znaleziono kursu"
+
+#: agency/views.py:3418
+msgid "Video Fetched"
+msgstr "Wideo pobrane"
+
+#: agency/views.py:3433 agency/views.py:3448
+msgid "Caregiver profile not found"
+msgstr "Profil opiekuna nie znaleziony"
+
+#: agency/views.py:3435
+msgid "Started watching video"
+msgstr "Rozpoczęto oglądanie wideo"
+
+#: agency/views.py:3473
+msgid "Marked as watched"
+msgstr "Oznaczono jako obejrzane"
+
+#: agency/views.py:3487
+msgid "Agency Profile Not Found"
+msgstr "Profil agencji nie znaleziony"
+
+#: agency/views.py:3547
+msgid "First Complete All Session/Video"
+msgstr "Najpierw ukończ wszystkie sesje/wideo"
+
+#: agency/views.py:3548
+msgid "Certificate Created"
+msgstr "Certyfikat utworzony"
+
+#: agency/views.py:3571
+msgid "Certificated Fetched"
+msgstr "Certyfikat pobrany"
+
+#: agency/views.py:3593
+msgid "Already have attendance for the day"
+msgstr "Obecność na dziś już istnieje"
+
+#: agency/views.py:3597
+msgid "Check Out Previous log in first"
+msgstr "Najpierw wymelduj poprzednie logowanie"
+
+#: agency/views.py:3610
+msgid "Schedule is not there for today"
+msgstr "Harmonogram na dziś nie istnieje"
+
+#: agency/views.py:3617 agency/views.py:3728 agency/views.py:3769
+msgid "Schedule Location is not there"
+msgstr "Lokalizacja harmonogramu nie istnieje"
+
+#: agency/views.py:3635 agency/views.py:3787
+msgid "You are not in client location"
+msgstr "Nie znajdujesz się w lokalizacji klienta"
+
+#: agency/views.py:3649
+msgid "Attendance Added Successfully"
+msgstr "Obecność dodana pomyślnie"
+
+#: agency/views.py:3661
+msgid "You Checkout Already for the day"
+msgstr "Już się wymeldowałeś na dziś"
+
+#: agency/views.py:3664
+msgid "Action Not Belongs to Our Service"
+msgstr "Działanie nie należy do naszej usługi"
+
+#: agency/views.py:3685
+#, python-brace-format
+msgid "Attendance "
+msgstr "Obecność "
+
+#: agency/views.py:3694
+msgid "Schedule Careplan Not Found"
+msgstr "Plan opieki harmonogramu nie znaleziony"
+
+#: agency/views.py:3697
+msgid "Mark as Done"
+msgstr "Oznacz jako wykonane"
+
+#: agency/views.py:3708
+msgid "Note Added Successfull"
+msgstr "Notatka dodana pomyślnie"
+
+#: agency/views.py:3721
+msgid "You Already Checkout for the day"
+msgstr "Już się wymeldowałeś na dziś"
+
+#: agency/views.py:3742 agency/views.py:3743
+msgid "Caregiver is out of Client Location"
+msgstr "Opiekun znajduje się poza lokalizacją klienta"
+#: agency/views.py:3745
+msgid "Attendance Check Successfull"
+msgstr "Kontrola obecności zakończona pomyślnie"
+
+#: agency/views.py:3802
+msgid "Attendance Checkout Successfully"
+msgstr "Wymeldowanie obecności zakończone pomyślnie"
+
+#: agency/views.py:3847
+msgid "New Emergency Schedule Created"
+msgstr "Utworzono nowy harmonogram awaryjny"
+
+#: agency/views.py:3848
+msgid "New Emergency Schedule Created, kindly check in your emergency schedule"
+msgstr "Utworzono nowy harmonogram awaryjny, proszę sprawdzić harmonogram awaryjny"
+
+#: agency/views.py:3850
+msgid "Emergency Schedule added Successfully"
+msgstr "Harmonogram awaryjny dodany pomyślnie"
+
+#: agency/views.py:3901
+msgid "EVV Fetched"
+msgstr "EVV pobrane"
+
+#: agency/views.py:3926
+msgid "Job Fetched Successfully"
+msgstr "Zadanie pobrane pomyślnie"
+
+#: agency/views.py:3947
+msgid "Job Applied Successfully"
+msgstr "Zgłoszenie do pracy zakończone pomyślnie"
+
+#: agency/views.py:3973
+msgid "Upcoming Assessment Fetched"
+msgstr "Nadchodząca ocena pobrana"
+
+#: agency/views.py:4000 agency/views.py:4017
+msgid "Form Retrieve Successfully"
+msgstr "Formularz pobrany pomyślnie"
+
+#: agency/views.py:4037
+msgid "Signed Successfully"
+msgstr "Podpisano pomyślnie"
+
+#: auth_app/utils.py:148
+msgid "Login Successfully, Scan QR Code with Authenticator App"
+msgstr "Zalogowano pomyślnie, zeskanuj kod QR za pomocą aplikacji uwierzytelniającej"
+
+#: auth_app/utils.py:160
+msgid "Invalid code. Please try again."
+msgstr "Nieprawidłowy kod. Spróbuj ponownie."
+
+#: auth_app/utils.py:168
+msgid "User Created Successfully"
+msgstr "Użytkownik utworzony pomyślnie"
+
+#: auth_app/utils.py:196 auth_app/utils.py:199
+msgid "Login successfully"
+msgstr "Zalogowano pomyślnie"
+
+#: auth_app/views.py:85
+msgid "Wrong OTP"
+msgstr "Niepoprawny OTP"
+
+#: auth_app/views.py:88
+msgid "Your Account Already Verified kindly login"
+msgstr "Twoje konto zostało już zweryfikowane, proszę się zalogować"
+
+#: auth_app/views.py:102
+msgid "Verify successfully"
+msgstr "Weryfikacja zakończona pomyślnie"
+
+#: auth_app/views.py:114
+msgid "Invalid Credentials"
+msgstr "Nieprawidłowe dane uwierzytelniające"
+
+#: auth_app/views.py:153
+msgid "Verify Your Account With OTP"
+msgstr "Zweryfikuj swoje konto za pomocą OTP"
+
+#: auth_app/views.py:165
+msgid "Verify Through Authenticator app"
+msgstr "Zweryfikuj przez aplikację uwierzytelniającą"
+
+#: auth_app/views.py:176
+msgid "Invalid User Id"
+msgstr "Nieprawidłowy identyfikator użytkownika"
+
+#: auth_app/views.py:214
+msgid "Role Not Found"
+msgstr "Nie znaleziono roli"
+
+#: auth_app/views.py:254
+msgid "Not Given refresh token"
+msgstr "Nie podano tokenu odświeżania"
+
+#: auth_app/views.py:259
+msgid "TOKEN_INVALID"
+msgstr "TOKEN_NIEPRAWIDŁOWY"
+
+#: auth_app/views.py:264
+msgid "No User Found With This Refresh Token"
+msgstr "Nie znaleziono użytkownika z tym tokenem odświeżania"
+
+#: auth_app/views.py:272 auth_app/views.py:294
+msgid "Access Token Refresh successfully"
+msgstr "Token dostępu odświeżony pomyślnie"
+
+#: auth_app/views.py:311
+msgid "User not found"
+msgstr "Nie znaleziono użytkownika"
+
+#: auth_app/views.py:329
+msgid "Email sent successfully"
+msgstr "E-mail wysłany pomyślnie"
+
+#: auth_app/views.py:345 auth_app/views.py:356 auth_app/views.py:380
+#: auth_app/views.py:410 auth_app/views.py:419
+msgid "OTP expired"
+msgstr "OTP wygasł"
+
+#: auth_app/views.py:352 auth_app/views.py:415
+msgid "Invalid OTP"
+msgstr "Nieprawidłowy OTP"
+
+#: auth_app/views.py:363
+msgid "OTP verified successfully"
+msgstr "OTP zweryfikowany pomyślnie"
+
+#: auth_app/views.py:384
+msgid "Kindly Verify with OTP first"
+msgstr "Najpierw zweryfikuj OTP"
+
+#: auth_app/views.py:387 profile_app/views.py:201
+msgid "Both new password and confirm password should be same"
+msgstr "Nowe hasło i potwierdzenie hasła muszą być takie same"
+
+#: auth_app/views.py:394 auth_app/views.py:427
+msgid "Password updated successfully"
+msgstr "Hasło zaktualizowane pomyślnie"
+
+#: auth_app/views.py:443
+msgid "Invalid email"
+msgstr "Nieprawidłowy e-mail"
+
+#: auth_app/views.py:456
+msgid "OTP Resend Successfully"
+msgstr "OTP wysłany ponownie pomyślnie"
+
+#: auth_app/views.py:474
+msgid "Logout Successfully"
+msgstr "Wylogowano pomyślnie"
+
+#: auth_app/views.py:482
+msgid "Send Refresh token for logout"
+msgstr "Wyślij token odświeżania, aby się wylogować"
+
+#: config/django/base.py:174
+msgid "English"
+msgstr "Angielski"
+
+#: config/django/base.py:175
+msgid "German"
+msgstr "Niemiecki"
+
+#: config/settings/unfold.py:38
+msgid "Dashboard"
+msgstr "Panel"
+
+#: config/settings/unfold.py:49
+msgid "User"
+msgstr "Użytkownik"
+
+#: config/settings/unfold.py:60
+msgid "Client Profile"
+msgstr "Profil klienta"
+
+#: config/settings/unfold.py:71
+msgid "Office Profile"
+msgstr "Profil biura"
+
+#: config/settings/unfold.py:82
+msgid "Service"
+msgstr "Usługa"
+
+#: config/settings/unfold.py:93
+msgid "Course Category"
+msgstr "Kategoria kursu"
+
+#: config/settings/unfold.py:100
+msgid "CMS"
+msgstr "CMS"
+
+#: config/settings/unfold.py:105
+msgid "Privacy Policy"
+msgstr "Polityka prywatności"
+
+#: config/settings/unfold.py:110
+msgid "Terms & Conditions"
+msgstr "Regulamin"
+#: config/settings/unfold.py:115
+msgid "Support"
+msgstr "Wsparcie"
+
+#: config/settings/unfold.py:126
+msgid "Audit Log"
+msgstr "Dziennik audytu"
+
+#: config/settings/unfold.py:143
+msgid "Crud Events"
+msgstr "Zdarzenia CRUD"
+
+#: config/settings/unfold.py:147
+msgid "Login Events"
+msgstr "Zdarzenia logowania"
+
+#: config/settings/unfold.py:151
+msgid "Request Events"
+msgstr "Zdarzenia żądań"
+
+#: core/errors.py:32
+msgid "Not Found"
+msgstr "Nie znaleziono"
+
+#: core/errors.py:36
+msgid "Object does not exist"
+msgstr "Obiekt nie istnieje"
+
+#: core/errors.py:40
+msgid "Permission denied"
+msgstr "Brak uprawnień"
+
+#: core/errors.py:56
+msgid "Validation error"
+msgstr "Błąd walidacji"
+
+#: core/errors.py:60
+msgid "Suspicious request"
+msgstr "Podejrzane żądanie"
+
+#: core/errors.py:64
+msgid "Bad request"
+msgstr "Nieprawidłowe żądanie"
+
+#: core/errors.py:85
+msgid "Email address already exists"
+msgstr "Adres e-mail już istnieje"
+
+#: core/errors.py:87
+msgid "Username already exists"
+msgstr "Nazwa użytkownika już istnieje"
+
+#: core/errors.py:89
+msgid "social_security_number already exists"
+msgstr "Numer ubezpieczenia społecznego już istnieje"
+
+#: core/errors.py:91
+msgid "Phone number already exists"
+msgstr "Numer telefonu już istnieje"
+
+
+#: core/errors.py:93
+msgid "A record with this information already exists in the system."
+msgstr "Rekord z tymi informacjami już istnieje w systemie"
+
+#: core/errors.py:95
+msgid "Referenced record does not exist"
+msgstr "Odwoływany rekord nie istnieje"
+
+#: core/errors.py:95
+msgid "The referenced record does not exist or has been deleted."
+msgstr "Odwoływany rekord nie istnieje lub został usunięty"
+
+#: core/errors.py:97
+msgid "Data integrity error"
+msgstr "Błąd integralności danych"
+
+#: core/errors.py:99
+msgid "Database error"
+msgstr "Błąd bazy danych"
+
+#: core/views.py:39
+msgid "Privacy Policy fetched"
+msgstr "Polityka prywatności pobrana"
+
+#: core/views.py:47
+msgid "Term & Conditions fetched"
+msgstr "Regulamin pobrany"
+
+#: core/views.py:92
+msgid "File Size should not be more that 5MB"
+msgstr "Rozmiar pliku nie może przekraczać 5MB"
+
+#: core/views.py:97
+msgid "File type should be PNG, JPG, JPEG or GIF or pdf or docx or doc"
+msgstr "Typ pliku musi być PNG, JPG, JPEG, GIF, PDF, DOCX lub DOC"
+
+#: core/views.py:117
+msgid "Error occurs in image opening or in s3 bucket"
+msgstr "Wystąpił błąd podczas otwierania obrazu lub w koszu S3"
+
+#: core/views.py:120 core/views.py:154
+msgid "File Upload Successfully"
+msgstr "Plik przesłany pomyślnie"
+
+#: core/views.py:128
+msgid "File Size should not be more that 100MB"
+msgstr "Rozmiar pliku nie może przekraczać 100MB"
+
+#: core/views.py:134
+msgid "File type should be mp4 or mov or avi or wmv or flv or mkv webm or mpeg or mpg or 3gp or m4v"
+msgstr "Typ pliku musi być mp4, mov, avi, wmv, flv, mkv, webm, mpeg, mpg, 3gp lub m4v"
+
+#: core/views.py:151
+msgid "Error occurs in File opening or in s3 bucket"
+msgstr "Wystąpił błąd podczas otwierania pliku lub w koszu S3"
+
+#: core/views.py:161
+msgid "File Size should not be more than 20MB"
+msgstr "Rozmiar pliku nie może przekraczać 20MB"
+
+#: core/views.py:169
+msgid "File type should be one of: mp3, wav, m4a, aac, ogg, flac, webm, amr, mp4"
+msgstr "Typ pliku musi być jednym z: mp3, wav, m4a, aac, ogg, flac, webm, amr, mp4"
+
+#: core/views.py:184
+msgid "Error occurs in file opening or in S3 bucket"
+msgstr "Wystąpił błąd podczas otwierania pliku lub w koszu S3"
+
+#: core/views.py:187
+msgid "Audio uploaded successfully"
+msgstr "Plik audio przesłany pomyślnie"
+
+#: core/views.py:199
+msgid "User not Found"
+msgstr "Nie znaleziono użytkownika"
+
+#: core/views.py:213
+msgid "FCM Token Saved Successfully"
+msgstr "Token FCM zapisany pomyślnie"
+
+#: core/views.py:234 core/views.py:248
+msgid "Notification Fetched"
+msgstr "Powiadomienie pobrane"
+
+#: core/views.py:260 core/views.py:273
+msgid "No Notification Found"
+msgstr "Nie znaleziono powiadomień"
+
+#: core/views.py:263 core/views.py:275
+msgid "Notification read successfully"
+msgstr "Powiadomienie odczytane pomyślnie"
+
+#: core/views.py:315
+msgid "Testing successfully done"
+msgstr "Test zakończony pomyślnie"
+
+#: profile_app/views.py:131
+msgid "User Update Successfully"
+msgstr "Użytkownik zaktualizowany pomyślnie"
+
+#: profile_app/views.py:162
+msgid "Language Change Successfully"
+msgstr "Zmiana języka zakończona pomyślnie"
+
+#: profile_app/views.py:183
+msgid "You Already Use 2FA"
+msgstr "Już używasz 2FA"
+
+#: profile_app/views.py:184
+msgid "Two Factor Authentication turned off"
+msgstr "Dwuskładnikowe uwierzytelnianie wyłączone"
+
+#: profile_app/views.py:199
+msgid "Old Password Incorrect"
+msgstr "Stare hasło jest nieprawidłowe"
+
+#: profile_app/views.py:230
+msgid "User delete Successfully"
+msgstr "Użytkownik usunięty pomyślnie"
+
+#: templates/admin/auth/user/add_form.html:7
+msgid "First, enter a email and password. Then, you’ll be able to edit more user options."
+msgstr "Najpierw wprowadź e-mail i hasło. Następnie będziesz mógł edytować więcej opcji użytkownika."
+
+#: templates/admin/auth/user/add_form.html:9
+msgid "Enter a email and password."
+msgstr "Wprowadź e-mail i hasło."
+
+#: templates/admin/index.html:5
+msgid "Django site admin"
+msgstr "Panel administracyjny Django"
+
+#: templates/admin/index.html:8
+msgid "Django administration"
+msgstr "Administracja Django"

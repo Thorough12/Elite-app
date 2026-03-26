@@ -1,0 +1,78 @@
+.custom-day-check {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ced4da;
+  background-color: #f8f9fa;
+  transition: all 0.2s ease;
+  margin-bottom: 10px;
+  cursor: pointer;
+  width: 135px;
+}
+
+.custom-day-check:hover {
+  background-color: #e9ecef;
+  border-color: #adb5bd;
+}
+
+.custom-day-check input:checked+label {
+  font-weight: bold;
+}
+
+.form-check-input:checked[type="checkbox"] {
+  --bs-form-check-bg-image: url(data:image/svg + xml,
+ %3csvgxmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" %3e%3cpathfill="none" stroke="%23fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="m6 10 3 3 6-6" /%3e%3c/svg%3e);
+  background: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.day-name {
+  display: inline-block;
+  padding: 2px 0;
+  color: #212529;
+  /* Normal text color */
+}
+
+.schedule-day-card {
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  margin-top: 5px;
+  border-left: 4px solid var(--primary-color);
+  transition: all 0.3s ease;
+}
+
+.day-selector {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+/* Modal styling */
+.schedule-modal .modal-dialog {
+  max-height: 90vh;
+}
+
+.modal-body-scroll {
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 10px;
+}
+
+.selected-days-summary {
+  background-color: var(--primary-color-10, rgba(150, 103, 224, 0.1));
+  border-left: 3px solid var(--primary-color);
+  padding: 10px;
+  border-radius: 4px;
+}
+
+/* Theme button styling */
+.theme-button {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.theme-button:hover:not(:disabled) {
+  background-color: var(--primary-color-65,
+      rgba(150, 103, 224, 0.8)) !important;
+  border-color: var(--primary-color-65, rgba(150, 103, 224, 0.8)) !important;
+  color: #fff;
+}

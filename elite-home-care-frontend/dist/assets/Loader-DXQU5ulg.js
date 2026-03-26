@@ -1,0 +1,1 @@
+import{j as e}from"./index-DXq5ZNWK.js";function n(){return e.jsx("div",{className:"loader-container",children:e.jsx("div",{className:"spinner",children:e.jsx("div",{className:"spinner-inner"})})})}export{n as default};

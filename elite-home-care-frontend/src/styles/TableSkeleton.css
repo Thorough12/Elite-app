@@ -1,0 +1,44 @@
+/* TableSkeleton.css - Skeleton loader for tables */
+
+.table-skeleton {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-skeleton th,
+.table-skeleton td {
+  padding: 12px;
+  border: none;
+  background: none;
+}
+
+.table-skeleton-row {
+  display: table-row;
+}
+
+.table-skeleton-cell {
+  height: 32px;
+  background: linear-gradient(90deg, #f4f4f4 25%, #eaeaea 50%, #f4f4f4 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.2s infinite linear;
+  border-radius: 4px;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.table-skeleton .table-skeleton-cell:not(:last-child) {
+  margin-right: 8px;
+}
+
+.table-skeleton th {
+  background: none;
+  color: #bdbdbd;
+  font-weight: 400;
+}

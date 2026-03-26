@@ -1,0 +1,13 @@
+python manage.py makemessages -l en --ignore=env/*
+python manage.py compilemessages
+
+
+python manage.py makemessages -l es -l fr -l pt -l ru -l de -l pl -l tl -l zh_HAns -l zh_HAnt -l ht --ignore=env/*
+
+
+
+For CronTab
+
+python manage.py crontab add -- to run cron
+python manage.py crontab show -- to view running
+python manage.py crontab remove -- to remove cron

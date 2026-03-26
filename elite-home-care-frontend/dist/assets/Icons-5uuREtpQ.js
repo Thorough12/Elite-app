@@ -1,0 +1,1 @@
+const e={mail:{type:"ci",name:"CiMail"},lock:{type:"ci",name:"CiLock"},user:{type:"fi",name:"FiUser"},phone:{type:"md",name:"MdPhone"},search:{type:"io5",name:"IoSearch"},mapMarker:{type:"fa",name:"FaMapMarkerAlt"},building:{type:"fa",name:"FaBuilding"}};export{e as i};

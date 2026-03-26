@@ -1,0 +1,1169 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-27 02:56-0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+#: admin/views.py:55
+msgid "User Fetched Successfully"
+msgstr "Itilizatè jwenn avèk siksè"
+
+#: admin/views.py:75
+msgid "User Fetched"
+msgstr "Itilizatè jwenn"
+
+#: admin/views.py:126
+msgid "No Role Found"
+msgstr "Pa gen wòl jwenn"
+
+#: admin/views.py:127
+msgid "User Added Sucecssfully"
+msgstr "Itilizatè ajoute avèk siksè"
+
+#: admin/views.py:160
+msgid "User Edit Sucecssfully"
+msgstr "Itilizatè modifye avèk siksè"
+
+#: admin/views.py:166
+msgid "User Delete Sucecssfully"
+msgstr "Itilizatè efase avèk siksè"
+
+#: admin/views.py:172
+msgid "User fetched Sucecssfully"
+msgstr "Itilizatè jwenn avèk siksè"
+
+#: admin/views.py:195
+msgid "Services Fetched"
+msgstr "Sèvis yo jwenn"
+
+#: admin/views.py:209
+msgid "Services added"
+msgstr "Sèvis yo ajoute"
+
+#: admin/views.py:217 admin/views.py:231 agency/views.py:960
+#: agency/views.py:983
+msgid "Service Not Found"
+msgstr "Sèvis pa jwenn"
+
+#: admin/views.py:223
+msgid "Services edited"
+msgstr "Sèvis yo modifye"
+
+#: admin/views.py:233
+msgid "Services deleted"
+msgstr "Sèvis yo efase"
+
+#: admin/views.py:245
+msgid "Privacy Policy Added"
+msgstr "Règleman sou vi prive ajoute"
+
+#: admin/views.py:257
+msgid "Term & Conditions Added"
+msgstr "Tèm ak kondisyon yo ajoute"
+
+#: agency/views.py:87
+msgid "success"
+msgstr "siksè"
+
+#: agency/views.py:117
+msgid "No Agency Connected"
+msgstr "Pa gen ajans konekte"
+
+#: agency/views.py:183
+msgid "Reports Fetched"
+msgstr "Rapò yo jwenn"
+
+#: agency/views.py:210
+msgid "Given Unique Code is not associated with any office or client"
+msgstr "Kòd inik sa a pa asosye ak okenn biwo oswa kliyan"
+
+#: agency/views.py:216
+msgid "This office user is already connected to an agency"
+msgstr "Itilizatè biwo sa a deja konekte ak yon ajans"
+
+#: agency/views.py:223
+msgid "This client is already connected to an agency"
+msgstr "Kliyan sa a deja konekte ak yon ajans"
+
+#: agency/views.py:229
+msgid "Member Connected to Agency Successfully"
+msgstr "Manm konekte ak ajans avèk siksè"
+
+#: agency/views.py:237
+msgid "Service Fetched"
+msgstr "Sèvis jwenn"
+
+#: agency/views.py:270 agency/views.py:456 agency/views.py:714
+#: agency/views.py:799 agency/views.py:1168
+msgid "Successfull"
+msgstr "Avèk siksè"
+
+#: agency/views.py:287
+msgid "Entered role is not in belongs to user"
+msgstr "Wòl sa a pa pou itilizatè a"
+
+#: agency/views.py:291 agency/views.py:732
+msgid "User Not Created"
+msgstr "Itilizatè pa kreye"
+
+#: agency/views.py:345
+msgid "User added successfully"
+msgstr "Itilizatè ajoute avèk siksè"
+
+#: agency/views.py:368 agency/views.py:587 agency/views.py:789
+#: agency/views.py:820 agency/views.py:867 agency/views.py:889
+#: agency/views.py:956 agency/views.py:1003 agency/views.py:1019
+#: agency/views.py:1043 agency/views.py:2185
+msgid "User Profile Not Found"
+msgstr "Pwofil itilizatè pa jwenn"
+
+#: agency/views.py:374
+msgid "Given role not belongs"
+msgstr "Wòl bay la pa pou itilizatè a"
+
+#: agency/views.py:422 agency/views.py:853
+msgid "Update Successfully"
+msgstr "Mizajou fèt avèk siksè"
+
+#: agency/views.py:440 agency/views.py:1061 agency/views.py:1083
+#: agency/views.py:1104 agency/views.py:1587 agency/views.py:1676
+#: agency/views.py:1704 agency/views.py:1757 agency/views.py:1781
+#: agency/views.py:1808 agency/views.py:1980 agency/views.py:2009
+#: agency/views.py:2035 agency/views.py:2094 agency/views.py:3148
+msgid "Agency Not Found"
+msgstr "Ajans pa jwenn"
+
+#: agency/views.py:480
+msgid "User is not belongs to your agency"
+msgstr "Itilizatè a pa nan ajans ou"
+
+#: agency/views.py:484
+msgid "User Delete succssfully"
+msgstr "Itilizatè efase avèk siksè"
+
+#: agency/views.py:499 agency/views.py:526 agency/views.py:547
+#: agency/views.py:571 agency/views.py:619
+msgid "No Category Found kindly change category type"
+msgstr "Pa gen kategori jwenn, tanpri chanje tip kategori a"
+
+#: agency/views.py:510
+msgid "Folder Fetched Successfully"
+msgstr "Katab jwenn avèk siksè"
+
+#: agency/views.py:529
+msgid "Folder Added Successfully"
+msgstr "Katab ajoute avèk siksè"
+
+#: agency/views.py:531 agency/views.py:552
+msgid "Folder Already Exist"
+msgstr "Katab deja egziste"
+
+#: agency/views.py:550 agency/views.py:574 agency/views.py:622
+msgid "Folder Not Found"
+msgstr "Katab pa jwenn"
+#: agency/views.py:556
+msgid "Folder Updated Successfully"
+msgstr "Katab modifye avèk siksè"
+
+#: agency/views.py:598
+msgid "Folder Found"
+msgstr "Katab jwenn"
+
+#: agency/views.py:636 agency/views.py:645
+msgid "Document name already exist"
+msgstr "Non dokiman an deja egziste"
+
+#: agency/views.py:647
+msgid "Document Added Successfully"
+msgstr "Dokiman ajoute avèk siksè"
+
+#: agency/views.py:670 agency/views.py:2471
+msgid "Fetched Successfully"
+msgstr "Jwenn avèk siksè"
+
+#: agency/views.py:684 agency/views.py:1424
+msgid "Added Successfully"
+msgstr "Ajoute avèk siksè"
+
+#: agency/views.py:773
+msgid "Client added successfully"
+msgstr "Kliyan ajoute avèk siksè"
+
+#: agency/views.py:877
+msgid "Medical Info Added Successfully"
+msgstr "Enfòmasyon medikal ajoute avèk siksè"
+
+#: agency/views.py:915
+msgid "Eligibility Not Found"
+msgstr "Kalifikasyon pa jwenn"
+
+#: agency/views.py:918
+msgid "Eligibility status is not there"
+msgstr "Eta kalifikasyon pa disponib"
+
+#: agency/views.py:923
+msgid "Eligibility Updated Successfully"
+msgstr "Kalifikasyon modifye avèk siksè"
+
+#: agency/views.py:968
+msgid "Care plan already exist"
+msgstr "Plan swen an deja egziste"
+
+#: agency/views.py:969
+msgid "Care Plan Added Successfully"
+msgstr "Plan swen ajoute avèk siksè"
+
+#: agency/views.py:979
+msgid "Careplan Not Found"
+msgstr "Plan swen pa jwenn"
+
+#: agency/views.py:989
+msgid "Careplan Update Successfull"
+msgstr "Plan swen modifye avèk siksè"
+
+#: agency/views.py:1007
+msgid "Checklist Added Successfully"
+msgstr "Lis verifikasyon ajoute avèk siksè"
+
+#: agency/views.py:1026
+msgid "Checklist Not Found"
+msgstr "Lis verifikasyon pa jwenn"
+
+#: agency/views.py:1029
+msgid "Checklist Status Changed"
+msgstr "Eta lis verifikasyon chanje"
+
+#: agency/views.py:1048
+msgid "Tolerance for EVV added successfull"
+msgstr "Tolerans pou EVV ajoute avèk siksè"
+
+#: agency/views.py:1067 agency/views.py:1089 agency/views.py:1110
+#: agency/views.py:1987 agency/views.py:2021 agency/views.py:2053
+#: agency/views.py:3172
+msgid "Successfully fetched"
+msgstr "Jwenn avèk siksè"
+
+#: agency/views.py:1152
+msgid "Schedules fetched successfully"
+msgstr "Orè yo jwenn avèk siksè"
+
+#: agency/views.py:1182
+msgid "Agency Details Not Found"
+msgstr "Detay ajans pa jwenn"
+
+#: agency/views.py:1186
+msgid "Caregiver Details Not Found"
+msgstr "Detay swenè pa jwenn"
+
+#: agency/views.py:1189
+msgid "Member profile Not found"
+msgstr "Pwofil manm pa jwenn"
+
+#: agency/views.py:1211 agency/views.py:1312 agency/views.py:3056
+#: agency/views.py:3101
+msgid "Schedule already exists for this day and time"
+msgstr "Orè deja egziste pou jou ak lè sa a"
+
+#: agency/views.py:1266 agency/views.py:1269
+msgid "New Schedule Created"
+msgstr "Nouvo orè kreye"
+
+#: agency/views.py:1267 agency/views.py:1270
+msgid "New Schedule Created for you, kindly check your schedule"
+msgstr "Nouvo orè kreye pou ou, tanpri tcheke orè ou"
+
+#: agency/views.py:1273
+msgid "Schedule added successfull"
+msgstr "Orè ajoute avèk siksè"
+
+#: agency/views.py:1289
+msgid "Caregiver Not Found in this schedule"
+msgstr "Swenè pa jwenn nan orè sa a"
+
+#: agency/views.py:1292
+msgid "Member Not Found in this schedule"
+msgstr "Manm pa jwenn nan orè sa a"
+#: agency/views.py:1370
+msgid "Schedule Edit Successfully"
+msgstr "Orè modifye avèk siksè"
+
+#: agency/views.py:1379 agency/views.py:3014 agency/views.py:3706
+msgid "Schedule Not Found"
+msgstr "Orè pa jwenn"
+
+#: agency/views.py:1383
+msgid "Schedule Delete Successfully"
+msgstr "Orè efase avèk siksè"
+
+#: agency/views.py:1408
+msgid "Course Found Successfully"
+msgstr "Kou jwenn avèk siksè"
+
+#: agency/views.py:1438 agency/views.py:1455 agency/views.py:1516
+#: agency/views.py:1539
+msgid "Course Category Not Found"
+msgstr "Kategori kou pa jwenn"
+
+#: agency/views.py:1441
+msgid "Edit Successfully"
+msgstr "Modifye avèk siksè"
+
+#: agency/views.py:1457
+msgid "Delete Successfully"
+msgstr "Efase avèk siksè"
+
+#: agency/views.py:1470
+msgid "Course Category Fetched"
+msgstr "Kategori kou jwenn"
+
+#: agency/views.py:1497
+msgid "Course fetched"
+msgstr "Kou jwenn"
+
+#: agency/views.py:1513
+msgid "No Agency Found"
+msgstr "Pa gen ajans ki jwenn"
+
+#: agency/views.py:1522
+msgid "Course Added Successfully"
+msgstr "Kou ajoute avèk siksè"
+
+#: agency/views.py:1536 agency/views.py:1559 agency/views.py:1638
+#: agency/views.py:1659 agency/views.py:3490
+msgid "Course Not Found"
+msgstr "Kou pa jwenn"
+
+#: agency/views.py:1546
+msgid "Course Edit SuccessFully"
+msgstr "Kou modifye avèk siksè"
+
+#: agency/views.py:1561
+msgid "Course Delete SuccessFully"
+msgstr "Kou efase avèk siksè"
+
+#: agency/views.py:1574 agency/views.py:3336 agency/views.py:3363
+msgid "Courses Fetched"
+msgstr "Kou jwenn"
+
+#: agency/views.py:1617
+msgid "Successfull Fetch"
+msgstr "Jwenn avèk siksè"
+
+#: agency/views.py:1635
+msgid "Video Already there"
+msgstr "Videyo deja la"
+
+#: agency/views.py:1647
+msgid "Video Added Successfull"
+msgstr "Videyo ajoute avèk siksè"
+
+#: agency/views.py:1661
+msgid "Video Fetch"
+msgstr "Videyo jwenn"
+
+#: agency/views.py:1692
+msgid "Task Fetched Successfully"
+msgstr "Tach jwenn avèk siksè"
+
+#: agency/views.py:1707 agency/views.py:1727
+msgid "Office Staff Not Found"
+msgstr "Anplwaye biwo pa jwenn"
+
+#: agency/views.py:1709
+msgid "Task Already Exist"
+msgstr "Tach deja egziste"
+
+#: agency/views.py:1712
+msgid "Task Added Successfully"
+msgstr "Tach ajoute avèk siksè"
+
+#: agency/views.py:1722 agency/views.py:1745
+msgid "Task Not Found"
+msgstr "Tach pa jwenn"
+
+#: agency/views.py:1736
+msgid "Task Updated Successfully"
+msgstr "Tach modifye avèk siksè"
+
+#: agency/views.py:1747
+msgid "Task Deleted Successfully"
+msgstr "Tach efase avèk siksè"
+
+#: agency/views.py:1769 agency/views.py:1792
+msgid "Compliance Forms Fetched Successfully"
+msgstr "Fòm konformite jwenn avèk siksè"
+
+#: agency/views.py:1814
+msgid "Compliance Form Already Exists"
+msgstr "Fòm konformite deja egziste"
+
+#: agency/views.py:1878
+msgid "Error processing compliance form"
+msgstr "Erè pandan w ap trete fòm konformite"
+
+#: agency/views.py:1880
+msgid "Compliance Form Added Successfully"
+msgstr "Fòm konformite ajoute avèk siksè"
+
+#: agency/views.py:1889 agency/views.py:1905
+msgid "Form Not Found"
+msgstr "Fòm pa jwenn"
+
+#: agency/views.py:1895
+msgid "Form Update Successfully"
+msgstr "Fòm modifye avèk siksè"
+
+#: agency/views.py:1910
+msgid "Pdf Deleted Successfully"
+msgstr "PDF efase avèk siksè"
+
+#: agency/views.py:1918
+msgid "Compliance Form Not Found"
+msgstr "Fòm konformite pa jwenn"
+
+#: agency/views.py:1920
+msgid "Compliance Form Fetched Successfully"
+msgstr "Fòm konformite jwenn avèk siksè"
+
+#: agency/views.py:1935 agency/views.py:2831
+msgid "Office User Not Found"
+msgstr "Itilizatè biwo pa jwenn"
+
+#: agency/views.py:1937
+msgid "Client/Caregiver Not Selected, Please Choose one User"
+msgstr "Kliyan/Swenè pa chwazi, tanpri chwazi yon itilizatè"
+
+#: agency/views.py:1943 agency/views.py:4014
+msgid "Form Field Not Found"
+msgstr "Chan fòm pa jwenn"
+
+#: agency/views.py:1964 agency/views.py:4030
+msgid "Form Response Not Found"
+msgstr "Repons fòm pa jwenn"
+#: agency/views.py:1968
+msgid "Download Successfully"
+msgstr "Telechajman fèt avèk siksè"
+
+#: agency/views.py:2041
+msgid "Successfully added"
+msgstr "Ajoute avèk siksè"
+
+#: agency/views.py:2051 agency/views.py:2063 agency/views.py:2080
+#: agency/views.py:3944
+msgid "Job Not Found"
+msgstr "Travay pa jwenn"
+
+#: agency/views.py:2071
+msgid "Successfully edited"
+msgstr "Modifye avèk siksè"
+
+#: agency/views.py:2082
+msgid "Successfully deleted"
+msgstr "Efase avèk siksè"
+
+#: agency/views.py:2126
+msgid "EVV Fetched Successfull"
+msgstr "EVV jwenn avèk siksè"
+
+#: agency/views.py:2141 agency/views.py:2247 agency/views.py:2280
+#: agency/views.py:2429 agency/views.py:3375
+msgid "Caregiver Not Found"
+msgstr "Swenè pa jwenn"
+
+#: agency/views.py:2164
+msgid "View Attendance Successfull"
+msgstr "Prezans wè avèk siksè"
+
+#: agency/views.py:2229 agency/views.py:2265
+msgid "Fetched Attendance"
+msgstr "Prezans jwenn"
+
+#: agency/views.py:2284 agency/views.py:3658 agency/views.py:3718
+#: agency/views.py:3760
+msgid "Attendance Not Found"
+msgstr "Prezans pa jwenn"
+
+#: agency/views.py:2289
+msgid "Attendance Fetched Successfully"
+msgstr "Prezans jwenn avèk siksè"
+
+#: agency/views.py:2307
+msgid "Checkout time should be greater than checkin"
+msgstr "Lè pou sòti dwe pi gwo pase lè antre"
+
+#: agency/views.py:2315
+msgid "Changes Attendance Successfully"
+msgstr "Chanjman prezans fèt avèk siksè"
+
+#: agency/views.py:2414
+msgid "EVV Fetched Successfully"
+msgstr "EVV jwenn avèk siksè"
+
+#: agency/views.py:2493 agency/views.py:2530 agency/views.py:2554
+#: agency/views.py:2573
+msgid "You Are not associate with an agency"
+msgstr "Ou pa asosye ak okenn ajans"
+
+#: agency/views.py:2512 agency/views.py:2580
+msgid "Payroll Fetched"
+msgstr "Lis peman jwenn"
+
+#: agency/views.py:2537
+msgid "Payroll already exists for this time period"
+msgstr "Lis peman deja egziste pou peryòd sa a"
+
+#: agency/views.py:2540
+msgid "Payroll Added, It is in process"
+msgstr "Lis peman ajoute, li nan pwosesis"
+
+#: agency/views.py:2557 agency/views.py:2576
+msgid "Payrole Not Found"
+msgstr "Lis peman pa jwenn"
+
+#: agency/views.py:2561
+msgid "Payroll Edited"
+msgstr "Lis peman modifye"
+
+#: agency/views.py:2591
+msgid "Fetched"
+msgstr "Jwenn"
+
+#: agency/views.py:2678 agency/views.py:2759 agency/views.py:2791
+msgid "Review Fetched Successfully"
+msgstr "Revizyon jwenn avèk siksè"
+
+#: agency/views.py:2747
+msgid "Reviewee Not Found"
+msgstr "Moun pou revize a pa jwenn"
+
+#: agency/views.py:2804
+msgid "No Task Found"
+msgstr "Pa gen tach ki jwenn"
+
+#: agency/views.py:2809
+msgid "Review Update Successfully"
+msgstr "Revizyon modifye avèk siksè"
+
+#: agency/views.py:2817
+msgid "No Schedule Found"
+msgstr "Pa gen orè ki jwenn"
+
+#: agency/views.py:2819
+msgid "Schedule is not re-scheduled"
+msgstr "Orè a pa re-chanje"
+
+#: agency/views.py:2823
+msgid "Reschedule Accepted"
+msgstr "Re-òganizasyon aksepte"
+
+#: agency/views.py:2843 profile_app/views.py:205
+msgid "Password Changed Successfully"
+msgstr "Modpas chanje avèk siksè"
+
+#: agency/views.py:2857 agency/views.py:2873 agency/views.py:2906
+#: auth_app/views.py:75
+msgid "No User Found"
+msgstr "Pa gen itilizatè ki jwenn"
+
+#: agency/views.py:2860
+msgid "Radius Changed Successfully"
+msgstr "Reyon chanje avèk siksè"
+
+#: agency/views.py:2870
+msgid "Data Not Found due to wrong status"
+msgstr "Done pa jwenn akoz move estati"
+
+#: agency/views.py:2875 agency/views.py:2908
+msgid "You are not connect to any agency"
+msgstr "Ou pa konekte ak okenn ajans"
+
+#: agency/views.py:2893 agency/views.py:2937
+msgid "Schedule Fetched Successfull"
+msgstr "Orè jwenn avèk siksè"
+
+#: agency/views.py:2962
+msgid "Schedule details fetched"
+msgstr "Detay orè jwenn"
+#: agency/views.py:2985 agency/views.py:2997 agency/views.py:3815
+msgid "Member Not Found"
+msgstr "Manm pa jwenn"
+
+#: agency/views.py:2987
+msgid "You need to send schedule id"
+msgstr "Ou bezwen voye ID orè a"
+
+#: agency/views.py:3000
+msgid "Change Residence Address Successfully"
+msgstr "Chanjman adrès rezidans fèt avèk siksè"
+
+#: agency/views.py:3017
+msgid "Schedule Status is not there"
+msgstr "Estati orè a pa disponib"
+
+#: agency/views.py:3031
+msgid "Schedule Rejected"
+msgstr "Orè refize"
+
+#: agency/views.py:3032
+msgid "Schedule is Rejected, kindly check schedule"
+msgstr "Orè a refize, tanpri tcheke orè a"
+
+#: agency/views.py:3034
+msgid "Schedule removed from your scheduled list"
+msgstr "Orè a retire nan lis orè ou"
+
+#: agency/views.py:3059
+msgid "Your Reschedule Is not approved by office kindly wait till it approve"
+msgstr "Re-òganizasyon ou a poko apwouve pa biwo a, tanpri tann jiskaske li apwouve"
+
+#: agency/views.py:3067 agency/views.py:3071 agency/views.py:3075
+msgid "Schedule Accepted"
+msgstr "Orè aksepte"
+
+#: agency/views.py:3068 agency/views.py:3072
+msgid "Your Schedule is Accepted, kindly check schedule"
+msgstr "Orè ou a aksepte, tanpri tcheke orè a"
+
+#: agency/views.py:3076
+msgid "Schedule is Accepted, kindly check schedule"
+msgstr "Orè a aksepte, tanpri tcheke orè a"
+
+#: agency/views.py:3078
+msgid "Schedule Accepted kindly checkin when you reach in client's location"
+msgstr "Orè aksepte, tanpri fè chèk-an lè ou rive nan lokal kliyan an"
+
+#: agency/views.py:3081
+msgid "You can't reschedule only caregiver will, thank you"
+msgstr "Ou pa ka re-òganize, sèlman swenè a kapab, mèsi"
+
+#: agency/views.py:3130
+msgid "Shift Reschedule"
+msgstr "Re-òganizasyon chanjman"
+
+#: agency/views.py:3131
+msgid "One Shift Reschedule , kindly check schedule"
+msgstr "Yon chanjman chanjman, tanpri tcheke orè a"
+
+#: agency/views.py:3133
+msgid "Reschedule Successfully"
+msgstr "Re-òganizasyon fèt avèk siksè"
+
+#: agency/views.py:3192
+msgid "Fetched SuccessFully"
+msgstr "Jwenn avèk siksè"
+
+#: agency/views.py:3232
+msgid "View Caregiver Successfully"
+msgstr "Gade swenè avèk siksè"
+
+#: agency/views.py:3246
+msgid "Only member can view their careplans"
+msgstr "Sèlman manm yo ka wè plan swen yo"
+
+#: agency/views.py:3262
+msgid "Careplan Fetched Successfull"
+msgstr "Plan swen jwenn avèk siksè"
+
+#: agency/views.py:3389
+msgid "Courses Dashboard"
+msgstr "Tablo kontwòl kou yo"
+
+#: agency/views.py:3401
+msgid "No course found"
+msgstr "Pa gen kou ki jwenn"
+
+#: agency/views.py:3418
+msgid "Video Fetched"
+msgstr "Videyo jwenn"
+
+#: agency/views.py:3433 agency/views.py:3448
+msgid "Caregiver profile not found"
+msgstr "Pwofil swenè pa jwenn"
+
+#: agency/views.py:3435
+msgid "Started watching video"
+msgstr "Kòmanse gade videyo a"
+
+#: agency/views.py:3473
+msgid "Marked as watched"
+msgstr "Make kòm gade"
+
+#: agency/views.py:3487
+msgid "Agency Profile Not Found"
+msgstr "Pwofil ajans pa jwenn"
+
+#: agency/views.py:3547
+msgid "First Complete All Session/Video"
+msgstr "Premye konplete tout sesyon/videyo"
+
+#: agency/views.py:3548
+msgid "Certificate Created"
+msgstr "Sètifika kreye"
+
+#: agency/views.py:3571
+msgid "Certificated Fetched"
+msgstr "Sètifika jwenn"
+
+#: agency/views.py:3593
+msgid "Already have attendance for the day"
+msgstr "Ou deja gen prezans pou jounen an"
+
+#: agency/views.py:3597
+msgid "Check Out Previous log in first"
+msgstr "Fè chèk-soti sou anrejistreman anvan an premye"
+
+#: agency/views.py:3610
+msgid "Schedule is not there for today"
+msgstr "Pa gen orè pou jodi a"
+
+#: agency/views.py:3617 agency/views.py:3728 agency/views.py:3769
+msgid "Schedule Location is not there"
+msgstr "Kote orè a pa disponib"
+
+#: agency/views.py:3635 agency/views.py:3787
+msgid "You are not in client location"
+msgstr "Ou pa nan lokal kliyan an"
+#: agency/views.py:3649
+msgid "Attendance Added Successfully"
+msgstr "Prezans ajoute avèk siksè"
+
+#: agency/views.py:3661
+msgid "You Checkout Already for the day"
+msgstr "Ou deja fè chèk-soti pou jounen an"
+
+#: agency/views.py:3664
+msgid "Action Not Belongs to Our Service"
+msgstr "Aksyon sa a pa fè pati sèvis nou an"
+
+#: agency/views.py:3685
+#, python-brace-format
+msgid "Attendance "
+msgstr "Prezans "
+
+#: agency/views.py:3694
+msgid "Schedule Careplan Not Found"
+msgstr "Plan swen pou orè pa jwenn"
+
+#: agency/views.py:3697
+msgid "Mark as Done"
+msgstr "Make kòm fè"
+
+#: agency/views.py:3708
+msgid "Note Added Successfull"
+msgstr "Nòt ajoute avèk siksè"
+
+#: agency/views.py:3721
+msgid "You Already Checkout for the day"
+msgstr "Ou deja fè chèk-soti pou jounen an"
+
+#: agency/views.py:3742 agency/views.py:3743
+msgid "Caregiver is out of Client Location"
+msgstr "Swenè pa nan lokal kliyan an"
+
+#: agency/views.py:3745
+msgid "Attendance Check Successfull"
+msgstr "Chèk prezans fèt avèk siksè"
+
+#: agency/views.py:3802
+msgid "Attendance Checkout Successfully"
+msgstr "Chèk-soti prezans fèt avèk siksè"
+
+#: agency/views.py:3847
+msgid "New Emergency Schedule Created"
+msgstr "Nouvo orè ijans kreye"
+
+#: agency/views.py:3848
+msgid "New Emergency Schedule Created, kindly check in your emergency schedule"
+msgstr "Nouvo orè ijans kreye, tanpri tcheke nan orè ijans ou"
+
+#: agency/views.py:3850
+msgid "Emergency Schedule added Successfully"
+msgstr "Orè ijans ajoute avèk siksè"
+
+#: agency/views.py:3901
+msgid "EVV Fetched"
+msgstr "EVV jwenn"
+
+#: agency/views.py:3926
+msgid "Job Fetched Successfully"
+msgstr "Travay jwenn avèk siksè"
+
+#: agency/views.py:3947
+msgid "Job Applied Successfully"
+msgstr "Aplikasyon pou travay fèt avèk siksè"
+
+#: agency/views.py:3973
+msgid "Upcoming Assessment Fetched"
+msgstr "Evalyasyon k ap vini jwenn"
+
+#: agency/views.py:4000 agency/views.py:4017
+msgid "Form Retrieve Successfully"
+msgstr "Fòm jwenn avèk siksè"
+
+#: agency/views.py:4037
+msgid "Signed Successfully"
+msgstr "Siyen avèk siksè"
+
+#: auth_app/utils.py:148
+msgid "Login Successfully, Scan QR Code with Authenticator App"
+msgstr "Konekte avèk siksè, eskane kòd QR ak aplikasyon otantifikatè a"
+
+#: auth_app/utils.py:160
+msgid "Invalid code. Please try again."
+msgstr "Kòd pa valab. Tanpri eseye ankò"
+
+#: auth_app/utils.py:168
+msgid "User Created Successfully"
+msgstr "Itilizatè kreye avèk siksè"
+
+#: auth_app/utils.py:196 auth_app/utils.py:199
+msgid "Login successfully"
+msgstr "Konekte avèk siksè"
+
+#: auth_app/views.py:85
+msgid "Wrong OTP"
+msgstr "OTP pa kòrèk"
+
+#: auth_app/views.py:88
+msgid "Your Account Already Verified kindly login"
+msgstr "Kont ou deja verifye, tanpri konekte"
+
+#: auth_app/views.py:102
+msgid "Verify successfully"
+msgstr "Verifye avèk siksè"
+#: auth_app/views.py:114
+msgid "Invalid Credentials"
+msgstr "Kredansyèl pa valab"
+
+#: auth_app/views.py:153
+msgid "Verify Your Account With OTP"
+msgstr "Verifye kont ou ak OTP"
+
+#: auth_app/views.py:165
+msgid "Verify Through Authenticator app"
+msgstr "Verifye atravè aplikasyon otantifikatè a"
+
+#: auth_app/views.py:176
+msgid "Invalid User Id"
+msgstr "Id itilizatè pa valab"
+
+#: auth_app/views.py:214
+msgid "Role Not Found"
+msgstr "Wòl pa jwenn"
+
+#: auth_app/views.py:254
+msgid "Not Given refresh token"
+msgstr "Pa bay token rafrechisman"
+
+#: auth_app/views.py:259
+msgid "TOKEN_INVALID"
+msgstr "TOKEN PA VALAB"
+
+#: auth_app/views.py:264
+msgid "No User Found With This Refresh Token"
+msgstr "Pa jwenn itilizatè ak token rafrechisman sa a"
+
+#: auth_app/views.py:272 auth_app/views.py:294
+msgid "Access Token Refresh successfully"
+msgstr "Token aksè rafrechi avèk siksè"
+
+#: auth_app/views.py:311
+msgid "User not found"
+msgstr "Itilizatè pa jwenn"
+
+#: auth_app/views.py:329
+msgid "Email sent successfully"
+msgstr "Imèl voye avèk siksè"
+
+#: auth_app/views.py:345 auth_app/views.py:356 auth_app/views.py:380
+#: auth_app/views.py:410 auth_app/views.py:419
+msgid "OTP expired"
+msgstr "OTP ekspire"
+
+#: auth_app/views.py:352 auth_app/views.py:415
+msgid "Invalid OTP"
+msgstr "OTP pa valab"
+
+#: auth_app/views.py:363
+msgid "OTP verified successfully"
+msgstr "OTP verifye avèk siksè"
+
+#: auth_app/views.py:384
+msgid "Kindly Verify with OTP first"
+msgstr "Tanpri verifye ak OTP an premye"
+
+#: auth_app/views.py:387 profile_app/views.py:201
+msgid "Both new password and confirm password should be same"
+msgstr "Tou de nouvo modpas ak konfimasyon modpas la dwe menm bagay"
+
+#: auth_app/views.py:394 auth_app/views.py:427
+msgid "Password updated successfully"
+msgstr "Modpas mete ajou avèk siksè"
+
+#: auth_app/views.py:443
+msgid "Invalid email"
+msgstr "Imèl pa valab"
+
+#: auth_app/views.py:456
+msgid "OTP Resend Successfully"
+msgstr "OTP re-voiye avèk siksè"
+
+#: auth_app/views.py:474
+msgid "Logout Successfully"
+msgstr "Dekonekte avèk siksè"
+
+#: auth_app/views.py:482
+msgid "Send Refresh token for logout"
+msgstr "Voye token rafrechisman pou dekonekte"
+
+#: config/django/base.py:174
+msgid "English"
+msgstr "Anglè"
+
+#: config/django/base.py:175
+msgid "German"
+msgstr "Alman"
+
+#: config/settings/unfold.py:38
+msgid "Dashboard"
+msgstr "Tablodbò"
+
+#: config/settings/unfold.py:49
+msgid "User"
+msgstr "Itilizatè"
+
+#: config/settings/unfold.py:60
+msgid "Client Profile"
+msgstr "Pwofil Kliyan"
+
+#: config/settings/unfold.py:71
+msgid "Office Profile"
+msgstr "Pwofil Biwo"
+
+#: config/settings/unfold.py:82
+msgid "Service"
+msgstr "Sèvis"
+
+#: config/settings/unfold.py:93
+msgid "Course Category"
+msgstr "Kategori Kous"
+
+#: config/settings/unfold.py:100
+msgid "CMS"
+msgstr "CMS"
+
+#: config/settings/unfold.py:105
+msgid "Privacy Policy"
+msgstr "Règleman sou vi prive"
+
+#: config/settings/unfold.py:110
+msgid "Terms & Conditions"
+msgstr "Tèm ak Kondisyon"
+
+#: config/settings/unfold.py:115
+msgid "Support"
+msgstr "Sipò"
+
+#: config/settings/unfold.py:126
+msgid "Audit Log"
+msgstr "Jounal Odit"
+
+#: config/settings/unfold.py:143
+msgid "Crud Events"
+msgstr "Evènman CRUD"
+
+#: config/settings/unfold.py:147
+msgid "Login Events"
+msgstr "Evènman koneksyon"
+
+#: config/settings/unfold.py:151
+msgid "Request Events"
+msgstr "Evènman demann"
+
+#: core/errors.py:32
+msgid "Not Found"
+msgstr "Pa jwenn"
+
+#: core/errors.py:36
+msgid "Object does not exist"
+msgstr "Objè a pa egziste"
+
+#: core/errors.py:40
+msgid "Permission denied"
+msgstr "Pèmisyon refize"
+
+#: core/errors.py:56
+msgid "Validation error"
+msgstr "Erè validasyon"
+
+#: core/errors.py:60
+msgid "Suspicious request"
+msgstr "Demann sispèk"
+
+#: core/errors.py:64
+msgid "Bad request"
+msgstr "Move demann"
+
+#: core/errors.py:85
+msgid "Email address already exists"
+msgstr "Adrès imel la deja egziste"
+
+#: core/errors.py:87
+msgid "Username already exists"
+msgstr "Non itilizatè a deja egziste"
+
+#: core/errors.py:89
+msgid "social_security_number already exists"
+msgstr "Nimewo sekirite sosyal la deja egziste"
+
+#: core/errors.py:91
+msgid "Phone number already exists"
+msgstr "Nimewo telefòn nan deja egziste"
+
+
+#: core/errors.py:93
+msgid "A record with this information already exists in the system."
+msgstr "Yon anrejistreman ak enfòmasyon sa yo deja egziste nan sistèm nan"
+
+#: core/errors.py:95
+msgid "Referenced record does not exist"
+msgstr "Anrejistreman referansye a pa egziste"
+
+#: core/errors.py:95
+msgid "The referenced record does not exist or has been deleted."
+msgstr "Anrejistreman referansye a pa egziste oswa li te efase"
+#: core/errors.py:97
+msgid "Data integrity error"
+msgstr "Erè entegrite done"
+
+#: core/errors.py:99
+msgid "Database error"
+msgstr "Erè baz done"
+
+#: core/views.py:39
+msgid "Privacy Policy fetched"
+msgstr "Règleman sou vi prive jwenn"
+
+#: core/views.py:47
+msgid "Term & Conditions fetched"
+msgstr "Tèm ak kondisyon jwenn"
+
+#: core/views.py:92
+msgid "File Size should not be more that 5MB"
+msgstr "Gwosè fichye a pa dwe plis pase 5MB"
+
+#: core/views.py:97
+msgid "File type should be PNG, JPG, JPEG or GIF or pdf or docx or doc"
+msgstr "Kalite fichye a dwe PNG, JPG, JPEG, GIF, PDF, DOCX oswa DOC"
+
+#: core/views.py:117
+msgid "Error occurs in image opening or in s3 bucket"
+msgstr "Yon erè rive pandan l ap louvri imaj oswa nan bokit S3"
+
+#: core/views.py:120 core/views.py:154
+msgid "File Upload Successfully"
+msgstr "Fichye telechaje avèk siksè"
+
+#: core/views.py:128
+msgid "File Size should not be more that 100MB"
+msgstr "Gwosè fichye a pa dwe plis pase 100MB"
+
+#: core/views.py:134
+msgid "File type should be mp4 or mov or avi or wmv or flv or mkv webm or mpeg or mpg or 3gp or m4v"
+msgstr "Kalite fichye a dwe youn nan: MP4, MOV, AVI, WMV, FLV, MKV, WEBM, MPEG, MPG, 3GP oswa M4V"
+
+#: core/views.py:151
+msgid "Error occurs in File opening or in s3 bucket"
+msgstr "Yon erè rive pandan l ap louvri fichye oswa nan bokit S3"
+
+#: core/views.py:161
+msgid "File Size should not be more than 20MB"
+msgstr "Gwosè fichye a pa dwe plis pase 20MB"
+
+#: core/views.py:169
+msgid "File type should be one of: mp3, wav, m4a, aac, ogg, flac, webm, amr, mp4"
+msgstr "Kalite fichye a dwe youn nan: MP3, WAV, M4A, AAC, OGG, FLAC, WEBM, AMR oswa MP4"
+
+#: core/views.py:184
+msgid "Error occurs in file opening or in S3 bucket"
+msgstr "Yon erè rive pandan l ap louvri fichye oswa nan bokit S3"
+
+#: core/views.py:187
+msgid "Audio uploaded successfully"
+msgstr "Fichye odyo telechaje avèk siksè"
+
+#: core/views.py:199
+msgid "User not Found"
+msgstr "Itilizatè pa jwenn"
+
+#: core/views.py:213
+msgid "FCM Token Saved Successfully"
+msgstr "Token FCM sove avèk siksè"
+
+#: core/views.py:234 core/views.py:248
+msgid "Notification Fetched"
+msgstr "Notifikasyon jwenn"
+
+#: core/views.py:260 core/views.py:273
+msgid "No Notification Found"
+msgstr "Pa gen notifikasyon jwenn"
+
+#: core/views.py:263 core/views.py:275
+msgid "Notification read successfully"
+msgstr "Notifikasyon li avèk siksè"
+
+#: core/views.py:315
+msgid "Testing successfully done"
+msgstr "Tès fèt avèk siksè"
+
+#: profile_app/views.py:131
+msgid "User Update Successfully"
+msgstr "Itilizatè mete ajou avèk siksè"
+
+#: profile_app/views.py:162
+msgid "Language Change Successfully"
+msgstr "Lang chanje avèk siksè"
+
+#: profile_app/views.py:183
+msgid "You Already Use 2FA"
+msgstr "Ou deja itilize 2FA"
+
+#: profile_app/views.py:184
+msgid "Two Factor Authentication turned off"
+msgstr "Otantifikasyon de faktè fèmen"
+
+#: profile_app/views.py:199
+msgid "Old Password Incorrect"
+msgstr "Ansyen modpas pa kòrèk"
+
+#: profile_app/views.py:230
+msgid "User delete Successfully"
+msgstr "Itilizatè efase avèk siksè"
+
+#: templates/admin/auth/user/add_form.html:7
+msgid "First, enter a email and password. Then, you’ll be able to edit more user options."
+msgstr "Premye, antre yon imèl ak modpas. Apre sa, w ap kapab modifye plis opsyon itilizatè yo."
+
+#: templates/admin/auth/user/add_form.html:9
+msgid "Enter a email and password."
+msgstr "Antre yon imèl ak modpas."
+
+#: templates/admin/index.html:5
+msgid "Django site admin"
+msgstr "Administratè sit Django"
+
+#: templates/admin/index.html:8
+msgid "Django administration"
+msgstr "Administrasyon Django"

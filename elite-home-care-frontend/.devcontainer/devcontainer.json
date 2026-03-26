@@ -1,0 +1,19 @@
+{
+  "name": "Elite Home Care Dev",
+  "build": {
+    "dockerfile": "../Dockerfile"
+  },
+  "remoteUser": "root",
+  "workspaceFolder": "/workspaces/elite-home-care-react",
+  "postCreateCommand": "npm install",
+  "forwardPorts": [3000],
+
+  "mounts": [
+    "type=volume,source=elitehome-node-modules,target=/workspaces/elite-home-care-react/node_modules"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": ["esbenp.prettier-vscode", "dbaeumer.vscode-eslint"]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{% extends 'unfold/layouts/base_simple.html' %} 
+{% load cache humanize i18n unfold %} 
+{% block breadcrumbs %}
+{% endblock %} 
+{% block title %} {% if subtitle %} {{ subtitle }} | {% endif %} {{ title }} | {{ site_title|default:_('Django site admin') }} {% endblock %} {% block branding %}
+<h1 id="site-name">
+  <a href="{% url 'admin:index' %}">
+    {{ site_header|default:_('Django administration') }}
+  </a>
+</h1>
+{% endblock %} {% block content %}
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+  <!-- Total Agency -->
+  <div class="bg-white border border-gray-200 rounded-lg p-6 shadow flex flex-col items-center">
+    <h2 class="text-lg font-semibold text-gray-800">Total Company</h2>
+    <p class="text-3xl mt-2 text-blue-600">{{ agency }}</p>
+  </div>
+
+  <!-- Total Office Staff -->
+  <div class="bg-white border border-gray-200 rounded-lg p-6 shadow flex flex-col items-center">
+    <h2 class="text-lg font-semibold text-gray-800">Total Office Staff</h2>
+    <p class="text-3xl mt-2 text-blue-600">{{ office }}</p>
+  </div>
+
+  <!-- Total Client -->
+  <div class="bg-white border border-gray-200 rounded-lg p-6 shadow flex flex-col items-center">
+    <h2 class="text-lg font-semibold text-gray-800">Total Client</h2>
+    <p class="text-3xl mt-2 text-green-600">{{ client }}</p>
+  </div>
+
+  <!-- Active User -->
+  <div class="bg-white border border-gray-200 rounded-lg p-6 shadow flex flex-col items-center">
+    <h2 class="text-lg font-semibold text-gray-800">Active User</h2>
+    <p class="text-3xl mt-2 text-green-600">{{ active }}</p>
+  </div>
+</div>
+
+<div style="width: 800px"><canvas id="acquisitions"></canvas></div>
+<br>
+<h1>Users Per Month</h1>
+
+<script>
+  (async function () {
+    const data = {{data}}
+    new Chart(document.getElementById("acquisitions"), {
+      type: "bar",
+      data: {
+        labels: {{labels}},
+        datasets: [
+          {
+            label: "Acquisitions by month",
+            data,
+          },
+        ],
+      },
+    });
+  })();
+</script>
+{% endblock %}

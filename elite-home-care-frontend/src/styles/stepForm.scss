@@ -1,0 +1,200 @@
+/* filepath: /home/wadmin/Documents/projects/MERN/elite-home/src/styles/stepForm.scss */
+
+/* Step Form Styling */
+.step-form-modal {
+  .modal-dialog {
+    max-width: 850px;
+  }
+
+  .modal-content {
+    border-radius: 20px;
+    overflow: hidden;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+  }
+
+  .modal-header {
+    border-bottom: 1px solid #e9e5f3;
+    padding: 20px 30px;
+
+    h3 {
+      font-weight: 600;
+      font-size: 24px;
+      color: #504e56;
+      margin: 0;
+    }
+
+    .btn-close {
+      opacity: 1;
+      box-shadow: none;
+      outline: none;
+    }
+  }
+
+  .modal-body {
+    padding: 25px 30px;
+  }
+}
+
+.step-form-container {
+  padding: 0;
+}
+
+.step-indicator {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+  position: relative;
+  padding: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 40px;
+    right: 40px;
+    height: 1px;
+    background-color: #e9e5f3;
+    z-index: 0;
+  }
+
+  .step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 15px;
+    cursor: default;
+    z-index: 1;
+
+    &.completed {
+      cursor: pointer;
+    }
+
+    &.active span {
+      background-color: #9667e0;
+      color: #fff;
+      border-color: #9667e0;
+    }
+
+    &.completed span {
+      background-color: #9667e0;
+      color: #fff;
+      border-color: #9667e0;
+    }
+
+    span {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      border: 1px solid #e9e5f3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7c7c7c;
+      font-weight: 600;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .step-number {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      border: 1px solid #e9e5f3;
+      color: #7c7c7c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 18px;
+      z-index: 1;
+      transition: all 0.3s;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    &.active .step-number {
+      background-color: #9667e0;
+      color: white;
+      border-color: #9667e0;
+    }
+
+    &.completed .step-number {
+      background-color: #9667e0;
+      color: white;
+      border-color: #9667e0;
+    }
+
+    .step-title {
+      font-size: 14px;
+      margin-top: 8px;
+      color: #7c7c7c;
+      font-weight: 500;
+      text-align: center;
+      max-width: 100px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: none; /* Hidden as per the design shown in the image */
+    }
+
+    &.active .step-title {
+      color: #9667e0;
+      font-weight: 600;
+    }
+
+    &.completed .step-title {
+      color: #9667e0;
+    }
+  }
+}
+
+.step-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+
+  button {
+    min-width: 120px;
+    font-weight: 500;
+
+    svg {
+      margin-right: 5px;
+      margin-left: 5px;
+    }
+  }
+}
+
+.form-group {
+  margin-bottom: 20px;
+
+  label {
+    font-weight: 500;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  // .invalid-feedback {
+  //   color: #dc3545;
+  //   font-size: 80%;
+  //   margin-top: 4px;
+  // }
+}
+
+textarea.form-control {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.is-invalid {
+  border-color: #dc3545 !important;
+
+  &:focus {
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25) !important;
+  }
+}

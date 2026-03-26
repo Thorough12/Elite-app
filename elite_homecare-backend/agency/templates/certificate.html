@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+{%load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Training Certificate</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            padding: 60px;
+            background: linear-gradient(to bottom, #f3f0ff, #fef6f9);
+            border: 10px dotted #ccc;
+            border-radius: 30px;
+            width: 800px;
+            margin: auto;
+        }
+
+        .certificate-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #4461bf;
+            letter-spacing: 2px;
+        }
+
+        .presented {
+            margin-top: 30px;
+            font-size: 18px;
+            color: #444;
+        }
+
+        .name {
+            font-size: 40px;
+            font-weight: bold;
+            color: #3d59b0;
+            margin: 20px 0;
+        }
+
+        .details {
+            font-size: 16px;
+            margin-top: 20px;
+            color: #555;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+
+        .icon {
+            margin-top: 40px;
+        }
+
+        .icon img {
+            width: 60px;
+            opacity: 0.85;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            font-size: 14px;
+            padding: 0 50px;
+            color: #666;
+        }
+
+        .footer-block {
+            text-align: center;
+            width: 250px;
+        }
+
+        .footer-block .value {
+            font-size: 16px;
+            color: #000;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .footer-block .label {
+            border-top: 1px solid #999;
+            padding-top: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="certificate-title">TRAINING CERTIFICATE</div>
+    <div class="presented">Proudly Presented To</div>
+    <div class="name">{{name}}</div>
+    <div class="details">
+        Has successfully completed the <strong>{{course_name}}</strong><br>
+        Presented by <strong>{{agency_name}}</strong><br>
+        Comprising 30 educational videos on core caregiver responsibilities and patient care.
+    </div>
+
+    <div class="icon">
+        <img src="{% static 'images/medical_heart.png'%}" alt="Heart Icon">
+    </div>
+
+    <div class="footer">
+        <div class="footer-block">
+            <div class="value">{{issue_date}}</div>
+            <div class="label">Issued Date</div>
+        </div>
+        <div class="footer-block">
+            <div class="value">{{authorized_sign}}</div>
+            <div class="label">Authorized Signature</div>
+        </div>
+    </div>
+</body>
+</html>
