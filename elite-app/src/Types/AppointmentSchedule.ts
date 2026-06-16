@@ -24,6 +24,7 @@ export interface Schedule {
   client_photo: string;
   client_description?: string;
   caregiver_description?: string;
+  type?: "Recurring Schedule" | "Fixed Schedule";
 }
 
 export interface Pagination {
@@ -147,6 +148,7 @@ export interface ScheduleDetails {
   special_notes: string;
   schedule_careplan: CarePlan[]
   notes: VoiceNote[]
+  type?: "Fixed Schedule" | "Recurring Schedule";
 }
 
 export interface ScheduleDetailsResponse {

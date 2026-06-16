@@ -145,12 +145,24 @@ export const EmergencyDetailsScreen = () => {
                           resizeMode="contain"
                         />
                         <BlankSpace width={wp(2)} />
-                        <CustomText
-                          text={formatToMMDDYYYY(item?.date)}
-                          fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_1x, textSize.small_1x)}
-                          fontFamily={FontsVariant.FigtreeRegular}
-                          color={Colors.secondary_001}
-                        />
+
+                        {
+                          schedule?.type === 'Recurring Schedule' ? (
+                            <CustomText
+                              text={`${item?.day}`}
+                              fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_3x)}
+                              fontFamily={FontsVariant.FigtreeRegular}
+                              color={Colors.secondary_001}
+                            />
+                          ) : (
+                            <CustomText
+                              text={formatToMMDDYYYY(item?.date)}
+                              fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_1x, textSize.small_1x)}
+                              fontFamily={FontsVariant.FigtreeRegular}
+                              color={Colors.secondary_001}
+                            />
+                          )
+                        }
                       </View>
 
                       <View style={styles.timeRow}>

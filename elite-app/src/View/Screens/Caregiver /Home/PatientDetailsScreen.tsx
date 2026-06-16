@@ -342,12 +342,18 @@ const PatientDetails = () => {
                                 resizeMode="contain"
                               />
                               <BlankSpace width={wp(2)} />
-                              <CustomText
+
+                              {day?.date !== null ? <CustomText
                                 text={formatDateToMMDDYYYY(day.date)}
-                                fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_1x)}
+                                fontSize={textSize.small_4x}
                                 fontFamily={FontsVariant.FigtreeRegular}
                                 color={Colors.secondary_004}
-                              />
+                              /> : <CustomText
+                                text={day.day}
+                                fontSize={textSize.small_4x}
+                                fontFamily={FontsVariant.FigtreeRegular}
+                                color={Colors.secondary_004}
+                              />}
                             </View>
                             <BlankSpace height={hp(1)} />
                             <View style={styles.dateRow}>
@@ -396,12 +402,17 @@ const PatientDetails = () => {
                                 resizeMode="contain"
                               />
                               <BlankSpace width={wp(2)} />
-                              <CustomText
+                              {day?.date !== null ? <CustomText
                                 text={formatDateToMMDDYYYY(day.date)}
-                                fontSize={getResponsiveValue(textSize.small_4x, textSize.small_4x, textSize.small_4x, textSize.small_1x)}
+                                fontSize={textSize.small_4x}
                                 fontFamily={FontsVariant.FigtreeRegular}
                                 color={Colors.secondary_004}
-                              />
+                              /> : <CustomText
+                                text={day?.day}
+                                fontSize={textSize.small_4x}
+                                fontFamily={FontsVariant.FigtreeRegular}
+                                color={Colors.secondary_004}
+                              />}
                             </View>
                             <BlankSpace height={hp(1)} />
                             <View style={styles.dateRow}>

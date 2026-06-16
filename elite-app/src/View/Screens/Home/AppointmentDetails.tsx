@@ -42,6 +42,7 @@ import {
   formatDate,
   formatDateToMMDDYYYY,
   formatToAmPm,
+  formatToAmPmFromUTC,
   handleGetCoordinates,
   handleGetLocation,
 } from '../../../Utils/utilsMethods';
@@ -262,7 +263,7 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
                     />
                     <BlankSpace width={wp(2)} />
                     <CustomText
-                      text={formatToAmPm(day.start_time)}
+                      text={formatToAmPmFromUTC(day.start_time)}
                       fontSize={textSize.small_4x}
                       fontFamily={FontsVariant.FigtreeRegular}
                       color={Colors.secondary_004}
@@ -316,7 +317,7 @@ const AppointmentDetails = ({ isShowTab }: VoiceAndNotePropTypes) => {
                     />
                     <BlankSpace width={wp(2)} />
                     <CustomText
-                      text={formatToAmPm(day.end_time)}
+                      text={formatToAmPmFromUTC(day.end_time)}
                       fontSize={textSize.small_4x}
                       fontFamily={FontsVariant.FigtreeRegular}
                       color={Colors.secondary_004}

@@ -126,10 +126,9 @@ const AnimatedDeleteButton = ({ visible, onDelete }: { visible: boolean; onDelet
           backgroundColor: '#FFEBEE',
           borderRadius: 20,
           padding: 6,
-          marginLeft: 10,
         }}
       >
-        <Icon name="delete" size={20} color="#D32F2F" />
+        <Image source={images.delete} style={{ width: 20, height: 20, tintColor: '#D32F2F' }} resizeMode="contain" />
       </TouchableOpacity>
     </RNAnimated.View>
   );
@@ -494,7 +493,7 @@ const ChatScreen = ({ navigation }: Props): JSX.Element => {
                 padding: 8,
               }}
             >
-              <Icon name="broom" size={24} color={'#D32F2F'} />
+              <Image source={images.broom} style={{ width: 24, height: 24, tintColor: '#D32F2F' }} resizeMode="contain" />
             </TouchableOpacity>
           )}
         </View>

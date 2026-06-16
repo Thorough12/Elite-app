@@ -167,4 +167,6 @@ export const images = {
   defautService: require('../Assets/Images/default_service.png') as ImageRequireSource,
   zip: require('../Assets/Images/Zip.png') as ImageRequireSource,
   information: require('../Assets/Images/Information.png') as ImageRequireSource,
+  broom: require('../Assets/Images/broom.png') as ImageRequireSource,
+  delete: require('../Assets/Images/delete.png') as ImageRequireSource,
 };

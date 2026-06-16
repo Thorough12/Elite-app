@@ -52,6 +52,14 @@ const EmergencyCard = ({
           fontFamily={FontsVariant.FigtreeBold}
           color={Colors.secondary_001}
         />
+        {item?.type === 'Recurring Schedule' &&
+          <CustomText
+            text={`Recurring Schedule From ${item?.start_date}`}
+            fontSize={getResponsiveValue(textSize.small_3x, textSize.small_3x, textSize.small_3x, textSize.small_3x)}
+            fontFamily={FontsVariant.FigtreeRegular}
+            color={Colors.secondary_001}
+          />}
+
       </LinearGradient>
       <BlankSpace height={hp(1)} />
       <View style={styles.profileSection}>
@@ -78,10 +86,13 @@ const EmergencyCard = ({
         <View style={{ flexDirection: 'row', alignItems: 'center' }}>
           <CustomImage
             source={
-              item?.client_photo != ''
+              item?.client_photo != '' && item?.client_photo != null
                 ? { uri: item?.client_photo }
                 : images.emptyProfile
             }
+            // item?.client_photo != '' && item?.client_photo != null
+            //               ? { uri: item?.client_photo }
+            //               : images.emptyProfile
             height={getResponsiveValue(wp(13), wp(13), wp(8), hp(8))}
             width={getResponsiveValue(wp(13), wp(13), wp(8), wp(8))}
             resizeMode="cover"

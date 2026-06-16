@@ -1,7 +1,7 @@
 import { Platform } from "react-native";
 
 // export const BASE_URL = 'https://api-elite.weavers-web.com/api/v1';  // Test server
-export const BASE_URL = '';           // Live server
+export const BASE_URL = 'https://api.eliteinhome.com/api/v1';           // Live server
 export const AxiosTimeout = 5000;
 export const google_key = Platform.OS == 'ios' ? '' : ''
 

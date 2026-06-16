@@ -89,39 +89,49 @@ const UpcomingSiftCard = ({
       </View>
 
       {item?.schedule_days?.length > 0 ? (
-        <View style={styles.dateTimeContainer}>
-          <View style={styles.dateRow}>
-            <CustomImage
-              source={require('../../../Assets/Images/calender.png')}
-              height={getResponsiveValue(wp(5.5), wp(3), wp(5.5), wp(3))}
-              width={getResponsiveValue(wp(5.5), wp(3), wp(5.5), wp(3))}
-              resizeMode="contain"
-            />
-            <BlankSpace width={wp(2)} />
-            <CustomText
-              text={item?.schedule_days[0]?.date ? formatDateToMMDDYYYY(item?.schedule_days[0]?.date) : translate(lngKey.NoDataFound)}
-              fontSize={getResponsiveValue(textSize.small_3x, textSize.extraSmall_4x, textSize.small_3x, textSize.extraSmall_4x)}
-              fontFamily={FontsVariant.FigtreeRegular}
-              color={Colors.secondary_004}
-            />
-          </View>
+        item?.type !== 'Recurring Schedule' ?
+          (<View style={styles.dateTimeContainer}>
+            <View style={styles.dateRow}>
+              <CustomImage
+                source={require('../../../Assets/Images/calender.png')}
+                height={getResponsiveValue(wp(5.5), wp(3), wp(5.5), wp(3))}
+                width={getResponsiveValue(wp(5.5), wp(3), wp(5.5), wp(3))}
+                resizeMode="contain"
+              />
+              <BlankSpace width={wp(2)} />
+              <CustomText
+                text={item?.schedule_days[0]?.date ? formatDateToMMDDYYYY(item?.schedule_days[0]?.date) : translate(lngKey.NoDataFound)}
+                fontSize={getResponsiveValue(textSize.small_3x, textSize.extraSmall_4x, textSize.small_3x, textSize.extraSmall_4x)}
+                fontFamily={FontsVariant.FigtreeRegular}
+                color={Colors.secondary_004}
+              />
+            </View>
 
-          <View style={styles.timeRow}>
-            <CustomImage
-              source={require('../../../Assets/Images/clock.png')}
-              height={getResponsiveValue(wp(5.5), wp(3), wp(5.5), wp(3))}
-              width={getResponsiveValue(wp(5.5), wp(3), wp(5.5), wp(3))}
-              resizeMode="contain"
-            />
-            <BlankSpace width={wp(2)} />
+            <View style={styles.timeRow}>
+              <CustomImage
+                source={require('../../../Assets/Images/clock.png')}
+                height={getResponsiveValue(wp(5.5), wp(3), wp(5.5), wp(3))}
+                width={getResponsiveValue(wp(5.5), wp(3), wp(5.5), wp(3))}
+                resizeMode="contain"
+              />
+              <BlankSpace width={wp(2)} />
+              <CustomText
+                text={formatToAmPmFromUTC(item?.schedule_days[0]?.start_time)}
+                fontSize={getResponsiveValue(textSize.small_3x, textSize.extraSmall_4x, textSize.small_3x, textSize.extraSmall_4x)}
+                fontFamily={FontsVariant.FigtreeRegular}
+                color={Colors.secondary_004}
+              />
+            </View>
+          </View>) :
+          (<View style={[styles.dateTimeContainer, { justifyContent: 'center', alignItems: 'center' }]}>
             <CustomText
-              text={formatToAmPmFromUTC(item?.schedule_days[0]?.start_time)}
+              // text={'Recurring Schedule'}
+              text={`Recurring Schedule From ${item?.start_date}`}
               fontSize={getResponsiveValue(textSize.small_3x, textSize.extraSmall_4x, textSize.small_3x, textSize.extraSmall_4x)}
               fontFamily={FontsVariant.FigtreeRegular}
               color={Colors.secondary_004}
             />
-          </View>
-        </View>
+          </View>)
       ) : (
         <View style={[styles.dateTimeContainer, { justifyContent: 'center' }]}>
           <CustomText

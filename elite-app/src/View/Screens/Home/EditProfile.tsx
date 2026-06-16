@@ -174,20 +174,20 @@ const EditProfile = () => {
   const handelPlaces = (item: any) => {
     setcleanSuggestion(true)
     const city =
-      item.addressComponents.find(comp => comp.types?.includes('locality'))
+      item.addressComponents?.find((comp: any) => comp.types?.includes('locality'))
         ?.longText || '';
 
     const zipcode =
-      item.addressComponents.find(comp => comp.types?.includes('postal_code'))
+      item.addressComponents?.find((comp: any) => comp.types?.includes('postal_code'))
         ?.longText || '';
 
     const state =
-      item.addressComponents.find(comp =>
+      item.addressComponents?.find((comp: any) =>
         comp.types?.includes('administrative_area_level_1'),
       )?.longText || '';
 
     const country =
-      item.addressComponents.find(comp => comp.types?.includes('country'))
+      item.addressComponents?.find((comp: any) => comp.types?.includes('country'))
         ?.longText || '';
 
     const lat = item.location?.latitude ?? null;

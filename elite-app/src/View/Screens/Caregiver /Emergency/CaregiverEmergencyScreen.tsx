@@ -110,13 +110,16 @@ const CaregiverEmergencyScreen = () => {
     userDetails?.is_conn_to_agency,
   ]);
 
+  const [loadingId, setLoadingId] = useState<string | null>(null);
+
   const renderEmergencyItem = useCallback(
     ({ item }: { item: ScheduleDetails }) => (
       <View>
         <EmergencyCard
-          isLoading={isAcceptingOrRejecting}
+          isLoading={isAcceptingOrRejecting && loadingId === item.id}
           item={item}
           onPress={() => {
+            setLoadingId(item.id);
             scheduleAcceptOrReject({
               scheduleId: item.id,
               body: {
@@ -132,17 +135,19 @@ const CaregiverEmergencyScreen = () => {
               .then(res => {
                 colorLog.green(res);
                 dispatch(filterEmergencyAppointment(item.id));
+                setLoadingId(null);
                 // navigation.goBack();
               })
               .catch(err => {
                 colorLog.red(err);
+                setLoadingId(null);
               });
           }}
         />
         <BlankSpace height={hp(1.5)} />
       </View>
     ),
-    [hp, isAcceptingOrRejecting, scheduleAcceptOrReject],
+    [hp, isAcceptingOrRejecting, loadingId, scheduleAcceptOrReject, dispatch],
   );
 
   const keyExtractor = useCallback(
