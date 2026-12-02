@@ -76,3 +76,7 @@ yarn-error.log
 # # environment variables
 # .env
 # .env.*
+
+# Release pipeline secrets/outputs
+*.p8
+elite-app/build/

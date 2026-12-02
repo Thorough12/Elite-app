@@ -1,0 +1,109 @@
+name: Mobile release
+
+# Run from GitHub: Actions tab -> "Mobile release" -> Run workflow.
+# Android goes to Google Play (internal testing by default); iOS goes to TestFlight.
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Which app to build
+        type: choice
+        options: [both, android, ios]
+        default: both
+      play_track:
+        description: Google Play track (internal = testers only; production = draft you roll out in Play Console)
+        type: choice
+        options: [internal, production]
+        default: internal
+      android_version_name:
+        description: Android version name, e.g. 1.15 (leave blank to keep the current one)
+        required: false
+      ios_version:
+        description: iOS version, e.g. 2.3 (leave blank to pick the next one automatically)
+        required: false
+
+concurrency:
+  group: mobile-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    if: inputs.platform != 'ios'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: elite-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+          cache-dependency-path: elite-app/yarn.lock
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+      - name: Install JavaScript dependencies
+        run: yarn install --frozen-lockfile
+      - name: Install fastlane
+        run: gem install fastlane --no-document
+      - name: Build and upload to Google Play
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          TRACK: ${{ inputs.play_track }}
+          VERSION_NAME: ${{ inputs.android_version_name }}
+        run: fastlane android release track:"$TRACK" version_name:"$VERSION_NAME"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-app-bundle
+          path: elite-app/android/app/build/outputs/bundle/release/*.aab
+          if-no-files-found: ignore
+
+  ios:
+    if: inputs.platform != 'android'
+    runs-on: macos-26   # Xcode 26: required by Apple for uploads since April 28, 2026
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: elite-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+          cache-dependency-path: elite-app/yarn.lock
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+          working-directory: elite-app
+      - name: Install JavaScript dependencies
+        run: yarn install --frozen-lockfile
+      - name: Install CocoaPods
+        run: cd ios && bundle exec pod install
+      - name: Install fastlane
+        run: gem install fastlane --no-document
+      - name: Build and upload to TestFlight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+          VERSION_NAME: ${{ inputs.ios_version }}
+        run: fastlane ios beta version_name:"$VERSION_NAME"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-build-logs
+          path: ~/Library/Logs/gym/*.log
+          if-no-files-found: ignore

@@ -1,0 +1,102 @@
+# Release automation for the Elite Care mobile app.
+# Run by .github/workflows/mobile-release.yml; see elite-app/RELEASING.md.
+
+PACKAGE_NAME = "com.eliteservice.app".freeze
+BUNDLE_ID = "com.eliteservice.app".freeze
+
+platform :android do
+  desc "Build a signed Android App Bundle and upload it to Google Play"
+  lane :release do |options|
+    json_key = ENV.fetch("PLAY_SERVICE_ACCOUNT_JSON")
+    track = (options[:track] || "internal").to_s
+
+    # The next version code must be higher than every build already on Google Play.
+    codes = []
+    %w[internal alpha beta production].each do |t|
+      begin
+        codes += google_play_track_version_codes(package_name: PACKAGE_NAME, track: t, json_key_data: json_key)
+      rescue StandardError => e
+        UI.message("Track #{t}: #{e.message}")
+      end
+    end
+    version_code = ([15] + codes.map(&:to_i)).max + 1
+    props = { "versionCode" => version_code.to_s }
+    version_name = options[:version_name].to_s.strip
+    props["versionName"] = version_name unless version_name.empty?
+    UI.important("Android versionCode #{version_code}#{version_name.empty? ? '' : ", versionName #{version_name}"}")
+
+    gradle(project_dir: "android", task: "bundle", build_type: "Release", properties: props)
+
+    upload_to_play_store(
+      package_name: PACKAGE_NAME,
+      track: track,
+      aab: lane_context[SharedValues::GRADLE_AAB_OUTPUT_PATH],
+      json_key_data: json_key,
+      # Internal testers get it right away; anything else waits as a draft for a human to roll out.
+      release_status: track == "internal" ? "completed" : "draft",
+      skip_upload_metadata: true,
+      skip_upload_changelogs: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true
+    )
+  end
+end
+
+platform :ios do
+  desc "Build the iOS app and upload it to TestFlight"
+  lane :beta do |options|
+    setup_ci if ENV["CI"]
+
+    key_path = File.expand_path("asc_api_key.p8")
+    File.write(key_path, ENV.fetch("ASC_KEY_P8"))
+    api_key = app_store_connect_api_key(
+      key_id: ENV.fetch("ASC_KEY_ID"),
+      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+      key_filepath: key_path
+    )
+    team_id = ENV.fetch("APPLE_TEAM_ID")
+
+    # Marketing version: use the one given, otherwise the project's, bumped above what is live.
+    version = options[:version_name].to_s.strip
+    if version.empty?
+      project_version = File.read("../ios/Elite.xcodeproj/project.pbxproj")[/MARKETING_VERSION = ([0-9.]+);/, 1] || "1.0"
+      live_version = nil
+      begin
+        app_store_build_number(api_key: api_key, app_identifier: BUNDLE_ID, live: true)
+        live_version = lane_context[SharedValues::LATEST_VERSION]
+      rescue StandardError => e
+        UI.message("No live App Store version found: #{e.message}")
+      end
+      version = project_version
+      if live_version && Gem::Version.new(live_version) >= Gem::Version.new(project_version)
+        parts = live_version.split(".").map(&:to_i)
+        parts << 0 while parts.length < 2
+        parts[1] += 1
+        version = parts[0..1].join(".")
+      end
+    end
+    build_number = latest_testflight_build_number(
+      api_key: api_key, app_identifier: BUNDLE_ID, version: version, initial_build_number: 0
+    ).to_i + 1
+    UI.important("iOS version #{version} (#{build_number})")
+
+    auth = "-allowProvisioningUpdates -authenticationKeyPath #{key_path} " \
+           "-authenticationKeyID #{ENV['ASC_KEY_ID']} -authenticationKeyIssuerID #{ENV['ASC_ISSUER_ID']}"
+    build_app(
+      workspace: "ios/Elite.xcworkspace",
+      scheme: "elite",
+      configuration: "Release",
+      export_method: "app-store",
+      output_directory: "build",
+      clean: true,
+      xcargs: "MARKETING_VERSION=#{version} CURRENT_PROJECT_VERSION=#{build_number} " \
+              "DEVELOPMENT_TEAM=#{team_id} CODE_SIGN_STYLE=Automatic #{auth}",
+      export_xcargs: auth,
+      export_options: { signingStyle: "automatic", teamID: team_id }
+    )
+
+    upload_to_testflight(api_key: api_key, skip_waiting_for_build_processing: true)
+  ensure
+    File.delete(key_path) if key_path && File.exist?(key_path)
+  end
+end
