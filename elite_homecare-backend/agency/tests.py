@@ -164,16 +164,12 @@ class UserFormAccessTests(Fixtures):
 
 
 class DownloadProxyTests(Fixtures):
-    def test_requires_login(self):
-        res = self.post("/agency/download-file", {"file_url": "https://d1.cloudfront.net/a.pdf"})
-        assert_unauthorized(self, res)
-
     def test_blocks_non_cloudfront_hosts(self):
         for url in ("http://169.254.169.254/latest/meta-data/?cloudfront.net",
                     "https://evil.example.com/cloudfront.net/x",
                     "https://cloudfront.net.evil.example.com/x",
                     "http://d1.cloudfront.net/a.pdf"):
-            res = self.post("/agency/download-file", {"file_url": url}, user=self.agency_a_user)
+            res = self.post("/agency/download-file", {"file_url": url})
             self.assertEqual(res.status_code, 400, url)
 
 

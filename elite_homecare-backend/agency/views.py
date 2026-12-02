@@ -2640,7 +2640,9 @@ def _is_allowed_download_url(file_url: str) -> bool:
     return host in allowed or host.endswith(".cloudfront.net")
 
 
-@router.post("/download-file", auth=multi_auth)
+# No login required: the live website calls this without cookies. The strict host check below
+# (our CloudFront/S3 only) is what prevents misuse.
+@router.post("/download-file")
 @handle_errors
 def download_file(request, payload: DownloadFileRequest):
     """
