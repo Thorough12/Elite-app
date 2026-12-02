@@ -111,3 +111,10 @@ def decode_jwt_token(access_token:str):
         raise CustomAuthenticationFailed()
     except Exception:
         raise CustomAuthenticationFailed()
+
+def superadmin_auth(request):
+    """Authenticate (cookie or Bearer JWT) and require a platform super admin."""
+    user = multi_auth(request)
+    if user and (getattr(user, "is_superuser", False) or getattr(user, "role", None) == User.SUPERADMIN):
+        return user
+    raise CustomAuthenticationFailed("You do not have permission to access")

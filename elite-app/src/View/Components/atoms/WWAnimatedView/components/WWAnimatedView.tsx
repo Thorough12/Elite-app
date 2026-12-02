@@ -230,7 +230,7 @@ function cancelAllAnimations(
  * - No object spreading in animation runner (avoids temp allocations)
  * - `disabled` prop for manual animation opt-out
  */
-const WWAnimatedView: React.FC<WWAnimatedViewProps> = memo(({
+const AnimatedInner: React.FC<WWAnimatedViewProps> = ({
     children,
     type = 'scaleIn',
     duration: durationProp,
@@ -249,17 +249,7 @@ const WWAnimatedView: React.FC<WWAnimatedViewProps> = memo(({
     useOppositeExit = true,
     onExitStart,
     onExitComplete,
-    disabled = false,
 }) => {
-    // Respect system's reduced motion setting (accessibility)
-    const reducedMotion = useReducedMotion();
-
-    // If animations are disabled or user prefers reduced motion,
-    // render a plain View with no animation overhead at all
-    if (disabled || reducedMotion) {
-        return <View style={style}>{children}</View>;
-    }
-
     const def = ANIMATIONS[type] || ANIMATIONS.fadeIn;
 
     // Determine which keys are used by entrance + potential exit animation
@@ -393,6 +383,21 @@ const WWAnimatedView: React.FC<WWAnimatedViewProps> = memo(({
             {children}
         </Animated.View>
     );
+};
+
+/**
+ * Outer wrapper decides between a plain View and the animated version.
+ * Keeping that decision here (instead of an early return inside the animated
+ * component) means hooks always run in the same order, so toggling `disabled`
+ * or the system "Reduce Motion" setting no longer crashes the screen.
+ */
+const WWAnimatedView: React.FC<WWAnimatedViewProps> = memo(({ disabled = false, ...props }) => {
+    // Respect system's reduced motion setting (accessibility)
+    const reducedMotion = useReducedMotion();
+    if (disabled || reducedMotion) {
+        return <View style={props.style}>{props.children}</View>;
+    }
+    return <AnimatedInner {...props} />;
 });
 
 WWAnimatedView.displayName = 'WWAnimatedView';

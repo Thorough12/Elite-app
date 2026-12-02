@@ -511,18 +511,18 @@ const VoiceNote = () => {
     );
   };
 
+  // Update SVG progress when animation value changes (hooks must live at the top level)
+  useEffect(() => {
+    const listener = svgProgressAnim.addListener(({ value }) => {
+      setSvgProgress(value);
+    });
+
+    return () => {
+      svgProgressAnim.removeListener(listener);
+    };
+  }, [svgProgressAnim]);
+
   const renderVoiceSection = () => {
-    // Update SVG progress when animation value changes
-    useEffect(() => {
-      const listener = svgProgressAnim.addListener(({ value }) => {
-        setSvgProgress(value);
-      });
-
-      return () => {
-        svgProgressAnim.removeListener(listener);
-      };
-    }, []);
-
     return (
       <View style={{ alignSelf: 'center', justifyContent: 'center', flex: 0.6 }}>
         <View style={{ alignItems: 'center', justifyContent: 'center' }}>

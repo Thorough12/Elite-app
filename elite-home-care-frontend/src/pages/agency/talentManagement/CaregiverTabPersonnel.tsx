@@ -331,6 +331,7 @@ const CaregiverTabPersonnel: React.FC<CaregiverTabPersonnelProps> = ({
                   const apiUrl = getApiUrl(`/agency/download-file`);
                   const response = await fetch(apiUrl, {
                     method: "POST",
+                    credentials: "include",
                     headers: {
                       "Content-Type": "application/json",
                     },

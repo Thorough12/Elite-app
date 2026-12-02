@@ -331,10 +331,12 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-# Add these settings anywhere in the file.
+# CORS: the web app authenticates with cookies, so allowing *every* origin with credentials
+# lets any website make logged-in requests on a user's behalf. Set
+# DJANGO_CORS_ALLOWED_ORIGINS (comma separated, e.g. https://app.eliteinhome.com) in production.
 CORS_ALLOW_CREDENTIALS = True
-CORS_ALLOW_ALL_ORIGINS = True
-# CORS_ALLOWED_ORIGINS = ["http://localhost:5173", "https://localhost:5173"] 
+CORS_ALLOWED_ORIGINS = env.list("DJANGO_CORS_ALLOWED_ORIGINS", default=[])
+CORS_ALLOW_ALL_ORIGINS = not CORS_ALLOWED_ORIGINS  # fallback only until the env var is set
 
 
 

@@ -114,6 +114,8 @@ class SocialLoginSchema(Schema):
 class SocialRegisterSchema(Schema):
 
     """Social Register Schema"""
+    token: Optional[str] = None
+    provider: Optional[str] = None
     apple_user_id:Optional[str] = ""
     first_name: str
     last_name: Optional[str] = ""

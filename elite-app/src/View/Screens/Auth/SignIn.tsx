@@ -103,6 +103,8 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
 
   // Social sign-up modal state
   const [socialSignupVisible, setSocialSignupVisible] = useState(false);
+  // Identity token from Google/Apple; the backend verifies it on social sign-up.
+  const socialAuthRef = useRef<{ provider: 'google' | 'apple'; token: string } | null>(null);
   const [cleanSuggestion, setcleanSuggestion] = useState<boolean>(false);
   const dayRef = useRef<TextInput>(null);
   const monthRef = useRef<TextInput>(null);
@@ -310,7 +312,12 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
         const formattedDob = (values.dob.day && values.dob.month && values.dob.year)
           ? formatDateOfBirth(values.dob)
           : null;
-        registerUser({ ...values, dob: formattedDob });
+        registerUser({
+          ...values,
+          dob: formattedDob,
+          token: socialAuthRef.current?.token,
+          provider: socialAuthRef.current?.provider,
+        } as any);
       } else {
         ToastMessage.TOAST_LONG_BOTTOM(translate(lngKey.InvalidDateMsg));
       }
@@ -500,6 +507,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
               if (user?.givenName) setFieldValueForRegister('first_name', user?.givenName);
               if (user?.givenName) setFieldValueForRegister('last_name', user?.familyName);
 
+              socialAuthRef.current = { provider: 'google', token: userInfo?.data?.idToken ?? '' };
               checkUserExistMutate({
                 provider: 'google',
                 token: userInfo?.data?.idToken ?? '',
@@ -538,7 +546,11 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
     // const { email, email_verified, is_private_email, sub } = jwtDecode(appleAuthRequestResponse.identityToken)
     // console.log('jwtDecode.......',jwtDecode(appleAuthRequestResponse.identityToken))
 
-    const { email } = jwtDecode(appleAuthRequestResponse.identityToken)
+    if (!appleAuthRequestResponse.identityToken) {
+      ToastMessage.TOAST_LONG_BOTTOM('Apple sign-in failed. Please try again.');
+      return;
+    }
+    const { email } = jwtDecode<{ email?: string }>(appleAuthRequestResponse.identityToken);
 
     // use credentialState response to ensure the user is authenticated
     if (credentialState === appleAuth.State.AUTHORIZED) {
@@ -553,6 +565,7 @@ const SignIn = ({ navigation }: Props): JSX.Element => {
       if (lastName) setFieldValueForRegister('last_name', lastName);
       if (user) setFieldValueForRegister('apple_user_id', user);
 
+      socialAuthRef.current = { provider: 'apple', token: appleAuthRequestResponse?.identityToken ?? '' };
       checkUserExistMutate({
         provider: 'apple',
         token: appleAuthRequestResponse?.identityToken ?? '',
