@@ -50,8 +50,17 @@ from django.utils import timezone
 from django.db import transaction
 from django.contrib.gis.geos import Point
 import pyotp
+import os
+from .social_verify import verify_social_token, SocialTokenError
+from . import throttle
 
 router = Router()
+
+
+def social_register_requires_token():
+    """Set SOCIAL_REGISTER_REQUIRE_TOKEN=False only temporarily, while older app builds
+    that do not send the sign-in token are still in use."""
+    return os.getenv("SOCIAL_REGISTER_REQUIRE_TOKEN", "True").lower() not in ("false", "0", "no")
 
 logger = logging.getLogger(__name__)
 
@@ -79,9 +88,12 @@ def verify_user(request, payload:VerifyUserSchema):
     
     # Check if test OTP or actual OTP matches
     #is_test_otp = payload.otp in [111111, "111111"]
+    if throttle.is_locked("otp", payload.session):
+        return api_response(_("Too many attempts. Please try again in 15 minutes."), 429)
     is_valid_otp = session.otp == payload.otp
     
     if not is_valid_otp:
+        throttle.register_failure("otp", payload.session)
         return api_response(_("Wrong OTP"), 400)
 
     if user.is_verified:
@@ -109,9 +121,13 @@ def verify_user(request, payload:VerifyUserSchema):
 @router.post("/login")
 @handle_errors
 def login(request, payload:LoginSchema):
+    if throttle.is_locked("login", payload.email):
+        return api_response(_("Too many attempts. Please try again in 15 minutes."), 429)
     user = authenticate(username=payload.email, password=payload.password)
     if not user:
+        throttle.register_failure("login", payload.email)
         return api_response(_("Invalid Credentials"), 400)
+    throttle.reset("login", payload.email)
     
     if payload.platform in ["android", "ios"]:
         if user.role not in [User.CAREGIVER, User.CLIENT]:
@@ -174,27 +190,49 @@ def two_step(request, payload:TwoStepSchema):
     user = User.objects.filter(id=payload.user_id).first()
     if not user:
         return api_response(_("Invalid User Id"), 404)
+    if throttle.is_locked("2fa", user.id):
+        return api_response(_("Too many attempts. Please try again in 15 minutes."), 429)
 
-    token_with_verification = verify_two_factor_code(user, payload.otp)
+    import pyotp as _pyotp
+    if not _pyotp.TOTP(user.two_factor_hash).verify(str(payload.otp).zfill(6)):
+        throttle.register_failure("2fa", user.id)
+        return api_response(_("Invalid code. Please try again."), 400)
+    throttle.reset("2fa", user.id)
+    token_with_verification = verify_two_factor_code(user, str(payload.otp).zfill(6))
     return token_with_verification
 
 
 @router.post("/login/social")
 @handle_errors
 def social_login(request, payload:SocialLoginSchema):
-    user = User.objects.filter(email=payload.email).first()
-    if payload.provider.lower() == "apple" and not user:
-        user = User.objects.filter(apple_user_id=payload.apple_user_id).first()
+    # SECURITY: verify the Google/Apple identity token server-side. Identity is taken
+    # from the verified token only, never from the email sent by the client.
+    provider = payload.provider.lower()
+    try:
+        identity = verify_social_token(provider, payload.token)
+    except SocialTokenError as exc:
+        return api_response(_(str(exc)), 401)
+
+    verified_email = identity.get("email")
+    user = None
+    if provider == "apple" and identity.get("sub"):
+        user = User.objects.filter(apple_user_id=identity["sub"]).first()
+    if not user and verified_email:
+        user = User.objects.filter(email__iexact=verified_email).first()
     if not user:
-        if payload.provider.lower() == "apple":
-            if not AppleInfo.objects.filter(apple_user_id=payload.apple_user_id).exists():
-                apple_info = AppleInfo.objects.create(apple_user_id=payload.apple_user_id, email=payload.email,
+        if provider == "apple":
+            apple_user_id = identity["sub"]
+            apple_info = AppleInfo.objects.filter(apple_user_id=apple_user_id).first()
+            if not apple_info:
+                apple_info = AppleInfo.objects.create(apple_user_id=apple_user_id, email=verified_email or payload.email,
                                                     first_name=payload.first_name, last_name = payload.last_name)
-            else:
-                apple_info = AppleInfo.objects.filter(apple_user_id=payload.apple_user_id).first()
             return {"data":apple_info.to_json(), "is_account_exist":False, }
         else:
             return {"data":{}, "is_account_exist":False, }
+    if user.role not in [User.CAREGIVER, User.CLIENT]:
+        return api_response(_("You Don't Have Access of this portal"), 400)
+    if not user.is_active:
+        return api_response(_("Account is inactive"), 403)
     token = get_tokens_for_user(user)
     content = json.loads(token.content)
     content["is_account_exist"] = True
@@ -207,18 +245,38 @@ def social_login(request, payload:SocialLoginSchema):
 @handle_errors
 def social_register(request, payload:SocialRegisterSchema):
     data = payload.dict()
-    
-    
-    #logger.info(f"\n\nIncoming Social Register Payload: {data}\n\n")
+    token = data.pop("token", None)
+    provider = data.pop("provider", None) or ("apple" if payload.apple_user_id else "google")
 
     # Convert empty apple_user_id to None to avoid unique constraint violation
     data["apple_user_id"] = data.get("apple_user_id") or None #only add this line
 
+    # SECURITY: social sign-up is only for mobile roles. Agency/office accounts must use
+    # the normal registration flow with email OTP verification.
+    role = select_role(data.pop("role"))
+    if role not in [User.CAREGIVER, User.CLIENT]:
+        return api_response(_("Role Not Found"), 404)
+
+    # SECURITY: prove the caller owns the Google/Apple account they register with.
+    if social_register_requires_token() or token:
+        try:
+            identity = verify_social_token(provider, token)
+        except SocialTokenError as exc:
+            return api_response(_(str(exc)), 401)
+        if provider.lower() == "apple":
+            if not data["apple_user_id"] or identity.get("sub") != data["apple_user_id"]:
+                return api_response(_("Apple account does not match"), 401)
+            if identity.get("email") and identity["email"] != str(payload.email).lower():
+                return api_response(_("Email does not match the Apple account"), 401)
+        elif identity.get("email") != str(payload.email).lower():
+            return api_response(_("Email does not match the Google account"), 401)
+        data['is_verified'] = True
+
+    if User.objects.filter(email__iexact=payload.email).exists():
+        return api_response(_("An account with this email already exists"), 409)
+
     location = Point(data.pop("lon"), data.pop("lat"))
     data['location'] = location
-    role = select_role(data.pop("role"))
-    if not role:
-        return api_response(_("Role Not Found"), 404)
     data['role'] = role
     date_of_birth = data.pop("dob")
     data["date_of_birth"] = date_of_birth
@@ -353,9 +411,12 @@ def verify_otp(request, payload:VerifyUserSchema):
 
     # Check if test OTP or actual OTP matches
     #is_test_otp = payload.otp in [111111, "111111"]
+    if throttle.is_locked("otp", payload.session):
+        return api_response(_("Too many attempts. Please try again in 15 minutes."), 429)
     is_valid_otp = payload.otp == otp_session["otp"]
     
     if not is_valid_otp:
+        throttle.register_failure("otp", payload.session)
         return api_response(_("Invalid OTP"), status=400)
 
     # otp time validate 5 mins
@@ -418,7 +479,10 @@ def reset_password(request, payload:ResetWebSchema):
     
     # verify the otp
 
+    if throttle.is_locked("otp", payload.session):
+        return api_response(_("Too many attempts. Please try again in 15 minutes."), 429)
     if payload.otp != otp_session["otp"]:
+        throttle.register_failure("otp", payload.session)
         return api_response(_("Invalid OTP"), status=400)
 
     # otp time validate 5 mins

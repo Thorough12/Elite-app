@@ -402,3 +402,85 @@ def get_month_list_with_names(start_date: date, end_date: date):
 def get_all_dates_between(start_date: date, end_date: date):
     delta = (end_date - start_date).days
     return [start_date + timedelta(days=i) for i in range(delta + 1)]
+
+# ---------------------------------------------------------------------------
+# Object-level access checks (multi-tenant isolation between agencies)
+# ---------------------------------------------------------------------------
+
+
+def caller_agency(user):
+    """Agency of an Agency / Scheduler / Nurse user, or None for other roles."""
+    from core.models import User
+    if user.role in (User.AGENCY, User.SCHEDULER, User.NURSE):
+        return get_linked_agency(user)
+    return None
+
+
+def user_belongs_to_agency(target_user, agency):
+    """True if target_user (staff, caregiver, client or the agency itself) is part of `agency`."""
+    if not target_user or not agency:
+        return False
+    agency_user_id = getattr(agency, "user_id", None)
+    if target_user.id == agency_user_id:
+        return True
+    office = getattr(target_user, "office_staff", None)
+    if office is not None:
+        if office.agency_id == agency.id or office.agencies.filter(id=agency.id).exists():
+            return True
+    client = getattr(target_user, "client", None)
+    if client is not None and client.agency_id == agency.id:
+        return True
+    return False
+
+
+def is_office_user(user):
+    from core.models import User
+    return user is not None and user.role in (User.AGENCY, User.SCHEDULER, User.NURSE)
+
+
+def same_agency(agency_a, agency_b):
+    return agency_a is not None and agency_b is not None and agency_a.id == agency_b.id
+
+
+def office_owns(user, agency):
+    """Caller is Agency/Scheduler/Nurse of exactly this agency."""
+    return is_office_user(user) and same_agency(caller_agency(user), agency)
+
+
+def can_access_user(caller, target_user):
+    """A user may access their own records; office users may access users of their agency."""
+    if not caller or not target_user:
+        return False
+    if caller.id == target_user.id:
+        return True
+    return is_office_user(caller) and user_belongs_to_agency(target_user, caller_agency(caller))
+
+
+def member_of_agency(user, agency):
+    """Caller is office staff of, or a caregiver/client linked to, this agency."""
+    return office_owns(user, agency) or user_belongs_to_agency(user, agency)
+
+
+def geo_distance_feet(point_a, point_b):
+    """Great-circle (true ground) distance in feet between two GEOS points.
+
+    The previous implementation measured distance in Web Mercator (EPSG:3857), which
+    overstates distances by 1/cos(latitude) (about 30% in New York), wrongly rejecting
+    caregivers who are within the allowed EVV radius.
+    """
+    import math
+
+    def lonlat(p):
+        if p.srid and p.srid != 4326:
+            p = p.transform(4326, clone=True)
+        return p.x, p.y
+
+    lon1, lat1 = lonlat(point_a)
+    lon2, lat2 = lonlat(point_b)
+    r = 6371008.8  # mean Earth radius in metres
+    phi1, phi2 = math.radians(lat1), math.radians(lat2)
+    dphi = phi2 - phi1
+    dlmb = math.radians(lon2 - lon1)
+    h = math.sin(dphi / 2) ** 2 + math.cos(phi1) * math.cos(phi2) * math.sin(dlmb / 2) ** 2
+    metres = 2 * r * math.asin(min(1.0, math.sqrt(h)))
+    return metres * 3.28084

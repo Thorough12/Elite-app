@@ -17,7 +17,7 @@ from .schema import (OfficeStaffSchema, StaffDocumentsSchema, ClientSchema, Medi
                      SaveNoteSchema, PayrollSchema, PayrollEditSchema, SignSchema, AttendanceBreakSchema, EmergencySchedule,
                      ChangeEmergencySchedule, JobApplicationSchema, ReviewCreateIn, TaskUpdateSchema, ChangePasswordSchema,
                      ChangeAttendanceSchema, RadiusSchema, AddEligibilitySchema)
-from .utils import (generate_strong_password, generate_welcome_email_content, create_user_by_office, get_user
+from .utils import (geo_distance_feet, caller_agency, user_belongs_to_agency, office_owns, can_access_user, member_of_agency, generate_strong_password, generate_welcome_email_content, create_user_by_office, get_user
                     , check_related_agency, get_linked_agency, get_month_range)
 from ninja import Query
 from core.authorize import require_role
@@ -1211,7 +1211,7 @@ def add_care_plan(request, user_id, payload: CarePlanSchema):
 @transaction.atomic
 def edit_care_plan(request, careplan_id, payload: CarePlanSchema):
     care_plan = CarePlan.objects.filter(id=careplan_id).first()
-    if not care_plan:
+    if not care_plan or not care_plan.user or not can_access_user(request.auth, care_plan.user.user):
         return api_response(_("Careplan Not Found"), status=404)
     data = payload.dict()
     service = Service.objects.filter(id=payload.service_id).first()
@@ -2022,7 +2022,7 @@ def edit_schedule(request, schedule_id, payload:ScheduleSchema):
 @handle_errors
 def delete_schedule(request, schedule_id):
     schedule = Schedule.objects.filter(id=schedule_id).first()
-    if not schedule:
+    if not schedule or not office_owns(request.auth, schedule.agency):
         return api_response(_("Schedule Not Found"), status=404)
     schedule_days = ScheduleDateTime.objects.filter(schedule=schedule).delete()
     schedule_careplans = ScheduleCareplan.objects.filter(schedule=schedule).delete()
@@ -2034,7 +2034,7 @@ def delete_schedule(request, schedule_id):
 @handle_errors
 def reschedule_accept(request, schedule_id):
     schedule = Schedule.objects.filter(id=schedule_id).last()
-    if not schedule:
+    if not schedule or not office_owns(request.auth, schedule.agency):
         return api_response(_("No Schedule Found"), 404)
     if schedule.schedule_status != "Reschedule":
         return api_response(_("Schedule is not re-scheduled"), 404)
@@ -2198,7 +2198,7 @@ def edit_course(request, payload:CourseSchema, course_id:str):
         return api_response(_("User Not Found"), status=404)
     
     course = Course.objects.filter(id=course_id).first()
-    if not course:
+    if not course or not office_owns(request.auth, course.agency):
         return api_response(_("Course Not Found"), status=404)
     course_category = CourseCategory.objects.filter(id=payload.category).first()
     if not course_category:
@@ -2221,7 +2221,7 @@ def delete_course(request, course_id:str):
         return api_response(_("User Not Found"), status=404)
     
     course = Course.objects.filter(id=course_id).first()
-    if not course:
+    if not course or not office_owns(request.auth, course.agency):
         return api_response(_("Course Not Found"), status=404)
     course.delete()
     return api_response(_("Course Delete SuccessFully"))
@@ -2321,7 +2321,7 @@ def course_view(request, course_id):
     user, user_profile = get_user(user_id=request.auth.id, role=request.auth.role)
     agency_profile = get_linked_agency(user)
     course = Course.objects.filter(id=course_id).first()
-    if not course:
+    if not course or (course.agency_id and not office_owns(request.auth, course.agency)):
         return api_response(_("Course Not Found"), 404)
     training_videos = TrainingVideo.objects.filter(course=course).order_by("created_at")
     return api_response(_("Video Fetch"), data={
@@ -2384,7 +2384,7 @@ def add_task(request, payload:TaskSchema):
 def edit_task(request, task_id, payload:TaskSchema):
     data = payload.dict()
     task = Task.objects.filter(id=task_id).first()
-    if not task:
+    if not task or not office_owns(request.auth, task.assigned_by):
         return api_response(_("Task Not Found"), 404)
     
     if data.get("assigned_to"):
@@ -2407,7 +2407,7 @@ def edit_task(request, task_id, payload:TaskSchema):
 @transaction.atomic
 def delete_task(request, task_id):
     task = Task.objects.filter(id=task_id).first()
-    if not task:
+    if not task or not office_owns(request.auth, task.assigned_by):
         return api_response(_("Task Not Found"), 404)
     task.delete()
     return api_response(_("Task Deleted Successfully"))
@@ -2551,7 +2551,7 @@ def add_compliance_form(request, payload:ComplianceFormSchema):
 @transaction.atomic
 def edit_compliance_form(request, form_id, payload:EditComplianceFormSchema):
     pdf_form = PDFForm.objects.filter(id=form_id).first()
-    if not pdf_form:
+    if not pdf_form or not office_owns(request.auth, pdf_form.uploaded_by):
         return api_response(_("Form Not Found"), status=404)
     data = payload.dict()
     for key, value in data.items():
@@ -2567,7 +2567,7 @@ def edit_compliance_form(request, form_id, payload:EditComplianceFormSchema):
 @transaction.atomic
 def delete_compliance_form(request, form_id):
     pdf_form = PDFForm.objects.filter(id=form_id).first()
-    if not pdf_form:
+    if not pdf_form or not office_owns(request.auth, pdf_form.uploaded_by):
         return api_response(_("Form Not Found"), status=404)
     pdf_form_field = PDFFormField.objects.filter(form=pdf_form).first()
     if pdf_form_field:
@@ -2580,7 +2580,7 @@ def delete_compliance_form(request, form_id):
 @handle_errors
 def view_compliance_form(request, form_id: str):
     compliance_form = PDFForm.objects.filter(id=form_id).first()
-    if not compliance_form:
+    if not compliance_form or not member_of_agency(request.auth, compliance_form.uploaded_by):
         return api_response(_("Compliance Form Not Found"), 404)
     fields = PDFFormField.objects.filter(form=compliance_form).last()
     return api_response(message=_("Compliance Form Fetched Successfully"), data=fields.to_json() if fields else {})
@@ -2622,7 +2622,25 @@ class DownloadFileRequest(Schema):
 
 
 
-@router.post("/download-file")
+def _is_allowed_download_url(file_url: str) -> bool:
+    """Only allow https downloads from our own CloudFront / S3 media domains."""
+    from urllib.parse import urlparse
+    import os as _os
+    try:
+        parsed = urlparse(file_url)
+    except ValueError:
+        return False
+    host = (parsed.hostname or "").lower()
+    if parsed.scheme != "https" or not host or parsed.username or parsed.password:
+        return False
+    allowed = [d.strip().lower() for d in (_os.getenv("ALLOWED_DOWNLOAD_HOSTS") or "").split(",") if d.strip()]
+    custom = (_os.getenv("AWS_S3_CUSTOM_DOMAIN") or "").strip().lower()
+    if custom:
+        allowed.append(custom)
+    return host in allowed or host.endswith(".cloudfront.net")
+
+
+@router.post("/download-file", auth=multi_auth)
 @handle_errors
 def download_file(request, payload: DownloadFileRequest):
     """
@@ -2632,12 +2650,13 @@ def download_file(request, payload: DownloadFileRequest):
     try:
         file_url = payload.file_url
         
-        # Validate URL is from your CloudFront domain
-        if "cloudfront.net" not in file_url:
-            return {"error": "Invalid file URL"}, 400
+        # SECURITY: strict host check (a substring check allowed requests to any server,
+        # e.g. internal cloud metadata addresses).
+        if not _is_allowed_download_url(file_url):
+            return api_response(_("Invalid file URL"), 400)
         
         # Download file from CloudFront
-        response = requests.get(file_url, timeout=30)
+        response = requests.get(file_url, timeout=30, allow_redirects=False)
         response.raise_for_status()
         
         # Get content type from CloudFront response
@@ -2649,14 +2668,15 @@ def download_file(request, payload: DownloadFileRequest):
             content_type=content_type,
             headers={
                 'Content-Disposition': 'attachment',
-                'Access-Control-Allow-Origin': '*',
             }
         )
     
     except requests.exceptions.RequestException as e:
-        return {"error": f"Failed to download file: {str(e)}"}, 500
+        logger.warning(f"download-file failed: {e}")
+        return api_response(_("Failed to download file"), 502)
     except Exception as e:
-        return {"error": f"Server error: {str(e)}"}, 500
+        logger.exception("download-file error")
+        return api_response(_("Server error"), 500)
 
 
 @router.get("/download-filled-pdf", auth=multi_auth)
@@ -2766,7 +2786,7 @@ def view_job_post(request, job_id):
 @transaction.atomic
 def edit_job_post(request, job_id, payload:JobPostSchema):
     job = JobPost.objects.filter(id=job_id).first()
-    if not job:
+    if not job or not office_owns(request.auth, job.posted_by):
         return api_response(message=_("Job Not Found"), status=404)
     data = payload.dict()
     print(data)
@@ -2783,7 +2803,7 @@ def edit_job_post(request, job_id, payload:JobPostSchema):
 @require_role("Agency")
 def delete_job_post(request, job_id):
     job = JobPost.objects.filter(id=job_id).first()
-    if not job:
+    if not job or not office_owns(request.auth, job.posted_by):
         return api_response(message=_("Job Not Found"), status=404)
     job.delete()
     return api_response(_("Successfully deleted"))
@@ -3014,6 +3034,8 @@ def change_attendance(request, payload:ChangeAttendanceSchema, attendance_id):
         return api_response(_("Checkout time should be greater than checkin"), 400)
     
     attendance = Attendance.objects.filter(id=attendance_id).first()
+    if not attendance or not attendance.schedule or not office_owns(request.auth, attendance.schedule.agency):
+        return api_response(_("Attendance Not Found"), 404)
     attendance.checkin = payload.checkin
     if not attendance.checkout:
         attendance.attendance_status = 'completed'
@@ -3269,7 +3291,7 @@ def edit_payroll(request, payload:PayrollEditSchema, payroll_id):
     if not agency_profile:
         return api_response(_("You Are not associate with an agency"), 404)
     payroll = Payroll.objects.filter(id=payroll_id).first()
-    if not payroll:
+    if not payroll or payroll.agency_id != agency_profile.id:
         return api_response(_("Payrole Not Found"), 404)
     if payload.status:
         payroll.status = payload.status
@@ -3459,7 +3481,7 @@ def get_review(request, user_id):
     if not user and not user_profile:
         return api_response(_("User Not Found"), 404)
     reviewee = User.objects.filter(id=user_id).first()
-    if not reviewee:
+    if not reviewee or not can_access_user(user, reviewee):
         return api_response(_("Reviewee Not Found"), 404)
     
     
@@ -3530,7 +3552,9 @@ def task_update(request, payload:TaskUpdateSchema, task_id):
     if not user and not user_profile:
         return api_response(_("User Not Found"), 404)
     task = Task.objects.filter(id=task_id).first()
-    if not task:
+    if not task or not (
+        (task.assigned_to and task.assigned_to.user_id == user.id) or office_owns(user, task.assigned_by)
+    ):
         return api_response(_("No Task Found"), 404)
     task.status = payload.status
     task.note = payload.note
@@ -3541,14 +3565,18 @@ def task_update(request, payload:TaskUpdateSchema, task_id):
 
 
 @router.patch("/change-password/{user_id}", auth=multi_auth)
+@require_role(["Agency", "scheduler", "nurse"])
 @handle_errors
 def change_password(request, user_id, payload:ChangePasswordSchema):
     user, user_profile = get_user(request.auth.id, request.auth.role)
     if not user and not user_profile:
         return api_response(_("Office User Not Found"), 404)
-    # agency_profile = get_linked_agency(user)
+    agency_profile = caller_agency(user)
     user_by_id = User.objects.filter(id=user_id).first()
-    if not user_by_id:
+    # SECURITY: only allow resetting passwords of users inside the caller's own agency,
+    # and never of the agency owner or super admins.
+    if (not user_by_id or user_by_id.role in (User.AGENCY, User.SUPERADMIN) or user_by_id.is_superuser
+            or not user_belongs_to_agency(user_by_id, agency_profile)):
         return api_response(_("User Not Found"), 404)
     
     user_by_id.set_password(payload.password)
@@ -4601,15 +4629,18 @@ def add_attendance_in(request, payload:AttendanceSchema):
         return api_response(_("Schedule Not Found"), 404)
     if user.role == User.CAREGIVER and schedule.agency not in caregiver_agencies:
         return api_response(_("User Not Found"), 409)
-    
-    # validate_user_agency_access(user, schedule.agency)
+    # A caregiver may only clock in to a shift assigned to them
+    if user.role == User.CAREGIVER and (not schedule.caregiver or schedule.caregiver.user_id != user.id):
+        return api_response(_("Schedule Not Found"), 404)
     
     # Check Attendance Object
     check_att = Attendance.objects.filter(schedule=schedule, date=today)
     if check_att:
         return api_response(_("Already have attendance for the day"), 400)
     
-    check_previous_att = Attendance.objects.filter(date=today).last()
+    # Only this caregiver's own open attendance blocks a new check-in
+    # (previously ANY caregiver's open attendance blocked everyone).
+    check_previous_att = Attendance.objects.filter(date=today, caregiver=caregiver).last() if caregiver else None
     if check_previous_att and not check_previous_att.checkout:
         return api_response(_("Check Out Previous log in first"), 400)
     
@@ -4638,12 +4669,7 @@ def add_attendance_in(request, payload:AttendanceSchema):
         return api_response(_("Schedule Location is not there"), 400)
     # Compare using feet
 
-    caregiver_point.transform(3857)    # Converting SRID 3857 to find distance
-    schedule_location.transform(3857)
-    
-    
-    distance_inmeter = caregiver_point.distance(schedule_location)
-    distance_infeet = distance_inmeter * 3.28084
+    distance_infeet = geo_distance_feet(caregiver_point, schedule_location)
 
     is_within_feet = schedule.member.tolerance_distance_for_evv >= distance_infeet
         
@@ -4714,7 +4740,14 @@ def mark_careplan_completed(request, careplan_id):
     if not user and not user_profile:
         return api_response(_("User Not Found"), 404)
     schedule_careplan = ScheduleCareplan.objects.filter(id=careplan_id).first()
-    schedule_id = schedule_careplan.schedule.id if schedule_careplan.schedule else None
+    if not schedule_careplan:
+        return api_response(_("Careplan Not Found"), status=404)
+    sc_schedule = schedule_careplan.schedule
+    if sc_schedule and not (
+        (sc_schedule.caregiver and sc_schedule.caregiver.user_id == user.id) or office_owns(user, sc_schedule.agency)
+    ):
+        return api_response(_("Careplan Not Found"), status=404)
+    schedule_id = sc_schedule.id if sc_schedule else None
     if schedule_id:
         schedule = Schedule.objects.filter(id=schedule_id).first()
         attendance = Attendance.objects.filter(schedule=schedule, date=datetime.now(timezone.utc).date()).last()
@@ -4747,7 +4780,7 @@ def save_note(request, payload:SaveNoteSchema):
 @handle_errors
 def check_location(request, payload:AttendanceCheckSchema, attendance_id):
     attendance = Attendance.objects.filter(id=attendance_id).first()
-    if not attendance:
+    if not attendance or not attendance.caregiver or attendance.caregiver.user_id != request.auth.id:
         return api_response(_("Attendance Not Found"), 404)
     
     if attendance.checkout:
@@ -4761,12 +4794,7 @@ def check_location(request, payload:AttendanceCheckSchema, attendance_id):
         return api_response(_("Schedule Location is not there"), 400)
     # Compare using feet
 
-    caregiver_point.transform(3857)    # Converting SRID 3857 to find distance
-    schedule_location.transform(3857)
-    
-    
-    distance_inmeter = caregiver_point.distance(schedule_location)
-    distance_infeet = distance_inmeter * 3.28084
+    distance_infeet = geo_distance_feet(caregiver_point, schedule_location)
 
     is_within_feet = schedule.member.tolerance_distance_for_evv >= distance_infeet
         
@@ -4794,26 +4822,27 @@ def add_attendance_out(request, payload:AttendanceSchema, attendance_id):
                         body=_(f"Schedule not found"), user_id=user.id if user else None)
         save_notification(title=_(f"schedule was deleted please refresh page"),
                         description=_(f"Schedule not found"), user_id=user.id if user else None)
-        # if schedule not found then auto checkout
+        # if schedule not found then auto checkout the caregiver's own open attendance
+        # (previously crashed: `attendance` was referenced before it was defined)
         if user.role == User.CAREGIVER:
-            if attendance:
-                attendance.checkout = datetime.now(timezone.utc).time()
-                attendance.save()
-            return api_response(_("Schedule Not Found please refresh page"), 404)
+            orphan_attendance = Attendance.objects.filter(
+                id=attendance_id, caregiver__user=user, checkout__isnull=True
+            ).first()
+            if orphan_attendance:
+                orphan_attendance.checkout = datetime.now(timezone.utc).time()
+                orphan_attendance.save()
+        return api_response(_("Schedule Not Found please refresh page"), 404)
     #======================== add caregiver agency check ============================
     caregiver= OfficeProfile.objects.filter(user=user).first() if user.role == User.CAREGIVER else None
-    logger.info(f"Caregiver Profile: {caregiver}")
-    caregiver_agencies = caregiver.agencies.all() if caregiver else None
-    logger.info(f"Schedule Agency: {schedule.agency if schedule else None}")
-    logger.info(f"Caregiver Agencies: {caregiver_agencies}")
+    caregiver_agencies = caregiver.agencies.all() if caregiver else []
     if user.role == User.CAREGIVER and schedule.agency not in caregiver_agencies:
-        Schedule.objects.filter(id=schedule.id).delete()
-
-        return api_response(_("User Not Found"), 409)
+        # Previously this DELETED the whole schedule. Never destroy data on an access check.
+        return api_response(_("You are no longer linked to this agency"), 409)
     #========================== end caregiver agency check ============================
-    # validate_user_agency_access(user, schedule.agency)
     attendance = Attendance.objects.filter(id=attendance_id, schedule=schedule).first()
     if not attendance:
+        return api_response(_("Attendance Not Found"), 404)
+    if user.role == User.CAREGIVER and (not attendance.caregiver or attendance.caregiver.user_id != user.id):
         return api_response(_("Attendance Not Found"), 404)
     # if attendance.checkout:
     #     return api_response(_("Attendance Already Checkout"), 404)
@@ -4826,12 +4855,7 @@ def add_attendance_out(request, payload:AttendanceSchema, attendance_id):
         return api_response(_("Schedule Location is not there"), 400)
     # Compare using feet
 
-    caregiver_point.transform(3857)    # Converting SRID 3857 to find distance
-    schedule_location.transform(3857)
-    
-    
-    distance_inmeter = caregiver_point.distance(schedule_location)
-    distance_infeet = distance_inmeter * 3.28084
+    distance_infeet = geo_distance_feet(caregiver_point, schedule_location)
 
     is_within_feet = schedule.member.tolerance_distance_for_evv >= distance_infeet
         
@@ -5092,7 +5116,7 @@ def upcoming_assessment(request):
 @handle_errors
 def form_with_data(request, user_id, page:int=1, page_size:int=5):
     user = User.objects.filter(id=user_id).first()
-    if not user:
+    if not user or not can_access_user(request.auth, user):
         return api_response(_("User Not Found"), status=404)
     submission = FormFieldResponse.objects.filter(user=user).order_by("-created_at")
     paginator = Paginator(submission, page_size)
@@ -5118,7 +5142,7 @@ def form_with_data(request, user_id, page:int=1, page_size:int=5):
 @handle_errors
 def user_form_with_data(request, user_id, form_field_id):
     user = User.objects.filter(id=user_id).first()
-    if not user:
+    if not user or not can_access_user(request.auth, user):
         return api_response(_("User Not Found"), status=404)
     form_field = PDFFormField.objects.filter(id=form_field_id).first()
     if not form_field:
@@ -5134,7 +5158,8 @@ def user_form_with_data(request, user_id, form_field_id):
 @transaction.atomic
 def sign_user_form_with_data(request, user_id, form_response_id, payload:SignSchema):
     user = User.objects.filter(id=user_id).first()
-    if not user:
+    # Only the user themself can sign their own agreement
+    if not user or user.id != request.auth.id:
         return api_response(_("User Not Found"), status=404)
     form_response = FormFieldResponse.objects.filter(user=user, id=form_response_id).first()
     if not form_response:

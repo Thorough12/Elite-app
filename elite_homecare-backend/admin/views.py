@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from ninja.router import Router
 from core.utils import api_response
-from core.authorize import multi_auth, require_role
+from core.authorize import multi_auth, require_role, superadmin_auth
 from core.errors import handle_errors
 from agency.utils import get_user, get_linked_agency, generate_strong_password, add_select_role, create_user_by_office
 from django.utils.translation import gettext as _
@@ -48,14 +48,14 @@ def dashboard_callback(request, context:dict)->dict:
     return context
 
 
-@router.get('/agency-list', auth=multi_auth)
+@router.get('/agency-list', auth=superadmin_auth)
 @handle_errors
 def agency_list(request):
     users = User.objects.filter(role=User.AGENCY).order_by("-created_at")
     return api_response(_("User Fetched Successfully"), data=[user.agency.to_json() for user in users])
 
 
-@router.get('/user-list', auth=multi_auth)
+@router.get('/user-list', auth=superadmin_auth)
 @handle_errors
 def user_list(request, role:str = None, agency_id:str = None):
     if role:
@@ -75,7 +75,7 @@ def user_list(request, role:str = None, agency_id:str = None):
     return api_response(_("User Fetched"), data=[user.to_json() for user in users])
 
 
-@router.post('/user-add', auth=multi_auth)
+@router.post('/user-add', auth=superadmin_auth)
 @handle_errors
 @transaction.atomic
 def add_user(request, payload:AddUserSchema):
@@ -127,7 +127,7 @@ def add_user(request, payload:AddUserSchema):
     return api_response(_("User Added Sucecssfully"))
 
 
-@router.patch('/user-edit/{user_id}', auth=multi_auth)
+@router.patch('/user-edit/{user_id}', auth=superadmin_auth)
 @handle_errors
 @transaction.atomic
 def edit_user(request, user_id, payload:AddUserSchema):
@@ -160,19 +160,19 @@ def edit_user(request, user_id, payload:AddUserSchema):
     return api_response(_("User Edit Sucecssfully"))
 
 
-@router.delete('/user-delete', auth=multi_auth)
+@router.delete('/user-delete', auth=superadmin_auth)
 @handle_errors
 def delete_user(request):
     return api_response(_("User Delete Sucecssfully"))
 
 
-@router.get('/user-view', auth=multi_auth)
+@router.get('/user-view', auth=superadmin_auth)
 @handle_errors
 def view_user(request):
     return api_response(_("User fetched Sucecssfully"))
 
 
-@router.get("/services", auth=multi_auth)
+@router.get("/services", auth=superadmin_auth)
 @handle_errors
 def services(request, page:int=1, page_size:int=5):
     user, user_profile = get_user(request.auth.id, request.auth.role)
@@ -198,7 +198,7 @@ def services(request, page:int=1, page_size:int=5):
     })
 
 
-@router.post("/services", auth=multi_auth)
+@router.post("/services", auth=superadmin_auth)
 @handle_errors
 def add_service(request, payload:ServiceSchema):
     user, user_profile = get_user(request.auth.id, request.auth.role)
@@ -209,7 +209,7 @@ def add_service(request, payload:ServiceSchema):
     return api_response(_("Services added"))
 
 
-@router.patch("/services/{service_id}", auth=multi_auth)
+@router.patch("/services/{service_id}", auth=superadmin_auth)
 @handle_errors
 def edit_service(request, service_id, payload:ServiceSchema):
     service = Service.objects.filter(id=service_id).first()
@@ -223,7 +223,7 @@ def edit_service(request, service_id, payload:ServiceSchema):
     return api_response(_("Services edited"))
 
 
-@router.delete("/services/{service_id}", auth=multi_auth)
+@router.delete("/services/{service_id}", auth=superadmin_auth)
 @handle_errors
 def delete_service(request, service_id):
     service = Service.objects.filter(id=service_id).first()
@@ -233,7 +233,7 @@ def delete_service(request, service_id):
     return api_response(_("Services deleted"))
 
 
-@router.post("/privacy-policy", auth=multi_auth)
+@router.post("/privacy-policy", auth=superadmin_auth)
 @handle_errors
 def privacy_policy(request, payload:PrivacyPolicySchema):
     privacy_policy = PrivacyPolicy.objects.all().first()
@@ -245,7 +245,7 @@ def privacy_policy(request, payload:PrivacyPolicySchema):
     return api_response(_("Privacy Policy Added"))
 
 
-@router.post("/terms-condition", auth=multi_auth)
+@router.post("/terms-condition", auth=superadmin_auth)
 @handle_errors
 def term_conditions(request, payload:PrivacyPolicySchema):
     terms_condition = TermsAndConditions.objects.all().first()
